@@ -1,8 +1,9 @@
 /**
  * Theme variable contract — run by CI as `npm run check:themes`.
  * Adapted from mars-workbench@3f741cc scripts/check-theme-vars.mjs: the site
- * has no daisyUI, and its themes are listed here until a theme toggle gives
- * them a home in src/ (mars-workbench keeps them in src/utils/theme.ts).
+ * has no daisyUI. Its themes are the `Theme` enum in
+ * src/components/ui/theme/currentTheme.ts; Node can't import a TypeScript enum,
+ * so they are listed here too.
  *
  * Every theme declares the same set of CSS custom properties in
  * src/app/globals.css, in its `[data-theme='…']` block. The dark default (the

@@ -1,6 +1,6 @@
 # Design Language
 
-The site's visual language: two themes over one variable contract, its type and its few motifs, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/page-skeleton.md`); the palette and type below predate it. The palette gives way to v1's in the page's implementation. The skeleton is set in Geist and Geist Mono throughout, section titles included; each later section's fonts are decided when it is designed.
+The site's visual language: two themes over one variable contract, its type and its few motifs, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's. The skeleton is set in Geist and Geist Mono throughout, section titles included; each later section's fonts are decided when it is designed.
 
 ## Colour
 
@@ -24,28 +24,14 @@ Every page is built and tested at two widths: desktop, a window 1280 px wide, an
 
 ## Themes
 
-Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system. Both themes declare the same custom properties in `globals.css`, and so does the system-dark default; a new variable lands in all three in the same change, named by role (`npm run check:themes`). Colour is by role, never by palette: the body text is `ink-strong`, a note is `ink-mid`, a rule is `ink-faint`.
-
-| Variable | paper | contrast on paper | ink | contrast on ink | Role |
-| --- | --- | --- | --- | --- | --- |
-| `--paper` / `--paper-2` | `#f5f4ef` / `#eceae3` | — | `#13161b` / `#1b1f26` | — | the page; a plate behind a figure |
-| `--ink` | `#1b1f26` | 15.0 | `#e9e6de` | 14.5 | titles; the finished part of a figure |
-| `--ink-strong` | `#42454a` | 8.7 | `#c3c0ba` | 10.0 | body text |
-| `--ink-mid` | `#606266` | 5.5 | `#a09f9b` | 6.8 | notes, meta, a figure's lines |
-| `--ink-light` | `#a8a8a6` | 2.2 | `#606161` | 2.9 | rules and marks; never text |
-| `--ink-faint` | `#d7d6d2` | 1.3 | `#313336` | 1.4 | hairlines; never text |
-| `--indigo` | `#3d5a6c` | 6.6 | `#9dbccd` | 9.1 | a figure's direction |
-| `--umber` | `#8a5a3c` | 5.3 | `#d1a283` | 7.9 | the messy side of a figure |
-| `--seal` | `#b8322a` | 5.4 | `#e8695a` | 5.7 | the red: the accent (Colour) |
-
-The five ink tones are 墨分五色 (焦 浓 重 淡 清); indigo and umber are the two tints of 浅绛. The values are darkened for contrast; they are not the pigments' own colours.
+Two themes, **paper** (light) and **ink** (dark), over one variable contract: black and white are the paper and the ink, red is the accent (Colour). Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`. The variables, their values, their contrast and what a colour change touches together are in [themes.md](./themes.md).
 
 ## Type
 
-- **Source Serif 4** (`font-serif`): questions, stories, headings.
-- **Geist** (`font-sans`): what was built; body text.
-- **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers.
-- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face.
+- **Source Serif 4** (`font-serif`): questions, stories, headings in later sections.
+- **Geist** (`font-sans`): what was built; body text; the skeleton's header and section titles.
+- **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names.
+- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters and served with the site (`src/components/ui/theme-toggle/seal-glyphs.woff2`).
 
 ## Motifs
 
@@ -247,12 +233,4 @@ phone width (#115 R2).
 
 ## Motion
 
-One easing: `cubic-bezier(0.2, 0, 0, 1)`. Timings: 150 ms for a control's own feedback, 240 ms structural, 420 ms for the seal. Opacity and transform only. The paper never moves: in the background, only the fireworks move. `prefers-reduced-motion` turns motion off.
-
-## Contrast method & bars
-
-Every palette value is measured: the WCAG contrast ratio of each colour on each paper. The ratio informs the choice and isn't a hard bar: text has to read comfortably on both papers, as the owner judges it, and 4.5:1 is the reference a colour below it is checked against. `--ink-light` and `--ink-faint` are never text. A palette change re-measures and updates the table above in the same change.
-
-## Sync points
-
-Changing a theme's colours touches, together: `src/app/globals.css` (both theme blocks and the system-dark default), the table above, and `src/app/icon.svg` (the seal's red).
+The skeleton's motion follows its decided mockup: the `ease` curve, 0.2 s for a link darkening and a tooltip fading in, 0.25 s for the seal's tilt and a rail dot's change, 0.42 s for the seal's stamp, and 0.45 s for every colour fading together when the seal switches the theme. Only colour and a dot's size change besides opacity and transform: the fade, a link darkening, and a dot's change of look. The paper never moves: in the background, only the fireworks move. `prefers-reduced-motion` turns every transition and animation off: scrolling jumps, the theme switches at once, and the fireworks are drawn still. How motion is chosen for the rest of the site is open (#4).

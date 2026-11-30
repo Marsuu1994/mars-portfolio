@@ -8,7 +8,7 @@ The site's design: what it looks like, why, and what is still open. The code liv
 
 | Path | Purpose |
 | --- | --- |
-| [design-language/](./design-language/README.md) | The two themes and their variables, type, motifs, and the owner's Principles every design is judged by. |
+| [design-language/](./design-language/README.md) | Colour, type, motifs, motion and the owner's Principles every design is judged by; the two themes' variables in [themes.md](./design-language/themes.md). |
 | [specs/](./specs/README.md) | One spec per page, in spec v2; how a spec is written is its README. |
 | [spike/](./spike/README.md) | Point-in-time proposals for open questions; lifecycle and shape in its README. Implemented spikes move to [spike/archived/](./spike/archived/). |
 | [mockup/](./mockup/) | Self-contained HTML mockups of designs **not yet built** (see Mockups below). |
@@ -22,7 +22,7 @@ A file in `mockup/` is a design that isn't built yet: a full, self-contained HTM
 
 - Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes; link it from its spike and its issue.
 - Link it in its PR's description, rendered through raw.githack (the repository is public, no sign-in): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
-- Put the freshness script in its `<head>` — the `<script data-mockup-latest>` block of any current mockup, copied as is. A branch link on raw.githack can serve a copy minutes old; the script moves the page to the newest commit's link, which never goes stale, so the description's branch link always opens the latest round. The Mockup links check fails a changed mockup without it.
+- Put the freshness script in its `<head>` — the `<script data-mockup-latest>` block of any current mockup, copied as is. With no mockup in the folder, take it from the last one in the history: `git show 156e82e:design/mockup/mockup-home-skeleton.html`. A branch link on raw.githack can serve a copy minutes old; the script moves the page to the newest commit's link, which never goes stale, so the description's branch link always opens the latest round. The Mockup links check fails a changed mockup without it.
 - When the owner has to choose, draw every option side by side, each at desktop and phone width where the design needs both. Rank them by `design-language/README.md` › Principles, and say which you recommend.
 - Back a choice with research: how others solve it, each point with its source.
 - A mockup is the visual reference for a design. Its notes list every behaviour the design adds, especially each motion: what starts it, how long it lasts, and how many show at once. Only what the notes list is part of the design. Whatever else the mockup's code happens to do doesn't count.

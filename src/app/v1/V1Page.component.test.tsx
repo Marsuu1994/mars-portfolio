@@ -1,0 +1,424 @@
+// Spec: design/specs/home.md
+import {beforeEach, describe, expect, it} from 'vitest';
+import {commands, userEvent} from 'vitest/browser';
+import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
+import {SECTIONS} from '@/content/sections';
+import {
+  brand,
+  clickAndTrackScroll,
+  dotCircle,
+  dotLooks,
+  dotPosition,
+  drawnPixels,
+  expectCurrent,
+  expectMotion,
+  expectSectionAtTop,
+  fillShare,
+  fireworksLightness,
+  header,
+  headerLinks,
+  isPhone,
+  isShown,
+  linkLook,
+  linkLooks,
+  maxScroll,
+  motionsOn,
+  motionsOnPage,
+  nextFrames,
+  pageIsInk,
+  paperLightness,
+  rail,
+  railDot,
+  renderHomePage,
+  scrollSectionTo,
+  scrollToInstantly,
+  seal,
+  sectionOf,
+  sectionTitle,
+  tooltip,
+} from '../../../test/component/homePage';
+
+const [ABOUT, WORKBENCH, PROJECTS, WORK, CONTACT] = SECTIONS;
+const LAST_INDEX = SECTIONS.length - 1;
+
+/** The dots' names as the spec writes them (RL-5) */
+const DOT_NAMES = [
+  '01 About',
+  '02 Mars Workbench',
+  '03 Projects',
+  '04 Work',
+  '05 Contact',
+];
+
+const scrollsSmoothly = (samples: number[], target: number) =>
+  samples.some(
+    scrollY =>
+      Math.abs(scrollY - samples[0]) > 2 && Math.abs(scrollY - target) > 2,
+  );
+
+const jumpsAtOnce = (samples: number[], target: number) =>
+  samples.every(
+    scrollY =>
+      Math.abs(scrollY - samples[0]) <= 2 || Math.abs(scrollY - target) <= 2,
+  );
+
+const expectNoSidewaysScroll = () =>
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+    document.documentElement.clientWidth,
+  );
+
+describe('home page', () => {
+  describe('with motion allowed', () => {
+    beforeEach(async () => {
+      await renderHomePage();
+    });
+
+    it('HD-1 the header stays at the top while you scroll', async () => {
+      expect(header().getBoundingClientRect().top).toBe(0);
+      await scrollSectionTo(PROJECTS, 0.3);
+      expect(window.scrollY).toBeGreaterThan(1000);
+      expect(header().getBoundingClientRect().top).toBe(0);
+    });
+
+    it('HD-2 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
+      // Left to right on screen, whatever their order in the page's markup
+      const links = headerLinks()
+        .elements()
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+        );
+      expect(links.map(link => link.textContent)).toEqual([
+        'About',
+        'Product',
+        'Projects',
+        'Work',
+        'Contact',
+      ]);
+      links.slice(1).forEach((link, index) => {
+        expect(link.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+          links[index].getBoundingClientRect().right,
+        );
+      });
+      const brandBox = brand().element().getBoundingClientRect();
+      const sealBox = seal().element().getBoundingClientRect();
+      expect(brandBox.right).toBeLessThanOrEqual(
+        links[0].getBoundingClientRect().left,
+      );
+      expect(links[4].getBoundingClientRect().right).toBeLessThanOrEqual(
+        sealBox.left,
+      );
+      const [redDot, name] = Array.from(brand().element().children);
+      expect(isShown(redDot)).toBe(true);
+      expect(redDot.getBoundingClientRect().width).toBeGreaterThan(0);
+      expect(getComputedStyle(redDot).backgroundColor).toBe(
+        getComputedStyle(seal().element().firstElementChild!).backgroundColor,
+      );
+      expect(name.textContent).toBe('Mars');
+      expect(isShown(name)).toBe(!isPhone());
+      for (const element of [...links, seal().element()]) {
+        const {right} = element.getBoundingClientRect();
+        expect(right).toBeLessThanOrEqual(window.innerWidth);
+      }
+    });
+
+    it('HD-3 only the current section link has darker text and a red underline', async () => {
+      const looksFor = (index: number) =>
+        SECTIONS.map((_, linkIndex) => ({
+          dark: linkIndex === index,
+          underlined: linkIndex === index,
+        }));
+      await expect.poll(linkLooks).toEqual(looksFor(0));
+      await scrollSectionTo(WORK, 0);
+      await expect.poll(linkLooks).toEqual(looksFor(3));
+    });
+
+    it('HD-4 MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+      const link = headerLinks().nth(2);
+      await userEvent.hover(link);
+      if (isPhone()) {
+        await nextFrames(10);
+        expect(linkLook(link.element()).dark).toBe(false);
+        expect(motionsOn(link.element())).toEqual([]);
+        return;
+      }
+      await expectMotion(() => link.element(), {name: 'color', duration: 200});
+      await expect.poll(() => linkLook(link.element()).dark).toBe(true);
+    });
+
+    it('RL-1 the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom', async () => {
+      const check = () => {
+        const {top, bottom, right} = rail().element().getBoundingClientRect();
+        expect(
+          Math.abs((top + bottom) / 2 - window.innerHeight / 2),
+        ).toBeLessThan(2);
+        expect(right).toBeGreaterThan(window.innerWidth - 40);
+        expect(right).toBeLessThanOrEqual(window.innerWidth);
+      };
+      check();
+      const tops = SECTIONS.map(
+        section => railDot(section).element().getBoundingClientRect().top,
+      );
+      expect(tops).toEqual([...tops].sort((a, b) => a - b));
+      expect(new Set(tops).size).toBe(SECTIONS.length);
+      await scrollSectionTo(PROJECTS, 0.5);
+      check();
+    });
+
+    it('RL-2 A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom, with the current section following', async () => {
+      await expect.poll(fillShare).toBe(0);
+      await expectCurrent(0);
+      await scrollToInstantly(maxScroll() / 2);
+      await expect.poll(fillShare).toBeCloseTo(0.5, 1);
+      // Halfway down five equal sections, Projects has reached the upper half (R1)
+      await expectCurrent(2);
+      await scrollToInstantly(maxScroll());
+      await expect.poll(fillShare).toBeCloseTo(1, 2);
+      await expectCurrent(LAST_INDEX);
+    });
+
+    it('RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async () => {
+      // Sections of different heights, so evenly spaced dots would miss
+      sectionOf(WORKBENCH).style.minHeight = '170vh';
+      sectionOf(WORK).style.minHeight = '130vh';
+      await nextFrames(4);
+      for (const section of SECTIONS) {
+        await scrollSectionTo(section, 0);
+        expect(
+          Math.abs(sectionOf(section).getBoundingClientRect().top),
+        ).toBeLessThan(2);
+        await expect
+          .poll(() =>
+            Math.abs(fillShare() - dotPosition(railDot(section).element())),
+          )
+          .toBeLessThan(0.01);
+      }
+    });
+
+    it('RL-4 MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
+      await scrollSectionTo(PROJECTS, 0);
+      await expectCurrent(2);
+      await expect
+        .poll(dotLooks)
+        .toEqual(['filled 7', 'filled 7', 'filled 11', 'hollow 7', 'hollow 7']);
+
+      // Moving on one section restyles the dot that becomes current, over 0.25 s
+      await scrollSectionTo(WORK, 0);
+      await expectMotion(() => dotCircle(WORK), {name: 'width', duration: 250});
+      await expectMotion(() => dotCircle(WORK), {
+        name: 'background-color',
+        duration: 250,
+      });
+    });
+
+    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s, on desktop; a phone shows no name', async () => {
+      for (const [index, section] of SECTIONS.entries()) {
+        await userEvent.hover(railDot(section));
+        if (isPhone()) {
+          await nextFrames(10);
+          expect(tooltip(DOT_NAMES[index]).elements().some(isShown)).toBe(
+            false,
+          );
+          continue;
+        }
+        if (index === 0) {
+          await expectMotion(() => tooltip(DOT_NAMES[0]).element(), {
+            name: 'tooltip-in',
+            duration: 200,
+          });
+        }
+        await expect.element(tooltip(DOT_NAMES[index])).toBeVisible();
+      }
+    });
+
+    it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
+      const before = dotPosition(railDot(WORK).element());
+      sectionOf(PROJECTS).style.minHeight = '250vh';
+      await expect
+        .poll(() => dotPosition(railDot(WORK).element()))
+        .toBeGreaterThan(before + 0.05);
+      for (const section of [WORKBENCH, PROJECTS, WORK]) {
+        await scrollSectionTo(section, 0);
+        await expect
+          .poll(() =>
+            Math.abs(fillShare() - dotPosition(railDot(section).element())),
+          )
+          .toBeLessThan(0.01);
+      }
+    });
+
+    it('SEC-1 five sections, in order, each showing only its title', () => {
+      const sections = Array.from(document.querySelectorAll('main section'));
+      expect(sections.map(section => section.textContent)).toEqual([
+        'About',
+        'Mars Workbench',
+        'Projects',
+        'Work',
+        'Contact',
+      ]);
+      for (const section of SECTIONS) {
+        expect(sectionTitle(section).element().closest('section')).toBe(
+          sectionOf(section),
+        );
+      }
+    });
+
+    it('SEC-2 each section is as tall as its content; with no content yet, one window tall', async () => {
+      for (const section of SECTIONS) {
+        const {height} = sectionOf(section).getBoundingClientRect();
+        expect(Math.abs(height - window.innerHeight)).toBeLessThanOrEqual(1);
+      }
+      // Content taller than the window makes its section taller
+      const content = document.createElement('div');
+      content.style.height = '1600px';
+      sectionTitle(PROJECTS).element().after(content);
+      await expect
+        .poll(() => sectionOf(PROJECTS).getBoundingClientRect().height)
+        .toBeGreaterThan(1600);
+    });
+
+    it('SEC-3 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', () => {
+      for (const section of SECTIONS) {
+        const {left, width} = sectionOf(section).getBoundingClientRect();
+        if (isPhone()) {
+          expect(left).toBe(0);
+          expect(width).toBe(window.innerWidth);
+        } else {
+          expect(left).toBeGreaterThan(100);
+          expect(
+            Math.abs(left + width / 2 - window.innerWidth / 2),
+          ).toBeLessThan(1);
+        }
+      }
+      const main = document.querySelector('main')!;
+      if (isPhone()) {
+        expect(getComputedStyle(main).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      } else {
+        const {desk, sheet} = paperLightness();
+        expect(sheet).toBeGreaterThan(desk);
+      }
+    });
+
+    it('MO-1 A1 A2 A3 a header link, the brand and a dot scroll smoothly to their section', async () => {
+      const toProjects = await clickAndTrackScroll(
+        headerLinks().nth(2).element() as HTMLElement,
+        1500,
+      );
+      await expectSectionAtTop(PROJECTS);
+      await expectCurrent(2);
+      expect(scrollsSmoothly(toProjects, window.scrollY)).toBe(true);
+
+      const toWork = await clickAndTrackScroll(
+        railDot(WORK).element() as HTMLElement,
+        1500,
+      );
+      await expectSectionAtTop(WORK);
+      await expectCurrent(3);
+      expect(scrollsSmoothly(toWork, window.scrollY)).toBe(true);
+
+      const toTop = await clickAndTrackScroll(
+        brand().element() as HTMLElement,
+        1500,
+      );
+      await expect.poll(() => window.scrollY).toBe(0);
+      await expectCurrent(0);
+      await expect.poll(fillShare).toBe(0);
+      expect(scrollsSmoothly(toTop, 0)).toBe(true);
+    });
+
+    it('MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s; a system change switches at once', async () => {
+      await userEvent.click(seal());
+      const fades = motionsOnPage().filter(
+        ({name}) => name === 'background-color' || name === 'color',
+      );
+      expect(fades.length).toBeGreaterThan(5);
+      expect(new Set(fades.map(({duration}) => duration))).toEqual(
+        new Set([450]),
+      );
+      await expect.poll(pageIsInk).toBe(true);
+    });
+
+    it('MO-5 a change of the system setting switches every colour at once, with no fade', async () => {
+      await commands.emulateMedia({colorScheme: 'dark'});
+      await expect.poll(pageIsInk).toBe(true);
+      await nextFrames();
+      expect(motionsOnPage()).toEqual([]);
+    });
+
+    it('R1 a section becomes current when it reaches the upper half of the window; at the bottom the last section is current', async () => {
+      await scrollSectionTo(PROJECTS, CURRENT_SECTION_LINE + 0.15);
+      await expectCurrent(1);
+      await scrollSectionTo(PROJECTS, CURRENT_SECTION_LINE - 0.15);
+      await expectCurrent(2);
+
+      // A short last section never reaches the upper half, but is current at the bottom
+      sectionOf(CONTACT).style.minHeight = '30vh';
+      await nextFrames(4);
+      await scrollToInstantly(maxScroll());
+      await expectCurrent(LAST_INDEX);
+    });
+
+    it('R2 the page only scrolls up and down, never sideways', async () => {
+      expectNoSidewaysScroll();
+      window.scrollTo({left: 200, top: 0, behavior: 'instant'});
+      await nextFrames();
+      expect(window.scrollX).toBe(0);
+    });
+
+    it('R3 the page stops wherever you stop scrolling, never pulled to the start of a section', async () => {
+      for (const share of [0.3, 0.55, 0.8]) {
+        await scrollSectionTo(PROJECTS, share);
+        const stopped = window.scrollY;
+        await new Promise(resolve => setTimeout(resolve, 500));
+        expect(window.scrollY).toBe(stopped);
+      }
+    });
+  });
+
+  describe('under reduced motion', () => {
+    beforeEach(async () => {
+      await commands.emulateMedia({reducedMotion: 'reduce'});
+      await renderHomePage();
+    });
+
+    it('MO-1 a header link, the brand and a dot jump to their section at once', async () => {
+      for (const [target, section] of [
+        [headerLinks().nth(2).element(), PROJECTS],
+        [railDot(WORK).element(), WORK],
+        [brand().element(), ABOUT],
+      ] as const) {
+        const samples = await clickAndTrackScroll(target as HTMLElement, 600);
+        await expectSectionAtTop(section);
+        expect(jumpsAtOnce(samples, window.scrollY)).toBe(true);
+      }
+    });
+
+    it('TH-2 MO-5 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
+      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+      const before = fireworksLightness();
+      await userEvent.click(seal());
+      expect(motionsOnPage()).toEqual([]);
+      expect(pageIsInk()).toBe(true);
+      await nextFrames();
+      expect(fireworksLightness()).toBeGreaterThan(before + 0.05);
+    });
+
+    it('MO-6 MO-7 MO-8 a dot name, a link darkening and a dot change all happen at once', async () => {
+      if (!isPhone()) {
+        await userEvent.hover(railDot(PROJECTS));
+        await expect.element(tooltip(DOT_NAMES[2])).toBeVisible();
+        expect(motionsOn(tooltip(DOT_NAMES[2]).element())).toEqual([]);
+        const link = headerLinks().nth(3);
+        await userEvent.hover(link);
+        await nextFrames();
+        expect(motionsOn(link.element())).toEqual([]);
+        expect(linkLook(link.element()).dark).toBe(true);
+        await userEvent.unhover(link);
+      }
+      await scrollSectionTo(WORKBENCH, 0);
+      await expectCurrent(1);
+      expect(motionsOn(dotCircle(WORKBENCH))).toEqual([]);
+      expect(dotLooks()[1]).toBe('filled 11');
+    });
+  });
+});
