@@ -9,7 +9,7 @@ import {
   subscribeToSystemTheme,
   subscribeToTheme,
 } from '../theme/currentTheme';
-import {Tooltip, TooltipSide} from '../tooltip/Tooltip';
+import {Tooltip, TooltipCase, TooltipSide} from '../tooltip/Tooltip';
 import {REDUCED_MOTION_QUERY} from '../motion';
 import {
   SEAL_FILTER_STYLE,
@@ -88,6 +88,7 @@ export const ThemeToggle = () => {
         label={SEAL_HINT}
         side={TooltipSide.Bottom}
         sideOffset={SEAL_HINT_OFFSET}
+        letterCase={TooltipCase.AsWritten}
       >
         <Toggle.Root
           pressed={theme === Theme.Ink}

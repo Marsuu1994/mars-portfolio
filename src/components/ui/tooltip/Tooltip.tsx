@@ -8,6 +8,12 @@ export enum TooltipSide {
   Bottom = 'bottom',
 }
 
+/** How the label's letters show: as a mono kicker in capitals, or as written */
+export enum TooltipCase {
+  Capitals = 'capitals',
+  AsWritten = 'as-written',
+}
+
 interface TooltipProps {
   /** The short label the tooltip shows */
   label: string;
@@ -15,6 +21,7 @@ interface TooltipProps {
   side: TooltipSide;
   /** The gap between the trigger and the tooltip, in pixels */
   sideOffset: number;
+  letterCase: TooltipCase;
   /** The element the tooltip names: a link or a button that takes a ref */
   children: ReactNode;
 }
@@ -25,13 +32,24 @@ const SHIFT_BY_SIDE: Record<TooltipSide, string> = {
   [TooltipSide.Bottom]: '[--tooltip-shift-y:-4px]',
 };
 
+const CASE_CLASS: Record<TooltipCase, string> = {
+  [TooltipCase.Capitals]: 'uppercase tracking-[0.06em]',
+  [TooltipCase.AsWritten]: '',
+};
+
 /**
  * A small label that shows while a pointer rests on its trigger or the
  * trigger has keyboard focus, at once (Radix Tooltip). A device that can't
  * hover, such as a phone, never shows it.
  * Each tooltip brings its own provider, since Radix's throws without one.
  */
-export const Tooltip = ({label, side, sideOffset, children}: TooltipProps) => (
+export const Tooltip = ({
+  label,
+  side,
+  sideOffset,
+  letterCase,
+  children,
+}: TooltipProps) => (
   <RadixTooltip.Provider delayDuration={0} skipDelayDuration={0}>
     <RadixTooltip.Root>
       <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
@@ -39,7 +57,7 @@ export const Tooltip = ({label, side, sideOffset, children}: TooltipProps) => (
         <RadixTooltip.Content
           side={side}
           sideOffset={sideOffset}
-          className={`${SHIFT_BY_SIDE[side]} z-30 animate-tooltip-in rounded-[2px] border border-hairline bg-sheet px-2 py-[3px] font-mono text-[11px] leading-[1.4] tracking-[0.06em] whitespace-nowrap text-ink uppercase select-none data-[state=closed]:animate-tooltip-out [@media(hover:none)]:hidden`}
+          className={`${SHIFT_BY_SIDE[side]} ${CASE_CLASS[letterCase]} z-30 animate-tooltip-in rounded-[2px] border border-hairline bg-sheet px-2 py-[3px] font-mono text-[11px] leading-[1.4] whitespace-nowrap text-ink select-none data-[state=closed]:animate-tooltip-out [@media(hover:none)]:hidden`}
         >
           {label}
         </RadixTooltip.Content>

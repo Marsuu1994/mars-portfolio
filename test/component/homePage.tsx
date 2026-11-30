@@ -14,13 +14,11 @@ import {
 } from '@/components/site/page-shell/constants';
 import {railDotLabel} from '@/components/site/page-shell/sectionNames';
 import {type Section} from '@/content/sections';
-
-/** Below this width the page is laid out for a phone (design language › Widths). */
-const SHEET_WIDTH = 900;
+import {isPhoneWidth} from '../widths';
 
 export const renderHomePage = () => render(<V1Page />);
 
-export const isPhone = () => window.innerWidth < SHEET_WIDTH;
+export const isPhone = () => isPhoneWidth(window.innerWidth);
 
 export const header = () => page.getByRole('banner').element();
 export const brand = () => page.getByRole('link', {name: BRAND_LABEL});
@@ -215,7 +213,8 @@ const fireworksCanvas = () => document.querySelector('canvas')!;
 /** How many of the fireworks canvas's pixels in `box` have anything drawn on them */
 export const drawnPixels = (box?: Box) => {
   const canvas = fireworksCanvas();
-  const ratio = canvas.width / window.innerWidth;
+  const {width: canvasWidth, height: canvasHeight} = canvas;
+  const ratio = canvasWidth / window.innerWidth;
   const {left, top, width, height} = box ?? {
     left: 0,
     top: 0,
@@ -224,8 +223,8 @@ export const drawnPixels = (box?: Box) => {
   };
   const x = Math.max(0, Math.floor(left * ratio));
   const y = Math.max(0, Math.floor(top * ratio));
-  const columns = Math.min(canvas.width - x, Math.ceil(width * ratio));
-  const rows = Math.min(canvas.height - y, Math.ceil(height * ratio));
+  const columns = Math.min(canvasWidth - x, Math.ceil(width * ratio));
+  const rows = Math.min(canvasHeight - y, Math.ceil(height * ratio));
   if (columns <= 0 || rows <= 0) return 0;
   const {data} = canvas.getContext('2d')!.getImageData(x, y, columns, rows);
   let count = 0;
@@ -236,9 +235,8 @@ export const drawnPixels = (box?: Box) => {
 /** The fireworks canvas's pixels now */
 export const fireworksPixels = () => {
   const canvas = fireworksCanvas();
-  return canvas
-    .getContext('2d')!
-    .getImageData(0, 0, canvas.width, canvas.height).data;
+  const {width, height} = canvas;
+  return canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
 };
 
 /** The canvas's pixel ratio: canvas pixels per CSS pixel */

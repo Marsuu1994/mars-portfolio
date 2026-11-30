@@ -1,10 +1,7 @@
 // Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
-import {
-  BRAND_NAME,
-  CURRENT_SECTION_LINE,
-} from '@/components/site/page-shell/constants';
+import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
 import {SECTIONS} from '@/content/sections';
 import {
   brand,
@@ -84,12 +81,25 @@ describe('home page', () => {
     });
 
     it('HD-2 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
-      expect(
-        headerLinks()
-          .elements()
-          .map(link => link.textContent),
-      ).toEqual(['About', 'Product', 'Projects', 'Work', 'Contact']);
-      const links = headerLinks().elements();
+      // Left to right on screen, whatever their order in the page's markup
+      const links = headerLinks()
+        .elements()
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+        );
+      expect(links.map(link => link.textContent)).toEqual([
+        'About',
+        'Product',
+        'Projects',
+        'Work',
+        'Contact',
+      ]);
+      links.slice(1).forEach((link, index) => {
+        expect(link.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+          links[index].getBoundingClientRect().right,
+        );
+      });
       const brandBox = brand().element().getBoundingClientRect();
       const sealBox = seal().element().getBoundingClientRect();
       expect(brandBox.right).toBeLessThanOrEqual(
@@ -104,7 +114,7 @@ describe('home page', () => {
       expect(getComputedStyle(redDot).backgroundColor).toBe(
         getComputedStyle(seal().element().firstElementChild!).backgroundColor,
       );
-      expect(name.textContent).toBe(BRAND_NAME);
+      expect(name.textContent).toBe('Mars');
       expect(isShown(name)).toBe(!isPhone());
       for (const element of [...links, seal().element()]) {
         const {right} = element.getBoundingClientRect();
@@ -168,6 +178,10 @@ describe('home page', () => {
     });
 
     it('RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async () => {
+      // Sections of different heights, so evenly spaced dots would miss
+      sectionOf(WORKBENCH).style.minHeight = '170vh';
+      sectionOf(WORK).style.minHeight = '130vh';
+      await nextFrames(4);
       for (const section of SECTIONS) {
         await scrollSectionTo(section, 0);
         expect(

@@ -5,7 +5,6 @@
 // Everything else is held by the component and unit tests (test/README.md ›
 // Which layer).
 import {type Page, expect} from '@playwright/test';
-import {BRAND_NAME} from '../src/components/site/page-shell/constants';
 import {Theme} from '../src/components/ui/theme/currentTheme';
 import {SECTIONS} from '../src/content/sections';
 import {
@@ -18,15 +17,25 @@ import {
   pageIsInk,
   railDot,
   seal,
-  sealGlyph,
+  dotsFilled,
+  sealCharacter,
   sectionTitle,
   sectionTop,
   test,
   tooltip,
 } from '../test/v1Page';
 
-const [, WORKBENCH, PROJECTS, WORK] = SECTIONS;
+const [, , , WORK] = SECTIONS;
 const LAST_INDEX = SECTIONS.length - 1;
+
+/** What the seal says in each theme, as the spec writes it (TH-1) */
+const SEAL_GLYPH: Record<Theme, string> = {
+  [Theme.Paper]: '墨',
+  [Theme.Ink]: '纸',
+};
+
+/** Each section's address, as the spec writes it (SEC-4) */
+const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 
 const otherTheme = (theme: Theme) =>
   theme === Theme.Ink ? Theme.Paper : Theme.Ink;
@@ -39,8 +48,8 @@ const openPage = async (page: Page, hash = '') => {
 /** Wait until the page shows `theme`, with the seal saying so. */
 const expectTheme = async (page: Page, theme: Theme) => {
   await expect.poll(() => pageIsInk(page)).toBe(theme === Theme.Ink);
-  await expect(sealGlyph(page, theme)).toBeVisible();
-  await expect(sealGlyph(page, otherTheme(theme))).toBeHidden();
+  await expect(sealCharacter(page, SEAL_GLYPH[theme])).toBeVisible();
+  await expect(sealCharacter(page, SEAL_GLYPH[otherTheme(theme)])).toBeHidden();
 };
 
 const expectSectionAtTop = (page: Page, index: number) =>
@@ -64,7 +73,7 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back t
     await expectTheme(page, Theme.Paper);
     await expectCurrent(page, 0);
     expect(await fillShare(page)).toBe(0);
-    await expect(brand(page).getByText(BRAND_NAME)).toBeVisible({
+    await expect(brand(page).getByText('Mars', {exact: true})).toBeVisible({
       visible: !isPhone(page),
     });
   });
@@ -72,11 +81,12 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back t
   await test.step('A7 scroll down one window: Mars Workbench is current, so Product is underlined, and the first dot is passed', async () => {
     await scrollTo(page, page.viewportSize()!.height);
     await expectCurrent(page, 1);
-    await expect(headerLinks(page).nth(1)).toHaveText(WORKBENCH.navLabel);
+    await expect(headerLinks(page).nth(1)).toHaveText('Product');
+    expect((await dotsFilled(page))[0]).toBe(true);
   });
 
   await test.step('A1 click Projects in the header: Projects is at the top and current', async () => {
-    await headerLinks(page).getByText(PROJECTS.navLabel, {exact: true}).click();
+    await headerLinks(page).getByText('Projects', {exact: true}).click();
     await expectSectionAtTop(page, 2);
     await expectCurrent(page, 2);
   });
@@ -143,11 +153,13 @@ test('SEC-4 opening a section address lands on that section, with its title belo
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
-    await openPage(page, `#${section.id}`);
+    await openPage(page, ADDRESSES[index]);
     await expectSectionAtTop(page, index);
-    const header = (await page.getByRole('banner').boundingBox())!;
-    const title = (await sectionTitle(page, section).boundingBox())!;
-    expect(title.y).toBeGreaterThan(header.y + header.height);
+    const {y: headerTop, height: headerHeight} = (await page
+      .getByRole('banner')
+      .boundingBox())!;
+    const {y: titleTop} = (await sectionTitle(page, section).boundingBox())!;
+    expect(titleTop).toBeGreaterThan(headerTop + headerHeight);
     await expect(sectionTitle(page, section)).toBeInViewport();
   }
 });

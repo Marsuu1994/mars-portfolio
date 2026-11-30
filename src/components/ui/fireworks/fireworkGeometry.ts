@@ -103,12 +103,16 @@ export const fireworkColour = (
     ? `hsl(${hue}, ${Math.min(COLOUR.inkMaxSaturation, saturation + COLOUR.inkSaturation)}%, ${lightness + COLOUR.inkLightness}%)`
     : `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 
-const ring = (center: Point, radius: number, segments: number): Point[] =>
+const ring = (
+  {x: centerX, y: centerY}: Point,
+  radius: number,
+  segments: number,
+): Point[] =>
   Array.from({length: segments + 1}, (_, index) => {
     const angle = (index / segments) * FULL_TURN;
     return {
-      x: center.x + Math.cos(angle) * radius,
-      y: center.y + Math.sin(angle) * radius,
+      x: centerX + Math.cos(angle) * radius,
+      y: centerY + Math.sin(angle) * radius,
     };
   });
 
@@ -184,17 +188,14 @@ const placeStroke = (
     };
   });
   const lengths = points.reduce<number[]>(
-    (sums, point, index) =>
-      index === 0
-        ? [0]
-        : [
-            ...sums,
-            sums[index - 1] +
-              Math.hypot(
-                point.x - points[index - 1].x,
-                point.y - points[index - 1].y,
-              ),
-          ],
+    (sums, {x: pointX, y: pointY}, index) => {
+      if (index === 0) return [0];
+      const {x: previousX, y: previousY} = points[index - 1];
+      return [
+        ...sums,
+        sums[index - 1] + Math.hypot(pointX - previousX, pointY - previousY),
+      ];
+    },
     [],
   );
   return {points, lengths, total: lengths[lengths.length - 1] || 1};
@@ -316,14 +317,13 @@ export const avoidArea = (
   bottom: bottom + scrollY + CLEARANCE.avoidPadding,
 });
 
-const overlapsAny = (footprint: Area, areas: Area[]) =>
-  areas.some(
+const overlapsAny = (footprint: Area, areas: Area[]) => {
+  const {left: fromX, top: fromY, right: toX, bottom: toY} = footprint;
+  return areas.some(
     ({left, top, right, bottom}) =>
-      footprint.right > left &&
-      footprint.left < right &&
-      footprint.bottom > top &&
-      footprint.top < bottom,
+      toX > left && fromX < right && toY > top && fromY < bottom,
   );
+};
 
 /**
  * Everything a firework at `spot` may draw on: its burst and sparks, and the
@@ -368,8 +368,10 @@ export const findSpot = ({
       y: between(random, top + reach, bottom - reach),
     };
     if (overlapsAny(footprintOf(spot, reach), avoid)) continue;
+    const {x: spotX, y: spotY} = spot;
     const farEnough = others.every(
-      other => Math.hypot(other.x - spot.x, other.y - spot.y) > reach * SPACING,
+      ({x: otherX, y: otherY}) =>
+        Math.hypot(otherX - spotX, otherY - spotY) > reach * SPACING,
     );
     if (farEnough) return spot;
   }

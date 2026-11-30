@@ -1,5 +1,9 @@
 import type {Section} from '@/content/sections';
-import {Tooltip, TooltipSide} from '@/components/ui/tooltip/Tooltip';
+import {
+  Tooltip,
+  TooltipCase,
+  TooltipSide,
+} from '@/components/ui/tooltip/Tooltip';
 import {FOCUS_RING, RAIL_LABEL_OFFSET} from './constants';
 import {railDotLabel, railName, sectionHref} from './sectionNames';
 
@@ -32,6 +36,7 @@ export const RailDot = ({section, index, look, position}: RailDotProps) => (
     label={railName(index, section)}
     side={TooltipSide.Left}
     sideOffset={RAIL_LABEL_OFFSET}
+    letterCase={TooltipCase.Capitals}
   >
     <a
       href={sectionHref(section)}

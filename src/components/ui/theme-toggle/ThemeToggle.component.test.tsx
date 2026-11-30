@@ -12,12 +12,19 @@ import {
   tooltip,
 } from '../../../../test/component/homePage';
 import {Theme} from '../theme/currentTheme';
-import {SEAL_GLYPH, SEAL_HINT} from './constants';
 import {ThemeToggle} from './ThemeToggle';
 
 const seal = () => page.getByRole('button');
 const face = () => seal().element().firstElementChild as HTMLElement;
 const transformOf = (element: Element) => getComputedStyle(element).transform;
+
+/** What the seal says in each theme, as the spec writes it (TH-1) */
+const SEAL_GLYPH: Record<Theme, string> = {
+  [Theme.Paper]: '墨',
+  [Theme.Ink]: '纸',
+};
+/** The seal's hint, as the spec writes it (TH-3) */
+const SEAL_HINT = 'Switch paper and ink';
 
 const SCHEME: Record<Theme, 'light' | 'dark'> = {
   [Theme.Paper]: 'light',
@@ -81,6 +88,10 @@ describe('ThemeToggle', () => {
     }
     await expectMotion(face, {name: 'transform', duration: 250});
     await expect.element(tooltip(SEAL_HINT)).toBeVisible();
+    // It reads as written, not in capitals
+    expect((tooltip(SEAL_HINT).element() as HTMLElement).innerText).toBe(
+      SEAL_HINT,
+    );
     await expect.poll(() => transformOf(face())).not.toBe(atRest);
   });
 

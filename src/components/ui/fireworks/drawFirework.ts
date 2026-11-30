@@ -12,17 +12,20 @@ const strokePart = (
   length: number,
 ) => {
   if (length <= 0) return;
+  const [{x: startX, y: startY}] = points;
   context.beginPath();
-  context.moveTo(points[0].x, points[0].y);
+  context.moveTo(startX, startY);
   for (let i = 1; i < points.length; i++) {
+    const {x: pointX, y: pointY} = points[i];
     if (lengths[i] <= length) {
-      context.lineTo(points[i].x, points[i].y);
+      context.lineTo(pointX, pointY);
       continue;
     }
+    const {x: previousX, y: previousY} = points[i - 1];
     const share = (length - lengths[i - 1]) / (lengths[i] - lengths[i - 1]);
     context.lineTo(
-      points[i - 1].x + (points[i].x - points[i - 1].x) * share,
-      points[i - 1].y + (points[i].y - points[i - 1].y) * share,
+      previousX + (pointX - previousX) * share,
+      previousY + (pointY - previousY) * share,
     );
     break;
   }

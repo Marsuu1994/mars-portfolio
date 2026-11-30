@@ -10,14 +10,10 @@ import {
   RAIL_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
-import {SEAL_GLYPH} from '../src/components/ui/theme-toggle/constants';
-import {Theme} from '../src/components/ui/theme/currentTheme';
 import {SECTIONS, type Section} from '../src/content/sections';
+import {isPhoneWidth} from './widths';
 
 export const V1_PATH = '/v1';
-
-/** Below this width the page is laid out for a phone (design language › Widths). */
-const SHEET_WIDTH = 900;
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
@@ -47,7 +43,7 @@ export const test = base.extend<{pageChecks: void}>({
 });
 
 export const isPhone = (page: Page) =>
-  (page.viewportSize()?.width ?? 0) < SHEET_WIDTH;
+  isPhoneWidth(page.viewportSize()?.width ?? 0);
 
 export const headerLinks = (page: Page) =>
   page.getByRole('navigation', {name: HEADER_NAV_LABEL}).getByRole('link');
@@ -62,9 +58,9 @@ export const railDot = (page: Page, section: Section) =>
 export const sectionTitle = (page: Page, section: Section) =>
   page.getByRole('heading', {level: 2, name: section.title, exact: true});
 
-/** The seal's visible character */
-export const sealGlyph = (page: Page, theme: Theme) =>
-  seal(page).getByText(SEAL_GLYPH[theme]);
+/** One of the seal's two characters, 墨 or 纸 */
+export const sealCharacter = (page: Page, character: string) =>
+  seal(page).getByText(character, {exact: true});
 
 /**
  * A tooltip's label box, found by its text. Radix puts the box beside a
@@ -91,6 +87,17 @@ export const sectionTop = async (page: Page, section: Section) =>
   (await sectionTitle(page, section).evaluate(
     title => title.closest('section')?.getBoundingClientRect().top,
   )) ?? Number.NaN;
+
+/** Whether each rail dot is filled red, top to bottom */
+export const dotsFilled = (page: Page) =>
+  page.evaluate(railName => {
+    const red = getComputedStyle(
+      document.querySelector('header button > span')!,
+    ).backgroundColor;
+    return Array.from(
+      document.querySelectorAll(`nav[aria-label="${railName}"] a > span`),
+    ).map(circle => getComputedStyle(circle).backgroundColor === red);
+  }, RAIL_LABEL);
 
 /** How far down the rail the red fill reaches, from 0 to 1 */
 export const fillShare = (page: Page) =>
