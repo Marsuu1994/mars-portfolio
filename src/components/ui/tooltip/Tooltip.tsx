@@ -2,6 +2,7 @@
 
 import * as RadixTooltip from '@radix-ui/react-tooltip';
 import type {ReactNode} from 'react';
+import {classNames} from '../classNames';
 
 export enum TooltipSide {
   Left = 'left',
@@ -57,7 +58,17 @@ export const Tooltip = ({
         <RadixTooltip.Content
           side={side}
           sideOffset={sideOffset}
-          className={`${SHIFT_BY_SIDE[side]} ${CASE_CLASS[letterCase]} z-30 animate-tooltip-in rounded-[2px] border border-hairline bg-sheet px-2 py-[3px] font-mono text-[11px] leading-[1.4] whitespace-nowrap text-ink select-none data-[state=closed]:animate-tooltip-out [@media(hover:none)]:hidden`}
+          className={classNames(
+            SHIFT_BY_SIDE[side],
+            CASE_CLASS[letterCase],
+            // A small label on the sheet's paper, edged with a hairline
+            'z-30 rounded-[2px] border border-hairline bg-sheet px-2 py-[3px]',
+            'font-mono text-[11px] leading-[1.4] whitespace-nowrap text-ink select-none',
+            // Fades in and out over 0.2 s
+            'animate-tooltip-in data-[state=closed]:animate-tooltip-out',
+            // Never on a screen that can't hover
+            '[@media(hover:none)]:hidden',
+          )}
         >
           {label}
         </RadixTooltip.Content>

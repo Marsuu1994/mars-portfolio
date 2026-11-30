@@ -46,7 +46,7 @@ design/                            # Design docs — index in design/README.md
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
 - `design/specs/<page>.md`: what the page shows and does
-- `design/design-language/README.md`: themes, type, visual rules, and the Principles
+- `design/design-language/README.md`: colour, type, visual rules, and the Principles
 - the task's GitHub issue: what is decided and what is still open (Workflow › Issues)
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
@@ -64,7 +64,8 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | a spec (`design/specs/`) | `design/specs/README.md` |
 | a mockup (`design/mockup/`) | `design/README.md` › Mockups |
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
-| themes, `globals.css`, visual patterns, how copy reads | `design/design-language/README.md` |
+| a theme, a colour, `globals.css` | `design/design-language/themes.md` |
+| visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 
 ### Issues
@@ -141,13 +142,14 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 ### Styling
 
 - Tailwind utility classes, no inline styles — `style` only carries dynamic values (a CSS variable, a computed width).
-- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`; the variables and what each is for are in `design/design-language/README.md`.
+- **A long class list reads by purpose**: it goes through `classNames` (`src/components/ui/classNames.ts`), one group of classes a line, each with a comment saying what it does. A value used in more than one place, or too long to read in a class name, becomes a theme token or an `@utility` in `globals.css` (`shadow-sheet`, `gutter-*`).
+- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`; the variables and what each is for are in `design/design-language/themes.md`.
 - **Interactive components use Radix Primitives**, styled with the site's variables; no hand-rolled dialog, menu, toggle or tooltip. Each primitive is a package of its own, added by the change that first uses it.
 - Icons, when the site needs them, come from one icon package chosen in a spike; brand marks and figures draw their own SVG.
 
 ### Themes
 
-- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/README.md` › Themes.
+- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/themes.md`.
 
 ### JSX & components
 

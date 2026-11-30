@@ -1,3 +1,4 @@
+import {classNames} from '@/components/ui/classNames';
 import type {Section} from '@/content/sections';
 import {
   Tooltip,
@@ -17,8 +18,7 @@ export enum DotLook {
 
 const DOT_LOOK_CLASS: Record<DotLook, string> = {
   [DotLook.Passed]: 'size-[7px] border-accent bg-accent',
-  [DotLook.Current]:
-    'size-[11px] border-accent bg-accent shadow-[0_0_0_4px_var(--desk),0_0_0_5px_var(--accent)]',
+  [DotLook.Current]: 'size-[11px] border-accent bg-accent shadow-current-dot',
   [DotLook.Ahead]: 'size-[7px] border-ink-muted bg-sheet',
 };
 
@@ -43,10 +43,19 @@ export const RailDot = ({section, index, look, position}: RailDotProps) => (
       aria-label={railDotLabel(section)}
       aria-current={look === DotLook.Current ? 'true' : undefined}
       style={{top: `${position * 100}%`}}
-      className={`${FOCUS_RING} absolute left-1/2 size-6 -translate-1/2`}
+      className={classNames(
+        FOCUS_RING,
+        'absolute left-1/2 size-6 -translate-1/2',
+      )}
     >
       <span
-        className={`${DOT_LOOK_CLASS[look]} absolute top-1/2 left-1/2 -translate-1/2 rounded-full border transition-all duration-250 ease-[ease]`}
+        className={classNames(
+          DOT_LOOK_CLASS[look],
+          // A circle in the middle of its 24px target
+          'absolute top-1/2 left-1/2 -translate-1/2 rounded-full border',
+          // Changes colour and size over 0.25 s
+          'transition-all duration-250 ease-[ease]',
+        )}
       />
     </a>
   </Tooltip>

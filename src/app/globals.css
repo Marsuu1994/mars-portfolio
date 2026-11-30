@@ -4,7 +4,7 @@
  * Two themes, one variable contract (AGENTS.md › Themes; `npm run check:themes`).
  * paper is the light page, ink the dark one; with no data-theme on <html> the
  * page follows the system. The values, their roles and their contrast are in
- * design/design-language/README.md › Themes.
+ * design/design-language/themes.md.
  */
 :root,
 [data-theme='paper'] {
@@ -90,7 +90,14 @@
     var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  /* The sheet's hairline edge and soft shadow on the desk */
+  --shadow-sheet: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow);
+  /* The current rail dot's red ring, a gap of desk inside it */
+  --shadow-current-dot: 0 0 0 4px var(--desk), 0 0 0 5px var(--accent);
 }
+
+/* `current:` styles the link or dot of the section the reader is on. */
+@custom-variant current (&[aria-current='true']);
 
 @theme {
   /* At 900px and up the sections sit on the sheet; below, the page is one paper. */
@@ -153,6 +160,21 @@
   @variant sheet {
     width: clamp(560px, 50vw, 860px);
   }
+}
+
+/*
+ * Room on either side, on the spacing scale (`gutter-6` is 24px), and never
+ * less than a phone's notch or rounded corner takes.
+ */
+@utility gutter-* {
+  padding-left: max(
+    calc(var(--spacing) * --value(integer)),
+    env(safe-area-inset-left, 0px)
+  );
+  padding-right: max(
+    calc(var(--spacing) * --value(integer)),
+    env(safe-area-inset-right, 0px)
+  );
 }
 
 /* The fine grain of both papers */

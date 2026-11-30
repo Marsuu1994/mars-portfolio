@@ -3,6 +3,7 @@ import {FIREWORKS_SHEET_PROPS} from '@/components/ui/fireworks/constants';
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {PageChrome} from '@/components/site/page-shell/PageChrome';
 import {SectionPlaceholder} from '@/components/site/sections/SectionPlaceholder';
+import {classNames} from '@/components/ui/classNames';
 import {SECTIONS} from '@/content/sections';
 import {PAGE_HEADING} from './constants';
 
@@ -16,7 +17,12 @@ export default function V1Page() {
       <PageChrome sections={SECTIONS}>
         <main
           {...FIREWORKS_SHEET_PROPS}
-          className="sheet-column paper-grain relative z-1 mx-auto bg-sheet max-sheet:bg-transparent max-sheet:bg-none sheet:shadow-[0_0_0_1px_var(--hairline),0_24px_70px_var(--sheet-shadow)]"
+          className={classNames(
+            // The sheet: centred, above the fireworks
+            'sheet-column relative z-1 mx-auto',
+            // Brighter grained paper with a shadow on desktop; on a phone the page is one paper
+            'paper-grain bg-sheet sheet:shadow-sheet max-sheet:bg-transparent max-sheet:bg-none',
+          )}
         >
           <h1 className="sr-only">{PAGE_HEADING}</h1>
           {SECTIONS.map(section => (

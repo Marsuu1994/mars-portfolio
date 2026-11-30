@@ -9,6 +9,7 @@ import {
   subscribeToSystemTheme,
   subscribeToTheme,
 } from '../theme/currentTheme';
+import {classNames} from '../classNames';
 import {Tooltip, TooltipCase, TooltipSide} from '../tooltip/Tooltip';
 import {REDUCED_MOTION_QUERY} from '../motion';
 import {
@@ -94,13 +95,28 @@ export const ThemeToggle = () => {
           pressed={theme === Theme.Ink}
           onPressedChange={switchTheme}
           aria-label={SEAL_LABEL[theme ?? Theme.Paper]}
-          className="group size-8 shrink-0 cursor-pointer rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className={classNames(
+            'group size-8 shrink-0 cursor-pointer rounded-[3px]',
+            'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent',
+          )}
         >
           {/* A new key on each press restarts the stamp. */}
           <span
             key={stampCount}
             style={SEAL_FILTER_STYLE}
-            className={`${sealFont.className} ${stampCount > 0 ? 'animate-stamp' : ''} grid size-full place-items-center rounded-[3px] bg-accent text-[17px] leading-none font-black text-on-accent opacity-92 transition-transform duration-250 ease-[ease] [filter:var(--seal-filter)] [transform:rotate(-4deg)] group-hover:opacity-100 group-hover:[transform:rotate(-1deg)_scale(1.06)] group-focus-visible:[filter:none] group-active:[transform:rotate(-1deg)_scale(0.94)]`}
+            className={classNames(
+              sealFont.className,
+              stampCount > 0 ? 'animate-stamp' : '',
+              // A red square with its character in the middle
+              'grid size-full place-items-center rounded-[3px] bg-accent opacity-92',
+              'text-[17px] leading-none font-black text-on-accent',
+              // Stamped: rough-edged and turned a little (no rough edge while focused)
+              '[filter:var(--seal-filter)] [transform:rotate(-4deg)] group-focus-visible:[filter:none]',
+              // Pointed at, it straightens and grows a little over 0.25 s; pressed, it shrinks
+              'transition-transform duration-250 ease-[ease]',
+              'group-hover:opacity-100 group-hover:[transform:rotate(-1deg)_scale(1.06)]',
+              'group-active:[transform:rotate(-1deg)_scale(0.94)]',
+            )}
           >
             <span className="ink:hidden">{SEAL_GLYPH[Theme.Paper]}</span>
             <span className="hidden ink:inline">{SEAL_GLYPH[Theme.Ink]}</span>
