@@ -3,75 +3,208 @@
 /*
  * Two themes, one variable contract (AGENTS.md › Themes; `npm run check:themes`).
  * paper is the light page, ink the dark one; with no data-theme on <html> the
- * page follows the system. The values and their contrast are in
+ * page follows the system. The values, their roles and their contrast are in
  * design/design-language/README.md › Themes.
  */
 :root,
 [data-theme='paper'] {
-  /* paper */
-  --paper: #f5f4ef;
-  --paper-2: #eceae3;
-  /* ink, in five tones: 焦 浓 重 淡 清 */
-  --ink: #1b1f26;
-  --ink-strong: #42454a;
-  --ink-mid: #606266;
-  --ink-light: #a8a8a6;
-  --ink-faint: #d7d6d2;
-  /* tints and the seal */
+  /* the two papers: the desk at the sides, the sheet in the middle */
+  --desk: #ece8df;
+  --sheet: #fbfaf6;
+  --desk-veil: rgba(236, 232, 223, 0.74);
+  --sheet-shadow: rgba(40, 34, 26, 0.08);
+  /* the ink */
+  --ink: #1b1a18;
+  --ink-muted: #6b665e;
+  --hairline: rgba(27, 26, 24, 0.12);
+  /* the red, and what is written on it */
+  --accent: #b3262a;
+  --on-accent: #fbf8f2;
+  /* two tints, for touches in later figures */
   --indigo: #3d5a6c;
   --umber: #8a5a3c;
-  --seal: #b8322a;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --paper: #13161b;
-    --paper-2: #1b1f26;
-    --ink: #e9e6de;
-    --ink-strong: #c3c0ba;
-    --ink-mid: #a09f9b;
-    --ink-light: #606161;
-    --ink-faint: #313336;
+    --desk: #1a1917;
+    --sheet: #232220;
+    --desk-veil: rgba(26, 25, 23, 0.74);
+    --sheet-shadow: rgba(0, 0, 0, 0.3);
+    --ink: #ebe9e4;
+    --ink-muted: #9b968e;
+    --hairline: rgba(235, 233, 228, 0.12);
+    --accent: #d8443f;
+    --on-accent: #160f0e;
     --indigo: #9dbccd;
     --umber: #d1a283;
-    --seal: #e8695a;
     color-scheme: dark;
   }
 }
 
 [data-theme='ink'] {
-  --paper: #13161b;
-  --paper-2: #1b1f26;
-  --ink: #e9e6de;
-  --ink-strong: #c3c0ba;
-  --ink-mid: #a09f9b;
-  --ink-light: #606161;
-  --ink-faint: #313336;
+  --desk: #1a1917;
+  --sheet: #232220;
+  --desk-veil: rgba(26, 25, 23, 0.74);
+  --sheet-shadow: rgba(0, 0, 0, 0.3);
+  --ink: #ebe9e4;
+  --ink-muted: #9b968e;
+  --hairline: rgba(235, 233, 228, 0.12);
+  --accent: #d8443f;
+  --on-accent: #160f0e;
   --indigo: #9dbccd;
   --umber: #d1a283;
-  --seal: #e8695a;
   color-scheme: dark;
 }
 
+/*
+ * `ink:` styles an element while the page shows the ink theme: picked with the
+ * seal, or followed from a dark system before any pick. It lets the first
+ * paint show the right theme without a script.
+ */
+@custom-variant ink {
+  &:where([data-theme='ink'], [data-theme='ink'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-desk-veil: var(--desk-veil);
+  --color-sheet-shadow: var(--sheet-shadow);
   --color-ink: var(--ink);
-  --color-ink-strong: var(--ink-strong);
-  --color-ink-mid: var(--ink-mid);
-  --color-ink-light: var(--ink-light);
-  --color-ink-faint: var(--ink-faint);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-indigo: var(--indigo);
   --color-umber: var(--umber);
-  --color-seal: var(--seal);
   --font-sans:
     var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
 }
 
+@theme {
+  /* At 900px and up the sections sit on the sheet; below, the page is one paper. */
+  --breakpoint-sheet: 56.25rem;
+  /* Below 560px the header and the rail go compact. Used only as `max-phone:`. */
+  --breakpoint-phone: 35rem;
+
+  /* The seal's stamp when it is pressed */
+  --animate-stamp: stamp 0.42s ease;
+  /* A tooltip fades in and out, sliding 4px from the side it opens on */
+  --animate-tooltip-in: tooltip-in 0.2s ease;
+  --animate-tooltip-out: tooltip-out 0.2s ease forwards;
+
+  @keyframes stamp {
+    0% {
+      transform: rotate(-4deg) scale(1);
+    }
+    35% {
+      transform: rotate(-2deg) scale(0.82);
+    }
+    70% {
+      transform: rotate(-5deg) scale(1.08);
+    }
+    100% {
+      transform: rotate(-4deg) scale(1);
+    }
+  }
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+      transform: translate(
+        var(--tooltip-shift-x, 0),
+        var(--tooltip-shift-y, 0)
+      );
+    }
+  }
+  @keyframes tooltip-out {
+    to {
+      opacity: 0;
+      transform: translate(
+        var(--tooltip-shift-x, 0),
+        var(--tooltip-shift-y, 0)
+      );
+    }
+  }
+}
+
+/*
+ * The paper's texture, the same in both themes: a fine grain on both papers,
+ * and long fibres on the desk.
+ */
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* The sheet's width on desktop; the full width below it. */
+@utility sheet-column {
+  width: 100%;
+  @variant sheet {
+    width: clamp(560px, 50vw, 860px);
+  }
+}
+
+/* The fine grain of both papers */
+@utility paper-grain {
+  background-image: var(--paper-grain);
+}
+
+/*
+ * The desk: the grain and long fibres of the paper at the sides. On a phone
+ * the whole page is the sheet's colour, with the same texture.
+ */
 body {
-  background: var(--paper);
+  background-color: var(--desk);
+  background-image: var(--paper-grain), var(--paper-fibers);
   color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (width < 56.25rem) {
+  body {
+    background-color: var(--sheet);
+  }
+}
+
+/* In-page links scroll smoothly, unless the system asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * A theme picked with the seal fades every colour on the page together. The
+ * seal adds the class only when the system allows motion, and takes it off
+ * once the fade is done (src/components/ui/theme-toggle/constants.ts).
+ */
+:root.theme-fading *,
+:root.theme-fading *::before,
+:root.theme-fading *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
+
+/* Reduced motion: nothing fades, slides or stamps; changes happen at once. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

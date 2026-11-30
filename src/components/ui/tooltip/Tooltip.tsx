@@ -1,0 +1,49 @@
+'use client';
+
+import * as RadixTooltip from '@radix-ui/react-tooltip';
+import type {ReactNode} from 'react';
+
+export enum TooltipSide {
+  Left = 'left',
+  Bottom = 'bottom',
+}
+
+interface TooltipProps {
+  /** The short label the tooltip shows */
+  label: string;
+  /** The side of the trigger the tooltip opens on */
+  side: TooltipSide;
+  /** The gap between the trigger and the tooltip, in pixels */
+  sideOffset: number;
+  /** The element the tooltip names: a link or a button that takes a ref */
+  children: ReactNode;
+}
+
+/** Slide in from the side the tooltip opens on (globals.css › tooltip-in). */
+const SHIFT_BY_SIDE: Record<TooltipSide, string> = {
+  [TooltipSide.Left]: '[--tooltip-shift-x:4px]',
+  [TooltipSide.Bottom]: '[--tooltip-shift-y:-4px]',
+};
+
+/**
+ * A small label that shows while a pointer rests on its trigger or the
+ * trigger has keyboard focus, at once (Radix Tooltip). A device that can't
+ * hover, such as a phone, never shows it.
+ * Each tooltip brings its own provider, since Radix's throws without one.
+ */
+export const Tooltip = ({label, side, sideOffset, children}: TooltipProps) => (
+  <RadixTooltip.Provider delayDuration={0} skipDelayDuration={0}>
+    <RadixTooltip.Root>
+      <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
+      <RadixTooltip.Portal>
+        <RadixTooltip.Content
+          side={side}
+          sideOffset={sideOffset}
+          className={`${SHIFT_BY_SIDE[side]} z-30 animate-tooltip-in rounded-[2px] border border-hairline bg-sheet px-2 py-[3px] font-mono text-[11px] leading-[1.4] tracking-[0.06em] whitespace-nowrap text-ink uppercase select-none data-[state=closed]:animate-tooltip-out [@media(hover:none)]:hidden`}
+        >
+          {label}
+        </RadixTooltip.Content>
+      </RadixTooltip.Portal>
+    </RadixTooltip.Root>
+  </RadixTooltip.Provider>
+);
