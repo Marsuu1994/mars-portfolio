@@ -12,7 +12,7 @@ What the `write-spec` skill and the `write-spec-reviewer` agent both read: the s
 ## The inputs
 
 - **The page's spec**, `design/specs/<page>.md`, and `npm run check:spec -- --list <page>`, which prints each item with where it stands and the tests holding it.
-- **The decided mockup**, `design/mockup/mockup-<area>.html`: its drawing, its notes and its spec outline (`design/README.md` › Mockups). Strip the tags with a short script rather than reading the whole HTML. Its script shows what a click does, but behaviour only the script carries decides nothing (`design/specs/README.md` › Writing items from a design).
+- **The decided mockup**, `design/mockup/mockup-<area>.html`: its drawing, notes and spec outline. Strip the HTML tags with a short script instead of reading the whole file. Only the notes and the outline count, not the code (`design/README.md` › Mockups).
 - **The design PR's review log**, `reviews/pr-<NNN>.md`, and the design's issue and the `feature-spec` issue: what the owner decided in words that the drawing doesn't show.
 - **The owner's answers in the session** that the review log doesn't hold yet, and **the questions still open for the owner**.
 - **The change**: `git diff <base> -- design/specs/<page>.md`, where the base is usually `main`.
