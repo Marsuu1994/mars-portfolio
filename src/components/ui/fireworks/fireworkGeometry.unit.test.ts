@@ -131,9 +131,10 @@ describe('fireworkGeometry', () => {
         FIREWORK_SIZE[Width.Phone],
         random,
       )) {
+        const {x, y} = point;
         expect(inside(point, title)).toBe(false);
-        expect(point.y).toBeGreaterThan(50);
-        expect(point.x).toBeLessThan(PHONE.viewportWidth - 32);
+        expect(y).toBeGreaterThan(50);
+        expect(x).toBeLessThan(PHONE.viewportWidth - 32);
       }
     }
   });
