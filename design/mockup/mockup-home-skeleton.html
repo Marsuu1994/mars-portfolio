@@ -51,24 +51,27 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 var(--font); display: flex; flex-direction: column; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 var(--font); }
+/* The tabs float at the bottom. Each tab is a whole page of its own: switching swaps the page, nothing is laid over it. */
 .review-bar {
-  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
-  padding-top: calc(8px + env(safe-area-inset-top, 0px));
-  border-bottom: 1px solid var(--hair); background: var(--panel);
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
 }
-.tabs, .widths { display: flex; gap: 6px; }
-.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.tabs, .widths { display: flex; gap: 4px; }
+.widths { padding-left: 10px; border-left: 1px solid var(--hair); }
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
 .review-bar button[aria-selected="true"], .review-bar button[aria-pressed="true"] { color: var(--panel); background: var(--ink); border-color: var(--ink); }
 .review-bar button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.pane { flex: 1; min-height: 0; }
-.pane[hidden] { display: none; }
+.pane { position: fixed; inset: 0; }
+.pane[hidden] { display: none !important; }
 #pane-design { display: flex; justify-content: center; background: var(--bg); }
 #pane-design iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
 #pane-design.phone iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
 .doc { overflow-y: auto; }
-.doc-inner { max-width: 760px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
 .doc h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .doc ol, .doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .doc p { margin: 0; color: var(--muted); }
@@ -77,6 +80,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 .outline li .zh { color: var(--muted); }
 .outline ul { grid-column: 1 / -1; margin: 2px 0 0; padding-left: 16px !important; list-style: none; display: grid; gap: 4px; }
 .outline .ask { color: var(--red); }
+.widths[hidden] { display: none; }
 @media (max-width: 700px) {
   .widths { display: none; }
   #pane-design.phone iframe { width: 100%; border: 0; }
@@ -891,7 +895,7 @@ main {
         other.setAttribute('aria-selected', String(on));
         document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
       });
-      widths.style.visibility = tab.id === 'tab-design' ? '' : 'hidden';
+      widths.hidden = tab.id !== 'tab-design';
     });
   });
 

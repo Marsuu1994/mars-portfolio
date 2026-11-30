@@ -18,7 +18,7 @@ The site's design: what it looks like, why, and what is still open. The code liv
 
 > Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups; the link and freshness rules from `mars-workbench`@`368bed5`.
 
-A file in `mockup/` is a design that isn't built yet: a full, self-contained HTML document, with a doctype and a viewport tag so it shows at phone width on a phone, inline styles and no shared stylesheets. It has tabs: the design itself, its notes, and its spec outline (below).
+A file in `mockup/` is a design that isn't built yet: a full, self-contained HTML document, with a doctype and a viewport tag so it shows at phone width on a phone, inline styles and no shared stylesheets. It has three tabs, floating at the bottom of the screen: the design itself, its notes, and its spec outline (below). Each tab is a whole page; switching swaps the page.
 
 - Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes; link it from its spike and its issue.
 - Link it in its PR's description, rendered through raw.githack (the repository is public, no sign-in): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
