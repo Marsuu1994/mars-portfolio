@@ -36,6 +36,7 @@ design/                            # Design docs — index in design/README.md
 ├── specs/                         # One spec per page, spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
+├── mockup-viewer/                 # Publishes the mockups as one claude.ai artifact, for the owner's phone
 └── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
 ```
 

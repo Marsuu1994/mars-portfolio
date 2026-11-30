@@ -12,6 +12,7 @@ The site's design: what it looks like, why, and what is still open. The code liv
 | [specs/](./specs/README.md) | One spec per page, in spec v2; how a spec is written is its README. |
 | [spike/](./spike/README.md) | Point-in-time proposals for open questions; lifecycle and shape in its README. Implemented spikes move to [spike/archived/](./spike/archived/). |
 | [mockup/](./mockup/) | Self-contained HTML mockups of designs **not yet built** (see Mockups below). |
+| [mockup-viewer/](./mockup-viewer/) | The page and build script that publish the mockups as one claude.ai artifact, for the owner's phone (Mockups › Viewing on a phone). |
 | [brainstorm/](./brainstorm/README.md) | The application brainstorm — not part of the site (see the note above). |
 
 ## Mockups
@@ -31,6 +32,14 @@ A file in `mockup/` is a design that isn't built yet: a full, self-contained HTM
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
 - New UI goes design → spec → implementation (AGENTS.md › UI Workflow), walked by the `ui-design`, `write-spec` and `implement-spec` skills.
 - Once a design is fully built, its mockup is deleted: the site's pages are its source of truth from then on.
+
+### Viewing on a phone
+
+The owner reviews mockups on a phone in the Claude app, through one private claude.ai artifact, the [Mockup Viewer](https://claude.ai/artifact/HgycQErgzqdpivfbdtsTiG). It lists every mockup on `main` and every mockup an open pull request changes, each with its branch and PR, and opens one full screen. On a computer the owner reads the mockups on GitHub or raw.githack instead. The mockup in the repository is always the one worked on; the artifact is only a window onto it.
+
+- After every round that changes a mockup, the session that pushed it rebuilds the viewer and republishes it to the same link, then gives the owner that link.
+- Rebuild with `design/mockup-viewer/build.sh <out-dir>`. It copies the viewer page, the mockups and a `mockups.json` manifest into `<out-dir>`, and writes `files.json`, the published path of each file and its source.
+- Republish with the Artifact tool: `file_path` is `<out-dir>/index.html`, `root` is `<out-dir>`, `files` is `files.json`, and `url` is the viewer's link when the session didn't publish it itself. A path that was published before and is gone from `files.json` is set to `null`, so a removed mockup leaves the list.
 
 ## App README
 
