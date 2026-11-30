@@ -98,6 +98,7 @@
   - reduced motion: on desktop it still tilts, without the animation.
 - *(pending)* **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
   - Reduced motion: the theme switches at once.
+  - A change of the system's setting (ST-2) switches the page at once, without the fade.
 - *(pending)* **MO-6** A dot's name (RL-5) fades in over about 0.2 seconds.
   - Reduced motion: it shows at once.
 - *(pending)* **MO-7** A header link darkens (HD-4) over about 0.2 seconds.
