@@ -31,7 +31,7 @@ Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says:
 - Real data, not one tidy case. Show the combinations the owner will actually meet.
 - For an interaction, make After clickable, so the owner can try it.
 - A design with several parts: one module per tab, then one final tab that puts them together.
-- Its notes and its spec outline, kept in step with the drawing every round.
+- Its decisions, notes and spec outline, kept in step with the drawing every round: each round adds its choices and trade-offs to the top of the decisions tab.
 
 Before pushing, check it renders: every screen, every theme, no console errors.
 
