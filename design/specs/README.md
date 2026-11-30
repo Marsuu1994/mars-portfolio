@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities. The examples below (the board, its server) are the product's; the rules hold the same here.
 
-One spec per page. A spec says what the page shows and what a reader can do on it, item by item, so a test can hold each item.
+One spec per page. A spec says what the page shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
 This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule); how a test holds an item is `test/README.md`'s.
 
@@ -39,7 +39,7 @@ Sections, in order:
 
 ### Writing items from a design
 
-A design's items come from its decided mockup (what counts as decided: `design/README.md` › Mockups) and from what the owner decided in words on its PR.
+A design's items come from its decided mockup, that is its drawing, its notes and its spec outline (`design/README.md` › Mockups), and from what the owner decided in words on its PR. Behaviour only the mockup's code carries decides nothing: it is a question for the owner (Only what was decided).
 
 - **Covers the design**: everything the decided mockup shows is in the spec, in the section it belongs to (Spec v2 above):
   - each state: States;
@@ -47,19 +47,20 @@ A design's items come from its decided mockup (what counts as decided: `design/R
   - each thing the reader can do: Actions;
   - each limit: Rules;
   - a new daily path or a new state the user reaches: Journeys (Spec v2 › Journeys).
-- **Decidable, at the reader's level**: an item states what a reader of the page can see and tell apart: what shows, in what order, how many where a reader would count them, what is absent. Given the page, anyone can say whether it does it, and two tests of it assert the same thing. A number the reader can't see on the page, such as a threshold, a timing or a tuning value, stays out of the item and lives in the component's constants, the way a motion's duration does (What a spec doesn't say).
+- **Decidable, at the reader's level**: an item states what a reader of the page can see and tell apart: what shows, in what order, how many where a reader would count them, what is absent. Given the page, anyone can say whether it does it, and two tests of it assert the same thing. A number the reader perceives goes in, such as how long a firework lasts or how many are on screen at once. A number they can't perceive, such as a threshold or a tuning value, stays out of the item and lives in the component's constants (What a spec doesn't say).
   - Bad: "A group shows a pile." Good: "A group with tasks behind its next one shows one thin sheet for each of them, at most three, and **+N more**, N being how many are behind; the last task of a group shows neither." (`mars-workbench`'s board)
   - Bad: "The current section is the last one whose start has passed a line 45% of the way down the window." Good: "A section becomes the current one when it reaches the upper half of the window; at the bottom of the page, the last section is current."
 - **Each layout**: when desktop and mobile differ, the item gives each one a bullet saying what it does.
 - **No accessibility yet**: until the owner sets the site's accessibility rules (Marsuu1994/mars-workbench#141), a spec says nothing about screen readers, accessible names, roles or landmarks.
 - **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the fireworks) and states:
   - what sets it off, and which element it plays on;
+  - how long it lasts, in seconds, where a reader notices it (a firework's life);
   - that once it has ended the layout is the same as at rest;
   - that nothing plays when the system asks for reduced motion.
 
-  Its duration, its curve and how far it moves are the design language's, not the item's (What a spec doesn't say).
+  Its curve and how far it moves are the design language's, not the item's (What a spec doesn't say).
 - **Both sides of a limit**: when the UI stops the user from changing data in some way (a Done card can't be moved back), the server refuses it too, and that refusal is an item of its own in Rules (R4 on the board, R1 on the server): a data rule lives where every write path passes (AGENTS.md › Layers). Only the owner makes an exception, never the agent; its item says the server doesn't hold the limit and which writes stay free of it. The exceptions so far: Board R6, where only the board limits pulling to a group's next task; the server doesn't check the order, so a write path outside the board, such as a future Claude tool over MCP, wouldn't be held to it.
-- **Only what was decided**: what neither the decided mockup nor the owner's words decide is a question for the owner, not an item. The mockup's options that weren't picked, its research and its ideas for the spec decide nothing, and its Before is only today's state. An item that needs the owner's answer waits for it.
+- **Only what was decided**: what neither the decided mockup nor the owner's words decide is a question for the owner, not an item. The mockup's options that weren't picked, its research, and behaviour only its code carries decide nothing, and its Before is only today's state. An item that needs the owner's answer waits for it.
 - **Ordinary use first**: the items cover what a reader does in ordinary use. A case that only rare use reaches gets no item, no code and no test on the session's own judgment, however easy it is to state: the session raises it to the owner with a recommendation, and the owner decides whether it is addressed at all. Only when the owner has handed the open questions to the session does the session decide, and it then lists each such decision in the PR's description for the owner to look over. Once the owner has decided that a case isn't addressed, the item it belongs to says so in a sentence that opens with `Left open on purpose`, so that no later session or reviewer raises it again. Bad: an item saying what a press on another card does during the 0.7 s in which a completed card flies into its ring, written because a reviewer asked for it (the product's PR #132). Good: the question in the report to the owner, with what the session would do and why; then, once the owner said the case isn't worth addressing, the item naming it as left open on purpose.
 - **Only what the design changes**: built items the design doesn't touch stay as they are. A built item that is simply wrong is a fix of its own, not part of the design's change.
 
@@ -67,7 +68,7 @@ A design's items come from its decided mockup (what counts as decided: `design/R
 
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
 - **Copy, pixels, colours, positions** — the mockup before the design is built, the page after.
-- **How a motion looks** — its duration, its curve and what moves by how much: `design/design-language/README.md` › Motion and the component's constants.
+- **How a motion looks** — its curve and what moves by how much: `design/design-language/README.md` › Motion and the component's constants.
 - **Anything a reader can't see on the page** — elements and their attributes, the names given to them, how a value is computed, thresholds and tuning values: the code and the component's constants. A spec states the page's behaviour at the level a reader with no coding background can follow.
 - **Site-wide conventions** — the widths a page is built and tested at, the themes, the rules for motion: `design/design-language/README.md`. A spec applies them without restating them.
 - **Decisions and their reasons** — the spike.

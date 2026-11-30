@@ -21,14 +21,14 @@ The main session sends the spec's path, the mockup's path and its decided tab, t
 
 Hold each item the diff adds or marks against every rule in the standard. Two of them you check from the mockup's side, not the item's:
 
-- **Coverage**: list what the decided tab shows, sorted as Writing items from a design › Covers the design sorts it. A line that no item, case inside one, Actions row or rule covers, and that isn't among the brief's open questions, goes under Missing.
-- **Fidelity**: an item says what the mockup shows, with the same numbers, caps, orders and widths. An item that contradicts the mockup or its script fails.
+- **Coverage**: list what the decided mockup's spec outline and notes name. A line that no item, case inside one, Actions row or rule covers, and that isn't among the brief's open questions, goes under Missing. Never list something only the mockup's code does.
+- **Fidelity**: an item says what the drawing, the notes, the outline or the owner's words decided. An item that contradicts them fails, and so does one that only the mockup's code supports: it is a question for the owner.
 
 For Decidable:
 
 1. Pick one case the mockup shows, with its data.
 2. Say what the screen shows in that case, from the item's words alone.
-3. If the words allow two answers, the item fails. Give the reading the mockup's script supports.
+3. If the words allow two answers, the item fails. Give the reading the notes, the outline or the owner's words support; when none does, it is a question for the owner.
 
 ## The report
 
