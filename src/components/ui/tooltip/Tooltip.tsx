@@ -42,6 +42,8 @@ const CASE_CLASS: Record<TooltipCase, string> = {
  * A small label that shows while a pointer rests on its trigger or the
  * trigger has keyboard focus, at once (Radix Tooltip). A device that can't
  * hover, such as a phone, never shows it.
+ * It goes as soon as the pointer leaves the trigger, as a label drawn on
+ * hover does, rather than staying open while the pointer heads for it.
  * Each tooltip brings its own provider, since Radix's throws without one.
  */
 export const Tooltip = ({
@@ -51,7 +53,11 @@ export const Tooltip = ({
   letterCase,
   children,
 }: TooltipProps) => (
-  <RadixTooltip.Provider delayDuration={0} skipDelayDuration={0}>
+  <RadixTooltip.Provider
+    delayDuration={0}
+    skipDelayDuration={0}
+    disableHoverableContent
+  >
     <RadixTooltip.Root>
       <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
       <RadixTooltip.Portal>

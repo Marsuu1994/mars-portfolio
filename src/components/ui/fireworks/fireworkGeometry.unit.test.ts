@@ -45,16 +45,28 @@ const PHONE = {
   sheetRight: 390,
 };
 
-/** Every point of a firework's drawing, sparks at their furthest included */
+/**
+ * Every point of a firework's drawing, sparks at their furthest included,
+ * and the trail it rises along from below.
+ */
 const drawnPoints = (spot: Point, size: number, random: Random) => {
-  const {strokes, echoes, sparks} = createFirework(spot, size, 0, random);
+  const {strokes, echoes, sparks, riseDistance, riseDrift} = createFirework(
+    spot,
+    size,
+    0,
+    random,
+  );
   const {x, y} = spot;
   const lines = [...strokes, ...echoes].flatMap(({points}) => points);
   const sparkEnds = sparks.map(({angle, reach}) => ({
     x: x + Math.cos(angle) * size * reach,
     y: y + Math.sin(angle) * size * reach,
   }));
-  return [...lines, ...sparkEnds];
+  const riseTrail = Array.from({length: 11}, (_, step) => ({
+    x: x + (riseDrift * step) / 10,
+    y: y + (riseDistance * step) / 10,
+  }));
+  return [...lines, ...sparkEnds, ...riseTrail];
 };
 
 const inside = ({x, y}: Point, {left, top, right, bottom}: Area) =>
@@ -109,7 +121,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-2 on a phone, fireworks go off anywhere but a section title, the header or the rail', () => {
+  it('FW-2 on a phone, fireworks go off anywhere but a section title, the header or the rail, their rising trail included', () => {
     const random = seededRandom(2);
     const title = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);

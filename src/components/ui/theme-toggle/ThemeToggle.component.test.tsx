@@ -15,8 +15,22 @@ import {Theme} from '../theme/currentTheme';
 import {ThemeToggle} from './ThemeToggle';
 
 const seal = () => page.getByRole('button');
+/** The seal with room around it, so moving the pointer away leaves it */
+const renderSeal = () =>
+  render(
+    <div className="p-40">
+      <ThemeToggle />
+    </div>,
+  );
 const face = () => seal().element().firstElementChild as HTMLElement;
 const transformOf = (element: Element) => getComputedStyle(element).transform;
+
+/** How much the seal's face is scaled, and turned in degrees, as drawn now */
+const sealPose = () => {
+  const [a, b] = new DOMMatrix(transformOf(face())).toFloat64Array();
+  return {scale: Math.hypot(a, b), turn: (Math.atan2(b, a) * 180) / Math.PI};
+};
+const hintShown = () => tooltip(SEAL_HINT).elements().some(isShown);
 
 /** What the seal says in each theme, as the spec writes it (TH-1) */
 const SEAL_GLYPH: Record<Theme, string> = {
@@ -46,7 +60,7 @@ describe('ThemeToggle', () => {
   it('ST-1 TH-1 the page opens in the system theme, and the seal shows 墨 in paper and 纸 in ink', async () => {
     for (const theme of [Theme.Paper, Theme.Ink]) {
       await commands.emulateMedia({colorScheme: SCHEME[theme]});
-      const {unmount} = await render(<ThemeToggle />);
+      const {unmount} = await renderSeal();
       // The character is right before any effect runs
       expect(isShown(seal().getByText(SEAL_GLYPH[theme]).element())).toBe(true);
       await expectTheme(theme);
@@ -55,7 +69,7 @@ describe('ThemeToggle', () => {
   });
 
   it('ST-2 until the seal is pressed, the page follows a change of the system setting', async () => {
-    await render(<ThemeToggle />);
+    await renderSeal();
     await expectTheme(Theme.Paper);
     await commands.emulateMedia({colorScheme: 'dark'});
     await expectTheme(Theme.Ink);
@@ -64,7 +78,7 @@ describe('ThemeToggle', () => {
   });
 
   it('ST-3 TH-2 pressing the seal switches the page to the other theme, which stays when the system setting changes', async () => {
-    await render(<ThemeToggle />);
+    await renderSeal();
     await userEvent.click(seal());
     await expectTheme(Theme.Ink);
     for (const scheme of ['dark', 'light'] as const) {
@@ -76,27 +90,61 @@ describe('ThemeToggle', () => {
     await expectTheme(Theme.Paper);
   });
 
-  it('TH-3 A6 MO-4 pointing at the seal shows its hint and tilts it over a moment on desktop; a phone shows neither', async () => {
-    await render(<ThemeToggle />);
-    const atRest = transformOf(face());
+  it('TH-3 A6 MO-4 pointing at the seal shows its hint at once, and turns and grows the seal a little over about 0.25 s, on desktop; a phone shows neither', async () => {
+    await renderSeal();
+    const atRest = sealPose();
     await userEvent.hover(seal());
     if (isPhone()) {
       await nextFrames(10);
-      expect(transformOf(face())).toBe(atRest);
-      expect(page.getByText(SEAL_HINT).elements().some(isShown)).toBe(false);
+      expect(sealPose()).toEqual(atRest);
+      expect(hintShown()).toBe(false);
       return;
     }
-    await expectMotion(face, {name: 'transform', duration: 250});
-    await expect.element(tooltip(SEAL_HINT)).toBeVisible();
+    // At once: no delay before the hint starts to show
+    await nextFrames(3);
+    expect(hintShown()).toBe(true);
     // It reads as written, not in capitals
     expect((tooltip(SEAL_HINT).element() as HTMLElement).innerText).toBe(
       SEAL_HINT,
     );
-    await expect.poll(() => transformOf(face())).not.toBe(atRest);
+    await expectMotion(face, {name: 'transform', duration: 250});
+    await expect
+      .poll(() => sealPose().scale)
+      .toBeGreaterThan(atRest.scale + 0.03);
+    expect(Math.abs(sealPose().turn - atRest.turn)).toBeGreaterThan(1);
+  });
+
+  it("TH-3 the seal's hint shows when the seal has keyboard focus, on desktop; never on a phone", async () => {
+    await renderSeal();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(seal().element());
+    await nextFrames(3);
+    expect(hintShown()).toBe(!isPhone());
+  });
+
+  it('MO-4 while pressed, the seal shrinks a little', async () => {
+    await renderSeal();
+    const atRest = sealPose();
+    await commands.holdPointer('button');
+    await expect.poll(() => sealPose().scale).toBeLessThan(atRest.scale - 0.03);
+    await commands.releasePointer();
+  });
+
+  it("MO-6 the seal's hint fades in over about 0.2 s, and out the same way, on desktop", async () => {
+    if (isPhone()) return;
+    await renderSeal();
+    await userEvent.hover(seal());
+    await expectMotion(() => tooltip(SEAL_HINT).element(), {
+      name: 'tooltip-in',
+      duration: 200,
+    });
+    const hint = tooltip(SEAL_HINT).element();
+    await userEvent.unhover(seal());
+    await expectMotion(() => hint, {name: 'tooltip-out', duration: 200});
   });
 
   it('MO-3 A4 pressing the seal plays a stamp of about 0.4 s, then the seal is back as it was', async () => {
-    await render(<ThemeToggle />);
+    await renderSeal();
     const atRest = transformOf(face());
     await userEvent.click(seal());
     await expectMotion(face, {name: 'stamp', duration: 420});
@@ -105,14 +153,21 @@ describe('ThemeToggle', () => {
     expect(transformOf(face())).toBe(atRest);
   });
 
-  it('MO-3 MO-4 under reduced motion the seal plays no stamp, and on desktop still tilts when pointed at, without the animation', async () => {
+  it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and on desktop it still turns and grows when pointed at, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
-    await render(<ThemeToggle />);
-    const atRest = transformOf(face());
+    await renderSeal();
+    const atRest = sealPose();
     await userEvent.hover(seal());
     await nextFrames();
     expect(motionsOn(face())).toEqual([]);
-    expect(transformOf(face()) !== atRest).toBe(!isPhone());
+    expect(sealPose().scale > atRest.scale + 0.03).toBe(!isPhone());
+    expect(hintShown()).toBe(!isPhone());
+    if (!isPhone()) {
+      expect(motionsOn(tooltip(SEAL_HINT).element())).toEqual([]);
+      await userEvent.unhover(seal());
+      await nextFrames();
+      expect(hintShown()).toBe(false);
+    }
     await userEvent.click(seal());
     await nextFrames();
     expect(motionsOn(face())).toEqual([]);
