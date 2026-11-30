@@ -6,10 +6,9 @@ import {
   FIREWORK_SIZE,
   FIREWORKS_AVOID_SELECTOR,
   FIREWORKS_SHEET_SELECTOR,
-  MAX_ON_SCREEN,
   MAX_PIXEL_RATIO,
-  REDUCED_MOTION_QUERY,
 } from './constants';
+import {REDUCED_MOTION_QUERY} from '../motion';
 import {drawFirework} from './drawFirework';
 import {
   type Firework,
@@ -19,8 +18,10 @@ import {
   fireworkColour,
   isOnScreen,
   launchZones,
+  mostOnScreen,
   planLaunches,
   stillFireworkCount,
+  widthOf,
 } from './fireworkGeometry';
 
 /**
@@ -45,7 +46,7 @@ export const startFireworks = (
   let lastLaunch = 0;
   let frame = 0;
 
-  const widthKey = () => (desktop.matches ? 'desktop' : 'phone');
+  const widthKey = () => widthOf(desktop.matches);
 
   const launch = (born: number, wholePage: boolean) => {
     const sheet = document
@@ -97,26 +98,26 @@ export const startFireworks = (
     context.lineJoin = 'round';
     const opacity = FIREWORK_OPACITY[widthKey()];
     for (const firework of live) {
+      const {y, born} = firework;
       const offScreen =
-        firework.y + DRAW_MARGIN < scrollY ||
-        firework.y - DRAW_MARGIN > scrollY + height;
+        y + DRAW_MARGIN < scrollY || y - DRAW_MARGIN > scrollY + height;
       if (offScreen) continue;
       const colour = colourOf(firework);
       context.strokeStyle = colour;
       context.fillStyle = colour;
-      drawFirework(context, firework, now - firework.born, opacity, still);
+      drawFirework(context, firework, now - born, opacity, still);
     }
     context.globalAlpha = 1;
   };
 
   const tick = (now: number) => {
-    live = live.filter(firework => now - firework.born < firework.life);
+    live = live.filter(({born, life}) => now - born < life);
     const onScreen = live.filter(firework =>
       isOnScreen(firework, window.scrollY, height),
     ).length;
     const plan = planLaunches({
       onScreen,
-      most: MAX_ON_SCREEN[widthKey()],
+      most: mostOnScreen(desktop.matches),
       now,
       lastLaunch,
       random,
@@ -129,7 +130,7 @@ export const startFireworks = (
 
   const coverPageWithStillFireworks = () => {
     const count = stillFireworkCount(
-      MAX_ON_SCREEN[widthKey()],
+      mostOnScreen(desktop.matches),
       document.documentElement.scrollHeight,
       height,
     );

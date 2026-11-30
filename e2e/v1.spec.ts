@@ -236,19 +236,23 @@ test.describe('home page', () => {
       await check();
     });
 
-    test('RL-2 A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom', async ({
+    test('RL-2 A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom, with the current section following', async ({
       page,
     }) => {
       await expect.poll(async () => (await readChrome(page)).fill).toBe(0);
       const {maxScroll} = await scrollState(page);
+      await expectCurrent(page, 0);
       await scrollToInstantly(page, maxScroll / 2);
       await expect
         .poll(async () => (await readChrome(page)).fill)
         .toBeCloseTo(0.5, 1);
+      // Halfway down five equal sections, Projects has reached the upper half (R1)
+      await expectCurrent(page, 2);
       await scrollToInstantly(page, maxScroll);
       await expect
         .poll(async () => (await readChrome(page)).fill)
         .toBeCloseTo(1, 2);
+      await expectCurrent(page, LAST_INDEX);
     });
 
     test('RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async ({
@@ -284,10 +288,9 @@ test.describe('home page', () => {
 
       // Moving on one section restyles the dot that becomes current, over 0.25 s
       await scrollSectionTo(page, 3, 0);
-      await expectMotion(railDot(page, WORK).locator('span'), {
-        name: 'width',
-        duration: 250,
-      });
+      const circle = railDot(page, WORK).locator('span');
+      await expectMotion(circle, {name: 'width', duration: 250});
+      await expectMotion(circle, {name: 'background-color', duration: 250});
     });
 
     test('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s, on desktop; a phone shows no name', async ({
@@ -340,7 +343,7 @@ test.describe('home page', () => {
       }
     });
 
-    test('SEC-2 with no content yet, each section is one window tall', async ({
+    test('SEC-2 each section is as tall as its content; with no content yet, one window tall', async ({
       page,
     }) => {
       const {viewportHeight} = await scrollState(page);
@@ -348,6 +351,17 @@ test.describe('home page', () => {
         const box = (await sectionOf(page, section).boundingBox())!;
         expect(Math.abs(box.height - viewportHeight)).toBeLessThanOrEqual(1);
       }
+      // Content taller than the window makes its section taller
+      await sectionTitle(page, PROJECTS).evaluate(title => {
+        const content = document.createElement('div');
+        content.style.height = '1600px';
+        title.after(content);
+      });
+      await expect
+        .poll(
+          async () => (await sectionOf(page, PROJECTS).boundingBox())!.height,
+        )
+        .toBeGreaterThan(1600);
     });
 
     test('SEC-3 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', async ({
@@ -391,6 +405,8 @@ test.describe('home page', () => {
       page,
     }) => {
       for (const [index, section] of SECTIONS.entries()) {
+        // A new document each time, as when the address is opened from elsewhere
+        await page.goto('about:blank');
         await openPage(page, `#${section.id}`);
         await expectSectionAtTop(page, index);
         const header = (await page.getByRole('banner').boundingBox())!;

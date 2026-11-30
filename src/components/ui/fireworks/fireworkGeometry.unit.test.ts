@@ -1,6 +1,6 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
-import {CLEARANCE, FIREWORK_SIZE, MAX_ON_SCREEN} from './constants';
+import {FIREWORK_SIZE, Width} from './constants';
 import {
   type Area,
   type Point,
@@ -9,6 +9,7 @@ import {
   findSpot,
   fireworkColour,
   launchZones,
+  mostOnScreen,
   planLaunches,
   randomHue,
 } from './fireworkGeometry';
@@ -85,14 +86,24 @@ describe('fireworkGeometry', () => {
     const random = seededRandom(1);
     const zones = launchZones(DESKTOP);
     expect(zones).toHaveLength(2);
-    const spots = placeMany(200, zones, [], FIREWORK_SIZE.desktop, random);
+    const spots = placeMany(
+      200,
+      zones,
+      [],
+      FIREWORK_SIZE[Width.Desktop],
+      random,
+    );
     expect(spots.length).toBeGreaterThan(20);
     for (const spot of spots) {
-      for (const point of drawnPoints(spot, FIREWORK_SIZE.desktop, random)) {
+      for (const point of drawnPoints(
+        spot,
+        FIREWORK_SIZE[Width.Desktop],
+        random,
+      )) {
         const inLeftMargin = point.x < DESKTOP.sheetLeft;
+        // The rail's box starts 46px from the window's right edge
         const inRightMargin =
-          point.x > DESKTOP.sheetRight &&
-          point.x < DESKTOP.viewportWidth - CLEARANCE.rail / 2;
+          point.x > DESKTOP.sheetRight && point.x < DESKTOP.viewportWidth - 46;
         expect(inLeftMargin || inRightMargin).toBe(true);
         expect(point.y).toBeGreaterThan(56);
       }
@@ -104,13 +115,23 @@ describe('fireworkGeometry', () => {
     const title = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
     const avoid = [{left: 4, top: 388, right: 312, bottom: 462}];
-    const spots = placeMany(60, zones, avoid, FIREWORK_SIZE.phone, random);
+    const spots = placeMany(
+      60,
+      zones,
+      avoid,
+      FIREWORK_SIZE[Width.Phone],
+      random,
+    );
     expect(spots.length).toBeGreaterThan(10);
     const xs = spots.map(spot => spot.x);
     expect(Math.min(...xs)).toBeLessThan(PHONE.viewportWidth / 3);
     expect(Math.max(...xs)).toBeGreaterThan((PHONE.viewportWidth * 2) / 3);
     for (const spot of spots) {
-      for (const point of drawnPoints(spot, FIREWORK_SIZE.phone, random)) {
+      for (const point of drawnPoints(
+        spot,
+        FIREWORK_SIZE[Width.Phone],
+        random,
+      )) {
         expect(inside(point, title)).toBe(false);
         expect(point.y).toBeGreaterThan(50);
         expect(point.x).toBeLessThan(PHONE.viewportWidth - 32);
@@ -119,7 +140,9 @@ describe('fireworkGeometry', () => {
   });
 
   it('FW-3 no more than 22 fireworks are on screen at once on desktop, and 12 on a phone', () => {
-    for (const most of [MAX_ON_SCREEN.desktop, MAX_ON_SCREEN.phone]) {
+    expect(mostOnScreen(true)).toBe(22);
+    expect(mostOnScreen(false)).toBe(12);
+    for (const most of [22, 12]) {
       const random = seededRandom(most);
       let onScreen = 0;
       let lastLaunch = 0;
@@ -156,10 +179,10 @@ describe('fireworkGeometry', () => {
       400,
       launchZones({...PHONE, wholePage: true}),
       [],
-      FIREWORK_SIZE.phone,
+      FIREWORK_SIZE[Width.Phone],
       random,
     );
-    const burstRadius = FIREWORK_SIZE.phone * 1.25;
+    const burstRadius = FIREWORK_SIZE[Width.Phone] * 1.25;
     spots.forEach((spot, index) =>
       spots.slice(index + 1).forEach(other => {
         expect(Math.hypot(spot.x - other.x, spot.y - other.y)).toBeGreaterThan(

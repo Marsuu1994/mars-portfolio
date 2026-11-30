@@ -9,8 +9,9 @@ import {
   subscribeToTheme,
 } from '../theme/currentTheme';
 import {Tooltip, TooltipSide} from '../tooltip/Tooltip';
+import {REDUCED_MOTION_QUERY} from '../motion';
 import {
-  REDUCED_MOTION_QUERY,
+  SEAL_FILTER_STYLE,
   SEAL_GLYPH,
   SEAL_HINT,
   SEAL_HINT_OFFSET,
@@ -74,7 +75,8 @@ export const ThemeToggle = () => {
           {/* A new key on each press restarts the stamp. */}
           <span
             key={stampCount}
-            className={`${sealFont.className} ${stampCount > 0 ? 'animate-stamp' : ''} grid size-full place-items-center rounded-[3px] bg-accent text-[17px] leading-none font-black text-on-accent opacity-92 transition-transform duration-250 ease-[ease] [filter:url(#seal-rough)] [transform:rotate(-4deg)] group-hover:opacity-100 group-hover:[transform:rotate(-1deg)_scale(1.06)] group-focus-visible:[filter:none] group-active:[transform:rotate(-1deg)_scale(0.94)]`}
+            style={SEAL_FILTER_STYLE}
+            className={`${sealFont.className} ${stampCount > 0 ? 'animate-stamp' : ''} grid size-full place-items-center rounded-[3px] bg-accent text-[17px] leading-none font-black text-on-accent opacity-92 transition-transform duration-250 ease-[ease] [filter:var(--seal-filter)] [transform:rotate(-4deg)] group-hover:opacity-100 group-hover:[transform:rotate(-1deg)_scale(1.06)] group-focus-visible:[filter:none] group-active:[transform:rotate(-1deg)_scale(0.94)]`}
           >
             <span className="ink:hidden">{SEAL_GLYPH[Theme.Paper]}</span>
             <span className="hidden ink:inline">{SEAL_GLYPH[Theme.Ink]}</span>

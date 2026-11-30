@@ -12,6 +12,7 @@ import {
   HOLD_MS,
   LAUNCH_EVERY_MS,
   LAUNCH_JITTER,
+  MAX_ON_SCREEN,
   PLACEMENT_TRIES,
   REACH,
   RISE_DISTANCE,
@@ -22,6 +23,7 @@ import {
   VOLLEY_BELOW,
   VOLLEY_FILL,
   VOLLEY_STAGGER_MS,
+  Width,
 } from './constants';
 
 /** A random number in [0, 1), like `Math.random` */
@@ -372,6 +374,14 @@ export const findSpot = ({
   }
   return null;
 };
+
+/** The width the fireworks are tuned for, from whether the window is desktop-wide */
+export const widthOf = (isDesktop: boolean) =>
+  isDesktop ? Width.Desktop : Width.Phone;
+
+/** The most fireworks on screen at once at this width */
+export const mostOnScreen = (isDesktop: boolean) =>
+  MAX_ON_SCREEN[widthOf(isDesktop)];
 
 interface LaunchState {
   /** How many fireworks are on screen now */

@@ -1,17 +1,7 @@
-import {BURST_MS, FADE_MS, HOLD_MS} from './constants';
+import {BURST_MS, DRAWING, FADE_MS, HOLD_MS} from './constants';
 import type {Firework, Stroke} from './fireworkGeometry';
 
-/** The pencil's line widths: the rise, the burst's firm pass and its echo */
-const LINE = {rise: 0.8, firm: 0.9, echo: 0.55, spark: 0.8};
-/** The burst's two passes: how strongly each shows */
-const PASS_ALPHA = {firm: 0.9, echo: 0.4, rise: 0.8, spark: 0.75};
-/** The spark at the head of the rise, and the trail behind it */
-const RISE_HEAD_RADIUS = 1;
-const RISE_TRAIL = 0.35;
-/** The burst opens from this share of its size */
-const BURST_START_SCALE = 0.35;
-/** A spark: its length in pixels, where it starts as a multiple of the size, and how much it fades as it flies */
-const SPARK = {length: 1.8, from: 1.1, fadeTo: 0.5};
+const {line: LINE, alpha: PASS_ALPHA, spark: SPARK} = DRAWING;
 
 const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
@@ -73,7 +63,7 @@ const drawRise = (
   opacity: number,
 ) => {
   const head = easeOut(age / rise);
-  const tail = Math.max(0, head - RISE_TRAIL);
+  const tail = Math.max(0, head - DRAWING.riseTrail);
   const headX = x + riseDrift * (1 - head);
   const headY = y + riseDistance * (1 - head);
   context.globalAlpha = opacity * PASS_ALPHA.rise;
@@ -83,7 +73,7 @@ const drawRise = (
   context.lineTo(headX, headY);
   context.stroke();
   context.beginPath();
-  context.arc(headX, headY, RISE_HEAD_RADIUS, 0, Math.PI * 2);
+  context.arc(headX, headY, DRAWING.riseHeadRadius, 0, Math.PI * 2);
   context.fill();
 };
 
@@ -139,7 +129,7 @@ export const drawFirework = (
     context,
     firework,
     opening,
-    BURST_START_SCALE + (1 - BURST_START_SCALE) * opening,
+    DRAWING.burstStartScale + (1 - DRAWING.burstStartScale) * opening,
     alpha,
   );
   drawSparks(context, firework, sinceBurst, alpha);

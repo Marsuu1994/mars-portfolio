@@ -5,14 +5,28 @@
 
 /** At this width and up, the fireworks go off only in the sheet's margins. */
 export const DESKTOP_QUERY = '(min-width: 900px)';
-export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+/** The two widths the fireworks are tuned for */
+export enum Width {
+  Desktop = 'desktop',
+  Phone = 'phone',
+}
 
 /** The most fireworks on screen at once (spec FW-3) */
-export const MAX_ON_SCREEN = {desktop: 22, phone: 12};
+export const MAX_ON_SCREEN: Record<Width, number> = {
+  [Width.Desktop]: 22,
+  [Width.Phone]: 12,
+};
 /** A firework's radius before its sparks */
-export const FIREWORK_SIZE = {desktop: 9, phone: 8};
+export const FIREWORK_SIZE: Record<Width, number> = {
+  [Width.Desktop]: 9,
+  [Width.Phone]: 8,
+};
 /** How strongly fireworks show: they sit behind the content */
-export const FIREWORK_OPACITY = {desktop: 0.65, phone: 0.45};
+export const FIREWORK_OPACITY: Record<Width, number> = {
+  [Width.Desktop]: 0.65,
+  [Width.Phone]: 0.45,
+};
 
 /** A firework's life: it rises, bursts, holds, then fades (about 1.3 s). */
 export const RISE_MS = {min: 360, max: 520};
@@ -117,4 +131,19 @@ export const SHAPE = {
   echoWobble: 1.3,
   /** How far a firework may turn, either way, in radians */
   maxRotation: 0.5,
+};
+
+/** How a firework is drawn in pencil (drawFirework.ts) */
+export const DRAWING = {
+  /** Line widths: the rise, the burst's firm pass, its fainter echo, and a spark */
+  line: {rise: 0.8, firm: 0.9, echo: 0.55, spark: 0.8},
+  /** How strongly each part shows */
+  alpha: {firm: 0.9, echo: 0.4, rise: 0.8, spark: 0.75},
+  /** The spark at the head of the rise, and how far behind it its trail starts */
+  riseHeadRadius: 1,
+  riseTrail: 0.35,
+  /** The burst opens from this share of its size */
+  burstStartScale: 0.35,
+  /** A spark: its length in pixels, where it starts as a multiple of the size, and how much it fades as it flies */
+  spark: {length: 1.8, from: 1.1, fadeTo: 0.5},
 };

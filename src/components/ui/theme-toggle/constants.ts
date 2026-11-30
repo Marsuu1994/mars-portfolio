@@ -1,3 +1,4 @@
+import type {CSSProperties} from 'react';
 import {Theme} from '../theme/currentTheme';
 
 /** What the seal says in each theme: 墨 (ink) on paper, 纸 (paper) on ink. */
@@ -26,7 +27,9 @@ export const THEME_FADING_CLASS = 'theme-fading';
 export const THEME_FADE_MS = 450;
 export const THEME_FADE_SLACK_MS = 50;
 
-export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
 /** The rough-edged filter that makes the seal look stamped */
 export const SEAL_ROUGH_FILTER_ID = 'seal-rough';
+/** The seal's face points its `--seal-filter` at it (ThemeToggle) */
+export const SEAL_FILTER_STYLE = {
+  '--seal-filter': `url(#${SEAL_ROUGH_FILTER_ID})`,
+} as CSSProperties;
