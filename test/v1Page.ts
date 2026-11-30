@@ -125,8 +125,11 @@ export const expectCurrent = (page: Page, index: number) =>
           const underlined = Array.from(
             document.querySelectorAll(`nav[aria-label="${headerName}"] a`),
           ).map(link => {
-            const after = getComputedStyle(link, '::after');
-            return after.content !== 'none' && after.backgroundColor === red;
+            const {content, backgroundColor} = getComputedStyle(
+              link,
+              '::after',
+            );
+            return content !== 'none' && backgroundColor === red;
           });
           const big = Array.from(
             document.querySelectorAll(`nav[aria-label="${railName}"] a > span`),

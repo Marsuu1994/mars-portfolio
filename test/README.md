@@ -13,7 +13,8 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 Shared helpers live here in `test/`:
 
 - `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting and reduced motion), and each page's helpers for finding and measuring its parts;
-- `v1Page.ts`: the home page's e2e fixture and helpers.
+- `v1Page.ts`: the home page's e2e fixture and helpers;
+- `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on.
 
 ## Commands
 

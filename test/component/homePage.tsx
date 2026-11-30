@@ -95,13 +95,13 @@ export const nextFrames = (count = 2) =>
 
 /** How a header link looks */
 export const linkLook = (link: Element) => {
-  const after = getComputedStyle(link, '::after');
+  const {content, backgroundColor, height} = getComputedStyle(link, '::after');
   return {
     dark: getComputedStyle(link).color === resolveColour('var(--ink)'),
     underlined:
-      after.content !== 'none' &&
-      after.backgroundColor === resolveColour('var(--accent)') &&
-      parseFloat(after.height) >= 1,
+      content !== 'none' &&
+      backgroundColor === resolveColour('var(--accent)') &&
+      parseFloat(height) >= 1,
   };
 };
 
@@ -121,9 +121,11 @@ export const dotLooks = () =>
 
 /** Where a dot sits on the rail, from 0 (top) to 1 (bottom) */
 export const dotPosition = (dot: Element) => {
-  const railBox = rail().element().getBoundingClientRect();
+  const {top: railTop, height: railHeight} = rail()
+    .element()
+    .getBoundingClientRect();
   const {top, height} = dot.getBoundingClientRect();
-  return (top + height / 2 - railBox.top) / railBox.height;
+  return (top + height / 2 - railTop) / railHeight;
 };
 
 /** How far down the rail the red fill reaches, from 0 to 1 */
