@@ -69,7 +69,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 ### Issues
 
-Open work lives in GitHub issues, one per thing to do, never in a file. A PR names the issue it closes (`Closes #n`), and a spike or a mockup is linked from its issue. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
+Open work lives in GitHub issues, one per thing to do, never in a file. An issue is opened only when the owner approves it; an agent proposes one and waits, and never opens one on its own. A PR names the issue it closes (`Closes #n`), and a spike or a mockup is linked from its issue. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
 
 Each issue carries one label:
 
