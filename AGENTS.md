@@ -37,6 +37,7 @@ design/                            # Design docs — index in design/README.md
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
 └── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
+video/                             # The Workbench demo video: its own Remotion project, outside the site's build and CI (video/README.md)
 ```
 
 ## Workflow

@@ -85,6 +85,8 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'playwright-report/**',
     'test-results/**',
+    // The demo video is its own Remotion project, with its own typecheck (video/README.md).
+    'video/**',
   ]),
 ]);
 
