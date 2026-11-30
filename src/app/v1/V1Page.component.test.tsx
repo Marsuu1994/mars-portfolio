@@ -133,6 +133,16 @@ describe('home page', () => {
       await expect.poll(linkLooks).toEqual(looksFor(3));
     });
 
+    it('MO-7 HD-3 a link darkens over about 0.2 s when its section becomes current, and the last one lightens the same way', async () => {
+      await expectCurrent(0);
+      await scrollSectionTo(WORK, 0);
+      const [about, , , work] = headerLinks().elements();
+      await expectMotion(() => work, {name: 'color', duration: 200});
+      await expectMotion(() => about, {name: 'color', duration: 200});
+      await expect.poll(() => linkLook(work).dark).toBe(true);
+      await expect.poll(() => linkLook(about).dark).toBe(false);
+    });
+
     it('HD-4 MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
       const link = headerLinks().nth(2);
       await userEvent.hover(link);
@@ -211,7 +221,7 @@ describe('home page', () => {
       });
     });
 
-    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s, on desktop; a phone shows no name', async () => {
+    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s and out the same way, on desktop; a phone shows no name', async () => {
       for (const [index, section] of SECTIONS.entries()) {
         await userEvent.hover(railDot(section));
         if (isPhone()) {
@@ -228,6 +238,15 @@ describe('home page', () => {
           });
         }
         await expect.element(tooltip(DOT_NAMES[index])).toBeVisible();
+        if (index === 0) {
+          // Pointing at the next dot, the first name fades out
+          const firstName = tooltip(DOT_NAMES[0]).element();
+          await userEvent.hover(railDot(SECTIONS[1]));
+          await expectMotion(() => firstName, {
+            name: 'tooltip-out',
+            duration: 200,
+          });
+        }
       }
     });
 
@@ -403,11 +422,15 @@ describe('home page', () => {
       expect(fireworksLightness()).toBeGreaterThan(before + 0.05);
     });
 
-    it('MO-6 MO-7 MO-8 a dot name, a link darkening and a dot change all happen at once', async () => {
+    it('MO-6 MO-7 MO-8 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
       if (!isPhone()) {
         await userEvent.hover(railDot(PROJECTS));
         await expect.element(tooltip(DOT_NAMES[2])).toBeVisible();
-        expect(motionsOn(tooltip(DOT_NAMES[2]).element())).toEqual([]);
+        const name = tooltip(DOT_NAMES[2]).element();
+        expect(motionsOn(name)).toEqual([]);
+        await userEvent.hover(railDot(WORK));
+        await nextFrames();
+        expect(isShown(name) && name.isConnected).toBe(false);
         const link = headerLinks().nth(3);
         await userEvent.hover(link);
         await nextFrames();
@@ -418,6 +441,7 @@ describe('home page', () => {
       await scrollSectionTo(WORKBENCH, 0);
       await expectCurrent(1);
       expect(motionsOn(dotCircle(WORKBENCH))).toEqual([]);
+      expect(motionsOn(headerLinks().elements()[1])).toEqual([]);
       expect(dotLooks()[1]).toBe('filled 11');
     });
   });

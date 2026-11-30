@@ -67,8 +67,8 @@
 
 - **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
 - **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
-- **TH-3** Pointing at the seal:
-  - desktop: the hint **Switch paper and ink** shows;
+- **TH-3** The seal's hint, **Switch paper and ink**:
+  - desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
   - phone: no hint shows.
 
 ## Fireworks
@@ -76,7 +76,7 @@
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
 - **FW-2** Where they go off:
   - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, but never on a section title, the header or the rail.
+  - phone: anywhere, but never on a section title, the header or the rail: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.
@@ -92,16 +92,17 @@
   - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.
-- **MO-4** Pointing at the seal:
-  - desktop: it tilts a little;
-  - phone: nothing happens;
-  - reduced motion: on desktop it still tilts, without the animation.
+- **MO-4** Pointing at and pressing the seal:
+  - desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
+  - phone: pointing does nothing;
+  - pressed, on both: it shrinks a little while held, and is back as it was once let go;
+  - reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
 - **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
   - Reduced motion: the theme switches at once.
   - A change of the system's setting (ST-2) switches the page at once, without the fade.
-- **MO-6** A dot's name (RL-5) fades in over about 0.2 seconds.
-  - Reduced motion: it shows at once.
-- **MO-7** A header link darkens (HD-4) over about 0.2 seconds.
+- **MO-6** A dot's name (RL-5) and the seal's hint (TH-3) fade in over about 0.2 seconds, and fade out the same way when they go.
+  - Reduced motion: they show and go at once.
+- **MO-7** A header link's text darkens or lightens over about 0.2 seconds: when you point at it (HD-4), and when its section becomes or stops being the current one (HD-3).
   - Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
   - Reduced motion: at once.
@@ -115,7 +116,7 @@
 | A3 | Go to a section | click a dot on the rail | the same as A1 |
 | A4 | Switch the theme | click the seal in the header | the page switches theme (TH-2, MO-5), and the seal plays its stamp (MO-3) |
 | A5 | See a dot's name | point at a dot on the rail, on desktop | its name shows (RL-5) |
-| A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it tilts (MO-4) |
+| A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it turns and grows a little (MO-4) |
 | A7 | Read on | scroll the page | the fill (RL-2) and the current section (R1) follow |
 
 ## Rules
