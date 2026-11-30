@@ -18,6 +18,10 @@ What "black and white" means:
 - The sections sit on paper, above all on desktop, in v1's two layers: the desk at the sides is the warmer, darker paper, and the sheet in the middle is the brighter one.
 - A phone has no sides, so the whole page is the sheet, with no contrast between layers.
 
+## Widths
+
+Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide. Other widths are neither specced nor tested.
+
 ## Themes
 
 Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system. Both themes declare the same custom properties in `globals.css`, and so does the system-dark default; a new variable lands in all three in the same change, named by role (`npm run check:themes`). Colour is by role, never by palette: the body text is `ink-strong`, a note is `ink-mid`, a rule is `ink-faint`.

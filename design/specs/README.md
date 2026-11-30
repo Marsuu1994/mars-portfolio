@@ -10,9 +10,10 @@ This file is the one home of the rules for writing a spec. The `write-spec` skil
 
 Sections, in order:
 
+- **Context** — the page's structure, as a list with one sentence per area: `Header: …`, `Rail: …`, `Body - sections:` with a sub-list for its parts. A part not built yet links its issue, and a built one its doc. Context gives each term the spec uses its meaning, and states no behaviour: behaviour lives in the items.
 - **States** — the page's states, and what the screen shows in each.
-- **One section per area of the screen** (Columns, Task cards, Backlog…) — what it shows: its parts and what each one marks. Every number says what it counts, every list its order.
-- **Actions** — a table: `ID · Action · Where · Result`.
+- **One section per area of the screen**, named as Context names it — what it shows: its parts and what each one marks. Every number says what it counts, every list its order.
+- **Actions** — a table: `ID · Action · Where & how · Result`. Where & how is a verb and a place: "click a section link in the header".
 - **Rules** — the limits on the actions.
 - **Journeys** — how the page is used day to day, as a chain of action IDs: the happy path only.
   - A journey runs the same steps on the same data at both widths. The desktop journey is written out in full, and the mobile one sits right after it, pointing to it and naming only the steps that differ (a panel that is a sheet on a phone). Journeys sit by what they do, never grouped by width.
@@ -24,7 +25,8 @@ Sections, in order:
 - Every item starts with an ID: `<AREA>-n` (`COL-2`, `BL-5`), `A` for actions, `R` for rules, `J` for journeys. A new ID is one more than the highest its area has in the doc (`BL-9` → `BL-10`), whether the item is new or replaces a changed one. IDs are never renumbered. When the highest ID of an area is deleted, the next new item takes its number again: an ID names one item in the spec as it stands, and an older PR or review that names it meant the item of its day.
 - Items sit where a reader looks for them, not in ID order: the IDs only name items. A new item sits beside the one it replaces or the ones it belongs with, and an area with many items on one subject gives them a `###` heading of their own (Board › Backlog › Groups).
 - One ID is one thing a test's title can state in a sentence. A card's parts are one item, not one per field. Two statements are two items, even about the same thing: Done cards locked on the board is one, the server refusing the move another.
-- An item says its facts in full rather than pointing to another area's ("in Todo's order"): two areas that agree today can part later. Pointing to an action, a move or a rule is fine.
+- A fact is stated once, in the item it belongs to. Another item that needs it points to that item's ID instead of saying it again.
+- An item that covers more than one case, such as each width, each theme or each state, gives every case a bullet of its own.
 - Every item is held by at least one test that names its ID in its title (`test/README.md` › Spec IDs).
 - An item's marker says where it stands, and sits before its ID, so it is the first thing a reader sees: `- *(pending)* **BL-8** …`, `| *(pending)* A8 | …`; `check:spec` reads a marker nowhere else. The markers matter most while the spec is merged and its implementation PR isn't yet:
   - no marker: built, and held by a test.
@@ -45,8 +47,11 @@ A design's items come from its decided mockup (what counts as decided: `design/R
   - each thing the reader can do: Actions;
   - each limit: Rules;
   - a new daily path or a new state the user reaches: Journeys (Spec v2 › Journeys).
-- **Decidable**: an item states what the user can observe — what is counted, the numbers and caps, the order, what is absent — so that, given the data, anyone can say whether the screen does it, and two tests of it would assert the same thing. Bad: "A group shows a pile." Good: "A group with tasks behind its next one shows one thin sheet for each of them, at most three, and **+N more**, N being how many are behind; the last task of a group shows neither."
-- **Each layout**: when desktop and mobile differ, the item says what each one does.
+- **Decidable, at the reader's level**: an item states what a reader of the page can see and tell apart: what shows, in what order, how many where a reader would count them, what is absent. Given the page, anyone can say whether it does it, and two tests of it assert the same thing. A number the reader can't see on the page, such as a threshold, a timing or a tuning value, stays out of the item and lives in the component's constants, the way a motion's duration does (What a spec doesn't say).
+  - Bad: "A group shows a pile." Good: "A group with tasks behind its next one shows one thin sheet for each of them, at most three, and **+N more**, N being how many are behind; the last task of a group shows neither." (`mars-workbench`'s board)
+  - Bad: "The current section is the last one whose start has passed a line 45% of the way down the window." Good: "A section becomes the current one when it reaches the upper half of the window; at the bottom of the page, the last section is current."
+- **Each layout**: when desktop and mobile differ, the item gives each one a bullet saying what it does.
+- **No accessibility yet**: until the owner sets the site's accessibility rules (Marsuu1994/mars-workbench#141), a spec says nothing about screen readers, accessible names, roles or landmarks.
 - **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the fireworks) and states:
   - what sets it off, and which element it plays on;
   - that once it has ended the layout is the same as at rest;
@@ -63,5 +68,6 @@ A design's items come from its decided mockup (what counts as decided: `design/R
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
 - **Copy, pixels, colours, positions** — the mockup before the design is built, the page after.
 - **How a motion looks** — its duration, its curve and what moves by how much: `design/design-language/README.md` › Motion and the component's constants.
-- **Implementation** — function names, callers: the code.
+- **Anything a reader can't see on the page** — elements and their attributes, the names given to them, how a value is computed, thresholds and tuning values: the code and the component's constants. A spec states the page's behaviour at the level a reader with no coding background can follow.
+- **Site-wide conventions** — the widths a page is built and tested at, the themes, the rules for motion: `design/design-language/README.md`. A spec applies them without restating them.
 - **Decisions and their reasons** — the spike.
