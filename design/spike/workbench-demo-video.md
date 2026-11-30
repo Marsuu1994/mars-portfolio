@@ -2,6 +2,8 @@
 
 **Status: awaiting owner review** · 2026-11-29 · 回答 #10 里的「What the demo is」。
 
+Mockup：`design/mockup/mockup-workbench-demo.html`（五个 beat 的占位动画、三种宽度、外框 A/B，带决策、注释、大纲三个 tab）。
+
 > 语言约定：叙述用中文；产品名、区块名和代码标识保留英文（Mars Workbench、board、empty state、PWA、beat、`<Composition>`、`router.refresh()`），和 issue、代码一一对应。**beat** 是分镜里的一段；**wide / desktop-only / mobile-only** 是视频的三种输出宽度。
 
 ## Trigger · 起因
@@ -17,7 +19,8 @@
 - **三种宽度**：wide（desktop + mobile 并排）、desktop-only、mobile-only，对应 portfolio 的三种 viewport。
 - **画面**：一台模拟的电脑和一台手机（各有外框），背景模糊；外框里是 app 的真实画面。
 - **两端 sync**：desktop 和 mobile 的动作可以不同，但每个 beat 开始和结束的时间点必须对齐。
-- **放哪里**：本仓库根目录单开一个文件夹（本 spike 提议叫 `video/`，见 Q1）。
+- **放哪里**：本仓库根目录的 `video/`（Q1 已定）。
+- **合成**：方案 A，Remotion（Q2 已定）。
 
 ## 分镜（owner 定）
 
@@ -31,7 +34,7 @@
 
 ## 方案
 
-### A. 用 Remotion 合成（推荐）
+### A. 用 Remotion 合成（已定，Q2）
 
 Remotion 是用 React 写视频的框架：每一帧是一个 React 组件按当前帧号（`useCurrentFrame()`）画出的画面，`<Sequence>` 排时间线，`remotion render` 用 headless Chrome 截帧、ffmpeg 编码成 MP4。
 
@@ -87,10 +90,10 @@ Remotion 是用 React 写视频的框架：每一帧是一个 React 组件按当
 
 ## Open questions
 
-开始录制之前要定的是 Q3、Q4、Q5，它们决定录什么、怎么录、画面里出现什么数据；其余几个不影响录制，可以录完再定。Q3 和 Q5 已定，Q4 录的时候定。
+开始录制之前要定的是 Q3、Q4、Q5，它们决定录什么、怎么录、画面里出现什么数据；其余几个不影响录制，可以录完再定。Q1、Q2、Q3、Q5 已定，Q4 录的时候定。
 
-1. 文件夹叫 `video/` 可以吗？
-2. 合成用方案 A（Remotion）还是 B（剪辑软件）？
+1. ~~文件夹叫 `video/` 可以吗？~~ **已定**：`video/`。
+2. ~~合成用方案 A（Remotion）还是 B（剪辑软件）？~~ **已定**：方案 A，Remotion。
 3. ~~Beat 3 重做成风格化动画，还是真实录屏再改字？~~ **已定**：重做成动画，界面和文字跟真实交互几乎一样，只去掉个人信息和等待时间（见 Beat 3）。
 4. Beat 5 做哪些操作，用 Playwright 脚本还是手动各录一次？**Owner 录的时候再定。**
 5. ~~录制用 demo 账号还是真实数据？~~ **已定**：用真实数据录。board 和对话里的个人信息在后期去掉。
