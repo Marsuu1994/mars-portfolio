@@ -19,9 +19,11 @@ The scope is the spec: the items still marked *(pending)* or *(removing)* on the
 
 ## 2. Plan
 
-For each item, decide before writing it:
+First the size. A spec with more than about 15–20 items to build is built area by area (the theme, the header, a figure), one PR each, with the journeys in the last PR since they cross every area; the owner agrees the split before the first one. A harness change the build needs, such as a new test layer, comes first (AGENTS.md › Version Control).
 
-- the layer, or layers, that hold it (`test/README.md` › Which layer);
+Then, for each item, decide before writing it:
+
+- the layer, or layers, that hold it (`test/README.md` › Which layer). When no layer fits, stop there and raise it with the owner;
 - which items share a test (`test/README.md` › Spec IDs);
 - the content it needs: a new state usually means new content in `src/content/`.
 
@@ -38,15 +40,21 @@ A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once ev
 
 ## 4. Review
 
-1. Run the checks in AGENTS.md › Version Control › Before every push, `npm run test:e2e` included.
-2. Spawn the `implement-spec-reviewer` agent with its brief: the spec's path, the IDs this change built and removed, the mockup's path, and the base to diff against.
-3. Fix each FAIL and run the reviewer again, three passes at most. What still fails after the third pass is left as it is and goes into the report. For an UNSURE, run the check it names yourself (break the line it names, see the test it names turn red), then put the code back. A FAIL you think is wrong goes to the owner with both readings.
-4. When AGENTS.md › UI Workflow calls for a browser check, spawn `ui-verifier` with its own brief. The two reviews stay separate.
+1. Run the checks in AGENTS.md › Version Control › Before every push, `npm run test:e2e` when a page changed.
+2. Check first what reviewers keep finding, each against its rule: copy an item states is written out in its test (`test/README.md` › Copy); every assertion was broken once and turned red (› Every test); each item is held in its layer (› Which layer).
+3. Spawn the `implement-spec-reviewer` agent with its brief: the spec's path, the IDs this change built and removed, the mockup's path, the base to diff against, and the checks step 1 ran with their results, so it doesn't run them again.
+4. Act on the report:
+   - An item's FAIL: fix it, then search the whole diff for the same mistake and fix every instance, not only the lines the reviewer named.
+   - An UNSURE: run the check it names yourself (break the line it names, see the test it names turn red), then put the code back. A test that turned red settles it; one that didn't is fixed like a FAIL.
+   - A rule finding: fix it everywhere the pattern appears in the diff, and show it gone with `npm run lint` or a search. It needs no new round.
+   - A FAIL you think is wrong: it goes to the owner with both readings.
+5. When an item failed, or an UNSURE's check showed a test that can't fail, review again, narrowly: continue the same reviewer agent with a message (its agent ID, through `SendMessage`) naming those IDs and the fixes. Where it can't be continued, spawn a fresh one whose brief names only those IDs and the commit last reviewed. A change gets three rounds at most, counted from its first; rebuilding its tests doesn't start the count again. What still fails after the third goes into the report.
+6. When AGENTS.md › UI Workflow calls for a browser check, spawn `ui-verifier` with its own brief. The two reviews stay separate.
 
 ## 5. Report
 
 Update the docs Before every push asks for. Then report to the owner, and put in the PR description:
 
 - the items built and removed, by ID;
-- the reviewers' verdicts, pass by pass, and what still fails after the last one;
+- the reviewers' verdicts, round by round, and what still fails after the last one;
 - each decision you made on behaviour no item states, and what the reviewer listed as unspecified, for the owner to keep or turn down. One the owner keeps becomes a spec item with a test; one turned down comes out of the code.
