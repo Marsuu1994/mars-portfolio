@@ -1,6 +1,8 @@
 <title>Home Skeleton</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- Home · skeleton · final version · decided 2026-11-26 (the owner).
+<!-- Home · skeleton · final version · decided 2026-11-26 (the owner) · amended 2026-11-30, waiting on the owner's approval:
+     no scroll snapping, every colour fades together on a theme switch, sections as tall as their content,
+     up to 22 / 12 fireworks, and the notes and spec outline the Mockups rules ask for.
      Drawn from the v1 mockup (decided 2026-11-24, private view https://claude.ai/artifact/6ouKG7ihv9DbuUNAdVK95b):
      only the skeleton the spike scopes (design/spike/page-skeleton.md › Scope), with the owner's deviations from v1
      drawn in (the spike's Decision). The sections' own content stays in v1. The Notes button is not part of the site. -->
@@ -68,7 +70,6 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-snap-type: y proximity; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -80,7 +81,6 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  transition: background-color .45s ease, color .45s ease;
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
@@ -145,7 +145,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
   background: var(--red); color: var(--on-red);
   font: 900 17px/1 var(--font-song);
   transform: rotate(-4deg); filter: url(#rough); opacity: .92;
-  transition: transform .25s ease, background-color .45s ease;
+  transition: transform .25s ease;
 }
 .seal::before { content: var(--seal-glyph); }
 .seal:hover { transform: rotate(-1deg) scale(1.06); opacity: 1; }
@@ -167,7 +167,6 @@ main {
   margin: 0 auto;
   background-color: var(--sheet);
   background-image: var(--grain);
-  transition: background-color .45s ease;
 }
 @media (min-width: 900px) {
   main { box-shadow: 0 0 0 1px var(--hair), 0 24px 70px var(--shadow); }
@@ -181,7 +180,6 @@ main {
 .page {
   min-height: 100vh;
   min-height: 100svh;
-  scroll-snap-align: start;
   display: flex;
   align-items: center;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -280,8 +278,8 @@ main {
 }
 .notes-toggle[aria-expanded="true"] { color: var(--ink); border-color: var(--ink); }
 .notes-panel {
-  width: min(380px, calc(100vw - 32px));
-  max-height: min(70vh, 560px); overflow-y: auto;
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(78vh, 720px); overflow-y: auto;
   padding: 14px 16px; display: grid; gap: 10px;
   background: var(--sheet); border: 1px solid var(--hair); border-radius: 8px;
   box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .35);
@@ -291,8 +289,23 @@ main {
 .notes-panel h3 { margin: 4px 0 0; font: 500 11px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .notes-panel ol, .notes-panel ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .notes-panel p { margin: 0; color: var(--muted); }
+.notes-tabs { display: flex; gap: 6px; }
+.notes-tabs button { font: 500 12px/1 var(--font-sans); color: var(--muted); background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.notes-tabs button[aria-selected="true"] { color: var(--sheet); background: var(--ink); border-color: var(--ink); }
+.outline { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.outline li { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
+.outline li .zh { color: var(--muted); }
+.outline ul { grid-column: 1 / -1; margin: 2px 0 0; padding-left: 16px; list-style: none; display: grid; gap: 4px; }
+.outline .ask { color: var(--red); }
+@media (max-width: 560px) { .outline li { grid-template-columns: 1fr; } }
 @media (max-width: 899px) {
   .notes { bottom: auto; top: calc(var(--header-h) + 8px + env(safe-area-inset-top, 0px)); }
+}
+
+/* A theme switch fades every colour on the page together, for 0.45 s. The script adds the class
+   only when the system allows motion, so under reduced motion the switch is instant. */
+:root.theme-fading *, :root.theme-fading *::before, :root.theme-fading *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -354,26 +367,126 @@ main {
 
 <aside class="notes" id="notes" aria-label="Review notes">
   <div class="notes-panel" id="notes-panel" hidden>
-    <h2>骨架 mockup · 2026-11-26 定档</h2>
-    <p>从 v1 里只取 spike 定的骨架：header、五个只有标题的 section、rail、paper / ink 两套主题、背景的 fireworks。各 section 的内容留在 v1。</p>
-    <h3>和 v1 不同的地方（owner 定的）</h3>
-    <ol>
-      <li>Header 第二个链接叫 Product，两个宽度都是；section 标题和 rail 标签仍是 Mars Workbench。</li>
-      <li>全用 Geist（header、标题）和 Geist Mono（rail 标签）；印章的「墨」「纸」用思源宋体。</li>
-      <li>印章在 header 最右，链接后面。</li>
-      <li>手机上 header 不横向滚，整页都不横向滑；360px 及以上放得下。</li>
-      <li>Rail 的点是页内链接（不是按钮），header 的链接也是。</li>
-      <li>白主题的 muted 用 #6b665e。</li>
-      <li>主题不记住：刷新回到系统主题。</li>
-    </ol>
-    <h3>画不出来、只写进 spec 的</h3>
-    <ul>
-      <li>任何 section 的尺寸变了，rail 的点和进度重算（这里已经这样做了）。</li>
-    </ul>
-    <h3>定档时一并定了</h3>
-    <ul>
-      <li>印章照 v1 留着：点了有 stamp 动画，hover 歪一点；切主题时纸和字的颜色 0.45s 渐变。Reduced motion 下都没有。</li>
-    </ul>
+    <h2>骨架 mockup · 2026-11-30 修订，等你批准</h2>
+    <div class="notes-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-notes" aria-selected="true" aria-controls="pane-notes">注释 Notes</button>
+      <button type="button" role="tab" id="tab-outline" aria-selected="false" aria-controls="pane-outline">Spec 大纲 Outline</button>
+    </div>
+    <div id="pane-notes" role="tabpanel" aria-labelledby="tab-notes">
+      <h3>这一轮改了什么</h3>
+      <ol>
+        <li>去掉吸附滚动：停在哪就是哪，不会被拉到 section 开头。</li>
+        <li>切主题时整页所有颜色一起渐变，约 0.45 秒；开了减少动效就直接切。</li>
+        <li>section 按内容的高度；现在还没内容，先各一屏高。</li>
+        <li>烟花同屏最多：桌面 22 朵，手机 12 朵（原来 11 / 7）。</li>
+      </ol>
+      <h3>动效清单</h3>
+      <ul>
+        <li>烟花：一直在放，每朵约 1.3 秒（升起约 0.4 秒、炸开、停一下、淡出），大约每 0.26 秒补一朵，同屏最多 22 / 12 朵。</li>
+        <li>点链接或 rail 的点：平滑滚到那个 section。</li>
+        <li>点印章：盖章动画约 0.4 秒。桌面指着印章：歪一点。</li>
+        <li>切主题：整页颜色一起渐变约 0.45 秒；屏上已有的烟花直接换色。</li>
+        <li>rail 的点：经过、变成当前时变色变大，约 0.25 秒。桌面指着点：名字淡入约 0.2 秒。</li>
+        <li>header 链接：指着时变深，约 0.2 秒。</li>
+        <li>减少动效：上面这些都没有；整页画静止的烟花，跟着页面滚。</li>
+      </ul>
+      <h3>待你决定</h3>
+      <ul>
+        <li>页面开着时改系统深浅色，还没点过印章的话，页面要不要跟着变？（我建议跟）</li>
+        <li>开了减少动效，指着印章还歪不歪？（我建议歪，只是没有动画）</li>
+      </ul>
+      <p>Notes 按钮和这个面板不是站点的一部分。</p>
+    </div>
+    <div id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
+      <h3>Context · 背景</h3>
+      <ul class="outline">
+        <li><span>Header: a bar fixed at the top with the brand, the five section links and the seal.</span><span class="zh">Header：固定在顶部的一条，放品牌、五个 section 链接和印章。</span></li>
+        <li><span>Rail: a line on the right with a dot for each section. It shows how far you've read.</span><span class="zh">Rail：右边一条线，每个 section 一个点，显示读到哪了。</span></li>
+        <li><span>Body - sections: five sections, each only a title for now.</span><span class="zh">Body - sections：五个 section，现在只有标题。</span>
+          <ul>
+            <li><span>About (#9)</span><span class="zh">About（#9）</span></li>
+            <li><span>Mars Workbench (#10)</span><span class="zh">Mars Workbench（#10）</span></li>
+            <li><span>Projects (#11)</span><span class="zh">Projects（#11）</span></li>
+            <li><span>Work (#12)</span><span class="zh">Work（#12）</span></li>
+            <li><span>Contact (#13)</span><span class="zh">Contact（#13）</span></li>
+          </ul>
+        </li>
+        <li><span>Fireworks: small pencil fireworks going off in the background.</span><span class="zh">Fireworks：背景里的铅笔小烟花。</span></li>
+        <li><span>Themes: paper (light) and ink (dark). On desktop the sections sit on a lighter sheet of paper in the middle.</span><span class="zh">主题：paper（浅）和 ink（深）。桌面上 section 在中间一张更亮的纸上。</span></li>
+      </ul>
+      <h3>States · 状态</h3>
+      <ul class="outline">
+        <li><span>The page opens in the system's light or dark setting.</span><span class="zh">打开时跟系统的深浅色。</span></li>
+        <li><span>A theme picked with the seal lasts for this visit only. Reloading goes back to the system's.</span><span class="zh">用印章选的主题只在这次访问有效，刷新就回到系统的。</span></li>
+        <li class="ask"><span>Open: if you change the system's setting while the page is open, does the page follow?</span><span class="zh">待定：页面开着时改系统深浅色，页面要不要跟着变？</span></li>
+      </ul>
+      <h3>Header</h3>
+      <ul class="outline">
+        <li><span>Stays at the top while you scroll.</span><span class="zh">滚动时一直在顶部。</span></li>
+        <li><span>Shows the brand (on a phone, only its red dot), the links About, Product, Projects, Work, Contact, and the seal.</span><span class="zh">显示品牌（手机上只剩红点）、About、Product、Projects、Work、Contact 五个链接和印章。</span></li>
+        <li><span>The link of the section you're reading is highlighted.</span><span class="zh">正在读的 section 的链接会高亮。</span></li>
+      </ul>
+      <h3>Rail</h3>
+      <ul class="outline">
+        <li><span>Stays on the right, in the middle of the window.</span><span class="zh">固定在右边，窗口中间。</span></li>
+        <li><span>A red fill grows as you scroll. Empty at the top, full at the bottom.</span><span class="zh">红色填充随滚动变长，页顶是空的，页底是满的。</span></li>
+        <li><span>Each dot sits where its section starts. Dots you've passed are red; the current one is bigger.</span><span class="zh">每个点在它的 section 开始的位置。读过的点变红，当前的点更大。</span></li>
+        <li><span>Desktop: pointing at a dot shows its name, like 01 About. Phone: no name.</span><span class="zh">桌面：指着点会显示名字，比如 01 About。手机：不显示。</span></li>
+        <li><span>When a section changes size, the dots move to match.</span><span class="zh">section 大小变了，点也跟着挪。</span></li>
+      </ul>
+      <h3>Body - sections</h3>
+      <ul class="outline">
+        <li><span>Five sections in order, each showing its title.</span><span class="zh">五个 section 按顺序排，各显示标题。</span></li>
+        <li><span>Each section is as tall as its content. With no content yet, each is one window tall.</span><span class="zh">每个 section 按内容的高度。现在还没内容，先各一屏高。</span></li>
+        <li><span>Desktop: sections on the lighter sheet, darker paper at the sides. Phone: full width, one paper.</span><span class="zh">桌面：section 在更亮的纸上，两边是深一点的纸。手机：铺满宽度，只有一层纸。</span></li>
+        <li><span>Each section has its own link, like #about. Opening it lands on that section.</span><span class="zh">每个 section 有自己的链接，比如 #about，打开就落在那个 section。</span></li>
+      </ul>
+      <h3>Theme · 主题</h3>
+      <ul class="outline">
+        <li><span>The seal shows 墨 in paper and 纸 in ink.</span><span class="zh">印章在 paper 下写「墨」，在 ink 下写「纸」。</span></li>
+        <li><span>Pressing it switches the whole page to the other theme.</span><span class="zh">点它整页换成另一个主题。</span></li>
+        <li><span>Desktop: pointing at it shows the hint "Switch paper and ink".</span><span class="zh">桌面：指着它会提示「Switch paper and ink」。</span></li>
+      </ul>
+      <h3>Fireworks · 烟花</h3>
+      <ul class="outline">
+        <li><span>They go off behind the content. You can click straight through them.</span><span class="zh">在内容后面放，点击会直接穿过去。</span></li>
+        <li><span>Desktop: only in the margins at the sides. Phone: anywhere except on the titles, the header and the rail.</span><span class="zh">桌面：只在两边空白里。手机：哪都行，但不压在标题、header 和 rail 上。</span></li>
+        <li><span>At most 22 on screen on desktop, 12 on a phone.</span><span class="zh">同屏最多：桌面 22 朵，手机 12 朵。</span></li>
+        <li><span>Each lasts about 1.3 seconds: it rises, bursts and fades.</span><span class="zh">每朵大约 1.3 秒：升起、炸开、淡出。</span></li>
+        <li><span>They scroll with the page.</span><span class="zh">跟着页面一起滚。</span></li>
+        <li><span>Each has its own random colour, lighter in the ink theme.</span><span class="zh">每朵随机一个颜色，ink 主题下更亮。</span></li>
+        <li><span>Two bursts never overlap.</span><span class="zh">两朵的炸开不会重叠。</span></li>
+      </ul>
+      <h3>Motion · 动效</h3>
+      <ul class="outline">
+        <li><span>Clicking a link or a dot scrolls smoothly to that section.</span><span class="zh">点链接或点会平滑滚到那个 section。</span></li>
+        <li><span>Pressing the seal plays a quick stamp, about 0.4 seconds. Desktop: pointing at it tilts it a little.</span><span class="zh">点印章有一下盖章动画，约 0.4 秒。桌面：指着它会歪一点。</span></li>
+        <li><span>Switching theme fades every colour on the page together, about 0.45 seconds. Fireworks already on screen switch at once.</span><span class="zh">切主题时整页颜色一起渐变，约 0.45 秒。屏上已有的烟花直接换色。</span></li>
+        <li><span>A dot's name fades in.</span><span class="zh">点的名字淡入。</span></li>
+        <li><span>With reduced motion on: no animation, the theme switches at once, and still fireworks are drawn over the whole page.</span><span class="zh">系统开了减少动效：没有动画，主题直接切换，整页画静止的烟花。</span></li>
+        <li class="ask"><span>Open: with reduced motion on, should the seal still tilt when you point at it?</span><span class="zh">待定：开了减少动效，指着印章还歪不歪？</span></li>
+      </ul>
+      <h3>Actions · 操作</h3>
+      <ul class="outline">
+        <li><span>Click a section link in the header: scroll to that section.</span><span class="zh">点 header 里的 section 链接：滚到那个 section。</span></li>
+        <li><span>Click the brand: back to the top.</span><span class="zh">点品牌：回到页顶。</span></li>
+        <li><span>Click a dot on the rail: scroll to that section.</span><span class="zh">点 rail 上的点：滚到那个 section。</span></li>
+        <li><span>Click the seal: switch the theme.</span><span class="zh">点印章：切换主题。</span></li>
+        <li><span>Point at a dot (desktop): its name shows.</span><span class="zh">指着点（桌面）：显示名字。</span></li>
+        <li><span>Point at the seal (desktop): the hint shows and it tilts.</span><span class="zh">指着印章（桌面）：显示提示，印章歪一点。</span></li>
+        <li><span>Scroll: the fill and the current section follow.</span><span class="zh">滚动：填充和当前 section 跟着变。</span></li>
+      </ul>
+      <h3>Rules · 规则</h3>
+      <ul class="outline">
+        <li><span>A section becomes current when it reaches the upper half of the window. At the bottom of the page, the last one is current.</span><span class="zh">section 滚到窗口上半部就变成当前。到页底时，最后一个是当前。</span></li>
+        <li><span>The page only scrolls up and down, never sideways.</span><span class="zh">页面只能上下滚，不能左右滑。</span></li>
+      </ul>
+      <h3>Journeys · 使用流程</h3>
+      <ul class="outline">
+        <li><span>Desktop: open the page, scroll a screen, click Projects, point at the 4th dot, click it, press the seal, scroll to the bottom, click the brand, reload.</span><span class="zh">桌面：打开，往下滚一屏，点 Projects，指第 4 个点，点它，点印章，滚到底，点品牌，刷新。</span></li>
+        <li><span>Phone: the same, without pointing at the dot.</span><span class="zh">手机：一样，少了指着点那一步。</span></li>
+      </ul>
+    </div>
   </div>
   <button type="button" class="notes-toggle" id="notes-toggle" aria-expanded="false" aria-controls="notes-panel">Notes</button>
 </aside>
@@ -395,7 +508,14 @@ main {
     seal.setAttribute('aria-pressed', String(ink));
     seal.setAttribute('aria-label', ink ? 'Switch to paper theme' : 'Switch to ink theme');
   }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var THEME_FADE_MS = 450, fadeTimer = 0;
   seal.addEventListener('click', function () {
+    if (!reduceMotion.matches) {
+      root.classList.add('theme-fading');
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(function () { root.classList.remove('theme-fading'); }, THEME_FADE_MS + 50);
+    }
     root.setAttribute('data-theme', isInk() ? 'paper' : 'ink');
     seal.classList.remove('pressed'); void seal.offsetWidth; seal.classList.add('pressed');
   });
@@ -403,6 +523,17 @@ main {
   new MutationObserver(syncSeal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   syncSeal();
   window.__isInk = isInk;
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.notes-tabs [role="tab"]'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (other) {
+        var on = other === tab;
+        other.setAttribute('aria-selected', String(on));
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
 
   var toggle = document.getElementById('notes-toggle'), panel = document.getElementById('notes-panel');
   toggle.addEventListener('click', function () {
@@ -478,7 +609,7 @@ main {
   var notes = document.getElementById('notes');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desktop = window.matchMedia('(min-width: 900px)');
-  var TUNE = { size: 9, cap: 11, capPhone: 7, every: 260, rise: [360, 520], burst: 260, hold: 200, fade: 380 };
+  var TUNE = { size: 9, cap: 22, capPhone: 12, every: 260, rise: [360, 520], burst: 260, hold: 200, fade: 380 };
   var W = 0, H = 0, dpr = 1, dark = false;
   var live = [], lastSpawn = 0;
 
