@@ -622,13 +622,14 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 </template>
 
 <script>
-/* The page runs in its own frame, from a blob URL, so it lays out at the frame's width. */
+/* The page runs in its own frame, so it lays out at the frame's width. The frame gets the page through srcdoc,
+   not a blob: URL: inside the Mockup Viewer artifact on claude.ai a blob: frame stays blank. */
 (function () {
   var source = document.getElementById('site').innerHTML;
   var page = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">'
     + '</head><body>' + source + '</body></html>';
-  document.getElementById('site-frame').src = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+  document.getElementById('site-frame').srcdoc = page;
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var widths = document.querySelector('.widths');
