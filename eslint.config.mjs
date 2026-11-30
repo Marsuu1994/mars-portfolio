@@ -4,6 +4,7 @@ import {defineConfig, globalIgnores} from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier';
+import {destructureData} from './scripts/eslint/destructureData.mts';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -39,6 +40,24 @@ const eslintConfig = defineConfig([
           exceptions: ['_', 'i', 'j', 'a', 'b', 'T', 'K', 'V'],
         },
       ],
+    },
+  },
+  // Rules that read types, everywhere the repository has TypeScript: the
+  // site's own destructuring rule (AGENTS.md → Coding Conventions), and every
+  // promise awaited, since a Vitest userEvent or expect.poll that isn't does
+  // nothing and lets its test pass whatever the code does.
+  {
+    files: ['**/*.{ts,tsx,mts}'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    plugins: {site: {rules: {'destructure-data': destructureData}}},
+    rules: {
+      'site/destructure-data': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
     },
   },
   // Next.js convention files must default export, and are written as
