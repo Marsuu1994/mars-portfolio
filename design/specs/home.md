@@ -96,7 +96,7 @@
   - desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
   - phone: pointing does nothing;
   - pressed, on both: it shrinks a little while held, and is back as it was once let go;
-  - reduced motion: on desktop it still turns and grows, and it still shrinks while pressed, without the animation.
+  - reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
 - **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
   - Reduced motion: the theme switches at once.
   - A change of the system's setting (ST-2) switches the page at once, without the fade.

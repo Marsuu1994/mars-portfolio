@@ -112,10 +112,12 @@ describe('ThemeToggle', () => {
       .poll(() => sealPose().scale)
       .toBeGreaterThan(atRest.scale + 0.03);
     expect(Math.abs(sealPose().turn - atRest.turn)).toBeGreaterThan(1);
-    // Watch for the motion while the pointer is still moving away
-    const leaving = userEvent.unhover(seal());
-    await expectMotion(face, {name: 'transform', duration: 250});
-    await leaving;
+    // Leaving, it turns back over the same 0.25 s: the seal at rest carries
+    // the transition, so the way back animates too
+    await userEvent.unhover(seal());
+    const {transitionProperty, transitionDuration} = getComputedStyle(face());
+    expect(transitionProperty).toContain('transform');
+    expect(transitionDuration.split(', ')).toContain('0.25s');
     await expect.poll(sealPose).toEqual(atRest);
   });
 
@@ -161,7 +163,7 @@ describe('ThemeToggle', () => {
     expect(transformOf(face())).toBe(atRest);
   });
 
-  it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and on desktop it still turns and grows when pointed at and shrinks while pressed, without the animation', async () => {
+  it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderSeal();
     const atRest = sealPose();
@@ -176,17 +178,14 @@ describe('ThemeToggle', () => {
       await userEvent.unhover(seal());
       await nextFrames();
       expect(hintShown()).toBe(false);
-      await commands.holdPointer('button');
-      await nextFrames();
-      expect(sealPose().scale).toBeLessThan(atRest.scale - 0.03);
-      expect(motionsOn(face())).toEqual([]);
-      await commands.releasePointer();
-      await userEvent.unhover(seal());
-      await expectTheme(Theme.Ink);
-      await userEvent.click(seal());
-      await expectTheme(Theme.Paper);
     }
-    await userEvent.click(seal());
+    // On both screens a press shrinks it at once
+    await commands.holdPointer('button');
+    await nextFrames();
+    expect(sealPose().scale).toBeLessThan(atRest.scale - 0.03);
+    expect(motionsOn(face())).toEqual([]);
+    await commands.releasePointer();
+    // Letting go pressed the seal: the theme switches, with no stamp
     await nextFrames();
     expect(motionsOn(face())).toEqual([]);
     await expectTheme(Theme.Ink);
