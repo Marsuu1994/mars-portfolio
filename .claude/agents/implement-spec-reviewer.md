@@ -13,7 +13,7 @@ You review one implementation in this repository against its page's spec and rep
 
 The first round's brief sends the spec's path, the IDs to review, the mockup's path when there is one, the base to diff against, and the checks the main session ran (lint, typecheck, the test suites, e2e when a page changed) with their results. The IDs are the ones the change built (their *(pending)* marker dropped), removed (their *(removing)* item deleted), or, in an audit, ones already built. Review exactly those; behaviour the diff adds outside them goes under Unspecified.
 
-A later round is narrow. When the main session continues you with a message, it names the IDs that failed or were unsure and the fixes it made: review those IDs again, against the diff since the commit you last reviewed, with what you already read. When it starts a fresh reviewer instead, the brief names the same IDs and that commit: read what those IDs need, not the whole spec.
+A later round is narrow. When the main session continues you with a message, it names the IDs that failed or were unsure and the fixes it made: review those IDs again, against the diff since the commit you last reviewed, with what you already read. When it starts a fresh reviewer instead, the brief names the same IDs and that commit: read what those IDs need, not the whole spec. Review only the IDs it names: the others stand as the earlier round found them, so don't check them again.
 
 ## Read
 
@@ -21,7 +21,7 @@ A later round is narrow. When the main session continues you with a message, it 
 
 ## What you run
 
-You read; you don't rebuild what the main session already checked. Don't run the test suites, e2e or a production build, and don't break code to watch a test turn red: the brief says which checks passed. What you may run is quick and read-only: `git`, `npm run check:spec`, and `npm run lint` on the files the diff touches. When reading can't settle whether an assertion can fail, mark the item UNSURE and name the check that would settle it; the main session runs it.
+The brief says which checks the main session ran and passed: don't run them again in full (the test suites, e2e, a production build). To see whether an assertion can fail, break the line it depends on in a copy of the repository (a `git worktree` in your scratch directory with the checkout's `node_modules` linked in, never the session's checkout), run only the test that holds the item, see it turn red, then remove the copy. When even that can't settle it, mark the item UNSURE and name the check that would; the main session runs it.
 
 ## Check
 
