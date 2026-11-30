@@ -3,7 +3,7 @@
 ## Context
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
-- Rail: a line down the right side, with one dot for each section. It shows how far you've read.
+- Rail: a line down the right side, with one dot for each section.
 - Body - sections: five sections, each only a title for now.
   - About (#9)
   - Mars Workbench (#10)
@@ -19,9 +19,9 @@
 
 ## States
 
-- *(pending)* **ST-1** The page opens in the system's theme:
-  - system set to light: `paper`, and the seal shows 墨;
-  - system set to dark: `ink`, and the seal shows 纸.
+- *(pending)* **ST-1** The page opens in the system's theme, and the seal shows it (TH-1):
+  - system set to light: `paper`;
+  - system set to dark: `ink`.
 - *(pending)* **ST-2** Until you press the seal, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
 - *(pending)* **ST-3** Once you press the seal, the page stays on the theme you picked, even if the system's setting changes.
 - *(pending)* **ST-4** A theme you pick lasts for this visit only. Reloading opens the page in the system's theme again.
@@ -35,7 +35,10 @@
     - phone: only the red dot;
   - five links: **About**, **Product**, **Projects**, **Work**, **Contact**;
   - the seal.
-- *(pending)* **HD-3** The current section's link has darker text and a red underline. No other link has them.
+- *(pending)* **HD-3** The current section's link has darker text and a red underline. Only that link has the underline.
+- *(pending)* **HD-4** Pointing at a link:
+  - desktop: its text darkens;
+  - phone: nothing changes.
 
 ## Rail
 
@@ -58,13 +61,15 @@
 - *(pending)* **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
-- *(pending)* **SEC-4** Each section has its own link: `#about`, `#workbench`, `#projects`, `#work`, `#contact`. Opening one lands on that section, with its title below the header.
+- *(pending)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header.
 
 ## Theme
 
 - *(pending)* **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
 - *(pending)* **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
-- *(pending)* **TH-3** On desktop, pointing at the seal shows the hint **Switch paper and ink**.
+- *(pending)* **TH-3** Pointing at the seal:
+  - desktop: the hint **Switch paper and ink** shows;
+  - phone: no hint shows.
 
 ## Fireworks
 
@@ -84,15 +89,21 @@
 - *(pending)* **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - Reduced motion: the page jumps there at once.
 - *(pending)* **MO-2** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
-  - Reduced motion: nothing moves. Still fireworks are drawn across the whole page at once, and they scroll with it.
+  - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
 - *(pending)* **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.
-- *(pending)* **MO-4** On desktop, pointing at the seal tilts it a little.
-  - Reduced motion: it still tilts, without the animation.
-- *(pending)* **MO-5** Switching the theme fades every colour on the page together, over about 0.45 seconds. Fireworks already on screen change colour at once.
+- *(pending)* **MO-4** Pointing at the seal:
+  - desktop: it tilts a little;
+  - phone: nothing happens;
+  - reduced motion: on desktop it still tilts, without the animation.
+- *(pending)* **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
   - Reduced motion: the theme switches at once.
-- *(pending)* **MO-6** A dot's name (RL-5) fades in.
+- *(pending)* **MO-6** A dot's name (RL-5) fades in over about 0.2 seconds.
   - Reduced motion: it shows at once.
+- *(pending)* **MO-7** A header link darkens (HD-4) over about 0.2 seconds.
+  - Reduced motion: at once.
+- *(pending)* **MO-8** When a dot is passed or becomes current (RL-4), it changes colour and size over about 0.25 seconds.
+  - Reduced motion: at once.
 
 ## Actions
 
@@ -110,6 +121,7 @@
 
 - *(pending)* **R1** A section becomes the current one when it reaches the upper half of the window. At the bottom of the page, the last section is current.
 - *(pending)* **R2** The page only scrolls up and down, never sideways.
+- *(pending)* **R3** The page stops wherever you stop scrolling. It never pulls you to the start of a section.
 
 ## Journeys
 
@@ -118,7 +130,7 @@
   - scroll down one window (A7): Mars Workbench is current, so **Product** is underlined, and the first dot is passed
   - click **Projects** in the header (A1): Projects is at the top and current
   - point at the fourth dot (A5): it shows **04 Work**
-  - click it (A3): Work is at the top and current
+  - click the fourth dot (A3): Work is at the top and current
   - click the seal (A4): the page is in `ink`, and the seal shows 纸
   - scroll to the bottom (A7): Contact is current, and the fill is full
   - click the brand (A2): About is at the top, and the fill is empty
