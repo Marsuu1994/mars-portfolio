@@ -13,7 +13,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
 - Interactive components: Radix Primitives (Styling)
-- Tests: Vitest (unit) + Playwright (e2e, both widths, both themes)
+- Tests: Vitest (unit, and component in browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes)
 - Language: TypeScript
 
 ## Project Structure
@@ -26,7 +26,7 @@ src/
 └── components/                    # Two layers (Component placement)
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
-e2e/                               # Playwright specs, one per page
+e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
@@ -59,7 +59,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 | Before you edit… | Read first |
 | --- | --- |
-| a test (`*.unit.test.ts`, `e2e/`, `test/`) | `test/README.md` |
+| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
 | a spike (`design/spike/`) | `design/spike/README.md` |
 | a spec (`design/specs/`) | `design/specs/README.md` |
 | a mockup (`design/mockup/`) | `design/README.md` › Mockups |
@@ -101,7 +101,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 ## UI Workflow
 
 - **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
-- **Verification is CI's and the owner's; a browser check is the exception.** CI runs the e2e suite on every push — every page, both widths, both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
+- **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it.
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
@@ -187,6 +187,8 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
-npm test             # Unit tests in UTC and Los Angeles time (CI)
+npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
+npm run test:unit    # Unit tests only
+npm run test:component  # Component tests only
 npm run test:e2e     # Playwright: every page, both widths, both themes (CI); reuses a running dev server
 ```

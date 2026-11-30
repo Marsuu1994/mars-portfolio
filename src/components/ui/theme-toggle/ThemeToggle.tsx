@@ -41,7 +41,14 @@ export const ThemeToggle = () => {
   const [stampCount, setStampCount] = useState(0);
   const fadeTimer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
+  /* Unmounted mid-fade, the page stops fading. */
+  useEffect(
+    () => () => {
+      window.clearTimeout(fadeTimer.current);
+      document.documentElement.classList.remove(THEME_FADING_CLASS);
+    },
+    [],
+  );
 
   /*
    * A change of the system's setting switches the page at once (spec MO-5):

@@ -1,5 +1,5 @@
 # Adapted from mars-workbench@3f741cc .github/workflows/ci.yml: no Prisma, no
-# Postgres, no integration or component jobs; the spec-coverage job from
+# Postgres, no integration job; the spec-coverage and component jobs from
 # mars-workbench@368bed5, with no legacy docs to compare with main.
 name: CI
 on: push
@@ -87,7 +87,22 @@ jobs:
       - name: Node and dependencies
         uses: ./.github/actions/setup
       - name: Run unit tests
-        run: npm test
+        run: npm run test:unit
+
+  component:
+    name: Component tests (Vitest browser)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Chromium
+        uses: ./.github/actions/chromium
+      # Each component test renders in Chromium, against the site's CSS, on a
+      # desktop window and on a phone's touch screen.
+      - name: Run component tests
+        run: npm run test:component
 
   e2e:
     name: End-to-end tests (Playwright)
