@@ -169,6 +169,7 @@ describe('ThemeToggle', () => {
     await nextFrames();
     expect(motionsOn(face())).toEqual([]);
     expect(sealPose().scale > atRest.scale + 0.03).toBe(!isPhone());
+    expect(Math.abs(sealPose().turn - atRest.turn) > 1).toBe(!isPhone());
     expect(hintShown()).toBe(!isPhone());
     if (!isPhone()) {
       expect(motionsOn(tooltip(SEAL_HINT).element())).toEqual([]);
