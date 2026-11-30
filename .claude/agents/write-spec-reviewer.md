@@ -19,16 +19,16 @@ The main session sends the spec's path, the mockup's path and its decided tab, t
 
 ## Check
 
-Hold each item the diff adds or marks against every rule in the standard. Two of them you check from the mockup's side, not the item's:
+Check each item the diff adds or changes against every rule in the standard. Also check two things from the mockup's side:
 
-- **Coverage**: list what the decided tab shows, sorted as Writing items from a design › Covers the design sorts it. A line that no item, case inside one, Actions row or rule covers, and that isn't among the brief's open questions, goes under Missing.
-- **Fidelity**: an item says what the mockup shows, with the same numbers, caps, orders and widths. An item that contradicts the mockup or its script fails.
+- **Coverage**: every line of the mockup's spec outline and notes has an item. If a line has none, and it isn't one of the brief's open questions, list it under Missing.
+- **Fidelity**: each item matches the mockup or what the owner said. If it contradicts them, it fails. If only the mockup's code backs it, it fails too, and it becomes a question for the owner (`design/README.md` › Mockups).
 
 For Decidable:
 
-1. Pick one case the mockup shows, with its data.
-2. Say what the screen shows in that case, from the item's words alone.
-3. If the words allow two answers, the item fails. Give the reading the mockup's script supports.
+1. Pick one case the mockup shows.
+2. From the item's words alone, say what the screen shows in that case.
+3. If the words could mean two different things, the item fails. In the fix, say which meaning the mockup or the owner's words point to. If neither does, it's a question for the owner.
 
 ## The report
 

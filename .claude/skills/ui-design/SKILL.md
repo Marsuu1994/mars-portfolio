@@ -25,9 +25,17 @@ Before drawing, find how other products solve the same problem — what the rese
 
 ## 4. Options
 
-Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says — options, research, language — ranked by the Principles, with your recommendation. Draw what the owner will actually meet: the real combinations of data side by side (a habit-heavy day, a one-colour day), not one tidy case; and where the design is an interaction, make After clickable, so the owner tries it rather than reads about it. A design with several parts goes one module at a time, each on its own tab, merged into one final tab at the end. Check it renders before pushing: every screen, every theme, no console errors.
+Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says:
 
-Update the design's issue to say what the design does, and link the mockup from it (AGENTS.md › Issues). When the owner asks for the PR (AGENTS.md › Version Control), open it with the mockup's private artifact link at the top of the description and the questions the owner has to decide under it; the Mockup links check prints the exact line when it is missing.
+- Options side by side, ranked by the Principles, with your recommendation.
+- Real data, not one tidy case. Show the combinations the owner will actually meet.
+- For an interaction, make After clickable, so the owner can try it.
+- A design with several parts: one module per tab, then one final tab that puts them together.
+- Its notes and its spec outline, kept in step with the drawing every round.
+
+Before pushing, check it renders: every screen, every theme, no console errors.
+
+Update the design's issue to say what the design does, and link the mockup from it (AGENTS.md › Issues). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md` › Mockups) and the owner's open questions under it.
 
 ## 5. Review rounds
 
