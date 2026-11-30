@@ -16,11 +16,13 @@ The site's design: what it looks like, why, and what is still open. The code liv
 
 ## Mockups
 
-> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups, without its freshness script or Mockup links check.
+> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups; the link and freshness rules from `mars-workbench`@`368bed5`.
 
 A file in `mockup/` is a design that isn't built yet: a full, self-contained HTML document, with a doctype and a viewport tag so it shows at phone width on a phone, inline styles and no shared stylesheets. It has tabs: the design itself, its notes, and its spec outline (below).
 
-- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes. Link it from its spike, its issue and its PR's description through raw.githack (the repository is public): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. A branch link can show a copy a few minutes old; reload it after a push.
+- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes; link it from its spike and its issue.
+- Link it in its PR's description, rendered through raw.githack (the repository is public, no sign-in): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
+- Put the freshness script in its `<head>` — the `<script data-mockup-latest>` block of any current mockup, copied as is. A branch link on raw.githack can serve a copy minutes old; the script moves the page to the newest commit's link, which never goes stale, so the description's branch link always opens the latest round. The Mockup links check fails a changed mockup without it.
 - When the owner has to choose, draw every option side by side, each at desktop and phone width where the design needs both. Rank them by `design-language/README.md` › Principles, and say which you recommend.
 - Back a choice with research: how others solve it, each point with its source.
 - A mockup is the visual reference for a design. Its notes list every behaviour the design adds, especially each motion: what starts it, how long it lasts, and how many show at once. Only what the notes list is part of the design. Whatever else the mockup's code happens to do doesn't count.
