@@ -102,7 +102,7 @@
   - Reduced motion: it shows at once.
 - *(pending)* **MO-7** A header link darkens (HD-4) over about 0.2 seconds.
   - Reduced motion: at once.
-- *(pending)* **MO-8** When a dot is passed or becomes current (RL-4), it changes colour and size over about 0.25 seconds.
+- *(pending)* **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
   - Reduced motion: at once.
 
 ## Actions
