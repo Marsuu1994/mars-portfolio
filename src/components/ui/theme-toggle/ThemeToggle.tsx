@@ -6,6 +6,7 @@ import {
   Theme,
   pickTheme,
   readTheme,
+  subscribeToSystemTheme,
   subscribeToTheme,
 } from '../theme/currentTheme';
 import {Tooltip, TooltipSide} from '../tooltip/Tooltip';
@@ -41,6 +42,21 @@ export const ThemeToggle = () => {
   const fadeTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
+
+  /*
+   * A change of the system's setting switches the page at once (spec MO-5):
+   * the colour transitions it sets off on links and dots end straight away.
+   */
+  useEffect(
+    () =>
+      subscribeToSystemTheme(() =>
+        document
+          .getAnimations()
+          .filter(animation => animation instanceof CSSTransition)
+          .forEach(transition => transition.finish()),
+      ),
+    [],
+  );
 
   const fadeColours = () => {
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;

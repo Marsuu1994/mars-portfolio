@@ -49,9 +49,10 @@ export const startFireworks = (
   const widthKey = () => widthOf(desktop.matches);
 
   const launch = (born: number, wholePage: boolean) => {
-    const sheet = document
-      .querySelector(FIREWORKS_SHEET_SELECTOR)
-      ?.getBoundingClientRect();
+    const {left: sheetLeft = 0, right: sheetRight = width} =
+      document
+        .querySelector(FIREWORKS_SHEET_SELECTOR)
+        ?.getBoundingClientRect() ?? {};
     const {scrollY} = window;
     const zones = launchZones({
       isDesktop: desktop.matches,
@@ -59,8 +60,8 @@ export const startFireworks = (
       viewportHeight: height,
       scrollY,
       pageHeight: document.documentElement.scrollHeight,
-      sheetLeft: sheet?.left ?? 0,
-      sheetRight: sheet?.right ?? width,
+      sheetLeft,
+      sheetRight,
       wholePage,
     });
     const avoid = desktop.matches
@@ -122,8 +123,9 @@ export const startFireworks = (
       lastLaunch,
       random,
     });
+    const {count, stagger} = plan;
     lastLaunch = plan.lastLaunch;
-    for (let i = 0; i < plan.count; i++) launch(now + i * plan.stagger, false);
+    for (let i = 0; i < count; i++) launch(now + i * stagger, false);
     render(now);
     frame = window.requestAnimationFrame(tick);
   };
@@ -146,9 +148,10 @@ export const startFireworks = (
   };
 
   const resize = () => {
-    pixelRatio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    const {devicePixelRatio, innerWidth, innerHeight} = window;
+    pixelRatio = Math.min(MAX_PIXEL_RATIO, devicePixelRatio || 1);
+    width = innerWidth;
+    height = innerHeight;
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     live = [];

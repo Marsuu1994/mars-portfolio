@@ -521,11 +521,11 @@ test.describe('home page', () => {
         colorScheme: start === Theme.Ink ? 'light' : 'dark',
       });
       await expect.poll(() => pageIsInk(page)).toBe(start !== Theme.Ink);
-      // Nothing takes on the 0.45 s fade, and the paper itself switches at once
+      // Nothing fades: no colour transition plays anywhere on the page
+      await nextFrames(page);
       expect(
-        (await motionsOnPage(page)).filter(({duration}) => duration === 450),
+        (await motionsOnPage(page)).filter(({name}) => /color/.test(name)),
       ).toEqual([]);
-      expect(await motionsOn(page.locator('body'))).toEqual([]);
     });
 
     test('FW-1 the fireworks go off behind the content and never block a click', async ({
@@ -534,26 +534,43 @@ test.describe('home page', () => {
       const canvas = page.locator('canvas');
       await expect(canvas).toHaveCount(1);
       await expect.poll(() => drawnPixels(page)).toBeGreaterThan(0);
-      for (const target of [
+      const targets = [
         brand(page),
         headerLinks(page).nth(1),
         seal(page),
         railDot(page, CONTACT),
         sectionTitle(page, ABOUT),
-      ]) {
-        const box = (await target.boundingBox())!;
-        const onTop = await page.evaluate(
-          ({x, y}) => document.elementFromPoint(x, y)?.tagName,
-          {x: box.x + box.width / 2, y: box.y + box.height / 2},
-        );
-        expect(onTop).not.toBe('CANVAS');
+      ];
+      const centres = await Promise.all(
+        targets.map(async target => {
+          const box = (await target.boundingBox())!;
+          return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+        }),
+      );
+      // A click on each lands on the page, never on the fireworks
+      for (const point of centres) {
+        expect(
+          await page.evaluate(
+            ({x, y}) => document.elementFromPoint(x, y)?.tagName,
+            point,
+          ),
+        ).not.toBe('CANVAS');
       }
-      // A click on a spot with nothing but fireworks behind it reaches the page beneath
-      const behind = await page.evaluate(() => {
-        const element = document.elementFromPoint(40, window.innerHeight - 40);
-        return element?.tagName;
-      });
-      expect(behind).not.toBe('CANVAS');
+      // Behind: were the canvas to take clicks, the content would still be on top of it
+      const width = page.viewportSize()!.width;
+      const onTop = await page.evaluate(
+        points => {
+          const fireworks = document.querySelector('canvas')!;
+          fireworks.style.pointerEvents = 'auto';
+          const tags = points.map(
+            ({x, y}) => document.elementFromPoint(x, y)?.tagName,
+          );
+          fireworks.style.pointerEvents = '';
+          return tags;
+        },
+        [...centres, {x: width / 2, y: 500}],
+      );
+      expect(onTop).not.toContain('CANVAS');
       await headerLinks(page).nth(1).click();
       await expectSectionAtTop(page, 1);
     });

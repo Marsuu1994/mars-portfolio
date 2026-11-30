@@ -138,15 +138,15 @@ const burstShape = (random: Random): Point[][] => {
 /** The points along a line, at most `step` apart. */
 const subdivide = (points: Point[], step: number): Point[] => [
   points[0],
-  ...points.slice(1).flatMap((end, index) => {
-    const start = points[index];
+  ...points.slice(1).flatMap(({x: endX, y: endY}, index) => {
+    const {x: startX, y: startY} = points[index];
     const count = Math.max(
       1,
-      Math.ceil(Math.hypot(end.x - start.x, end.y - start.y) / step),
+      Math.ceil(Math.hypot(endX - startX, endY - startY) / step),
     );
     return Array.from({length: count}, (_, part) => ({
-      x: start.x + ((end.x - start.x) * (part + 1)) / count,
-      y: start.y + ((end.y - start.y) * (part + 1)) / count,
+      x: startX + ((endX - startX) * (part + 1)) / count,
+      y: startY + ((endY - startY) * (part + 1)) / count,
     }));
   }),
 ];
@@ -168,14 +168,14 @@ const placeStroke = (
   const fine = subdivide(unitPoints, SHAPE.wobbleStep);
   const driftX = between(random, -wobble, wobble);
   const driftY = between(random, -wobble, wobble);
-  const points = fine.map((point, index) => {
+  const points = fine.map(({x: unitX, y: unitY}, index) => {
     const along = index / Math.max(1, fine.length - 1);
     const localX =
-      point.x * size +
+      unitX * size +
       between(random, -wobble, wobble) * SHAPE.pointWobble +
       driftX * along;
     const localY =
-      point.y * size +
+      unitY * size +
       between(random, -wobble, wobble) * SHAPE.pointWobble +
       driftY * along;
     return {
@@ -361,10 +361,11 @@ export const findSpot = ({
   if (zones.length === 0) return null;
   const reach = fireworkReach(size);
   for (let tries = 0; tries < PLACEMENT_TRIES; tries++) {
-    const zone = zones[Math.floor(random() * zones.length)];
+    const {left, top, right, bottom} =
+      zones[Math.floor(random() * zones.length)];
     const spot = {
-      x: between(random, zone.left + reach, zone.right - reach),
-      y: between(random, zone.top + reach, zone.bottom - reach),
+      x: between(random, left + reach, right - reach),
+      y: between(random, top + reach, bottom - reach),
     };
     if (overlapsAny(footprintOf(spot, reach), avoid)) continue;
     const farEnough = others.every(

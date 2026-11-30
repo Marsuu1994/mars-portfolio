@@ -28,7 +28,7 @@ export const pickTheme = (theme: Theme) => {
 };
 
 /** Calls `onChange` when the system's light or dark setting changes. */
-const subscribeToSystemTheme = (onChange: () => void) => {
+export const subscribeToSystemTheme = (onChange: () => void) => {
   const systemDark = window.matchMedia(SYSTEM_DARK_QUERY);
   systemDark.addEventListener('change', onChange);
   return () => systemDark.removeEventListener('change', onChange);
