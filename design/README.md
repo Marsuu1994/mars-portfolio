@@ -16,11 +16,11 @@ The site's design: what it looks like, why, and what is still open. The code liv
 
 ## Mockups
 
-> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups. This repository is private, so a mockup is viewed through a private Claude artifact instead of raw.githack, and has no freshness script or Mockup links check.
+> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups, without its freshness script or Mockup links check.
 
 A file in `mockup/` is a design that isn't built yet: self-contained HTML, inline styles, no shared stylesheets.
 
-- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round. Publish it as a private Claude artifact from the same path each round, so its link never changes; link it from its spike, its issue and its PR's description.
+- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes. Link it from its spike, its issue and its PR's description through raw.githack (the repository is public): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. A branch link can show a copy a few minutes old; reload it after a push.
 - When the owner has to choose, draw every option side by side, each at desktop and phone width where the design needs both. Rank them by `design-language/README.md` › Principles, and say which you recommend.
 - Back a choice with research: how others solve it, each point with its source.
 - A mockup is the visual reference for a design. Its notes list every behaviour the design adds, especially each motion: what starts it, how long it lasts, and how many show at once. Only what the notes list is part of the design. Whatever else the mockup's code happens to do doesn't count.
