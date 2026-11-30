@@ -5,14 +5,14 @@
 # viewer page and a manifest it reads, ready to publish as one claude.ai artifact:
 #   <out-dir>/index.html            the viewer page (copied from this folder)
 #   <out-dir>/mockups.json          the manifest: one entry per mockup
-#   <out-dir>/mockups/<ref>/<file>  each mockup, byte for byte as in git
+#   <out-dir>/mockups/<ref>/<file>  each mockup as in git, with frame-shim.js added to its head
 #   <out-dir>/files.json            published path → source path, for the publish call
 #
-# With no refs it takes every mockup on origin/main, and every mockup that an open
-# pull request changes, from that pull request's branch. A ref can also be a commit,
-# to show a mockup that is gone from every branch.
+# It takes every mockup on origin/main, and every mockup that an open pull request
+# changes, from that pull request's branch. Each extra ref adds every mockup on it;
+# a commit shows a mockup that is gone from every branch.
 #
-# Usage: design/mockup-viewer/build.sh <out-dir> [ref ...]
+# Usage: design/mockup-viewer/build.sh <out-dir> [extra-ref ...]
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
@@ -34,12 +34,11 @@ while IFS=$'\t' read -r branch number; do
   [ -n "$branch" ] && pr_of_branch[$branch]=$number
 done < <(gh api "repos/$repo/pulls?state=open&per_page=100" --jq '.[] | [.head.ref, .number] | @tsv')
 
-explicit_refs=$#
-refs=("$@")
-if [ "$explicit_refs" -eq 0 ]; then
-  refs=(origin/main)
-  for branch in "${!pr_of_branch[@]}"; do refs+=("origin/$branch"); done
-fi
+# main and every open pull request's branch, then any extra refs given.
+pr_refs=()
+for branch in "${!pr_of_branch[@]}"; do pr_refs+=("origin/$branch"); done
+extra_refs=("$@")
+refs=(origin/main "${pr_refs[@]}" "${extra_refs[@]}")
 
 rm -rf "$out"
 mkdir -p "$out/mockups"
@@ -56,7 +55,7 @@ for ref in "${refs[@]}"; do
   [[ "$ref" =~ ^[0-9a-f]{7,40}$ ]] && is_commit=true
   slug=$(printf '%s' "$branch" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
 
-  if [ "$explicit_refs" -eq 0 ] && [ "$ref" != origin/main ]; then
+  if [[ " ${pr_refs[*]} " == *" $ref "* ]]; then
     # A pull request's branch: only the mockups it changes, so main's don't show twice.
     files=$(git diff --name-only --diff-filter=AM "origin/main...$ref" -- "$mockup_dir" | grep '\.html$' || true)
   else
@@ -67,7 +66,14 @@ for ref in "${refs[@]}"; do
     file=$(basename "$path")
     name=${file%.html}
     mkdir -p "$out/mockups/$slug"
-    git show "$ref:$path" >"$out/mockups/$slug/$file"
+    # The copy gets frame-shim.js at the top of its head, so its Design tab shows inside the artifact.
+    git show "$ref:$path" | python3 -c '
+import re, sys
+page = sys.stdin.read()
+shim = "<script>\n" + open(sys.argv[1]).read() + "</script>\n"
+head = re.search(r"<head[^>]*>", page, re.I)
+sys.stdout.write(page[:head.end()] + "\n" + shim + page[head.end():] if head else shim + page)
+' "$viewer_dir/frame-shim.js" >"$out/mockups/$slug/$file"
     title=$(grep -o -m1 '<title>[^<]*' "$out/mockups/$slug/$file" | sed 's/<title>//' || true)
     sha=$(git log -1 --format=%H "$ref" -- "$path")
     date=$(git log -1 --format=%cI "$ref" -- "$path")

@@ -3,6 +3,8 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   // An export its own file still uses isn't dead code.
   "ignoreExportsUsedInFile": true,
+  // build.sh copies it into each mockup the viewer publishes; nothing imports it.
+  "ignore": ["design/mockup-viewer/frame-shim.js"],
   "ignoreDependencies": [
     // postcss.config.mjs is loaded by Next's own bundled PostCSS.
     "postcss",
