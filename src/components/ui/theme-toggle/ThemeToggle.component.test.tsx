@@ -90,7 +90,7 @@ describe('ThemeToggle', () => {
     await expectTheme(Theme.Paper);
   });
 
-  it('TH-3 A6 MO-4 pointing at the seal shows its hint at once, and turns and grows the seal a little over about 0.25 s, on desktop; a phone shows neither', async () => {
+  it('TH-3 A6 MO-4 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {
     await renderSeal();
     const atRest = sealPose();
     await userEvent.hover(seal());
@@ -100,7 +100,7 @@ describe('ThemeToggle', () => {
       expect(hintShown()).toBe(false);
       return;
     }
-    // At once: no delay before the hint starts to show
+    // No wait before the hint starts to show
     await nextFrames(3);
     expect(hintShown()).toBe(true);
     // It reads as written, not in capitals
@@ -112,6 +112,11 @@ describe('ThemeToggle', () => {
       .poll(() => sealPose().scale)
       .toBeGreaterThan(atRest.scale + 0.03);
     expect(Math.abs(sealPose().turn - atRest.turn)).toBeGreaterThan(1);
+    // Watch for the motion while the pointer is still moving away
+    const leaving = userEvent.unhover(seal());
+    await expectMotion(face, {name: 'transform', duration: 250});
+    await leaving;
+    await expect.poll(sealPose).toEqual(atRest);
   });
 
   it("TH-3 the seal's hint shows when the seal has keyboard focus, on desktop; never on a phone", async () => {
@@ -122,12 +127,15 @@ describe('ThemeToggle', () => {
     expect(hintShown()).toBe(!isPhone());
   });
 
-  it('MO-4 while pressed, the seal shrinks a little', async () => {
+  it('MO-4 on both screens, the seal shrinks a little while pressed, and is back as it was once let go', async () => {
     await renderSeal();
     const atRest = sealPose();
     await commands.holdPointer('button');
     await expect.poll(() => sealPose().scale).toBeLessThan(atRest.scale - 0.03);
     await commands.releasePointer();
+    await userEvent.unhover(seal());
+    // Letting go presses the seal, so its stamp plays first (MO-3)
+    await expect.poll(sealPose, {timeout: 2000}).toEqual(atRest);
   });
 
   it("MO-6 the seal's hint fades in over about 0.2 s, and out the same way, on desktop", async () => {
@@ -153,7 +161,7 @@ describe('ThemeToggle', () => {
     expect(transformOf(face())).toBe(atRest);
   });
 
-  it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and on desktop it still turns and grows when pointed at, without the animation', async () => {
+  it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and on desktop it still turns and grows when pointed at and shrinks while pressed, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderSeal();
     const atRest = sealPose();
@@ -167,6 +175,15 @@ describe('ThemeToggle', () => {
       await userEvent.unhover(seal());
       await nextFrames();
       expect(hintShown()).toBe(false);
+      await commands.holdPointer('button');
+      await nextFrames();
+      expect(sealPose().scale).toBeLessThan(atRest.scale - 0.03);
+      expect(motionsOn(face())).toEqual([]);
+      await commands.releasePointer();
+      await userEvent.unhover(seal());
+      await expectTheme(Theme.Ink);
+      await userEvent.click(seal());
+      await expectTheme(Theme.Paper);
     }
     await userEvent.click(seal());
     await nextFrames();

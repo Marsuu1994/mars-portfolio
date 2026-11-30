@@ -68,7 +68,7 @@
 - **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
 - **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
 - **TH-3** The seal's hint, **Switch paper and ink**:
-  - desktop: it shows at once below the seal when you point at it, or when the seal has keyboard focus;
+  - desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
   - phone: no hint shows.
 
 ## Fireworks
@@ -92,10 +92,11 @@
   - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.
-- **MO-4** Pointing at the seal:
-  - desktop: it turns a little and grows a little, over about 0.25 seconds; while pressed, it shrinks a little;
-  - phone: nothing happens;
-  - reduced motion: on desktop it still turns and grows, without the animation.
+- **MO-4** Pointing at and pressing the seal:
+  - desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
+  - phone: pointing does nothing;
+  - pressed, on both: it shrinks a little while held, and is back as it was once let go;
+  - reduced motion: on desktop it still turns and grows, and it still shrinks while pressed, without the animation.
 - **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
   - Reduced motion: the theme switches at once.
   - A change of the system's setting (ST-2) switches the page at once, without the fade.
