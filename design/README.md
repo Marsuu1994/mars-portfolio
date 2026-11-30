@@ -16,14 +16,17 @@ The site's design: what it looks like, why, and what is still open. The code liv
 
 ## Mockups
 
-> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups. This repository is private, so a mockup is viewed through a private Claude artifact instead of raw.githack, and has no freshness script or Mockup links check.
+> Adapted from `mars-workbench`@`3f741cc` `design/README.md` › Mockups; the link and freshness rules from `mars-workbench`@`368bed5`.
 
-A file in `mockup/` is a design that isn't built yet: self-contained HTML, inline styles, no shared stylesheets.
+A file in `mockup/` is a design that isn't built yet: a full, self-contained HTML document, with a doctype and a viewport tag so it shows at phone width on a phone, inline styles and no shared stylesheets. It has three tabs, floating at the bottom of the screen: the design itself, its notes, and its spec outline (below). Each tab is a whole page; switching swaps the page.
 
-- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round. Publish it as a private Claude artifact from the same path each round, so its link never changes; link it from its spike, its issue and its PR's description.
+- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes; link it from its spike and its issue.
+- Link it in its PR's description, rendered through raw.githack (the repository is public, no sign-in): `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`. The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
+- Put the freshness script in its `<head>` — the `<script data-mockup-latest>` block of any current mockup, copied as is. A branch link on raw.githack can serve a copy minutes old; the script moves the page to the newest commit's link, which never goes stale, so the description's branch link always opens the latest round. The Mockup links check fails a changed mockup without it.
 - When the owner has to choose, draw every option side by side, each at desktop and phone width where the design needs both. Rank them by `design-language/README.md` › Principles, and say which you recommend.
 - Back a choice with research: how others solve it, each point with its source.
-- A mockup settles how a design looks and feels. What it implies about behaviour — an order, what a count counts, an edge case — goes into the spec, not decided on the drawing.
+- A mockup is the visual reference for a design. Its notes list every behaviour the design adds, especially each motion: what starts it, how long it lasts, and how many show at once. Only what the notes list is part of the design. Whatever else the mockup's code happens to do doesn't count.
+- A mockup has a spec outline (spec 大纲), in Chinese with English terms for product and technical words, like the spikes. It lists the spec's Context, then each area's items, one line each. Behaviour the drawing can't show, like an order or an edge case, is decided here. The owner reviews it together with the drawing. Once the design is decided, `write-spec` turns each line into an item.
 - Write the narrative (notes, labels, research) in Chinese with English terms, like the spikes; the site's own copy on the drawn pages stays English.
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
 - New UI goes design → spec → implementation (AGENTS.md › UI Workflow), walked by the `ui-design`, `write-spec` and `implement-spec` skills.

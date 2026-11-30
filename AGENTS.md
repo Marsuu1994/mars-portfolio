@@ -28,7 +28,7 @@ src/
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per page
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, spec coverage
+scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context
 design/                            # Design docs — index in design/README.md
@@ -69,7 +69,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 ### Issues
 
-Open work lives in GitHub issues, one per thing to do, never in a file. A PR names the issue it closes (`Closes #n`), and a spike or a mockup is linked from its issue. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
+Open work lives in GitHub issues, one per thing to do, never in a file. An issue is opened only when the owner approves it; an agent proposes one and waits, and never opens one on its own. A PR names the issue it closes (`Closes #n`), and a spike or a mockup is linked from its issue. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
 
 Each issue carries one label:
 
@@ -185,6 +185,7 @@ npm run format       # Format all code with Prettier
 npm run format:check # Verify formatting (CI)
 npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
+npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
 npm test             # Unit tests in UTC and Los Angeles time (CI)
 npm run test:e2e     # Playwright: every page, both widths, both themes (CI); reuses a running dev server
