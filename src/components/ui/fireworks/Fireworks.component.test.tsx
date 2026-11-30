@@ -25,8 +25,8 @@ const [ABOUT, , , , CONTACT] = SECTIONS;
 
 /** The rail's box, with a little room either side */
 const railArea = () => {
-  const box = boxOf(rail().element());
-  return {...box, left: box.left - 4, width: box.width + 8};
+  const {left, top, width, height} = boxOf(rail().element());
+  return {left: left - 4, top, width: width + 8, height};
 };
 
 /** The sheet's column, top to bottom of the window */

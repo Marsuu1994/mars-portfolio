@@ -47,15 +47,14 @@ const PHONE = {
 
 /** Every point of a firework's drawing, sparks at their furthest included */
 const drawnPoints = (spot: Point, size: number, random: Random) => {
-  const firework = createFirework(spot, size, 0, random);
-  const lines = [...firework.strokes, ...firework.echoes].flatMap(
-    stroke => stroke.points,
-  );
-  const sparks = firework.sparks.map(({angle, reach}) => ({
-    x: spot.x + Math.cos(angle) * size * reach,
-    y: spot.y + Math.sin(angle) * size * reach,
+  const {strokes, echoes, sparks} = createFirework(spot, size, 0, random);
+  const {x, y} = spot;
+  const lines = [...strokes, ...echoes].flatMap(({points}) => points);
+  const sparkEnds = sparks.map(({angle, reach}) => ({
+    x: x + Math.cos(angle) * size * reach,
+    y: y + Math.sin(angle) * size * reach,
   }));
-  return [...lines, ...sparks];
+  return [...lines, ...sparkEnds];
 };
 
 const inside = ({x, y}: Point, {left, top, right, bottom}: Area) =>
@@ -95,17 +94,17 @@ describe('fireworkGeometry', () => {
     );
     expect(spots.length).toBeGreaterThan(20);
     for (const spot of spots) {
-      for (const point of drawnPoints(
+      for (const {x, y} of drawnPoints(
         spot,
         FIREWORK_SIZE[Width.Desktop],
         random,
       )) {
-        const inLeftMargin = point.x < DESKTOP.sheetLeft;
+        const inLeftMargin = x < DESKTOP.sheetLeft;
         // The rail's box starts 46px from the window's right edge
         const inRightMargin =
-          point.x > DESKTOP.sheetRight && point.x < DESKTOP.viewportWidth - 46;
+          x > DESKTOP.sheetRight && x < DESKTOP.viewportWidth - 46;
         expect(inLeftMargin || inRightMargin).toBe(true);
-        expect(point.y).toBeGreaterThan(56);
+        expect(y).toBeGreaterThan(56);
       }
     }
   });
@@ -148,9 +147,15 @@ describe('fireworkGeometry', () => {
       let lastLaunch = 0;
       let highest = 0;
       for (let now = 0; now < 20_000; now += 16) {
-        const plan = planLaunches({onScreen, most, now, lastLaunch, random});
-        onScreen += plan.count;
-        lastLaunch = plan.lastLaunch;
+        const {count, lastLaunch: nextLaunch} = planLaunches({
+          onScreen,
+          most,
+          now,
+          lastLaunch,
+          random,
+        });
+        onScreen += count;
+        lastLaunch = nextLaunch;
         highest = Math.max(highest, onScreen);
         // Now and then one burns out, or the page scrolls a screen away
         if (random() < 0.05) onScreen = Math.max(0, onScreen - 1);
@@ -183,9 +188,9 @@ describe('fireworkGeometry', () => {
       random,
     );
     const burstRadius = FIREWORK_SIZE[Width.Phone] * 1.25;
-    spots.forEach((spot, index) =>
-      spots.slice(index + 1).forEach(other => {
-        expect(Math.hypot(spot.x - other.x, spot.y - other.y)).toBeGreaterThan(
+    spots.forEach(({x: spotX, y: spotY}, index) =>
+      spots.slice(index + 1).forEach(({x: otherX, y: otherY}) => {
+        expect(Math.hypot(spotX - otherX, spotY - otherY)).toBeGreaterThan(
           burstRadius * 2,
         );
       }),
