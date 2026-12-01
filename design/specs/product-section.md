@@ -37,7 +37,7 @@
 ## Section card
 
 - **CARD-1** A card has three parts, from top to bottom: the seal strip, the drawing area and the text.
-- **CARD-2** A card looks the same when you point at it or press it. Only its peek (DRAW-4) and View more (TXT-4) change.
+- **CARD-2** A card looks the same when you point at it or press it. Only its peek or its arrow (DRAW-4) and View more (TXT-4) change.
 - **CARD-3** A card is the same height whichever case it shows: the height that the case with the tallest text needs.
 
 ### Seal strip
@@ -49,8 +49,8 @@
 
 - **DRAW-1** The drawing area shows the whole drawing of the current case, and a peek at one edge. The peek is about a fifteenth of the drawing area's width. ST-1 to ST-3 say which edge.
 - **DRAW-2** A peek has a chevron in its middle, pointing the way the peek goes: right on the right edge, left on the left edge.
-- **DRAW-3** The arrow at a middle case is a bare chevron, with no circle or plate behind it. It sits over the left edge of the drawing, halfway up the drawing area.
-- **DRAW-4** Pointing at a peek:
+- **DRAW-3** The arrow at a middle case is a strip at the left edge of the drawing area, the size of a peek, with a chevron in its middle pointing left. It lies over the current case's own drawing, so no line parts it from the rest of the drawing, and nothing is behind the chevron but the drawing.
+- **DRAW-4** Pointing at a peek, or at the arrow at a middle case (DRAW-3):
   - desktop: the whole strip darkens a little;
   - phone: nothing changes.
 
@@ -74,7 +74,7 @@
   - Reduced motion: the drawing and the text change at once.
 - **MO-2** An arrow that can no longer be used fades out over about 0.2 seconds, and can't be pressed once it's gone: the arrow on the left when the card reaches its first case, and the chevron on the right when it reaches its last. It fades in the same way when it can be used again.
   - Reduced motion: it goes and comes back at once.
-- **MO-3** A peek darkens (DRAW-4) over about 0.2 seconds.
+- **MO-3** A peek, or the arrow at a middle case, darkens (DRAW-4) over about 0.2 seconds.
   - Reduced motion: at once.
 - **MO-4** When View more is pressed (A5), the Coming soon banner (BAN-1) fades in over about 0.2 seconds. It fades out when its time is up.
   - Reduced motion: it shows and goes at once.
@@ -88,7 +88,7 @@
 | A3 | Change case by swiping | swipe sideways on a card's drawing area, with a finger or on a trackpad | a swipe to the left shows the next case, and one to the right the previous case, as in A1 |
 | A4 | Change case from the keyboard | press the left or the right arrow key while a card's drawing area has keyboard focus | the card shows the previous or the next case, as in A1 |
 | A5 | Open a case | click View more on a section card | the case's detail page opens. Until the detail pages exist, the Coming soon banner shows instead (BAN-1, MO-4) |
-| A6 | See that a peek can be pressed | point at a peek, on desktop | the whole strip darkens a little (DRAW-4, MO-3) |
+| A6 | See that a peek or the arrow can be pressed | point at a peek, or at the arrow at a middle case, on desktop | the whole strip darkens a little (DRAW-4, MO-3) |
 | A7 | See that View more can be pressed | point at View more, on desktop | it gets an underline (TXT-4) |
 
 ## Rules

@@ -24,7 +24,7 @@ ProductSection                     the section: title, tagline, demo, cards
 │       │   ├── drawing area       a render function: the strip of drawings that scrolls sideways
 │       │   │   ├── CaseDrawingFigure × 3    sketches/: a case's drawing, as an SVG
 │       │   │   │   └── one sketch           sketches/: the one the case's `drawing` names
-│       │   │   └── CarouselArrow × 2        previous and next: a peek, or a bare chevron
+│       │   │   └── CarouselArrow × 2        previous and next: a strip at each edge, with a chevron
 │       │   └── CaseText × 3       a case's title, description and View more; only the current case's shows
 │       └── Toast                  ../../ui/toast: the Coming soon banner
 ```

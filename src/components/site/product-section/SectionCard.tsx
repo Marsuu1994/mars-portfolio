@@ -4,7 +4,7 @@ import {type KeyboardEvent, useRef, useState} from 'react';
 import {classNames} from '@/components/ui/classNames';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
 import type {SectionCard as SectionCardContent} from '@/content/productSection';
-import {ArrowDirection, ArrowShape, CarouselArrow} from './CarouselArrow';
+import {ArrowDirection, CarouselArrow} from './CarouselArrow';
 import {CaseText} from './CaseText';
 import {caseAfterStep, caseAtScroll, positionLabel} from './carouselPosition';
 import {PEEK_STYLE, cardLabel, caseLabel} from './constants';
@@ -150,14 +150,11 @@ export const SectionCard = ({
       </div>
       <CarouselArrow
         direction={ArrowDirection.Previous}
-        // At the last case the previous drawing peeks on the left, and that strip is the arrow
-        shape={isLast ? ArrowShape.Peek : ArrowShape.BareChevron}
         usable={!isFirst}
         onPress={() => stepBy(-1)}
       />
       <CarouselArrow
         direction={ArrowDirection.Next}
-        shape={ArrowShape.Peek}
         usable={!isLast}
         onPress={() => stepBy(1)}
       />

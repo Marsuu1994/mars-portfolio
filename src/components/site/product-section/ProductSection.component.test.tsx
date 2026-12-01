@@ -93,10 +93,11 @@ const jumpsAtOnce = (samples: number[], target: number) =>
   );
 
 /**
- * A peek is the whole strip at one edge of the drawing area, with a chevron
- * in its middle that points the way the peek goes (DRAW-2).
+ * A peek, like the arrow at a middle case, is the whole strip at one edge of
+ * the drawing area, with a chevron in its middle that points the way it goes
+ * (DRAW-2, DRAW-3).
  */
-const expectPeek = (arrow: Element, area: Element, edge: 'left' | 'right') => {
+const expectStrip = (arrow: Element, area: Element, edge: 'left' | 'right') => {
   const arrowBox = boxOf(arrow);
   const areaBox = boxOf(area);
   expect(Math.abs(arrowBox.height - areaBox.height)).toBeLessThan(1.5);
@@ -222,7 +223,7 @@ describe('product section', () => {
       }
     });
 
-    it('ST-2 DRAW-3 SEAL-2 A1 A2 at a middle case the next drawing peeks on the right, and a bare chevron sits over the left edge of the drawing, halfway up; it goes back a case, and the position follows', async () => {
+    it('ST-2 DRAW-3 SEAL-2 A1 A2 at a middle case the next drawing peeks on the right, and the arrow is a strip the size of a peek on the left, over the current drawing; it goes back a case, and the position follows', async () => {
       const positionBox = boxOf(position(DESIGN).element());
       const stripBox = boxOf(sealStrip(DESIGN));
       expect(stripBox.right - positionBox.right).toBeGreaterThanOrEqual(0);
@@ -242,16 +243,19 @@ describe('product section', () => {
 
       const arrow = previousArrow(DESIGN).element();
       await expect.poll(() => opacityOf(arrow)).toBe('1');
-      const {borderTopWidth, boxShadow} = getComputedStyle(arrow);
+      // A strip the size of a peek, with nothing of its own behind the chevron
+      expectStrip(arrow, area, 'left');
+      const {borderLeftWidth, borderRightWidth, boxShadow} =
+        getComputedStyle(arrow);
       expect(backgroundOf(arrow)).toBe(TRANSPARENT);
-      expect(parseFloat(borderTopWidth)).toBe(0);
+      expect(parseFloat(borderLeftWidth)).toBe(0);
+      expect(parseFloat(borderRightWidth)).toBe(0);
       expect(boxShadow).toBe('none');
+      // It lies over the current drawing alone, so no drawing's edge crosses it
       const arrowBox = boxOf(arrow);
-      expect(arrowBox.left).toBeGreaterThanOrEqual(areaBox.left);
-      expect(arrowBox.right - areaBox.left).toBeLessThan(areaBox.width / 4);
-      expect(arrowBox.height).toBeLessThan(areaBox.height / 2);
-      expect(centreOffset(arrow, area).upAndDown).toBeLessThan(1.5);
-      expect(chevronDirection(arrow)).toBe('left');
+      const secondBox = boxOf(second);
+      expect(secondBox.left).toBeLessThanOrEqual(arrowBox.left + 1.5);
+      expect(secondBox.right).toBeGreaterThan(arrowBox.right);
 
       await userEvent.click(previousArrow(DESIGN));
       await expectPosition(DESIGN, '1 / 3');
@@ -260,7 +264,7 @@ describe('product section', () => {
     it('ST-3 DRAW-2 A1 at the last case the previous drawing peeks in on the left and nothing is on the right; each peek is a strip with a chevron in its middle, pointing its way', async () => {
       const area = drawingArea(DESIGN);
       const next = nextArrow(DESIGN).element();
-      expectPeek(next, area, 'right');
+      expectStrip(next, area, 'right');
 
       await userEvent.click(nextArrow(DESIGN));
       await expectPosition(DESIGN, '2 / 3');
@@ -278,7 +282,7 @@ describe('product section', () => {
       await expect.poll(() => arrowIsShown(next)).toBe(false);
 
       const previous = previousArrow(DESIGN).element();
-      expectPeek(previous, area, 'left');
+      expectStrip(previous, area, 'left');
       await userEvent.click(previousArrow(DESIGN));
       await expectPosition(DESIGN, '2 / 3');
     });
@@ -401,25 +405,37 @@ describe('product section', () => {
       await expect.poll(decoration).toBe('underline');
     });
 
-    it('DRAW-4 MO-3 A6 pointing at a peek darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
-      const peek = () => nextArrow(DESIGN).element();
-      expect(backgroundOf(peek())).toBe(TRANSPARENT);
-      // Watched from before the pointer arrives: the tint takes 0.2 s, and
-      // could be over by the time a slow machine reports the hover
-      const darkening = isPhone()
-        ? null
-        : expectMotion(peek, {name: 'background-color', duration: 200});
-      await userEvent.hover(nextArrow(DESIGN));
-      if (isPhone()) {
-        await nextFrames(10);
-        expect(backgroundOf(peek())).toBe(TRANSPARENT);
-        expect(motionsOn(peek())).toEqual([]);
-        return;
-      }
-      await darkening;
+    it('DRAW-4 MO-3 A6 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+      /** Points at an arrow of the Design card, and asserts what its strip does. */
+      const expectDarkensWhenPointedAt = async (arrowOf: typeof nextArrow) => {
+        const strip = () => arrowOf(DESIGN).element();
+        expect(backgroundOf(strip())).toBe(TRANSPARENT);
+        // Watched from before the pointer arrives: the tint takes 0.2 s, and
+        // could be over by the time a slow machine reports the hover
+        const darkening = isPhone()
+          ? null
+          : expectMotion(strip, {name: 'background-color', duration: 200});
+        await userEvent.hover(arrowOf(DESIGN));
+        if (isPhone()) {
+          await nextFrames(10);
+          expect(backgroundOf(strip())).toBe(TRANSPARENT);
+          expect(motionsOn(strip())).toEqual([]);
+          return;
+        }
+        await darkening;
+        await expect
+          .poll(() => backgroundOf(strip()))
+          .toBe(resolveColour('var(--tint)'));
+      };
+      // The peek on the right, at the first case
+      await expectDarkensWhenPointedAt(nextArrow);
+      // The arrow on the left, at a middle case
+      await userEvent.click(nextArrow(DESIGN));
+      await expectPosition(DESIGN, '2 / 3');
       await expect
-        .poll(() => backgroundOf(peek()))
-        .toBe(resolveColour('var(--tint)'));
+        .poll(() => opacityOf(previousArrow(DESIGN).element()))
+        .toBe('1');
+      await expectDarkensWhenPointedAt(previousArrow);
     });
 
     it('MO-1 changing case scrolls the drawing area smoothly to the new drawing and fades the old text out and the new one in over about 0.25 s; then the card is as at rest, the same height', async () => {
