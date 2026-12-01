@@ -1,13 +1,24 @@
 import type {CSSProperties} from 'react';
 import {useCurrentFrame} from 'remotion';
-import {APP_COLORS, CLAUDE_COLORS, FONT_MONO, FONT_SANS} from '../constants';
-import {fadeIn} from '../motion';
+import {
+  APP_COLORS,
+  CLAUDE_COLORS,
+  FADE_FRAMES,
+  FONT_MONO,
+  FONT_SANS,
+} from '../constants';
+import {Grow} from '../Grow';
+import {fadeIn, progress} from '../motion';
 import {Device} from '../timeline';
 import {Speaker, TRANSCRIPT, type ChatLine} from './transcript';
 
 interface ClaudeChatProps {
   device: Device;
 }
+
+const MESSAGE_GAP = 16;
+/** How far down the chat the oldest lines fade out as they are pushed up. */
+const TOP_FADE = 48;
 
 /** Placeholder bars for Claude's longer replies, as fractions of the line. */
 const REPLY_BARS = [0.94, 0.78];
@@ -61,25 +72,23 @@ export const ClaudeChat = ({device}: ClaudeChatProps) => {
     </div>
   );
 
-  const renderLine = (chatLine: ChatLine) => {
+  const renderMessage = (chatLine: ChatLine) => {
     const motion = fadeIn(frame, chatLine.frame, 8);
     switch (chatLine.speaker) {
       case Speaker.Owner:
         return (
-          <div key={chatLine.frame} style={{...styles.ownerBubble, ...motion}}>
-            {chatLine.text}
-          </div>
+          <div style={{...styles.ownerBubble, ...motion}}>{chatLine.text}</div>
         );
       case Speaker.Tool:
         return (
-          <div key={chatLine.frame} style={{...styles.tool, ...motion}}>
+          <div style={{...styles.tool, ...motion}}>
             <span style={styles.toolMark} />
             {chatLine.text}
           </div>
         );
       case Speaker.Claude:
         return (
-          <div key={chatLine.frame} style={{...styles.reply, ...motion}}>
+          <div style={{...styles.reply, ...motion}}>
             <span style={{color: CLAUDE_COLORS.muted}}>{chatLine.text}</span>
             {chatLine.showsPlan ? renderPlan() : REPLY_BARS.map(renderBar)}
           </div>
@@ -90,6 +99,17 @@ export const ClaudeChat = ({device}: ClaudeChatProps) => {
       }
     }
   };
+
+  // Each new line grows in at the bottom, pushing the earlier ones up and out under the top fade.
+  const renderLine = (chatLine: ChatLine) => (
+    <Grow
+      key={chatLine.frame}
+      shown={progress(frame, chatLine.frame, FADE_FRAMES)}
+      gap={MESSAGE_GAP}
+    >
+      {renderMessage(chatLine)}
+    </Grow>
+  );
 
   const renderSidebar = () => (
     <aside style={styles.sidebar}>
@@ -171,7 +191,8 @@ const styles: Record<string, CSSProperties> = {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'flex-end',
-    gap: 16,
+    gap: MESSAGE_GAP,
+    maskImage: `linear-gradient(to bottom, transparent, black ${TOP_FADE}px)`,
     width: '100%',
     maxWidth: 640,
     margin: '0 auto',

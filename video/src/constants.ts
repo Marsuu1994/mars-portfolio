@@ -4,6 +4,8 @@
  * same in either of the site's themes, so none of this follows a theme.
  */
 
+import {FontFamily} from './fonts';
+
 /** The screens are drawn at their real size, then scaled into their frames. */
 export const LAPTOP_SCREEN = {width: 1280, height: 800};
 export const PHONE_SCREEN = {width: 390, height: 844};
@@ -21,9 +23,9 @@ export const PRESS_FRAMES = 12;
 /** Frames the cursor takes to reach its next target. */
 export const CURSOR_TRAVEL_FRAMES = 15;
 
-export const FONT_SANS =
-  '"Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
-export const FONT_MONO = '"Geist Mono", ui-monospace, Menlo, monospace';
+/** The site's fonts, loaded in fonts.ts; the rest of each stack is never reached in a render. */
+export const FONT_SANS = `"${FontFamily.Sans}", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`;
+export const FONT_MONO = `"${FontFamily.Mono}", ui-monospace, Menlo, monospace`;
 
 export const DEVICE_COLORS = {
   bezel: '#0d0d0e',

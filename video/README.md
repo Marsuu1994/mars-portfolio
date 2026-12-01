@@ -6,6 +6,7 @@ This folder is its own npm project. The site's TypeScript, ESLint and knip skip 
 
 ## Where things are
 
+- `src/fonts.ts`: loads the site's fonts from files, for every render.
 - `src/timeline.ts`: the one clock. The five beats and their lengths, what each device shows when, and every click, tap and swipe. Both devices read from it, so every beat starts and lands on the same frame on the laptop and the phone.
 - `src/Root.tsx`: the three versions, as Remotion compositions: `Wide` (laptop and phone, 1920×1080), `DesktopOnly` (1920×1200) and `MobileOnly` (1080×1920), all 30 fps.
 - `src/Demo.tsx`: one version: the blurred backdrop and the devices it shows.
@@ -22,4 +23,10 @@ Run from this folder, after `npm install`:
 - `npm run studio`: preview the compositions in Remotion Studio, in a browser.
 - `npm run render:wide`, `render:desktop`, `render:mobile`: render one version to `out/`.
 
-Remotion renders with its own headless Chrome, which it downloads the first time the studio or a render runs. Where the renders run is still open (spike Q10).
+Remotion renders with a headless Chrome. On a machine without one, it downloads its own the first time the studio or a render runs. A cloud session already has one, so pass it to skip the download:
+
+```bash
+npm run render:wide -- --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+```
+
+The fonts (Geist and Geist Mono, the site's) load from `node_modules` before the first frame, so every machine renders the same letters. Where the final renders run is still open (spike Q10).

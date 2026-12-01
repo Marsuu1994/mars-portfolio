@@ -1,6 +1,7 @@
 import type {CSSProperties, ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
-import {APP_COLORS, FONT_MONO, FONT_SANS} from '../constants';
+import {APP_COLORS, FADE_FRAMES, FONT_MONO, FONT_SANS} from '../constants';
+import {Grow} from '../Grow';
 import {fadeIn, progress} from '../motion';
 import {Device, TICK_FRAMES} from '../timeline';
 
@@ -41,6 +42,9 @@ const PHONE_DAYS = 4;
 const TODAY = 'Today';
 /** Frames between a card's tick and its move to Done. */
 const MOVE_AFTER_TICK_FRAMES = 24;
+/** Frames the cards below a moved card take to close the space it leaves. */
+const CLOSE_GAP_FRAMES = 10;
+const CARD_GAP = 10;
 const RING_RADIUS = 15;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
@@ -147,29 +151,39 @@ export const Board = ({device, hasPlan}: BoardProps) => {
       tickFrame === undefined
         ? 0
         : progress(frame, tickFrame + MOVE_AFTER_TICK_FRAMES);
+    // Once the card has faded out, the cards below it move up into its place.
+    const closed =
+      tickFrame === undefined
+        ? 0
+        : progress(
+            frame,
+            tickFrame + MOVE_AFTER_TICK_FRAMES + FADE_FRAMES,
+            CLOSE_GAP_FRAMES,
+          );
     return (
-      <div
-        key={index}
-        style={{
-          ...styles.card,
-          ...cardSurface,
-          borderLeftColor: CARD_COLOR[card.kind],
-          opacity: 1 - moved,
-          transform: `translateY(${-24 * moved}px) scale(${1 - 0.06 * moved})`,
-        }}
-      >
-        <span style={{...styles.kind, color: CARD_COLOR[card.kind]}}>
-          {CARD_LABEL[card.kind]}
-        </span>
-        {renderBar(card.width)}
-        <span
+      <Grow key={index} shown={1 - closed} gap={CARD_GAP}>
+        <div
           style={{
-            ...styles.mark,
-            background: isTicked ? APP_COLORS.done : 'transparent',
-            borderColor: isTicked ? APP_COLORS.done : APP_COLORS.line,
+            ...styles.card,
+            ...cardSurface,
+            borderLeftColor: CARD_COLOR[card.kind],
+            opacity: 1 - moved,
+            transform: `translateY(${-24 * moved}px) scale(${1 - 0.06 * moved})`,
           }}
-        />
-      </div>
+        >
+          <span style={{...styles.kind, color: CARD_COLOR[card.kind]}}>
+            {CARD_LABEL[card.kind]}
+          </span>
+          {renderBar(card.width)}
+          <span
+            style={{
+              ...styles.mark,
+              background: isTicked ? APP_COLORS.done : 'transparent',
+              borderColor: isTicked ? APP_COLORS.done : APP_COLORS.line,
+            }}
+          />
+        </div>
+      </Grow>
     );
   };
 
@@ -308,9 +322,9 @@ const styles: Record<string, CSSProperties> = {
     padding: 12,
     display: 'flex',
     flexDirection: 'column',
-    gap: 10,
+    gap: CARD_GAP,
   },
-  phoneColumn: {display: 'flex', flexDirection: 'column', gap: 10},
+  phoneColumn: {display: 'flex', flexDirection: 'column', gap: CARD_GAP},
   columnTitle: {
     margin: '0 0 2px',
     fontSize: 13,
