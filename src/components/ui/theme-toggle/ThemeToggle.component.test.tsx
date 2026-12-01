@@ -93,6 +93,7 @@ describe('ThemeToggle', () => {
   it('TH-3 A6 MO-4 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {
     await renderSeal();
     const atRest = sealPose();
+    const {scale: scaleAtRest, turn: turnAtRest} = atRest;
     await userEvent.hover(seal());
     if (isPhone()) {
       await nextFrames(10);
@@ -110,8 +111,8 @@ describe('ThemeToggle', () => {
     await expectMotion(face, {name: 'transform', duration: 250});
     await expect
       .poll(() => sealPose().scale)
-      .toBeGreaterThan(atRest.scale + 0.03);
-    expect(Math.abs(sealPose().turn - atRest.turn)).toBeGreaterThan(1);
+      .toBeGreaterThan(scaleAtRest + 0.03);
+    expect(Math.abs(sealPose().turn - turnAtRest)).toBeGreaterThan(1);
     // Leaving, it turns back over the same 0.25 s: the seal at rest carries
     // the transition, so the way back animates too
     await userEvent.unhover(seal());
@@ -166,12 +167,12 @@ describe('ThemeToggle', () => {
   it('MO-3 MO-4 MO-6 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderSeal();
-    const atRest = sealPose();
+    const {scale: scaleAtRest, turn: turnAtRest} = sealPose();
     await userEvent.hover(seal());
     await nextFrames();
     expect(motionsOn(face())).toEqual([]);
-    expect(sealPose().scale > atRest.scale + 0.03).toBe(!isPhone());
-    expect(Math.abs(sealPose().turn - atRest.turn) > 1).toBe(!isPhone());
+    expect(sealPose().scale > scaleAtRest + 0.03).toBe(!isPhone());
+    expect(Math.abs(sealPose().turn - turnAtRest) > 1).toBe(!isPhone());
     expect(hintShown()).toBe(!isPhone());
     if (!isPhone()) {
       expect(motionsOn(tooltip(SEAL_HINT).element())).toEqual([]);
@@ -182,7 +183,7 @@ describe('ThemeToggle', () => {
     // On both screens a press shrinks it at once
     await commands.holdPointer('button');
     await nextFrames();
-    expect(sealPose().scale).toBeLessThan(atRest.scale - 0.03);
+    expect(sealPose().scale).toBeLessThan(scaleAtRest - 0.03);
     expect(motionsOn(face())).toEqual([]);
     await commands.releasePointer();
     // Letting go pressed the seal: the theme switches, with no stamp
