@@ -4,7 +4,14 @@ import tseslint from 'typescript-eslint';
 import {describe, it} from 'vitest';
 import {destructureData} from './destructureData.mts';
 
-RuleTester.describe = describe;
+/**
+ * The first case starts TypeScript and parses its DOM types, about 2 s on its
+ * own and past Vitest's 5 s when `npm test` runs the component tests beside it.
+ */
+const TYPED_LINT_TIMEOUT_MS = 20_000;
+
+RuleTester.describe = (name, run) =>
+  describe(name, {timeout: TYPED_LINT_TIMEOUT_MS}, run);
 RuleTester.it = it;
 
 const ruleTester = new RuleTester({
