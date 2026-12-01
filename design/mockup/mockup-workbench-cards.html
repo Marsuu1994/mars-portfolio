@@ -120,13 +120,13 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>选了</dt><dd>桌面也是一排一张卡，和手机一样；卡之间的间距统一成手机的 14px。</dd>
       <dt>去掉</dt><dd>桌面 2×2。</dd>
       <dt>理由</dt><dd>一排两张太挤。</dd>
-      <dt>带来</dt><dd>桌面上的卡宽了一倍（1280 宽的桌面上约 528px），图跟着变大，一张卡约 485px 高。Peek 还是 9%，但现在约 47px 宽，右箭头整个落在 peek 里，不再压到当前这张图；手机不变，仍压约 4px。</dd>
+      <dt>带来</dt><dd>桌面上的卡宽了一倍（1280 宽的桌面上约 528px），图跟着变大，一张卡约 485px 高。Peek 还是 9%，但现在约 47px 宽。</dd>
     </dl></div>
 
     <div class="round"><h3><span>第 13 轮 · 11-30</span>Peek 宽度</h3><dl>
       <dt>选了</dt><dd>Peek 缩小约 1/3：下一张图露出画图区宽度的 9%（原来 13%），每张图占 91%（原来 87%）。</dd>
       <dt>理由</dt><dd>已经有箭头了，peek 不需要那么大。</dd>
-      <dt>开放</dt><dd class="ask">右箭头的位置和大小没变，现在会压到当前这张图的右边一点（按这份 mockup 的尺寸算，1280 宽的桌面上约 13px，390 宽的手机上约 4px）。是否挪动还没定。（第 17 轮之后桌面已经不压了，只剩手机。）</dd>
+      <dt>核对</dt><dd>右箭头的位置和大小没变。看得见的 chevron 整个在 peek 里，不压当前这张图；只有它看不见的点击框伸进图里几 px（量过，不算问题）。</dd>
     </dl></div>
 
     <div class="round"><h3><span>第 12 轮 · 11-30</span>左右导航</h3><dl>
@@ -214,7 +214,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>排法：桌面和手机都是一排一张，按 Design、Engineering、Product、Future 的顺序。</li>
       <li>Seal 条：红点、section 名，右端一个灰色「1 / 3」。</li>
-      <li>画图区：当前 case 的图占 91%，右边露出下一张的 9%（1280 宽的桌面上约 47px，390 宽的手机上约 32px）。左右各一个 bare chevron 箭头。</li>
+      <li>画图区：当前 case 的图占 91%，右边露出下一张的 9%（1280 宽的桌面上约 47px，390 宽的手机上约 32px）。左右各一个 bare chevron 箭头，看得见的 chevron 落在 peek 里，不压当前的图。</li>
       <li>文字区：标题在左，View more 在右；描述最多两行，超出用省略号截掉。</li>
     </ul>
 
@@ -233,7 +233,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>还开放</h3>
     <ul>
-      <li class="ask">手机上右箭头压到当前图的右边一点（约 4px；桌面改成一排一张后已经不压了）。要不要挪？</li>
       <li class="ask">每个 section 放几个 case；只有一个 case 时，箭头和「1 / 1」要不要显示（见大纲）。</li>
       <li class="ask">每张图画什么，文字写什么：Mars 定。</li>
     </ul>
