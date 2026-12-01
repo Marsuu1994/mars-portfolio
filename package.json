@@ -26,9 +26,13 @@
     "check:mockup-links": "node scripts/check-mockup-links.mjs",
     "check:spec": "node scripts/checkSpec.mts",
     "test": "vitest run",
+    "test:unit": "vitest run --project 'unit-*'",
+    "test:component": "vitest run --project 'component-*'",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@radix-ui/react-toggle": "^1.2.1",
+    "@radix-ui/react-tooltip": "^1.4.1",
     "next": "^16.4.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
@@ -39,6 +43,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "^5.0.5",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
@@ -47,7 +52,9 @@
     "prettier": "3.9.4",
     "tailwindcss": "^4.1.17",
     "typescript": "^5",
-    "vitest": "5.0.5"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "5.0.5",
+    "vitest-browser-react": "^2.3.0"
   },
   "browserslist": "> 1%"
 }

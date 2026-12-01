@@ -1,7 +1,7 @@
 # Adapted from mars-workbench@3f741cc .github/actions/chromium/action.yml.
 name: Chromium
 description: >-
-  Playwright's Chromium and the system libraries it needs, for the e2e job. Runs after the dependencies are installed.
+  Playwright's Chromium and the system libraries it needs, for the component and e2e jobs. Runs after the dependencies are installed.
 
 runs:
   using: composite

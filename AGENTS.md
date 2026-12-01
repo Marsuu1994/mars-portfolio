@@ -13,7 +13,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
 - Interactive components: Radix Primitives (Styling)
-- Tests: Vitest (unit) + Playwright (e2e, both widths, both themes)
+- Tests: Vitest (unit, and component in browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes)
 - Language: TypeScript
 
 ## Project Structure
@@ -26,9 +26,9 @@ src/
 └── components/                    # Two layers (Component placement)
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
-e2e/                               # Playwright specs, one per page
+e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage
+scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context
 design/                            # Design docs — index in design/README.md
@@ -46,7 +46,7 @@ design/                            # Design docs — index in design/README.md
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
 - `design/specs/<page>.md`: what the page shows and does
-- `design/design-language/README.md`: themes, type, visual rules, and the Principles
+- `design/design-language/README.md`: colour, type, visual rules, and the Principles
 - the task's GitHub issue: what is decided and what is still open (Workflow › Issues)
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
@@ -59,12 +59,13 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 | Before you edit… | Read first |
 | --- | --- |
-| a test (`*.unit.test.ts`, `e2e/`, `test/`) | `test/README.md` |
+| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
 | a spike (`design/spike/`) | `design/spike/README.md` |
 | a spec (`design/specs/`) | `design/specs/README.md` |
 | a mockup (`design/mockup/`) | `design/README.md` › Mockups |
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
-| themes, `globals.css`, visual patterns, how copy reads | `design/design-language/README.md` |
+| a theme, a colour, `globals.css` | `design/design-language/themes.md` |
+| visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 
 ### Issues
@@ -101,7 +102,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 ## UI Workflow
 
 - **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
-- **Verification is CI's and the owner's; a browser check is the exception.** CI runs the e2e suite on every push — every page, both widths, both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
+- **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it.
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
@@ -129,7 +130,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **DRY — one definition per piece of logic, markup or type.** Markup that repeats with only data or colour differences becomes one parameterized sub-component; a colour difference comes from a `Record<Key, string>` of literal Tailwind classes (never `` `bg-${accent}` `` — Tailwind can't see it). Identical type shapes collapse to one, and shapes sharing a core extend a base.
 - **Components that belong together share a kebab-case folder** named for the group, each in a file named after it (one component per file is linted; a one-off block that needs the parent's scope is a render function instead).
 - Props are explicitly typed, preferably with an `interface`.
-- **Destructure** when two or more properties of the same object are used, instead of repeating `obj.a`, `obj.b`; a single one-off access can stay.
+- **Destructure** when two or more properties of one of the site's own data objects are read, instead of repeating `obj.a`, `obj.b`; linted, with what it leaves alone (library and live objects, enums, constant groups) in `scripts/eslint/destructureData.mts`.
 - **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does; a variable or parameter — callback parameters included — says what it holds. Full words only: `id` and `prev` (setState updater) are fine, single letters are linted (allowed ones in `eslint.config.mjs`).
 - **A workaround is fine, but marked.** Code that exists only to get around someone else's bug or quirk opens its comment with `Workaround (<whose>):`, says what goes wrong without it, and links the upstream issue when there is one.
 
@@ -141,13 +142,14 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 ### Styling
 
 - Tailwind utility classes, no inline styles — `style` only carries dynamic values (a CSS variable, a computed width).
-- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`; the variables and what each is for are in `design/design-language/README.md`.
+- **A long class list reads by purpose**: it goes through `classNames` (`src/components/ui/classNames.ts`), one group of classes a line, each with a comment saying what it does. A value used in more than one place, or too long to read in a class name, becomes a theme token or an `@utility` in `globals.css` (`shadow-sheet`, `gutter-*`).
+- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`; the variables and what each is for are in `design/design-language/themes.md`.
 - **Interactive components use Radix Primitives**, styled with the site's variables; no hand-rolled dialog, menu, toggle or tooltip. Each primitive is a package of its own, added by the change that first uses it.
 - Icons, when the site needs them, come from one icon package chosen in a spike; brand marks and figures draw their own SVG.
 
 ### Themes
 
-- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/README.md` › Themes.
+- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/themes.md`.
 
 ### JSX & components
 
@@ -157,7 +159,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names.
+- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names, every promise awaited, and destructuring; the site's own rules live in `scripts/eslint/`.
 - CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite — run all but Playwright before pushing (Version Control).
 
 ## Version Control
@@ -187,6 +189,8 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
-npm test             # Unit tests in UTC and Los Angeles time (CI)
+npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
+npm run test:unit    # Unit tests only
+npm run test:component  # Component tests only
 npm run test:e2e     # Playwright: every page, both widths, both themes (CI); reuses a running dev server
 ```

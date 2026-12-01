@@ -1,50 +1,84 @@
 # Tests
 
-> Adapted from `mars-workbench`@`3f741cc` `test/README.md`: the site has no database, so no integration layer, and no component layer until it has interactive components.
+> Adapted from `mars-workbench`@`368bed5` `test/README.md`: the site has no database, so no integration layer, no factories and no signed-in users; the component layer runs on two screens, a desktop window and a phone's touch screen.
 
-This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule).
+Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule).
 
 | Layer | Runner | Lives in | Talks to |
 | --- | --- | --- | --- |
-| unit | Vitest | `src/**/x.unit.test.ts`, next to the module | nothing — pure functions (a figure's geometry, the fireworks' geometry, content helpers) |
-| e2e | Playwright | `e2e/`, one spec per page | the production build, at desktop and phone width, in both themes |
+| unit | Vitest | `src/**/x.unit.test.ts`, next to the module | nothing — pure functions (the scroll math, the fireworks' geometry, content helpers) |
+| component | Vitest browser mode, in Chromium | `src/**/X.component.test.tsx`, next to the component | a component, or a whole page, rendered against the site's real stylesheet |
+| e2e | Playwright | `e2e/`, one spec per spec doc | the production build, at desktop and phone width, in both themes |
+
+Shared helpers live here in `test/`:
+
+- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting, reduced motion, and holding the mouse button down), and each page's helpers for finding and measuring its parts;
+- `v1Page.ts`: the home page's e2e fixture and helpers;
+- `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on;
+- `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands
 
 ```bash
-npm test               # unit tests, in UTC and Los Angeles time
+npm test               # every Vitest layer: unit in UTC and Los Angeles time, component in Chromium on both screens
+npm run test:unit      # unit only
+npm run test:component # component only
 npm run test:e2e       # Playwright: every page, both widths, both themes; reuses a running npm run dev
-npx playwright test e2e/home.spec.ts --project=mobile  # one spec in one project
+npx vitest run src/app/v1/V1Page.component.test.tsx --project component-phone  # one file on one screen
+npx playwright test e2e/v1.spec.ts --project=mobile  # one spec in one project
 ```
 
 ## Which layer
 
+A behaviour is tested in the layer its logic lives in:
+
 - a derivation in a pure helper: unit;
-- what a page shows, and that it holds together at both widths and in both themes: e2e.
+- what a component or a page shows, and what it does when the reader acts on it — its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion: component;
+- a journey: e2e.
+
+What a unit or component test can hold is held there, never by e2e alone. e2e is the high-level check, and holds only two things:
+
+- **that a journey is wired end to end**: one test per journey, each action a `test.step` named by its ID, asserting that the action lands and the page shows it;
+- **what only a real page load shows**: the page as the server sends it, before any script runs; an address opened on a new document; what's still there after a reload.
+
+A journey step may assert more as it passes, but it holds nothing a lower layer could. A break that only e2e catches is a lower-layer test missing.
 
 ## Every test
 
-- **Assert the outcome, not how the code reaches it**: what the reader sees — text, roles, layout measurements — not class names or internal calls.
-- **See it fail**: a bug fix starts with a test that fails, and a test for behaviour not built yet fails before the code lands.
-- **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change.
+- **Assert the outcome, not how the code reaches it**: what the reader sees — text, roles, computed styles, layout measurements, the canvas's pixels — not class names or internal calls.
+- **See it fail**: a bug fix starts with a test that fails, in the lowest layer that reproduces it, and a test for behaviour not built yet fails before the code lands. A test for behaviour that already exists is checked by breaking the code once: the test must turn red, then the code goes back.
+- **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
 
 ## Unit
 
-- **Both timezones**: every Vitest project runs once in `UTC` (Vercel) and once in `America/Los_Angeles` (the owner's machine).
+- **Both timezones**: every unit project runs once in `UTC` (Vercel) and once in `America/Los_Angeles` (the owner's machine).
+
+## Component
+
+- **Two screens**: every component test runs in `component-desktop` (a 1280 × 800 window) and in `component-phone` (390 × 844, a touch screen that can't hover). A test branches on the width where the spec's item does (`isPhone()`), so it is written once.
+- **The real stylesheet**: `test/component/setup.ts` loads `globals.css` and starts each test with no theme picked, the system set to light, motion allowed, and the window at the top. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount.
+- **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the titles they avoid; `renderHomePage()` renders `/v1` as the route does.
+- **`next/font` has no build step here**: a component that loads a font gets its fallback (`test/component/nextFontLocal.ts`).
+- **Read what the reader sees**: computed styles, positions, scrolling, the transitions and animations playing (`getAnimations()`), the canvas's pixels. Read the DOM and retry with `expect.poll`.
 
 ## e2e
 
 - **Every page in four projects**: `desktop`, `mobile`, `desktop-dark`, `mobile-dark` (`playwright.config.ts`).
-- **Any console error fails a test**, and so does a page that scrolls sideways.
+- **Any console error fails a test**, and so does a page that scrolls sideways (`test/v1Page.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
-- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it.
+- **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).
+
+## Copy
+
+- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it — except where the item states the copy itself, such as a dot's number and title: then the test writes it out as the spec does.
 
 ## Spec IDs
 
-A page with a spec (`design/specs/README.md`) has an ID on every item, and a test names the IDs it holds at the start of its title: `test('HOME-2 J1 …')`.
+A page with a spec (`design/specs/README.md`) has an ID on every item, and a test names the IDs it holds at the start of its title: `it('RL-4 MO-8 …')`, `test('J1 J2 …')`, a journey's `test.step('A1 …')`.
 
 - **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`.
-- **Write it from the item's text**: the assertions are the outcomes the item states, read off the item, not off the code under test.
-- **A title names only what the test proves**: for each ID in its title, the test has an assertion that fails when that item breaks.
+- **Write it from the item's text**: the assertions are the outcomes the item states — its counts, caps, order and what is absent — read off the item, not off the code under test.
+- **Write tests sparingly**: the IDs one scenario can assert together share one test; split only when the layer differs or the scenario needs its own setup.
+- **A title names only what the test proves**: for each ID in its title, the test has an assertion that fails when that item breaks. A journey step that only reaches a state names no ID.
 - **`npm run check:spec`** (CI) fails when an item no test holds, a `(bug)` item no `it.fails` holds, a title naming an ID its spec doesn't have or one still pending, an item that isn't a `(bug)` held only by an `it.fails`, an ID used twice, or a doc in `design/specs/` with no IDs. A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
 - **`npm run check:spec -- --list <page>`** prints the page's items, each with where it stands (held, pending, removing, bug) and the tests holding it. CI writes the same list for every spec into the job summary.

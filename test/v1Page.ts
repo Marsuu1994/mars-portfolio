@@ -1,0 +1,145 @@
+/**
+ * Helpers for the home page's e2e test (e2e/v1.spec.ts): its fixture, where
+ * the page's parts are, and what a reader sees of them, measured in the
+ * browser.
+ */
+import {type Page, test as base, expect} from '@playwright/test';
+import {
+  BRAND_LABEL,
+  HEADER_NAV_LABEL,
+  RAIL_LABEL,
+} from '../src/components/site/page-shell/constants';
+import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
+import {SECTIONS, type Section} from '../src/content/sections';
+import {isPhoneWidth} from './widths';
+
+export const V1_PATH = '/v1';
+
+/**
+ * Every test fails on a console error, and on a page that scrolls sideways
+ * (test/README.md › e2e).
+ */
+export const test = base.extend<{pageChecks: void}>({
+  pageChecks: [
+    async ({page}, use) => {
+      const errors: string[] = [];
+      page.on('console', message => {
+        if (message.type() === 'error') errors.push(message.text());
+      });
+      page.on('pageerror', error => errors.push(error.message));
+      await use();
+      expect(errors).toEqual([]);
+      if (page.url().includes(V1_PATH)) {
+        const scrollsSideways = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(scrollsSideways).toBe(false);
+      }
+    },
+    {auto: true},
+  ],
+});
+
+export const isPhone = (page: Page) =>
+  isPhoneWidth(page.viewportSize()?.width ?? 0);
+
+export const headerLinks = (page: Page) =>
+  page.getByRole('navigation', {name: HEADER_NAV_LABEL}).getByRole('link');
+export const brand = (page: Page) =>
+  page.getByRole('link', {name: BRAND_LABEL});
+export const seal = (page: Page) =>
+  page.getByRole('banner').getByRole('button');
+export const railDot = (page: Page, section: Section) =>
+  page
+    .getByRole('navigation', {name: RAIL_LABEL})
+    .getByRole('link', {name: railDotLabel(section)});
+export const sectionTitle = (page: Page, section: Section) =>
+  page.getByRole('heading', {level: 2, name: section.title, exact: true});
+
+/** One of the seal's two characters, 墨 or 纸 */
+export const sealCharacter = (page: Page, character: string) =>
+  seal(page).getByText(character, {exact: true});
+
+/**
+ * A tooltip's label box, found by its text. Radix puts the box beside a
+ * hidden copy of the label that carries the tooltip role, inside one wrapper.
+ */
+export const tooltip = (page: Page, label: string) =>
+  page
+    .getByRole('tooltip', {name: label, exact: true})
+    .locator('xpath=..')
+    .getByText(label, {exact: true})
+    .first();
+
+/** Whether the page shows ink: its paper is dark. */
+export const pageIsInk = (page: Page) =>
+  page.evaluate(() => {
+    const [red, green, blue] = (
+      getComputedStyle(document.body).backgroundColor.match(/\d+/g) ?? []
+    ).map(Number);
+    return (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255 < 0.5;
+  });
+
+/** A section's top edge in the window */
+export const sectionTop = async (page: Page, section: Section) =>
+  (await sectionTitle(page, section).evaluate(
+    title => title.closest('section')?.getBoundingClientRect().top,
+  )) ?? Number.NaN;
+
+/** Whether each rail dot is filled red, top to bottom */
+export const dotsFilled = (page: Page) =>
+  page.evaluate(railName => {
+    const red = getComputedStyle(
+      document.querySelector('header button > span')!,
+    ).backgroundColor;
+    return Array.from(
+      document.querySelectorAll(`nav[aria-label="${railName}"] a > span`),
+    ).map(circle => getComputedStyle(circle).backgroundColor === red);
+  }, RAIL_LABEL);
+
+/** How far down the rail the red fill reaches, from 0 to 1 */
+export const fillShare = (page: Page) =>
+  page.evaluate(railName => {
+    const rail = document.querySelector(`nav[aria-label="${railName}"]`)!;
+    // The rail draws its track, then the red fill over it
+    const fill = rail.querySelectorAll(':scope > div')[1];
+    return (
+      fill.getBoundingClientRect().height / rail.getBoundingClientRect().height
+    );
+  }, RAIL_LABEL);
+
+/**
+ * Wait until `index` is the current section: its header link alone is
+ * underlined in red, and its dot alone is the big one.
+ */
+export const expectCurrent = (page: Page, index: number) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        ({headerName, railName}) => {
+          const red = getComputedStyle(
+            document.querySelector('header button > span')!,
+          ).backgroundColor;
+          const underlined = Array.from(
+            document.querySelectorAll(`nav[aria-label="${headerName}"] a`),
+          ).map(link => {
+            const {content, backgroundColor} = getComputedStyle(
+              link,
+              '::after',
+            );
+            return content !== 'none' && backgroundColor === red;
+          });
+          const big = Array.from(
+            document.querySelectorAll(`nav[aria-label="${railName}"] a > span`),
+          ).map(circle => circle.getBoundingClientRect().width > 9);
+          return {underlined, big};
+        },
+        {headerName: HEADER_NAV_LABEL, railName: RAIL_LABEL},
+      ),
+    )
+    .toEqual({
+      underlined: SECTIONS.map((_, linkIndex) => linkIndex === index),
+      big: SECTIONS.map((_, dotIndex) => dotIndex === index),
+    });

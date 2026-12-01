@@ -270,10 +270,13 @@ export const findSpecProblems = (
   return problems;
 };
 
-const stateOf = (item: SpecItem, heldBy: Holder[]): ItemState => {
-  if (item.pending) return 'pending';
-  if (item.removing) return 'removing';
-  if (item.bug) return 'bug';
+const stateOf = (
+  {pending, removing, bug}: SpecItem,
+  heldBy: Holder[],
+): ItemState => {
+  if (pending) return 'pending';
+  if (removing) return 'removing';
+  if (bug) return 'bug';
   return heldBy.length > 0 ? 'held' : 'not held';
 };
 
