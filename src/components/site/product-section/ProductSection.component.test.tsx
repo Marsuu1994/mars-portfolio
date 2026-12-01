@@ -10,7 +10,6 @@ import {
   isPhone,
   motionsOn,
   nextFrames,
-  rail,
   renderHomePage,
   resolveColour,
   sectionOf,
@@ -171,38 +170,6 @@ describe('product section', () => {
         expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
         expect(boxes[i].left).toBe(boxes[0].left);
         expect(boxes[i].width).toBe(boxes[0].width);
-      }
-    });
-
-    it('SEC-4 the content sits across the sheet with equal margins on desktop, and clear of the rail on a phone', () => {
-      const parts = [
-        page.getByText(PRODUCT_TAGLINE, {exact: true}).element(),
-        demoPlaceholder().element(),
-        ...CARD_NAMES.map(name => card(name).element()),
-      ];
-      const {left: sectionLeft, right: sectionRight} = boxOf(
-        sectionOf(WORKBENCH),
-      );
-      if (isPhone()) {
-        const railLeft = boxOf(rail().element()).left;
-        for (const part of parts) {
-          expect(boxOf(part).right).toBeLessThanOrEqual(railLeft);
-        }
-        // The peek, the button at a card's right edge, is clear of it too
-        for (const name of CARD_NAMES) {
-          expect(boxOf(nextArrow(name).element()).right).toBeLessThanOrEqual(
-            railLeft,
-          );
-        }
-        return;
-      }
-      // The frame and the cards span the content's width; the tagline starts at its left
-      const [tagline, ...blocks] = parts.map(boxOf);
-      const leftMargin = tagline.left - sectionLeft;
-      expect(leftMargin).toBeGreaterThan(0);
-      for (const {left, right} of blocks) {
-        expect(left - sectionLeft).toBe(leftMargin);
-        expect(sectionRight - right).toBe(leftMargin);
       }
     });
 

@@ -1,9 +1,12 @@
 // Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {commands, userEvent} from 'vitest/browser';
+import {commands, page, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
-import {PRODUCT_TAGLINE} from '@/content/productSection';
-import {SECTIONS} from '@/content/sections';
+import {
+  DEMO_PLACEHOLDER_LABEL,
+  PRODUCT_TAGLINE,
+} from '@/content/productSection';
+import {type Section, SECTIONS} from '@/content/sections';
 import {
   brand,
   clickAndTrackScroll,
@@ -50,6 +53,9 @@ const DOT_NAMES = [
   '04 Work',
   '05 Contact',
 ];
+
+/** A section card of the product section */
+const SECTION_CARD_SELECTOR = '[aria-roledescription="carousel"]';
 
 const scrollsSmoothly = (samples: number[], target: number) =>
   samples.some(
@@ -301,7 +307,7 @@ describe('home page', () => {
       // Mars Workbench has content, and is as tall as it
       const workbench = sectionOf(WORKBENCH);
       const lastCard = Array.from(
-        workbench.querySelectorAll('[aria-roledescription="carousel"]'),
+        workbench.querySelectorAll(SECTION_CARD_SELECTOR),
       ).at(-1)!;
       expect(workbench.getBoundingClientRect().height).toBeGreaterThan(
         window.innerHeight,
@@ -338,6 +344,47 @@ describe('home page', () => {
       } else {
         const {desk, sheet} = paperLightness();
         expect(sheet).toBeGreaterThan(desk);
+      }
+    });
+
+    it("SEC-6 desktop: a section's content sits across the sheet, with the same margin on each side; phone: to the left of the rail", () => {
+      const railLeft = rail().element().getBoundingClientRect().left;
+      /** Asserts where a part of a section's content sits in its section. */
+      const expectInPlace = (
+        part: Element,
+        section: Section,
+        spans: boolean,
+      ) => {
+        const {left: sectionLeft, right: sectionRight} =
+          sectionOf(section).getBoundingClientRect();
+        const {left, right} = part.getBoundingClientRect();
+        expect(left).toBeGreaterThan(sectionLeft);
+        if (isPhone()) {
+          expect(right).toBeLessThanOrEqual(railLeft);
+        } else if (spans) {
+          expect(sectionRight - right).toBeCloseTo(left - sectionLeft, 1);
+        } else {
+          expect(right).toBeLessThan(sectionRight);
+        }
+      };
+      for (const section of SECTIONS) {
+        // A block under the title is as wide as its section lets content be
+        const block = document.createElement('div');
+        sectionTitle(section).element().after(block);
+        expectInPlace(block, section, true);
+        block.remove();
+      }
+      // What the product section holds: its frame and its cards span it,
+      // and every button on a card, its peek too, keeps inside
+      const workbench = sectionOf(WORKBENCH);
+      const frame = page.getByText(DEMO_PLACEHOLDER_LABEL, {exact: true});
+      const cards = workbench.querySelectorAll(SECTION_CARD_SELECTOR);
+      expect(cards).toHaveLength(4);
+      for (const part of [frame.element(), ...cards]) {
+        expectInPlace(part, WORKBENCH, true);
+      }
+      for (const button of workbench.querySelectorAll('button')) {
+        expectInPlace(button, WORKBENCH, false);
       }
     });
 

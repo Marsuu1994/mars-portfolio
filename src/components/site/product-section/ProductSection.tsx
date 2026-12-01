@@ -13,8 +13,8 @@ interface ProductSectionProps {
 
 /**
  * The product section, Mars Workbench: its title, its tagline, the demo's
- * placeholder and the four section cards, from top to bottom. On a phone its
- * content keeps clear of the rail, which would sit on the cards' peeks.
+ * placeholder and the four section cards, from top to bottom. The folder's
+ * README maps its components.
  */
 export const ProductSection = ({
   section,

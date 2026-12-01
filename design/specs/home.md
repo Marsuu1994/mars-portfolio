@@ -61,6 +61,9 @@
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
+- **SEC-6** Where a section's content sits in it:
+  - desktop: across the sheet, with the same margin on its left and its right;
+  - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
 - **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header.
 
 ## Theme

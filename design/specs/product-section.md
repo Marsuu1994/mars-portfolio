@@ -33,9 +33,6 @@
   - desktop: the frame is wider than it is tall;
   - phone: the frame is taller than it is wide.
 - **SEC-3** The cards sit one to a row, in the order **Design**, **Engineering**, **Product**, **Future**, on desktop and on a phone alike.
-- **SEC-4** Where the section's content sits:
-  - desktop: across the sheet, with the same margin on its left and its right;
-  - phone: clear of the rail on the right, so the rail never sits on a card or its peek.
 
 ## Section card
 
