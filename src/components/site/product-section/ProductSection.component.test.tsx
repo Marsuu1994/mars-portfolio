@@ -10,6 +10,7 @@ import {
   isPhone,
   motionsOn,
   nextFrames,
+  rail,
   renderHomePage,
   resolveColour,
   sectionOf,
@@ -170,6 +171,38 @@ describe('product section', () => {
         expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
         expect(boxes[i].left).toBe(boxes[0].left);
         expect(boxes[i].width).toBe(boxes[0].width);
+      }
+    });
+
+    it('SEC-4 the content sits across the sheet with equal margins on desktop, and clear of the rail on a phone', () => {
+      const parts = [
+        page.getByText(PRODUCT_TAGLINE, {exact: true}).element(),
+        demoPlaceholder().element(),
+        ...CARD_NAMES.map(name => card(name).element()),
+      ];
+      const {left: sectionLeft, right: sectionRight} = boxOf(
+        sectionOf(WORKBENCH),
+      );
+      if (isPhone()) {
+        const railLeft = boxOf(rail().element()).left;
+        for (const part of parts) {
+          expect(boxOf(part).right).toBeLessThanOrEqual(railLeft);
+        }
+        // The peek, the button at a card's right edge, is clear of it too
+        for (const name of CARD_NAMES) {
+          expect(boxOf(nextArrow(name).element()).right).toBeLessThanOrEqual(
+            railLeft,
+          );
+        }
+        return;
+      }
+      // The frame and the cards span the content's width; the tagline starts at its left
+      const [tagline, ...blocks] = parts.map(boxOf);
+      const leftMargin = tagline.left - sectionLeft;
+      expect(leftMargin).toBeGreaterThan(0);
+      for (const {left, right} of blocks) {
+        expect(left - sectionLeft).toBe(leftMargin);
+        expect(sectionRight - right).toBe(leftMargin);
       }
     });
 
@@ -488,7 +521,7 @@ describe('product section', () => {
       expect(getComputedStyle(previous()).pointerEvents).toBe('none');
     });
 
-    it('A3 R2 a swipe to the left shows the next case and one to the right the previous; it moves one case, and always stops on a case', async () => {
+    it('A3 R2 a swipe to the left shows the next case and one to the right the previous, and a swipe always stops on a case, never between two', async () => {
       const source = isPhone() ? 'touch' : 'mouse';
       const area = drawingAreaSelector(DESIGN);
       const [first, second] = drawings(DESIGN);
@@ -510,12 +543,13 @@ describe('product section', () => {
       await expectPosition(DESIGN, '1 / 3');
       await expect.poll(() => drawingStrip(DESIGN).scrollLeft).toBe(0);
 
-      // A swipe nearly as wide as the card goes to the next case, and no further
-      await commands.swipeSideways(area, caseStep * 0.95, source);
+      // A swipe past halfway to the next case settles on the next one
+      await commands.swipeSideways(area, caseStep * 0.7, source);
       await expectPosition(DESIGN, '2 / 3');
+      expect(drawingStrip(DESIGN).scrollLeft).toBe(second.offsetLeft);
     });
 
-    it('A4 R3 R4 the arrow keys change the case of the card whose drawing area has keyboard focus, do nothing past either end, and leave the other cards where they were', async () => {
+    it('A4 R2 R3 R4 the arrow keys change the case of the card whose drawing area has keyboard focus, one case a press, do nothing past either end, and leave the other cards where they were', async () => {
       drawings(ENGINEERING)[0].focus();
       await userEvent.keyboard('{ArrowLeft}');
       await nextFrames(10);

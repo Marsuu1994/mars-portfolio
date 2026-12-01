@@ -215,6 +215,17 @@
   );
 }
 
+/*
+ * Just below the fixed header, across a gap of 16px: the header is 56px tall,
+ * and 50px on a phone (SiteHeader), under a phone's notch.
+ */
+@utility top-below-header {
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  @variant max-phone {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+  }
+}
+
 /* The fine grain of both papers */
 @utility paper-grain {
   background-image: var(--paper-grain);

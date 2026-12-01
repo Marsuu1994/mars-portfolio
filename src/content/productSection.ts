@@ -37,12 +37,9 @@ export interface SectionCard {
   id: SectionCardId;
   /** The card's name on its seal strip */
   name: string;
-  /** In the order the carousel shows them, at most `MAX_CASES` */
+  /** In the order the carousel shows them: at most three (spec R5) */
   cases: readonly ProductCase[];
 }
-
-/** The most cases a section card holds (spec R5) */
-export const MAX_CASES = 3;
 
 export const PRODUCT_TAGLINE =
   'A productivity tool and gift I built for myself';

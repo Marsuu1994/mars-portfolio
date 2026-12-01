@@ -30,7 +30,7 @@ export const SectionCards = ({cards}: SectionCardsProps) => {
         open={open}
         onOpenChange={setOpen}
         // Below the header, in the middle of the window's width
-        positionClassName="top-[calc(72px+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 max-phone:top-[calc(66px+env(safe-area-inset-top,0px))]"
+        positionClassName="top-below-header left-1/2 -translate-x-1/2"
       />
     </>
   );

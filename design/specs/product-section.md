@@ -2,7 +2,7 @@
 
 ## Context
 
-- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header, rail, fireworks and themes, is in [home.md](./home.md).
+- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header, its rail on the right, its sheet, fireworks and themes, is in [home.md](./home.md).
 - Section - parts, from top to bottom:
   - Title: **Mars Workbench**.
   - Tagline: one line under the title.
@@ -33,6 +33,9 @@
   - desktop: the frame is wider than it is tall;
   - phone: the frame is taller than it is wide.
 - **SEC-3** The cards sit one to a row, in the order **Design**, **Engineering**, **Product**, **Future**, on desktop and on a phone alike.
+- **SEC-4** Where the section's content sits:
+  - desktop: across the sheet, with the same margin on its left and its right;
+  - phone: clear of the rail on the right, so the rail never sits on a card or its peek.
 
 ## Section card
 
@@ -94,7 +97,7 @@
 ## Rules
 
 - **R1** Only View more opens a case. Clicking the current case's drawing, title or description does nothing.
-- **R2** A section card moves one case at a time. A swipe always stops on one case, never between two.
+- **R2** A section card moves one case at a time. A swipe always stops on one case, never between two. Left open on purpose: on desktop, one long swipe on a trackpad can carry a card past its middle case.
 - **R3** A card doesn't wrap around: going back from the first case, or forward from the last, does nothing.
 - **R4** Each card moves on its own: changing one card's case leaves the other three where they were.
 - **R5** A card holds at most three cases. Left open on purpose: a card with only one case.

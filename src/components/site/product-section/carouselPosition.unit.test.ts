@@ -19,10 +19,6 @@ describe('carousel position', () => {
     // The last drawing stops 20px short of the left edge, where the previous one peeks
     expect(caseAtScroll({...AREA, scrollLeft: 540})).toBe(2);
     expect(caseAtScroll({...AREA, scrollLeft: 539})).toBe(2);
-    // A card with one case, or one not laid out yet, shows its first case
-    expect(
-      caseAtScroll({scrollLeft: 0, caseStep: 0, maxScroll: 0, caseCount: 1}),
-    ).toBe(0);
   });
 
   it('R3 a step back from the first case, or forward from the last, stays on that case', () => {

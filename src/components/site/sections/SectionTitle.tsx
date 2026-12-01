@@ -1,12 +1,13 @@
 import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
 import {classNames} from '@/components/ui/classNames';
+import type {Section} from '@/content/sections';
 
 interface SectionTitleProps {
-  title: string;
+  section: Section;
 }
 
 /** A section's title. On a phone, fireworks keep off it. */
-export const SectionTitle = ({title}: SectionTitleProps) => (
+export const SectionTitle = ({section: {title}}: SectionTitleProps) => (
   <h2
     {...FIREWORKS_AVOID_PROPS}
     className={classNames(

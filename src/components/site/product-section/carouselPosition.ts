@@ -28,7 +28,8 @@ export const caseAtScroll = ({
   maxScroll,
   caseCount,
 }: DrawingAreaScroll) => {
-  if (caseCount <= 1 || caseStep <= 0) return 0;
+  // Nothing to divide by until the drawings are laid out
+  if (caseStep <= 0) return 0;
   if (scrollLeft >= maxScroll - END_SLACK_PX) return caseCount - 1;
   return Math.min(
     caseCount - 1,

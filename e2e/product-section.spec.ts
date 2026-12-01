@@ -10,6 +10,7 @@ import {
   caseLabel,
 } from '../src/components/site/product-section/constants';
 import {SECTIONS} from '../src/content/sections';
+import {swipeWithFinger} from '../test/fingerSwipe';
 import {V1_PATH, isPhone, sectionTitle, test} from '../test/v1Page';
 
 const [, WORKBENCH] = SECTIONS;
@@ -48,36 +49,13 @@ const edgesInArea = (target: Locator) =>
     };
   });
 
-/** How many moves the finger's swipe is made of */
-const TOUCH_MOVES = 12;
-
-/**
- * Swipes a finger to the left across `target`, far enough to reach what is
- * on its right: down at its centre, a few moves, up.
- */
+/** Swipes a finger to the left across `target`, far enough to reach what is on its right. */
 const swipeLeft = async (page: Page, target: Locator) => {
   const box = await target.boundingBox();
   if (!box) throw new Error('Nothing to swipe');
-  const startX = box.x + box.width / 2;
-  const startY = box.y + box.height / 2;
+  const {x, y, width, height} = box;
   const session = await page.context().newCDPSession(page);
-  await session.send('Input.dispatchTouchEvent', {
-    type: 'touchStart',
-    touchPoints: [{x: startX, y: startY}],
-  });
-  for (let move = 1; move <= TOUCH_MOVES; move++) {
-    await session.send('Input.dispatchTouchEvent', {
-      type: 'touchMove',
-      touchPoints: [
-        {x: startX - (box.width * 0.6 * move) / TOUCH_MOVES, y: startY},
-      ],
-    });
-    await page.waitForTimeout(16);
-  }
-  await session.send('Input.dispatchTouchEvent', {
-    type: 'touchEnd',
-    touchPoints: [],
-  });
+  await swipeWithFinger(session, x + width / 2, y + height / 2, width * 0.6);
   await session.detach();
 };
 
