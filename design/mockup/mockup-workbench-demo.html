@@ -32,9 +32,11 @@
   }
 })();
 </script>
-<!-- Workbench demo · round 2 · 2026-11-30 · not decided.
+<!-- Workbench demo · round 4 · 2026-12-01 · not decided.
      The demo video in the Mars Workbench section (#10), as design/spike/workbench-demo-video.md plans it:
-     five beats, three versions, a laptop and a phone on a blurred background, both in step at every beat.
+     five beats, two versions shaped like the decided section's demo slot (desktop 16:10, a laptop and a phone;
+     mobile 4:5, the phone alone), on a blurred background, both devices in step at every beat.
+     The section around it is design/mockup/mockup-workbench-cards.html as decided, copied as is.
      Everything inside the video is a stand-in drawn in CSS; the real video uses real screenshots and recordings.
      Moved here from the private claude.ai mockup of 2026-11-28; that one's options are gone (see the 决策 tab). -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the page in a frame (desktop or phone width),
@@ -114,6 +116,18 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <p>每一轮选了什么、放弃了什么、为什么，最新的在上面。画面里只留选中的方案。spike：<code>design/spike/workbench-demo-video.md</code>（PR #21）。</p>
 
     <div class="round">
+      <h3>Round 4 · 2026-12-01</h3>
+      <ul>
+        <li><span class="tag pick">选</span><b>section 外壳</b>：换成定档的 Workbench cards mockup（<code>mockup-workbench-cards.html</code>，2026-12-01 定档）：新的 tagline、一行一张的轮播卡、它的字体和配色。这份 mockup 只设计 demo 那一格。</li>
+        <li><span class="tag pick">选</span><b>视频跟着框走</b>：定档 mockup 给 demo 的框是桌面 16:10、手机 4:5，视频照这个比例做。</li>
+        <li><span class="tag drop">放弃</span>框跟着视频走（16:9 和 9:16）：要改已经定档的卡片设计，而且 9:16 在手机上约 650px 高，几乎占满一屏。</li>
+        <li><span class="tag pick">选</span><b>两个版本</b>：desktop（电脑 + 手机并排，16:10），放在 700px 以上；mobile（只有手机，4:5），放在 700px 及以下。</li>
+        <li><span class="tag drop">放弃</span>desktop-only 版：站点只有一个断点（700px），它没有地方放。原来「desktop-only 放在哪个宽度」的问题也随之没有了。</li>
+        <li><span class="tag">待定</span><b>字太小</b>：框在页面上只有 528×330（1280 宽）和 358×448（手机），对话正文缩到 3–7px。owner 定：先不管，render 出来看效果再定（mars-video Q12）。</li>
+      </ul>
+    </div>
+
+    <div class="round">
       <h3>Round 3 · 2026-12-01</h3>
       <ul>
         <li><span class="tag pick">改判</span><b>视频项目放哪（Q1）</b>：从本仓库的 <code>video/</code> 改成独立的私有仓库 mars-video。原始录屏和没去隐私的对话不能进公开仓库，录屏的体积也不该进网站的 git 历史；本仓库只接收 render 好的三个 MP4。</li>
@@ -160,9 +174,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
         <li><b>Q6 时长</b>：现在按总长约 46 秒占位（见注释）。录完按素材调。在 mars-video 定。</li>
         <li><b>Q7 外框和背景</b>：设计页最下面并排画了 A、B，建议 A（像 MacBook，不带 logo），因为 owner 说要模拟真的电脑。在 mars-video 定。</li>
         <li><b>Q8 说明文案</b>：owner 写，画面里是占位。</li>
-        <li><b>Q9 嵌入</b>：建议三个 MP4，另一个选项是 Remotion Player。</li>
+        <li><b>Q9 嵌入</b>：建议两个 MP4（按宽度选），另一个选项是 Remotion Player。</li>
         <li><b>Q10 在哪 render</b>：建议在 cloud session 里：容器里已经有 headless Chrome，传 <code>--browser-executable</code> 就能 render，不用下载（试过，一个版本两三分钟）；另一个选项是 owner 的 Mac。在 mars-video 定。</li>
-        <li><b>新问题</b>：desktop-only 版本放在哪个宽度？见大纲。</li>
+        <li><b>减少动效</b>：开了减少动效时不自动播放、显示 poster、点一下才播？见大纲。</li>
       </ul>
     </div>
   </div>
@@ -170,12 +184,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>注释 · Round 2</h2>
+    <h2>注释 · Round 4</h2>
 
     <h3>这个设计加了什么</h3>
     <ol>
-      <li>Workbench section 的 demo 位置放一个视频：自动播放、静音、循环、行内播放，没有控件。</li>
-      <li>桌面宽度放 wide 版（16:9，电脑和手机并排）；手机宽度放 mobile-only 版（9:16）。desktop-only 版（16:10）放在哪个宽度还没定。</li>
+      <li>Workbench section 的 demo 格放一个视频：自动播放、静音、循环、行内播放，没有控件。section 的其余部分（标题、tagline、四张卡）照定档的 <code>mockup-workbench-cards.html</code>，这里只是把它的 demo 占位框换成视频。</li>
+      <li>视频的形状就是 demo 框的形状：700px 以上放 desktop 版（16:10，电脑和手机并排），700px 及以下放 mobile 版（4:5，只有手机）。宽度跟着 section 的栏宽。</li>
       <li>视频下面一行小字，说明画面是真实交互，翻成了英文，去掉了个人信息和等待时间。文案 owner 写。</li>
       <li>视频里：一台电脑、一台手机，各有外框，背景是一张模糊的桌面照片。外框里是 app 和 Claude app 的画面。</li>
     </ol>
@@ -194,6 +208,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <h3>不算设计的部分</h3>
     <ul>
       <li>视频下面带 “review” 字样的一排按钮（播放、跳到某个 beat、切版本、切外框）和最下面的 Q7 面板只为 review，不在网站上。</li>
+      <li>卡片和它们的动效属于 <code>mockup-workbench-cards.html</code> 的设计（#36 在做），这里原样照搬，不算这份 mockup 的设计。</li>
       <li>视频里的 app 和 Claude 界面是近似画法。正式视频里 app 用真实截屏和录屏，Claude 那段照 owner 的真实录屏重画。</li>
       <li>dock 和主屏的图标是占位方块，正式版用真实图标。</li>
     </ul>
@@ -203,25 +218,25 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
     <h2>大纲 · spec 大纲</h2>
-    <p>网站这边的 spec 只管视频怎么放进 section；视频本身在 <code>video/</code> 里做，按 spike 来。红字是还要 owner 定的。</p>
+    <p>网站这边的 spec 只管视频怎么放进 section；视频本身在私有仓库 mars-video 里做，按它的 <code>docs/plan.md</code> 来。红字是还要 owner 定的。这些 item 会替换 home spec 里 demo 的占位（#37 的 WB-18）。</p>
 
     <h3>Context</h3>
     <ul class="outline">
       <li>Demo video：Mars Workbench section 里的一段视频，展示 owner 平常怎么用 Mars Workbench：打开空的 board，在 Claude app 里通过 MCP 定 plan，回到 board 看到 plan，再日常使用。</li>
-      <li>三个版本：wide（desktop + mobile）、desktop-only、mobile-only，由私有仓库 mars-video render 成 MP4，放在 <code>public/</code>。</li>
+      <li>两个版本：desktop（电脑 + 手机，16:10）、mobile（只有手机，4:5），由私有仓库 mars-video render 成 MP4，放在 <code>public/</code>。</li>
       <li>Caption：视频下面的一行说明。</li>
     </ul>
 
     <h3>Demo video</h3>
     <ul class="outline">
       <li>自动播放、静音、循环、行内播放，iPhone 上也一样；没有控件。</li>
-      <li>桌面宽度放 wide 版，手机宽度放 mobile-only 版。</li>
-      <li class="ask">desktop-only 版用在哪个宽度？design language 只定了桌面 1280 和手机 390 两个宽度。</li>
+      <li>视频放在 demo 框里，形状和框一样：700px 以上放 desktop 版（16:10），700px 及以下放 mobile 版（4:5）。</li>
       <li>视频加载出来之前，显示 poster：beat 4 落定的那一帧（两台设备上都是有 plan 的 board）。</li>
       <li>视频加载失败：一直显示 poster。</li>
       <li class="ask">开了减少动效：不自动播放，显示 poster，点一下才播？</li>
       <li>切主题不影响视频，画面在两个主题下一样。</li>
       <li>视频的宽高比固定，宽度跟着 section 的栏宽。</li>
+      <li class="ask">字太小：设备完整入画时对话缩到 3–7px。先不管，render 出来看效果再定（mars-video Q12）。</li>
     </ul>
 
     <h3>Caption</h3>
@@ -237,64 +252,157 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
       <li>用真实数据录；board 和对话里的个人信息在后期去掉。</li>
       <li class="ask">第 5 段做哪些操作（Q4），录的时候定。</li>
       <li class="ask">每个 beat 多长，总长多少（Q6）。</li>
+      <li>这一节以 mars-video 的 <code>docs/plan.md</code> 为准，这里只是摘要。</li>
     </ul>
   </div>
 </div>
 
 <template id="site">
+<title>Mars Workbench</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+/* v1 paper desk with one brighter sheet; the card is a quiet paper object on the sheet, ink drawings, one red accent. */
 :root {
-  --paper: #f5f4ef; --paper-2: #eceae3; --ink: #1b1f26; --ink-strong: #42454a; --ink-mid: #606266; --ink-light: #a8a8a6; --ink-faint: #d7d6d2; --seal: #b8322a;
-  --nav-bg: rgba(236, 234, 227, .78);
-  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-mono: "Geist Mono", ui-monospace, Menlo, monospace; --font-serif: "Source Serif 4", Georgia, serif;
-  --nav-h: 56px; --col: 100%;
+  --desk: #ece8df; --sheet: #fbfaf6; --card: #fdfcf9; --ink: #1b1a18; --ink2: #3d3b37; --muted: #77726a;
+  --ink4: #a9a49b; --ink5: #e3dfd6; --hair: rgba(27,26,24,.12); --line: rgba(27,26,24,.2);
+  --nav-bg: rgba(236,232,223,.74); --red: #b3262a; --peek-hover: rgba(27,26,24,.07);
+  --f-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-helv: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --nav-h: 56px; --col: clamp(560px, 50vw, 860px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #1a1917; --sheet: #232220; --card: #262523; --ink: #ebe9e4; --ink2: #cfccc5; --muted: #9b968e;
+    --ink4: #5f5c57; --ink5: #33312e; --hair: rgba(235,233,228,.12); --line: rgba(235,233,228,.22);
+    --nav-bg: rgba(26,25,23,.74); --red: #d8443f; --peek-hover: rgba(235,233,228,.09); color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background-color: var(--desk); background-image: var(--grain); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ===== page shell: header, desk and sheet ===== */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); }
+.nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; width: var(--col); margin: 0 auto; padding: 0 24px; }
+.brand { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--muted); }
+.nav-links .on { color: var(--ink); position: relative; }
+.nav-links .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--red); }
+main { width: var(--col); margin: 0 auto; background-color: var(--sheet); background-image: var(--grain); min-height: 100vh; box-shadow: 0 0 0 1px var(--hair), 0 24px 70px rgba(40,34,26,.08); }
+.page { padding: 40px 56px 72px; }
+.wb-col { display: flex; flex-direction: column; gap: 20px; }
+.sec-h { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 var(--f-helv); letter-spacing: -.01em; }
+.sec-tag { margin: 6px 0 0; font: 400 15px/1.4 var(--f-helv); color: var(--muted); }
+/* one card a row at both widths */
+.wb-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ph-copy { text-decoration: underline dashed var(--red) 1px; text-underline-offset: 3px; }
+
+/* ===== the section card: seal strip, drawing area (carousel), text ===== */
+.wbx { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-width: 0; color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 3px; }
+/* seal: red dot, the section's name, and the quiet position at the right end. No red background. */
+.wbc-seal { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--hair); color: var(--ink2); font: 500 11px/1 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; }
+.wbc-seal::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
+.wbx-tick { margin-left: auto; font: 400 11px/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-transform: none; }
+/* drawing area: each case's drawing takes all but the peek, so a strip of the next one shows at the right edge.
+   The peek is 1/15 of the drawing area. */
+:root { --peek: 6.667%; }
+.wbx-media { position: relative; min-width: 0; border-bottom: 1px solid var(--hair); overflow: hidden; }
+.wbx-vp { position: relative; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.wbx-vp::-webkit-scrollbar { display: none; }
+.wbx-pane { flex: 0 0 calc(100% - var(--peek)); scroll-snap-align: start; display: block; aspect-ratio: 4 / 3; min-width: 0; color: inherit; border-right: 1px solid var(--hair); -webkit-tap-highlight-color: transparent; }
+.wbx-pane:last-child { border-right: 0; }
+.wbx-pane svg { display: block; width: 100%; height: 100%; }
+.wbx-pane:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+/* Next: the whole peek is the button, full height, the chevron centred in it; pointing at it tints the strip.
+   Previous: a bare chevron at mid-height over the drawing's left edge (drawn 28px, an invisible ::before keeps the
+   press area 44px); at the last case the previous drawing peeks on the left, and that strip becomes the button like Next.
+   The unused one fades out at the first and last case. */
+.wbx-btn { position: absolute; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink2); cursor: pointer; transition: opacity .2s ease, background-color .2s ease; -webkit-tap-highlight-color: transparent; }
+.wbx-btn svg { width: 14px; height: 19.6px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.wbx-btn:focus-visible { outline: 2px solid var(--ink2); outline-offset: -2px; }
+.wbx-next, .wbx[data-last] .wbx-prev { top: 0; bottom: 0; width: var(--peek); height: auto; transform: none; border-radius: 0; }
+.wbx-next { right: 0; }
+.wbx-prev { left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; }
+.wbx-prev::before { content: ""; position: absolute; inset: -8px; }
+.wbx[data-last] .wbx-prev { left: 0; }
+.wbx[data-last] .wbx-prev::before { content: none; }
+@media (hover: hover) {
+  .wbx-next:hover, .wbx[data-last] .wbx-prev:hover { background: var(--peek-hover); }
+}
+.wbx[data-first] .wbx-prev, .wbx[data-last] .wbx-next { opacity: 0; pointer-events: none; }
+/* text: one body per case, stacked in one cell so the card's height never jumps */
+.wbx-texts { display: grid; min-width: 0; }
+.wbx-body { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; min-width: 0; color: inherit; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.wbx-body.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.wbc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.wbc-title { min-width: 0; margin: 0; font: 600 16px/1.3 var(--f-helv); letter-spacing: -.005em; }
+.wbc-text { margin: 0; font: 400 13.5px/1.5 var(--f-body); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* View more: the Work section's read-more link. The card's only hover is this underline. */
+.wbc-cue { flex: none; display: inline-block; font: 400 12px/1.3 var(--f-helv); letter-spacing: .02em; color: var(--red); white-space: nowrap; }
+.wbc-cue::after { content: " →"; }
+.wbc-cue { text-decoration: none; }
+.wbc-cue:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wbc-cue:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* placeholder drawings, in the Work figures' ink; the one accent is red */
+.il .t { font: 400 12px var(--f-body); fill: var(--ink2); }
+.il .mono { font: 500 9.5px var(--f-mono); letter-spacing: .08em; fill: var(--muted); }
+.il .ph { font: 400 9px var(--f-mono); letter-spacing: .06em; fill: var(--ink4); }
+.il .ln { fill: none; stroke: var(--ink2); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.il .ln2 { fill: none; stroke: var(--ink4); stroke-width: 1; stroke-linecap: round; }
+.il .dash { stroke-dasharray: 3 4; }
+.il .bx { fill: var(--card); stroke: var(--ink2); stroke-width: 1.3; }
+.il .soft { fill: var(--card); stroke: var(--ink4); stroke-width: 1; }
+.il .wash { fill: var(--ink5); stroke: none; }
+.il .solid { fill: var(--ink); stroke: none; }
+.il .acc { fill: var(--red); stroke: none; }
+.il .acc-s { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; }
+.il .acc-t { font: italic 400 22px Georgia, "Times New Roman", serif; fill: var(--red); }
+
+/* Coming soon banner: View more's answer until the detail pages are built */
+.toast { position: fixed; left: 50%; top: calc(var(--nav-h) + 16px); transform: translateX(-50%); z-index: 40; padding: 7px 12px; background: var(--ink); color: var(--sheet); font: 400 12px/1 var(--f-mono); opacity: 0; transition: opacity .2s ease; pointer-events: none; border-radius: 2px; white-space: nowrap; }
+.toast.on { opacity: 1; }
+
+/* ===== phone: the whole page is the sheet, one column ===== */
+.nav-links .short { display: none; }
+@media (max-width: 700px) {
+  :root { --col: 100%; }
+  body { background-color: var(--sheet); }
+  main { background: transparent; box-shadow: none; }
+  .page { padding: 32px 16px 64px; }
+  .nav-inner { padding: 0 16px; }
+  .brand { display: none; }
+  .nav-links { gap: 14px; font-size: 12.5px; width: 100%; justify-content: space-between; }
+  .nav-links .long { display: none; }
+  .nav-links .short { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wbx-body, .wbx-body.on, .wbx-btn, .toast { transition: none; }
+}
+
+/* ===== the demo video (#21): its names for the sheet's colours and fonts, and the video's own fixed colours ===== */
+:root {
+  --paper: var(--sheet); --ink-strong: var(--ink2); --ink-mid: var(--muted); --ink-light: var(--ink4); --ink-faint: var(--hair); --seal: var(--red);
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-mono: var(--f-mono);
   /* Inside the video: fixed colours, since a video looks the same in either theme. */
   --a-sand1: #f7efe3; --a-sand2: #efe5d5; --a-sand3: #e5d7c4; --a-ink: #181f2f; --a-mute: #6b6a72;
   --a-pri: #0e6f81; --a-hab: #0e6f81; --a-step: #6e43bf; --a-one: #ac5107; --a-ok: #05773b;
   --c-bg: #faf9f5; --c-side: #f2f0e9; --c-ink: #29261f; --c-mute: #8a857c; --c-bub: #efece3; --c-line: #e4e0d6; --c-accent: #c96442;
-  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="paper"]) { --paper: #13161b; --paper-2: #1b1f26; --ink: #e9e6de; --ink-strong: #c3c0ba; --ink-mid: #a09f9b; --ink-light: #606161; --ink-faint: #313336; --seal: #e8695a; --nav-bg: rgba(27, 31, 38, .78); color-scheme: dark; }
-}
-:root[data-theme="ink"] { --paper: #13161b; --paper-2: #1b1f26; --ink: #e9e6de; --ink-strong: #c3c0ba; --ink-mid: #a09f9b; --ink-light: #606161; --ink-faint: #313336; --seal: #e8695a; --nav-bg: rgba(27, 31, 38, .78); color-scheme: dark; }
-@media (min-width: 900px) { :root { --col: clamp(560px, 50vw, 860px); } }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper-2); color: var(--ink-strong); font: 400 16px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink-faint); }
-.nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; width: var(--col); margin: 0 auto; padding: 0 24px; }
-.brand { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-.brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--seal); }
-.nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-mid); }
-.nav-links .on { color: var(--ink); position: relative; }
-.nav-links .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--seal); }
-@media (max-width: 899px) { .brand { font-size: 0; gap: 0; } .nav-links { gap: 12px; font-size: 12px; } }
-main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 100vh; }
-@media (min-width: 900px) { main { box-shadow: 0 0 0 1px var(--ink-faint), 0 24px 70px rgba(40, 34, 26, .08); } }
-@media (max-width: 899px) { body { background: var(--paper); } }
-.page { padding: calc(var(--nav-h) + 40px) 16px 72px; }
-@media (min-width: 900px) { .page { padding-left: 56px; padding-right: 56px; } }
-.wb-col { display: flex; flex-direction: column; gap: 20px; }
-.sec-h { margin: 0; font: 600 clamp(28px, 5vw, 44px)/1.1 var(--font-serif); letter-spacing: -.01em; color: var(--ink); }
-.sec-tag { margin: 6px 0 0; font-size: 15px; color: var(--ink-mid); }
-.ph-box { border: 1px dashed var(--ink-light); background: rgba(127, 127, 127, .05); display: flex; align-items: center; justify-content: center; color: var(--ink-mid); font: 400 12px/1 var(--font-mono); }
-.wb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.wb-card .ph-box { aspect-ratio: 16 / 9; }
-.wb-card h3 { margin: 8px 0 0; font: 600 15px/1.3 var(--font-sans); color: var(--ink); }
-.mars { color: var(--seal); border-bottom: 1.5px dashed currentColor; }
 
 /* ---------- The demo: the video and its caption ---------- */
 .demo { display: grid; gap: 8px; }
 .cap { margin: 0; font: 400 12px/1.5 var(--font-mono); color: var(--ink-mid); }
 
-/* The video frame. Its aspect ratio is the version's: wide 16:9, desktop-only 16:10, mobile-only 9:16. */
+/* The video frame, shaped like the section's demo slot: desktop 16:10 (laptop and phone), mobile 4:5 (the phone alone). */
 .stage { position: relative; width: 100%; overflow: hidden; border-radius: 4px; background: #6f6556; container-type: inline-size; }
-.stage[data-comp="wide"] { aspect-ratio: 16 / 9; }
 .stage[data-comp="desk"] { aspect-ratio: 16 / 10; }
-.stage[data-comp="mobile"] { aspect-ratio: 9 / 16; max-width: 420px; margin: 0 auto; }
+.stage[data-comp="mobile"] { aspect-ratio: 4 / 5; }
 /* Stand-in for the blurred desk photo. */
 .bg { position: absolute; inset: -12%; filter: blur(18px) saturate(.9);
   background:
@@ -303,12 +411,10 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
     radial-gradient(45% 30% at 30% 95%, rgba(60, 42, 28, .8), transparent 70%),
     linear-gradient(180deg, #b8ad9a 0%, #9c8a72 55%, #6e5a44 100%); }
 .devs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 5% 4% 6%; }
-.stage[data-comp="wide"] .lap { width: 66%; }
-.stage[data-comp="wide"] .ph { width: 17%; }
-.stage[data-comp="desk"] .lap { width: 86%; }
-.stage[data-comp="desk"] .ph { display: none; }
+.stage[data-comp="desk"] .lap { width: 68%; }
+.stage[data-comp="desk"] .ph { width: 17.7%; }
 .stage[data-comp="mobile"] .lap { display: none; }
-.stage[data-comp="mobile"] .ph { width: 70%; }
+.stage[data-comp="mobile"] .ph { width: 54%; }
 
 /* Frame A · like a MacBook (no logo) and an iPhone */
 .lap { position: relative; }
@@ -463,28 +569,24 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
 .q7-grid figure { margin: 0; display: grid; gap: 6px; }
 .q7-grid figcaption { font: 400 12px/1.4 var(--font-mono); color: var(--ink-mid); }
 .q7-grid figcaption b { color: var(--ink); font-weight: 500; }
-@media (max-width: 899px) { .q7-grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
-}
+@media (max-width: 700px) { .q7-grid { grid-template-columns: 1fr; } }
 </style>
 
 <header class="nav">
   <div class="nav-inner">
     <span class="brand">Mars</span>
-    <ul class="nav-links" aria-hidden="true"><li>About</li><li class="on">Product</li><li>Projects</li><li>Work</li><li>Contact</li></ul>
+    <ul class="nav-links" aria-hidden="true"><li>About</li><li class="on"><span class="long">Mars Workbench</span><span class="short">Workbench</span></li><li>Projects</li><li>Work</li><li>Contact</li></ul>
   </div>
 </header>
 
 <main>
   <section class="page" id="workbench" aria-labelledby="wb-h">
     <div class="wb-col">
-      <header><h2 class="sec-h" id="wb-h">Mars Workbench</h2><p class="sec-tag">A product I build for myself</p></header>
-
+      <header><h2 class="sec-h" id="wb-h">Mars Workbench</h2><p class="sec-tag">A productivity tool and gift I built for myself</p></header>
       <div class="demo">
-        <div class="stage" id="stage" data-comp="wide" data-frame="mac" role="img" aria-label="Demo video: planning a week with Claude, on a laptop and a phone"></div>
+        <div class="stage" id="stage" data-comp="desk" data-frame="mac" role="img" aria-label="Demo video: planning a week with Claude, on a laptop and a phone"></div>
         <div class="bar"><i id="bar"></i></div>
-        <p class="cap"><span class="mars">[Mars: caption — real interaction, translated into English, personal details and waiting time removed]</span></p>
+        <p class="cap"><span class="ph-copy">[Mars: caption — real interaction, translated into English, personal details and waiting time removed]</span></p>
       </div>
 
       <div class="rv" aria-label="Review controls, not part of the site">
@@ -494,34 +596,188 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
         <span id="beats" style="display:contents"></span>
         <span class="sep"></span>
         <button type="button" data-comp-btn="auto" aria-pressed="true">按宽度</button>
-        <button type="button" data-comp-btn="wide" aria-pressed="false">wide 16:9</button>
         <button type="button" data-comp-btn="desk" aria-pressed="false">desktop 16:10</button>
-        <button type="button" data-comp-btn="mobile" aria-pressed="false">mobile 9:16</button>
+        <button type="button" data-comp-btn="mobile" aria-pressed="false">mobile 4:5</button>
         <span class="sep"></span>
         <button type="button" data-frame-btn="mac" aria-pressed="true">外框 A</button>
         <button type="button" data-frame-btn="plain" aria-pressed="false">外框 B</button>
-        <span class="sep"></span>
-        <button type="button" id="theme">切主题</button>
       </div>
 
-      <div class="wb-grid">
-        <div class="wb-card"><div class="ph-box">image</div><h3>Design</h3></div>
-        <div class="wb-card"><div class="ph-box">image</div><h3>Engineering</h3></div>
-        <div class="wb-card"><div class="ph-box">image</div><h3>Product</h3></div>
-        <div class="wb-card"><div class="ph-box">image</div><h3>Future</h3></div>
-      </div>
+      <div class="wb-cards" id="cards"></div>
 
       <div class="q7" aria-label="Q7 options, review only">
-        <h4>review · Q7 外框（还没定）· 停在 beat 3</h4>
+        <h4>review · Q7 外框（在 mars-video 定）· 停在 beat 3</h4>
         <div class="q7-grid">
-          <figure><div class="stage" id="q7a" data-comp="wide" data-frame="mac"></div><figcaption><b>A · 像 MacBook 和 iPhone（推荐）</b>：有底座、刘海和灵动岛，不带 logo。owner 说要模拟真的电脑，A 一眼就是在电脑和手机上用。</figcaption></figure>
-          <figure><div class="stage" id="q7b" data-comp="wide" data-frame="plain"></div><figcaption><b>B · 中性外框</b>：只有一圈细线，不像任何品牌，画面更干净，但不像真的设备。</figcaption></figure>
+          <figure><div class="stage" id="q7a" data-comp="desk" data-frame="mac"></div><figcaption><b>A · 像 MacBook 和 iPhone（推荐）</b>：有底座、刘海和灵动岛，不带 logo。owner 说要模拟真的电脑，A 一眼就是在电脑和手机上用。</figcaption></figure>
+          <figure><div class="stage" id="q7b" data-comp="desk" data-frame="plain"></div><figcaption><b>B · 中性外框</b>：只有一圈细线，不像任何品牌，画面更干净，但不像真的设备。</figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* Section cards: placeholder drawings, one render function, and the carousel's behaviour. */
+(function () {
+  var CASE_COUNT = 3;
+  var KEYS = ['design', 'engineering', 'product', 'future'];
+  var LABEL = { design: 'Design', engineering: 'Engineering', product: 'Product', future: 'Future' };
+  /* Real data, not one tidy case: some descriptions fit one line, some run past two and are cut. */
+  var DESCRIPTION_LENGTH = {
+    design: ['short', 'long', 'short'], engineering: ['long', 'short', 'long'],
+    product: ['short', 'long', 'short'], future: ['long', 'short', 'long']
+  };
+  var COPY = {
+    short: 'Mars: one-line description of this case',
+    long: 'Mars: a longer description of this case, to show the limit. Past two lines it is cut with an ellipsis, so every case keeps the same card height'
+  };
+
+  var rect = function (x, y, w, h, c, rx) { return '<rect class="' + c + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 3 : rx) + '"/>'; };
+  var path = function (d, c) { return '<path class="' + (c || 'ln') + '" d="' + d + '"/>'; };
+  var text = function (x, y, s, c, anchor) { return '<text class="' + (c || 't') + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>'; };
+  var head = function (x, y, dir) { var m = { r: [-6, -4, -6, 4], l: [6, -4, 6, 4], d: [-4, -6, 4, -6], u: [-4, 6, 4, 6] }[dir || 'r']; return path('M' + (x + m[0]) + ' ' + (y + m[1]) + 'L' + x + ' ' + y + 'L' + (x + m[2]) + ' ' + (y + m[3])); };
+
+  /* Case 1: stand-in sketches in the Work section's line style. What each really shows is Mars's to choose. */
+  var FIRST_CASE = {
+    design: function () {
+      var s = rect(34, 70, 250, 180, 'soft');
+      [0, 1, 2].forEach(function (column) { var x = 48 + column * 78; s += rect(x, 92, 66, 144, 'wash', 4) + rect(x + 7, 102, 52, 20, 'soft', 3) + rect(x + 7, 128, 52, 20, 'soft', 3) + (column < 2 ? rect(x + 7, 154, 52, 20, 'soft', 3) : ''); });
+      s += text(48, 84, 'BOARD', 'mono');
+      s += rect(156, 44, 210, 150, 'wash', 4) + rect(150, 38, 210, 150, 'bx', 4);
+      s += rect(166, 56, 96, 9, 'solid', 2) + rect(166, 74, 150, 5, 'wash', 2) + rect(166, 84, 120, 5, 'wash', 2);
+      [0, 1, 2].forEach(function (row) { var y = 106 + row * 22; s += rect(166, y, 12, 12, 'soft', 2) + rect(186, y + 3, 110 - row * 20, 6, 'wash', 2); });
+      return s + rect(324, 52, 22, 22, 'acc', 2) + rect(286, 162, 60, 16, 'solid', 8);
+    },
+    engineering: function () {
+      var s = rect(24, 112, 92, 54, 'bx', 4) + text(70, 144, 'Claude', 't', 'middle');
+      s += rect(154, 104, 92, 70, 'bx', 4) + text(200, 136, 'MCP', 't', 'middle') + text(200, 154, 'server', 'mono', 'middle');
+      s += rect(284, 112, 92, 54, 'bx', 4) + text(330, 144, 'Board', 't', 'middle');
+      s += path('M116 130H150') + head(152, 130) + path('M154 150H120') + head(118, 150, 'l') + path('M246 139H280') + head(282, 139);
+      s += text(135, 98, 'tools', 'mono', 'middle') + rect(190, 96, 20, 10, 'acc', 2);
+      s += path('M200 174V204') + head(200, 206, 'd');
+      s += '<ellipse class="bx" cx="200" cy="216" rx="34" ry="8"/>' + path('M166 216V244C166 254 234 254 234 244V216') + text(200, 240, 'data', 'mono', 'middle');
+      return s + path('M330 166V230H244', 'ln2 dash');
+    },
+    product: function () {
+      var cx = 200, cy = 146, radius = 82;
+      var s = '<circle class="ln2 dash" cx="' + cx + '" cy="' + cy + '" r="' + radius + '"/>';
+      s += path('M' + (cx - 70) + ' ' + (cy - 44) + 'A' + radius + ' ' + radius + ' 0 0 1 ' + (cx + 62) + ' ' + (cy - 54)) + head(cx + 62, cy - 54);
+      s += path('M' + (cx + 80) + ' ' + (cy + 20) + 'A' + radius + ' ' + radius + ' 0 0 1 ' + (cx + 4) + ' ' + (cy + 82)) + head(cx + 4, cy + 82, 'l');
+      s += path('M' + (cx - 40) + ' ' + (cy + 72) + 'A' + radius + ' ' + radius + ' 0 0 1 ' + (cx - 82) + ' ' + (cy - 8)) + head(cx - 82, cy - 8, 'u');
+      s += '<circle class="solid" cx="' + (cx - 76) + '" cy="' + (cy - 32) + '" r="5"/><circle class="acc" cx="' + (cx + 80) + '" cy="' + (cy - 4) + '" r="6"/><circle class="solid" cx="' + (cx - 26) + '" cy="' + (cy + 78) + '" r="5"/>';
+      return s + rect(cx - 34, cy - 22, 68, 46, 'bx', 4) + rect(cx - 26, cy - 14, 14, 30, 'wash', 2) + rect(cx - 7, cy - 14, 14, 30, 'wash', 2) + rect(cx + 12, cy - 14, 14, 30, 'wash', 2);
+    },
+    future: function () {
+      var s = '<circle class="solid" cx="70" cy="150" r="10"/>';
+      s += path('M80 146C150 120 190 80 268 72') + path('M80 150C160 150 200 150 276 150', 'acc-s dash') + path('M80 154C150 182 190 224 268 230', 'ln2 dash');
+      s += '<circle class="bx" cx="282" cy="72" r="14"/><circle class="soft dash" cx="292" cy="150" r="16"/><circle class="soft dash" cx="282" cy="230" r="14"/>';
+      return s + text(286, 158, '?', 'acc-t', 'middle') + path('M300 72H352', 'ln2 dash') + path('M308 150H360', 'ln2 dash');
+    }
+  };
+  /* Cases 2 and 3: neutral shapes, only so a switch is visible. */
+  var LATER_CASES = [
+    function () { return rect(70, 70, 150, 110, 'wash', 4) + rect(110, 100, 150, 110, 'soft', 4) + rect(150, 130, 150, 110, 'bx', 4) + rect(166, 146, 70, 8, 'solid', 2) + rect(166, 162, 110, 5, 'wash', 2) + rect(270, 140, 18, 18, 'acc', 2); },
+    function () { return '<circle class="ln2 dash" cx="200" cy="150" r="96"/><circle class="bx" cx="200" cy="150" r="58"/><path class="ln" d="M142 150H258M200 92V208"/><circle class="acc" cx="264" cy="96" r="7"/>'; }
+  ];
+  var ALT = { design: 'a sheet laid over a kanban board', engineering: 'Claude and the board both talk to one MCP server', product: 'a loop drawn around the board', future: 'one path branching into open options' };
+
+  function drawing(key, index) {
+    var shapes = index === 0 ? FIRST_CASE[key]() : LATER_CASES[index - 1]();
+    var alt = index === 0 ? ALT[key] : 'case ' + (index + 1);
+    return '<svg class="il" viewBox="0 0 400 300" role="img" aria-label="Placeholder sketch: ' + alt + '">' + shapes + text(388, 22, 'placeholder sketch', 'ph', 'end') + '</svg>';
+  }
+  var chevron = function (direction) { return '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (direction === 'prev' ? 'M7.5 2.5L4 6l3.5 3.5' : 'M4.5 2.5L8 6l-3.5 3.5') + '"/></svg>'; };
+  var arrow = function (direction, label) { return '<button type="button" class="wbx-btn wbx-' + direction + '" data-go="' + direction + '" aria-label="' + label + '">' + chevron(direction) + '</button>'; };
+
+  function card(key) {
+    var label = LABEL[key], panes = '', bodies = '';
+    for (var index = 0; index < CASE_COUNT; index++) {
+      var hidden = index ? ' tabindex="-1"' : ' tabindex="0"';
+      /* Only View more leads anywhere: the drawing and the text are not links. */
+      var viewMore = '<a class="wbc-cue" href="#' + key + '-case-' + (index + 1) + '" data-case="' + key + '"' + (index ? ' tabindex="-1"' : '') + '>View more</a>';
+      panes += '<div class="wbx-pane" role="group" aria-label="' + label + ', case ' + (index + 1) + ' of ' + CASE_COUNT + '"' + hidden + '>' + drawing(key, index) + '</div>';
+      bodies += '<div class="wbx-body' + (index ? '' : ' on') + '"' + (index ? ' aria-hidden="true"' : '') + '>'
+        + '<span class="wbc-row"><span class="wbc-title"><span class="ph-copy">[Mars: case ' + (index + 1) + ' title]</span></span>' + viewMore + '</span>'
+        + '<span class="wbc-text"><span class="ph-copy">[' + COPY[DESCRIPTION_LENGTH[key][index]] + ']</span></span></div>';
+    }
+    var position = '<span class="wbx-tick" aria-live="polite"><span class="wbx-ti">1</span> / ' + CASE_COUNT + '</span>';
+    return '<div class="wbx" data-key="' + key + '" data-i="0" data-first role="region" aria-roledescription="carousel" aria-label="' + label + ' cases">'
+      + '<span class="wbc-seal">' + label + position + '</span>'
+      + '<div class="wbx-media"><div class="wbx-vp">' + panes + '</div>' + arrow('prev', 'Previous case') + arrow('next', 'Next case') + '</div>'
+      + '<div class="wbx-texts">' + bodies + '</div></div>';
+  }
+
+  document.getElementById('cards').innerHTML = KEYS.map(card).join('');
+
+  function panesOf(carousel) { return carousel.querySelectorAll('.wbx-pane'); }
+  /* Marks case `index` as current: position, arrows at the ends, the text shown, and what Tab reaches. */
+  function setCurrent(carousel, index) {
+    if (String(index) === carousel.dataset.i) return;
+    var panes = panesOf(carousel), count = panes.length;
+    carousel.dataset.i = index;
+    carousel.toggleAttribute('data-first', index === 0);
+    carousel.toggleAttribute('data-last', index === count - 1);
+    carousel.querySelector('.wbx-ti').textContent = index + 1;
+    carousel.querySelectorAll('.wbx-body').forEach(function (body, bodyIndex) {
+      var current = bodyIndex === index;
+      body.classList.toggle('on', current);
+      body.querySelector('.wbc-cue').tabIndex = current ? 0 : -1;
+      body.setAttribute('aria-hidden', current ? 'false' : 'true');
+    });
+    panes.forEach(function (pane, paneIndex) { pane.tabIndex = paneIndex === index ? 0 : -1; });
+  }
+  function goTo(carousel, index) {
+    var panes = panesOf(carousel);
+    index = Math.max(0, Math.min(panes.length - 1, index));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    carousel.querySelector('.wbx-vp').scrollTo({ left: panes[index].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    setCurrent(carousel, index);
+  }
+  /* A swipe moves the strip itself: read the current case back from where it stopped. */
+  function readScroll(viewport) {
+    var panes = viewport.querySelectorAll('.wbx-pane'), count = panes.length;
+    var atEnd = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
+    var index = atEnd ? count - 1 : Math.round(viewport.scrollLeft / (panes[1].offsetLeft - panes[0].offsetLeft));
+    setCurrent(viewport.closest('.wbx'), Math.max(0, Math.min(count - 1, index)));
+  }
+  var frameQueued = false;
+  document.addEventListener('scroll', function (event) {
+    var viewport = event.target;
+    if (!viewport.classList || !viewport.classList.contains('wbx-vp') || frameQueued) return;
+    frameQueued = true;
+    requestAnimationFrame(function () { frameQueued = false; readScroll(viewport); });
+  }, true);
+
+  /* View more: the detail pages aren't built, so a banner says so and fades after about 1.3 s. */
+  var COMING_SOON = 'Coming soon';
+  var toast = document.getElementById('toast'), toastTimer;
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-go]');
+    if (button) {
+      var carousel = button.closest('.wbx');
+      goTo(carousel, Number(carousel.dataset.i) + (button.dataset.go === 'next' ? 1 : -1));
+      return;
+    }
+    var link = event.target.closest('[data-case]');
+    if (!link) return;
+    event.preventDefault();
+    toast.textContent = COMING_SOON;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 1300);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    var media = event.target.closest && event.target.closest('.wbx-media');
+    if (!media) return;
+    event.preventDefault();
+    var carousel = media.closest('.wbx');
+    goTo(carousel, Number(carousel.dataset.i) + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  document.addEventListener('touchstart', function () {}, { passive: true });
+})();
+</script>
 <script>
 (function () {
   /* Q6 stand-in timings, in seconds. Both devices land on the same moment at every beat. */
@@ -699,10 +955,11 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
   var q7a = Video(document.getElementById('q7a')), q7b = Video(document.getElementById('q7b'));
   q7a.draw(16, false); q7b.draw(16, false);
 
-  /* Which version the page shows: wide on desktop, mobile-only on a phone (desktop-only is still open). */
+  /* Which version the page shows: desktop (laptop and phone) above the phone breakpoint, mobile (the phone alone) at or below it. */
+  var PHONE_MAX = 700;
   var compMode = 'auto';
   function applyComp() {
-    var comp = compMode === 'auto' ? (window.innerWidth >= 900 ? 'wide' : 'mobile') : compMode;
+    var comp = compMode === 'auto' ? (window.innerWidth > PHONE_MAX ? 'desk' : 'mobile') : compMode;
     stage.dataset.comp = comp;
     requestAnimationFrame(main.fit);
   }
@@ -722,12 +979,6 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
   });
   window.addEventListener('resize', applyComp);
   applyComp();
-
-  document.getElementById('theme').addEventListener('click', function () {
-    var root = document.documentElement;
-    var dark = root.dataset.theme ? root.dataset.theme === 'ink' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'paper' : 'ink';
-  });
 
   /* Playback: one clock for both devices. */
   var beatsEl = document.getElementById('beats');
