@@ -116,6 +116,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
 
+    <div class="round"><h3><span>第 20 轮 · 12-01</span>Section 里的其他部分</h3><dl>
+      <dt>去掉</dt><dd>Demo 下面的四个阶段（evolution：Chat app、In-app agent、MCP assistant、Next）。</dd>
+      <dt>改了</dt><dd>Tagline 改成「A productivity tool and gift I built for myself」。</dd>
+      <dt>理由</dt><dd>四个阶段放在那有点奇怪。</dd>
+    </dl></div>
+
     <div class="round"><h3><span>第 19 轮 · 12-01</span>Case 数量和图</h3><dl>
       <dt>选了</dt><dd>每个 section 最多 3 个 case。位置统一写「当前 / 总数」，只有一个 case 的情况不单独设计。每张图先放占位，画什么以后再定。</dd>
       <dt>理由</dt><dd>不抓 edge case。</dd>
@@ -207,8 +213,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19 轮）见决策 tab。</li>
-      <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四个阶段、四张卡。只设计卡片；detail page 不做。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19、20 轮）见决策 tab。</li>
+      <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
       <li>为了一眼看到两种情况，有的 case 描述短（一行），有的长（被截在两行）。</li>
@@ -251,7 +257,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>Context</h3>
     <ul class="outline">
-      <li>Mars Workbench section：首页的一个 section，从上到下是标题、tagline、demo（#21）、四个阶段（evolution）、四张 section card。这次只设计 section card。</li>
+      <li>Mars Workbench section：首页的一个 section，从上到下是标题、tagline、demo（#21）、四张 section card。这次只设计 section card。</li>
       <li>Section card：Design、Engineering、Product、Future 四张，样子和行为都一样，只是内容不同。</li>
       <li>Case：一个 section 下的一件事，有一张图、一个标题、一段描述。</li>
       <li>Carousel：每张 card 一次显示一个 case，可以换到同一 section 的其他 case。</li>
@@ -375,13 +381,6 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 .sec-h { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 var(--f-helv); letter-spacing: -.01em; }
 .sec-tag { margin: 6px 0 0; font: 400 15px/1.4 var(--f-helv); color: var(--muted); }
 .demo { display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1px dashed var(--line); border-radius: 3px; color: var(--ink4); font: 400 11px/1.4 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
-.wb-evo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 4px; }
-.wb-evo::before { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; border-top: 1px solid var(--line); }
-.wb-step { position: relative; padding-right: 8px; min-width: 0; }
-.wb-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ink); background: var(--sheet); position: relative; }
-.wb-step:last-child .wb-dot { border-style: dashed; }
-.wb-label { margin: 8px 0 0; font: 600 13px/1.3 var(--f-helv); }
-.wb-sub { margin: 2px 0 0; font: 400 11px/1.3 var(--f-helv); color: var(--muted); }
 /* one card a row at both widths */
 .wb-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ph-copy { text-decoration: underline dashed var(--red) 1px; text-underline-offset: 3px; }
@@ -470,14 +469,8 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 <main>
   <section class="page" id="workbench" aria-labelledby="wb-h">
     <div class="wb-col">
-      <header><h2 class="sec-h" id="wb-h">Mars Workbench</h2><p class="sec-tag">A product I build for myself</p></header>
+      <header><h2 class="sec-h" id="wb-h">Mars Workbench</h2><p class="sec-tag">A productivity tool and gift I built for myself</p></header>
       <div class="demo" role="img" aria-label="Demo placeholder">demo · designed in its own spike (#21)</div>
-      <div class="wb-evo" aria-label="Product evolution">
-        <div class="wb-step"><div class="wb-dot"></div><p class="wb-label">Chat app</p><p class="wb-sub">Stage 1</p></div>
-        <div class="wb-step"><div class="wb-dot"></div><p class="wb-label">In-app agent</p><p class="wb-sub">Stage 2</p></div>
-        <div class="wb-step"><div class="wb-dot"></div><p class="wb-label">MCP assistant</p><p class="wb-sub">Stage 3</p></div>
-        <div class="wb-step"><div class="wb-dot"></div><p class="wb-label">Next</p><p class="wb-sub">Stage 4</p></div>
-      </div>
       <div class="wb-cards" id="cards"></div>
     </div>
   </section>
