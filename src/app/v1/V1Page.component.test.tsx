@@ -2,6 +2,7 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
+import {PRODUCT_TAGLINE} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   brand,
@@ -180,8 +181,15 @@ describe('home page', () => {
       await expectCurrent(0);
       await scrollToInstantly(maxScroll() / 2);
       await expect.poll(fillShare).toBeCloseTo(0.5, 1);
-      // Halfway down five equal sections, Projects has reached the upper half (R1)
-      await expectCurrent(2);
+      // Halfway down, the current section is the last one to have reached the upper half (R1)
+      const reachedUpperHalf = SECTIONS.filter(
+        section =>
+          sectionOf(section).getBoundingClientRect().top <=
+          window.innerHeight * CURRENT_SECTION_LINE,
+      );
+      expect(reachedUpperHalf.length).toBeGreaterThan(1);
+      expect(reachedUpperHalf.length).toBeLessThan(SECTIONS.length);
+      await expectCurrent(reachedUpperHalf.length - 1);
       await scrollToInstantly(maxScroll());
       await expect.poll(fillShare).toBeCloseTo(1, 2);
       await expectCurrent(LAST_INDEX);
@@ -252,7 +260,7 @@ describe('home page', () => {
 
     it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
       const before = dotPosition(railDot(WORK).element());
-      sectionOf(PROJECTS).style.minHeight = '250vh';
+      sectionOf(PROJECTS).style.minHeight = '600vh';
       await expect
         .poll(() => dotPosition(railDot(WORK).element()))
         .toBeGreaterThan(before + 0.05);
@@ -266,27 +274,42 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-1 five sections, in order, each showing only its title', () => {
+    it('SEC-5 five sections, in order: Mars Workbench shows its title and its content, and the other four only their title', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
-      expect(sections.map(section => section.textContent)).toEqual([
-        'About',
-        'Mars Workbench',
-        'Projects',
-        'Work',
-        'Contact',
-      ]);
+      expect(
+        sections.map(section => section.querySelector('h2')?.textContent),
+      ).toEqual(['About', 'Mars Workbench', 'Projects', 'Work', 'Contact']);
       for (const section of SECTIONS) {
         expect(sectionTitle(section).element().closest('section')).toBe(
           sectionOf(section),
         );
       }
+      const [about, workbench, projects, work, contact] = sections;
+      expect(
+        [about, projects, work, contact].map(section => section.textContent),
+      ).toEqual(['About', 'Projects', 'Work', 'Contact']);
+      // The product section's content: its tagline, and more below it
+      expect(workbench.textContent).toContain(PRODUCT_TAGLINE);
+      expect(workbench.querySelector('h2')?.nextElementSibling).not.toBeNull();
     });
 
     it('SEC-2 each section is as tall as its content; with no content yet, one window tall', async () => {
-      for (const section of SECTIONS) {
+      for (const section of [ABOUT, PROJECTS, WORK, CONTACT]) {
         const {height} = sectionOf(section).getBoundingClientRect();
         expect(Math.abs(height - window.innerHeight)).toBeLessThanOrEqual(1);
       }
+      // Mars Workbench has content, and is as tall as it
+      const workbench = sectionOf(WORKBENCH);
+      const lastCard = Array.from(
+        workbench.querySelectorAll('[aria-roledescription="carousel"]'),
+      ).at(-1)!;
+      expect(workbench.getBoundingClientRect().height).toBeGreaterThan(
+        window.innerHeight,
+      );
+      expect(
+        workbench.getBoundingClientRect().bottom -
+          lastCard.getBoundingClientRect().bottom,
+      ).toBeLessThan(100);
       // Content taller than the window makes its section taller
       const content = document.createElement('div');
       content.style.height = '1600px';

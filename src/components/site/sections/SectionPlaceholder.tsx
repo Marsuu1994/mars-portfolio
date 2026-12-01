@@ -1,6 +1,6 @@
-import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
 import {classNames} from '@/components/ui/classNames';
 import type {Section} from '@/content/sections';
+import {SectionTitle} from './SectionTitle';
 
 interface SectionPlaceholderProps {
   section: Section;
@@ -23,15 +23,7 @@ export const SectionPlaceholder = ({
   >
     {/* On a phone, clear of the rail */}
     <div className="w-full pr-8 sheet:pr-0">
-      <h2
-        {...FIREWORKS_AVOID_PROPS}
-        className={classNames(
-          'm-0 text-[clamp(28px,5vw,48px)] leading-[1.1] font-bold',
-          'tracking-[-0.01em] text-balance text-ink',
-        )}
-      >
-        {title}
-      </h2>
+      <SectionTitle title={title} />
     </div>
   </section>
 );

@@ -1,6 +1,6 @@
 # Design Language
 
-The site's visual language: two themes over one variable contract, its type and its few motifs, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's. The skeleton is set in Geist and Geist Mono throughout, section titles included; each later section's fonts are decided when it is designed.
+The site's visual language: two themes over one variable contract, its type and its few motifs, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's. The skeleton and the product section are set in Geist and Geist Mono throughout, section titles included; each later section's fonts are decided when it is designed.
 
 ## Colour
 
@@ -30,7 +30,7 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 
 - **Source Serif 4** (`font-serif`): questions, stories, headings in later sections.
 - **Geist** (`font-sans`): what was built; body text; the skeleton's header and section titles.
-- **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names.
+- **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names, a section card's name and position, a banner.
 - No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters and served with the site (`src/components/ui/theme-toggle/seal-glyphs.woff2`).
 
 ## Motifs
@@ -233,4 +233,4 @@ phone width (#115 R2).
 
 ## Motion
 
-The skeleton's motion follows its decided mockup: the `ease` curve, 0.2 s for a link darkening and a tooltip fading in, 0.25 s for the seal's tilt and a rail dot's change, 0.42 s for the seal's stamp, and 0.45 s for every colour fading together when the seal switches the theme. Only colour and a dot's size change besides opacity and transform: the fade, a link darkening, and a dot's change of look. The paper never moves: in the background, only the fireworks move. `prefers-reduced-motion` turns every transition and animation off: scrolling jumps, the theme switches at once, and the fireworks are drawn still. How motion is chosen for the rest of the site is open (#4).
+The skeleton's motion follows its decided mockup: the `ease` curve, 0.2 s for a link darkening and a tooltip fading in, 0.25 s for the seal's tilt and a rail dot's change, 0.42 s for the seal's stamp, and 0.45 s for every colour fading together when the seal switches the theme. Only colour and a dot's size change besides opacity and transform: the fade, a link darkening, and a dot's change of look. The paper never moves: in the background, only the fireworks move. The product section's motion follows its decided mockup the same way: 0.25 s for a card's text fading from one case to the next, and 0.2 s for an arrow coming or going, a peek's tint and the Coming soon banner fading in and out; a card's drawings scroll with the browser's own smooth scrolling. `prefers-reduced-motion` turns every transition and animation off: scrolling jumps, the theme switches at once, and the fireworks are drawn still. How motion is chosen for the rest of the site is open (#4).

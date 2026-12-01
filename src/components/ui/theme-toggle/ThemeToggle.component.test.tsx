@@ -94,6 +94,11 @@ describe('ThemeToggle', () => {
     await renderSeal();
     const atRest = sealPose();
     const {scale: scaleAtRest, turn: turnAtRest} = atRest;
+    // Watched from before the pointer arrives: the turn lasts 0.25 s, and
+    // could be over by the time a slow machine reports the hover
+    const turning = isPhone()
+      ? null
+      : expectMotion(face, {name: 'transform', duration: 250});
     await userEvent.hover(seal());
     if (isPhone()) {
       await nextFrames(10);
@@ -108,7 +113,7 @@ describe('ThemeToggle', () => {
     expect((tooltip(SEAL_HINT).element() as HTMLElement).innerText).toBe(
       SEAL_HINT,
     );
-    await expectMotion(face, {name: 'transform', duration: 250});
+    await turning;
     await expect
       .poll(() => sealPose().scale)
       .toBeGreaterThan(scaleAtRest + 0.03);
