@@ -154,11 +154,14 @@
   --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
-/* The sheet's width on desktop; the full width below it. */
+/*
+ * The sheet's width on desktop: two thirds of the window, never under 560px,
+ * the desk sharing the last third. Below it, the full width.
+ */
 @utility sheet-column {
   width: 100%;
   @variant sheet {
-    width: clamp(560px, 50vw, 860px);
+    width: max(560px, calc(100vw * 2 / 3));
   }
 }
 
