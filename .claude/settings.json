@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/reviewerCommands.mjs\" settings"
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/reviewerCommands.mjs\""
           }
         ]
       }
