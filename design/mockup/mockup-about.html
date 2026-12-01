@@ -32,13 +32,13 @@
   }
 })();
 </script>
-<!-- About section · round 1 · options for the owner to pick. Issue #9.
+<!-- About section · round 1 · the session's pick, for the owner to review. Issue #9.
      The About section as the first section of /v1, right under the header, ported from the v1 mockup's About
-     (the private claude.ai artifact the issue links) and fitted to what is built: the seal now sits at the right of the
-     header, the page is set in Geist, the colours are the theme's variables. -->
-<!-- Review shell: three tabs, not part of the site. 设计 shows the page in a frame (desktop, phone width, or every layout
-     side by side), 注释 lists the options, the research and every motion, 大纲 is the spec outline.
-     The page itself is the <template> below; its Options panel switches between the options. -->
+     (the private claude.ai artifact the issue links) and fitted to what is built: the seal sits at the right of the
+     header, the colours are the theme's variables. The options turned down are in the 决策 tab only. -->
+<!-- Review shell: four tabs, not part of the site. 设计 shows the page in a frame (desktop or phone width, paper or ink),
+     决策 logs each choice and what was turned down, 注释 lists what the design adds and every motion, 大纲 is the
+     spec outline. The page itself is the <template> below. -->
 <style>
 :root {
   --bg: #ece8df; --panel: #fbfaf6; --ink: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
@@ -59,48 +59,41 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
 }
-.tabs, .widths { display: flex; gap: 2px; }
-.widths { padding-left: 10px; border-left: 1px solid var(--hair); }
+.tabs, .widths, .themes { display: flex; gap: 2px; }
+.widths, .themes { padding-left: 10px; border-left: 1px solid var(--hair); }
 .review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
 .review-bar button[aria-selected="true"], .review-bar button[aria-pressed="true"] { color: var(--panel); background: var(--ink); }
 .review-bar button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .pane { position: fixed; inset: 0; }
 .pane[hidden] { display: none !important; }
 #pane-design { display: flex; justify-content: center; background: var(--bg); }
-#pane-design > iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
-#pane-design.phone > iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
-/* Side by side: every layout at desktop and phone width, scaled down, recommended first. */
-#pane-design.compare > iframe { display: none; }
-.compare-grid { display: none; overflow: auto; width: 100%; padding: 20px 16px 110px; }
-#pane-design.compare .compare-grid { display: grid; gap: 22px; align-content: start; justify-content: center; }
-.compare-row { display: grid; gap: 8px; }
-.compare-row h3 { margin: 0; font: 600 14px/1.3 var(--font); }
-.compare-row h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-left: 8px; }
-.compare-row .frames { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-.mini { position: relative; overflow: hidden; border: 1px solid var(--hair); background: var(--panel); flex: none; }
-.mini iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+#pane-design iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
+#pane-design.phone iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
 .doc { overflow-y: auto; }
 .doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
 .doc h2 { margin: 0; font: 600 16px/1.3 var(--font); }
 .doc h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.doc h4 { margin: 8px 0 0; font: 600 14px/1.4 var(--font); }
 .doc ol, .doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .doc p { margin: 0; color: var(--muted); }
-.doc table { border-collapse: collapse; width: 100%; font-size: 13px; }
-.doc th, .doc td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--hair); }
-.doc th { font: 500 11px/1.3 var(--mono); letter-spacing: .04em; color: var(--muted); }
-.doc .pick { color: var(--red); font-weight: 600; }
 .doc a { color: inherit; }
 .outline { margin: 0; padding-left: 20px !important; list-style: disc; display: grid; gap: 8px; }
 .outline ul { margin: 4px 0 0; padding-left: 18px !important; list-style: circle; display: grid; gap: 4px; }
 .ask { color: var(--red); }
-.widths[hidden] { display: none; }
+/* Decisions: one block per question, the pick first. */
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+.widths[hidden], .themes[hidden] { display: none; }
 @media (max-width: 700px) {
-  .widths button#width-compare { display: none; }
-  #pane-design.phone > iframe { width: 100%; border: 0; }
+  .widths { display: none; }
+  #pane-design.phone iframe { width: 100%; border: 0; }
 }
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
 }
 </style>
 </head>
@@ -108,183 +101,206 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 <div class="review-bar">
   <div class="tabs" role="tablist" aria-label="Mockup">
     <button type="button" role="tab" id="tab-design" aria-controls="pane-design" aria-selected="true">设计<span class="en"> Design</span></button>
+    <button type="button" role="tab" id="tab-decisions" aria-controls="pane-decisions" aria-selected="false">决策<span class="en"> Decisions</span></button>
     <button type="button" role="tab" id="tab-notes" aria-controls="pane-notes" aria-selected="false">注释<span class="en"> Notes</span></button>
     <button type="button" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="false">大纲<span class="en"> Outline</span></button>
   </div>
   <div class="widths" aria-label="Width">
     <button type="button" id="width-desktop" aria-pressed="true">桌面</button>
     <button type="button" id="width-phone" aria-pressed="false">手机 390</button>
-    <button type="button" id="width-compare" aria-pressed="false">并排</button>
+  </div>
+  <div class="themes" aria-label="Theme">
+    <button type="button" id="theme-paper" aria-pressed="false">paper</button>
+    <button type="button" id="theme-ink" aria-pressed="false">ink</button>
   </div>
 </div>
 
-<div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
-  <iframe id="site-frame" title="About section"></iframe>
-  <div class="compare-grid" id="compare-grid"></div>
+<div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design"><iframe id="site-frame" title="About section"></iframe></div>
+
+<div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+  <div class="doc-inner">
+    <h2>第 1 轮的决策 · 每个问题一块</h2>
+    <p>Issue #9 的开放问题，加上我画的时候发现的问题，都由我先定，设计 tab 只画选中的。每块写选了什么、考虑过又去掉的选项、理由。去掉的选项只记在这里；想看哪一个画出来，告诉我。</p>
+
+    <div class="round"><h3><span>1</span>布局：左对齐</h3><dl>
+      <dt>选了</dt><dd>名字、punchline、角色词都靠左，和下面每个 section 的标题在同一条左边线上；没有签名。</dd>
+      <dt>去掉</dt><dd>A 居中（v1）；B 左对齐加右下角签名「— Mars Chu」（v1）。</dd>
+      <dt>理由</dt><dd>Principles 5「一个结构到处用」：每个 section 的内容从同一条左边线开始，往下滚时视线不用从中间跳到左边。手机上左对齐的竖排角色词最整齐；A 的两列居中 grid 最后一个词单独一行。调研的四个工程师 / 设计师个人站（rauno.me、paco.me、brittanychiang.com、leerob.com）都是左对齐。</dd>
+      <dt>签名</dt><dd>v1 的 B 里签名后面跟着印章，签名加印章是一个落款。印章移到 header 以后，签名只剩一条短线和一个斜体名字，落款的意思没了，而 header 左边已经有「Mars」。它唯一的加分是和 Contact 信纸的「Thanks, your name」呼应，不够留下。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>2</span>字体：只用站点已经加载的三家</h3><dl>
+      <dt>选了</dt><dd>名字 Geist Mono（大写、加字距，照 v1）；punchline Source Serif 4；角色词：software engineer Geist Mono、self explorer Source Serif 4 正体、pragmatic thinker Geist 细体、code artist Source Serif 4 斜体、raver Geist 粗体加字距。</dd>
+      <dt>去掉</dt><dd>v1 的五种字体（多加载 Nunito、Cormorant Garamond 两个字体文件，只为两个词）；全 Geist（punchline 也用 Geist，角色词只靠颜色和字重分）。</dd>
+      <dt>理由</dt><dd>Apple HIG Typography：尽量少用字体，太多会让层级不清、界面不一致。三家都已在 <code>layout.tsx</code> 里加载，不多下载东西；靠字重、斜体、字距仍然给每个词一种自己的声音，守住「细节可以精致，例如 About 的角色词」。混字体只限这一行。Source Serif 4 在 design language 里本来就写着留给后面 section 的标题，这是它第一次用上。</dd>
+      <dt>代价</dt><dd>Cormorant 的斜体最像「artist」，Source Serif 4 的斜体没有那么华丽。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>3</span>颜色：三处点缀，照 v1，浅的调深</h3><dl>
+      <dt>选了</dt><dd>software engineer ink，pragmatic thinker ink-soft，self explorer 绿，code artist 金色渐变，raver 彩虹渐变。名字 ink-muted，punchline ink。</dd>
+      <dt>去掉</dt><dd>只有 raver 有颜色（其余 ink 的深浅）；全 ink、raver 用强调红。</dd>
+      <dt>理由</dt><dd>Colour 规则点名允许角色词精致；五个词只占一行小字，正是规则说的「很小的点缀」。全 ink 加红，raver 就失去了彩虹（rave）的意思。</dd>
+      <dt>调了</dt><dd>v1 在 paper 下有几个颜色太浅：彩虹的黄 2.9:1、橙 3.4:1、绿 3.7:1，金渐变最亮的一段 3.5:1。调成黄 <code>#a87400</code> 3.9、橙 <code>#c94f0a</code> 4.4、绿 <code>#23803d</code> 4.8、金 <code>#8f6d16</code> 4.6。ink 下 v1 的颜色都在 5.9:1 以上，不动。彩虹一圈的宽度改成约等于 raver 这个词的宽度（v1 是 220px，比词宽很多，静止时只看得到一两种颜色）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>4</span>raver 的彩虹：指着才流动</h3><dl>
+      <dt>选了</dt><dd>静止时是一条静止的彩虹。桌面上鼠标指着 raver 时彩虹流动，一圈约 2.6 秒；移开后流完这一圈再停，停下的样子和开始时一样。手机上点一下流一圈。Reduced motion：永远静止。</dd>
+      <dt>去掉</dt><dd>v1 的一直循环；永远静止。</dd>
+      <dt>理由</dt><dd>一直循环和 Motion 规则「除了背景烟花，读者不操作就什么都不动」冲突，也不满足 WCAG 2.2 SC 2.2.2 Pause, Stop, Hide（A 级：自动开始、超过 5 秒、和别的内容同时显示的动画必须能暂停，装饰性的也算）。Apple HIG Motion：不要为了动而动。指着才动是读者触发的，留住了 raver 会动的那点趣味。</dd>
+      <dt>注意</dt><dd>raver 不是控件：光标不变，没有别的反应，不会被当成按钮（Principles 6.1）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>5</span>&lt;h1&gt;：名字「Mars Chu」</h3><dl>
+      <dt>选了</dt><dd>小号的名字是页面的 <code>&lt;h1&gt;</code>，样子不变；punchline 是普通段落。取代现在视觉隐藏的 <code>&lt;h1&gt;Mars Chu&lt;/h1&gt;</code>。</dd>
+      <dt>去掉</dt><dd>punchline 做 h1（skeleton spike 的计划，v1 原稿也是这样写的）。</dd>
+      <dt>理由</dt><dd>页面的标题结构读起来是「Mars Chu → Mars Workbench / Projects / Work / Contact」；读屏幕的人按标题跳读，第一个听到的是这是谁的页面。个人主页的搜索主要是搜名字（Ahrefs、Search Engine Land 的 homepage / h1 指南）；paco.me、brittanychiang.com 的 h1 都是名字。视觉上两种完全一样。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>6</span>第一屏：窗口高度的约 4/5</h3><dl>
+      <dt>选了</dt><dd>About 高 78% 窗口；内容在 header 以下的空间里垂直居中、稍偏上。第一屏底部露出 Mars Workbench 的标题（1280×800、390×844 都量过）。名字、punchline、角色词之间 30px（手机 22px），照 v1。</dd>
+      <dt>去掉</dt><dd>一整屏（v1）；和别的 section 一样随内容高。</dd>
+      <dt>理由</dt><dd>NN/g 的 illusion of completeness：一整屏的封面会让人以为页面到底了，建议让下面的内容露出来，只放向下的箭头不够。随内容高的话 About 只有约 250px，第一屏就塞进了 Mars Workbench 的 demo，About 不像开场。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>7</span>手机上的角色词：一行一个</h3><dl>
+      <dt>选了</dt><dd>五个词竖排，一行一个，左对齐，没有分隔线。桌面一行，词之间一条细竖线「｜」（ink-faint），照 v1。</dd>
+      <dt>去掉</dt><dd>两列 grid（v1）；和桌面一样一行、放不下就换行。</dd>
+      <dt>理由</dt><dd>左对齐时两列的右列起点随左列的词长变，不齐；换行的那种，竖线会落在行首或行尾。手机第一屏本来有空，每个词单独一行字体最看得清。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>8</span>名字出现两次：保留</h3><dl>
+      <dt>选了</dt><dd>header 左边的「Mars」和 About 的「Mars Chu」都保留。</dd>
+      <dt>去掉</dt><dd>去掉 About 的名字。</dd>
+      <dt>理由</dt><dd>一个是导航（回到顶部），一个是自我介绍和页面的 h1，作用不同（Principles 1.1 说的是同一个意思别说两次）。手机上 header 只剩红点，About 的名字是第一屏唯一的名字。</dd>
+    </dl></div>
+
+    <h3>和 v1 原稿不一样的地方</h3>
+    <ul>
+      <li>没有印章、没有签名（印章已在 header；签名见 1）。</li>
+      <li>左对齐，不居中（1）。</li>
+      <li>不加载 Nunito、Cormorant Garamond；self explorer 和 code artist 换成 Source Serif 4（2）。</li>
+      <li>paper 下绿、金、彩虹的几个颜色调深；彩虹一圈缩到一个词宽（3）。</li>
+      <li>raver 不再一直循环（4）。</li>
+      <li>h1 是名字，不是 punchline（5）。</li>
+      <li>高度 78% 窗口，不是一整屏；没有 scroll snap（6，以及已建好的页面）。</li>
+      <li>手机上角色词一行一个，不是两列（7）。</li>
+      <li>v1 的 eyebrow 在 B 布局下隐藏；这里一直显示（1、8）。</li>
+    </ul>
+  </div>
 </div>
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>About section · 第 1 轮 · 选项</h2>
-    <p>设计 tab 左下角的 Options 面板可以切换每个问题的选项，★ 是我推荐的那一个，打开时就是全推荐的组合。底栏的「并排」把三种布局放在一起，桌面和手机各一张。印章在 header 右边，点它切换 paper / ink。</p>
+    <h2>About section · 第 1 轮</h2>
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>画的是 <code>/v1</code> 的第一屏：header、About、下面露出的 Mars Workbench 标题和 tagline。Rail 画成静止的样子。背景烟花没画，它们只在桌面的两边空白里，手机上避开文字（home spec FW-2），和这次的选项无关。</li>
-      <li>文字照 v1 原稿：eyebrow「Mars Chu」、punchline「Engineer by trade, explorer by nature.」、五个角色词。</li>
-      <li>颜色全部用主题变量（<code>themes.md</code>）；角色词的颜色是新的，见下面「颜色」。</li>
+      <li>画的是 <code>/v1</code> 的第一屏：header、About、下面露出的 Mars Workbench 标题、tagline 和 demo 的框。Rail 画成静止的（About 是当前 section）。背景烟花没画：桌面上它们只在两边空白里，手机上避开文字（home spec FW-2），About 要加进避开的范围。</li>
+      <li>文字全部照 v1 原稿，没有新写的文案：名字「Mars Chu」、punchline「Engineer by trade, explorer by nature.」、五个角色词。</li>
+      <li>颜色全部用主题变量（<code>themes.md</code>）；角色词的绿、金、彩虹是新变量，要加进主题和 <code>themes.md</code> 的表（决策 3）。</li>
+      <li>底栏的 paper / ink 和 header 的印章都能切换主题；不选时跟系统。</li>
     </ul>
 
-    <h3>七个问题，我的选择和理由</h3>
-
-    <h4>1 · 布局 · <span class="pick">★ C 左对齐</span> &gt; A 居中 &gt; B 角落签名</h4>
+    <h3>About 里有什么</h3>
     <ul>
-      <li><b>C 左对齐（新）</b>：eyebrow、punchline、角色词都靠 section 的左边距，和下面 Mars Workbench 的标题对齐。Principles 5「一个结构到处用」：每个 section 的内容都从同一条左边线开始，读者的眼睛不用换位置。手机上左对齐的角色词竖排也最整齐。我调研的四个工程师和设计师的个人站（rauno.me、paco.me、brittanychiang.com、leerob.com）都是左对齐。</li>
-      <li><b>A 居中（v1）</b>：最像封面，第一眼最有仪式感。缺点是下一个 section 的标题在左边，往下滚时视线要从中间跳到左边；手机上两列 grid 居中，最后一个词单独一行，看起来不齐。</li>
-      <li><b>B 角落签名（v1）</b>：v1 里签名「— Mars Chu」后面跟着印章，签名加印章是一个落款。印章移到 header 以后，只剩一条短线和斜体名字，落款的意思弱了很多。它在这里的作用只剩把名字从顶部挪到右下角，而 header 左边已经有「Mars」。所以我排最后。它和 Contact 的信纸（「Thanks, your name」）有呼应，这是它唯一的加分点。</li>
-    </ul>
-
-    <h4>2 · 字体 · <span class="pick">★ F2 只用站点已有的字体</span> &gt; F1 v1 原样 &gt; F3 全 Geist</h4>
-    <ul>
-      <li><b>F2</b>：punchline 用 Source Serif 4（design language 里写好的「以后 section 的标题」字体，<code>layout.tsx</code> 已经加载）。角色词只用 Geist、Geist Mono、Source Serif 4 三家，靠字重、斜体、字距分出五种样子：software engineer Geist Mono；self explorer Source Serif 4 正体；pragmatic thinker Geist 细；code artist Source Serif 4 斜体；raver Geist 粗体加字距。不多加载字体文件，又保留「每个词一种声音」。</li>
-      <li><b>F1</b>：v1 的五种字体，多加载 Nunito 和 Cormorant Garamond 两个字体文件（只为两个词）。Cormorant 的斜体最像「artist」，这是 F1 唯一明显比 F2 好的地方。Apple HIG 的 Typography 说要尽量少用字体，字体太多会让层级不清楚、界面不一致。</li>
-      <li><b>F3</b>：全 Geist，角色词只靠颜色和字重区分。最一致，但五个词读起来像同一个人说的五个标签，「细节可以精致」的那块就没了。</li>
-      <li>不管选哪个，混字体只限于角色词这一行；eyebrow 和 punchline 各一种字体。</li>
-    </ul>
-
-    <h4>3 · 颜色 · <span class="pick">★ K1 三处点缀</span> &gt; K2 只有 raver 有颜色 &gt; K3 只用红</h4>
-    <ul>
-      <li><b>K1（v1 的思路）</b>：software engineer 用 ink，pragmatic thinker 用 ink-soft，self explorer 用绿，code artist 用金色渐变，raver 用彩虹渐变。规则里明确写了「细节可以精致，例如 About 的角色词」，五个词加起来只占一行小字，是那条规则说的点缀。</li>
-      <li><b>K2</b>：只有 raver 是彩虹，其余四个词用 ink 的深浅。更克制；彩虹成了一行里唯一的颜色，反而更显眼。</li>
-      <li><b>K3</b>：全是 ink，raver 用强调红。最贴「黑白红」，但 raver 失去了它的意思（彩虹就是 rave），动效问题也没了。</li>
-      <li>v1 在 paper 下的几个颜色太浅：彩虹的黄 2.9:1、橙 3.4:1、绿 3.7:1，金渐变最亮的那段 3.5:1。K1 和 K2 把这几个颜色调深（黄 <code>#a87400</code> 3.9、橙 <code>#c94f0a</code> 4.4、绿 <code>#23803d</code> 4.8、金 <code>#8f6d16</code> 4.6）。ink 下 v1 的颜色都在 5.9:1 以上，保持原样。做的时候这些颜色是新的主题变量，写进 <code>themes.md</code> 的表。</li>
-    </ul>
-
-    <h4>4 · raver 的彩虹动画 · <span class="pick">★ M2 指着才流动</span> &gt; M3 永远静止 &gt; M1 一直循环</h4>
-    <ul>
-      <li><b>M1 一直循环（v1）</b>：和 design language › Motion「除了背景烟花，读者不操作就什么都不动」冲突。也不满足 WCAG 2.2 SC 2.2.2 Pause, Stop, Hide（A 级）：自动开始、超过 5 秒、和别的内容同时显示的动画必须能暂停，装饰性的也一样。所以我不推荐。</li>
-      <li><b>M2</b>：静止时是一条静止的彩虹。桌面上鼠标指着 raver 时彩虹流动（一圈 2.6 秒），移开以后流完当前这一圈再停，停下的位置和开始时一样，不会跳。手机上点一下流一圈。是读者触发的，符合 Motion 规则，也不在 2.2.2 的范围里。</li>
-      <li><b>M3</b>：静止的彩虹，永远不动。最简单；raver 的「动起来」那一点没了。</li>
-      <li>Reduced motion（三种都一样）：静止的彩虹，指着、点击都不动。</li>
-      <li>M2 让一个不是按钮的词对指针有反应。它只改颜色的位置，光标不变，不会被当成可以点的控件（Principles 6.1）。</li>
-    </ul>
-
-    <h4>5 · <code>&lt;h1&gt;</code> · <span class="pick">★ 名字「Mars Chu」</span> &gt; punchline</h4>
-    <ul>
-      <li>Spike（<code>page-skeleton.md</code>）的计划是 punchline 变成 <code>&lt;h1&gt;</code>。调研后我推荐另一个：eyebrow 的「Mars Chu」做 <code>&lt;h1&gt;</code>，样式不变（小号 mono 大写），punchline 是 <code>&lt;p&gt;</code>。</li>
-      <li>理由：页面的标题结构读起来是「Mars Chu → Mars Workbench / Projects / Work / Contact」，Mars Chu 和下面的几个部分。如果 h1 是 punchline，读屏幕的人按标题跳读时，第一个听到的是一句话而不是页面是谁的。个人主页的搜索主要是搜名字（Ahrefs、Search Engine Land 的 homepage SEO 指南）；paco.me、brittanychiang.com 的 h1 都是名字。</li>
-      <li>v1 原稿手写的就是 punchline 做 h1，所以如果你想照 spike，选 punchline 也没问题；视觉上两种完全一样。B 布局没有 eyebrow，h1 在那里是视觉上隐藏的「Mars Chu」（和现在一样）。</li>
-      <li>这会取代现在页面上视觉隐藏的 <code>&lt;h1&gt;Mars Chu&lt;/h1&gt;</code>（C 和 A）。About 这个 section 没有可见的「About」标题；rail 的名字仍是「01 About」。</li>
-    </ul>
-
-    <h4>6 · 第一屏的高度 · <span class="pick">★ H2 窗口高度的 78%</span> &gt; H1 一整屏</h4>
-    <ul>
-      <li><b>H2</b>：About 高 78svh，内容在 header 以下的部分里垂直居中、稍微偏上。下一个 section 的标题「Mars Workbench」在第一屏底部露出来（1280×800 的桌面和 390×844 的手机都量过）。NN/g 的 illusion of completeness 研究：一整屏的封面会让人以为页面到底了，建议让下面的内容露出来；只放一个向下的箭头不够。</li>
-      <li><b>H1</b>：一整屏（v1，<code>100svh</code>）。最安静，第一屏只有这三行字；读者看到右边的 rail 和 header 的五个链接也能知道下面还有。代价是 NN/g 说的那个风险，以及手机上大片空白。</li>
-      <li>不推荐跟其他 section 一样随内容高：About 的内容只有约 250px，第一屏会一下子塞进 Mars Workbench 的 demo，About 就不像开场了。</li>
-      <li>留白：eyebrow、punchline、角色词之间 30px（手机 22px），照 v1。</li>
-    </ul>
-
-    <h4>7 · 手机上的角色词 · <span class="pick">★ P3 一行一个</span> &gt; P1 两列 grid &gt; P2 换行的一行</h4>
-    <ul>
-      <li><b>P3</b>：五个词竖排，一行一个，没有分隔符，左对齐。手机第一屏本来就有空间（H2 下 punchline 和角色词加起来不到半屏），每个词的字体在单独一行里最看得清。</li>
-      <li><b>P1（v1）</b>：两列 grid，五个词排三行，最后一行只有一个。居中（A）时还行，左对齐时右列的起点会随左列的词长变，不整齐。</li>
-      <li><b>P2</b>：和桌面一样一行、带「｜」，放不下就换行。换行处的「｜」会留在行首或行尾，不好看。</li>
-      <li>桌面上都是一行，词之间用细的「｜」隔开（ink-faint），照 v1。</li>
-    </ul>
-
-    <h3>发现的问题（issue 里没写的）</h3>
-    <ul>
-      <li><b>名字出现两次</b>：header 左边已经有红点加「Mars」，About 的 eyebrow 又是「Mars Chu」。我保留 eyebrow：一个是导航（回到顶部），一个是自我介绍，作用不同；手机上 header 只剩红点，eyebrow 是第一屏唯一的名字。如果你觉得重复，B 布局去掉 eyebrow 是一个办法。</li>
-      <li><b>About 没有 section 标题</b>：其他 section 都有一个大的粗体标题，About 用 punchline 代替。所以这个 section 不用 <code>SectionTitle</code>，fireworks 在手机上要避开 About 的内容（FW-2 现在只写了 section 的标题）。</li>
-      <li><b>SEC-2 要改</b>：home spec 现在写「每个 section 随内容高，没内容时一屏高」。选 H2 或 H1 的话，About 是例外，spec 要单独写。</li>
-      <li><b>Source Serif 4 第一次用</b>：它一直在 <code>layout.tsx</code> 里加载着，到现在没用上。选 F2 或 F1 时它就用上了；选 F3 的话可以从 <code>layout.tsx</code> 里拿掉。</li>
+      <li>名字：小号 mono 大写、加字距、灰色，是页面的 h1。</li>
+      <li>Punchline：页面上最大的字，serif，桌面两行、手机两到三行。</li>
+      <li>角色词：桌面一行，用细竖线隔开；手机一行一个。每个词自己的字体和颜色（决策 2、3）。</li>
+      <li>About 没有「About」这样的 section 标题，也没有可以点的东西。</li>
     </ul>
 
     <h3>动效和交互清单</h3>
     <ul>
-      <li>raver（M2）：桌面上指着时彩虹从左往右流动，一圈约 2.6 秒，线性、无缓动；指针离开后流完这一圈再停。手机上点一下流一圈。同一时间只有它一个在动。</li>
-      <li>Reduced motion：raver 永远是静止的彩虹。</li>
-      <li>About 自己没有别的动效、hover 和可以点的东西。打开页面时直接显示，没有入场动画。</li>
-      <li>（M1 只为对比：一直循环，2.6 秒一圈。）</li>
+      <li>raver 流动（桌面）：鼠标指着时开始，彩虹从左往右匀速流，一圈约 2.6 秒，指着就一直流；移开后流完当前这一圈再停。</li>
+      <li>raver 流动（手机）：点一下流一圈，约 2.6 秒。</li>
+      <li>同一时间 About 里只有 raver 可能在动。</li>
+      <li>打开页面时没有入场动画；不操作时 About 里什么都不动。</li>
+      <li>换主题时 About 的颜色和整页一起渐变（已建好的，约 0.45 秒）。</li>
+      <li>Reduced motion：raver 永远静止，点、指都不动；换主题直接换。</li>
+    </ul>
+
+    <h3>做的时候要跟着改的</h3>
+    <ul>
+      <li>home spec：SEC-2（About 的高度是例外）、FW-2（手机上烟花避开 About 的内容）、页面隐藏的 h1。</li>
+      <li>About 有自己的内容，所以有自己的 spec（<code>design/specs/about-section.md</code>），和 product section 一样。</li>
+      <li>Skeleton spike 写着 punchline 会变成 h1，决策 5 改了这一点。</li>
     </ul>
 
     <h3>调研来源</h3>
     <ul>
-      <li>Apple HIG · Motion：不要为了动而动，动效要可以关掉。<a href="https://developer.apple.com/design/human-interface-guidelines/motion">developer.apple.com/…/motion</a></li>
-      <li>Apple HIG · Typography：尽量少用字体，字体太多会让层级不清楚。<a href="https://developer.apple.com/design/human-interface-guidelines/typography">developer.apple.com/…/typography</a></li>
+      <li>Apple HIG · Motion：不要为了动而动，动效要能关掉。<a href="https://developer.apple.com/design/human-interface-guidelines/motion">developer.apple.com/…/motion</a></li>
+      <li>Apple HIG · Typography：尽量少用字体。<a href="https://developer.apple.com/design/human-interface-guidelines/typography">developer.apple.com/…/typography</a></li>
       <li>WCAG 2.2 SC 2.2.2 Pause, Stop, Hide：<a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">w3.org/…/pause-stop-hide</a></li>
       <li>NN/g · Illusion of completeness：<a href="https://www.nngroup.com/articles/illusion-of-completeness/">nngroup.com/…/illusion-of-completeness</a></li>
-      <li>个人站的开场：<a href="https://rauno.me">rauno.me</a>（h1 是一句带名字的话）、<a href="https://paco.me">paco.me</a>（h1 是名字）、<a href="https://brittanychiang.com">brittanychiang.com</a>（h1 名字、h2 角色）、<a href="https://leerob.com">leerob.com</a>。都是左对齐、一种字体。</li>
+      <li>个人站的开场：<a href="https://rauno.me">rauno.me</a>（h1 是一句带名字的话）、<a href="https://paco.me">paco.me</a>（h1 是名字）、<a href="https://brittanychiang.com">brittanychiang.com</a>（h1 名字、h2 角色）、<a href="https://leerob.com">leerob.com</a>。都左对齐、一种字体。</li>
       <li>Homepage 的 h1：<a href="https://ahrefs.com/blog/homepage-seo/">ahrefs.com/blog/homepage-seo</a>、<a href="https://searchengineland.com/guide/h1-tag">searchengineland.com/guide/h1-tag</a></li>
-      <li>渐变文字的做法（background-clip: text 加 keyframes，reduced motion 下静止）：<a href="https://web.dev/articles/speedy-css-tip-animated-gradient-text">web.dev</a></li>
+      <li>渐变文字流动的做法（background-clip: text 加 keyframes，reduced motion 下静止）：<a href="https://web.dev/articles/speedy-css-tip-animated-gradient-text">web.dev</a></li>
     </ul>
   </div>
 </div>
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 1 轮 · 按推荐的组合写</h2>
-    <p>About 有自己的内容，所以会是一个单独的 spec（<code>design/specs/about-section.md</code>），<code>home.md</code> 引用它，和 product section 一样。只写看得到的行为；颜色、字体、尺寸以 mockup 为准。你选了别的选项，我按选的改这里。</p>
+    <h2>Spec 大纲 · 第 1 轮</h2>
+    <p>会写成单独的 spec（<code>design/specs/about-section.md</code>），<code>home.md</code> 引用它。只写读者能看到的；颜色、字体、尺寸以 mockup 为准。</p>
 
     <h3>Context</h3>
     <ul class="outline">
-      <li>About section：首页的第一个 section，在 header 正下方。从上到下：名字、punchline、角色词。</li>
-      <li>名字：「Mars Chu」，一行小字，是页面的 <code>&lt;h1&gt;</code>。</li>
+      <li>About section：首页的第一个 section，在 header 正下方。从上到下是名字、punchline、角色词。</li>
+      <li>名字：「Mars Chu」，一行小字，是整个页面的主标题。</li>
       <li>Punchline：一句话，「Engineer by trade, explorer by nature.」，页面上最大的字。</li>
-      <li>角色词：五个词，每个有自己的字体和颜色：software engineer、self explorer、pragmatic thinker、code artist、raver。</li>
+      <li>角色词：五个词，每个有自己的字体和颜色。</li>
     </ul>
 
     <h3>Layout</h3>
     <ul class="outline">
-      <li>三样东西都靠左，和其他 section 的标题在同一条左边线上。</li>
-      <li>高度：窗口高度的约 4/5；内容在 header 下面的空间里垂直居中。第一屏底部露出 Mars Workbench 的标题（桌面 1280×800、手机 390×844）。</li>
+      <li>三样东西都靠左，和别的 section 的标题对齐。</li>
+      <li>About 大约是窗口高度的五分之四，内容在 header 下面的空间里居中。打开页面时，屏幕底部能看到 Mars Workbench 的标题：
+        <ul>
+          <li>桌面：1280×800 的窗口；</li>
+          <li>手机：390×844 的窗口。</li>
+        </ul>
+      </li>
       <li>角色词：
         <ul>
-          <li>桌面：一行，词之间一条细的竖线；</li>
+          <li>桌面：排成一行，词之间一条细竖线；</li>
           <li>手机：一行一个，没有竖线。</li>
         </ul>
       </li>
-      <li>手机上内容在 rail 左边（home SEC-6）；fireworks 不落在 About 的三样东西上（home FW-2 要加上）。</li>
+      <li>手机上内容在 rail 左边，背景烟花不落在 About 的字上。</li>
     </ul>
 
     <h3>Role words</h3>
     <ul class="outline">
-      <li>顺序固定：software engineer、self explorer、pragmatic thinker、code artist、raver。</li>
-      <li>两种主题下都读得清：colour 是新的主题变量，对比度写进 <code>themes.md</code>。</li>
-      <li>raver 是彩虹渐变；静止时也是彩虹。</li>
+      <li>五个词，按这个顺序：software engineer、self explorer、pragmatic thinker、code artist、raver。</li>
+      <li>每个词有自己的字体和颜色；两种主题下都看得清。</li>
+      <li>raver 是彩虹色，不动的时候也是。</li>
     </ul>
 
     <h3>Actions</h3>
     <ul class="outline">
       <li>指着 raver（桌面）：彩虹开始流动；移开后流完这一圈停下。</li>
-      <li>点 raver（手机）：彩虹流动一圈。</li>
-      <li>About 里没有别的可以点或指的东西。</li>
+      <li>点 raver（手机）：彩虹流一圈。</li>
+      <li>About 里没有别的可以点的东西。</li>
     </ul>
 
     <h3>Motion</h3>
     <ul class="outline">
-      <li>raver 的彩虹流一圈约 2.6 秒，匀速；停下时和开始时一样，不跳。</li>
-      <li>不操作时 About 里什么都不动；打开页面时没有入场动画。</li>
-      <li>Reduced motion：彩虹永远静止。</li>
-    </ul>
-
-    <h3>Accessibility · 写进 Context 或 Rules</h3>
-    <ul class="outline">
-      <li>页面的 <code>&lt;h1&gt;</code> 是 About 的名字，取代现在视觉隐藏的「Mars Chu」（home spec 和 skeleton spike 都要跟着改）。</li>
-      <li>角色词是一个列表，读屏幕时读作「Roles」，五项。</li>
+      <li>raver 的彩虹流一圈约 2.6 秒，匀速；停下时和开始时一样。</li>
+      <li>不操作时 About 里什么都不动；打开页面没有入场动画。</li>
+      <li>减少动效：彩虹永远不动。</li>
     </ul>
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>桌面：打开页面，看到名字、punchline、一行五个角色词，底部露出 Mars Workbench 的标题；指着 raver，彩虹流动；移开，流完停下；切换到 ink，颜色跟着变。</li>
-      <li>手机：一样，角色词一行一个；点 raver 流一圈。</li>
+      <li>桌面：打开页面，看到名字、punchline、一行五个角色词，屏幕底部露出 Mars Workbench 的标题；指着 raver，彩虹流动；移开，流完停下；按印章换成 ink，颜色跟着变。</li>
+      <li>手机：一样，角色词一行一个；点 raver，彩虹流一圈。</li>
     </ul>
 
     <h3>留给 owner 的问题</h3>
     <ul class="outline">
-      <li class="ask">七个问题各选哪一个（注释 tab）。特别是 h1：推荐的和 spike 的计划不一样。</li>
-      <li class="ask">名字在 header 和 eyebrow 各出现一次，可以吗？</li>
+      <li class="ask">h1 用名字，和 spike 的计划不一样（决策 5）。</li>
+      <li class="ask">raver 在手机上点了会动，但它不是按钮：可以吗，还是手机上干脆不动（决策 4）？</li>
     </ul>
   </div>
 </div>
@@ -293,7 +309,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 <title>Mars Chu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400..600&family=Nunito:wght@700&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400..600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E5%A2%A8%E7%BA%B8&display=swap">
 <style>
 /* The theme's variables (src/app/globals.css), plus the role words' new touches. */
@@ -328,8 +344,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   --f-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --f-serif: "Source Serif 4", Georgia, serif;
-  --f-round: "Nunito", ui-rounded, system-ui, sans-serif;
-  --f-elegant: "Cormorant Garamond", Garamond, Georgia, serif;
   --f-song: "Noto Serif SC", "Songti SC", serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -363,58 +377,35 @@ section:first-of-type { border-top: 0; }
 
 /* ===== the About section ===== */
 .ab { position: relative; display: flex; align-items: center; padding-top: 56px; padding-bottom: 24px; }
-html[data-height="h2"] .ab { min-height: 78svh; }
-html[data-height="h1"] .ab { min-height: 100svh; }
+/* 78% of the window, so the next section's title shows at the bottom of the first screen */
+.ab { min-height: 78svh; }
 /* Lifted a little above the true middle, as v1 did */
 .ab-stack { display: flex; flex-direction: column; gap: 30px; width: 100%; margin-top: -24px; }
 .ab-name { margin: 0; font: 500 12px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-muted); }
 .ab-punch { margin: 0; font: 400 clamp(40px, 4.3vw, 66px)/1.06 var(--f-serif); letter-spacing: -.012em; color: var(--ink); text-wrap: balance; }
-html[data-font="f3"] .ab-punch { font-family: var(--f-sans); font-weight: 500; letter-spacing: -.03em; }
 .ab-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; font-size: 15px; color: var(--ink-soft); }
 .ab-roles li + li::before { content: "｜"; color: var(--ink-faint); font: 300 1rem var(--f-sans); margin: 0 .5em; -webkit-text-fill-color: var(--ink-faint); }
-/* Layout A: centred */
-html[data-layout="a"] .ab-stack { align-items: center; text-align: center; }
-html[data-layout="a"] .ab-roles { justify-content: center; }
-/* Layout B: left, the name moved to a signature at the bottom right */
-html[data-layout="b"] .ab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-html[data-layout="b"] .ab-punch { font-size: clamp(40px, 4.6vw, 70px); }
-.ab-sign { display: none; position: absolute; right: 56px; bottom: 40px; align-items: center; gap: 12px; }
-html[data-layout="b"] .ab-sign { display: flex; }
-.ab-sign span:first-child { width: 38px; height: 1px; background: var(--edge); }
-.ab-sign span:last-child { font: italic 400 19px/1 var(--f-serif); color: var(--ink-muted); }
 
-/* Role words, by font set (F) and colour set (K) */
+/* Role words: each in its own face, from the three the site loads */
 .r { white-space: nowrap; }
-/* F2: only the site's fonts */
 .r-se { font: 500 .95em/1.3 var(--f-mono); letter-spacing: -.01em; }
 .r-sx { font: 400 1.08em/1.3 var(--f-serif); }
 .r-pt { font: 300 1em/1.3 var(--f-sans); }
 .r-ca { font: italic 600 1.12em/1.2 var(--f-serif); }
 .r-rv { font: 700 1em/1.3 var(--f-sans); letter-spacing: .04em; }
-/* F1: v1's five faces */
-html[data-font="f1"] .r-sx { font: 700 1em/1.3 var(--f-round); }
-html[data-font="f1"] .r-pt { font: 400 1em/1.3 var(--f-sans); }
-html[data-font="f1"] .r-ca { font: italic 600 1.24em/1.1 var(--f-elegant); letter-spacing: .01em; }
-/* F3: Geist only */
-html[data-font="f3"] .r-sx { font: 600 1em/1.3 var(--f-sans); }
-html[data-font="f3"] .r-ca { font: italic 400 1em/1.3 var(--f-sans); }
-/* K1: three touches */
+/* Colours: ink and ink-soft, and three touches: green, gold, a rainbow */
 .r-se { color: var(--ink); }
 .r-pt { color: var(--ink-soft); }
-html[data-color="k1"] .r-sx { color: var(--role-green); }
+.r-sx { color: var(--role-green); }
 .gold, .rave { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .gold { background-image: linear-gradient(100deg, var(--gold-3) 0%, var(--gold-1) 30%, var(--gold-2) 52%, var(--gold-1) 74%, var(--gold-3) 100%); }
 .rave { background-image: linear-gradient(90deg, var(--rave-1), var(--rave-2), var(--rave-3), var(--rave-4), var(--rave-5), var(--rave-6), var(--rave-1)); background-size: 3em 100%; background-repeat: repeat-x; }
-/* K2: only raver has a colour; K3: only red */
-html[data-color="k2"] .r-sx, html[data-color="k3"] .r-sx { color: var(--ink); }
-html[data-color="k3"] .r-rv { background: none; color: var(--accent); -webkit-text-fill-color: var(--accent); }
 /* Raver's flow: one rainbow is about the word's width, so at rest the whole rainbow shows. One pass is 2.6s and moves
    it by one rainbow, so it stops where it started. */
 @keyframes rave { from { background-position: 0 0; } to { background-position: 3em 0; } }
-html[data-motion="m1"] .r-rv { animation: rave 2.6s linear infinite; }
 .r-rv.flowing { animation: rave 2.6s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .r-rv, .r-rv.flowing, html[data-motion="m1"] .r-rv { animation: none !important; }
+  .r-rv.flowing { animation: none; }
   body, main { transition: none; }
 }
 
@@ -425,9 +416,7 @@ html[data-motion="m1"] .r-rv { animation: rave 2.6s linear infinite; }
   main { background: transparent; box-shadow: none; }
   section { padding-left: 16px; padding-right: 48px; }
   .ab-stack { gap: 22px; }
-  .ab-punch, html[data-layout="b"] .ab-punch { font-size: 38px; line-height: 1.1; }
-  .ab-sign { right: 48px; bottom: 28px; }
-  .ab-sign span:last-child { font-size: 17px; }
+  .ab-punch { font-size: 38px; line-height: 1.1; }
 }
 @media (max-width: 560px) {
   .nav-inner { height: 50px; gap: 16px; padding: 0 16px; }
@@ -436,25 +425,10 @@ html[data-motion="m1"] .r-rv { animation: rave 2.6s linear infinite; }
   .rail { right: 8px; height: min(36vh, 280px); }
   .ab { padding-top: 50px; }
   .next { padding-top: 82px; }
-  html[data-phone-roles="p3"] .ab-roles { flex-direction: column; align-items: flex-start; gap: 7px; }
-  html[data-phone-roles="p3"][data-layout="a"] .ab-roles { align-items: center; }
-  html[data-phone-roles="p1"] .ab-roles { display: grid; grid-template-columns: auto auto; gap: 9px 22px; justify-content: start; }
-  html[data-phone-roles="p1"][data-layout="a"] .ab-roles { justify-content: center; justify-items: center; }
-  html[data-phone-roles="p3"] .ab-roles li + li::before, html[data-phone-roles="p1"] .ab-roles li + li::before { content: none; }
+  .ab-roles { flex-direction: column; align-items: flex-start; gap: 7px; }
+  .ab-roles li + li::before { content: none; }
 }
 
-/* ===== review options, not part of the site ===== */
-.opts { position: fixed; z-index: 30; left: 12px; bottom: 80px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font: 400 11px/1.2 ui-monospace, Menlo, monospace; color: var(--ink-muted); }
-.opts-toggle { font: inherit; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: var(--sheet); border: 1px solid var(--edge); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
-.opts-panel { display: grid; gap: 8px; padding: 10px; background: var(--sheet); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .4); max-width: calc(100vw - 24px); max-height: calc(100vh - 160px); overflow: auto; }
-.opts-panel[hidden] { display: none; }
-.opt-row { display: grid; gap: 4px; }
-.opt-row > span { text-transform: uppercase; letter-spacing: .06em; }
-.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--hairline); border-radius: 6px; overflow: hidden; }
-.seg button { font: inherit; color: var(--ink-muted); background: transparent; border: 0; padding: 6px 9px; cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--hairline); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-html.mini-frame .opts { display: none; }
 </style>
 
 <header class="nav">
@@ -480,7 +454,6 @@ html.mini-frame .opts { display: none; }
         <li class="r r-rv rave">raver</li>
       </ul>
     </div>
-    <div class="ab-sign" aria-hidden="true"><span></span><span>Mars Chu</span></div>
   </section>
   <section class="next" id="workbench">
     <h2>Mars Workbench</h2>
@@ -489,67 +462,27 @@ html.mini-frame .opts { display: none; }
   </section>
 </main>
 
-<div class="opts">
-  <div class="opts-panel" id="opts-panel" hidden></div>
-  <button type="button" class="opts-toggle" id="opts-toggle" aria-expanded="false">Options</button>
-</div>
-
 <script>
 (function () {
   var root = document.documentElement;
-  /* Each question's options, recommended first (★). The h1 option only changes the markup, not the look. */
-  var QUESTIONS = [
-    { key: 'layout', label: '1 布局', options: [['c', '★ C 左对齐'], ['a', 'A 居中'], ['b', 'B 角落签名']] },
-    { key: 'font', label: '2 字体', options: [['f2', '★ F2 站点字体'], ['f1', 'F1 v1 五种'], ['f3', 'F3 全 Geist']] },
-    { key: 'color', label: '3 颜色', options: [['k1', '★ K1 三处点缀'], ['k2', 'K2 只有 raver'], ['k3', 'K3 只用红']] },
-    { key: 'motion', label: '4 raver 动效', options: [['m2', '★ M2 指着才流动'], ['m3', 'M3 静止'], ['m1', 'M1 一直循环']] },
-    { key: 'height', label: '6 高度', options: [['h2', '★ H2 78%'], ['h1', 'H1 一整屏']] },
-    { key: 'phone-roles', label: '7 手机角色词', options: [['p3', '★ P3 一行一个'], ['p1', 'P1 两列'], ['p2', 'P2 换行']] }
-  ];
-  QUESTIONS.forEach(function (question) {
-    if (!root.dataset[camel(question.key)]) root.dataset[camel(question.key)] = question.options[0][0];
-  });
-  function camel(key) { return key.replace(/-(\w)/g, function (match, letter) { return letter.toUpperCase(); }); }
-
-  var panel = document.getElementById('opts-panel');
-  panel.innerHTML = QUESTIONS.map(function (question) {
-    return '<div class="opt-row"><span>' + question.label + '</span><div class="seg">' + question.options.map(function (option) {
-      return '<button type="button" data-key="' + question.key + '" data-value="' + option[0] + '">' + option[1] + '</button>';
-    }).join('') + '</div></div>';
-  }).join('');
-  function sync() {
-    panel.querySelectorAll('button').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(root.dataset[camel(button.dataset.key)] === button.dataset.value));
-    });
-  }
-  sync();
-  panel.addEventListener('click', function (event) {
-    var button = event.target.closest('button');
-    if (!button) return;
-    root.dataset[camel(button.dataset.key)] = button.dataset.value;
-    sync();
-  });
-  var toggle = document.getElementById('opts-toggle');
-  toggle.addEventListener('click', function () {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', String(!panel.hidden));
-  });
-
-  /* The seal switches paper and ink, as built. */
+  /* The seal switches paper and ink, as built; the review bar sets the theme through setTheme. */
   var seal = document.getElementById('seal');
   function isInk() {
     return root.dataset.theme ? root.dataset.theme === 'ink' : matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function showSeal() { seal.textContent = isInk() ? '纸' : '墨'; }
+  function showSeal() { seal.textContent = isInk() ? '\u7eb8' : '\u58a8'; }
+  window.setTheme = function (theme) { root.dataset.theme = theme; showSeal(); };
   showSeal();
-  seal.addEventListener('click', function () { root.dataset.theme = isInk() ? 'paper' : 'ink'; showSeal(); });
+  seal.addEventListener('click', function () {
+    window.setTheme(isInk() ? 'paper' : 'ink');
+    if (window.onThemeChange) window.onThemeChange(root.dataset.theme);
+  });
 
-  /* M2: raver flows while pointed at, and finishes its pass once the pointer leaves; a tap plays one pass. */
+  /* Raver flows while pointed at, and finishes its pass once the pointer leaves; a tap plays one pass. */
   var raver = document.querySelector('.r-rv');
   var stopAfterPass = false;
-  function flowing() { return root.dataset.motion === 'm2' && root.dataset.color !== 'k3'; }
   raver.addEventListener('pointerenter', function (event) {
-    if (!flowing() || event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') return;
     stopAfterPass = false;
     raver.classList.add('flowing');
   });
@@ -557,7 +490,7 @@ html.mini-frame .opts { display: none; }
     if (event.pointerType !== 'touch') stopAfterPass = true;
   });
   raver.addEventListener('pointerdown', function (event) {
-    if (!flowing() || event.pointerType !== 'touch') return;
+    if (event.pointerType !== 'touch') return;
     stopAfterPass = true;
     raver.classList.add('flowing');
   });
@@ -573,36 +506,13 @@ html.mini-frame .opts { display: none; }
    not a blob: URL: inside the Mockup Viewer artifact on claude.ai a blob: frame stays blank. */
 (function () {
   var source = document.getElementById('site').innerHTML;
-  function page(attributes) {
-    return '<!doctype html><html lang="en"' + (attributes || '') + '><head><meta charset="utf-8">'
-      + '<meta name="viewport" content="width=device-width, initial-scale=1">'
-      + '</head><body>' + source + '</body></html>';
-  }
-  document.getElementById('site-frame').srcdoc = page();
-
-  /* Side by side: each layout at both widths, scaled down, with the other options at their recommendation. */
-  var LAYOUTS = [['c', '★ C 左对齐', '推荐'], ['a', 'A 居中', 'v1'], ['b', 'B 角落签名', 'v1，印章已不在']];
-  var SCALE = 0.42;
-  var grid = document.getElementById('compare-grid');
-  function mini(layout, width, height) {
-    return '<div class="mini" style="width:' + Math.round(width * SCALE) + 'px;height:' + Math.round(height * SCALE) + 'px">'
-      + '<iframe data-layout="' + layout + '" style="width:' + width + 'px;height:' + height + 'px;transform:scale(' + SCALE + ')" title="Layout ' + layout + ', ' + width + ' wide"></iframe></div>';
-  }
-  var built = false;
-  function buildCompare() {
-    if (built) return;
-    built = true;
-    grid.innerHTML = LAYOUTS.map(function (layout) {
-      return '<div class="compare-row"><h3>' + layout[1] + '<span>' + layout[2] + '</span></h3><div class="frames">'
-        + mini(layout[0], 1280, 800) + mini(layout[0], 390, 844) + '</div></div>';
-    }).join('');
-    grid.querySelectorAll('iframe').forEach(function (frame) {
-      frame.srcdoc = page(' class="mini-frame" data-layout="' + frame.dataset.layout + '"');
-    });
-  }
+  var frame = document.getElementById('site-frame');
+  frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '</head><body>' + source + '</body></html>';
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var widths = document.querySelector('.widths');
+  var designOnly = [document.querySelector('.widths'), document.querySelector('.themes')];
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (other) {
@@ -610,19 +520,30 @@ html.mini-frame .opts { display: none; }
         other.setAttribute('aria-selected', String(on));
         document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
       });
-      widths.hidden = tab.id !== 'tab-design';
+      designOnly.forEach(function (group) { group.hidden = tab.id !== 'tab-design'; });
     });
   });
 
   var pane = document.getElementById('pane-design');
-  var buttons = { desktop: document.getElementById('width-desktop'), phone: document.getElementById('width-phone'), compare: document.getElementById('width-compare') };
-  function setWidth(mode) {
-    pane.classList.toggle('phone', mode === 'phone');
-    pane.classList.toggle('compare', mode === 'compare');
-    if (mode === 'compare') buildCompare();
-    Object.keys(buttons).forEach(function (key) { buttons[key].setAttribute('aria-pressed', String(key === mode)); });
+  var desktop = document.getElementById('width-desktop'), phone = document.getElementById('width-phone');
+  function setWidth(isPhone) {
+    pane.classList.toggle('phone', isPhone);
+    desktop.setAttribute('aria-pressed', String(!isPhone));
+    phone.setAttribute('aria-pressed', String(isPhone));
   }
-  Object.keys(buttons).forEach(function (key) { buttons[key].addEventListener('click', function () { setWidth(key); }); });
+  desktop.addEventListener('click', function () { setWidth(false); });
+  phone.addEventListener('click', function () { setWidth(true); });
+
+  /* Paper or ink: the page follows the system until one is picked, here or with the seal. */
+  var paper = document.getElementById('theme-paper'), ink = document.getElementById('theme-ink');
+  function showTheme(theme) {
+    paper.setAttribute('aria-pressed', String(theme === 'paper'));
+    ink.setAttribute('aria-pressed', String(theme === 'ink'));
+  }
+  function pick(theme) { frame.contentWindow.setTheme(theme); showTheme(theme); }
+  paper.addEventListener('click', function () { pick('paper'); });
+  ink.addEventListener('click', function () { pick('ink'); });
+  frame.addEventListener('load', function () { frame.contentWindow.onThemeChange = showTheme; });
 })();
 </script>
 </body>
