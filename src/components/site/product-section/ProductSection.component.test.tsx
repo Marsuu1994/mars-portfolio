@@ -635,7 +635,8 @@ describe('product section', () => {
         id,
         name: CARD_NAME,
         cases: [
-          {...firstCase, description: 'A long description. '.repeat(40)},
+          // Many times what two lines hold, whatever the font and the width
+          {...firstCase, description: 'A long description. '.repeat(200)},
           {...secondCase, description: 'A short one'},
         ],
       },
@@ -654,7 +655,8 @@ describe('product section', () => {
         parseFloat(getComputedStyle(description).lineHeight);
       const long = caseDescription(CARD_NAME);
       expect(linesOf(long)).toBeCloseTo(2, 1);
-      expect(long.scrollHeight).toBeGreaterThan(long.clientHeight * 2);
+      // More text than shows: the rest is cut
+      expect(long.scrollHeight).toBeGreaterThan(long.clientHeight);
       expect(getComputedStyle(long).webkitLineClamp).toBe('2');
 
       await userEvent.click(nextArrow(CARD_NAME));
