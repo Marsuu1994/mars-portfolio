@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work Section</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<!-- Work section · round 1 · awaiting the owner's review. Issue #12.
+     The Work section of the home page: its title, its tagline and three cases, each with its stage, its name,
+     View case and a complexity figure (Before → After). Started from the v1 mockup's Work; the case pages are #14.
+     Copy stays v1's: the tagline is a placeholder, and the case names are v1's internal system names (an open question). -->
+<!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width, paper or ink),
+     with 选项 to switch between the options of this round; 决策 holds each round's questions, options and recommendation;
+     注释 lists what the design adds and every motion; 大纲 is the spec outline. The page itself is the <template> below. -->
+<style>
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --ink: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1917; --panel: #232220; --ink: #ebe9e4; --muted: #9b968e; --hair: rgba(235, 233, 228, 0.12); --red: #e8695a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 var(--font); }
+/* The tabs float at the bottom. Each tab is a whole page of its own: switching swaps the page, nothing is laid over it. */
+.review-bar {
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+.tabs, .widths, .themes { display: flex; gap: 2px; }
+.widths, .themes { padding-left: 10px; border-left: 1px solid var(--hair); }
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.review-bar button[aria-selected="true"], .review-bar button[aria-pressed="true"] { color: var(--panel); background: var(--ink); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; }
+.pane[hidden] { display: none !important; }
+#pane-design { display: flex; justify-content: center; background: var(--bg); }
+#pane-design iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
+#pane-design.phone iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+/* The options of this round: a small panel at the bottom left of the design tab, above the tabs, not part of the site. */
+.opts { position: fixed; z-index: 11; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; font: 400 12px/1.3 var(--font); color: var(--muted); }
+.opts-toggle { font: 500 12px/1 var(--font); color: var(--ink); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 12px; cursor: pointer; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .4); }
+.opts-panel { display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .45); max-width: calc(100vw - 24px); }
+.opts-panel[hidden] { display: none; }
+.opt { display: grid; gap: 5px; }
+.opt > span { font: 500 11px/1.2 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
+.seg button { font: 400 12px/1.2 var(--font); color: var(--muted); background: transparent; border: 0; padding: 6px 9px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--hair); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.seg button .rec { color: var(--red); }
+.seg button[aria-pressed="true"] .rec { color: inherit; }
+.doc { overflow-y: auto; }
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+.doc h2 { margin: 0; font: 600 16px/1.3 var(--font); }
+.doc h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc ol, .doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc p { margin: 0; color: var(--muted); }
+.doc code { font: 12px/1.4 var(--mono); }
+.outline { margin: 0; padding-left: 20px !important; list-style: disc; display: grid; gap: 8px; }
+.outline ul { margin: 4px 0 0; padding-left: 18px !important; list-style: circle; display: grid; gap: 4px; }
+.ask { color: var(--red); }
+/* Decisions: one block per question, the recommendation first. */
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.widths[hidden], .themes[hidden] { display: none; }
+@media (max-width: 700px) {
+  .widths { display: none; }
+  #pane-design.phone iframe { width: 100%; border: 0; }
+}
+@media (max-width: 440px) {
+  .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
+}
+</style>
+</head>
+<body>
+<div class="review-bar">
+  <div class="tabs" role="tablist" aria-label="Mockup">
+    <button type="button" role="tab" id="tab-design" aria-controls="pane-design" aria-selected="true">设计<span class="en"> Design</span></button>
+    <button type="button" role="tab" id="tab-decisions" aria-controls="pane-decisions" aria-selected="false">决策<span class="en"> Decisions</span></button>
+    <button type="button" role="tab" id="tab-notes" aria-controls="pane-notes" aria-selected="false">注释<span class="en"> Notes</span></button>
+    <button type="button" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="false">大纲<span class="en"> Outline</span></button>
+  </div>
+  <div class="widths" aria-label="Width">
+    <button type="button" id="width-desktop" aria-pressed="true">桌面</button>
+    <button type="button" id="width-phone" aria-pressed="false">手机 390</button>
+  </div>
+  <div class="themes" aria-label="Theme">
+    <button type="button" id="theme-paper" data-theme-pick="paper" aria-pressed="false">纸</button>
+    <button type="button" id="theme-ink" data-theme-pick="ink" aria-pressed="false">墨</button>
+  </div>
+</div>
+
+<div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
+  <div class="opts">
+    <button type="button" class="opts-toggle" id="opts-toggle" aria-expanded="false" aria-controls="opts-panel">选项 · 第 1 轮</button>
+    <div class="opts-panel" id="opts-panel" hidden>
+      <div class="opt"><span>Q1 入口</span><div class="seg" role="group" aria-label="入口">
+        <button type="button" data-opt="entry" data-value="link" aria-pressed="true">A 只有 View case <span class="rec">推荐</span></button>
+        <button type="button" data-opt="entry" data-value="whole" aria-pressed="false">B 整个 case（v1）</button>
+      </div></div>
+      <div class="opt"><span>Q2 箭头 hover</span><div class="seg" role="group" aria-label="箭头 hover">
+        <button type="button" data-opt="nudge" data-value="off" aria-pressed="true">A 不动，同 View more <span class="rec">推荐</span></button>
+        <button type="button" data-opt="nudge" data-value="on" aria-pressed="false">B 右移 3px（v1）</button>
+      </div></div>
+      <div class="opt"><span>Q3 墨主题的红字</span><div class="seg" role="group" aria-label="墨主题的红字">
+        <button type="button" data-opt="red" data-value="text" aria-pressed="true">A #e8695a · 5.0 <span class="rec">推荐</span></button>
+        <button type="button" data-opt="red" data-value="accent" aria-pressed="false">B --accent · 3.6</button>
+      </div></div>
+      <div class="opt"><span>Q5 Figure 的宽度（桌面）</span><div class="seg" role="group" aria-label="Figure 的宽度">
+        <button type="button" data-opt="size" data-value="full" aria-pressed="true">A 一样宽 <span class="rec">推荐</span></button>
+        <button type="button" data-opt="size" data-value="grow" aria-pressed="false">B 递增 70 / 85 / 100%</button>
+      </div></div>
+      <div class="opt"><span>Q6 串起三个 case 的链</span><div class="seg" role="group" aria-label="链">
+        <button type="button" data-opt="chain" data-value="off" aria-pressed="true">A 不要 <span class="rec">推荐</span></button>
+        <button type="button" data-opt="chain" data-value="on" aria-pressed="false">B 保留（v1）</button>
+      </div></div>
+    </div>
+  </div>
+  <iframe id="site-frame" title="Work section"></iframe>
+</div>
+
+<div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+  <div class="doc-inner">
+    <h2>第 1 轮 · 要 Mars 定的问题 · 2026-12-01</h2>
+    <p>每个问题都画在设计 tab 里：左下角「选项」可以切换，默认是推荐的那个。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。Mars 选过之后，设计里只留选中的那个，没选的只记在这里。</p>
+
+    <div class="round"><h3><span>Q1</span>入口：只有 View case，还是整个 case</h3><dl>
+      <dt>推荐</dt><dd><b>A 只有 View case 能点</b>。点名字、stage、figure 都没反应；指着 View case（桌面）加下划线。</dd>
+      <dt>理由</dt><dd>Product section 已经定了「只有 View more 进 detail page」（product-section.md R1），两个 section 的「进 case」是同一件事，入口就该是同一个（原则 5.1 一个结构到处用）。整个 case 能点时，figure 这么大一块指上去整块都是链接，原则 6.2 说 hover 越小越好，A 只有一行小字会变。v1 里整块能点是因为 figure 是缩略图（15vh 时字小到读不了），这一版 figure 全宽能读，读者会停在图上看，不该一碰就跳走。</dd>
+      <dt>B 的好处</dt><dd>点的面积大，手机上更好点；v1 原样。</dd>
+      <dt>研究</dt><dd>Heydon Pickering《Inclusive Components › Cards》：整卡可点时屏幕阅读器把整块内容读成一个长链接名，建议只把标题做成链接，需要大点击区时再用伪元素扩到整卡（inclusive-components.design/cards）。A 就是「只有一个真链接」那一种。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q2</span>View case 和 View more：叫法不同，样子一样</h3><dl>
+      <dt>文案</dt><dd>保留原稿的 <b>View case</b>（Mars 的文案）。两边叫法不同是有意思的：product section 的 card 里是「一个功能的更多细节」，所以是 View more；Work 里进去的是一整个 case study，所以是 View case。<span class="ask">如果 Mars 想两边统一成一个词，告诉我。</span></dd>
+      <dt>样子</dt><dd>和已建的 View more 一模一样：12px 红字、字距 0.02em、后面一个 →，放在名字那一行的最右边（v1 是跟在名字后面，这里挪到最右，和 View more 一样），桌面指着加下划线，手机没变化。</dd>
+      <dt>推荐</dt><dd><b>箭头 hover 不动（A）</b>。已建的 View more 箭头不动；要保留 v1 的右移 3px，就得两边一起加，product section 也要跟着改。原则 6.2：hover 是控件反馈里最小的那一档，下划线已经说明「能点」，箭头再动是第二个元素说同一件事（原则 1.1）。</dd>
+      <dt>B</dt><dd>保留右移 3px（0.2 秒 ease），两边一起加。选 B 的话，product section 的 TXT-4 要改，作为一个单独的 enhancement。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q3</span>墨主题下的红字</h3><dl>
+      <dt>推荐</dt><dd><b>A：红字在墨主题里用 <span class="swatch" style="background:#e8695a"></span><code>#e8695a</code></b>，sheet 上 5.0:1，card 上约 4.8:1。纸主题不变，还是 <code>#b3262a</code>（6.2:1）。红点、红线、印章还用 <code>--accent</code> <span class="swatch" style="background:#d8443f"></span><code>#d8443f</code>。</dd>
+      <dt>理由</dt><dd>12px 的小字在 3.6:1 上读着累，低于 4.5:1 的参考线（themes.md › Contrast method）。WCAG 2.2 SC 1.4.3 对普通大小的字要求 4.5:1，大字（18pt 或 14pt 粗体）才放到 3:1；Apple HIG › Accessibility 也建议小字至少 4.5:1。12px 的 View case 算普通字。<code>#e8695a</code> 和 <code>#d8443f</code> 是同一个红，只是亮一些，并排看还是一个颜色。</dd>
+      <dt>影响</dt><dd>这只是 mockup 里的颜色，不改 themes.md。定了 A 的话，spec 那一步要加一个「红字」的变量（比如 <code>--accent-text</code>），纸主题等于 <code>--accent</code>，墨主题是 <code>#e8695a</code>；已建的 View more 也要一起换，不然两边红字不一样（Q2）。</dd>
+      <dt>B</dt><dd>继续用 <code>--accent</code>（3.6:1），和现在的 View more 一致，不加变量。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q4</span>三张 figure 用 theme 变量和 Geist 重画</h3><dl>
+      <dt>做法</dt><dd>画面内容和标注照搬 v1，只换画法和颜色。两个主题下都跟着变（切「纸 / 墨」看）。</dd>
+      <dt>颜色</dt><dd>
+        <span class="swatch" style="background:#3d5a6c"></span><b>indigo = 方向</b>：Before → After 的大箭头、「leaves first」往上的箭头、Email 那条路径上的箭头、谁用 → Shell 的箭头。<br>
+        <span class="swatch" style="background:#8a5a3c"></span><b>umber = 乱的那一边</b>：十几层嵌套的框、Email 之前缠在一起的线、两个「owner?」。<br>
+        其余都是 ink：线和框用 <code>--ink-soft</code>，安静的线和虚线框用 <code>--ink-faint</code>，平铺的色块用 <code>--wash</code>，实心块（已迁到 React 的 panel、Onboarding）用 <code>--ink-soft</code> 填、上面的字用 <code>--card</code>。Figure 里没有红：红只给能点的东西和印章。v1 里「owner?」是红的，这里换成 umber，因为它属于乱的一边。
+      </dd>
+      <dt>字</dt><dd>标注用 Geist，BEFORE / AFTER、WHO IT SERVES、leaves first、Onboarding 那句说明用 Geist Mono（Type：量的、标的用 mono）。v1 的 Georgia 斜体小结（「10+ nested layers…」）换成 Geist 500，颜色 <code>--ink</code>，是图里最重的一句话。</dd>
+      <dt>框</dt><dd>每张图放在和 product section card 一样的纸上：<code>--card</code> 底、hairline 边、3px 圆角（原则 5.1）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q5</span>Figure 递增的高度，手机上怎么排</h3><dl>
+      <dt>推荐</dt><dd><b>A：桌面三张一样宽，占满内容宽度</b>（1280 宽的窗口约 741px，图里 11px 的字显示出来约 12.7px）。<b>手机上把 Before 和 After 上下叠</b>，中间是一个往下的 indigo 箭头；第三张没有 Before / After，重排成 320 宽：四个用户 2×2，Shell 里的五块排两行，服务方块排两行。</dd>
+      <dt>理由</dt><dd>v1 的 15vh / 21vh / 29vh 是按窗口高度算的，800 高的窗口里第一张只有 226px 宽，图里的字缩到约 4px，读不了：递增是拿可读性换「越来越复杂」的感觉。这个感觉 stage（App → Systems → Platform）和画面本身（嵌套 → 缠绕 → 平台）已经在说了（原则 1.1）。手机上 640 宽的图直接缩到约 326px，字只剩约 5.6px，所以手机必须重排，不能只缩。</dd>
+      <dt>代价</dt><dd>手机上前两张叠起来每张都很高（约 720px，差不多一屏），整个 section 在手机上约四屏长。</dd>
+      <dt>B</dt><dd>桌面保留递增，改成按宽度：70% / 85% / 100%（第一张的字约 8.9px）。手机上三张都全宽，同 A。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q6</span>串起三个 case 的链</h3><dl>
+      <dt>推荐</dt><dd><b>A 不要</b>。三个 case 之间只留空白。</dd>
+      <dt>理由</dt><dd>v1 的链是 case 之间一段 12px 高的竖线，在缩略图之间看得出是一条链；figure 全宽以后，三段 12px 的线夹在三张约 400px 高的图之间，看不出连着，拿掉不少什么（原则 1.1）。01 / 02 / 03 的编号已经说了先后。页面右边还有一条 rail，再画一条竖线容易和它抢。</dd>
+      <dt>B</dt><dd>保留：case 之间一段 hairline 竖线，在 stage 文字的左边对齐。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q7</span>Section 的字体</h3><dl>
+      <dt>推荐</dt><dd><b>和 product section 一样</b>：标题 Geist 700（共用 SectionTitle），tagline Geist 15px <code>--ink-muted</code>，case 名 Geist 600 16px，stage 用 Geist Mono 11px 大写（v1 是 Helvetica 大写，按 Type 规则，stage 是标签，归 mono），View case 同 View more。</dd>
+      <dt>理由</dt><dd>骨架和 product section 都是 Geist / Geist Mono（page-skeleton spike Q7）；Source Serif 4 留给 About 的故事和以后的 case page 正文。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q8</span>对外可见的内部系统名</h3><dl>
+      <dt>现在</dt><dd>Mockup 照 v1 写 <b>Jarvis</b>、<b>Email</b>、<b>Chase Commerce Center</b>。</dd>
+      <dt>问题</dt><dd class="ask">PR #2 第 2 轮，Mars 在上线的旧静态页上选了「上线版写成抽象的」：对外写「Internal tool」「Merchant platform」，mockup 保持原来的写法直到内容那几轮（reviews/pr-002.md）。这个 section 上线时是写真名，还是写抽象的名字（比如 01 Internal tool、02 Email platform、03 Merchant platform）？Figure 里的标注（Download service、Partner service、Monolith 等）也要一起看。这个由 Mars 决定。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>其他</span>点进去之后</h3><dl>
+      <dt>做法</dt><dd>点 View case 弹已建的「Coming soon」banner（header 下面正中，约 1.3 秒后自己走），不用 v1 的「Case page comes later」toast。Case page 在 #14 设计。</dd>
+    </dl></div>
+  </div>
+</div>
+
+<div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+  <div class="doc-inner">
+    <h2>Work section · 第 1 轮 · 等 Mars review</h2>
+
+    <h3>这一版是什么</h3>
+    <ul>
+      <li>首页第四个 section「Work」的设计：标题、tagline、三个 case。从 v1 原稿的 Work 出发；case page 不在这次（#14）。</li>
+      <li>Tagline 是占位（红色虚线下划线），由 Mars 写。Case 名照 v1 写真名，是否对外用真名见决策 Q8。</li>
+      <li>颜色全部来自 themes.md 的变量，两个主题都画了（底部标签栏的「纸 / 墨」）。唯一的例外是墨主题的红字（决策 Q3）。</li>
+      <li>Header 和 rail 只是画出来做参照，按已建的样子简化过，不在这次设计里。</li>
+    </ul>
+
+    <h3>Section 里有什么</h3>
+    <ul>
+      <li>从上到下：标题 <b>Work</b>、tagline、三个 case。</li>
+      <li>每个 case 从上到下：stage（Geist Mono 11px 大写、<code>--ink-muted</code>，如 <b>01 · App</b>）；名字在左、<b>View case →</b> 在同一行最右；一张 complexity figure。</li>
+      <li>三个 case 的顺序：01 · App · Jarvis；02 · Systems · Email；03 · Platform · Chase Commerce Center。</li>
+      <li>Figure：放在 card 纸上（<code>--card</code> 底、hairline 边、3px 圆角）。桌面占满内容宽度，Before 在左、After 在右，中间一个 indigo 箭头。手机上 Before 在上、After 在下，中间一个往下的 indigo 箭头；第三张没有 Before / After，手机上重排成窄版。</li>
+      <li>每张 figure 有一句给读屏的说明（照 v1 的 aria-label）。</li>
+      <li>View case 的样子和 product section 的 View more 一样（决策 Q2），只是字不同。</li>
+    </ul>
+
+    <h3>三张 figure 画什么（照 v1）</h3>
+    <ul>
+      <li><b>Jarvis</b>：Before 是十几层嵌套的框，最里面一个 panel；下面写加一个 panel 要做的三件事，小结「10+ nested layers. Nobody wanted to touch it.」。After 是一棵扁平的树：App → 两个 Dashboard → 六个 panel，四个实心（React）、两个虚线（Angular, not yet），右边一个往上的箭头「leaves first」，下面写两个框架同时跑、不停机、没有 UX 和 API 改动。</li>
+      <li><b>Email</b>：Before 是七个散开的框（Download service、Partner service、Monolith (retiring)、三个 repo、Third-party mailer），之间缠着线，两处「owner?」，小结「Three teams, several repos, one retiring monolith.」。After 是一条四步的路径：A download request → Download service → One message, one schema → Email service，下面一张小卡「To add an email: 1 Configure it. 2 Write its business logic.」，小结「A new email became configuration.」。</li>
+      <li><b>Chase Commerce Center</b>：上面四类用户（Small business、Mid-market、Enterprise、Several countries）→ 一个 Shell，按每个商户的权限在运行时加载五个部分（Onboarding 实心，下面一行说明它），再下面是共享组件库和 design token、Backend-for-frontend、一排领域服务，小结「Domain services, across the payment stacks」。</li>
+    </ul>
+
+    <h3>动效和交互清单</h3>
+    <ul>
+      <li>指着 View case（桌面）：加下划线，没有过渡。手机上没有变化。</li>
+      <li>点 View case：case page 还没做，header 下面正中弹「Coming soon」banner，淡入约 0.2 秒，约 1.3 秒后淡出；同一时间只有一条，再点会重新计时（和 product section 共用同一个 banner）。</li>
+      <li>点名字、stage、figure：没有反应（决策 Q1 选 A 时）。</li>
+      <li>Section 里没有别的动效：figure 是静的，不随滚动出现。</li>
+      <li>系统开了减少动效：banner 直接出现、直接消失。</li>
+    </ul>
+
+    <h3>选项打开时（只在 review 时看）</h3>
+    <ul>
+      <li>Q1 选 B：整个 case 是一个链接，指着它任何地方（桌面）View case 加下划线，点哪里都弹 banner。</li>
+      <li>Q2 选 B：指着时 → 往右移 3px，0.2 秒 ease。</li>
+      <li>Q5 选 B：桌面上三张图宽 70% / 85% / 100%，靠左。</li>
+      <li>Q6 选 B：case 之间一段 hairline 竖线。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
+  <div class="doc-inner">
+    <h2>Spec 大纲 · 第 1 轮</h2>
+    <p>定档后会写成 <code>design/specs/work-section.md</code>（Work section 有自己的内容，按 specs/README 单独一份），首页的 <code>home.md</code> 里 Work 那条指过去。按推荐的选项写；Mars 选了别的，这里跟着改。颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
+
+    <h3>Context</h3>
+    <ul class="outline">
+      <li>Work section：首页第四个 section，标题 <b>Work</b>。从上到下是标题、tagline、三个 case。</li>
+      <li>Case：一段工作经历里的一个难题，有 stage、名字、View case 和一张 complexity figure。</li>
+      <li>Stage：case 的编号和它所在的层面，如 <b>01 · App</b>。</li>
+      <li>Complexity figure：一张图，画这个 case 之前有多乱、之后变成什么样（Before → After）。概念图，不是截图。</li>
+      <li>View case：去 case page 的链接。</li>
+      <li>Case page：一个 case 自己的页面，还没设计（#14），先用 Coming soon banner 代替（product-section.md 的 BAN-1）。</li>
+    </ul>
+
+    <h3>Section</h3>
+    <ul class="outline">
+      <li>从上到下：标题、tagline、三个 case，按 01、02、03 的顺序，桌面和手机一样一列。</li>
+      <li>Case 之间只有空白，没有线。</li>
+    </ul>
+
+    <h3>Case</h3>
+    <ul class="outline">
+      <li>从上到下：stage；名字在左、View case 在同一行最右；figure。</li>
+      <li>三个 case：<b>01 · App</b> Jarvis、<b>02 · Systems</b> Email、<b>03 · Platform</b> Chase Commerce Center。<span class="ask">名字待 Q8。</span></li>
+      <li>View case 是红色小字加 →，和 product section 的 View more 一样（product-section.md TXT-3），只是字不同。</li>
+      <li>名字很长、手机上放不下时，名字换行，View case 不换行、留在第一行的最右。</li>
+    </ul>
+
+    <h3>Figure</h3>
+    <ul class="outline">
+      <li>每张 figure 都和内容一样宽，三张一样宽。</li>
+      <li>01 和 02 有 Before 和 After：
+        <ul>
+          <li>桌面：Before 在左、After 在右，中间一个指向 After 的箭头；</li>
+          <li>手机：Before 在上、After 在下，中间一个往下的箭头。</li>
+        </ul>
+      </li>
+      <li>03 只有一张图，手机上重排成窄版，内容一样。</li>
+      <li>Figure 跟着主题变：纸和墨下都是同一张图，只是颜色不同。</li>
+      <li>每张 figure 有一句文字说明，给看不到图的人。</li>
+    </ul>
+
+    <h3>Actions</h3>
+    <ul class="outline">
+      <li>点 View case → 打开 case page；case page 还没做时弹 Coming soon banner。</li>
+      <li>指着 View case（桌面）→ 加下划线。手机上没有变化。</li>
+    </ul>
+
+    <h3>Rules</h3>
+    <ul class="outline">
+      <li>只有 View case 能打开 case；点 stage、名字、figure 都没有反应。</li>
+      <li>Coming soon banner 和 product section 的是同一个：同一时间只有一条，再点重新计时。</li>
+    </ul>
+
+    <h3>Journeys</h3>
+    <ul class="outline">
+      <li>桌面：打开首页，滚到 Work，看到三个 case 按 01、02、03 排；点 02 的 View case，Coming soon banner 出现；点 02 的 figure，什么都不发生。</li>
+      <li>手机：同上，并且 01 的 Before 在 After 上面。</li>
+    </ul>
+
+    <h3>留给 spec 的问题</h3>
+    <ul class="outline">
+      <li class="ask">墨主题的红字（Q3）选 A 的话：加一个红字变量，已建的 View more 也换成它，算在这次的 spec 里，还是单开一个 enhancement？</li>
+      <li class="ask">Figure 的文字（标注、小结）放在 content 文件里还是 SVG 组件里：放 content 文件，测试能读同一份字；放组件里，画和字在一起好改。</li>
+    </ul>
+  </div>
+</div>
+
+<template id="site">
+<title>Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Serif+SC:wght@900&text=%E5%A2%A8%E7%BA%B8&display=swap">
+<style>
+/* The site's two themes, copied from src/app/globals.css. --accent-text is this mockup's only addition (decision Q3). */
+:root, [data-theme="paper"] {
+  --desk: #ece8df; --sheet: #fbfaf6; --card: #fdfcf9; --desk-veil: rgba(236, 232, 223, 0.74); --sheet-shadow: rgba(40, 34, 26, 0.08);
+  --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6;
+  --hairline: rgba(27, 26, 24, 0.12); --edge: rgba(27, 26, 24, 0.2); --tint: rgba(27, 26, 24, 0.07);
+  --accent: #b3262a; --on-accent: #fbf8f2; --indigo: #3d5a6c; --umber: #8a5a3c;
+  --accent-text: var(--accent);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --desk: #1a1917; --sheet: #232220; --card: #262523; --desk-veil: rgba(26, 25, 23, 0.74); --sheet-shadow: rgba(0, 0, 0, 0.3);
+    --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e;
+    --hairline: rgba(235, 233, 228, 0.12); --edge: rgba(235, 233, 228, 0.22); --tint: rgba(235, 233, 228, 0.09);
+    --accent: #d8443f; --on-accent: #160f0e; --indigo: #9dbccd; --umber: #d1a283;
+    --accent-text: #e8695a;
+    color-scheme: dark;
+  }
+}
+[data-theme="ink"] {
+  --desk: #1a1917; --sheet: #232220; --card: #262523; --desk-veil: rgba(26, 25, 23, 0.74); --sheet-shadow: rgba(0, 0, 0, 0.3);
+  --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e;
+  --hairline: rgba(235, 233, 228, 0.12); --edge: rgba(235, 233, 228, 0.22); --tint: rgba(235, 233, 228, 0.09);
+  --accent: #d8443f; --on-accent: #160f0e; --indigo: #9dbccd; --umber: #d1a283;
+  --accent-text: #e8695a;
+  color-scheme: dark;
+}
+/* Option Q3 · B: red text stays --accent in ink */
+html.red-accent { --accent-text: var(--accent); }
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--desk); color: var(--ink);
+  font: 400 16px/1.55 "Geist", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+  transition: background-color .45s ease, color .45s ease;
+}
+.mono { font-family: "Geist Mono", ui-monospace, Menlo, monospace; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ===== page shell, drawn only for reference: header, rail, desk and sheet ===== */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: var(--desk-veil); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline); }
+.nav-inner { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; padding: 0 24px; }
+.brand { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 22px; }
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-muted); }
+.nav-links .on { color: var(--ink); position: relative; }
+.nav-links .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--accent); }
+.seal { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 3px; transform: rotate(-4deg); background: var(--accent); color: var(--on-accent); font: 900 16px/1 "Noto Serif SC", serif; }
+.rail { position: fixed; z-index: 15; right: 22px; top: 50%; transform: translateY(-50%); height: min(44vh, 360px); width: 12px; }
+.rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--hairline); }
+.rail::after { content: ""; position: absolute; left: 50%; top: 0; height: 75%; width: 1px; background: var(--accent); }
+.rail i { position: absolute; left: 50%; width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--accent); z-index: 1; }
+.rail i.now { width: 11px; height: 11px; box-shadow: 0 0 0 4px var(--desk), 0 0 0 5px var(--accent); }
+.rail i.after { background: var(--sheet); border: 1px solid var(--ink-muted); }
+main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(--sheet); box-shadow: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow); min-height: 100vh; }
+.ref-above { padding: 72px 56px 28px; font: 400 11px/1.4 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+.ref-above::after { content: ""; display: block; margin-top: 10px; border-top: 1px dashed var(--edge); }
+
+/* ===== the Work section ===== */
+.work { padding: 96px 56px 72px; border-top: 1px solid var(--hairline); }
+.work > header { margin-bottom: 28px; }
+.sec-h { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 "Geist", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.sec-tag { margin: 6px 0 0; font: 400 15px/1.4 "Geist", sans-serif; color: var(--ink-muted); }
+.ph-copy { text-decoration: underline dashed var(--accent) 1px; text-underline-offset: 3px; }
+.cases { display: flex; flex-direction: column; gap: 44px; }
+.case { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stage { margin: 0; font: 400 11px/1.3 "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.case-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; margin-bottom: 6px; }
+.name { margin: 0; min-width: 0; font: 600 16px/1.3 "Geist", sans-serif; letter-spacing: -0.005em; color: var(--ink); }
+/* View case: the same as the built View more (src/components/site/product-section/CaseText.tsx) */
+.more { flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; white-space: nowrap; font: 400 12px/1.3 "Geist", sans-serif; letter-spacing: .02em; color: var(--accent-text); }
+.more .arr { display: inline-block; transition: transform .2s ease; }
+@media (hover: hover) {
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  html.nudge .more:hover .arr { transform: translateX(3px); }
+}
+/* Option Q1 · B: the whole case is the link */
+html.whole .case { cursor: pointer; }
+@media (hover: hover) {
+  html.whole .case:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+  html.whole.nudge .case:hover .more .arr { transform: translateX(3px); }
+}
+.figbox { display: block; width: 100%; margin: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); overflow: hidden; }
+.figbox svg { display: block; width: 100%; height: auto; }
+.figbox .p { display: none; }
+/* Option Q5 · B: the figures grow, desktop only */
+html.grow .case:nth-child(1) .figbox { width: 70%; }
+html.grow .case:nth-child(2) .figbox { width: 85%; }
+/* Option Q6 · B: the chain */
+.chain { display: none; }
+html.chain-on .cases { gap: 0; }
+html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-left: 1px solid var(--edge); }
+
+/* The figures' pen: the theme's variables, Geist and Geist Mono */
+.fig text { font-family: "Geist", sans-serif; font-size: 11px; fill: var(--ink-soft); }
+.fig .wb { font-weight: 600; fill: var(--ink); }
+.fig .cap { font-size: 12px; font-weight: 500; fill: var(--ink); }
+.fig .tag { font-family: "Geist Mono", monospace; font-size: 9.5px; font-weight: 500; letter-spacing: .08em; fill: var(--ink-muted); }
+.fig .note { font-family: "Geist Mono", monospace; font-size: 10px; fill: var(--ink-muted); }
+.fig .dir { font-family: "Geist Mono", monospace; font-size: 10px; fill: var(--indigo); }
+.fig .q { font-size: 12px; font-weight: 500; fill: var(--umber); }
+.fig .on { font-size: 10.5px; font-weight: 500; fill: var(--card); }
+.fig .box { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1; }
+.fig .soft { fill: var(--card); stroke: var(--ink-faint); stroke-width: 1; }
+.fig .dash { fill: var(--card); stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 3; }
+.fig .solid { fill: var(--ink-soft); stroke: none; }
+.fig .nest { fill: none; stroke: var(--umber); stroke-width: 1; opacity: .8; }
+.fig .ln { fill: none; stroke: var(--ink-soft); stroke-width: 1.1; }
+.fig .mess { fill: none; stroke: var(--umber); stroke-width: 1.1; }
+.fig .way { fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fig .way-dot { fill: none; stroke: var(--indigo); stroke-width: 1.3; stroke-dasharray: 2 4; stroke-linecap: round; }
+.fig .shell { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; }
+.fig .svc { fill: var(--wash); stroke: var(--ink-faint); stroke-width: 1; }
+
+/* The Coming soon banner, as built (src/components/ui/toast/Toast.tsx) */
+.banner { position: fixed; z-index: 40; left: 50%; top: 72px; transform: translateX(-50%); padding: 7px 12px; border-radius: 2px; background: var(--ink); color: var(--sheet); font: 400 12px/1 "Geist Mono", monospace; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.banner.on { opacity: 1; }
+
+/* ===== desktop below 900px wide, and phone ===== */
+@media (max-width: 899px) {
+  body { background: var(--sheet); }
+  .nav-inner, main { width: 100%; }
+  main { box-shadow: none; }
+  .work { padding: 96px 48px 64px 16px; }
+  .ref-above { padding: 72px 48px 24px 16px; }
+  .rail { right: 8px; height: min(36vh, 280px); }
+  html.grow .case .figbox { width: 100% !important; }
+}
+@media (max-width: 559px) {
+  .nav-inner { height: 50px; padding: 0 16px; }
+  .brand { font-size: 0; gap: 0; }
+  .nav-right { gap: 14px; }
+  .nav-links { gap: 14px; font-size: 12.5px; }
+  .seal { width: 28px; height: 28px; font-size: 15px; }
+  .work { padding-top: 82px; }
+  .cases { gap: 36px; }
+  html.chain-on .chain { height: 36px; }
+  .figbox .d { display: none; }
+  .figbox .p { display: block; }
+  .banner { top: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .banner { transition: none !important; }
+}
+</style>
+
+<header class="nav"><div class="nav-inner">
+  <span class="brand">Mars</span>
+  <div class="nav-right">
+    <ul class="nav-links"><li>About</li><li>Product</li><li>Projects</li><li class="on">Work</li><li>Contact</li></ul>
+    <span class="seal" aria-hidden="true">墨</span>
+  </div>
+</div></header>
+<div class="rail" aria-hidden="true"><i style="top:0%"></i><i style="top:25%"></i><i style="top:50%"></i><i class="now" style="top:75%"></i><i class="after" style="top:100%"></i></div>
+
+<main>
+  <div class="ref-above" aria-hidden="true">↑ Projects（参照，不在这次设计里）</div>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <header>
+      <h2 class="sec-h" id="work-title">Work</h2>
+      <p class="sec-tag"><span class="ph-copy">Tagline placeholder</span></p>
+    </header>
+    <div class="cases">
+      <article class="case" data-fig="legacy">
+        <p class="stage">01 · App</p>
+        <div class="case-line"><h3 class="name">Jarvis</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <figure class="figbox"></figure>
+      </article>
+      <div class="chain" aria-hidden="true"></div>
+      <article class="case" data-fig="tangle">
+        <p class="stage">02 · Systems</p>
+        <div class="case-line"><h3 class="name">Email</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <figure class="figbox"></figure>
+      </article>
+      <div class="chain" aria-hidden="true"></div>
+      <article class="case" data-fig="platform">
+        <p class="stage">03 · Platform</p>
+        <div class="case-line"><h3 class="name">Chase Commerce Center</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <figure class="figbox"></figure>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="banner" id="banner" role="status">Coming soon</div>
+
+<script>
+(function () {
+  /* ---- the pen: small helpers that write SVG ---- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function text(x, y, s, cls, anchor) { return '<text' + (cls ? ' class="' + cls + '"' : '') + ' x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(s) + '</text>'; }
+  function rect(x, y, w, h, cls) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2.5"/>'; }
+  function box(x, y, w, h, label, cls) { return rect(x, y, w, h, cls || 'box') + (label ? text(x + w / 2, y + h / 2 + 4, label, '', 'middle') : ''); }
+  function path(d, cls) { return '<path class="' + (cls || 'ln') + '" d="' + d + '"/>'; }
+  var HEAD = {r: [-6, -4, -6, 4], d: [-4, -6, 4, -6], u: [-4, 6, 4, 6], l: [6, -4, 6, 4]};
+  function head(x, y, dir, cls) { var m = HEAD[dir]; return path('M' + (x + m[0]) + ' ' + (y + m[1]) + 'L' + x + ' ' + y + 'L' + (x + m[2]) + ' ' + (y + m[3]), cls || 'way'); }
+  function lines(x, y, rows, cls, step) { return rows.map(function (row, i) { return text(x, y + i * (step || 16), row, cls); }).join(''); }
+  function g(dx, dy, body) { return '<g transform="translate(' + dx + ' ' + dy + ')">' + body + '</g>'; }
+
+  /* ---- 01 · Jarvis: ten-plus nested layers, migrated from the leaves up into a flat tree ---- */
+  function legacyBefore(phone) {
+    var s = text(24, 26, 'BEFORE', 'tag');
+    for (var i = 0; i < 11; i++) s += '<rect class="nest" x="' + (24 + i * 9) + '" y="' + (44 + i * 8) + '" width="' + (236 - i * 18) + '" height="' + (178 - i * 16) + '" rx="2"/>';
+    s += rect(123, 124, 38, 18, 'solid') + text(142, 137, 'panel', 'on', 'middle');
+    s += text(24, 246, 'To add one panel:', 'wb')
+      + lines(24, 266, ['· a backend config change', '· a production database script, run by SRE', '· new access rules in the backend'], '', 18);
+    return s + (phone
+      ? lines(24, 330, ['10+ nested layers.', 'Nobody wanted to touch it.'], 'cap', 16)
+      : text(24, 330, '10+ nested layers. Nobody wanted to touch it.', 'cap'));
+  }
+  function legacyAfter() {
+    function panel(x, done) { return rect(x, 196, 40, 24, done ? 'solid' : 'dash'); }
+    return text(360, 26, 'AFTER', 'tag')
+      + box(440, 44, 110, 28, 'App') + box(372, 118, 110, 28, 'Dashboard') + box(508, 118, 110, 28, 'Dashboard')
+      + path('M495 72V95H427V118M495 95H563V118')
+      + path('M427 146V170H376V196M427 170H422V196M427 170H468V196') + path('M563 146V170H520V196M563 170H566V196M563 170H612V196')
+      + panel(356, 1) + panel(402, 1) + panel(448, 1) + panel(500, 1) + panel(546, 0) + panel(592, 0)
+      + path('M634 230V62', 'way-dot') + head(634, 60, 'u') + text(624, 248, 'leaves first', 'dir', 'end')
+      + rect(360, 272, 12, 12, 'solid') + text(380, 282, 'React') + rect(440, 272, 12, 12, 'dash') + text(460, 282, 'Angular, not yet')
+      + lines(360, 312, ['Both run in one app. No downtime, no UX change,', 'no API change: panels handed out in parallel.'], '', 18);
+  }
+
+  /* ---- 02 · Email: an email flow across repos with no owner, gathered into one path and one schema ---- */
+  function tangleBefore(phone) {
+    var nodes = [[30, 52, 'Download service'], [176, 40, 'Partner service'], [100, 120, 'Monolith (retiring)'], [24, 196, 'Email code · repo A'], [168, 176, 'repo B'], [204, 238, 'repo C'], [70, 270, 'Third-party mailer']];
+    var s = text(24, 26, 'BEFORE', 'tag');
+    s += path('M90 78C120 140 60 150 130 120', 'mess') + path('M220 66C260 120 140 110 170 120', 'mess') + path('M150 146C120 190 60 170 70 196', 'mess')
+      + path('M190 146C230 160 210 170 200 176', 'mess') + path('M120 222C180 250 150 200 230 238', 'mess') + path('M80 222C40 250 120 250 110 270', 'mess')
+      + path('M240 264C230 290 200 280 190 283', 'mess') + path('M240 66C290 140 260 220 250 238', 'mess');
+    s += nodes.map(function (n) { return box(n[0], n[1], n[2].length * 6.2 + 18, 26, n[2], 'soft'); }).join('');
+    s += text(268, 106, 'owner?', 'q') + text(30, 174, 'owner?', 'q');
+    return s + (phone
+      ? lines(24, 326, ['Three teams, several repos,', 'one retiring monolith.'], 'cap', 16)
+      : text(24, 330, 'Three teams, several repos, one retiring monolith.', 'cap'));
+  }
+  function tangleAfter() {
+    function step(y, label, last) { return box(384, y, 196, 28, label) + (last ? '' : path('M482 ' + (y + 29) + 'V' + (y + 43), 'way') + head(482, y + 43, 'd')); }
+    return text(384, 26, 'AFTER', 'tag')
+      + step(40, 'A download request') + step(84, 'Download service') + step(128, 'One message, one schema') + step(172, 'Email service', 1)
+      + rect(384, 222, 236, 80, 'box') + text(398, 244, 'To add an email', 'wb') + text(398, 266, '1  Configure it.') + text(398, 286, '2  Write its business logic.')
+      + text(384, 330, 'A new email became configuration.', 'cap');
+  }
+
+  /* ---- 03 · Chase Commerce Center: one shell that loads each part at runtime per merchant entitlement ---- */
+  var SEGMENTS = ['Small business', 'Mid-market', 'Enterprise', 'Several countries'];
+  var PARTS = ['Onboarding', 'Payments', 'Transactions', 'Dashboards', 'Users'];
+  function part(x, y, w, h, label, first) { return first ? rect(x, y, w, h, 'solid') + text(x + w / 2, y + h / 2 + 4, label, 'on', 'middle') : box(x, y, w, h, label); }
+  function platformWide() {
+    var s = text(24, 26, 'WHO IT SERVES', 'tag') + SEGMENTS.map(function (label, i) { return box(24 + i * 152, 36, 140, 26, label, 'soft'); }).join('');
+    s += path('M320 64V80', 'way') + head(320, 81, 'd');
+    s += '<rect class="shell" x="24" y="86" width="592" height="116" rx="4"/>' + text(40, 108, 'Shell', 'wb') + text(80, 108, 'reads each merchant’s entitlements, loads each part at runtime');
+    s += PARTS.map(function (label, i) { return part(40 + i * 114, 122, 102, 30, label, i === 0); }).join('');
+    s += text(40, 186, 'Onboarding: one entry point that says where you stand and what to do next', 'note');
+    s += rect(24, 214, 592, 28, 'box') + text(320, 232, 'Shared component library and design tokens', '', 'middle');
+    s += rect(24, 250, 592, 28, 'box') + text(320, 268, 'Backend-for-frontend', '', 'middle');
+    for (var i = 0; i < 26; i++) s += rect(26 + i * 22.6, 290, 16, 16, 'svc');
+    return s + text(24, 330, 'Domain services, across the payment stacks', 'cap');
+  }
+  function platformNarrow() {
+    var s = text(12, 22, 'WHO IT SERVES', 'tag') + SEGMENTS.map(function (label, i) { return box(12 + (i % 2) * 152, 32 + Math.floor(i / 2) * 32, 144, 26, label, 'soft'); }).join('');
+    s += path('M160 92V108', 'way') + head(160, 109, 'd');
+    s += '<rect class="shell" x="12" y="114" width="296" height="184" rx="4"/>' + text(24, 136, 'Shell', 'wb')
+      + lines(24, 154, ['reads each merchant’s entitlements,', 'loads each part at runtime'], '', 16);
+    s += PARTS.map(function (label, i) { return part(24 + (i % 3) * 92, 182 + Math.floor(i / 3) * 36, 88, 30, label, i === 0); }).join('');
+    s += lines(24, 268, ['Onboarding: one entry point that says', 'where you stand and what to do next'], 'note', 15);
+    s += rect(12, 308, 296, 28, 'box') + text(160, 326, 'Shared component library and design tokens', '', 'middle');
+    s += rect(12, 344, 296, 28, 'box') + text(160, 362, 'Backend-for-frontend', '', 'middle');
+    for (var i = 0; i < 26; i++) s += rect(13 + (i % 13) * 22.8, 382 + Math.floor(i / 13) * 22, 16, 16, 'svc');
+    return s + text(12, 448, 'Domain services, across the payment stacks', 'cap');
+  }
+
+  /* ---- composing a figure: side by side on desktop, stacked on a phone ---- */
+  function wideArrow(x1, x2) { return path('M' + x1 + ' 170H' + x2, 'way') + head(x2, 170, 'r'); }
+  function downArrow(y1, y2) { return path('M160 ' + y1 + 'V' + y2, 'way') + head(160, y2, 'd'); }
+  var FIGS = {
+    legacy: {
+      label: 'Before: ten-plus nested layers. After: a flat tree migrated from the leaves up',
+      wide: function () { return legacyBefore(false) + wideArrow(300, 342) + legacyAfter(); },
+      narrow: function () { return {h: 720, body: g(-12, 0, legacyBefore(true)) + downArrow(356, 378) + g(-344, 382, legacyAfter())}; }
+    },
+    tangle: {
+      label: 'Before: an email flow spread across repos with no owner. After: one path and one schema',
+      wide: function () { return tangleBefore(false) + wideArrow(318, 356) + tangleAfter(); },
+      narrow: function () { return {h: 704, body: g(-14, 0, tangleBefore(true)) + downArrow(350, 372) + g(-344, 368, tangleAfter())}; }
+    },
+    platform: {
+      label: 'One shell that loads each part at runtime per merchant entitlement',
+      wide: platformWide,
+      narrow: function () { return {h: 462, body: platformNarrow()}; }
+    }
+  };
+  document.querySelectorAll('[data-fig]').forEach(function (kase) {
+    var fig = FIGS[kase.dataset.fig];
+    var narrow = fig.narrow();
+    kase.querySelector('.figbox').innerHTML =
+      '<svg class="fig d" viewBox="0 0 640 344" role="img" aria-label="' + fig.label + '">' + fig.wide() + '</svg>'
+      + '<svg class="fig p" viewBox="0 0 320 ' + narrow.h + '" role="img" aria-label="' + fig.label + '">' + narrow.body + '</svg>';
+  });
+
+  /* ---- View case: the Coming soon banner, one at a time, its time restarting on each press ---- */
+  var banner = document.getElementById('banner'), timer;
+  function showBanner() { banner.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { banner.classList.remove('on'); }, 1300); }
+  document.querySelectorAll('.case').forEach(function (kase) {
+    kase.addEventListener('click', function (event) {
+      var whole = document.documentElement.classList.contains('whole');
+      if (whole || event.target.closest('.more')) showBanner();
+    });
+  });
+})();
+</script>
+</template>
+
+<script>
+/* The page runs in its own frame, so it lays out at the frame's width. The frame gets the page through srcdoc,
+   not a blob: URL: inside the Mockup Viewer artifact on claude.ai a blob: frame stays blank. */
+(function () {
+  var source = document.getElementById('site').innerHTML;
+  var frame = document.getElementById('site-frame');
+  frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '</head><body>' + source + '</body></html>';
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var widths = document.querySelector('.widths'), themes = document.querySelector('.themes');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (other) {
+        var on = other === tab;
+        other.setAttribute('aria-selected', String(on));
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+      });
+      widths.hidden = themes.hidden = tab.id !== 'tab-design';
+    });
+  });
+
+  /* Width */
+  var pane = document.getElementById('pane-design');
+  var desktop = document.getElementById('width-desktop'), phone = document.getElementById('width-phone');
+  function setWidth(isPhone) {
+    pane.classList.toggle('phone', isPhone);
+    desktop.setAttribute('aria-pressed', String(!isPhone));
+    phone.setAttribute('aria-pressed', String(isPhone));
+  }
+  desktop.addEventListener('click', function () { setWidth(false); });
+  phone.addEventListener('click', function () { setWidth(true); });
+
+  /* Theme and options: classes on the frame's <html>, applied again whenever the frame loads */
+  var state = {theme: null, entry: 'link', nudge: 'off', red: 'text', size: 'full', chain: 'off'};
+  function apply() {
+    var doc = frame.contentDocument;
+    if (!doc || !doc.documentElement) return;
+    var root = doc.documentElement;
+    if (state.theme) root.setAttribute('data-theme', state.theme); else root.removeAttribute('data-theme');
+    root.classList.toggle('whole', state.entry === 'whole');
+    root.classList.toggle('nudge', state.nudge === 'on');
+    root.classList.toggle('red-accent', state.red === 'accent');
+    root.classList.toggle('grow', state.size === 'grow');
+    root.classList.toggle('chain-on', state.chain === 'on');
+  }
+  frame.addEventListener('load', apply);
+  document.querySelectorAll('[data-theme-pick]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      state.theme = button.dataset.themePick;
+      document.querySelectorAll('[data-theme-pick]').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+      apply();
+    });
+  });
+  document.querySelectorAll('[data-opt]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      state[button.dataset.opt] = button.dataset.value;
+      document.querySelectorAll('[data-opt="' + button.dataset.opt + '"]').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+      apply();
+    });
+  });
+  var toggle = document.getElementById('opts-toggle'), panel = document.getElementById('opts-panel');
+  toggle.addEventListener('click', function () {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+})();
+</script>
+</body>
+</html>
