@@ -4,9 +4,9 @@
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: a line down the right side, with one dot for each section.
-- Body - sections: five sections, each only a title for now.
+- Body - sections: five sections. Mars Workbench has content, and the other four are each only a title for now.
   - About (#9)
-  - Mars Workbench (#10)
+  - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
   - Work (#12)
   - Contact (#13)
@@ -56,7 +56,8 @@
 
 ## Body - sections
 
-- **SEC-1** Five sections, in this order, each showing only its title: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**.
+- *(removing)* **SEC-1** Five sections, in this order, each showing only its title: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Replaced by SEC-5.
+- *(pending)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title.
 - **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
