@@ -546,7 +546,10 @@ describe('product section', () => {
       // A swipe past halfway to the next case settles on the next one
       await commands.swipeSideways(area, caseStep * 0.7, source);
       await expectPosition(DESIGN, '2 / 3');
-      expect(drawingStrip(DESIGN).scrollLeft).toBe(second.offsetLeft);
+      // The last pixel of the settle can come a few frames after the position changes
+      await expect
+        .poll(() => drawingStrip(DESIGN).scrollLeft)
+        .toBe(second.offsetLeft);
     });
 
     it('A4 R2 R3 R4 the arrow keys change the case of the card whose drawing area has keyboard focus, one case a press, do nothing past either end, and leave the other cards where they were', async () => {

@@ -15,6 +15,7 @@ Shared helpers live here in `test/`:
 - `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), and each page's helpers for finding and measuring its parts;
 - `v1Page.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on;
+- `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands

@@ -10,14 +10,14 @@ const TOUCH_MOVES = 12;
 const TOUCH_MOVE_GAP_MS = 16;
 
 /**
- * Puts a finger down at `startX`, `startY`, moves it `distance` pixels to
- * the left (to the right when negative), and lifts it. It returns once the
- * finger has lifted; the page may still be settling.
- *
  * Workaround (Chromium): its own synthesized touch scroll
  * (`Input.synthesizeScrollGesture` with a touch source) doesn't move a
  * sideways scroller at all, so the finger is moved by hand: down, a few
  * moves, up.
+ *
+ * Puts a finger down at `startX`, `startY`, moves it `distance` pixels to
+ * the left (to the right when negative), and lifts it. It returns once the
+ * finger has lifted; the page may still be settling.
  */
 export const swipeWithFinger = async (
   session: CDPSession,
