@@ -19,7 +19,7 @@ The scope is the spec: the items still marked *(pending)* or *(removing)* on the
 
 ## 2. Plan
 
-First the size. A spec with more than about 15–20 items to build is built area by area (the theme, the header, a figure), one PR each, with the journeys in the last PR since they cross every area; the owner agrees the split before the first one. A harness change the build needs, such as a new test layer, comes first (AGENTS.md › Version Control).
+First the size. Count the items to build, the pending ones and the ones to remove. With more than 30, stop before writing anything and ask the owner whether to split the build. Put a proposed split in the question: which areas go into which PR (the theme, the header, a figure), in what order, with the journeys in the last PR since they cross every area. Then build what the owner chooses, whether that is one PR or several. With 30 or fewer, the build is one PR. A harness change the build needs, such as a new test layer, comes first (AGENTS.md › Version Control).
 
 Then, for each item, decide before writing it:
 
@@ -41,8 +41,8 @@ A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once ev
 ## 4. Review
 
 1. Run the checks in AGENTS.md › Version Control › Before every push, `npm run test:e2e` when a page changed.
-2. Check first what reviewers keep finding, each against its rule: copy an item states is written out in its test (`test/README.md` › Copy); every assertion was broken once and turned red (› Every test); each item is held in its layer (› Which layer).
-3. Spawn the `implement-spec-reviewer` agent with its brief: the spec's path, the IDs this change built and removed, the mockup's path, the base to diff against, and the checks step 1 ran with their results, so it doesn't run them again.
+2. Check first what reviewers keep finding, each against its rule: copy an item states is written out in its test (`test/README.md` › Copy); every assertion was broken once and turned red (› Every test); each item is held in its layer (› Which layer). Keep a list of the breaks as you make them: the line changed, the test run, and that it turned red. The reviewer reads this list and runs nothing, so a break that isn't on it wasn't made.
+3. Spawn the `implement-spec-reviewer` agent with its brief: the spec's path, the IDs this change built and removed, the mockup's path, the base to diff against, the checks step 1 ran with their results, and the list of breaks from step 2.
 4. Act on the report:
    - An item's FAIL: fix it, then search the whole diff for the same mistake and fix every instance, not only the lines the reviewer named.
    - An UNSURE: run the check it names yourself (break the line it names, see the test it names turn red), then put the code back. A test that turned red settles it; one that didn't is fixed like a FAIL.
