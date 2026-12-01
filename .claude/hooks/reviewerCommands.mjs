@@ -8,7 +8,10 @@
  * the change and the spec. Anything else is refused, with the list below as
  * the reason, so it can't run a test, a build or a browser.
  */
-import {readFileSync} from 'node:fs';
+import {appendFileSync, readFileSync} from 'node:fs';
+
+/** The subagent this hook holds, by the `name` in its definition */
+const REVIEWER_AGENT = 'implement-spec-reviewer';
 
 /** What the reviewer may run, each on its own, with any arguments */
 const ALLOWED_COMMANDS = [
@@ -42,15 +45,31 @@ const refusal = command => {
   return null;
 };
 
-const {tool_name: toolName, tool_input: toolInput} = JSON.parse(
-  readFileSync(0, 'utf8'),
+const [, , calledFrom = 'unknown'] = process.argv;
+const {
+  tool_name: toolName,
+  tool_input: toolInput,
+  agent_type: agentType,
+} = JSON.parse(readFileSync(0, 'utf8'));
+
+// TEMPORARY, for one test session: a line for every call, to see which wiring
+// calls this script and what it is given.
+appendFileSync(
+  '/tmp/reviewer-hook.log',
+  `${JSON.stringify({calledFrom, agentType: agentType ?? null, toolName, command: String(toolInput?.command ?? '').slice(0, 60), projectDir: process.env.CLAUDE_PROJECT_DIR ?? null, cwd: process.cwd()})}\n`,
 );
+
+/** The settings hook runs for every session's shell; only the reviewer is held. */
+const appliesToCaller =
+  calledFrom === 'frontmatter' || agentType === REVIEWER_AGENT;
 const reason =
-  toolName === 'Bash' ? refusal(String(toolInput?.command ?? '')) : null;
+  appliesToCaller && toolName === 'Bash'
+    ? refusal(String(toolInput?.command ?? ''))
+    : null;
 
 if (reason) {
   console.error(
-    `Refused: ${reason}. The reviewer reads and runs no test: its shell runs only ${ALLOWED_COMMANDS.map(command => `\`${command}\``).join(', ')}, each alone, with arguments. Read files with Read, Glob and Grep. When reading can't settle an item, mark it UNSURE and name the check for the main session to run.`,
+    `Refused (hook: ${calledFrom}): ${reason}. The reviewer reads and runs no test: its shell runs only ${ALLOWED_COMMANDS.map(command => `\`${command}\``).join(', ')}, each alone, with arguments. Read files with Read, Glob and Grep. When reading can't settle an item, mark it UNSURE and name the check for the main session to run.`,
   );
   process.exit(2);
 }

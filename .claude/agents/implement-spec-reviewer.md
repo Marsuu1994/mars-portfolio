@@ -8,7 +8,8 @@ hooks:
     - matcher: 'Bash'
       hooks:
         - type: command
-          command: 'node "$CLAUDE_PROJECT_DIR/.claude/hooks/reviewerCommands.mjs"'
+          command: 'node "${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/reviewerCommands.mjs" frontmatter'
+          onFailure: block
 ---
 
 > Adapted from `mars-workbench`@`368bed5`; the site has no Design Console and no data layer. The breaks in the brief, a reviewer that reads them instead of making its own, and the hook that holds it to that are this repository's.
