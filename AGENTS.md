@@ -168,7 +168,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
 - Never commit or push to `main`; changes land through pull requests.
 - **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. When a cloud session's system prompt fixes a branch name that doesn't, the session raises it with the owner before its first push.
-- **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; how a large spec splits is in the `implement-spec` skill.
+- **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
   2. README Current State: rewrite the sections the change touches.
