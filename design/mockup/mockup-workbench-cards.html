@@ -116,6 +116,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
 
+    <div class="round"><h3><span>第 19 轮 · 12-01</span>Case 数量和图</h3><dl>
+      <dt>选了</dt><dd>每个 section 最多 3 个 case。位置统一写「当前 / 总数」，只有一个 case 的情况不单独设计。每张图先放占位，画什么以后再定。</dd>
+      <dt>理由</dt><dd>不抓 edge case。</dd>
+    </dl></div>
+
     <div class="round"><h3><span>第 17 轮 · 12-01</span>桌面一排一张</h3><dl>
       <dt>选了</dt><dd>桌面也是一排一张卡，和手机一样；卡之间的间距统一成手机的 14px。</dd>
       <dt>去掉</dt><dd>桌面 2×2。</dd>
@@ -202,7 +207,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后只改了一处：第 17 轮桌面从 2×2 改成一排一张。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19 轮）见决策 tab。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四个阶段、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -233,8 +238,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>还开放</h3>
     <ul>
-      <li class="ask">每个 section 放几个 case；只有一个 case 时，箭头和「1 / 1」要不要显示（见大纲）。</li>
-      <li class="ask">每张图画什么，文字写什么：Mars 定。</li>
+      <li class="ask">大纲写了「不循环」：第一个往前、最后一个往后都没有反应。保留吗？</li>
+      <li class="ask">大纲里 peek 只写「一窄条」，9% 留在 mockup。要把 9% 写进 spec 吗？</li>
     </ul>
   </div>
 </div>
@@ -260,7 +265,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>第一个 case：只有右箭头，右边露出下一张图。打开页面时每张卡都在这里。</li>
       <li>中间的 case：左右两个箭头，右边露出下一张图。</li>
       <li>最后一个 case：只有左箭头，左边露出上一张图。</li>
-      <li class="ask">只有一个 case：箭头和「1 / 1」要不要显示？待定。</li>
+      <li>只有一个 case：不单独设计（left open on purpose）。</li>
     </ul>
 
     <h3>Layout</h3>
@@ -284,6 +289,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>Carousel</h3>
     <ul class="outline">
       <li>画图区一次显示一个 case 的整张图，旁边露出一张图的一窄条（哪边露出见 States）。</li>
+      <li>每张卡最多 3 个 case。</li>
       <li>图是概念插画，不是截图。</li>
       <li>左右各一个箭头，在画图区高度的中间，只有 chevron，没有底座（哪个箭头出现见 States）。</li>
     </ul>
