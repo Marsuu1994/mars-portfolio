@@ -91,7 +91,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   #pane-design.phone iframe { width: 100%; border: 0; }
 }
 @media (max-width: 440px) {
+  .review-bar { gap: 6px; }
+  .review-bar button { padding: 9px 9px; }
   .review-bar button .en { display: none; }
+  .peeks { padding-left: 6px; }
 }
 </style>
 </head>
@@ -108,7 +111,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <button type="button" id="width-phone" aria-pressed="false">手机 390</button>
   </div>
   <div class="peeks" aria-label="Peek">
-    <button type="button" id="peek-10" aria-pressed="true"><span class="en">Peek </span>1/10</button>
+    <button type="button" id="peek-10" aria-pressed="false"><span class="en">Peek </span>1/10</button>
+    <button type="button" id="peek-15" aria-pressed="true">1/15</button>
     <button type="button" id="peek-20" aria-pressed="false">1/20</button>
   </div>
 </div>
@@ -119,6 +123,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   <div class="doc-inner">
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
+
+    <div class="round"><h3><span>第 22 轮 · 12-01</span>Peek 1/15</h3><dl>
+      <dt>加了</dt><dd>Peek 占画图区的 1/15（1280 宽的桌面上约 35px，390 宽的手机上约 24px），设成默认；底栏的 Peek 开关还能切到 1/10 和 1/20 比。</dd>
+      <dt>开放</dt><dd class="ask">用哪个宽度，Mars 看完再定。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>第 21 轮 · 12-01</span>Peek 就是下一张的按钮</h3><dl>
       <dt>选了</dt><dd>Peek 变窄，整条都是「下一张」的按钮：chevron 在 peek 里垂直、水平居中；指着 peek（桌面）整条变深一点。最后一个 case 时，左边露出的上一张也照样是按钮。中间的 case 的「上一张」还是原来那个 bare chevron，压在图的左边。</dd>
@@ -223,8 +232,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–21 轮）见决策 tab。</li>
-      <li>底栏的 Peek 开关只在 mockup 里，用来比 peek 占 1/10 还是 1/20；切换时每张卡回到第一个 case。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–22 轮）见决策 tab。</li>
+      <li>底栏的 Peek 开关只在 mockup 里，用来比 peek 占 1/10、1/15 还是 1/20，默认 1/15；切换时每张卡回到第一个 case。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -236,7 +245,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>排法：桌面和手机都是一排一张，按 Design、Engineering、Product、Future 的顺序。</li>
       <li>Seal 条：红点、section 名，右端一个灰色「1 / 3」。</li>
-      <li>画图区：右边露出下一张图的一条 peek，占画图区的 1/10（1280 宽的桌面上约 53px，390 宽的手机上约 36px）或 1/20（约 26px、18px），当前 case 的图占其余部分。整条 peek 是「下一张」按钮，chevron 在它正中。「上一张」在中间的 case 是图左边的 bare chevron；到最后一个 case，左边露出上一张，那条变成「上一张」按钮。</li>
+      <li>画图区：右边露出下一张图的一条 peek，占画图区的 1/15（1280 宽的桌面上约 35px，390 宽的手机上约 24px）；开关里还有 1/10（约 53px、36px）和 1/20（约 26px、18px）。当前 case 的图占其余部分。整条 peek 是「下一张」按钮，chevron 在它正中。「上一张」在中间的 case 是图左边的 bare chevron；到最后一个 case，左边露出上一张，那条变成「上一张」按钮。</li>
       <li>文字区：标题在左，View more 在右；描述最多两行，超出用省略号截掉。</li>
     </ul>
 
@@ -257,7 +266,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>还开放</h3>
     <ul>
       <li class="ask">大纲写了「不循环」：第一个往前、最后一个往后都没有反应。保留吗？</li>
-      <li class="ask">Peek 占 1/10 还是 1/20（底栏开关切换）？推荐 1/10，手机上能点准。</li>
+      <li class="ask">Peek 占 1/10、1/15 还是 1/20（底栏开关切换，默认 1/15）？</li>
       <li class="ask">中间的 case，「上一张」还是图左边的小 chevron，和右边整条 peek 的按钮不一样。这样可以吗？</li>
     </ul>
   </div>
@@ -409,8 +418,9 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 .wbc-seal::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
 .wbx-tick { margin-left: auto; font: 400 11px/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-transform: none; }
 /* drawing area: each case's drawing takes all but the peek, so a strip of the next one shows at the right edge.
-   The peek is 1/10 of the drawing area, or 1/20 with the review bar's Peek switch (the owner is choosing). */
-:root { --peek: 10%; }
+   The peek is 1/15 of the drawing area, or 1/10 or 1/20 with the review bar's Peek switch (the owner is choosing). */
+:root { --peek: 6.667%; }
+:root[data-peek="10"] { --peek: 10%; }
 :root[data-peek="20"] { --peek: 5%; }
 .wbx-media { position: relative; min-width: 0; border-bottom: 1px solid var(--hair); overflow: hidden; }
 .wbx-vp { position: relative; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
@@ -706,8 +716,8 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 
   /* Peek switch: the page reads --peek from data-peek on its root. The frame is srcdoc, so it shares this origin. */
   var frame = document.getElementById('site-frame');
-  var peekTen = document.getElementById('peek-10'), peekTwenty = document.getElementById('peek-20');
-  var peekParts = '10';
+  var peekButtons = Array.prototype.slice.call(document.querySelectorAll('.peeks button'));
+  var peekParts = '15';
   function applyPeek() {
     var root = frame.contentDocument && frame.contentDocument.documentElement;
     if (!root) return;
@@ -717,13 +727,11 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
   }
   function setPeek(parts) {
     peekParts = parts;
-    peekTen.setAttribute('aria-pressed', String(parts === '10'));
-    peekTwenty.setAttribute('aria-pressed', String(parts === '20'));
+    peekButtons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.id === 'peek-' + parts)); });
     applyPeek();
   }
   frame.addEventListener('load', applyPeek);
-  peekTen.addEventListener('click', function () { setPeek('10'); });
-  peekTwenty.addEventListener('click', function () { setPeek('20'); });
+  peekButtons.forEach(function (button) { button.addEventListener('click', function () { setPeek(button.id.slice(5)); }); });
 })();
 </script>
 </body>
