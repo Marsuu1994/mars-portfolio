@@ -15,7 +15,8 @@ Mockup：`design/mockup/mockup-workbench-demo.html`（定档的 Workbench sectio
 - **形式**：一个视频，嵌在 Workbench section 的 demo 位置。
 - **内容**：owner 打开空的 board，在 Claude app 里通过 MCP 定 plan，回到 board 看到 plan，再日常使用。Claude 那段是 owner 和 Claude 的真实对话，翻成英文、去掉个人信息和等待时间后重做成动画。
 - **两个版本，跟着 demo 框走**：section 的外壳在 `design/mockup/mockup-workbench-cards.html` 定档（#36 在做），它给 demo 的框桌面是 16:10、手机是 4:5。视频照这个形状做：desktop 版是电脑 + 手机并排（16:10），放在 700px 以上；mobile 版只有手机（4:5），放在 700px 及以下。最早的 wide 16:9、desktop-only 16:10、mobile-only 9:16 三个版本不做了：9:16 在手机上几乎占满一屏，而站点只有一个断点，desktop-only 没有地方放。
-- **字的大小先不管**：框在页面上只有 528×330（1280 宽）和 358×448（手机），设备完整入画时对话的字只有 3–7px。owner 定先 render 出来看效果再说（mars-video 的 Q12，那边记着 beat 3 镜头推近的办法）。
+- **字的大小先不管**：纸改成占窗口 2/3 之后，框在页面上是 741×463（1280 宽）和 358×448（手机），设备完整入画时对话的字约 5–7px。owner 定先 render 出来看效果再说（mars-video 的 Q12，那边记着 beat 3 镜头推近的办法）。
+- **纸的宽度**：桌面上中间的纸占窗口的 2/3（最窄 560px），两边的桌面平分剩下的 1/3。这份 mockup 已经按它画；站点的 `sheet-column`（`src/app/globals.css`，现在是 `clamp(560px, 50vw, 860px)`）和定档的卡片 mockup 还没改，要单独开 issue。
 - **视频在哪里做**：独立的私有仓库 `Marsuu1994/mars-video`（Q1 改判，见下）。分镜、Remotion 合成、录制流程、录制前提和视频本身的开放问题都在那边的 `docs/plan.md`。本仓库只接收 render 好的两个 MP4，放进 `public/`（AGENTS.md › Page structure：`public/` 放 recordings）。
 - **为什么拆出去**：原始录屏用真实数据录，没去隐私的中文对话也要放在项目里，而本仓库是公开的（mockup 靠 raw.githack 免登录预览）；录屏的体积也不该进网站的 git 历史和部署。视频的依赖、render 和网站没有交集，在本仓库里还要让 `tsconfig.json`、ESLint、knip 专门跳过它。
 
