@@ -412,9 +412,9 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
     linear-gradient(180deg, #b8ad9a 0%, #9c8a72 55%, #6e5a44 100%); }
 .devs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 5% 4% 6%; }
 .stage[data-comp="desk"] .lap { width: 68%; }
-.stage[data-comp="desk"] .ph { width: 17.7%; }
+.stage[data-comp="desk"] { --ph-w: 17.7%; }
 .stage[data-comp="mobile"] .lap { display: none; }
-.stage[data-comp="mobile"] .ph { width: 54%; }
+.stage[data-comp="mobile"] { --ph-w: 54%; }
 
 /* Frame A · like a MacBook (no logo) and an iPhone */
 .lap { position: relative; }
@@ -423,7 +423,8 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 .lap-scr::after { content: ""; position: absolute; left: 50%; top: 0; width: 13%; height: 3.2%; transform: translateX(-50%); background: #0d0d0e; border-radius: 0 0 6px 6px; z-index: 9; }
 .lap-base { position: relative; height: 0; padding-bottom: 3.4%; width: 114%; margin-left: -7%; background: linear-gradient(180deg, #d9dade 0%, #b8bac0 60%, #8f9198 100%); border-radius: 0 0 14% 14% / 0 0 100% 100%; }
 .lap-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 14%; height: 35%; transform: translateX(-50%); background: #a4a6ad; border-radius: 0 0 8px 8px; }
-.ph { position: relative; background: #0d0d0e; border-radius: 15% / 7%; padding: 3.4%; box-shadow: 0 0 0 1px #3a3b3e inset, 0 18px 30px -16px rgba(0, 0, 0, .7); }
+/* The bezel is 3.4% of the phone's own width. A percentage padding would be of the row's width, so it is worked out from --ph-w. */
+.stage .ph { position: relative; width: var(--ph-w); background: #0d0d0e; border-radius: 15% / 7%; padding: calc(var(--ph-w) * .034); box-shadow: 0 0 0 1px #3a3b3e inset, 0 18px 30px -16px rgba(0, 0, 0, .7); }
 .ph-scr { position: relative; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 12% / 5.6%; background: #c9bfae; }
 .ph-scr::after { content: ""; position: absolute; left: 50%; top: 1.5%; width: 30%; height: 3.6%; transform: translateX(-50%); background: #0d0d0e; border-radius: 999px; z-index: 9; }
 /* Frame B · neutral: a thin outline, no base, no notch, no island */
