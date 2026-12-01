@@ -32,10 +32,10 @@
   }
 })();
 </script>
-<!-- Mars Workbench · section cards · round 13 · not decided yet.
+<!-- Mars Workbench · section cards · round 17 · not decided yet.
      The four cards (Design, Engineering, Product, Future) as they sit in the Mars Workbench section of the home page;
      their detail pages are out of scope. Ported from the claude.ai artifacts the owner reviewed in rounds 1–13
-     (component and section page, Nov 29–30). Issue #10. -->
+     (component and section page, Nov 29–30); round 17 puts one card a row on desktop too. Issue #10. -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width),
      决策 logs each round's choice and trade-off, 注释 lists what the design adds and every motion, 大纲 is the spec outline.
      The page itself is the <template> below. -->
@@ -114,12 +114,19 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <h2>每一轮的决策 · 最新在上</h2>
-    <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，从这一版起搬进仓库。</p>
+    <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
+
+    <div class="round"><h3><span>第 17 轮 · 12-01</span>桌面一排一张</h3><dl>
+      <dt>选了</dt><dd>桌面也是一排一张卡，和手机一样；卡之间的间距统一成手机的 14px。</dd>
+      <dt>去掉</dt><dd>桌面 2×2。</dd>
+      <dt>理由</dt><dd>一排两张太挤。</dd>
+      <dt>带来</dt><dd>桌面上的卡宽了一倍（1280 宽的桌面上约 528px），图跟着变大，一张卡约 485px 高。Peek 还是 9%，但现在约 47px 宽，右箭头整个落在 peek 里，不再压到当前这张图；手机不变，仍压约 4px。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>第 13 轮 · 11-30</span>Peek 宽度</h3><dl>
       <dt>选了</dt><dd>Peek 缩小约 1/3：下一张图露出画图区宽度的 9%（原来 13%），每张图占 91%（原来 87%）。</dd>
       <dt>理由</dt><dd>已经有箭头了，peek 不需要那么大。</dd>
-      <dt>开放</dt><dd class="ask">右箭头的位置和大小没变，现在会压到当前这张图的右边一点（按这份 mockup 的尺寸算，1280 宽的桌面上约 13px，390 宽的手机上约 4px）。是否挪动还没定。</dd>
+      <dt>开放</dt><dd class="ask">右箭头的位置和大小没变，现在会压到当前这张图的右边一点（按这份 mockup 的尺寸算，1280 宽的桌面上约 13px，390 宽的手机上约 4px）。是否挪动还没定。（第 17 轮之后桌面已经不压了，只剩手机。）</dd>
     </dl></div>
 
     <div class="round"><h3><span>第 12 轮 · 11-30</span>左右导航</h3><dl>
@@ -191,11 +198,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Workbench section cards · 第 13 轮 · 未定档</h2>
+    <h2>Workbench section cards · 第 17 轮 · 未定档</h2>
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，原样搬进仓库；改动只有第 13 轮的 peek 缩小。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后只改了一处：第 17 轮桌面从 2×2 改成一排一张。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四个阶段、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -205,8 +212,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>卡片里有什么</h3>
     <ul>
+      <li>排法：桌面和手机都是一排一张，按 Design、Engineering、Product、Future 的顺序。</li>
       <li>Seal 条：红点、section 名，右端一个灰色「1 / 3」。</li>
-      <li>画图区：当前 case 的图占 91%，右边露出下一张的 9%（1280 宽的桌面上约 23px，390 宽的手机上约 32px）。左右各一个 bare chevron 箭头。</li>
+      <li>画图区：当前 case 的图占 91%，右边露出下一张的 9%（1280 宽的桌面上约 47px，390 宽的手机上约 32px）。左右各一个 bare chevron 箭头。</li>
       <li>文字区：标题在左，View more 在右；描述最多两行，超出用省略号截掉。</li>
     </ul>
 
@@ -225,7 +233,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>还开放</h3>
     <ul>
-      <li class="ask">第 13 轮之后，右箭头压到当前图的右边一点（桌面约 13px，手机约 4px）。要不要挪？</li>
+      <li class="ask">手机上右箭头压到当前图的右边一点（约 4px；桌面改成一排一张后已经不压了）。要不要挪？</li>
       <li class="ask">每个 section 放几个 case；只有一个 case 时，箭头和「1 / 1」要不要显示（见大纲）。</li>
       <li class="ask">每张图画什么，文字写什么：Mars 定。</li>
     </ul>
@@ -234,78 +242,88 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
+    <h2>Spec 大纲 · 第 17 轮</h2>
+    <p>这一段会写进首页的 spec（<code>design/specs/home.md</code>）里 Mars Workbench section 的部分。只写看得到的行为；颜色、字体、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
     <ul class="outline">
-      <li>Mars Workbench section：首页的一个 section，从上到下是标题、tagline、demo、四个阶段（evolution）、四张 section card。</li>
-      <li>Section card：Design、Engineering、Product、Future 四张，同一个组件。</li>
-      <li>每张 card 是一个 carousel，装这个 section 的几个 case。</li>
+      <li>Mars Workbench section：首页的一个 section，从上到下是标题、tagline、demo（#21）、四个阶段（evolution）、四张 section card。这次只设计 section card。</li>
+      <li>Section card：Design、Engineering、Product、Future 四张，样子和行为都一样，只是内容不同。</li>
+      <li>Case：一个 section 下的一件事，有一张图、一个标题、一段描述。</li>
+      <li>Carousel：每张 card 一次显示一个 case，可以换到同一 section 的其他 case。</li>
+      <li>Seal：card 顶上的一条，写 section 名和当前位置。</li>
+      <li>Peek：画图区边上露出的旁边那张图的一窄条。</li>
       <li>Detail page：每个 case 将来的详情页，不在这次范围里。</li>
+    </ul>
+
+    <h3>States</h3>
+    <ul class="outline">
+      <li>第一个 case：只有右箭头，右边露出下一张图。打开页面时每张卡都在这里。</li>
+      <li>中间的 case：左右两个箭头，右边露出下一张图。</li>
+      <li>最后一个 case：只有左箭头，左边露出上一张图。</li>
+      <li class="ask">只有一个 case：箭头和「1 / 1」要不要显示？待定。</li>
     </ul>
 
     <h3>Layout</h3>
     <ul class="outline">
-      <li>桌面：四张卡 2×2，在中间那张更亮的纸上，两列等宽。</li>
-      <li>手机：一列，按 Design、Engineering、Product、Future 的顺序。</li>
-      <li>同一行的两张卡一样高。</li>
+      <li>一排一张，按 Design、Engineering、Product、Future 的顺序，桌面和手机一样。</li>
     </ul>
 
     <h3>Card</h3>
     <ul class="outline">
-      <li>从上到下三块：seal 条、画图区、文字区。</li>
-      <li>只有静止状态：卡片没有 hover、press 状态。</li>
-      <li>换 case 时卡片高度不变。</li>
+      <li>从上到下三块：seal、画图区、文字区。</li>
+      <li>卡片本身没有 hover、press 的样子；唯一会变的是 View more 的下划线（见 Actions）。</li>
+      <li>换 case 时卡片高度不变：按这张卡最长那段描述的高度。</li>
     </ul>
 
     <h3>Seal</h3>
     <ul class="outline">
-      <li>一条横在卡片顶上：红点加 section 名，大写 mono。没有红底。</li>
-      <li>右端是当前位置「当前 / 总数」，灰色 mono，不用红色。</li>
+      <li>左边红点加 section 名，没有红底。</li>
+      <li>右端是当前位置「当前 / 总数」，比如「1 / 3」，换 case 时跟着变。</li>
     </ul>
 
     <h3>Carousel</h3>
     <ul class="outline">
-      <li>画图区一次显示一个 case 的图，占宽度的 91%；右边露出下一张图的 9%。</li>
-      <li>最后一张时，左边露出上一张图的 9%。</li>
-      <li>横滑换 case，一次停在一张上。</li>
-      <li>图是概念插画，不是截图；画在主题的颜色里，跟着主题变。</li>
-    </ul>
-
-    <h3>Navigation</h3>
-    <ul class="outline">
-      <li>左右各一个 bare chevron 箭头，在画图区高度的中间，没有底座，不用红色。</li>
-      <li>箭头画 28px，点击区至少 44px。</li>
-      <li>第一张时没有左箭头，最后一张时没有右箭头。</li>
-      <li>键盘：焦点在画图区时，左右方向键换 case。</li>
-      <li class="ask">只有一个 case 时：不显示箭头和位置？待定。</li>
+      <li>画图区一次显示一个 case 的整张图，旁边露出一张图的一窄条（哪边露出见 States）。</li>
+      <li>图是概念插画，不是截图。</li>
+      <li>左右各一个箭头，在画图区高度的中间，只有 chevron，没有底座（哪个箭头出现见 States）。</li>
     </ul>
 
     <h3>Text</h3>
     <ul class="outline">
-      <li>每个 case 一段：标题在左，View more 在右，下面是描述。</li>
+      <li>显示当前 case 的一段：标题在左，View more → 在右，下面是描述。</li>
       <li>描述不定长，最多两行，超出用省略号截掉。</li>
-      <li>View more 和 Work section 的 read-more 链接一个样式：红色小字，带「→」。</li>
+      <li>View more 和 Work section（#12）的 read-more 链接同一个样子。</li>
     </ul>
 
     <h3>Actions</h3>
     <ul class="outline">
       <li>点箭头：换到上一个或下一个 case。</li>
-      <li>点当前 case 的图或文字：进这个 case 的 detail page（detail page 以后做）。</li>
+      <li>横滑画图区（手指或触控板）：换 case。</li>
+      <li>焦点在画图区时按左右方向键：换到上一个或下一个 case。</li>
+      <li>点当前 case 的图、标题、描述或 View more：进这个 case 的 detail page（detail page 以后做）。</li>
       <li>指着 View more（桌面）：加下划线。</li>
+    </ul>
+
+    <h3>Rules</h3>
+    <ul class="outline">
+      <li>一次只换一个 case；横滑停下时总停在一个 case 上，不会停在两个中间。</li>
+      <li>不循环：第一个往前、最后一个往后都没有反应。</li>
+      <li>四张卡各自独立：换一张卡的 case，别的卡不动。</li>
     </ul>
 
     <h3>Motion</h3>
     <ul class="outline">
-      <li>换 case：画图区平滑滚过去，文字淡出淡入约 0.25 秒，位置数字跟着变。</li>
-      <li>箭头在两端淡出约 0.2 秒。</li>
-      <li>减少动效：没有平滑滚动和淡入淡出，直接换。</li>
+      <li>换 case：画图区平滑滚到那张图；文字淡出淡入，约 0.25 秒。</li>
+      <li>到第一个或最后一个 case 时，用不上的箭头淡出，约 0.2 秒。</li>
+      <li>动完以后，卡片和静止时一样，高度不变。</li>
+      <li>系统开了减少动效：不平滑滚动，不淡入淡出，直接换。</li>
     </ul>
 
-    <h3>Accessibility</h3>
+    <h3>Journeys</h3>
     <ul class="outline">
-      <li>每张卡是一个 carousel region，名字是「&lt;section&gt; cases」。</li>
-      <li>箭头有名字：Previous case、Next case。</li>
-      <li>位置变化会读出来；不在当前的 case 不能被 Tab 到。</li>
+      <li>桌面：滚到 Mars Workbench，在 Design 卡点两次右箭头到第 3 个 case，点左箭头回到第 2 个；在 Engineering 卡焦点放到画图区，按一次右方向键；点 View more。</li>
+      <li>手机：一样，按方向键那一步换成横滑。</li>
     </ul>
   </div>
 </div>
@@ -359,7 +377,8 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 .wb-step:last-child .wb-dot { border-style: dashed; }
 .wb-label { margin: 8px 0 0; font: 600 13px/1.3 var(--f-helv); }
 .wb-sub { margin: 2px 0 0; font: 400 11px/1.3 var(--f-helv); color: var(--muted); }
-.wb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* one card a row at both widths */
+.wb-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ph-copy { text-decoration: underline dashed var(--red) 1px; text-underline-offset: 3px; }
 
 /* ===== the section card: seal strip, drawing area (carousel), text ===== */
@@ -429,7 +448,6 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
   .nav-links { gap: 14px; font-size: 12.5px; width: 100%; justify-content: space-between; }
   .nav-links .long { display: none; }
   .nav-links .short { display: inline; }
-  .wb-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .demo { aspect-ratio: 4 / 5; }
 }
 @media (prefers-reduced-motion: reduce) {
