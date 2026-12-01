@@ -37,7 +37,7 @@
      View case and a complexity figure (Before → After). Started from the v1 mockup's Work; the case pages are #14.
      Copy stays v1's: the tagline is a placeholder, and the case names are v1's internal system names (an open question). -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width, paper or ink),
-     with 选项 to switch between the options of this round; 决策 holds each round's questions, options and recommendation;
+     and shows only the chosen design; 决策 holds each decision, the options weighed and why, with sources;
      注释 lists what the design adds and every motion; 大纲 is the spec outline. The page itself is the <template> below. -->
 <style>
 :root {
@@ -69,19 +69,6 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 #pane-design { display: flex; justify-content: center; background: var(--bg); }
 #pane-design iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
 #pane-design.phone iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
-/* The options of this round: a small panel at the bottom left of the design tab, above the tabs, not part of the site. */
-.opts { position: fixed; z-index: 11; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; font: 400 12px/1.3 var(--font); color: var(--muted); }
-.opts-toggle { font: 500 12px/1 var(--font); color: var(--ink); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 12px; cursor: pointer; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .4); }
-.opts-panel { display: grid; gap: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .45); max-width: calc(100vw - 24px); }
-.opts-panel[hidden] { display: none; }
-.opt { display: grid; gap: 5px; }
-.opt > span { font: 500 11px/1.2 var(--mono); letter-spacing: .04em; color: var(--muted); }
-.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
-.seg button { font: 400 12px/1.2 var(--font); color: var(--muted); background: transparent; border: 0; padding: 6px 9px; cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--hair); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
-.seg button .rec { color: var(--red); }
-.seg button[aria-pressed="true"] .rec { color: inherit; }
 .doc { overflow-y: auto; }
 .doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
 .doc h2 { margin: 0; font: 600 16px/1.3 var(--font); }
@@ -99,6 +86,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
 .round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
 .round dd { margin: 0; }
+.round a { color: inherit; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
 .widths[hidden], .themes[hidden] { display: none; }
 @media (max-width: 700px) {
@@ -130,96 +118,74 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </div>
 
 <div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
-  <div class="opts">
-    <button type="button" class="opts-toggle" id="opts-toggle" aria-expanded="false" aria-controls="opts-panel">选项 · 第 1 轮</button>
-    <div class="opts-panel" id="opts-panel" hidden>
-      <div class="opt"><span>Q1 入口</span><div class="seg" role="group" aria-label="入口">
-        <button type="button" data-opt="entry" data-value="link" aria-pressed="true">A 只有 View case <span class="rec">推荐</span></button>
-        <button type="button" data-opt="entry" data-value="whole" aria-pressed="false">B 整个 case（v1）</button>
-      </div></div>
-      <div class="opt"><span>Q2 箭头 hover</span><div class="seg" role="group" aria-label="箭头 hover">
-        <button type="button" data-opt="nudge" data-value="off" aria-pressed="true">A 不动，同 View more <span class="rec">推荐</span></button>
-        <button type="button" data-opt="nudge" data-value="on" aria-pressed="false">B 右移 3px（v1）</button>
-      </div></div>
-      <div class="opt"><span>Q3 墨主题的红字</span><div class="seg" role="group" aria-label="墨主题的红字">
-        <button type="button" data-opt="red" data-value="text" aria-pressed="true">A #e8695a · 5.0 <span class="rec">推荐</span></button>
-        <button type="button" data-opt="red" data-value="accent" aria-pressed="false">B --accent · 3.6</button>
-      </div></div>
-      <div class="opt"><span>Q5 Figure 的宽度（桌面）</span><div class="seg" role="group" aria-label="Figure 的宽度">
-        <button type="button" data-opt="size" data-value="full" aria-pressed="true">A 一样宽 <span class="rec">推荐</span></button>
-        <button type="button" data-opt="size" data-value="grow" aria-pressed="false">B 递增 70 / 85 / 100%</button>
-      </div></div>
-      <div class="opt"><span>Q6 串起三个 case 的链</span><div class="seg" role="group" aria-label="链">
-        <button type="button" data-opt="chain" data-value="off" aria-pressed="true">A 不要 <span class="rec">推荐</span></button>
-        <button type="button" data-opt="chain" data-value="on" aria-pressed="false">B 保留（v1）</button>
-      </div></div>
-    </div>
-  </div>
   <iframe id="site-frame" title="Work section"></iframe>
 </div>
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <h2>第 1 轮 · 要 Mars 定的问题 · 2026-12-01</h2>
-    <p>每个问题都画在设计 tab 里：左下角「选项」可以切换，默认是推荐的那个。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。Mars 选过之后，设计里只留选中的那个，没选的只记在这里。</p>
+    <h2>第 1 轮 · 决定和理由 · 2026-12-01</h2>
+    <p>这一轮的每个决定都已经画进设计 tab：设计 tab 只有选中的那一个，考虑过、没选的只记在这里。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。和 v1 原稿不一样的地方，每条都标了「和 v1 不同」。</p>
 
-    <div class="round"><h3><span>Q1</span>入口：只有 View case，还是整个 case</h3><dl>
-      <dt>推荐</dt><dd><b>A 只有 View case 能点</b>。点名字、stage、figure 都没反应；指着 View case（桌面）加下划线。</dd>
-      <dt>理由</dt><dd>Product section 已经定了「只有 View more 进 detail page」（product-section.md R1），两个 section 的「进 case」是同一件事，入口就该是同一个（原则 5.1 一个结构到处用）。整个 case 能点时，figure 这么大一块指上去整块都是链接，原则 6.2 说 hover 越小越好，A 只有一行小字会变。v1 里整块能点是因为 figure 是缩略图（15vh 时字小到读不了），这一版 figure 全宽能读，读者会停在图上看，不该一碰就跳走。</dd>
-      <dt>B 的好处</dt><dd>点的面积大，手机上更好点；v1 原样。</dd>
-      <dt>研究</dt><dd>Heydon Pickering《Inclusive Components › Cards》：整卡可点时屏幕阅读器把整块内容读成一个长链接名，建议只把标题做成链接，需要大点击区时再用伪元素扩到整卡（inclusive-components.design/cards）。A 就是「只有一个真链接」那一种。</dd>
+    <div class="round"><h3><span>Q1</span>入口：只有 View case 能点</h3><dl>
+      <dt>决定</dt><dd>只有 <b>View case</b> 能点；点 stage、名字、figure 都没反应；指着 View case（桌面）加下划线。<b>和 v1 不同</b>：v1 整个 case 是一个链接。</dd>
+      <dt>理由</dt><dd>Product section 已经定了「只有 View more 进 detail page」（product-section.md R1，reviews/pr-032.md 第 25 轮），两个 section 的「进 case」是同一件事，入口就是同一个（原则 5.1）。v1 整块能点，是因为 figure 是缩略图；这一版 figure 全宽、能读，读者会停在图上看，整块 hover 也违反原则 6.2（hover 越小越好）。</dd>
+      <dt>考虑过</dt><dd>整个 case 能点（v1）：点的面积大，手机上好点；但整块链接里的字没法选中复制，读屏会把整块内容读成一个长链接名。</dd>
+      <dt>来源</dt><dd>Heydon Pickering《Inclusive Components › Cards》（<a href="https://inclusive-components.design/cards/">inclusive-components.design/cards</a>）：不把整卡包进一个 <code>&lt;a&gt;</code>，只让一个链接负责；Intopia《Card designs and selectable text》（<a href="https://intopia.digital/articles/card-designs-and-selectable-text/">intopia.digital</a>）：整卡链接让文字没法选中，对读写障碍和低视力的读者不友好。</dd>
     </dl></div>
 
     <div class="round"><h3><span>Q2</span>View case 和 View more：叫法不同，样子一样</h3><dl>
-      <dt>文案</dt><dd>保留原稿的 <b>View case</b>（Mars 的文案）。两边叫法不同是有意思的：product section 的 card 里是「一个功能的更多细节」，所以是 View more；Work 里进去的是一整个 case study，所以是 View case。<span class="ask">如果 Mars 想两边统一成一个词，告诉我。</span></dd>
-      <dt>样子</dt><dd>和已建的 View more 一模一样：12px 红字、字距 0.02em、后面一个 →，放在名字那一行的最右边（v1 是跟在名字后面，这里挪到最右，和 View more 一样），桌面指着加下划线，手机没变化。</dd>
-      <dt>推荐</dt><dd><b>箭头 hover 不动（A）</b>。已建的 View more 箭头不动；要保留 v1 的右移 3px，就得两边一起加，product section 也要跟着改。原则 6.2：hover 是控件反馈里最小的那一档，下划线已经说明「能点」，箭头再动是第二个元素说同一件事（原则 1.1）。</dd>
-      <dt>B</dt><dd>保留右移 3px（0.2 秒 ease），两边一起加。选 B 的话，product section 的 TXT-4 要改，作为一个单独的 enhancement。</dd>
+      <dt>文案</dt><dd>保留原稿的 <b>View case</b>（Mars 的文案）。两边叫法不同：product section 是「一个功能的更多细节」，Work 进去的是一整个 case study。</dd>
+      <dt>样子</dt><dd>和已建的 View more 一模一样：12px 红字、字距 0.02em、后面一个 →；放在名字那一行的最右边；桌面指着加下划线，手机没变化。<b>和 v1 不同</b>：v1 跟在名字后面，这里挪到最右，和 View more 一样。</dd>
+      <dt>箭头</dt><dd><b>hover 时箭头不动</b>。<b>和 v1 不同</b>：v1 右移 3px。已建的 View more 箭头不动；保留右移就得两边一起加。下划线已经说明能点，箭头再动是第二个元素说同一件事（原则 1.1、6.2；owner 偏好「hover 尽量少」）。</dd>
+      <dt>考虑过</dt><dd>保留右移 3px（0.2 秒 ease），product section 的 TXT-4 跟着改，单开一个 enhancement。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q3</span>墨主题下的红字</h3><dl>
-      <dt>推荐</dt><dd><b>A：红字在墨主题里用 <span class="swatch" style="background:#e8695a"></span><code>#e8695a</code></b>，sheet 上 5.0:1，card 上约 4.8:1。纸主题不变，还是 <code>#b3262a</code>（6.2:1）。红点、红线、印章还用 <code>--accent</code> <span class="swatch" style="background:#d8443f"></span><code>#d8443f</code>。</dd>
-      <dt>理由</dt><dd>12px 的小字在 3.6:1 上读着累，低于 4.5:1 的参考线（themes.md › Contrast method）。WCAG 2.2 SC 1.4.3 对普通大小的字要求 4.5:1，大字（18pt 或 14pt 粗体）才放到 3:1；Apple HIG › Accessibility 也建议小字至少 4.5:1。12px 的 View case 算普通字。<code>#e8695a</code> 和 <code>#d8443f</code> 是同一个红，只是亮一些，并排看还是一个颜色。</dd>
-      <dt>影响</dt><dd>这只是 mockup 里的颜色，不改 themes.md。定了 A 的话，spec 那一步要加一个「红字」的变量（比如 <code>--accent-text</code>），纸主题等于 <code>--accent</code>，墨主题是 <code>#e8695a</code>；已建的 View more 也要一起换，不然两边红字不一样（Q2）。</dd>
-      <dt>B</dt><dd>继续用 <code>--accent</code>（3.6:1），和现在的 View more 一致，不加变量。</dd>
+    <div class="round"><h3><span>Q3</span>墨主题下的红字用 #e8695a</h3><dl>
+      <dt>决定</dt><dd>红字在墨主题里用 <span class="swatch" style="background:#e8695a"></span><code>#e8695a</code>：sheet 上 5.0:1，card 上 4.8:1。纸主题不变，还是 <code>#b3262a</code>（6.2:1）。红点、红线、印章还用 <code>--accent</code> <span class="swatch" style="background:#d8443f"></span><code>#d8443f</code>。</dd>
+      <dt>理由</dt><dd>12px 的小字在 3.6:1 上读着累，低于 themes.md 的 4.5:1 参考线。<code>#e8695a</code> 和 <code>#d8443f</code> 是同一个红，只是亮一些，并排看还是一个颜色。</dd>
+      <dt>影响</dt><dd>只是 mockup 里的颜色，不改 themes.md。spec 那一步要加一个「红字」的变量（如 <code>--accent-text</code>），纸主题等于 <code>--accent</code>，墨主题是 <code>#e8695a</code>；已建的 View more 也要一起换，不然两边红字不一样。</dd>
+      <dt>考虑过</dt><dd>继续用 <code>--accent</code>（3.6:1）：和现在的 View more 一致，不加变量，但小字偏暗。</dd>
+      <dt>来源</dt><dd>WCAG 2.2 SC 1.4.3（<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">w3.org</a>）：普通大小的字 4.5:1，大字 3:1；Apple HIG › Accessibility（<a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">developer.apple.com</a>）：17pt 及以下的字至少 4.5:1。</dd>
     </dl></div>
 
     <div class="round"><h3><span>Q4</span>三张 figure 用 theme 变量和 Geist 重画</h3><dl>
-      <dt>做法</dt><dd>画面内容和标注照搬 v1，只换画法和颜色。两个主题下都跟着变（切「纸 / 墨」看）。</dd>
+      <dt>做法</dt><dd>画面内容和标注照搬 v1，只换画法和颜色，两个主题都跟着变。</dd>
       <dt>颜色</dt><dd>
         <span class="swatch" style="background:#3d5a6c"></span><b>indigo = 方向</b>：Before → After 的大箭头、「leaves first」往上的箭头、Email 那条路径上的箭头、谁用 → Shell 的箭头。<br>
         <span class="swatch" style="background:#8a5a3c"></span><b>umber = 乱的那一边</b>：十几层嵌套的框、Email 之前缠在一起的线、两个「owner?」。<br>
-        其余都是 ink：线和框用 <code>--ink-soft</code>，安静的线和虚线框用 <code>--ink-faint</code>，平铺的色块用 <code>--wash</code>，实心块（已迁到 React 的 panel、Onboarding）用 <code>--ink-soft</code> 填、上面的字用 <code>--card</code>。Figure 里没有红：红只给能点的东西和印章。v1 里「owner?」是红的，这里换成 umber，因为它属于乱的一边。
+        其余都是 ink：线和框用 <code>--ink-soft</code>，安静的线和虚线框用 <code>--ink-faint</code>，平铺的色块用 <code>--wash</code>，实心块（已迁到 React 的 panel、Onboarding）用 <code>--ink-soft</code> 填、上面的字用 <code>--card</code>。<b>和 v1 不同</b>：「owner?」v1 是红的，这里换成 umber；figure 里没有红，红只给能点的东西和印章（owner 偏好「红只做强调」）。
       </dd>
-      <dt>字</dt><dd>标注用 Geist，BEFORE / AFTER、WHO IT SERVES、leaves first、Onboarding 那句说明用 Geist Mono（Type：量的、标的用 mono）。v1 的 Georgia 斜体小结（「10+ nested layers…」）换成 Geist 500，颜色 <code>--ink</code>，是图里最重的一句话。</dd>
+      <dt>字</dt><dd>标注用 Geist；BEFORE / AFTER、WHO IT SERVES、leaves first、Onboarding 那句说明用 Geist Mono（Type：标注的东西归 mono）。<b>和 v1 不同</b>：v1 的 Georgia 斜体小结换成 Geist 500、<code>--ink</code>，是图里最重的一句话；v1 的 Helvetica 换成 Geist。</dd>
       <dt>框</dt><dd>每张图放在和 product section card 一样的纸上：<code>--card</code> 底、hairline 边、3px 圆角（原则 5.1）。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q5</span>Figure 递增的高度，手机上怎么排</h3><dl>
-      <dt>推荐</dt><dd><b>A：桌面三张一样宽，占满内容宽度</b>（1280 宽的窗口约 741px，图里 11px 的字显示出来约 12.7px）。<b>手机上把 Before 和 After 上下叠</b>，中间是一个往下的 indigo 箭头；第三张没有 Before / After，重排成 320 宽：四个用户 2×2，Shell 里的五块排两行，服务方块排两行。</dd>
-      <dt>理由</dt><dd>v1 的 15vh / 21vh / 29vh 是按窗口高度算的，800 高的窗口里第一张只有 226px 宽，图里的字缩到约 4px，读不了：递增是拿可读性换「越来越复杂」的感觉。这个感觉 stage（App → Systems → Platform）和画面本身（嵌套 → 缠绕 → 平台）已经在说了（原则 1.1）。手机上 640 宽的图直接缩到约 326px，字只剩约 5.6px，所以手机必须重排，不能只缩。</dd>
-      <dt>代价</dt><dd>手机上前两张叠起来每张都很高（约 720px，差不多一屏），整个 section 在手机上约四屏长。</dd>
-      <dt>B</dt><dd>桌面保留递增，改成按宽度：70% / 85% / 100%（第一张的字约 8.9px）。手机上三张都全宽，同 A。</dd>
+    <div class="round"><h3><span>Q5</span>三张 figure 一样宽，手机上重排</h3><dl>
+      <dt>决定</dt><dd>桌面三张一样宽，占满内容宽度（1280 宽的窗口约 741px，图里 11px 的字显示约 12.7px）。手机上 Before 在上、After 在下，中间一个往下的 indigo 箭头；第三张没有 Before / After，重排成 320 宽：四类用户 2×2，Shell 里的五块排两行，服务方块排两行。<b>和 v1 不同</b>：v1 是 15vh / 21vh / 29vh 递增。</dd>
+      <dt>理由</dt><dd>v1 的高度按窗口高度算，800 高的窗口里第一张只有 226px 宽，图里的字缩到约 4px，读不了。「越来越复杂」已经由 stage（App → Systems → Platform）和画面（嵌套 → 缠绕 → 平台）在说（原则 1.1）。手机上 640 宽的图直接缩到约 326px，字只剩约 5.6px，所以手机要重排，不能只缩。</dd>
+      <dt>代价</dt><dd>手机上前两张每张约 720px 高，差不多一屏；整个 section 在手机上约四屏长。</dd>
+      <dt>考虑过</dt><dd>桌面按宽度递增 70% / 85% / 100%（第一张的字约 8.9px，偏小）；手机上只缩不重排（字读不了）。</dd>
+      <dt>来源</dt><dd>EU《Data visualisation guide › Responsiveness》（<a href="https://data.europa.eu/apps/data-visualisation-guide/responsiveness-scaling-visualisations">data.europa.eu</a>）：缩放适合竖长的图，文字和图形可以分开缩放；SitePoint《Make responsive SVG graphs》（<a href="https://www.sitepoint.com/make-responsive-svg-graphs-infographics/">sitepoint.com</a>）：图缩到约 500px 宽以下标签就读不了，要在断点换排法。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q6</span>串起三个 case 的链</h3><dl>
-      <dt>推荐</dt><dd><b>A 不要</b>。三个 case 之间只留空白。</dd>
-      <dt>理由</dt><dd>v1 的链是 case 之间一段 12px 高的竖线，在缩略图之间看得出是一条链；figure 全宽以后，三段 12px 的线夹在三张约 400px 高的图之间，看不出连着，拿掉不少什么（原则 1.1）。01 / 02 / 03 的编号已经说了先后。页面右边还有一条 rail，再画一条竖线容易和它抢。</dd>
-      <dt>B</dt><dd>保留：case 之间一段 hairline 竖线，在 stage 文字的左边对齐。</dd>
+    <div class="round"><h3><span>Q6</span>不要串起三个 case 的链</h3><dl>
+      <dt>决定</dt><dd>三个 case 之间只留空白。<b>和 v1 不同</b>：v1 case 之间有一段 12px 的竖 hairline。</dd>
+      <dt>理由</dt><dd>链在缩略图之间看得出来；figure 全宽以后，12px 的线夹在约 400px 高的图之间，看不出连着，拿掉不少什么（原则 1.1，owner 偏好「放着奇怪的东西就删」）。01 / 02 / 03 已经说了先后；页面右边还有一条 rail，再画一条竖线会和它抢。</dd>
+      <dt>考虑过</dt><dd>保留 v1 的短竖线。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q7</span>Section 的字体</h3><dl>
-      <dt>推荐</dt><dd><b>和 product section 一样</b>：标题 Geist 700（共用 SectionTitle），tagline Geist 15px <code>--ink-muted</code>，case 名 Geist 600 16px，stage 用 Geist Mono 11px 大写（v1 是 Helvetica 大写，按 Type 规则，stage 是标签，归 mono），View case 同 View more。</dd>
-      <dt>理由</dt><dd>骨架和 product section 都是 Geist / Geist Mono（page-skeleton spike Q7）；Source Serif 4 留给 About 的故事和以后的 case page 正文。</dd>
+    <div class="round"><h3><span>Q7</span>Section 的字体：同 product section</h3><dl>
+      <dt>决定</dt><dd>标题 Geist 700（共用 SectionTitle）；tagline Geist 15px <code>--ink-muted</code>；case 名 Geist 600 16px；stage 用 Geist Mono 11px 大写；View case 同 View more。<b>和 v1 不同</b>：v1 全是 Helvetica。</dd>
+      <dt>理由</dt><dd>骨架和 product section 都是 Geist / Geist Mono（page-skeleton spike Q7）。Stage 是序号和标签，按 Type 规则归 mono。</dd>
+      <dt>考虑过</dt><dd>Case 名用 Source Serif 4：design language 里写着「later sections 的 headings」，但已建的部分都没用，算候选不算规则；留给 case page（#14）的正文再看。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q8</span>对外可见的内部系统名</h3><dl>
+    <div class="round"><h3><span>Q8</span>对外可见的内部系统名 · 要 Mars 决定</h3><dl>
       <dt>现在</dt><dd>Mockup 照 v1 写 <b>Jarvis</b>、<b>Email</b>、<b>Chase Commerce Center</b>。</dd>
-      <dt>问题</dt><dd class="ask">PR #2 第 2 轮，Mars 在上线的旧静态页上选了「上线版写成抽象的」：对外写「Internal tool」「Merchant platform」，mockup 保持原来的写法直到内容那几轮（reviews/pr-002.md）。这个 section 上线时是写真名，还是写抽象的名字（比如 01 Internal tool、02 Email platform、03 Merchant platform）？Figure 里的标注（Download service、Partner service、Monolith 等）也要一起看。这个由 Mars 决定。</dd>
+      <dt>问题</dt><dd class="ask">PR #2 第 2 轮，Mars 在上线的旧静态页上选了「上线版写成抽象的」：对外写「Internal tool」「Merchant platform」，mockup 保持原来的写法直到内容那几轮（reviews/pr-002.md）。这个 section 上线时写真名还是抽象的名字？Figure 里的标注（Download service、Partner service、Monolith 等）也要一起看。</dd>
     </dl></div>
 
     <div class="round"><h3><span>其他</span>点进去之后</h3><dl>
-      <dt>做法</dt><dd>点 View case 弹已建的「Coming soon」banner（header 下面正中，约 1.3 秒后自己走），不用 v1 的「Case page comes later」toast。Case page 在 #14 设计。</dd>
+      <dt>决定</dt><dd>点 View case 弹已建的「Coming soon」banner（header 下面正中，约 1.3 秒后自己走）。<b>和 v1 不同</b>：v1 是「Case page comes later」toast。Case page 在 #14 设计。</dd>
     </dl></div>
   </div>
 </div>
@@ -257,25 +223,18 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     <ul>
       <li>指着 View case（桌面）：加下划线，没有过渡。手机上没有变化。</li>
       <li>点 View case：case page 还没做，header 下面正中弹「Coming soon」banner，淡入约 0.2 秒，约 1.3 秒后淡出；同一时间只有一条，再点会重新计时（和 product section 共用同一个 banner）。</li>
-      <li>点名字、stage、figure：没有反应（决策 Q1 选 A 时）。</li>
+      <li>点名字、stage、figure：没有反应（决策 Q1）。</li>
       <li>Section 里没有别的动效：figure 是静的，不随滚动出现。</li>
       <li>系统开了减少动效：banner 直接出现、直接消失。</li>
     </ul>
 
-    <h3>选项打开时（只在 review 时看）</h3>
-    <ul>
-      <li>Q1 选 B：整个 case 是一个链接，指着它任何地方（桌面）View case 加下划线，点哪里都弹 banner。</li>
-      <li>Q2 选 B：指着时 → 往右移 3px，0.2 秒 ease。</li>
-      <li>Q5 选 B：桌面上三张图宽 70% / 85% / 100%，靠左。</li>
-      <li>Q6 选 B：case 之间一段 hairline 竖线。</li>
-    </ul>
   </div>
 </div>
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
     <h2>Spec 大纲 · 第 1 轮</h2>
-    <p>定档后会写成 <code>design/specs/work-section.md</code>（Work section 有自己的内容，按 specs/README 单独一份），首页的 <code>home.md</code> 里 Work 那条指过去。按推荐的选项写；Mars 选了别的，这里跟着改。颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
+    <p>定档后会写成 <code>design/specs/work-section.md</code>（Work section 有自己的内容，按 specs/README 单独一份），首页的 <code>home.md</code> 里 Work 那条指过去。按这一版的决定写；Mars 推翻哪个决定，这里跟着改。颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
     <ul class="outline">
@@ -335,7 +294,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
     <h3>留给 spec 的问题</h3>
     <ul class="outline">
-      <li class="ask">墨主题的红字（Q3）选 A 的话：加一个红字变量，已建的 View more 也换成它，算在这次的 spec 里，还是单开一个 enhancement？</li>
+      <li class="ask">墨主题的红字（Q3）：加一个红字变量，已建的 View more 也换成它，算在这次的 spec 里，还是单开一个 enhancement？</li>
       <li class="ask">Figure 的文字（标注、小结）放在 content 文件里还是 SVG 组件里：放 content 文件，测试能读同一份字；放组件里，画和字在一起好改。</li>
     </ul>
   </div>
@@ -374,8 +333,6 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   --accent-text: #e8695a;
   color-scheme: dark;
 }
-/* Option Q3 · B: red text stays --accent in ink */
-html.red-accent { --accent-text: var(--accent); }
 
 *, *::before, *::after { box-sizing: border-box; }
 body {
@@ -419,27 +376,12 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
 .name { margin: 0; min-width: 0; font: 600 16px/1.3 "Geist", sans-serif; letter-spacing: -0.005em; color: var(--ink); }
 /* View case: the same as the built View more (src/components/site/product-section/CaseText.tsx) */
 .more { flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; white-space: nowrap; font: 400 12px/1.3 "Geist", sans-serif; letter-spacing: .02em; color: var(--accent-text); }
-.more .arr { display: inline-block; transition: transform .2s ease; }
 @media (hover: hover) {
   .more:hover { text-decoration: underline; text-underline-offset: 3px; }
-  html.nudge .more:hover .arr { transform: translateX(3px); }
-}
-/* Option Q1 · B: the whole case is the link */
-html.whole .case { cursor: pointer; }
-@media (hover: hover) {
-  html.whole .case:hover .more { text-decoration: underline; text-underline-offset: 3px; }
-  html.whole.nudge .case:hover .more .arr { transform: translateX(3px); }
 }
 .figbox { display: block; width: 100%; margin: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); overflow: hidden; }
 .figbox svg { display: block; width: 100%; height: auto; }
 .figbox .p { display: none; }
-/* Option Q5 · B: the figures grow, desktop only */
-html.grow .case:nth-child(1) .figbox { width: 70%; }
-html.grow .case:nth-child(2) .figbox { width: 85%; }
-/* Option Q6 · B: the chain */
-.chain { display: none; }
-html.chain-on .cases { gap: 0; }
-html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-left: 1px solid var(--edge); }
 
 /* The figures' pen: the theme's variables, Geist and Geist Mono */
 .fig text { font-family: "Geist", sans-serif; font-size: 11px; fill: var(--ink-soft); }
@@ -474,7 +416,6 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
   .work { padding: 96px 48px 64px 16px; }
   .ref-above { padding: 72px 48px 24px 16px; }
   .rail { right: 8px; height: min(36vh, 280px); }
-  html.grow .case .figbox { width: 100% !important; }
 }
 @media (max-width: 559px) {
   .nav-inner { height: 50px; padding: 0 16px; }
@@ -484,7 +425,6 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
   .seal { width: 28px; height: 28px; font-size: 15px; }
   .work { padding-top: 82px; }
   .cases { gap: 36px; }
-  html.chain-on .chain { height: 36px; }
   .figbox .d { display: none; }
   .figbox .p { display: block; }
   .banner { top: 66px; }
@@ -513,19 +453,17 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
     <div class="cases">
       <article class="case" data-fig="legacy">
         <p class="stage">01 · App</p>
-        <div class="case-line"><h3 class="name">Jarvis</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="case-line"><h3 class="name">Jarvis</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
         <figure class="figbox"></figure>
       </article>
-      <div class="chain" aria-hidden="true"></div>
       <article class="case" data-fig="tangle">
         <p class="stage">02 · Systems</p>
-        <div class="case-line"><h3 class="name">Email</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="case-line"><h3 class="name">Email</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
         <figure class="figbox"></figure>
       </article>
-      <div class="chain" aria-hidden="true"></div>
       <article class="case" data-fig="platform">
         <p class="stage">03 · Platform</p>
-        <div class="case-line"><h3 class="name">Chase Commerce Center</h3><button type="button" class="more">View case <span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="case-line"><h3 class="name">Chase Commerce Center</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
         <figure class="figbox"></figure>
       </article>
     </div>
@@ -650,12 +588,7 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
   /* ---- View case: the Coming soon banner, one at a time, its time restarting on each press ---- */
   var banner = document.getElementById('banner'), timer;
   function showBanner() { banner.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { banner.classList.remove('on'); }, 1300); }
-  document.querySelectorAll('.case').forEach(function (kase) {
-    kase.addEventListener('click', function (event) {
-      var whole = document.documentElement.classList.contains('whole');
-      if (whole || event.target.closest('.more')) showBanner();
-    });
-  });
+  document.querySelectorAll('.more').forEach(function (button) { button.addEventListener('click', showBanner); });
 })();
 </script>
 </template>
@@ -695,18 +628,13 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
   desktop.addEventListener('click', function () { setWidth(false); });
   phone.addEventListener('click', function () { setWidth(true); });
 
-  /* Theme and options: classes on the frame's <html>, applied again whenever the frame loads */
-  var state = {theme: null, entry: 'link', nudge: 'off', red: 'text', size: 'full', chain: 'off'};
+  /* Theme: data-theme on the frame's <html>, applied again whenever the frame loads */
+  var state = {theme: null};
   function apply() {
     var doc = frame.contentDocument;
     if (!doc || !doc.documentElement) return;
     var root = doc.documentElement;
     if (state.theme) root.setAttribute('data-theme', state.theme); else root.removeAttribute('data-theme');
-    root.classList.toggle('whole', state.entry === 'whole');
-    root.classList.toggle('nudge', state.nudge === 'on');
-    root.classList.toggle('red-accent', state.red === 'accent');
-    root.classList.toggle('grow', state.size === 'grow');
-    root.classList.toggle('chain-on', state.chain === 'on');
   }
   frame.addEventListener('load', apply);
   document.querySelectorAll('[data-theme-pick]').forEach(function (button) {
@@ -715,18 +643,6 @@ html.chain-on .chain { display: block; height: 44px; margin-left: 12px; border-l
       document.querySelectorAll('[data-theme-pick]').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
       apply();
     });
-  });
-  document.querySelectorAll('[data-opt]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      state[button.dataset.opt] = button.dataset.value;
-      document.querySelectorAll('[data-opt="' + button.dataset.opt + '"]').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
-      apply();
-    });
-  });
-  var toggle = document.getElementById('opts-toggle'), panel = document.getElementById('opts-panel');
-  toggle.addEventListener('click', function () {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', String(!panel.hidden));
   });
 })();
 </script>
