@@ -122,6 +122,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
         <li><span class="tag pick">选</span><b>录制数据（Q5）</b>：用真实数据录。代价是 board 和对话里的个人信息要在后期一项项去掉。</li>
         <li><span class="tag drop">放弃</span>demo 账号：画面干净，但不是真实使用。</li>
         <li><span class="tag">待定</span><b>第 5 段（Q4）</b>：做哪些操作、怎么录，owner 录的时候定。画面里第 5 段是占位。</li>
+        <li><span class="tag">选</span><b>文件夹（Q1）</b>：<code>video/</code>，独立的 npm 项目，站点的 build 和 CI 不碰它。</li>
+        <li><span class="tag">选</span><b>合成工具（Q2）</b>：Remotion，三个版本共用一条时间线，每个 beat 两端在同一帧落定。</li>
+        <li><span class="tag">放弃</span>剪辑软件：三个版本要各剪一次，改一处要改三份。</li>
+        <li><span class="tag">对齐</span>beat 1 的时间和 <code>video/src/timeline.ts</code> 统一：两端都是 0.9 秒点、1.3 秒落定，和 beat 2、4 一样；beat 2、4 手机的点按从 x.95 改成 x.9 秒。</li>
         <li><span class="tag">搬家</span>这一版从 claude.ai 的私有页面搬进仓库，按 <code>design/README.md</code> › Mockups 加了决策、注释、大纲三个 tab。</li>
       </ul>
     </div>
@@ -144,13 +148,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <div class="round">
       <h3>还没定</h3>
       <ul>
-        <li><b>Q1 文件夹名</b>：建议 <code>video/</code>。卡住搭项目。</li>
-        <li><b>Q2 合成工具</b>：建议 Remotion（三个版本共用一条时间线），另一个选项是剪辑软件。卡住搭项目。</li>
         <li><b>Q6 时长</b>：现在按总长约 46 秒占位（见注释）。录完按素材调。</li>
         <li><b>Q7 外框和背景</b>：设计页最下面并排画了 A、B，建议 A（像 MacBook，不带 logo），因为 owner 说要模拟真的电脑。</li>
         <li><b>Q8 说明文案</b>：owner 写，画面里是占位。</li>
         <li><b>Q9 嵌入</b>：建议三个 MP4，另一个选项是 Remotion Player。</li>
-        <li><b>Q10 在哪 render</b>：建议在 cloud session 里（要先下载 Remotion 的 headless Chrome），另一个选项是 owner 的 Mac。</li>
+        <li><b>Q10 在哪 render</b>：建议在 cloud session 里：容器里已经有 headless Chrome，传 <code>--browser-executable</code> 就能 render，不用下载（试过，一个版本两三分钟）；另一个选项是 owner 的 Mac。</li>
         <li><b>新问题</b>：desktop-only 版本放在哪个宽度？见大纲。</li>
       </ul>
     </div>
@@ -172,8 +174,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <h3>动效清单（都在视频里；页面本身只负责播放）</h3>
     <p>时间是 Q6 的占位，总长约 46 秒，然后从头循环。两台设备同时动，每个 beat 的落点时间一样。</p>
     <ul>
-      <li><b>Beat 1 · 0:00–0:03 打开 app</b>：电脑上光标移到 dock 的浏览器，0.9 秒点下，窗口打开，1.2 秒落到 board 的 empty state。手机 0.7 秒点 PWA 图标，app 放大打开，同样 1.2 秒落定。</li>
-      <li><b>Beat 2 · 0:03–0:06 切到 Claude</b>：电脑上光标移到 dock 的 Claude，3.9 秒点下，Claude 窗口出现。手机从底部上滑回主页（3.3–3.7 秒），3.95 秒点 Claude。两端都在 4.3 秒落到 Claude。</li>
+      <li><b>Beat 1 · 0:00–0:03 打开 app</b>：电脑上光标移到 dock 的浏览器，0.9 秒点下，窗口打开，1.3 秒落到 board 的 empty state。手机也是 0.9 秒点 PWA 图标，app 放大打开，同样 1.3 秒落定。</li>
+      <li><b>Beat 2 · 0:03–0:06 切到 Claude</b>：电脑上光标移到 dock 的 Claude，3.9 秒点下，Claude 窗口出现。手机从底部上滑回主页（3.3–3.7 秒），3.9 秒点 Claude。两端都在 4.3 秒落到 Claude。</li>
       <li><b>Beat 3 · 0:06–0:28 定 plan</b>：两端同一段对话同步出现。每条消息淡入、上移，约 0.3 秒；tool 调用一行一行出现；等待时间剪掉，不显示快进角标。同屏最多显示最近的几条，旧的往上推出去。</li>
       <li><b>Beat 4 · 0:28–0:31 回到 Workbench</b>：和 beat 2 对称。电脑点 dock 的浏览器，手机上滑回主页再点 PWA，两端都在 29.3 秒落到 board，新 plan 已经在上面（要靠 Mars Workbench 回到页面时重新 load board）。</li>
       <li><b>Beat 5 · 0:31–0:46 日常使用</b>：占位。0:34 和 0:39 两端各勾掉一张卡，卡片移到 Done，当天的环长一段。真实内容 owner 录的时候定（Q4）。</li>
@@ -522,7 +524,7 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
     { n: '5 日常使用', t: 31 }
   ];
   var TOTAL = 46;
-  var LAND = { open: 1.2, claude: 4.3, back: 29.3 };
+  var LAND = { open: 1.3, claude: 4.3, back: 29.3 };
   /* Desktop: which window shows, where the cursor is, when it clicks. */
   var DESK = [
     [0, 'win', 'none'], [0.2, 'cur', 'browser'], [0.9, 'click'], [LAND.open, 'win', 'empty'],
@@ -533,9 +535,9 @@ main { width: var(--col); margin: 0 auto; background: var(--paper); min-height: 
   ];
   /* Phone: which app shows, where the finger taps or swipes. */
   var PHONE = [
-    [0, 'app', 'home'], [0.7, 'tap', 'wb'], [LAND.open, 'app', 'empty'],
-    [3.3, 'swipe'], [3.7, 'app', 'home'], [3.95, 'tap', 'claude'], [LAND.claude, 'app', 'claude'],
-    [28.3, 'swipe'], [28.7, 'app', 'home'], [28.95, 'tap', 'wb'], [LAND.back, 'app', 'board'],
+    [0, 'app', 'home'], [0.9, 'tap', 'wb'], [LAND.open, 'app', 'empty'],
+    [3.3, 'swipe'], [3.7, 'app', 'home'], [3.9, 'tap', 'claude'], [LAND.claude, 'app', 'claude'],
+    [28.3, 'swipe'], [28.7, 'app', 'home'], [28.9, 'tap', 'wb'], [LAND.back, 'app', 'board'],
     [33.8, 'tap', 'card1'], [38.8, 'tap', 'card1']
   ];
   /* The chat: one transcript, shown on both devices at the same moments. */

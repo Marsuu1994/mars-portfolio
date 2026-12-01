@@ -39,7 +39,7 @@ Mockup：`design/mockup/mockup-workbench-demo.html`（五个 beat 的占位动�
 Remotion 是用 React 写视频的框架：每一帧是一个 React 组件按当前帧号（`useCurrentFrame()`）画出的画面，`<Sequence>` 排时间线，`remotion render` 用 headless Chrome 截帧、ffmpeg 编码成 MP4。
 
 - **好处**：和站点同一套 stack；三种宽度是三个 `<Composition>`，共用同一条时间线和同一套组件，时间天然一致；改文字、时长只改代码重新 render。
-- **坏处**：多一套依赖（只在 `video/` 里）；render 要 headless Chrome，第一次 render 会下载 Remotion 自己的 Chrome Headless Shell。
+- **坏处**：多一套依赖（只在 `video/` 里）；render 要 headless Chrome。机器上没有的话，第一次 render 会下载 Remotion 自己的 Chrome Headless Shell；cloud session 的容器里已经有一个，用 `--browser-executable` 指过去就不用下载。
 - **授权**：Remotion 的 license 页面写明个人和 3 人以内的团队免费，商用也可以，功能没有差别。
 
 ### B. 剪辑软件（DaVinci Resolve 之类）
@@ -76,7 +76,9 @@ Remotion 是用 React 写视频的框架：每一帧是一个 React 组件按当
   - `src/Root.tsx`：三个 `<Composition>`（wide 1920×1080、desktop-only 1920×1200、mobile-only 1080×1920）。
   - `src/timeline.ts`：beat 表（名字和帧数），所有组件从这里读起止帧。
   - `src/devices/`：电脑和手机外框。
-  - `src/scenes/`：每个 beat 的 desktop 和 mobile 画面；beat 3 先放模拟对话。
+  - `src/screens/`：两台设备各自的屏幕随时间显示什么，以及光标和手指。
+  - `src/board/`、`src/chat/`：Mars Workbench 的 board 和 Claude app 的占位；beat 3 先放模拟对话（`src/chat/transcript.ts`）。
+  - `src/fonts.ts`：站点的字体（Geist、Geist Mono）从 `node_modules` 里的文件加载，哪台机器 render 都一样。
   - `public/recordings/`：owner 的录屏。
   - scripts：`studio`（本地预览）、`render:wide` / `render:desktop` / `render:mobile`、`typecheck`。
 - **根目录**：`tsconfig.json` 的 `exclude`、`eslint.config.mjs` 的 `globalIgnores`、`knip.jsonc` 的 `ignore` 都加上 `video/**`，站点的 CI 不碰它；`video/` 用自己的 `typecheck`。
@@ -101,4 +103,4 @@ Remotion 是用 React 写视频的框架：每一帧是一个 React 组件按当
 7. 电脑画成 Mac 还是中性的外框？背景用什么图来模糊？
 8. 视频下面那行说明的文案（owner 写）。
 9. 嵌入用三个 MP4 还是 Remotion Player？
-10. render 在哪里跑：cloud session 里（要下载 Remotion 的 headless Chrome），还是 owner 的电脑上？
+10. render 在哪里跑：cloud session 里，还是 owner 的电脑上？cloud session 的容器里已经有 headless Chrome，PR #33 的脚手架用 `--browser-executable` 指过去试过：截帧和编码 MP4 都正常，一个版本（46 秒）两三分钟。
