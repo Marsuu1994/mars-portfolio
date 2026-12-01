@@ -117,6 +117,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
 
+    <div class="round"><h3><span>第 27 轮 · 12-01</span>Sheet 占窗口的 2/3（#38）</h3><dl>
+      <dt>改了</dt><dd>桌面上 sheet 宽 <code>max(560px, calc(100vw * 2 / 3))</code>，原来是 <code>clamp(560px, 50vw, 860px)</code>；两边的 desk 分剩下的 1/3，暂时不设上限。手机上还是铺满。跟网站的 sheet 一起改。</dd>
+      <dt>带来</dt><dd>卡跟着变宽：1280 宽的桌面上 peek 约 49px（原来约 35px）。</dd>
+    </dl></div>
+
     <div class="round"><h3><span>第 26 轮 · 12-01</span>定档</h3><dl>
       <dt>改了</dt><dd>大纲 Text 里 View more 不再写「指着时加下划线」，Actions 里已经有。</dd>
       <dt>定档</dt><dd>Mars 批准：整个设计照画的定了。文字、图、每个 section 的 case 还是占位。</dd>
@@ -241,7 +246,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–26 轮）见决策 tab。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–27 轮）见决策 tab。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -253,7 +258,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>排法：桌面和手机都是一排一张，按 Design、Engineering、Product、Future 的顺序。</li>
       <li>Seal 条：红点、section 名，右端一个灰色「1 / 3」。</li>
-      <li>画图区：右边露出下一张图的一条 peek，占画图区的 1/15（1280 宽的桌面上约 35px，390 宽的手机上约 24px），当前 case 的图占其余部分。整条 peek 是「下一张」按钮，chevron 在它正中。「上一张」在中间的 case 是图左边的 bare chevron；到最后一个 case，左边露出上一张，那条变成「上一张」按钮。</li>
+      <li>画图区：右边露出下一张图的一条 peek，占画图区的 1/15（1280 宽的桌面上约 49px，390 宽的手机上约 24px），当前 case 的图占其余部分。整条 peek 是「下一张」按钮，chevron 在它正中。「上一张」在中间的 case 是图左边的 bare chevron；到最后一个 case，左边露出上一张，那条变成「上一张」按钮。</li>
       <li>文字区：标题在左，View more 在右；描述最多两行，超出用省略号截掉。</li>
     </ul>
 
@@ -387,7 +392,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   --f-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --f-helv: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --nav-h: 56px; --col: clamp(560px, 50vw, 860px);
+  --nav-h: 56px; --col: max(560px, calc(100vw * 2 / 3));
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
