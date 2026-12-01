@@ -32,10 +32,11 @@
   }
 })();
 </script>
-<!-- Mars Workbench · section cards · round 17 · not decided yet.
+<!-- Mars Workbench · section cards · final version · decided 2026-12-01 (the owner, round 26).
      The four cards (Design, Engineering, Product, Future) as they sit in the Mars Workbench section of the home page;
      their detail pages are out of scope. Ported from the claude.ai artifacts the owner reviewed in rounds 1–13
-     (component and section page, Nov 29–30); round 17 puts one card a row on desktop too. Issue #10. -->
+     (component and section page, Nov 29–30), then reviewed in this repository through round 26 (reviews/pr-032.md).
+     Copy, drawings and which cases each section holds stay placeholders, for the owner to fill in later. Issue #10. -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width),
      决策 logs each round's choice and trade-off, 注释 lists what the design adds and every motion, 大纲 is the spec outline.
      The page itself is the <template> below. -->
@@ -115,6 +116,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   <div class="doc-inner">
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
+
+    <div class="round"><h3><span>第 26 轮 · 12-01</span>定档</h3><dl>
+      <dt>改了</dt><dd>大纲 Text 里 View more 不再写「指着时加下划线」，Actions 里已经有。</dd>
+      <dt>定档</dt><dd>Mars 批准：整个设计照画的定了。文字、图、每个 section 的 case 还是占位。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>第 25 轮 · 12-01</span>大纲 review：入口只剩 View more</h3><dl>
       <dt>选了</dt><dd>只有 View more 进 detail page；点图、标题、描述都没有反应。Detail page 还没做，点 View more 弹一条「Coming soon」banner。Carousel 一个一个换，不跳。</dd>
@@ -231,11 +237,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Workbench section cards · 第 17 轮 · 未定档</h2>
+    <h2>Workbench section cards · 2026-12-01 定档</h2>
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–25 轮）见决策 tab。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–26 轮）见决策 tab。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -265,17 +271,17 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>同一时间只动一张卡；四张卡各自独立。</li>
     </ul>
 
-    <h3>还开放</h3>
+    <h3>定档时留着的占位</h3>
     <ul>
-      <li>设计上没有待定的问题了，等 Mars 确认定档。</li>
-      <li>文字、每张图画什么、每个 section 放哪几个 case：现在都是占位（每个 section 三个），Mars 之后一个个定，不卡定档。</li>
+      <li>文字、每张图画什么、每个 section 放哪几个 case：现在都是占位（每个 section 三个），Mars 之后一个个定。</li>
+      <li>Demo（#21）和 section 的字体（#10）不在这个设计里。</li>
     </ul>
   </div>
 </div>
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 17 轮</h2>
+    <h2>Spec 大纲 · 2026-12-01 定档</h2>
     <p>这一段会写进首页的 spec（<code>design/specs/home.md</code>）里 Mars Workbench section 的部分。只写看得到的行为；颜色、字体、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
@@ -327,7 +333,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul class="outline">
       <li>显示当前 case 的一段：标题在左，View more → 在右，下面是描述。</li>
       <li>描述不定长，最多两行，超出用省略号截掉。</li>
-      <li>View more：红色小字，后面跟一个「→」，在标题同一行的最右边；桌面上指着时加下划线。和 Work section（#12）的 read-more 链接同一个样子。</li>
+      <li>View more：红色小字，后面跟一个「→」，在标题同一行的最右边。和 Work section（#12）的 read-more 链接同一个样子。</li>
     </ul>
 
     <h3>Actions</h3>
