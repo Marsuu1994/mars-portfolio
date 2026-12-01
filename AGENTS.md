@@ -33,7 +33,7 @@ reviews/                           # The owner's code reviews, one file per PR �
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
-├── specs/                         # One spec per page, spec v2
+├── specs/                         # One spec per page, or per section with content of its own; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
 └── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
@@ -45,7 +45,7 @@ design/                            # Design docs — index in design/README.md
 
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
-- `design/specs/<page>.md`: what the page shows and does
+- `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
 - `design/design-language/README.md`: colour, type, visual rules, and the Principles
 - the task's GitHub issue: what is decided and what is still open (Workflow › Issues)
 

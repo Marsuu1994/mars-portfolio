@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities. The examples below (the board, its server) are the product's; the rules hold the same here.
 
-One spec per page. A spec says what the page shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
+One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
 This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule); how a test holds an item is `test/README.md`'s.
 
@@ -10,7 +10,7 @@ This file is the one home of the rules for writing a spec. The `write-spec` skil
 
 Sections, in order:
 
-- **Context** — the page's structure, as a list with one sentence per area: `Header: …`, `Rail: …`, `Body - sections:` with a sub-list for its parts. A part not built yet links its issue, and a built one its doc. Context gives each term the spec uses its meaning, and states no behaviour: behaviour lives in the items.
+- **Context** — the page's structure, as a list with one sentence per area: `Header: …`, `Rail: …`, `Body - sections:` with a sub-list for its parts. A part not built yet links its issue, a built one its doc, and a section with a spec of its own that spec. Context gives each term the spec uses its meaning, and states no behaviour: behaviour lives in the items.
 - **States** — the page's states, and what the screen shows in each.
 - **One section per area of the screen**, named as Context names it — what it shows: its parts and what each one marks. Every number says what it counts, every list its order.
 - **Actions** — a table: `ID · Action · Where & how · Result`. Where & how is a verb and a place: "click a section link in the header".
