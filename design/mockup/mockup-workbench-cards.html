@@ -59,8 +59,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
 }
-.tabs, .widths { display: flex; gap: 2px; }
-.widths { padding-left: 10px; border-left: 1px solid var(--hair); }
+.tabs, .widths, .peeks { display: flex; gap: 2px; }
+.widths, .peeks { padding-left: 10px; border-left: 1px solid var(--hair); }
 .review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
 .review-bar button[aria-selected="true"], .review-bar button[aria-pressed="true"] { color: var(--panel); background: var(--ink); }
 .review-bar button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
@@ -85,7 +85,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 .round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
 .round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
 .round dd { margin: 0; }
-.widths[hidden] { display: none; }
+.widths[hidden], .peeks[hidden] { display: none; }
 @media (max-width: 700px) {
   .widths { display: none; }
   #pane-design.phone iframe { width: 100%; border: 0; }
@@ -107,6 +107,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <button type="button" id="width-desktop" aria-pressed="true">桌面</button>
     <button type="button" id="width-phone" aria-pressed="false">手机 390</button>
   </div>
+  <div class="peeks" aria-label="Peek">
+    <button type="button" id="peek-10" aria-pressed="true"><span class="en">Peek </span>1/10</button>
+    <button type="button" id="peek-20" aria-pressed="false">1/20</button>
+  </div>
 </div>
 
 <div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design"><iframe id="site-frame" title="Mars Workbench section cards"></iframe></div>
@@ -115,6 +119,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   <div class="doc-inner">
     <h2>每一轮的决策 · 最新在上</h2>
     <p>每轮写 Mars 选了什么、去掉了什么、Mars 给过的理由。去掉的方案不留在设计里，只记在这里。第 1–13 轮是在 claude.ai artifact 上做的，之后搬进仓库；第 14–16 轮只是搬家和交接，没有设计决策。</p>
+
+    <div class="round"><h3><span>第 21 轮 · 12-01</span>Peek 就是下一张的按钮</h3><dl>
+      <dt>选了</dt><dd>Peek 变窄，整条都是「下一张」的按钮：chevron 在 peek 里垂直、水平居中；指着 peek（桌面）整条变深一点。最后一个 case 时，左边露出的上一张也照样是按钮。中间的 case 的「上一张」还是原来那个 bare chevron，压在图的左边。</dd>
+      <dt>两个宽度</dt><dd class="ask">Peek 占画图区的 1/10 或 1/20，底栏的 Peek 开关切换，Mars 选。推荐 1/10：按 Apple HIG，手指能点准的宽度至少 44pt；1/10 在 390 宽的手机上约 36px，1/20 只有约 18px（桌面上是约 53px 和 26px）。</dd>
+      <dt>改了</dt><dd>第 13 轮的 9% 不用了。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>第 20 轮 · 12-01</span>Section 里的其他部分</h3><dl>
       <dt>去掉</dt><dd>Demo 下面的四个阶段（evolution：Chat app、In-app agent、MCP assistant、Next）。</dd>
@@ -213,7 +223,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19、20 轮）见决策 tab。</li>
+      <li>第 1–13 轮在 claude.ai artifact 上定下的卡片，搬进仓库后的改动（第 17、19–21 轮）见决策 tab。</li>
+      <li>底栏的 Peek 开关只在 mockup 里，用来比 peek 占 1/10 还是 1/20；切换时每张卡回到第一个 case。</li>
       <li>画的是 Mars Workbench section 在首页里的样子：标题、tagline、demo 位置、四张卡。只设计卡片；detail page 不做。</li>
       <li>Demo 位置只放了一个占位框：demo 在它自己的 spike（#21）里设计，不在这次范围里。</li>
       <li>所有文字都是占位（红色虚线下划线），由 Mars 写。图是占位草图：每张卡的第一个 case 用 Work 风格的线稿，第二、三个 case 是中性的形状，只为了看得出切换。</li>
@@ -225,13 +236,14 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>排法：桌面和手机都是一排一张，按 Design、Engineering、Product、Future 的顺序。</li>
       <li>Seal 条：红点、section 名，右端一个灰色「1 / 3」。</li>
-      <li>画图区：当前 case 的图占 91%，右边露出下一张的 9%（1280 宽的桌面上约 47px，390 宽的手机上约 32px）。左右各一个 bare chevron 箭头，看得见的 chevron 落在 peek 里，不压当前的图。</li>
+      <li>画图区：右边露出下一张图的一条 peek，占画图区的 1/10（1280 宽的桌面上约 53px，390 宽的手机上约 36px）或 1/20（约 26px、18px），当前 case 的图占其余部分。整条 peek 是「下一张」按钮，chevron 在它正中。「上一张」在中间的 case 是图左边的 bare chevron；到最后一个 case，左边露出上一张，那条变成「上一张」按钮。</li>
       <li>文字区：标题在左，View more 在右；描述最多两行，超出用省略号截掉。</li>
     </ul>
 
     <h3>动效和交互清单</h3>
     <ul>
-      <li>点箭头：画图区平滑滚到上一张或下一张（浏览器默认的平滑滚动），一次一张。</li>
+      <li>点 peek 或箭头：画图区平滑滚到上一张或下一张（浏览器默认的平滑滚动），一次一张。</li>
+      <li>指着 peek（桌面）：整条变深一点，约 0.2 秒渐变。手机上没有。</li>
       <li>手指或触控板横滑：按 case 吸附，一次停在一张上。</li>
       <li>换 case 时：下面的文字淡出淡入，约 0.25 秒；「1 / 3」的数字跟着变。卡片高度不变（按最长那段字的高度）。</li>
       <li>到第一张时左箭头淡出，到最后一张时右箭头淡出，约 0.2 秒，淡出后点不到。</li>
@@ -245,7 +257,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>还开放</h3>
     <ul>
       <li class="ask">大纲写了「不循环」：第一个往前、最后一个往后都没有反应。保留吗？</li>
-      <li class="ask">大纲里 peek 只写「一窄条」，9% 留在 mockup。要把 9% 写进 spec 吗？</li>
+      <li class="ask">Peek 占 1/10 还是 1/20（底栏开关切换）？推荐 1/10，手机上能点准。</li>
+      <li class="ask">中间的 case，「上一张」还是图左边的小 chevron，和右边整条 peek 的按钮不一样。这样可以吗？</li>
     </ul>
   </div>
 </div>
@@ -262,15 +275,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>Case：一个 section 下的一件事，有一张图、一个标题、一段描述。</li>
       <li>Carousel：每张 card 一次显示一个 case，可以换到同一 section 的其他 case。</li>
       <li>Seal：card 顶上的一条，写 section 名和当前位置。</li>
-      <li>Peek：画图区边上露出的旁边那张图的一窄条。</li>
+      <li>Peek：画图区边上露出的旁边那张图的一窄条，也是去那张图的按钮。</li>
       <li>Detail page：每个 case 将来的详情页，不在这次范围里。</li>
     </ul>
 
     <h3>States</h3>
     <ul class="outline">
-      <li>第一个 case：只有右箭头，右边露出下一张图。打开页面时每张卡都在这里。</li>
-      <li>中间的 case：左右两个箭头，右边露出下一张图。</li>
-      <li>最后一个 case：只有左箭头，左边露出上一张图。</li>
+      <li>第一个 case：右边露出下一张图，没有左箭头。打开页面时每张卡都在这里。</li>
+      <li>中间的 case：右边露出下一张图，左边有一个箭头。</li>
+      <li>最后一个 case：左边露出上一张图，右边什么都没有。</li>
       <li>只有一个 case：不单独设计（left open on purpose）。</li>
     </ul>
 
@@ -282,7 +295,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>Card</h3>
     <ul class="outline">
       <li>从上到下三块：seal、画图区、文字区。</li>
-      <li>卡片本身没有 hover、press 的样子；唯一会变的是 View more 的下划线（见 Actions）。</li>
+      <li>卡片本身没有 hover、press 的样子；会变的只有 peek 和 View more（见 Actions）。</li>
       <li>换 case 时卡片高度不变：按这张卡最长那段描述的高度。</li>
     </ul>
 
@@ -297,7 +310,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>画图区一次显示一个 case 的整张图，旁边露出一张图的一窄条（哪边露出见 States）。</li>
       <li>每张卡最多 3 个 case。</li>
       <li>图是概念插画，不是截图。</li>
-      <li>左右各一个箭头，在画图区高度的中间，只有 chevron，没有底座（哪个箭头出现见 States）。</li>
+      <li>Peek 里有一个 chevron，在 peek 正中，指向它那边。</li>
+      <li>中间的 case，左边有一个箭头，在画图区高度的中间，压在图的左边，只有 chevron，没有底座。</li>
     </ul>
 
     <h3>Text</h3>
@@ -309,10 +323,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>Actions</h3>
     <ul class="outline">
-      <li>点箭头：换到上一个或下一个 case。</li>
+      <li>点 peek：换到它露出的那个 case。</li>
+      <li>点左边的箭头：换到上一个 case。</li>
       <li>横滑画图区（手指或触控板）：换 case。</li>
       <li>焦点在画图区时按左右方向键：换到上一个或下一个 case。</li>
       <li>点当前 case 的图、标题、描述或 View more：进这个 case 的 detail page（detail page 以后做）。</li>
+      <li>指着 peek（桌面）：整条变深一点。</li>
       <li>指着 View more（桌面）：加下划线。</li>
     </ul>
 
@@ -326,14 +342,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>Motion</h3>
     <ul class="outline">
       <li>换 case：画图区平滑滚到那张图；文字淡出淡入，约 0.25 秒。</li>
-      <li>到第一个或最后一个 case 时，用不上的箭头淡出，约 0.2 秒。</li>
+      <li>到第一个 case 时左边的箭头、到最后一个 case 时右边的 chevron 淡出，约 0.2 秒。</li>
+      <li>指着 peek 时变深，约 0.2 秒渐变。</li>
       <li>动完以后，卡片和静止时一样，高度不变。</li>
       <li>系统开了减少动效：不平滑滚动，不淡入淡出，直接换。</li>
     </ul>
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>桌面：滚到 Mars Workbench，在 Design 卡点两次右箭头到第 3 个 case，点左箭头回到第 2 个；在 Engineering 卡焦点放到画图区，按一次右方向键；点 View more。</li>
+      <li>桌面：滚到 Mars Workbench，在 Design 卡点两次 peek 到第 3 个 case，点左边的 peek 回到第 2 个；在 Engineering 卡焦点放到画图区，按一次右方向键；点 View more。</li>
       <li>手机：一样，按方向键那一步换成横滑。</li>
     </ul>
   </div>
@@ -349,7 +366,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 :root {
   --desk: #ece8df; --sheet: #fbfaf6; --card: #fdfcf9; --ink: #1b1a18; --ink2: #3d3b37; --muted: #77726a;
   --ink4: #a9a49b; --ink5: #e3dfd6; --hair: rgba(27,26,24,.12); --line: rgba(27,26,24,.2);
-  --nav-bg: rgba(236,232,223,.74); --red: #b3262a;
+  --nav-bg: rgba(236,232,223,.74); --red: #b3262a; --peek-hover: rgba(27,26,24,.07);
   --f-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --f-helv: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -360,7 +377,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   :root {
     --desk: #1a1917; --sheet: #232220; --card: #262523; --ink: #ebe9e4; --ink2: #cfccc5; --muted: #9b968e;
     --ink4: #5f5c57; --ink5: #33312e; --hair: rgba(235,233,228,.12); --line: rgba(235,233,228,.22);
-    --nav-bg: rgba(26,25,23,.74); --red: #d8443f; color-scheme: dark;
+    --nav-bg: rgba(26,25,23,.74); --red: #d8443f; --peek-hover: rgba(235,233,228,.09); color-scheme: dark;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -391,22 +408,33 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 .wbc-seal { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--hair); color: var(--ink2); font: 500 11px/1 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; }
 .wbc-seal::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
 .wbx-tick { margin-left: auto; font: 400 11px/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-transform: none; }
-/* drawing area: each case's drawing takes 91%, so 9% of the next one peeks at the right edge */
+/* drawing area: each case's drawing takes all but the peek, so a strip of the next one shows at the right edge.
+   The peek is 1/10 of the drawing area, or 1/20 with the review bar's Peek switch (the owner is choosing). */
+:root { --peek: 10%; }
+:root[data-peek="20"] { --peek: 5%; }
 .wbx-media { position: relative; min-width: 0; border-bottom: 1px solid var(--hair); overflow: hidden; }
 .wbx-vp { position: relative; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 .wbx-vp::-webkit-scrollbar { display: none; }
-.wbx-pane { flex: 0 0 91%; scroll-snap-align: start; display: block; aspect-ratio: 4 / 3; min-width: 0; color: inherit; border-right: 1px solid var(--hair); -webkit-tap-highlight-color: transparent; }
+.wbx-pane { flex: 0 0 calc(100% - var(--peek)); scroll-snap-align: start; display: block; aspect-ratio: 4 / 3; min-width: 0; color: inherit; border-right: 1px solid var(--hair); -webkit-tap-highlight-color: transparent; }
 .wbx-pane:last-child { border-right: 0; }
 .wbx-pane svg { display: block; width: 100%; height: 100%; }
 .wbx-pane:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
-/* bare chevron arrows at mid-height: no container, drawn 28px, an invisible ::before keeps the press area 44px.
+/* Next: the whole peek is the button, full height, the chevron centred in it; pointing at it tints the strip.
+   Previous: a bare chevron at mid-height over the drawing's left edge (drawn 28px, an invisible ::before keeps the
+   press area 44px); at the last case the previous drawing peeks on the left, and that strip becomes the button like Next.
    The unused one fades out at the first and last case. */
-.wbx-btn { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink2); cursor: pointer; transition: opacity .2s ease; -webkit-tap-highlight-color: transparent; }
-.wbx-btn::before { content: ""; position: absolute; inset: -8px; }
+.wbx-btn { position: absolute; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink2); cursor: pointer; transition: opacity .2s ease, background-color .2s ease; -webkit-tap-highlight-color: transparent; }
 .wbx-btn svg { width: 14px; height: 19.6px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.wbx-btn:focus-visible { outline: 2px solid var(--ink2); outline-offset: 2px; }
-.wbx-next { right: 8px; }
-.wbx-prev { left: 8px; }
+.wbx-btn:focus-visible { outline: 2px solid var(--ink2); outline-offset: -2px; }
+.wbx-next, .wbx[data-last] .wbx-prev { top: 0; bottom: 0; width: var(--peek); height: auto; transform: none; border-radius: 0; }
+.wbx-next { right: 0; }
+.wbx-prev { left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; }
+.wbx-prev::before { content: ""; position: absolute; inset: -8px; }
+.wbx[data-last] .wbx-prev { left: 0; }
+.wbx[data-last] .wbx-prev::before { content: none; }
+@media (hover: hover) {
+  .wbx-next:hover, .wbx[data-last] .wbx-prev:hover { background: var(--peek-hover); }
+}
 .wbx[data-first] .wbx-prev, .wbx[data-last] .wbx-next { opacity: 0; pointer-events: none; }
 /* text: one body per case, stacked in one cell so the card's height never jumps */
 .wbx-texts { display: grid; min-width: 0; }
@@ -632,6 +660,12 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
     var carousel = media.closest('.wbx');
     goTo(carousel, Number(carousel.dataset.i) + (event.key === 'ArrowRight' ? 1 : -1));
   });
+  window.addEventListener('peekchange', function () {
+    document.querySelectorAll('.wbx').forEach(function (carousel) {
+      carousel.querySelector('.wbx-vp').scrollLeft = 0;
+      setCurrent(carousel, 0);
+    });
+  });
   document.addEventListener('touchstart', function () {}, { passive: true });
 })();
 </script>
@@ -648,7 +682,7 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
   document.getElementById('site-frame').srcdoc = page;
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var widths = document.querySelector('.widths');
+  var widths = document.querySelector('.widths'), peeks = document.querySelector('.peeks');
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (other) {
@@ -656,7 +690,7 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
         other.setAttribute('aria-selected', String(on));
         document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
       });
-      widths.hidden = tab.id !== 'tab-design';
+      widths.hidden = peeks.hidden = tab.id !== 'tab-design';
     });
   });
 
@@ -669,6 +703,27 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
   }
   desktop.addEventListener('click', function () { setWidth(false); });
   phone.addEventListener('click', function () { setWidth(true); });
+
+  /* Peek switch: the page reads --peek from data-peek on its root. The frame is srcdoc, so it shares this origin. */
+  var frame = document.getElementById('site-frame');
+  var peekTen = document.getElementById('peek-10'), peekTwenty = document.getElementById('peek-20');
+  var peekParts = '10';
+  function applyPeek() {
+    var root = frame.contentDocument && frame.contentDocument.documentElement;
+    if (!root) return;
+    root.dataset.peek = peekParts;
+    /* the strip moved: put every carousel back on its first case */
+    frame.contentWindow.dispatchEvent(new Event('peekchange'));
+  }
+  function setPeek(parts) {
+    peekParts = parts;
+    peekTen.setAttribute('aria-pressed', String(parts === '10'));
+    peekTwenty.setAttribute('aria-pressed', String(parts === '20'));
+    applyPeek();
+  }
+  frame.addEventListener('load', applyPeek);
+  peekTen.addEventListener('click', function () { setPeek('10'); });
+  peekTwenty.addEventListener('click', function () { setPeek('20'); });
 })();
 </script>
 </body>
