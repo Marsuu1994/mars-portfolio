@@ -56,12 +56,14 @@
 
 ## Body - sections
 
-- *(removing)* **SEC-1** Five sections, in this order, each showing only its title: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Replaced by SEC-5.
-- *(pending)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title.
+- **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title.
 - **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
+- **SEC-6** Where a section's content sits in it:
+  - desktop: across the sheet, with the same margin on its left and its right;
+  - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
 - **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header.
 
 ## Theme

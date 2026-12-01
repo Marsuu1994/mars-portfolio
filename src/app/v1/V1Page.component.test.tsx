@@ -1,8 +1,12 @@
 // Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {commands, userEvent} from 'vitest/browser';
+import {commands, page, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
-import {SECTIONS} from '@/content/sections';
+import {
+  DEMO_PLACEHOLDER_LABEL,
+  PRODUCT_TAGLINE,
+} from '@/content/productSection';
+import {type Section, SECTIONS} from '@/content/sections';
 import {
   brand,
   clickAndTrackScroll,
@@ -49,6 +53,9 @@ const DOT_NAMES = [
   '04 Work',
   '05 Contact',
 ];
+
+/** A section card of the product section */
+const SECTION_CARD_SELECTOR = '[aria-roledescription="carousel"]';
 
 const scrollsSmoothly = (samples: number[], target: number) =>
   samples.some(
@@ -180,8 +187,15 @@ describe('home page', () => {
       await expectCurrent(0);
       await scrollToInstantly(maxScroll() / 2);
       await expect.poll(fillShare).toBeCloseTo(0.5, 1);
-      // Halfway down five equal sections, Projects has reached the upper half (R1)
-      await expectCurrent(2);
+      // Halfway down, the current section is the last one to have reached the upper half (R1)
+      const reachedUpperHalf = SECTIONS.filter(
+        section =>
+          sectionOf(section).getBoundingClientRect().top <=
+          window.innerHeight * CURRENT_SECTION_LINE,
+      );
+      expect(reachedUpperHalf.length).toBeGreaterThan(1);
+      expect(reachedUpperHalf.length).toBeLessThan(SECTIONS.length);
+      await expectCurrent(reachedUpperHalf.length - 1);
       await scrollToInstantly(maxScroll());
       await expect.poll(fillShare).toBeCloseTo(1, 2);
       await expectCurrent(LAST_INDEX);
@@ -252,7 +266,7 @@ describe('home page', () => {
 
     it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
       const before = dotPosition(railDot(WORK).element());
-      sectionOf(PROJECTS).style.minHeight = '250vh';
+      sectionOf(PROJECTS).style.minHeight = '600vh';
       await expect
         .poll(() => dotPosition(railDot(WORK).element()))
         .toBeGreaterThan(before + 0.05);
@@ -266,27 +280,42 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-1 five sections, in order, each showing only its title', () => {
+    it('SEC-5 five sections, in order: Mars Workbench shows its title and its content, and the other four only their title', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
-      expect(sections.map(section => section.textContent)).toEqual([
-        'About',
-        'Mars Workbench',
-        'Projects',
-        'Work',
-        'Contact',
-      ]);
+      expect(
+        sections.map(section => section.querySelector('h2')?.textContent),
+      ).toEqual(['About', 'Mars Workbench', 'Projects', 'Work', 'Contact']);
       for (const section of SECTIONS) {
         expect(sectionTitle(section).element().closest('section')).toBe(
           sectionOf(section),
         );
       }
+      const [about, workbench, projects, work, contact] = sections;
+      expect(
+        [about, projects, work, contact].map(section => section.textContent),
+      ).toEqual(['About', 'Projects', 'Work', 'Contact']);
+      // The product section's content: its tagline, and more below it
+      expect(workbench.textContent).toContain(PRODUCT_TAGLINE);
+      expect(workbench.querySelector('h2')?.nextElementSibling).not.toBeNull();
     });
 
     it('SEC-2 each section is as tall as its content; with no content yet, one window tall', async () => {
-      for (const section of SECTIONS) {
+      for (const section of [ABOUT, PROJECTS, WORK, CONTACT]) {
         const {height} = sectionOf(section).getBoundingClientRect();
         expect(Math.abs(height - window.innerHeight)).toBeLessThanOrEqual(1);
       }
+      // Mars Workbench has content, and is as tall as it
+      const workbench = sectionOf(WORKBENCH);
+      const lastCard = Array.from(
+        workbench.querySelectorAll(SECTION_CARD_SELECTOR),
+      ).at(-1)!;
+      expect(workbench.getBoundingClientRect().height).toBeGreaterThan(
+        window.innerHeight,
+      );
+      expect(
+        workbench.getBoundingClientRect().bottom -
+          lastCard.getBoundingClientRect().bottom,
+      ).toBeLessThan(100);
       // Content taller than the window makes its section taller
       const content = document.createElement('div');
       content.style.height = '1600px';
@@ -315,6 +344,47 @@ describe('home page', () => {
       } else {
         const {desk, sheet} = paperLightness();
         expect(sheet).toBeGreaterThan(desk);
+      }
+    });
+
+    it("SEC-6 desktop: a section's content sits across the sheet, with the same margin on each side; phone: to the left of the rail", () => {
+      const railLeft = rail().element().getBoundingClientRect().left;
+      /** Asserts where a part of a section's content sits in its section. */
+      const expectInPlace = (
+        part: Element,
+        section: Section,
+        spans: boolean,
+      ) => {
+        const {left: sectionLeft, right: sectionRight} =
+          sectionOf(section).getBoundingClientRect();
+        const {left, right} = part.getBoundingClientRect();
+        expect(left).toBeGreaterThan(sectionLeft);
+        if (isPhone()) {
+          expect(right).toBeLessThanOrEqual(railLeft);
+        } else if (spans) {
+          expect(sectionRight - right).toBeCloseTo(left - sectionLeft, 1);
+        } else {
+          expect(right).toBeLessThan(sectionRight);
+        }
+      };
+      for (const section of SECTIONS) {
+        // A block under the title is as wide as its section lets content be
+        const block = document.createElement('div');
+        sectionTitle(section).element().after(block);
+        expectInPlace(block, section, true);
+        block.remove();
+      }
+      // What the product section holds: its frame and its cards span it,
+      // and every button on a card, its peek too, keeps inside
+      const workbench = sectionOf(WORKBENCH);
+      const frame = page.getByText(DEMO_PLACEHOLDER_LABEL, {exact: true});
+      const cards = workbench.querySelectorAll(SECTION_CARD_SELECTOR);
+      expect(cards).toHaveLength(4);
+      for (const part of [frame.element(), ...cards]) {
+        expectInPlace(part, WORKBENCH, true);
+      }
+      for (const button of workbench.querySelectorAll('button')) {
+        expectInPlace(button, WORKBENCH, false);
       }
     });
 

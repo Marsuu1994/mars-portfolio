@@ -8,15 +8,22 @@
  */
 :root,
 [data-theme='paper'] {
-  /* the two papers: the desk at the sides, the sheet in the middle */
+  /* the papers: the desk at the sides, the sheet in the middle, a card on the sheet */
   --desk: #ece8df;
   --sheet: #fbfaf6;
+  --card: #fdfcf9;
   --desk-veil: rgba(236, 232, 223, 0.74);
   --sheet-shadow: rgba(40, 34, 26, 0.08);
-  /* the ink */
+  /* the ink, from the darkest to a flat wash */
   --ink: #1b1a18;
+  --ink-soft: #3d3b37;
   --ink-muted: #6b665e;
+  --ink-faint: #a9a49b;
+  --wash: #e3dfd6;
+  /* lines, and the tint of a strip that is pointed at */
   --hairline: rgba(27, 26, 24, 0.12);
+  --edge: rgba(27, 26, 24, 0.2);
+  --tint: rgba(27, 26, 24, 0.07);
   /* the red, and what is written on it */
   --accent: #b3262a;
   --on-accent: #fbf8f2;
@@ -30,11 +37,17 @@
   :root:not([data-theme]) {
     --desk: #1a1917;
     --sheet: #232220;
+    --card: #262523;
     --desk-veil: rgba(26, 25, 23, 0.74);
     --sheet-shadow: rgba(0, 0, 0, 0.3);
     --ink: #ebe9e4;
+    --ink-soft: #cfccc5;
     --ink-muted: #9b968e;
+    --ink-faint: #5f5c57;
+    --wash: #33312e;
     --hairline: rgba(235, 233, 228, 0.12);
+    --edge: rgba(235, 233, 228, 0.22);
+    --tint: rgba(235, 233, 228, 0.09);
     --accent: #d8443f;
     --on-accent: #160f0e;
     --indigo: #9dbccd;
@@ -46,11 +59,17 @@
 [data-theme='ink'] {
   --desk: #1a1917;
   --sheet: #232220;
+  --card: #262523;
   --desk-veil: rgba(26, 25, 23, 0.74);
   --sheet-shadow: rgba(0, 0, 0, 0.3);
   --ink: #ebe9e4;
+  --ink-soft: #cfccc5;
   --ink-muted: #9b968e;
+  --ink-faint: #5f5c57;
+  --wash: #33312e;
   --hairline: rgba(235, 233, 228, 0.12);
+  --edge: rgba(235, 233, 228, 0.22);
+  --tint: rgba(235, 233, 228, 0.09);
   --accent: #d8443f;
   --on-accent: #160f0e;
   --indigo: #9dbccd;
@@ -79,9 +98,15 @@
   --color-sheet: var(--sheet);
   --color-desk-veil: var(--desk-veil);
   --color-sheet-shadow: var(--sheet-shadow);
+  --color-card: var(--card);
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-wash: var(--wash);
   --color-hairline: var(--hairline);
+  --color-edge: var(--edge);
+  --color-tint: var(--tint);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-indigo: var(--indigo);
@@ -110,6 +135,9 @@
   /* A tooltip fades in and out, sliding 4px from the side it opens on */
   --animate-tooltip-in: tooltip-in 0.2s ease;
   --animate-tooltip-out: tooltip-out 0.2s ease forwards;
+  /* A toast fades in and out where it sits */
+  --animate-toast-in: toast-in 0.2s ease;
+  --animate-toast-out: toast-out 0.2s ease forwards;
 
   @keyframes stamp {
     0% {
@@ -141,6 +169,16 @@
         var(--tooltip-shift-x, 0),
         var(--tooltip-shift-y, 0)
       );
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
     }
   }
 }
@@ -178,6 +216,17 @@
     calc(var(--spacing) * --value(integer)),
     env(safe-area-inset-right, 0px)
   );
+}
+
+/*
+ * Just below the fixed header, across a gap of 16px: the header is 56px tall,
+ * and 50px on a phone (SiteHeader), under a phone's notch.
+ */
+@utility top-below-header {
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  @variant max-phone {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+  }
 }
 
 /* The fine grain of both papers */

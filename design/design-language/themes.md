@@ -12,17 +12,23 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | --- | --- | --- | --- | --- | --- |
 | `--desk` | `#ece8df` | — | `#1a1917` | — | the paper at the sides on desktop |
 | `--sheet` | `#fbfaf6` | — | `#232220` | — | the paper the sections sit on; the whole page on a phone |
+| `--card` | `#fdfcf9` | — | `#262523` | — | the paper of a card on the sheet |
 | `--desk-veil` | `#ece8df` at 74% | — | `#1a1917` at 74% | — | the header's see-through bar |
 | `--sheet-shadow` | `rgba(40, 34, 26, 0.08)` | — | `rgba(0, 0, 0, 0.3)` | — | the soft shadow under the sheet |
 | `--ink` | `#1b1a18` | 16.7 / 14.2 | `#ebe9e4` | 13.1 / 14.5 | titles, the current link |
+| `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's lines and words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring |
+| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and a placeholder's label; never text that has to be read |
+| `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
+| `--edge` | `#1b1a18` at 20% | — | `#ebe9e4` at 22% | — | the dashed edge of a placeholder's frame; never text |
+| `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (Colour) |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
 | `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction (not used yet) |
 | `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure (not used yet) |
 
-Indigo and umber are the two tints of 浅绛, kept for the case figures. The red in ink is 3.6:1 on the sheet: the skeleton uses it only for dots, lines and fills, never text; when red becomes text, `#e8695a` (5.0:1) is the alternative to weigh.
+Indigo and umber are the two tints of 浅绛, kept for the case figures. The red in ink is 3.6:1 on the sheet, and 3.5:1 on a card: the skeleton uses it only for dots, lines and fills, never text. The product section's View more is the first red text, at 12px, as its mockup drew it; `#e8695a` (5.0:1 on the sheet) is the alternative to weigh. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
 
 The fireworks' colours are the one colour that doesn't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
 
