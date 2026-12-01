@@ -114,6 +114,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <p>每一轮选了什么、放弃了什么、为什么，最新的在上面。画面里只留选中的方案。spike：<code>design/spike/workbench-demo-video.md</code>（PR #21）。</p>
 
     <div class="round">
+      <h3>Round 3 · 2026-12-01</h3>
+      <ul>
+        <li><span class="tag pick">改判</span><b>视频项目放哪（Q1）</b>：从本仓库的 <code>video/</code> 改成独立的私有仓库 mars-video。原始录屏和没去隐私的对话不能进公开仓库，录屏的体积也不该进网站的 git 历史；本仓库只接收 render 好的三个 MP4。</li>
+        <li><span class="tag drop">放弃</span>本仓库根目录的 <code>video/</code>：要让 TypeScript、ESLint、knip 专门跳过它，而且仓库是公开的。</li>
+        <li><span class="tag">搬家</span>分镜、Remotion、录制流程和视频本身的开放问题（Q4、Q6、Q7、Q10、新的 Q11 录屏放哪）搬到 mars-video 的 <code>docs/plan.md</code>。这份 mockup 留在这里，管视频怎么放进 section。</li>
+      </ul>
+    </div>
+
+    <div class="round">
       <h3>Round 2 · 2026-11-30</h3>
       <ul>
         <li><span class="tag pick">选</span><b>Claude 那段（Q3）</b>：重做成动画，界面和文字都照真实交互，只去掉个人信息和等待时间。</li>
@@ -122,10 +131,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
         <li><span class="tag pick">选</span><b>录制数据（Q5）</b>：用真实数据录。代价是 board 和对话里的个人信息要在后期一项项去掉。</li>
         <li><span class="tag drop">放弃</span>demo 账号：画面干净，但不是真实使用。</li>
         <li><span class="tag">待定</span><b>第 5 段（Q4）</b>：做哪些操作、怎么录，owner 录的时候定。画面里第 5 段是占位。</li>
-        <li><span class="tag">选</span><b>文件夹（Q1）</b>：<code>video/</code>，独立的 npm 项目，站点的 build 和 CI 不碰它。</li>
-        <li><span class="tag">选</span><b>合成工具（Q2）</b>：Remotion，三个版本共用一条时间线，每个 beat 两端在同一帧落定。</li>
-        <li><span class="tag">放弃</span>剪辑软件：三个版本要各剪一次，改一处要改三份。</li>
-        <li><span class="tag">对齐</span>beat 1 的时间和 <code>video/src/timeline.ts</code> 统一：两端都是 0.9 秒点、1.3 秒落定，和 beat 2、4 一样；beat 2、4 手机的点按从 x.95 改成 x.9 秒。</li>
+        <li><span class="tag pick">选</span><b>文件夹（Q1）</b>：<code>video/</code>，独立的 npm 项目，站点的 build 和 CI 不碰它。</li>
+        <li><span class="tag pick">选</span><b>合成工具（Q2）</b>：Remotion，三个版本共用一条时间线，每个 beat 两端在同一帧落定。</li>
+        <li><span class="tag drop">放弃</span>剪辑软件：三个版本要各剪一次，改一处要改三份。</li>
+        <li><span class="tag">对齐</span>beat 1 的时间和视频项目的 <code>src/timeline.ts</code> 统一：两端都是 0.9 秒点、1.3 秒落定，和 beat 2、4 一样；beat 2、4 手机的点按从 x.95 改成 x.9 秒。</li>
         <li><span class="tag">搬家</span>这一版从 claude.ai 的私有页面搬进仓库，按 <code>design/README.md</code> › Mockups 加了决策、注释、大纲三个 tab。</li>
       </ul>
     </div>
@@ -148,11 +157,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <div class="round">
       <h3>还没定</h3>
       <ul>
-        <li><b>Q6 时长</b>：现在按总长约 46 秒占位（见注释）。录完按素材调。</li>
-        <li><b>Q7 外框和背景</b>：设计页最下面并排画了 A、B，建议 A（像 MacBook，不带 logo），因为 owner 说要模拟真的电脑。</li>
+        <li><b>Q6 时长</b>：现在按总长约 46 秒占位（见注释）。录完按素材调。在 mars-video 定。</li>
+        <li><b>Q7 外框和背景</b>：设计页最下面并排画了 A、B，建议 A（像 MacBook，不带 logo），因为 owner 说要模拟真的电脑。在 mars-video 定。</li>
         <li><b>Q8 说明文案</b>：owner 写，画面里是占位。</li>
         <li><b>Q9 嵌入</b>：建议三个 MP4，另一个选项是 Remotion Player。</li>
-        <li><b>Q10 在哪 render</b>：建议在 cloud session 里：容器里已经有 headless Chrome，传 <code>--browser-executable</code> 就能 render，不用下载（试过，一个版本两三分钟）；另一个选项是 owner 的 Mac。</li>
+        <li><b>Q10 在哪 render</b>：建议在 cloud session 里：容器里已经有 headless Chrome，传 <code>--browser-executable</code> 就能 render，不用下载（试过，一个版本两三分钟）；另一个选项是 owner 的 Mac。在 mars-video 定。</li>
         <li><b>新问题</b>：desktop-only 版本放在哪个宽度？见大纲。</li>
       </ul>
     </div>
@@ -199,7 +208,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <h3>Context</h3>
     <ul class="outline">
       <li>Demo video：Mars Workbench section 里的一段视频，展示 owner 平常怎么用 Mars Workbench：打开空的 board，在 Claude app 里通过 MCP 定 plan，回到 board 看到 plan，再日常使用。</li>
-      <li>三个版本：wide（desktop + mobile）、desktop-only、mobile-only，由仓库根目录的视频项目 render 成 MP4，放在 <code>public/</code>。</li>
+      <li>三个版本：wide（desktop + mobile）、desktop-only、mobile-only，由私有仓库 mars-video render 成 MP4，放在 <code>public/</code>。</li>
       <li>Caption：视频下面的一行说明。</li>
     </ul>
 
