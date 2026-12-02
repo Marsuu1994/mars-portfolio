@@ -31,16 +31,15 @@ Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says:
 - Real data, not one tidy case. Show the combinations the owner will actually meet.
 - For an interaction, make After clickable, so the owner can try it.
 - A design with several parts: one module per tab, then one final tab that puts them together.
-- Its design tab's frame filled through `srcdoc`, never a `blob:` URL (`design/README.md` › Mockups).
 - Its decisions, notes and spec outline, kept in step with the drawing every round: each round adds its choices and trade-offs to the top of the decisions tab.
 
-Before pushing, check it renders: every screen, every theme, no console errors.
+Before pushing, check it renders: every screen, every theme, no console errors. After pushing, republish the Mockup Viewer (`design/README.md` › Mockups › Viewing on a phone).
 
 Update the design's issue to say what the design does, and link the mockup from it (AGENTS.md › Issues). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md` › Mockups) and the owner's open questions under it.
 
 ## 5. Review rounds
 
-The owner answers on the PR or in a local session, and often decides on seeing — "draw it and let me look", "take it out and let me see" — so answer a doubt with a drawing, not an argument. Each round: change the mockup, push, answer each point, and log the round in `reviews/pr-<NNN>.md` (`reviews/AGENTS.md`; local-session rounds too). A pick is not approval: only the owner's explicit approval makes a design or a module decided (`design/README.md` › Mockups); then the design's issue says decided.
+The owner answers on the PR or in a local session, and often decides on seeing — "draw it and let me look", "take it out and let me see" — so answer a doubt with a drawing, not an argument. Each round: change the mockup, push, republish the Mockup Viewer, answer each point, and log the round in `reviews/pr-<NNN>.md` (`reviews/AGENTS.md`; local-session rounds too). A pick is not approval: only the owner's explicit approval makes a design or a module decided (`design/README.md` › Mockups); then the design's issue says decided.
 
 ## 6. Handoff
 
