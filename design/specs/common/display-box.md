@@ -25,7 +25,7 @@
 - *(pending)* **BOX-5** A description can be any length. It shows on at most two lines, and a longer one is cut there with an ellipsis.
 - *(pending)* **BOX-6** View more is small red text followed by an arrow, **→**.
 - *(pending)* **BOX-7** Pointing at View more:
-  - desktop: it gets an underline;
+  - desktop: it gets an underline, at once, with no fade;
   - phone: nothing changes.
 
 ### Where View more leads
@@ -41,7 +41,7 @@
 
 ## Motion
 
-- *(pending)* **BOX-11** When the Coming soon banner shows (BOX-8), it fades in over about 0.2 seconds. It fades out when its time is up.
+- *(pending)* **BOX-11** When the Coming soon banner shows (BOX-8), it fades in over about 0.2 seconds. It fades out when its time is up. Nothing on the page moves aside for it, and once it has gone the page is as it was.
   - Reduced motion: it shows and goes at once.
 
 ## Actions

@@ -37,7 +37,7 @@
 
 - *(removing)* **CARD-1** Replaced by display-box.md BOX-1. A card has three parts, from top to bottom: the seal strip, the drawing area and the text.
 - *(removing)* **CARD-2** Replaced by display-box.md BOX-2 and CARD-4. A card looks the same when you point at it or press it. Only its peek or its arrow (DRAW-4) and View more (TXT-4) change.
-- *(pending)* **CARD-4** What the product section adds to a card's picture that changes when you point at it: its peek and its arrow (DRAW-4).
+- *(pending)* **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4).
 - **CARD-3** A card is the same height whichever case it shows: the height that the case with the tallest text needs.
 
 ### Seal strip
