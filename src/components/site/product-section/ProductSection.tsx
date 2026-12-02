@@ -1,24 +1,26 @@
-import type {SectionCard} from '@/content/productSection';
+import type {ProductDemo, SectionCard} from '@/content/productSection';
 import type {Section} from '@/content/sections';
 import {SectionShell} from '../sections/SectionShell';
 import {SectionHeading} from '../sections/SectionHeading';
-import {DemoPlaceholder} from './DemoPlaceholder';
+import {Demo} from './demo/Demo';
 import {SectionCards} from './SectionCards';
 
 interface ProductSectionProps {
   section: Section;
   tagline: string;
+  demo: ProductDemo;
   cards: readonly SectionCard[];
 }
 
 /**
- * The product section, Mars Workbench: its title, its tagline, the demo's
- * placeholder and the four section cards, from top to bottom. The folder's
+ * The product section, Mars Workbench: its title, its tagline, the demo
+ * video with its caption, and the four section cards, from top to bottom. The folder's
  * README maps its components.
  */
 export const ProductSection = ({
   section,
   tagline,
+  demo,
   cards,
 }: ProductSectionProps) => (
   <SectionShell
@@ -28,7 +30,7 @@ export const ProductSection = ({
     contentClassName="flex flex-col gap-5"
   >
     <SectionHeading section={section} tagline={tagline} />
-    <DemoPlaceholder />
+    <Demo demo={demo} />
     <SectionCards cards={cards} />
   </SectionShell>
 );

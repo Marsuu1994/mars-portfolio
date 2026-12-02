@@ -1,6 +1,5 @@
 import {Theme, readTheme, subscribeToTheme} from '../theme/currentTheme';
 import {
-  DESKTOP_QUERY,
   DRAW_MARGIN,
   FIREWORK_OPACITY,
   FIREWORK_SIZE,
@@ -9,6 +8,7 @@ import {
   MAX_PIXEL_RATIO,
 } from './constants';
 import {REDUCED_MOTION_QUERY} from '../motion';
+import {DESKTOP_QUERY} from '../screens';
 import {drawFirework} from './drawFirework';
 import {
   type Firework,
@@ -35,6 +35,7 @@ export const startFireworks = (
   context: CanvasRenderingContext2D,
 ) => {
   const random = Math.random;
+  // At desktop width and up, the fireworks go off only in the sheet's margins
   const desktop = window.matchMedia(DESKTOP_QUERY);
   const still = window.matchMedia(REDUCED_MOTION_QUERY).matches;
   let width = 0;

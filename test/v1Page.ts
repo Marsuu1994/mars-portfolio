@@ -42,6 +42,18 @@ export const test = base.extend<{pageChecks: void}>({
   ],
 });
 
+/**
+ * Open the home page, at `hash` when given, and wait for its scripts and
+ * fonts. Not for the network to go idle: Chromium preloads only part of the
+ * demo video and keeps its request open, so the network goes idle about 15
+ * seconds late on desktop, and never while the video plays.
+ */
+export const openV1Page = async (page: Page, hash = '') => {
+  await page.goto(`${V1_PATH}${hash}`);
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready);
+};
+
 export const isPhone = (page: Page) =>
   isPhoneWidth(page.viewportSize()?.width ?? 0);
 

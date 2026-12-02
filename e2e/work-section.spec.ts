@@ -5,7 +5,7 @@
 import {type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
 import {AFTER_LABEL, BEFORE_LABEL} from '../src/content/workSection';
-import {V1_PATH, isPhone, sectionTitle, test} from '../test/v1Page';
+import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
 const [, , , WORK] = SECTIONS;
 
@@ -27,8 +27,7 @@ const shownAppFigure = (page: Page) =>
 test('J1 J2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
   page,
 }) => {
-  await page.goto(V1_PATH);
-  await page.waitForLoadState('networkidle');
+  await openV1Page(page);
 
   await test.step('scroll to Work: three boxes, each wider than the one above, a level arrow between each two, and the App figure Before beside or above After', async () => {
     await sectionTitle(page, WORK).scrollIntoViewIfNeeded();

@@ -8,6 +8,7 @@ import {
   expectAtBottom,
   headerLinks,
   isPhone,
+  openV1Page,
   test,
 } from '../test/v1Page';
 
@@ -19,8 +20,7 @@ const GITHUB_URL = 'https://github.com/marsuu1994';
 test('J1 J2 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
   page,
 }) => {
-  await page.goto(V1_PATH);
-  await page.waitForLoadState('networkidle');
+  await openV1Page(page);
 
   await test.step('click Contact in the header: the page scrolls to the bottom, to Contact', async () => {
     await headerLinks(page).getByText('Contact', {exact: true}).click();
