@@ -51,7 +51,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 - **MO-1** The rainbow flows through **raver** from left to right, from the moment the page opens and without stopping, at an even pace: one whole rainbow passes about every 2.6 seconds. It flows the same on desktop and on a phone, and the word never changes size or place while it flows.
   - Reduced motion: the rainbow stands still.
-- **MO-2** Nothing else in About moves: nothing comes in when the page opens, and the cracked word (ROLE-1) stays still.
+- **MO-2** Nothing else in About moves, apart from the page's fireworks ([home.md](./home.md) FW-1): nothing comes in when the page opens, and the cracked word (ROLE-1) stays still.
 - **MO-3** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) MO-5), and the rainbow keeps flowing.
 
 ## Actions

@@ -185,7 +185,7 @@ describe('Fireworks', () => {
       expect(onTopWithCanvases(over, chrome)).not.toContain('CANVAS');
     });
 
-    it("FW-7 desktop: fireworks go off in the margins beside the sheet, and on the sheet only in About and Contact; phone: anywhere, About's and Contact's words included, but another section's title or the header", async () => {
+    it("FW-7 desktop: fireworks go off in the margins beside the sheet, and on the sheet only in About and Contact; phone: anywhere, About's and Contact's words included, but never on another section's title or on the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       // At the top of the page About is in the window, and at the bottom Contact
