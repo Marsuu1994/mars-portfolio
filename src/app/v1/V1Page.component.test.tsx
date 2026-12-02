@@ -6,6 +6,7 @@ import {
   DEMO_PLACEHOLDER_LABEL,
   PRODUCT_TAGLINE,
 } from '@/content/productSection';
+import {CONTACT_TAGLINE} from '@/content/contactSection';
 import {type Section, SECTIONS} from '@/content/sections';
 import {
   brand,
@@ -206,7 +207,8 @@ describe('home page', () => {
       sectionOf(WORKBENCH).style.minHeight = '170vh';
       sectionOf(WORK).style.minHeight = '130vh';
       await nextFrames(4);
-      for (const section of SECTIONS) {
+      // Contact is shorter than the window, so its start never reaches the top
+      for (const section of SECTIONS.filter(other => other !== CONTACT)) {
         await scrollSectionTo(section, 0);
         expect(
           Math.abs(sectionOf(section).getBoundingClientRect().top),
@@ -265,10 +267,12 @@ describe('home page', () => {
     });
 
     it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
-      const before = dotPosition(railDot(WORK).element());
-      sectionOf(PROJECTS).style.minHeight = '600vh';
+      // Let the page settle into its layout first
+      await nextFrames(4);
+      const before = dotPosition(railDot(PROJECTS).element());
+      sectionOf(WORKBENCH).style.minHeight = '1200vh';
       await expect
-        .poll(() => dotPosition(railDot(WORK).element()))
+        .poll(() => dotPosition(railDot(PROJECTS).element()))
         .toBeGreaterThan(before + 0.05);
       for (const section of [WORKBENCH, PROJECTS, WORK]) {
         await scrollSectionTo(section, 0);
@@ -280,7 +284,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-5 five sections, in order: Mars Workbench shows its title and its content, and the other four only their title', () => {
+    it('SEC-5 five sections, in order: Mars Workbench and Contact show their title and their content, and the other three only their title', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
       expect(
         sections.map(section => section.querySelector('h2')?.textContent),
@@ -292,15 +296,18 @@ describe('home page', () => {
       }
       const [about, workbench, projects, work, contact] = sections;
       expect(
-        [about, projects, work, contact].map(section => section.textContent),
-      ).toEqual(['About', 'Projects', 'Work', 'Contact']);
-      // The product section's content: its tagline, and more below it
+        [about, projects, work].map(section => section.textContent),
+      ).toEqual(['About', 'Projects', 'Work']);
+      // The product section's and Contact's content: a tagline, and more below the title
       expect(workbench.textContent).toContain(PRODUCT_TAGLINE);
-      expect(workbench.querySelector('h2')?.nextElementSibling).not.toBeNull();
+      expect(contact.textContent).toContain(CONTACT_TAGLINE);
+      for (const section of [workbench, contact]) {
+        expect(section.querySelector('h2')?.nextElementSibling).not.toBeNull();
+      }
     });
 
-    it('SEC-2 each section is as tall as its content; with no content yet, one window tall', async () => {
-      for (const section of [ABOUT, PROJECTS, WORK, CONTACT]) {
+    it('SEC-2 each section but Contact is as tall as its content; with no content yet, one window tall', async () => {
+      for (const section of [ABOUT, PROJECTS, WORK]) {
         const {height} = sectionOf(section).getBoundingClientRect();
         expect(Math.abs(height - window.innerHeight)).toBeLessThanOrEqual(1);
       }

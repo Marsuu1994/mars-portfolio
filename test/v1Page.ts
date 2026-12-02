@@ -143,3 +143,16 @@ export const expectCurrent = (page: Page, index: number) =>
       underlined: SECTIONS.map((_, linkIndex) => linkIndex === index),
       big: SECTIONS.map((_, dotIndex) => dotIndex === index),
     });
+
+/** Wait until the page is scrolled to its bottom. */
+export const expectAtBottom = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollHeight -
+          window.innerHeight -
+          window.scrollY,
+      ),
+    )
+    .toBeLessThan(2);
