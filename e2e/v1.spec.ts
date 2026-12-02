@@ -18,6 +18,7 @@ import {
   railDot,
   seal,
   dotsFilled,
+  expectAtBottom,
   sealCharacter,
   sectionTitle,
   sectionTop,
@@ -63,7 +64,7 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back to the top, reload', async ({
+test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -109,8 +110,9 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back t
     await expectTheme(page, Theme.Ink);
   });
 
-  await test.step('A7 scroll to the bottom: Contact is current, and the fill is full', async () => {
-    await scrollTo(page, 100_000);
+  await test.step('A1 click Contact in the header: the page is at the bottom, Contact is current, and the fill is full', async () => {
+    await headerLinks(page).getByText('Contact', {exact: true}).click();
+    await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
     await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
   });
@@ -147,14 +149,20 @@ test('ST-1 TH-1 before any script runs, the page and the seal already show the s
   }
 });
 
-test('SEC-4 opening a section address lands on that section, with its title below the header', async ({
+test('SEC-4 opening a section address lands on that section, with its title below the header; Contact at the bottom of the page, its title in the lower half of the window', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
     await openPage(page, ADDRESSES[index]);
-    await expectSectionAtTop(page, index);
+    if (index === LAST_INDEX) {
+      await expectAtBottom(page);
+      const {y: titleTop} = (await sectionTitle(page, section).boundingBox())!;
+      expect(titleTop).toBeGreaterThan(page.viewportSize()!.height / 2);
+    } else {
+      await expectSectionAtTop(page, index);
+    }
     const {y: headerTop, height: headerHeight} = (await page
       .getByRole('banner')
       .boundingBox())!;

@@ -1,7 +1,7 @@
 import type {SectionCard} from '@/content/productSection';
 import type {Section} from '@/content/sections';
 import {SectionShell} from '../sections/SectionShell';
-import {SectionTitle} from '../sections/SectionTitle';
+import {SectionHeading} from '../sections/SectionHeading';
 import {DemoPlaceholder} from './DemoPlaceholder';
 import {SectionCards} from './SectionCards';
 
@@ -27,12 +27,7 @@ export const ProductSection = ({
     className="pt-24 pb-[72px] max-sheet:pb-16 max-phone:pt-[82px]"
     contentClassName="flex flex-col gap-5"
   >
-    <header>
-      <SectionTitle section={section} />
-      <p className="mt-1.5 mb-0 text-[15px] leading-[1.4] text-ink-muted">
-        {tagline}
-      </p>
-    </header>
+    <SectionHeading section={section} tagline={tagline} />
     <DemoPlaceholder />
     <SectionCards cards={cards} />
   </SectionShell>
