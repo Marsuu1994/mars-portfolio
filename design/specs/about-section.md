@@ -2,7 +2,7 @@
 
 ## Context
 
-- About section: the first section of the home page, right under the header. Its link in the header reads **About**. The page around it, with its header, its rail on the right, its sheet, fireworks and themes, is in [home.md](./home.md).
+- About section: the first section of the home page, right under the header. Its link in the header reads **About**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
 - Section - parts, from top to bottom:
   - Name: **Liangjun (Mars) Chu**, one line of small text.
   - Punchline: one sentence, **Crafting artifacts on an eternal journey of self exploration**.
@@ -22,7 +22,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - phone: in a window 390 wide and 844 tall.
 - **LAY-4** What About's content is centred in:
   - desktop: the sheet;
-  - phone: the space between the left margin and the rail ([home.md](./home.md) SEC-6), so it sits a little left of the screen's middle.
+  - phone: the screen, between its margins ([home.md](./home.md) SEC-6).
 
 ## Name
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header, its rail on the right, its sheet, fireworks and themes, is in [home.md](./home.md).
+- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
 - Section - parts, from top to bottom:
   - Title: **Mars Workbench**.
   - Tagline: one line under the title.

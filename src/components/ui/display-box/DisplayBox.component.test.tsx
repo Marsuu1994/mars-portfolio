@@ -158,7 +158,6 @@ describe('display box', () => {
         element.scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
         const atRest = look();
-        const scrollAtRest = window.scrollY;
         const addressAtRest = window.location.href;
         await userEvent.hover(boxDescription(label));
         await nextFrames(10);
@@ -181,12 +180,16 @@ describe('display box', () => {
           boxTitle(label).element(),
           boxDescription(label),
         ]) {
+          // A box can be nearly a window tall, so each part comes into view first, clear of the header
+          part.scrollIntoView({block: 'center', behavior: 'instant'});
+          await nextFrames(2);
+          const scrollBeforeClick = window.scrollY;
           await userEvent.click(part, {position: {x: 4, y: 4}});
+          await nextFrames(10);
+          expect(Math.abs(window.scrollY - scrollBeforeClick)).toBeLessThan(2);
         }
-        await nextFrames(10);
         expect(banners()).toHaveLength(0);
         expect(window.location.href).toBe(addressAtRest);
-        expect(Math.abs(window.scrollY - scrollAtRest)).toBeLessThan(2);
       }
     });
 

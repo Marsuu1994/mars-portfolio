@@ -140,7 +140,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it("FW-7 on a phone, fireworks go off anywhere but the words marked to avoid (a section title, About's name, punchline and role words), the header or the rail, their rising trail included", () => {
+  it("FW-7 on a phone, fireworks go off anywhere on the screen but the words marked to avoid (a section title, About's name, punchline and role words) or the header, their rising trail included", () => {
     const random = seededRandom(2);
     const title = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
@@ -165,7 +165,8 @@ describe('fireworkGeometry', () => {
         const {x, y} = point;
         expect(inside(point, title)).toBe(false);
         expect(y).toBeGreaterThan(50);
-        expect(x).toBeLessThan(PHONE.viewportWidth - 32);
+        expect(x).toBeGreaterThan(0);
+        expect(x).toBeLessThan(PHONE.viewportWidth);
       }
     }
   });

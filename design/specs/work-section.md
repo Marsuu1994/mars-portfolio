@@ -2,7 +2,7 @@
 
 ## Context
 
-- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header, its rail on the right, its sheet, fireworks and themes, is in [home.md](./home.md).
+- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
 - Section - parts, from top to bottom:
   - Title: **Work**.
   - Tagline: one line under the title. It is a placeholder until the owner writes it.

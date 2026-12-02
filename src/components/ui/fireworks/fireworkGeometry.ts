@@ -265,7 +265,7 @@ export interface ZoneLayout {
 /**
  * Where fireworks may go off, in page coordinates. Always below the header.
  * Desktop: only the margins on either side of the sheet, clear of the rail.
- * Phone: the full width, clear of the rail.
+ * Phone: the full width, which has no rail.
  */
 export const launchZones = ({
   isDesktop,
@@ -283,8 +283,8 @@ export const launchZones = ({
   if (!isDesktop) {
     return [
       {
-        left: CLEARANCE.phoneLeft,
-        right: viewportWidth - CLEARANCE.phoneRail,
+        left: CLEARANCE.phoneEdge,
+        right: viewportWidth - CLEARANCE.phoneEdge,
         top: top - CLEARANCE.phoneTopGive,
         bottom: bottom + CLEARANCE.phoneBottomGive,
       },

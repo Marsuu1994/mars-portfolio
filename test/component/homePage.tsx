@@ -143,9 +143,10 @@ export const fillShare = () => {
 export const currentIndex = () =>
   linkLooks().findIndex(({underlined}) => underlined);
 
-/** Wait until `index` is the current section, in the header and on the rail. */
+/** Wait until `index` is the current section, in the header and, on desktop, on the rail (a phone has none). */
 export const expectCurrent = async (index: number) => {
   await expect.poll(currentIndex).toBe(index);
+  if (isPhone()) return;
   await expect
     .poll(() => dotLooks().map(look => look.endsWith('11')))
     .toEqual(dotLooks().map((_, dotIndex) => dotIndex === index));
