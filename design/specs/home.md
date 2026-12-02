@@ -4,9 +4,9 @@
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: a line down the right side, with one dot for each section.
-- Body - sections: five sections, each only a title for now.
-  - About (#9)
-  - Mars Workbench (#10)
+- Body - sections: five sections. About and Mars Workbench have content, and the other three are each only a title for now.
+  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
+  - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
   - Work (#12)
   - Contact (#13)
@@ -56,12 +56,23 @@
 
 ## Body - sections
 
-- **SEC-1** Five sections, in this order, each showing only its title: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**.
-- **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall.
+- *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title. Replaced by SEC-7.
+- *(pending)* **SEC-7** Five sections, in this order:
+  - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
+  - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
+  - **Projects**, **Work** and **Contact**: WIP (work in progress), not built yet, so each shows only its title for now.
+- *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
+- *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
-- **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header.
+- **SEC-6** Where a section's content sits in it:
+  - desktop: across the sheet, with the same margin on its left and its right;
+  - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
+- *(removing)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header. Replaced by SEC-9.
+- *(pending)* **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
+  - `#about`: the top of the page;
+  - any other: the section's title just below the header.
 
 ## Theme
 
@@ -74,9 +85,12 @@
 ## Fireworks
 
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
-- **FW-2** Where they go off:
+- *(removing)* **FW-2** Replaced by FW-7. Where they go off:
   - desktop: only in the margins on either side of the sheet;
   - phone: anywhere, but never on a section title, the header or the rail: neither where a firework bursts nor along the trail it rises on.
+- *(pending)* **FW-7** Where they go off:
+  - desktop: only in the margins on either side of the sheet;
+  - phone: anywhere, but never on a section title, on About's name, punchline or role words, on the header or on the rail: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.
@@ -88,8 +102,10 @@
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - Reduced motion: the page jumps there at once.
-- **MO-2** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+- *(removing)* **MO-2** Replaced by MO-9. Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
   - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
+- *(pending)* **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+  - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.
 - **MO-4** Pointing at and pressing the seal:

@@ -9,7 +9,7 @@ The site's design: what it looks like, why, and what is still open. The code liv
 | Path | Purpose |
 | --- | --- |
 | [design-language/](./design-language/README.md) | Colour, type, motifs, motion and the owner's Principles every design is judged by; the two themes' variables in [themes.md](./design-language/themes.md). |
-| [specs/](./specs/README.md) | One spec per page, in spec v2; how a spec is written is its README. |
+| [specs/](./specs/README.md) | One spec per page, or per section with content of its own, in spec v2; how a spec is written is its README. |
 | [spike/](./spike/README.md) | Point-in-time proposals for open questions; lifecycle and shape in its README. Implemented spikes move to [spike/archived/](./spike/archived/). |
 | [mockup/](./mockup/) | Self-contained HTML mockups of designs **not yet built** (see Mockups below). |
 | [mockup-viewer/](./mockup-viewer/) | The page and build script that publish the mockups as one claude.ai artifact, for the owner's phone (Mockups › Viewing on a phone). |

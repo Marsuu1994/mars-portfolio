@@ -12,9 +12,10 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting, reduced motion, and holding the mouse button down), and each page's helpers for finding and measuring its parts;
+- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), and each page's helpers for finding and measuring its parts;
 - `v1Page.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on;
+- `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands
@@ -43,10 +44,13 @@ What a unit or component test can hold is held there, never by e2e alone. e2e is
 
 A journey step may assert more as it passes, but it holds nothing a lower layer could. A break that only e2e catches is a lower-layer test missing.
 
+Each item's layer is decided before it is built. When none of the three fits an item, stop and raise it with the owner, who decides whether a new layer comes first.
+
 ## Every test
 
 - **Assert the outcome, not how the code reaches it**: what the reader sees — text, roles, computed styles, layout measurements, the canvas's pixels — not class names or internal calls.
 - **See it fail**: a bug fix starts with a test that fails, in the lowest layer that reproduces it, and a test for behaviour not built yet fails before the code lands. A test for behaviour that already exists is checked by breaking the code once: the test must turn red, then the code goes back.
+- **Await every promise a test starts**: a `userEvent` action, `expect.poll` or `expect.element` that isn't awaited never runs, and the assertion after it passes whatever the code does. `npm run lint` catches one left floating.
 - **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
 
 ## Unit

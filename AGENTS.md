@@ -28,12 +28,12 @@ src/
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage
+scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
-├── specs/                         # One spec per page, spec v2
+├── specs/                         # One spec per page, or per section with content of its own; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
 ├── mockup-viewer/                 # Publishes the mockups as one claude.ai artifact, for the owner's phone
@@ -46,7 +46,7 @@ design/                            # Design docs — index in design/README.md
 
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
-- `design/specs/<page>.md`: what the page shows and does
+- `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
 - `design/design-language/README.md`: colour, type, visual rules, and the Principles
 - the task's GitHub issue: what is decided and what is still open (Workflow › Issues)
 
@@ -131,7 +131,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **DRY — one definition per piece of logic, markup or type.** Markup that repeats with only data or colour differences becomes one parameterized sub-component; a colour difference comes from a `Record<Key, string>` of literal Tailwind classes (never `` `bg-${accent}` `` — Tailwind can't see it). Identical type shapes collapse to one, and shapes sharing a core extend a base.
 - **Components that belong together share a kebab-case folder** named for the group, each in a file named after it (one component per file is linted; a one-off block that needs the parent's scope is a render function instead).
 - Props are explicitly typed, preferably with an `interface`.
-- **Destructure** when two or more properties of the same object are used, instead of repeating `obj.a`, `obj.b`; a single one-off access can stay.
+- **Destructure** when two or more properties of one of the site's own data objects are read, instead of repeating `obj.a`, `obj.b`; linted, with what it leaves alone (library and live objects, enums, constant groups) in `scripts/eslint/destructureData.mts`.
 - **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does; a variable or parameter — callback parameters included — says what it holds. Full words only: `id` and `prev` (setState updater) are fine, single letters are linted (allowed ones in `eslint.config.mjs`).
 - **A workaround is fine, but marked.** Code that exists only to get around someone else's bug or quirk opens its comment with `Workaround (<whose>):`, says what goes wrong without it, and links the upstream issue when there is one.
 
@@ -160,7 +160,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names.
+- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names, every promise awaited, and destructuring; the site's own rules live in `scripts/eslint/`.
 - CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite — run all but Playwright before pushing (Version Control).
 
 ## Version Control
@@ -168,7 +168,8 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
 - **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
 - Never commit or push to `main`; changes land through pull requests.
-- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words.
+- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. When a cloud session's system prompt fixes a branch name that doesn't, the session raises it with the owner before its first push.
+- **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
   2. README Current State: rewrite the sections the change touches.

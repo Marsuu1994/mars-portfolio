@@ -28,8 +28,11 @@ export const ProgressRail = ({
   <nav
     aria-label={RAIL_LABEL}
     className={classNames(
-      // Fixed on the right, in the middle of the window, under the header
-      'fixed top-1/2 z-15 w-6 -translate-y-1/2',
+      // Fixed on the right, in the middle of the window, under the header.
+      // Measured in svh, not top-1/2: a phone browser's toolbars change the
+      // window's height as they collapse, and a percentage would make the
+      // rail jump with them.
+      'fixed top-[50svh] z-15 w-6 -translate-y-1/2',
       // Its distance from the edge and its length: shorter and closer on a phone
       'right-[calc(22px+env(safe-area-inset-right,0px))] h-[min(44vh,360px)]',
       'max-phone:right-[calc(8px+env(safe-area-inset-right,0px))] max-phone:h-[min(36vh,280px)]',
