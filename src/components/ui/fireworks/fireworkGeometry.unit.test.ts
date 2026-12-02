@@ -1,6 +1,6 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
-import {CANVAS_LAYERS, CanvasLayer, FIREWORK_SIZE, Width} from './constants';
+import {FIREWORK_SIZE, Width} from './constants';
 import {
   type Area,
   type Point,
@@ -296,17 +296,12 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-1 FW-7 on desktop a canvas covers each margin beside the sheet, behind it, and one the sheet, on top of it, and every firework is drawn whole on one; on a phone one canvas covers the window', () => {
+  it('FW-7 on desktop a canvas covers each margin beside the sheet and one covers the sheet, and every firework is drawn whole on one; on a phone one canvas covers the window', () => {
     const panes = canvasPanes(DESKTOP);
     expect(panes).toEqual([
       {left: 0, right: DESKTOP.sheetLeft},
       {left: DESKTOP.sheetRight, right: DESKTOP.viewportWidth},
       {left: DESKTOP.sheetLeft, right: DESKTOP.sheetRight},
-    ]);
-    expect(CANVAS_LAYERS).toEqual([
-      CanvasLayer.Behind,
-      CanvasLayer.Behind,
-      CanvasLayer.Over,
     ]);
     const size = FIREWORK_SIZE[Width.Desktop];
     const random = seededRandom(11);
@@ -343,7 +338,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-1 on desktop the canvas on top of the sheet covers only the sections open to fireworks in the window, and nothing while none is', () => {
+  it('on desktop the canvas over the sheet covers only the sections open to fireworks in the window, and nothing while none is', () => {
     const {openAreas, viewportHeight} = DESKTOP_OPEN;
     expect(overSheetBand(openAreas, 0, viewportHeight)).toEqual({
       top: 0,

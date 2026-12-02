@@ -108,6 +108,15 @@ export const CANVAS_LAYER_CLASSES: Record<CanvasLayer, string> = {
   [CanvasLayer.Behind]: 'fixed z-0 h-full',
   [CanvasLayer.Over]: 'absolute z-2 h-0',
 };
+/**
+ * Whether a layer's canvas fits itself to the sections open to fireworks in
+ * the window as the page scrolls, as the one over the sheet does, rather
+ * than filling the window, as the ones behind do.
+ */
+export const FITS_OPEN_SECTIONS: Record<CanvasLayer, boolean> = {
+  [CanvasLayer.Behind]: false,
+  [CanvasLayer.Over]: true,
+};
 
 /** The fireworks draw at most this many frames a second, however fast the screen refreshes. */
 export const MAX_FRAMES_PER_SECOND = 60;

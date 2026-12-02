@@ -8,6 +8,7 @@ import {
   FIREWORKS_AVOID_SELECTOR,
   FIREWORKS_OPEN_SELECTOR,
   FIREWORKS_SHEET_SELECTOR,
+  FITS_OPEN_SECTIONS,
   FRAME_MS,
   MAX_PIXEL_RATIO,
 } from './constants';
@@ -189,7 +190,8 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
     const opacity = FIREWORK_OPACITY[widthKey()];
     for (const surface of surfaces) {
       const {layer, pane} = surface;
-      if (layer === CanvasLayer.Over && pane) placeOverSheet(surface, scrollY);
+      const fitsOpenSections = FITS_OPEN_SECTIONS[layer];
+      if (fitsOpenSections && pane) placeOverSheet(surface, scrollY);
       const {context, drawn, band} = surface;
       context.setTransform(1, 0, 0, 1, 0, 0);
       if (drawn) {
@@ -203,7 +205,7 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       }
       surface.drawn = null;
       // The canvas over the sheet starts at the top of its band, one behind at the top of the window
-      const top = layer === CanvasLayer.Over ? band?.top : scrollY;
+      const top = fitsOpenSections ? band?.top : scrollY;
       if (!pane || top === undefined) continue;
       let drawnNow: Area | null = null;
       const {left, right} = pane;
@@ -324,6 +326,7 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
     });
     surfaces.forEach((surface, index) => {
       const {canvas, layer} = surface;
+      const fitsOpenSections = FITS_OPEN_SECTIONS[layer];
       const pane = panes[index] ?? null;
       const {left: paneLeft = 0, right: paneRight = 0} = pane ?? {};
       const paneWidth = Math.max(0, paneRight - paneLeft);
@@ -331,9 +334,8 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       canvas.style.width = `${paneWidth}px`;
       // Sizing a canvas clears it. The one over the sheet takes its height from the open sections when drawn.
       canvas.width = Math.round(paneWidth * pixelRatio);
-      canvas.height =
-        layer === CanvasLayer.Over ? 0 : Math.round(height * pixelRatio);
-      if (layer === CanvasLayer.Over) canvas.style.height = '0px';
+      canvas.height = fitsOpenSections ? 0 : Math.round(height * pixelRatio);
+      if (fitsOpenSections) canvas.style.height = '0px';
       surface.pane = pane;
       surface.band = null;
       surface.drawn = null;

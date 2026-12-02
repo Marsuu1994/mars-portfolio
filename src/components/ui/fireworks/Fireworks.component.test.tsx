@@ -40,11 +40,13 @@ const CLOSED_SECTIONS = SECTIONS.filter(
 
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
-/** An open section's words: About's name, punchline and role words, or Contact's title and lines */
+/**
+ * The words fireworks go off on, on a phone, only because their section is
+ * open: About's name, punchline and role words, or Contact's title, which
+ * fireworks keep off in every other section.
+ */
 const openWords = (section: Section) =>
-  section === ABOUT
-    ? aboutParts()
-    : Array.from(sectionOf(section).querySelectorAll('h2, ul'));
+  section === ABOUT ? aboutParts() : [sectionTitle(section).element()];
 
 /**
  * The share of the pixels drawn in `before` or `after` that are drawn alike
