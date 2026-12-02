@@ -32,7 +32,7 @@
   }
 })();
 </script>
-<!-- Workbench demo · round 7 · 2026-12-01 · not decided.
+<!-- Workbench demo · round 8 · 2026-12-02 · not decided.
      The demo video in the Mars Workbench section (#10), as design/spike/workbench-demo-video.md plans it:
      five beats, two versions shaped like the decided section's demo slot (desktop 16:10, a laptop and a phone;
      mobile 4:5, the phone alone), on a blurred background, both devices in step at every beat.
@@ -115,6 +115,14 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
   <div class="doc-inner">
     <h2>决策 · Workbench demo 视频</h2>
     <p>每一轮选了什么、放弃了什么、为什么，最新的在上面。画面里只留选中的方案。spike：<code>design/spike/workbench-demo-video.md</code>（PR #21）。</p>
+
+    <div class="round">
+      <h3>Round 8 · 2026-12-02</h3>
+      <ul>
+        <li><span class="tag pick">选</span><b>文案（Q8）</b>：B 的意思，写成一行一句，两半用逗号隔开，前面加星号：「*Product demo with real data, the Claude chat is translated into English and trimmed for speed」。</li>
+        <li><span class="tag drop">放弃</span>A、C、D、E，以及 B 原来两句分两行的写法。</li>
+      </ul>
+    </div>
 
     <div class="round">
       <h3>Round 7 · 2026-12-01</h3>
@@ -206,10 +214,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <div class="round">
       <h3>还没定</h3>
       <ul>
-        <li><b>Q6 时长</b>：现在按总长约 46 秒占位（见注释）。录完按素材调。在 mars-video 定。</li>
-        <li><b>Q7 外框和背景</b>：设计页最下面并排画了 A、B，建议 A（像 MacBook，不带 logo），因为 owner 说要模拟真的电脑。在 mars-video 定。</li>
-        <li><b>Q8 说明文案</b>：五版在 Round 7，推荐 B。</li>
-        <li><b>Q10 在哪 render</b>：建议在 cloud session 里：容器里已经有 headless Chrome，传 <code>--browser-executable</code> 就能 render，不用下载（试过，一个版本两三分钟）；另一个选项是 owner 的 Mac。在 mars-video 定。</li>
+        <li>网站这边没有了。视频本身还开着的 Q4、Q6、Q7、Q10、Q11、Q12（mobile 版的字）在 mars-video 的 <code>docs/plan.md</code>。</li>
       </ul>
     </div>
   </div>
@@ -217,13 +222,13 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>注释 · Round 7</h2>
+    <h2>注释 · Round 8</h2>
 
     <h3>这个设计加了什么</h3>
     <ol>
       <li>Workbench section 的 demo 格放一个视频：静音、行内播放，没有控件。section 进入视野才开始播，滑走就暂停，播完一次停下，出现 Replay 按钮。section 的其余部分（标题、tagline、四张卡）照定档的 <code>mockup-workbench-cards.html</code>，这里只是把它的 demo 占位框换成视频。</li>
       <li>视频的形状就是 demo 框的形状：700px 以上放 desktop 版（16:10，电脑和手机并排），700px 及以下放 mobile 版（4:5，只有手机）。宽度跟着 section 的栏宽。</li>
-      <li>视频下面一两行小字，说明画面来自真实数据、对话做了哪些处理。每句话一行，不加句号；文案五选一（Q8）。</li>
+      <li>视频下面一行小字，前面加星号：「*Product demo with real data, the Claude chat is translated into English and trimmed for speed」。窄的时候自然折行。</li>
       <li>视频里：一台电脑、一台手机，各有外框，背景是一张模糊的桌面照片。外框里是 app 和 Claude app 的画面。</li>
     </ol>
 
@@ -239,7 +244,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 
     <h3>不算设计的部分</h3>
     <ul>
-      <li>视频下面带 “review” 字样的一排按钮（播放、跳到某个 beat、切版本、切外框、切文案）和最下面的 Q7 面板只为 review，不在网站上。</li>
+      <li>视频下面带 “review” 字样的一排按钮（播放、跳到某个 beat、切版本、切外框）和最下面的 Q7 面板只为 review，不在网站上。</li>
       <li>卡片和它们的动效属于 <code>mockup-workbench-cards.html</code> 的设计（#36 在做），这里原样照搬，不算这份 mockup 的设计。</li>
       <li>视频里的 app 和 Claude 界面是近似画法，而且这里的占位动画没有画 desktop 版的分屏推近；视频以 mars-video render 出来的为准。正式视频里 app 用真实截屏和录屏，Claude 那段照 owner 的真实录屏重画。</li>
       <li>dock 和主屏的图标是占位方块，正式版用真实图标。</li>
@@ -277,8 +282,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 
     <h3>Caption</h3>
     <ul class="outline">
-      <li>视频下面的小字说明：画面来自真实数据，以及对话做了哪些处理。每句话一行，不加句号。</li>
-      <li class="ask">文案（Q8）：五版见决策 Round 7，推荐 B「Product demo with real data / The Claude chat is translated into English and trimmed for speed」。</li>
+      <li>视频下面一行小字，前面加星号：「*Product demo with real data, the Claude chat is translated into English and trimmed for speed」。窄的时候自然折行，不手动断行。</li>
     </ul>
 
   </div>
@@ -626,7 +630,7 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
           <button type="button" class="replay" id="replay" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"></svg><span>Replay</span></button>
         </div>
         <div class="bar"><i id="bar"></i></div>
-        <p class="cap" id="cap"></p>
+        <p class="cap">*Product demo with real data, the Claude chat is translated into English and trimmed for speed</p>
       </div>
 
       <div class="rv" aria-label="Review controls, not part of the site">
@@ -641,13 +645,6 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
         <span class="sep"></span>
         <button type="button" data-frame-btn="mac" aria-pressed="true">外框 A</button>
         <button type="button" data-frame-btn="plain" aria-pressed="false">外框 B</button>
-        <span class="sep"></span>
-        <span>Q8 文案</span>
-        <button type="button" data-cap-btn="A" aria-pressed="false">A</button>
-        <button type="button" data-cap-btn="B" aria-pressed="true">B</button>
-        <button type="button" data-cap-btn="C" aria-pressed="false">C</button>
-        <button type="button" data-cap-btn="D" aria-pressed="false">D</button>
-        <button type="button" data-cap-btn="E" aria-pressed="false">E</button>
       </div>
 
       <div class="wb-cards" id="cards"></div>
@@ -1024,23 +1021,6 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
       requestAnimationFrame(main.fit);
     });
   });
-  /* Q8: the caption's options, review only. Each is whole sentences, one a line, without full stops (Principles 3.7). */
-  var CAPTIONS = {
-    A: ['Product demo with real data', 'Only the Claude chat is trimmed for speed'],
-    B: ['Product demo with real data', 'The Claude chat is translated into English and trimmed for speed'],
-    C: ['Product demo with my real data', 'The Claude chat is translated from Chinese and trimmed for speed with private details taken out'],
-    D: ['Real data throughout', 'Claude\'s thinking time is cut for speed'],
-    E: ['A real week I planned with Claude', 'The chat is translated and trimmed for speed']
-  };
-  var capEl = document.getElementById('cap');
-  function setCaption(key) {
-    capEl.innerHTML = CAPTIONS[key].join('<br>');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-cap-btn]'), function (o) { o.setAttribute('aria-pressed', String(o.dataset.capBtn === key)); });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-cap-btn]'), function (b) {
-    b.addEventListener('click', function () { setCaption(b.dataset.capBtn); });
-  });
-  setCaption('B');
   window.addEventListener('resize', applyComp);
   applyComp();
 

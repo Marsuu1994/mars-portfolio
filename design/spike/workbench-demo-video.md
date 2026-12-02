@@ -30,7 +30,7 @@ Mockup：`design/mockup/mockup-workbench-demo.html`（定档的 Workbench sectio
 
 ## Open questions
 
-网站这边只剩 Q8；其余的问题跟着视频去了 mars-video。
+网站这边的问题都定了；其余的问题跟着视频去了 mars-video。
 
 1. ~~文件夹叫 `video/` 可以吗？~~ **改判**：视频项目放进独立的私有仓库 `mars-video`，不在本仓库（理由见「已经定了的」）。
 2. ~~合成用 Remotion 还是剪辑软件？~~ **已定**：Remotion。之后的讨论在 mars-video。
@@ -39,7 +39,7 @@ Mockup：`design/mockup/mockup-workbench-demo.html`（定档的 Workbench sectio
 5. ~~录制用 demo 账号还是真实数据？~~ **已定**：真实数据。之后的讨论在 mars-video。
 6. 每个 beat 多长、总长多少：**移到 mars-video**（Q6）。
 7. 电脑外框和背景：**移到 mars-video**（Q7）；mockup 里的 A/B 并排还留着给 owner 看。
-8. 视频下面那行说明的文案：mockup 里有五版可以切换，推荐 B「Product demo with real data / The Claude chat is translated into English and trimmed for speed」。文案只说画面能证实的事（design language 3.6），所以翻译和剪辑都要说到。
+8. ~~视频下面那行说明的文案？~~ **已定**：一行，前面加星号：「*Product demo with real data, the Claude chat is translated into English and trimmed for speed」。
 9. ~~嵌入用两个 MP4 还是 Remotion Player？~~ **已定**：两个 MP4。
 10. render 在哪里跑：**移到 mars-video**（Q10）。
 - ~~desktop-only 版放在哪个宽度？~~ **没有了**：只做两个版本，跟着 demo 框的形状。
