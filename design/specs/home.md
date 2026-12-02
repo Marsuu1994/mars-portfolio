@@ -3,7 +3,7 @@
 ## Context
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
-- Rail: on desktop, a line down the right side, with one dot for each section. A phone has no rail.
+- Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
@@ -150,7 +150,7 @@
   - click the brand (A2): About is at the top, and the fill is empty
   - reload: the page is in `paper` again (ST-4)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
-  - a phone has no rail (RL-1), so no step looks at the fill or a dot
+  - a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - open the page: the brand is only its red dot
   - point at the fourth dot: left out
   - click the fourth dot: click **Work** in the header instead (A1): Work is at the top and current
