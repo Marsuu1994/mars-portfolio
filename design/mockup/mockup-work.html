@@ -32,9 +32,10 @@
   }
 })();
 </script>
-<!-- Work section · round 1 · awaiting the owner's review. Issue #12.
-     The Work section of the home page: its title, its tagline and three cases, each with its stage, its name,
-     View case and a complexity figure (Before → After). Started from the v1 mockup's Work; the case pages are #14.
+<!-- Work section · round 2 · awaiting the owner's review. Issue #12, PR #46 (reviews/pr-046.md).
+     The Work section of the home page: its title, its tagline and three cases, each a box like the product
+     section's card (seal strip, picture, text) growing small, medium, large, with a thin red dashed arrow
+     from each level to the next. The picture is the case's complexity figure (Before → After). Started from the v1 mockup's Work; the case pages are #14.
      Copy stays v1's: the tagline is a placeholder, and the case names are v1's internal system names (an open question). -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width, paper or ink),
      and shows only the chosen design; 决策 holds each decision, the options weighed and why, with sources;
@@ -123,9 +124,34 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <h2>第 1 轮 · 决定和理由 · 2026-12-01</h2>
-    <p>这一轮的每个决定都已经画进设计 tab：设计 tab 只有选中的那一个，考虑过、没选的只记在这里。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。和 v1 原稿不一样的地方，每条都标了「和 v1 不同」。</p>
+    <p>每一轮最新的在上面。设计 tab 只画定下来的；考虑过、没选的只记在这里。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。</p>
+    <h2>第 2 轮 · Mars 的改动 · 2026-12-02</h2>
+    <p>Mars 在 PR #46 上要的：三个 case 做成小、中、大三个变化；借 product section 的 box：seal、picture、text 三块，不要位置计数和 peek；seal 写 App - Jarvis、Systems - Email V2 Migration、Platform - Chase Commerce Center；App 到 Systems、Systems 到 Platform 之间各一个单向、细的红色虚线箭头指向下一个 level。下面是照做时我替 Mars 定的细节。</p>
 
+    <div class="round"><h3><span>R2-1</span>Box：照搬 section card 的骨架</h3><dl>
+      <dt>决定</dt><dd>和已建的 section card 同一个骨架（原则 5.1）：<code>--card</code> 底、hairline 边、3px 圆角；seal strip 是红点加 Geist Mono 11px 大写、字距 0.22em 的名字；picture 是 figure；text 是标题在左、View case 在同一行最右，描述在下面、最多两行。去掉了位置「1 / 3」和 peek。</dd>
+      <dt>文字</dt><dd>Seal 照 Mars 给的写，大写是 seal strip 的样式（同 product）。Text 区的标题和描述 Mars 没给，放占位（<b>Title placeholder</b>、<b>Description placeholder</b>），由 Mars 写。原来的「01 · App」stage 行和名字行拿掉了：seal 已经说了层面和名字（原则 1.1）。</dd>
+      <dt>考虑过</dt><dd>Text 区只放 View case、不要标题和描述：少一个占位，但和 product 的 card 骨架不一样了。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-2</span>小中大：按宽度长，靠左</h3><dl>
+      <dt>决定</dt><dd>桌面三个 box 宽 64% / 82% / 100%，都靠左对齐；手机 86% / 93% / 100%。图跟着 box 一起缩放，所以小 box 的高度也小，三个 box 面积大约 1 : 1.6 : 2.4。</dd>
+      <dt>理由</dt><dd>靠左和标题、tagline 同一条边，读起来是一级一级往右长出去。手机只有约 326px 宽，再小图里的字就读不了，所以手机上差距小一些，但三级还看得出来（原则 5.2：手机也是同一个意思）。</dd>
+      <dt>代价</dt><dd>桌面小 box 的图里 11px 的字显示约 8px，比第 1 轮全宽时小（第 1 轮 Q5 被这一轮推翻）。</dd>
+      <dt>考虑过</dt><dd>三个 box 居中、像金字塔一样往下变宽：左边的边对不齐标题；按高度递增（v1 的 15 / 21 / 29vh）：宽度不变时图会被裁或变形。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-3</span>Level 之间的红色虚线箭头</h3><dl>
+      <dt>决定</dt><dd>从上面 box 底边的正中往下，到下一个 box 的顶边：1px 的 <code>--accent</code> 红色虚线（3px 线、3px 空），末端一个开口的箭头，桌面 44px 高、手机 36px。不动、不能点（第 1 轮 Q6 的「不要链」被这一轮推翻）。</dd>
+      <dt>理由</dt><dd>箭头起在小 box 正中，因为 box 靠左、下一个更宽，正中往下一定落在下一个 box 里。用 <code>--accent</code> 不用红字的亮色：线不是字，墨主题里 3.6:1 已经过了非文字 3:1 的线（WCAG 1.4.11）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-4</span>内部系统名</h3><dl>
+      <dt>现在</dt><dd class="ask">Seal 用了 Mars 给的真名（Jarvis、Email V2 Migration、Chase Commerce Center）。第 1 轮的 Q8 还开着：上线时就用这些名字，还是像 PR #2 那样对外写抽象的？</dd>
+    </dl></div>
+
+    <h2 style="margin-top:28px">第 1 轮 · 决定和理由 · 2026-12-01</h2>
+    <p>第 1 轮的 Q5（三张一样宽）和 Q6（不要链）被第 2 轮推翻；其余还在。</p>
     <div class="round"><h3><span>Q1</span>入口：只有 View case 能点</h3><dl>
       <dt>决定</dt><dd>只有 <b>View case</b> 能点；点 stage、名字、figure 都没反应；指着 View case（桌面）加下划线。<b>和 v1 不同</b>：v1 整个 case 是一个链接。</dd>
       <dt>理由</dt><dd>Product section 已经定了「只有 View more 进 detail page」（product-section.md R1，reviews/pr-032.md 第 25 轮），两个 section 的「进 case」是同一件事，入口就是同一个（原则 5.1）。v1 整块能点，是因为 figure 是缩略图；这一版 figure 全宽、能读，读者会停在图上看，整块 hover 也违反原则 6.2（hover 越小越好）。</dd>
@@ -159,7 +185,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>框</dt><dd>每张图放在和 product section card 一样的纸上：<code>--card</code> 底、hairline 边、3px 圆角（原则 5.1）。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q5</span>三张 figure 一样宽，手机上重排</h3><dl>
+    <div class="round"><h3><span>Q5</span>三张 figure 一样宽，手机上重排 · 第 2 轮推翻了「一样宽」</h3><dl>
       <dt>决定</dt><dd>桌面三张一样宽，占满内容宽度（1280 宽的窗口约 741px，图里 11px 的字显示约 12.7px）。手机上 Before 在上、After 在下，中间一个往下的 indigo 箭头；第三张没有 Before / After，重排成 320 宽：四类用户 2×2，Shell 里的五块排两行，服务方块排两行。<b>和 v1 不同</b>：v1 是 15vh / 21vh / 29vh 递增。</dd>
       <dt>理由</dt><dd>v1 的高度按窗口高度算，800 高的窗口里第一张只有 226px 宽，图里的字缩到约 4px，读不了。「越来越复杂」已经由 stage（App → Systems → Platform）和画面（嵌套 → 缠绕 → 平台）在说（原则 1.1）。手机上 640 宽的图直接缩到约 326px，字只剩约 5.6px，所以手机要重排，不能只缩。</dd>
       <dt>代价</dt><dd>手机上前两张每张约 720px 高，差不多一屏；整个 section 在手机上约四屏长。</dd>
@@ -167,7 +193,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>来源</dt><dd>EU《Data visualisation guide › Responsiveness》（<a href="https://data.europa.eu/apps/data-visualisation-guide/responsiveness-scaling-visualisations">data.europa.eu</a>）：缩放适合竖长的图，文字和图形可以分开缩放；SitePoint《Make responsive SVG graphs》（<a href="https://www.sitepoint.com/make-responsive-svg-graphs-infographics/">sitepoint.com</a>）：图缩到约 500px 宽以下标签就读不了，要在断点换排法。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q6</span>不要串起三个 case 的链</h3><dl>
+    <div class="round"><h3><span>Q6</span>不要串起三个 case 的链 · 第 2 轮推翻</h3><dl>
       <dt>决定</dt><dd>三个 case 之间只留空白。<b>和 v1 不同</b>：v1 case 之间有一段 12px 的竖 hairline。</dd>
       <dt>理由</dt><dd>链在缩略图之间看得出来；figure 全宽以后，12px 的线夹在约 400px 高的图之间，看不出连着，拿掉不少什么（原则 1.1，owner 偏好「放着奇怪的东西就删」）。01 / 02 / 03 已经说了先后；页面右边还有一条 rail，再画一条竖线会和它抢。</dd>
       <dt>考虑过</dt><dd>保留 v1 的短竖线。</dd>
@@ -192,110 +218,110 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Work section · 第 1 轮 · 等 Mars review</h2>
+    <h2>Work section · 第 2 轮 · 等 Mars review</h2>
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>首页第四个 section「Work」的设计：标题、tagline、三个 case。从 v1 原稿的 Work 出发；case page 不在这次（#14）。</li>
-      <li>Tagline 是占位（红色虚线下划线），由 Mars 写。Case 名照 v1 写真名，是否对外用真名见决策 Q8。</li>
-      <li>颜色全部来自 themes.md 的变量，两个主题都画了（底部标签栏的「纸 / 墨」）。唯一的例外是墨主题的红字（决策 Q3）。</li>
-      <li>Header 和 rail 只是画出来做参照，按已建的样子简化过，不在这次设计里。</li>
+      <li>首页第四个 section「Work」：标题、tagline、三个 case box。从 v1 原稿的 Work 出发，第 2 轮按 Mars 的要求改成 product section 那样的 box；case page 不在这次（#14）。</li>
+      <li>Tagline、每个 box 的标题和描述是占位（红色虚线下划线），由 Mars 写。Seal 的文字是 Mars 给的。</li>
+      <li>颜色全部来自 themes.md 的变量，两个主题都画了。唯一的例外是墨主题的红字（决策 Q3）。</li>
+      <li>Header 和 rail 只是参照，按已建的样子简化过。</li>
     </ul>
 
     <h3>Section 里有什么</h3>
     <ul>
-      <li>从上到下：标题 <b>Work</b>、tagline、三个 case。</li>
-      <li>每个 case 从上到下：stage（Geist Mono 11px 大写、<code>--ink-muted</code>，如 <b>01 · App</b>）；名字在左、<b>View case →</b> 在同一行最右；一张 complexity figure。</li>
-      <li>三个 case 的顺序：01 · App · Jarvis；02 · Systems · Email；03 · Platform · Chase Commerce Center。</li>
-      <li>Figure：放在 card 纸上（<code>--card</code> 底、hairline 边、3px 圆角）。桌面占满内容宽度，Before 在左、After 在右，中间一个 indigo 箭头。手机上 Before 在上、After 在下，中间一个往下的 indigo 箭头；第三张没有 Before / After，手机上重排成窄版。</li>
-      <li>每张 figure 有一句给读屏的说明（照 v1 的 aria-label）。</li>
-      <li>View case 的样子和 product section 的 View more 一样（决策 Q2），只是字不同。</li>
+      <li>从上到下：标题 <b>Work</b>、tagline、三个 case box，中间两个红色虚线箭头。</li>
+      <li>三个 box 从小到大：<b>App - Jarvis</b>、<b>Systems - Email V2 Migration</b>、<b>Platform - Chase Commerce Center</b>。都靠左，桌面宽 64% / 82% / 100%，手机 86% / 93% / 100%。</li>
+      <li>每个 box 和 product section 的 section card 同一个骨架，从上到下三块：
+        <ul>
+          <li>Seal strip：红点、名字（Geist Mono 大写）。没有位置计数。</li>
+          <li>Picture：这个 case 的 complexity figure，占满 box 的宽度。桌面 Before 在左、After 在右；手机 Before 在上、After 在下；第三张没有 Before / After，手机上重排成窄版。没有 peek。</li>
+          <li>Text：标题在左、<b>View case →</b> 在同一行最右；描述在下面，最多两行，再长用省略号截掉。</li>
+        </ul>
+      </li>
+      <li>箭头：从上一个 box 底边正中往下，到下一个 box 顶边；1px 红色虚线，末端一个开口的箭头；桌面 44px 高，手机 36px。</li>
+      <li>每张 figure 有一句给读屏的说明；箭头是装饰，读屏跳过。</li>
     </ul>
 
     <h3>三张 figure 画什么（照 v1）</h3>
     <ul>
-      <li><b>Jarvis</b>：Before 是十几层嵌套的框，最里面一个 panel；下面写加一个 panel 要做的三件事，小结「10+ nested layers. Nobody wanted to touch it.」。After 是一棵扁平的树：App → 两个 Dashboard → 六个 panel，四个实心（React）、两个虚线（Angular, not yet），右边一个往上的箭头「leaves first」，下面写两个框架同时跑、不停机、没有 UX 和 API 改动。</li>
-      <li><b>Email</b>：Before 是七个散开的框（Download service、Partner service、Monolith (retiring)、三个 repo、Third-party mailer），之间缠着线，两处「owner?」，小结「Three teams, several repos, one retiring monolith.」。After 是一条四步的路径：A download request → Download service → One message, one schema → Email service，下面一张小卡「To add an email: 1 Configure it. 2 Write its business logic.」，小结「A new email became configuration.」。</li>
-      <li><b>Chase Commerce Center</b>：上面四类用户（Small business、Mid-market、Enterprise、Several countries）→ 一个 Shell，按每个商户的权限在运行时加载五个部分（Onboarding 实心，下面一行说明它），再下面是共享组件库和 design token、Backend-for-frontend、一排领域服务，小结「Domain services, across the payment stacks」。</li>
+      <li><b>Jarvis</b>：Before 是十几层嵌套的框，最里面一个 panel，下面写加一个 panel 要做的三件事；After 是一棵扁平的树，四个 panel 已是 React、两个还是 Angular，「leaves first」往上的箭头。</li>
+      <li><b>Email V2 Migration</b>：Before 是七个散开、缠在一起的服务和 repo，两处「owner?」；After 是一条四步的路径，加一封邮件只要配置和写业务逻辑。</li>
+      <li><b>Chase Commerce Center</b>：四类用户 → 一个 Shell，按商户权限在运行时加载五个部分；下面是共享组件库、BFF、一排领域服务。</li>
     </ul>
 
     <h3>动效和交互清单</h3>
     <ul>
       <li>指着 View case（桌面）：加下划线，没有过渡。手机上没有变化。</li>
-      <li>点 View case：case page 还没做，header 下面正中弹「Coming soon」banner，淡入约 0.2 秒，约 1.3 秒后淡出；同一时间只有一条，再点会重新计时（和 product section 共用同一个 banner）。</li>
-      <li>点名字、stage、figure：没有反应（决策 Q1）。</li>
-      <li>Section 里没有别的动效：figure 是静的，不随滚动出现。</li>
+      <li>点 View case：header 下面正中弹「Coming soon」banner，淡入约 0.2 秒，约 1.3 秒后淡出；同一时间只有一条，再点重新计时（和 product section 共用）。</li>
+      <li>点 seal、figure、标题、描述、箭头：没有反应。Box 本身没有 hover、press 的样子。</li>
+      <li>箭头和 figure 都是静的，不随滚动出现。</li>
       <li>系统开了减少动效：banner 直接出现、直接消失。</li>
     </ul>
-
   </div>
 </div>
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 1 轮</h2>
-    <p>定档后会写成 <code>design/specs/work-section.md</code>（Work section 有自己的内容，按 specs/README 单独一份），首页的 <code>home.md</code> 里 Work 那条指过去。按这一版的决定写；Mars 推翻哪个决定，这里跟着改。颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
+    <h2>Spec 大纲 · 第 2 轮</h2>
+    <p>定档后写成 <code>design/specs/work-section.md</code>（Work section 有自己的内容，单独一份），首页 <code>home.md</code> 里 Work 那条指过去。颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
     <ul class="outline">
-      <li>Work section：首页第四个 section，标题 <b>Work</b>。从上到下是标题、tagline、三个 case。</li>
-      <li>Case：一段工作经历里的一个难题，有 stage、名字、View case 和一张 complexity figure。</li>
-      <li>Stage：case 的编号和它所在的层面，如 <b>01 · App</b>。</li>
-      <li>Complexity figure：一张图，画这个 case 之前有多乱、之后变成什么样（Before → After）。概念图，不是截图。</li>
-      <li>View case：去 case page 的链接。</li>
-      <li>Case page：一个 case 自己的页面，还没设计（#14），先用 Coming soon banner 代替（product-section.md 的 BAN-1）。</li>
+      <li>Work section：首页第四个 section，标题 <b>Work</b>。从上到下是标题、tagline、三个 case box。</li>
+      <li>Case：一段工作里的一个难题，三个，从小到大：App、Systems、Platform。</li>
+      <li>Case box：一个 case 的框，和 product section 的 section card 长得一样，从上到下是 seal strip、picture、text。</li>
+      <li>Seal strip：box 顶上的一条，写 case 的层面和名字。</li>
+      <li>Complexity figure：picture 里的图，画之前有多乱、之后变成什么样。概念图，不是截图。</li>
+      <li>Level 箭头：两个 box 之间的红色虚线箭头，指向下一个、更大的 level。</li>
+      <li>View case：去 case page 的链接。Case page 还没设计（#14），先用 Coming soon banner 代替。</li>
     </ul>
 
     <h3>Section</h3>
     <ul class="outline">
-      <li>从上到下：标题、tagline、三个 case，按 01、02、03 的顺序，桌面和手机一样一列。</li>
-      <li>Case 之间只有空白，没有线。</li>
+      <li>三个 box 一列，从上到下：<b>App - Jarvis</b>、<b>Systems - Email V2 Migration</b>、<b>Platform - Chase Commerce Center</b>。</li>
+      <li>三个 box 一个比一个宽，左边对齐；最下面的和内容一样宽。手机上也是一个比一个宽，只是差得少一点。</li>
+      <li>App 和 Systems 之间、Systems 和 Platform 之间各一个箭头，从上面 box 的底边正中，指到下面的 box。</li>
     </ul>
 
-    <h3>Case</h3>
+    <h3>Case box</h3>
     <ul class="outline">
-      <li>从上到下：stage；名字在左、View case 在同一行最右；figure。</li>
-      <li>三个 case：<b>01 · App</b> Jarvis、<b>02 · Systems</b> Email、<b>03 · Platform</b> Chase Commerce Center。<span class="ask">名字待 Q8。</span></li>
-      <li>View case 是红色小字加 →，和 product section 的 View more 一样（product-section.md TXT-3），只是字不同。</li>
-      <li>名字很长、手机上放不下时，名字换行，View case 不换行、留在第一行的最右。</li>
-    </ul>
-
-    <h3>Figure</h3>
-    <ul class="outline">
-      <li>每张 figure 都和内容一样宽，三张一样宽。</li>
-      <li>01 和 02 有 Before 和 After：
+      <li>从上到下三块：seal strip、picture、text。没有位置计数，没有 peek，一个 box 只有一个 case。</li>
+      <li>Seal strip：左边一个红点，然后是名字。</li>
+      <li>Picture：这个 case 的 figure，和 box 一样宽。
         <ul>
-          <li>桌面：Before 在左、After 在右，中间一个指向 After 的箭头；</li>
-          <li>手机：Before 在上、After 在下，中间一个往下的箭头。</li>
+          <li>App 和 Systems 有 Before 和 After：桌面左右排，手机上下排，中间一个指向 After 的箭头；</li>
+          <li>Platform 只有一张图，手机上重排成窄版，内容一样。</li>
         </ul>
       </li>
-      <li>03 只有一张图，手机上重排成窄版，内容一样。</li>
-      <li>Figure 跟着主题变：纸和墨下都是同一张图，只是颜色不同。</li>
+      <li>Text：标题在左，View case 在同一行最右；描述在下面，最多两行，再长用省略号截掉。</li>
+      <li>View case 和 product section 的 View more 长得一样（红色小字加 →），只是字不同。</li>
       <li>每张 figure 有一句文字说明，给看不到图的人。</li>
     </ul>
 
     <h3>Actions</h3>
     <ul class="outline">
-      <li>点 View case → 打开 case page；case page 还没做时弹 Coming soon banner。</li>
+      <li>点 View case → 打开 case page；还没做时弹 Coming soon banner。</li>
       <li>指着 View case（桌面）→ 加下划线。手机上没有变化。</li>
     </ul>
 
     <h3>Rules</h3>
     <ul class="outline">
-      <li>只有 View case 能打开 case；点 stage、名字、figure 都没有反应。</li>
+      <li>只有 View case 能打开 case；点 seal、figure、标题、描述、箭头都没有反应。</li>
       <li>Coming soon banner 和 product section 的是同一个：同一时间只有一条，再点重新计时。</li>
+      <li>Box 和箭头都不动。</li>
     </ul>
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>桌面：打开首页，滚到 Work，看到三个 case 按 01、02、03 排；点 02 的 View case，Coming soon banner 出现；点 02 的 figure，什么都不发生。</li>
-      <li>手机：同上，并且 01 的 Before 在 After 上面。</li>
+      <li>桌面：打开首页，滚到 Work，看到三个 box 从小到大，中间两个箭头；点 Systems 的 View case，Coming soon banner 出现；点 Systems 的图，什么都不发生。</li>
+      <li>手机：同上，并且 App 的 Before 在 After 上面。</li>
     </ul>
 
     <h3>留给 spec 的问题</h3>
     <ul class="outline">
       <li class="ask">墨主题的红字（Q3）：加一个红字变量，已建的 View more 也换成它，算在这次的 spec 里，还是单开一个 enhancement？</li>
-      <li class="ask">Figure 的文字（标注、小结）放在 content 文件里还是 SVG 组件里：放 content 文件，测试能读同一份字；放组件里，画和字在一起好改。</li>
+      <li class="ask">Section card 要不要抽出一个共用的 box（seal strip + picture + text），product 的 card 在它上面加 carousel：spec 只写看得到的样子，这个留给实现。</li>
     </ul>
   </div>
 </div>
@@ -369,19 +395,30 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
 .sec-h { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 "Geist", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 .sec-tag { margin: 6px 0 0; font: 400 15px/1.4 "Geist", sans-serif; color: var(--ink-muted); }
 .ph-copy { text-decoration: underline dashed var(--accent) 1px; text-underline-offset: 3px; }
-.cases { display: flex; flex-direction: column; gap: 44px; }
-.case { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.stage { margin: 0; font: 400 11px/1.3 "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
-.case-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; margin-bottom: 6px; }
+/* Each case is a box like the product section's section card (SectionCard.tsx): seal strip, picture, text.
+   The three boxes grow, small, medium, large, and a thin red dashed arrow leads from each to the next. */
+.cases { display: flex; flex-direction: column; align-items: flex-start; }
+.case { --w: 100%; width: var(--w); display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--ink); }
+.case.size-s { --w: 64%; }
+.case.size-m { --w: 82%; }
+.seal-strip { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--hairline); font: 500 11px/1 "Geist Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+.seal-strip .dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--accent); }
+.figbox { display: block; margin: 0; border-bottom: 1px solid var(--hairline); }
+.figbox svg { display: block; width: 100%; height: auto; }
+.figbox .p { display: none; }
+.text { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px 14px; }
+.case-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
 .name { margin: 0; min-width: 0; font: 600 16px/1.3 "Geist", sans-serif; letter-spacing: -0.005em; color: var(--ink); }
+.desc { margin: 0; font: 400 13.5px/1.5 "Geist", sans-serif; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* View case: the same as the built View more (src/components/site/product-section/CaseText.tsx) */
 .more { flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; white-space: nowrap; font: 400 12px/1.3 "Geist", sans-serif; letter-spacing: .02em; color: var(--accent-text); }
 @media (hover: hover) {
   .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
-.figbox { display: block; width: 100%; margin: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); overflow: hidden; }
-.figbox svg { display: block; width: 100%; height: auto; }
-.figbox .p { display: none; }
+/* The arrow to the next level: down from the middle of the box above, into the box below */
+.level-arrow { display: block; width: 12px; height: 44px; margin-left: calc(var(--at) - 6px); }
+.level-arrow path { fill: none; stroke: var(--accent); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.level-arrow .shaft { stroke-dasharray: 3 3; }
 
 /* The figures' pen: the theme's variables, Geist and Geist Mono */
 .fig text { font-family: "Geist", sans-serif; font-size: 11px; fill: var(--ink-soft); }
@@ -424,7 +461,11 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
   .nav-links { gap: 14px; font-size: 12.5px; }
   .seal { width: 28px; height: 28px; font-size: 15px; }
   .work { padding-top: 82px; }
-  .cases { gap: 36px; }
+  .case.size-s { --w: 86%; }
+  .case.size-m { --w: 93%; }
+  .level-arrow { height: 36px; }
+  .level-arrow.after-s { --at: 43% !important; }
+  .level-arrow.after-m { --at: 46.5% !important; }
   .figbox .d { display: none; }
   .figbox .p { display: block; }
   .banner { top: 66px; }
@@ -451,20 +492,31 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
       <p class="sec-tag"><span class="ph-copy">Tagline placeholder</span></p>
     </header>
     <div class="cases">
-      <article class="case" data-fig="legacy">
-        <p class="stage">01 · App</p>
-        <div class="case-line"><h3 class="name">Jarvis</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+      <article class="case size-s" data-fig="legacy" aria-label="App - Jarvis">
+        <div class="seal-strip"><span class="dot"></span><span>App - Jarvis</span></div>
         <figure class="figbox"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
       </article>
-      <article class="case" data-fig="tangle">
-        <p class="stage">02 · Systems</p>
-        <div class="case-line"><h3 class="name">Email</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+      <svg class="level-arrow after-s" style="--at: 32%" viewBox="0 0 12 44" aria-hidden="true"><path class="shaft" d="M6 2V40"/><path d="M2 35L6 41L10 35"/></svg>
+      <article class="case size-m" data-fig="tangle" aria-label="Systems - Email V2 Migration">
+        <div class="seal-strip"><span class="dot"></span><span>Systems - Email V2 Migration</span></div>
         <figure class="figbox"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
       </article>
-      <article class="case" data-fig="platform">
-        <p class="stage">03 · Platform</p>
-        <div class="case-line"><h3 class="name">Chase Commerce Center</h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+      <svg class="level-arrow after-m" style="--at: 41%" viewBox="0 0 12 44" aria-hidden="true"><path class="shaft" d="M6 2V40"/><path d="M2 35L6 41L10 35"/></svg>
+      <article class="case size-l" data-fig="platform" aria-label="Platform - Chase Commerce Center">
+        <div class="seal-strip"><span class="dot"></span><span>Platform - Chase Commerce Center</span></div>
         <figure class="figbox"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View case <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
       </article>
     </div>
   </section>
