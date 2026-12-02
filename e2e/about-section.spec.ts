@@ -150,7 +150,7 @@ test('PUN-1 ROLE-1 the punchline is drawn in a serif, software engineer in squar
     };
   };
   expect(await punchline(page).evaluate(faceOf)).toEqual({
-    face: 'Source Serif 4',
+    face: 'sourceSerif',
     loaded: true,
   });
   const words = roleItems(page);
@@ -160,7 +160,7 @@ test('PUN-1 ROLE-1 the punchline is drawn in a serif, software engineer in squar
     loaded: true,
   });
   expect(await words.nth(3).getByText(ROLE_WORDS[3]).evaluate(faceOf)).toEqual({
-    face: 'Cormorant Garamond',
+    face: 'cormorant',
     loaded: true,
   });
 });
