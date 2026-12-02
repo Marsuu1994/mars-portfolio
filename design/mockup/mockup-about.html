@@ -176,6 +176,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>和 v1 原稿不一样的地方</h3>
     <ul>
+      <li>Punchline 换成「Crafting artifacts on an eternal journey of self exploration」（Mars，第 2 轮）。</li>
       <li>没有印章、没有签名（印章已在 header；签名见 1）。</li>
       <li>左对齐，不居中（1）。</li>
       <li>不加载 Nunito、Cormorant Garamond；self explorer 和 code artist 换成 Source Serif 4（2）。</li>
@@ -196,7 +197,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>这一版是什么</h3>
     <ul>
       <li>画的是 <code>/v1</code> 的第一屏：header、About、下面露出的 Mars Workbench 标题、tagline 和 demo 的框。Rail 画成静止的（About 是当前 section）。背景烟花没画：桌面上它们只在两边空白里，手机上避开文字（home spec FW-2），About 要加进避开的范围。</li>
-      <li>文字全部照 v1 原稿，没有新写的文案：名字「Mars Chu」、punchline「Engineer by trade, explorer by nature.」、五个角色词。</li>
+      <li>文字：名字「Mars Chu」和五个角色词照 v1 原稿；punchline 是 Mars 第 2 轮换的「Crafting artifacts on an eternal journey of self exploration」。</li>
       <li>颜色全部用主题变量（<code>themes.md</code>）；角色词的绿、金、彩虹是新变量，要加进主题和 <code>themes.md</code> 的表（决策 3）。</li>
       <li>底栏的 paper / ink 和 header 的印章都能切换主题；不选时跟系统。</li>
     </ul>
@@ -204,7 +205,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>About 里有什么</h3>
     <ul>
       <li>名字：小号 mono 大写、加字距、灰色，是页面的 h1。</li>
-      <li>Punchline：页面上最大的字，serif，桌面两行、手机两到三行。</li>
+      <li>Punchline：页面上最大的字，serif，桌面两行、手机三行（360 宽的手机四行）。</li>
       <li>角色词：桌面一行，用细竖线隔开；手机一行一个。每个词自己的字体和颜色（决策 2、3）。</li>
       <li>About 没有「About」这样的 section 标题，也没有可以点的东西。</li>
     </ul>
@@ -248,7 +249,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul class="outline">
       <li>About section：首页的第一个 section，在 header 正下方。从上到下是名字、punchline、角色词。</li>
       <li>名字：「Mars Chu」，一行小字，是整个页面的主标题。</li>
-      <li>Punchline：一句话，「Engineer by trade, explorer by nature.」，页面上最大的字。</li>
+      <li>Punchline：一句话，「Crafting artifacts on an eternal journey of self exploration」，页面上最大的字。</li>
       <li>角色词：五个词，每个有自己的字体和颜色。</li>
     </ul>
 
@@ -445,7 +446,7 @@ section:first-of-type { border-top: 0; }
   <section class="ab" id="about" aria-labelledby="ab-name">
     <div class="ab-stack">
       <h1 class="ab-name" id="ab-name">Mars Chu</h1>
-      <p class="ab-punch">Engineer by trade, explorer by nature.</p>
+      <p class="ab-punch">Crafting artifacts on an eternal journey of self exploration</p>
       <ul class="ab-roles" aria-label="Roles">
         <li class="r r-se">software engineer</li>
         <li class="r r-sx">self explorer</li>
