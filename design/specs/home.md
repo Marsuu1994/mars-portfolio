@@ -60,7 +60,7 @@
 - *(pending)* **SEC-7** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects**, **Work** and **Contact**: WIP, each only its title for now.
+  - **Projects**, **Work** and **Contact**: WIP (work in progress), not built yet, so each shows only its title for now.
 - *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
 - *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
