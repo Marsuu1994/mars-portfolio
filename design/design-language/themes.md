@@ -27,8 +27,19 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
 | `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction (not used yet) |
 | `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure (not used yet) |
+| `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |
+| `--gold` | `#7a5a12` | 6.1 / 5.2 | `#d9b456` | 8.0 / 8.9 | the gold between its ends and its light |
+| `--gold-light` | `#8f6d16` | 4.6 / 3.9 | `#f1d993` | 11.4 / 12.6 | the light in the middle of the gold |
+| `--rainbow-pink` | `#d6336c` | 4.4 / 3.8 | `#ff6b9a` | 5.9 / 6.5 | the rainbow through About's raver, from pink… |
+| `--rainbow-orange` | `#c94f0a` | 4.4 / 3.7 | `#ff9a4d` | 7.6 / 8.4 | …orange… |
+| `--rainbow-yellow` | `#a87400` | 3.9 / 3.3 | `#ffd43b` | 11.2 / 12.3 | …yellow… |
+| `--rainbow-green` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | …green… |
+| `--rainbow-blue` | `#1c7ed6` | 4.0 / 3.4 | `#4dabf7` | 6.4 / 7.1 | …blue… |
+| `--rainbow-violet` | `#7048e8` | 5.3 / 4.5 | `#b197fc` | 6.6 / 7.3 | …to violet |
 
 Indigo and umber are the two tints of 浅绛, kept for the case figures. The red in ink is 3.6:1 on the sheet, and 3.5:1 on a card: the skeleton uses it only for dots, lines and fills, never text. The product section's View more is the first red text, at 12px, as its mockup drew it; `#e8695a` (5.0:1 on the sheet) is the alternative to weigh. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
+
+The gold and the rainbow are About's two touches of colour, on its role words only, which the Colour rules allow ("details may be refined, such as the role words in About"). Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`). In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet; in ink they are v1's.
 
 The fireworks' colours are the one colour that doesn't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
 

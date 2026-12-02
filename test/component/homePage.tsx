@@ -33,9 +33,9 @@ export const dotCircle = (section: Section) =>
   railDot(section).element().firstElementChild as HTMLElement;
 export const sectionTitle = (section: Section) =>
   page.getByRole('heading', {level: 2, name: section.title, exact: true});
-/** A section's box: the element its title sits in */
+/** A section's box, found by its address: About has no title */
 export const sectionOf = (section: Section) =>
-  sectionTitle(section).element().closest('section') as HTMLElement;
+  document.getElementById(section.id) as HTMLElement;
 /** A tooltip's label box, found by its text */
 export const tooltip = (label: string) =>
   page.getByText(label, {exact: true}).first();
@@ -157,6 +157,13 @@ export const motionsOn = (element: Element) =>
 
 /** The motions playing anywhere on the page */
 export const motionsOnPage = () => document.getAnimations().map(motionOf);
+
+/** The transitions playing anywhere on the page: what fades from one look to another */
+export const transitionsOnPage = () =>
+  document
+    .getAnimations()
+    .filter(animation => animation instanceof CSSTransition)
+    .map(motionOf);
 
 const motionOf = (animation: Animation) => ({
   name:

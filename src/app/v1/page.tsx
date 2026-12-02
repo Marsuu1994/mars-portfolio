@@ -7,23 +7,44 @@ import {classNames} from '@/components/ui/classNames';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
-import {PAGE_HEADING} from './constants';
+import {AboutSection} from '@/components/site/about-section/AboutSection';
+import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 
 /** The page lives at /v1 until every section is built (#7). */
 export const metadata: Metadata = {robots: {index: false, follow: false}};
 
-/** Mars Workbench has its content; the other sections are only a title for now. */
-const renderSection = (section: Section) =>
-  section.id === SectionId.Workbench ? (
-    <ProductSection
-      key={section.id}
-      section={section}
-      tagline={PRODUCT_TAGLINE}
-      cards={SECTION_CARDS}
-    />
-  ) : (
-    <SectionPlaceholder key={section.id} section={section} />
-  );
+/** About and Mars Workbench have their content; the other sections are only a title for now. */
+const renderSection = (section: Section) => {
+  switch (section.id) {
+    case SectionId.About:
+      return (
+        <AboutSection
+          key={section.id}
+          section={section}
+          name={ABOUT_NAME}
+          punchline={ABOUT_PUNCHLINE}
+          roleWords={ROLE_WORDS}
+        />
+      );
+    case SectionId.Workbench:
+      return (
+        <ProductSection
+          key={section.id}
+          section={section}
+          tagline={PRODUCT_TAGLINE}
+          cards={SECTION_CARDS}
+        />
+      );
+    case SectionId.Projects:
+    case SectionId.Work:
+    case SectionId.Contact:
+      return <SectionPlaceholder key={section.id} section={section} />;
+    default: {
+      const unhandled: never = section.id;
+      throw new Error(`No section for ${String(unhandled)}`);
+    }
+  }
+};
 
 export default function V1Page() {
   return (
@@ -39,7 +60,6 @@ export default function V1Page() {
             'paper-grain bg-sheet sheet:shadow-sheet max-sheet:bg-transparent max-sheet:bg-none',
           )}
         >
-          <h1 className="sr-only">{PAGE_HEADING}</h1>
           {SECTIONS.map(renderSection)}
         </main>
       </PageChrome>

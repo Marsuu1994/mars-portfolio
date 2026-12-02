@@ -82,11 +82,13 @@ export const pageIsInk = (page: Page) =>
     return (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255 < 0.5;
   });
 
+/** A section, by its address: About has no title to find it by */
+export const sectionOf = (page: Page, section: Section) =>
+  page.locator(`#${section.id}`);
+
 /** A section's top edge in the window */
 export const sectionTop = async (page: Page, section: Section) =>
-  (await sectionTitle(page, section).evaluate(
-    title => title.closest('section')?.getBoundingClientRect().top,
-  )) ?? Number.NaN;
+  (await sectionOf(page, section).boundingBox())?.y ?? Number.NaN;
 
 /** Whether each rail dot is filled red, top to bottom */
 export const dotsFilled = (page: Page) =>

@@ -56,21 +56,18 @@
 
 ## Body - sections
 
-- *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title. Replaced by SEC-7.
-- *(pending)* **SEC-7** Five sections, in this order:
+- **SEC-7** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
   - **Projects**, **Work** and **Contact**: WIP (work in progress), not built yet, so each shows only its title for now.
-- *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
-- *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
+- **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
 - **SEC-6** Where a section's content sits in it:
   - desktop: across the sheet, with the same margin on its left and its right;
   - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
-- *(removing)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header. Replaced by SEC-9.
-- *(pending)* **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
+- **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
   - `#about`: the top of the page;
   - any other: the section's title just below the header.
 
@@ -85,10 +82,7 @@
 ## Fireworks
 
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
-- *(removing)* **FW-2** Replaced by FW-7. Where they go off:
-  - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, but never on a section title, the header or the rail: neither where a firework bursts nor along the trail it rises on.
-- *(pending)* **FW-7** Where they go off:
+- **FW-7** Where they go off:
   - desktop: only in the margins on either side of the sheet;
   - phone: anywhere, but never on a section title, on About's name, punchline or role words, on the header or on the rail: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
@@ -102,9 +96,7 @@
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - Reduced motion: the page jumps there at once.
-- *(removing)* **MO-2** Replaced by MO-9. Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
-  - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
-- *(pending)* **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+- **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
   - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.

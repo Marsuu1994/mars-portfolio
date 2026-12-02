@@ -56,7 +56,7 @@ export const SPACING = 1.6;
 /** How many random spots a new firework tries before it gives up */
 export const PLACEMENT_TRIES = 16;
 
-/** Where fireworks may go off (spec FW-2) */
+/** Where fireworks may go off (spec FW-7) */
 export const CLEARANCE = {
   /** Below the header: its 56px and a gap */
   top: 56 + 28,
@@ -81,7 +81,7 @@ export const DRAW_MARGIN = 80;
 /** The canvas is drawn at the screen's pixel ratio, at most this */
 export const MAX_PIXEL_RATIO = 2;
 
-/** Marks an element fireworks never go off on, on a phone (spec FW-2). */
+/** Marks an element fireworks never go off on, on a phone (spec FW-7). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};
 /** Marks the sheet, whose margins hold the fireworks on desktop. */
 export const FIREWORKS_SHEET_PROPS = {'data-fireworks-sheet': ''};
