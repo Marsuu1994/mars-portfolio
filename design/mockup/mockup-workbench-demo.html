@@ -32,12 +32,12 @@
   }
 })();
 </script>
-<!-- Workbench demo · round 8 · 2026-12-02 · not decided.
+<!-- Workbench demo · final version · decided 2026-12-02 (the owner, round 9; reviews/pr-021.md).
      The demo video in the Mars Workbench section (#10), as design/spike/workbench-demo-video.md plans it:
      five beats, two versions shaped like the decided section's demo slot (desktop 16:10, a laptop and a phone;
      mobile 4:5, the phone alone), on a blurred background, both devices in step at every beat.
-     The section around it is design/mockup/mockup-workbench-cards.html as decided, copied as is, except the sheet:
-     two thirds of the window on desktop (round 5), where the site and the cards mockup still use half.
+     The section around it is design/mockup/mockup-workbench-cards.html as decided, copied as is, except the sheet,
+     two thirds of the window on desktop (round 5), and the breakpoint, 900px as on the site (round 9).
      Everything inside the video is a stand-in drawn in CSS; the real video uses real screenshots and recordings.
      Moved here from the private claude.ai mockup of 2026-11-28; that one's options are gone (see the 决策 tab). -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the page in a frame (desktop or phone width),
@@ -113,8 +113,18 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <h2>决策 · Workbench demo 视频</h2>
+    <h2>决策 · Workbench demo 视频 · 2026-12-02 定档</h2>
     <p>每一轮选了什么、放弃了什么、为什么，最新的在上面。画面里只留选中的方案。spike：<code>design/spike/workbench-demo-video.md</code>（PR #21）。</p>
+
+    <div class="round">
+      <h3>Round 9 · 2026-12-02 · 定档</h3>
+      <ul>
+        <li><span class="tag pick">选</span><b>定档</b>：owner 确认这份 mockup 定档，接下来写 spec，再单独一个 PR 实现。</li>
+        <li><span class="tag pick">选</span><b>断点</b>：900px。站点的 demo 框在 900px（站点唯一的版面断点，纸和单栏在这里切换）从 16:10 变成 4:5，视频跟着框走（Round 4），所以 900px 及以上放 desktop 版，900px 以下放 mobile 版。画面里的页面也改成在 900px 切换。</li>
+        <li><span class="tag drop">放弃</span>700px：站点没有这个断点，要用它就得把 demo 框也改到 700px 切换。</li>
+        <li><span class="tag">注意</span>560 到 900px 之间（比如平板竖屏）框占满栏宽、是 4:5，mobile 版会比较大：窗口 800px 宽时约 736×920。</li>
+      </ul>
+    </div>
 
     <div class="round">
       <h3>Round 8 · 2026-12-02</h3>
@@ -227,7 +237,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
     <h3>这个设计加了什么</h3>
     <ol>
       <li>Workbench section 的 demo 格放一个视频：静音、行内播放，没有控件。section 进入视野才开始播，滑走就暂停，播完一次停下，出现 Replay 按钮。section 的其余部分（标题、tagline、四张卡）照定档的 <code>mockup-workbench-cards.html</code>，这里只是把它的 demo 占位框换成视频。</li>
-      <li>视频的形状就是 demo 框的形状：700px 以上放 desktop 版（16:10，电脑和手机并排），700px 及以下放 mobile 版（4:5，只有手机）。宽度跟着 section 的栏宽。</li>
+      <li>视频的形状就是 demo 框的形状：900px 及以上放 desktop 版（16:10，电脑和手机并排），900px 以下放 mobile 版（4:5，只有手机）。宽度跟着 section 的栏宽。</li>
       <li>视频下面一行小字，前面加星号：「*Product demo with real data, the Claude chat is translated into English and trimmed for speed」。窄的时候自然折行。</li>
       <li>视频里：一台电脑、一台手机，各有外框，背景是一张模糊的桌面照片。外框里是 app 和 Claude app 的画面。</li>
     </ol>
@@ -272,7 +282,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.55 
       <li>视频至少一半进入视野时，从头开始自动播放。</li>
       <li>视频不到一半在视野里时暂停，不在后台播放；回到视野里从暂停的地方接着播。</li>
       <li>只播一次，不循环：播完停在最后一帧，框中间出现 Replay 按钮。点一下从头再播，播完再出现。</li>
-      <li>视频放在 demo 框里，形状和框一样：700px 以上放 desktop 版（16:10），700px 及以下放 mobile 版（4:5）。</li>
+      <li>视频放在 demo 框里，形状和框一样：900px 及以上放 desktop 版（16:10），900px 以下放 mobile 版（4:5）。</li>
       <li>视频加载失败：一直显示 poster，没有按钮。</li>
       <li>开了减少动效：不自动播放，显示 poster 和 Play 按钮，点一下才播，播完和平常一样出现 Replay。</li>
       <li>切主题不影响视频，画面在两个主题下一样。</li>
@@ -402,7 +412,7 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
 
 /* ===== phone: the whole page is the sheet, one column ===== */
 .nav-links .short { display: none; }
-@media (max-width: 700px) {
+@media (max-width: 899.98px) {
   :root { --col: 100%; }
   body { background-color: var(--sheet); }
   main { background: transparent; box-shadow: none; }
@@ -999,11 +1009,11 @@ main { width: var(--col); margin: 0 auto; background-color: var(--sheet); backgr
   var q7a = Video(document.getElementById('q7a')), q7b = Video(document.getElementById('q7b'));
   q7a.draw(16, false); q7b.draw(16, false);
 
-  /* Which version the page shows: desktop (laptop and phone) above the phone breakpoint, mobile (the phone alone) at or below it. */
-  var PHONE_MAX = 700;
+  /* Which version the page shows: desktop (laptop and phone) at the 900px breakpoint and up, mobile (the phone alone) below it. */
+  var DESKTOP_MIN = 900;
   var compMode = 'auto';
   function applyComp() {
-    var comp = compMode === 'auto' ? (window.innerWidth > PHONE_MAX ? 'desk' : 'mobile') : compMode;
+    var comp = compMode === 'auto' ? (window.innerWidth >= DESKTOP_MIN ? 'desk' : 'mobile') : compMode;
     stage.dataset.comp = comp;
     requestAnimationFrame(main.fit);
   }
