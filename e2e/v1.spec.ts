@@ -41,9 +41,15 @@ const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 const otherTheme = (theme: Theme) =>
   theme === Theme.Ink ? Theme.Paper : Theme.Ink;
 
+/**
+ * Open the page and wait for its scripts and fonts. Not for the network to go
+ * idle: opened at #workbench, the demo video plays at once, and while it
+ * plays Chromium keeps the video's request open to fetch the rest as needed.
+ */
 const openPage = async (page: Page, hash = '') => {
   await page.goto(`${V1_PATH}${hash}`);
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready);
 };
 
 /** Wait until the page shows `theme`, with the seal saying so. */
