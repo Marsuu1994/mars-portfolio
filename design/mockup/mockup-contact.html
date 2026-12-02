@@ -32,9 +32,9 @@
   }
 })();
 </script>
-<!-- Contact section · draft 1 · 2026-12-01 · not decided. Issue #13.
+<!-- Contact section · final version · decided 2026-12-02 (the owner, round 2). Issue #13.
      The Contact section as it sits at the bottom of the home page (/v1): its title, its line, and three ways to reach Mars.
-     No form and no input of any kind (the owner's brief). Every address is a placeholder: the owner fills them in.
+     No form and no input of any kind (the owner's brief). The addresses are the owner's own, given in round 2.
      Built from the v1 mockup's Contact (the private claude.ai artifact the owner decided), minus its letter form. -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the page in a frame (desktop or phone width, paper or ink),
      决策 logs each choice and what was weighed against it, 注释 lists what the design adds and every motion,
@@ -119,8 +119,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <h2>决策 · 初稿（agent 自己定的，等 Mars review）</h2>
-    <p>这一轮 Mars 交代：不要表单、不要任何输入，联系方式全放占位，中间要决定的事 agent 自己定、最后给理由。下面每一块是一个决定：选了什么、比过什么、为什么。去掉的方案只记在这里，设计 tab 只画选中的。最可能被推翻的几条标了「请 Mars 看」。</p>
+    <h2>决策 · 2026-12-02 定档</h2>
+    <p>第 2 轮在最上面；下面 1–8 是第 1 轮 agent 自己定的决定，第 2 轮改过的地方已经照改。第 1 轮 Mars 交代：不要表单、不要任何输入，联系方式全放占位，中间要决定的事 agent 自己定、最后给理由。下面每一块是一个决定：选了什么、比过什么、为什么。去掉的方案只记在这里，设计 tab 只画选中的。</p>
+
+    <div class="round"><h3><span>第 2 轮 · 12-02</span>定档</h3><dl>
+      <dt>改了</dt><dd>三条填上 Mars 给的真实地址：cljmars@gmail.com、linkedin.com/in/liangjun-chu、github.com/marsuu1994；占位的红色虚线没了。LinkedIn 和 GitHub 改成在新标签页打开（决策 5 原来是同一个标签页）。Email 还是 <code>mailto:</code>，打开邮件 app，不开标签页。</dd>
+      <dt>选了</dt><dd>底部留白：不加 footer（决策 7）。其余照第 1 轮的画：「Write me a letter.」放 tagline 位置、全用 Geist。</dd>
+      <dt>去掉</dt><dd>Mockup 里点地址时的「会去哪里」提示：地址是真的了，点了就直接打开。</dd>
+      <dt>定档</dt><dd>Mars 批准：整个设计照画的定了。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>1</span>信纸、宣纸、纸飞机：全部拿掉</h3><dl>
       <dt>选了</dt><dd>Section 里只剩标题、一句话、三条联系方式。没有宣纸那张纸、没有纸纹、没有纸飞机、没有寄出后的状态。</dd>
@@ -129,7 +136,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>和 v1</dt><dd>不一样：v1 的整封信、发送动画（ink line / paper cut 两种）、Sent 状态、「demo · nothing left this page」都没了。issue #13 里「发送动画选 1 还是 2」「信寄到哪（form service、route handler、还是只留链接）」两个问题跟着没了：答案是只留链接，不需要 spike。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>2</span>「Write me a letter.」：保留原文，放在 tagline 的位置 · 请 Mars 看</h3><dl>
+    <div class="round"><h3><span>2</span>「Write me a letter.」：保留原文，放在 tagline 的位置</h3><dl>
       <dt>选了</dt><dd>保留 Mars 的原文「Write me a letter.」，不换成占位。它放在 section 标题「Contact」下面，用 Mars Workbench 的 tagline 同一个样子（小一号、灰色）。</dd>
       <dt>比过</dt><dd>A 保留原文，照 v1 做成大字号细字重的大标题（v1 是 44–80px、300 字重）；B 保留原文，放 tagline 位置（选这个）；C 换成「Tagline placeholder」，等 Mars 重写。</dd>
       <dt>理由</dt><dd>还成立：没有表单以后，Email 就是写信的地方，「写信给我」仍然说得通，信的意思从「这页上的信纸」变成「一封邮件」。文案是 Mars 的，能用就不该替 Mars 换成占位。位置上，首页每个 section 都有自己的标题（home spec SEC-5），Mars Workbench 是「标题 + 一行 tagline」；Contact 也这样，同一种东西长一个样（Principles 5.1）。照 v1 再放一个 80px 的大标题，会和 48px 的「Contact」抢第一眼（4.1）。</dd>
@@ -145,13 +152,13 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     </dl></div>
 
     <div class="round"><h3><span>4</span>列哪几条：Email、LinkedIn、GitHub</h3><dl>
-      <dt>选了</dt><dd>照 v1 的三条，顺序也照 v1。地址照 v1 的占位：「your@email」「linkedin.com/in/…」「github.com/…」。</dd>
+      <dt>选了</dt><dd>照 v1 的三条，顺序也照 v1。第 1 轮地址照 v1 的占位，第 2 轮换成 Mars 给的真实地址。</dd>
       <dt>比过</dt><dd>加 X、简历 PDF、所在城市；只留 Email 一条。</dd>
       <dt>理由</dt><dd>v1 是 Mars 定过的三条；别的都是新内容，按规矩不替 Mars 加。NN/g 的 contact 页研究说要直接给出邮件地址，不能只给一个表单，这三条里 Email 正好排第一（来源见注释 tab）。只留 Email 会丢掉 GitHub，而这是一个工程师的作品集。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>5</span>点了做什么 · 请 Mars 看</h3><dl>
-      <dt>选了</dt><dd>Email：<code>mailto:</code>，打开读者的邮件 app，收件人填好。LinkedIn、GitHub：普通外链，在<strong>同一个标签页</strong>打开。地址都是看得见的文字，可以直接选中复制。现在地址是占位，所以 mockup 里点了不会真的跳走，只在页面底部提示「会去哪里」（这条提示是 review 用的，不是设计）。</dd>
+    <div class="round"><h3><span>5</span>点了做什么（第 2 轮改成新标签页）</h3><dl>
+      <dt>选了</dt><dd>Email：<code>mailto:</code>，打开读者的邮件 app，收件人填好。LinkedIn、GitHub：外链，第 1 轮选在同一个标签页打开，第 2 轮 Mars 改成<strong>新标签页</strong>。地址都是看得见的文字，可以直接选中复制。</dd>
       <dt>比过</dt><dd>Email：A 点了复制地址，弹一条「Copied」banner（和 Coming soon 同一个 banner）；B 地址旁边加一个复制按钮；C <code>mailto:</code>（选这个）。外链：新标签页打开 vs 同一个标签页（选这个）。</dd>
       <dt>理由</dt><dd><code>mailto:</code> 是读者最熟悉的做法：长得像链接，就做链接做的事（6.2）。它的已知问题是用网页邮箱、没设默认邮件 app 的人会打开一个不想要的 app（Frontend Focus、CSS-Tricks 的整理）；这里地址本身就写在页面上，这些人选中复制就行，不用再加一个按钮。B 让 Email 有两个入口，和「一个东西一个入口」（product section 定的）相反。A 把链接变成了「复制」，看着像链接却不跳，不诚实。外链：NN/g 的指南说链接默认在同一个标签页打开，新标签页会让人失去「返回」；想开新标签页的人可以自己 ⌘ 点。</dd>
       <dt>风险</dt><dd>作品集里很多人习惯外链开新标签页（读者看完 GitHub 还要回来）。如果 Mars 想要新标签页，改一个属性就行，在 spec 里写一句。</dd>
@@ -161,7 +168,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>选了</dt><dd>每条是上下两行：灰色 Geist Mono 大写小标签（EMAIL），下面是地址。桌面三条排一行，手机一条一行。地址是 ink 色；桌面上指着地址加下划线，别的都不变。只有地址能点，标签不能点。</dd>
       <dt>比过</dt><dd>整条（标签加地址）是一个可点区域，指着整条变深（<code>--tint</code>）；地址后面加「↗」表示外链；三条在桌面也竖着排成一列。</dd>
       <dt>理由</dt><dd>Mars 的规矩：文字链接 hover 加下划线，只有能点的整块区域才变深；这里能点的就是一行文字，所以用下划线（product section 的 View more 也是这样）。「↗」重复了「这是链接」的意思，而且三条里两条有、一条没有，不一样（1.1、5.1）。桌面排一行照 v1，宽度放得下；手机一条一行，地址再长也不用换行，任何地方都不横向滑。</dd>
-      <dt>和 v1</dt><dd>一样：v1 也是 mono 标签加地址、桌面一行。不一样：v1 的虚线下划线是「这里是占位」的意思，这里也照这个用法（红色虚线），定了真实地址以后就没有了。</dd>
+      <dt>和 v1</dt><dd>一样：v1 也是 mono 标签加地址、桌面一行。不一样：v1 的虚线下划线是「这里是占位」的意思，第 1 轮也照这个用法（红色虚线），第 2 轮填了真实地址就去掉了。</dd>
     </dl></div>
 
     <div class="round"><h3><span>7</span>页面底部怎么收：没有 footer，Contact 至少一屏高</h3><dl>
@@ -171,7 +178,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>风险</dt><dd>桌面上三条联系方式下面会有一大片空白。如果 Mars 想要一个「结尾」，A 是最小的加法。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>8</span>字体：Geist 和 Geist Mono，不用 Source Serif · 请 Mars 看</h3><dl>
+    <div class="round"><h3><span>8</span>字体：Geist 和 Geist Mono，不用 Source Serif</h3><dl>
       <dt>选了</dt><dd>标题用 section 标题现有的 Geist bold；tagline 和地址用 Geist；EMAIL、LINKEDIN、GITHUB 标签用 Geist Mono。</dd>
       <dt>比过</dt><dd>A 「Write me a letter.」用 Source Serif 4 斜体，留一点信的味道；B 照 v1 原稿的 Inter Tight / IBM Plex Mono；C 全 Geist（选这个）。</dd>
       <dt>理由</dt><dd>已经建好的 header、rail、section 标题、product section 全是 Geist / Geist Mono；Contact 的东西都是这些已有角色（标题、tagline、正文、标注）。Mono 只给被标注的东西，这里就是三个标签。Source Serif 4 在 design language 里只是候选，没有建好的部分用过，为一行字引进第三种字体，代价比收获大。B 是 Geist 之前的设定，已经被换掉了（reviews/pr-003.md 第 10 轮）。</dd>
@@ -182,13 +189,13 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Contact section · 初稿 · 2026-12-01 · 未定档</h2>
+    <h2>Contact section · 2026-12-02 定档</h2>
 
     <h3>这一版是什么</h3>
     <ul>
       <li>画的是 Contact section 在首页（<code>/v1</code>）最下面的样子。上面四个 section 只画了标题，为了能滚、能看 rail；它们各有自己的 mockup。</li>
       <li>设计 tab 打开时已经滚到页面最底下。底栏可以切桌面 / 手机 390，切纸 / 墨两个主题；画里 header 的 seal 也能切。</li>
-      <li>红色虚线下划线 = 占位。三条地址都是 v1 原稿的占位，真实地址由 Mars 填。「Write me a letter.」是 v1 原稿的文案，照搬。</li>
+      <li>三条地址是 Mars 在第 2 轮给的真实地址。「Write me a letter.」是 v1 原稿的文案，照搬。</li>
       <li>没有表单、没有输入框。v1 的信纸、宣纸纹理、纸飞机动画、寄出状态都拿掉了（决策 1）。</li>
     </ul>
 
@@ -204,10 +211,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>指着地址（桌面）：地址加下划线，立刻出现，没有渐变（和 View more 一样）。手机上没有。</li>
       <li>点 Email 地址：打开读者的邮件 app，收件人是这个地址。</li>
-      <li>点 LinkedIn、GitHub 地址：在同一个标签页打开那个页面。</li>
+      <li>点 LinkedIn、GitHub 地址：在新标签页打开那个页面，首页留在原来的标签页。</li>
       <li>键盘：Tab 依次停在三个地址上，焦点是站点现有的红色焦点框。</li>
       <li>这个 section 自己不加任何动效。用到的只有已经有的：换主题时所有颜色一起淡变约 0.45 秒；点 header 的 Contact 或 rail 的第五个点，平滑滚到这里。减少动效时这些都直接变。</li>
-      <li>Mockup 专用、不算设计：地址还是占位，点了不会真的跳走，画面底部出一行灰色提示说「会去哪里」，约 2 秒后消失。</li>
     </ul>
 
     <h3>调研和来源</h3>
@@ -218,20 +224,19 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>Footer 宁少勿多、不当杂物筐，版权行只要符号、年份、名字：<a href="https://hennepin.us/design-system/patterns/patterns-library/footers">Hennepin County design system</a>、<a href="https://design.visa.com/components/footer/usage/">Visa design system · Footer</a>、NN/g <a href="https://nngroup.com/articles/footers">Footers</a>。</li>
     </ul>
 
-    <h3>留给 Mars 的问题</h3>
+    <h3>定档时的结论</h3>
     <ul>
-      <li class="ask">「Write me a letter.」放 tagline 位置还是照 v1 做大标题，还是换成占位重写（决策 2）。</li>
-      <li class="ask">LinkedIn、GitHub 在同一个标签页还是新标签页打开（决策 5）。</li>
-      <li class="ask">要不要一行 footer（决策 7）。</li>
-      <li class="ask">「Write me a letter.」要不要用 Source Serif 4（决策 8）。</li>
-      <li class="ask">三条的真实地址（issue #13 里本来就开着）。</li>
+      <li>「Write me a letter.」放 tagline 位置，Geist（决策 2、8）。</li>
+      <li>LinkedIn、GitHub 在新标签页打开（第 2 轮）。</li>
+      <li>底部留白，不加 footer（决策 7）。</li>
+      <li>三条用真实地址（第 2 轮）。</li>
     </ul>
   </div>
 </div>
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 初稿</h2>
+    <h2>Spec 大纲 · 2026-12-02 定档</h2>
     <p>Contact 只有三条联系方式，内容不多，所以写进首页的 spec（<code>design/specs/home.md</code>），不单开一个 spec。只写看得到的行为；颜色、字体、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
@@ -256,7 +261,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>Actions</h3>
     <ul class="outline">
       <li>点 Email 的地址：打开邮件 app 写一封新邮件，收件人已经填好。</li>
-      <li>点 LinkedIn 或 GitHub 的地址：在同一个页面打开 Mars 的 LinkedIn 或 GitHub。</li>
+      <li>点 LinkedIn 或 GitHub 的地址：在新标签页打开 Mars 的 LinkedIn 或 GitHub，首页留在原来的标签页。</li>
       <li>指着一个地址（桌面）：地址加下划线。手机上没有变化。</li>
     </ul>
 
@@ -280,7 +285,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>桌面：点 header 的 Contact，Contact 的标题停在 header 下面，rail 填满；指着 GitHub 的地址，地址加下划线；点 Email 的地址，邮件 app 打开，收件人已填好。</li>
+      <li>桌面：点 header 的 Contact，Contact 的标题停在 header 下面，rail 填满；指着 GitHub 的地址，地址加下划线；点它，GitHub 在新标签页打开；点 Email 的地址，邮件 app 打开，收件人已填好。</li>
       <li>手机：一样，只是没有「指着」那一步，三条一条一行。</li>
     </ul>
   </div>
@@ -376,15 +381,9 @@ section:first-of-type { border-top: 0; }
 .ways li { display: grid; gap: 4px; min-width: 0; }
 .ways .label { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .ways a { justify-self: start; font: 400 16px/1.4 var(--sans); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-/* Placeholder marker (mockup only): a red dashed underline, gone once Mars fills in the real address. */
-.ph { text-decoration: underline dashed var(--accent) 1px; text-underline-offset: 4px; }
 /* The one hover: the address gets a plain underline (desktop only). */
-@media (hover: hover) { .ways a:hover { text-decoration: underline solid currentColor 1px; text-underline-offset: 4px; } }
+@media (hover: hover) { .ways a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 @media (max-width: 559px) { .ways { flex-direction: column; gap: 18px; margin-top: 28px; } }
-
-/* Mockup only: where a link would go, since the addresses are placeholders. */
-.mock-hint { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 40; max-width: calc(100vw - 32px); padding: 6px 10px; border: 1px dashed var(--edge); border-radius: 2px; background: var(--sheet); color: var(--ink-muted); font: 400 11px/1.4 var(--mono); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
-.mock-hint.on { opacity: 1; }
 
 /* ===== phone: compact header and rail ===== */
 @media (max-width: 559px) {
@@ -426,15 +425,13 @@ section:first-of-type { border-top: 0; }
       <h2 class="sec-title" id="contact-title">Contact</h2>
       <p class="tagline">Write me a letter.</p>
       <ul class="ways" aria-label="Ways to reach Mars">
-        <li><span class="label">Email</span><a class="focus" href="mailto:your@email" data-goes="Opens the reader's mail app, to: the address"><span class="ph">your@email</span></a></li>
-        <li><span class="label">LinkedIn</span><a class="focus" href="https://www.linkedin.com/" data-goes="Opens Mars's LinkedIn in this tab"><span class="ph">linkedin.com/in/…</span></a></li>
-        <li><span class="label">GitHub</span><a class="focus" href="https://github.com/" data-goes="Opens Mars's GitHub in this tab"><span class="ph">github.com/…</span></a></li>
+        <li><span class="label">Email</span><a class="focus" href="mailto:cljmars@gmail.com">cljmars@gmail.com</a></li>
+        <li><span class="label">LinkedIn</span><a class="focus" href="https://www.linkedin.com/in/liangjun-chu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/liangjun-chu</a></li>
+        <li><span class="label">GitHub</span><a class="focus" href="https://github.com/marsuu1994" target="_blank" rel="noopener noreferrer">github.com/marsuu1994</a></li>
       </ul>
     </div>
   </section>
 </main>
-
-<div class="mock-hint" id="hint" role="status"></div>
 
 <script>
 (function () {
@@ -490,17 +487,6 @@ section:first-of-type { border-top: 0; }
   };
   document.getElementById('seal').addEventListener('click', function () { window.setTheme(dark() ? 'paper' : 'ink'); });
 
-  /* Mockup only: the addresses are placeholders, so a press says where it would go instead of going. */
-  var hint = document.getElementById('hint'), hintTimer;
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('[data-goes]');
-    if (!link) return;
-    event.preventDefault();
-    hint.textContent = 'Mockup · placeholder · ' + link.dataset.goes;
-    hint.classList.add('on');
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(function () { hint.classList.remove('on'); }, 2000);
-  });
 })();
 </script>
 </template>
