@@ -75,8 +75,19 @@ export const CLEARANCE = {
 
 /** How far off screen a firework is still drawn */
 export const DRAW_MARGIN = 80;
-/** The canvas is drawn at the screen's pixel ratio, at most this */
+/** The canvases are drawn at the screen's pixel ratio, at most this */
 export const MAX_PIXEL_RATIO = 2;
+/**
+ * How many canvases the fireworks draw on: on desktop one per margin beside
+ * the sheet, which hides whatever is under it; a phone uses the first alone.
+ */
+export const CANVAS_COUNT = 2;
+
+/** The fireworks draw at most this many frames a second, however fast the screen refreshes. */
+export const MAX_FRAMES_PER_SECOND = 60;
+export const FRAME_MS = 1000 / MAX_FRAMES_PER_SECOND;
+/** A frame this much early still counts as on time, so a 60 Hz screen never drops one */
+export const FRAME_SLACK_MS = 2;
 
 /** Marks an element fireworks never go off on, on a phone (spec FW-7). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};
