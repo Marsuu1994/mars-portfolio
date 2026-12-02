@@ -1,12 +1,10 @@
 // Spec: design/specs/product-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
-import {render} from 'vitest-browser-react';
 import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectMotion,
-  header,
   isPhone,
   motionsOn,
   nextFrames,
@@ -15,10 +13,11 @@ import {
   sectionOf,
   sectionTitle,
 } from '../../../../test/component/homePage';
+import {banners, pressViewMore} from '../../../../test/component/displayBox';
+import {cardLabel} from './constants';
 import {
   arrowIsShown,
   card,
-  cardSelector,
   caseDescription,
   caseText,
   caseTitle,
@@ -38,9 +37,7 @@ import {
   sealStrip,
   shownShare,
   trackStripScroll,
-  wait,
 } from '../../../../test/component/productSection';
-import {ProductSection} from './ProductSection';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -55,20 +52,6 @@ const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 /** The demo's placeholder, by what the spec says it reads (SEC-2) */
 const demoPlaceholder = () => page.getByText('Demo', {exact: true});
-/** View more on the case a card shows now */
-const viewMore = (name: string) =>
-  card(name).getByRole('button', {name: 'View more'});
-/**
- * Presses View more at once, without the pointer moving there first, so the
- * test can time what follows from the press itself.
- */
-const pressViewMore = (name: string) =>
-  (viewMore(name).element() as HTMLElement).click();
-/** The Coming soon banner, by what the spec says it reads (BAN-1) */
-const banners = () =>
-  page.getByText('Coming soon', {exact: true}).elements() as HTMLElement[];
-/** The banner's box: what fades in and out */
-const bannerBox = () => banners()[0].closest('li') as HTMLElement;
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const backgroundOf = (element: Element) =>
@@ -174,37 +157,6 @@ describe('product section', () => {
       }
     });
 
-    it('CARD-1 SEAL-1 a card is its seal strip, its drawing area and its text, from top to bottom; the strip shows a red dot, then the card name, on no red background', () => {
-      const red = resolveColour('var(--accent)');
-      for (const name of CARD_NAMES) {
-        const strip = sealStrip(name);
-        const [stripBox, areaBox, textBox] = [
-          strip,
-          drawingArea(name),
-          caseText(name),
-        ].map(boxOf);
-        const cardBox = boxOf(card(name).element());
-        expect(stripBox.top - cardBox.top).toBeLessThan(2);
-        expect(areaBox.top).toBeGreaterThanOrEqual(stripBox.bottom - 0.5);
-        expect(textBox.top).toBeGreaterThanOrEqual(areaBox.bottom - 0.5);
-        expect(cardBox.bottom - textBox.bottom).toBeLessThan(2);
-
-        const nameLabel = card(name).getByText(name, {exact: true}).element();
-        expect(strip.contains(nameLabel)).toBe(true);
-        const dot = strip.firstElementChild!;
-        const dotBox = boxOf(dot);
-        expect(backgroundOf(dot)).toBe(red);
-        expect(dotBox.width).toBeGreaterThan(0);
-        expect(dotBox.width).toBe(dotBox.height);
-        expect(parseFloat(getComputedStyle(dot).borderRadius)).toBeGreaterThan(
-          dotBox.width / 2 - 0.5,
-        );
-        expect(dotBox.left - stripBox.left).toBeLessThan(20);
-        expect(boxOf(nameLabel).left).toBeGreaterThanOrEqual(dotBox.right);
-        expect(backgroundOf(strip)).toBe(TRANSPARENT);
-      }
-    });
-
     it('ST-1 DRAW-1 every card opens at its first case: its whole drawing shows, the next one peeks in on the right at about a fifteenth of the width, and nothing is on the left', () => {
       for (const name of CARD_NAMES) {
         expect(positionOf(name)).toBe('1 / 3');
@@ -287,43 +239,31 @@ describe('product section', () => {
       await expectPosition(DESIGN, '2 / 3');
     });
 
-    it('CARD-2 R1 a card looks the same when pointed at or pressed, and its drawing, title and description lead nowhere', async () => {
+    it('CARD-4 apart from View more, only the peek and the arrow change when pointed at: the seal strip, the drawing, the title and the description do not', async () => {
       const cardElement = card(DESIGN).element();
-      const look = () => {
-        const {backgroundColor, borderTopColor, boxShadow, transform, opacity} =
-          getComputedStyle(cardElement);
-        const {width, height} = boxOf(cardElement);
-        return {
-          backgroundColor,
-          borderTopColor,
-          boxShadow,
-          transform,
-          opacity,
-          width,
-          height,
-        };
-      };
-      const atRest = look();
-      await userEvent.hover(caseDescription(DESIGN));
-      await nextFrames(10);
-      expect(look()).toEqual(atRest);
-      expect(motionsOn(cardElement)).toEqual([]);
-      await commands.holdPointer(`${cardSelector(DESIGN)} p >> nth=0`);
-      await nextFrames(10);
-      expect(look()).toEqual(atRest);
-      await commands.releasePointer();
-
+      const looks = () =>
+        Array.from(cardElement.querySelectorAll('*')).map(element => {
+          const {color, backgroundColor, opacity, textDecorationLine} =
+            getComputedStyle(element);
+          return {color, backgroundColor, opacity, textDecorationLine};
+        });
+      const atRest = looks();
       for (const part of [
+        sealStrip(DESIGN),
         drawings(DESIGN)[0],
         caseTitle(DESIGN).element(),
         caseDescription(DESIGN),
       ]) {
-        await userEvent.click(part);
+        await userEvent.hover(part, {position: {x: 4, y: 4}});
+        await nextFrames(10);
+        expect(looks()).toEqual(atRest);
+        expect(motionsOn(cardElement)).toEqual([]);
       }
-      await nextFrames(10);
-      expect(banners()).toHaveLength(0);
-      expect(positionOf(DESIGN)).toBe('1 / 3');
-      expect(restsOnCase(DESIGN, 0)).toBe(true);
+      // The peek does change, on desktop (DRAW-4)
+      if (!isPhone()) {
+        await userEvent.hover(nextArrow(DESIGN));
+        await expect.poll(() => looks()).not.toEqual(atRest);
+      }
     });
 
     it('CARD-3 a card is the same height whichever case it shows: the height its tallest text needs', async () => {
@@ -351,58 +291,31 @@ describe('product section', () => {
       expect(heightOf(cardElement)).toBe(heightAtFirst);
     });
 
-    it('TXT-1 TXT-3 the text is the current case: its title on the left, View more at the right end of the same line as small red text followed by an arrow, and its description below', async () => {
-      const [firstCase, secondCase] = SECTION_CARDS[0].cases;
+    it('TXT-5 the text is the current case: its title and its description change with the case', async () => {
+      const [firstCase, secondCase, thirdCase] = SECTION_CARDS[0].cases;
       const expectTextOf = ({
         title,
         description,
       }: (typeof SECTION_CARDS)[number]['cases'][number]) => {
-        const titleElement = caseTitle(DESIGN).element();
-        const more = viewMore(DESIGN).element();
-        const descriptionElement = caseDescription(DESIGN);
-        expect(titleElement.textContent).toBe(title);
-        expect(descriptionElement.textContent).toBe(description);
-
-        const [textBox, titleBox, moreBox, descriptionBox] = [
-          caseText(DESIGN),
-          titleElement,
-          more,
-          descriptionElement,
-        ].map(boxOf);
-        expect(titleBox.left - textBox.left).toBeLessThan(20);
-        expect(textBox.right - moreBox.right).toBeLessThan(20);
-        expect(moreBox.left).toBeGreaterThanOrEqual(titleBox.right);
-        // On the same line: one's middle is within the other's height
-        expect(moreBox.top + moreBox.height / 2).toBeGreaterThan(titleBox.top);
-        expect(moreBox.top + moreBox.height / 2).toBeLessThan(titleBox.bottom);
-        expect(descriptionBox.top).toBeGreaterThanOrEqual(titleBox.bottom);
-
-        expect(more.textContent).toBe('View more →');
-        expect(getComputedStyle(more).color).toBe(
-          resolveColour('var(--accent)'),
-        );
-        expect(parseFloat(getComputedStyle(more).fontSize)).toBeLessThan(
-          parseFloat(getComputedStyle(titleElement).fontSize),
-        );
+        expect(caseTitle(DESIGN).element().textContent).toBe(title);
+        expect(caseDescription(DESIGN).textContent).toBe(description);
       };
 
       expectTextOf(firstCase);
       await userEvent.click(nextArrow(DESIGN));
       await expectPosition(DESIGN, '2 / 3');
       expectTextOf(secondCase);
+      await userEvent.click(nextArrow(DESIGN));
+      await expectPosition(DESIGN, '3 / 3');
+      expectTextOf(thirdCase);
     });
 
-    it('TXT-4 A7 pointing at View more underlines it on desktop, and changes nothing on a phone', async () => {
-      const decoration = () =>
-        getComputedStyle(viewMore(DESIGN).element()).textDecorationLine;
-      expect(decoration()).toBe('none');
-      await userEvent.hover(viewMore(DESIGN));
-      if (isPhone()) {
-        await nextFrames(10);
-        expect(decoration()).toBe('none');
-        return;
+    it('TXT-6 View more on every card shows the Coming soon banner', async () => {
+      for (const name of CARD_NAMES) {
+        pressViewMore(cardLabel(name));
+        await expect.poll(() => banners().length).toBe(1);
+        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
       }
-      await expect.poll(decoration).toBe('underline');
     });
 
     it('DRAW-4 MO-3 A6 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
@@ -564,93 +477,6 @@ describe('product section', () => {
       await userEvent.keyboard('{ArrowLeft}');
       await expectPosition(ENGINEERING, '1 / 3');
     });
-
-    it('BAN-1 A5 MO-4 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window; it fades out by itself after about 1.3 s', async () => {
-      expect(banners()).toHaveLength(0);
-      pressViewMore(DESIGN);
-      const pressedAt = performance.now();
-      await expect.poll(() => banners().length).toBe(1);
-      await expectMotion(bannerBox, {name: 'toast-in', duration: 200});
-
-      const {top, left, width} = boxOf(bannerBox());
-      const headerBottom = boxOf(header()).bottom;
-      expect(top).toBeGreaterThanOrEqual(headerBottom);
-      expect(top - headerBottom).toBeLessThan(40);
-      expect(Math.abs(left + width / 2 - window.innerWidth / 2)).toBeLessThan(
-        1,
-      );
-
-      await expect
-        .poll(() => motionsOn(bannerBox()), {interval: 16, timeout: 3000})
-        .toContainEqual({name: 'toast-out', duration: 200});
-      const shownFor = performance.now() - pressedAt;
-      expect(shownFor).toBeGreaterThan(1200);
-      expect(shownFor).toBeLessThan(1700);
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-    });
-
-    it('BAN-2 pressing View more while the banner shows keeps the one banner, and starts its time again', async () => {
-      pressViewMore(DESIGN);
-      await expect.poll(() => banners().length).toBe(1);
-      await wait(700);
-      pressViewMore(ENGINEERING);
-      const pressedAgainAt = performance.now();
-      await nextFrames(4);
-      expect(banners()).toHaveLength(1);
-
-      // Past the 1.3 s of the first press, the banner still shows
-      await wait(900);
-      expect(banners()).toHaveLength(1);
-      expect(opacityOf(bannerBox())).toBe('1');
-      expect(motionsOn(bannerBox())).toEqual([]);
-
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      const shownFor = performance.now() - pressedAgainAt;
-      expect(shownFor).toBeGreaterThan(1200);
-      expect(shownFor).toBeLessThan(2000);
-    });
-  });
-
-  describe('with descriptions of every length', () => {
-    /** One card whose first case has far more text than two lines hold, and whose second has a few words */
-    const CARD_NAME = 'Lengths';
-    const [{id, cases}] = SECTION_CARDS;
-    const [firstCase, secondCase] = cases;
-    const LONG_AND_SHORT = [
-      {
-        id,
-        name: CARD_NAME,
-        cases: [
-          // Many times what two lines hold, whatever the font and the width
-          {...firstCase, description: 'A long description. '.repeat(200)},
-          {...secondCase, description: 'A short one'},
-        ],
-      },
-    ];
-
-    it('TXT-2 a description shows on at most two lines: a longer one is cut there with an ellipsis, and a short one shows whole', async () => {
-      await render(
-        <ProductSection
-          section={WORKBENCH}
-          tagline={PRODUCT_TAGLINE}
-          cards={LONG_AND_SHORT}
-        />,
-      );
-      const linesOf = (description: HTMLElement) =>
-        heightOf(description) /
-        parseFloat(getComputedStyle(description).lineHeight);
-      const long = caseDescription(CARD_NAME);
-      expect(linesOf(long)).toBeCloseTo(2, 1);
-      // More text than shows: the rest is cut
-      expect(long.scrollHeight).toBeGreaterThan(long.clientHeight);
-      expect(getComputedStyle(long).webkitLineClamp).toBe('2');
-
-      await userEvent.click(nextArrow(CARD_NAME));
-      await expectPosition(CARD_NAME, '2 / 2');
-      const short = caseDescription(CARD_NAME);
-      expect(linesOf(short)).toBeCloseTo(1, 1);
-      expect(short.scrollHeight).toBeLessThanOrEqual(short.clientHeight);
-    });
   });
 
   describe('under reduced motion', () => {
@@ -659,7 +485,7 @@ describe('product section', () => {
       await renderHomePage();
     });
 
-    it('MO-1 MO-2 MO-3 MO-4 a change of case, an arrow going and coming back, a peek darkening and the banner all happen at once', async () => {
+    it('MO-1 MO-2 MO-3 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
       const cardElement = card(DESIGN).element();
       const next = () => nextArrow(DESIGN).element() as HTMLButtonElement;
       const previous = () =>
@@ -694,14 +520,6 @@ describe('product section', () => {
           .toBe(resolveColour('var(--tint)'));
         expect(await motions).toBe(0);
       }
-
-      // MO-4
-      motions = mostMotionsDuring(document, 1800);
-      pressViewMore(DESIGN);
-      await expect.poll(() => banners().length).toBe(1);
-      expect(opacityOf(bannerBox())).toBe('1');
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      expect(await motions).toBe(0);
     });
   });
 });

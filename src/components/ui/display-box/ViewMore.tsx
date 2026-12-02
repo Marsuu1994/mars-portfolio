@@ -1,0 +1,51 @@
+'use client';
+
+import {classNames} from '../classNames';
+import {useShowComingSoon} from './ComingSoonBanner';
+import {VIEW_MORE_LABEL} from './constants';
+
+interface ViewMoreProps {
+  /** The thing's own page; with none yet, View more shows the Coming soon banner */
+  href?: string;
+  /** Whether the text it sits in is hidden, so it can't take keyboard focus */
+  hidden: boolean;
+}
+
+const VIEW_MORE_CLASS_NAME = classNames(
+  // A bare control, kept to one line at the end of the title's row
+  'shrink-0 cursor-pointer border-0 bg-transparent p-0 whitespace-nowrap no-underline',
+  // Small red text
+  'text-[12px] leading-[1.3] tracking-[0.02em] text-accent-text',
+  // Underlined at once while pointed at (desktop only: `hover:`)
+  'hover:underline hover:underline-offset-3',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+);
+
+/**
+ * View more: a link to the thing's own page when it has one, and until then
+ * a button that shows the Coming soon banner, leaving the page where it is.
+ */
+export const ViewMore = ({href, hidden}: ViewMoreProps) => {
+  const showComingSoon = useShowComingSoon();
+  const tabIndex = hidden ? -1 : 0;
+  const label = (
+    <>
+      {VIEW_MORE_LABEL} <span aria-hidden="true">→</span>
+    </>
+  );
+
+  return href ? (
+    <a href={href} tabIndex={tabIndex} className={VIEW_MORE_CLASS_NAME}>
+      {label}
+    </a>
+  ) : (
+    <button
+      type="button"
+      tabIndex={tabIndex}
+      onClick={showComingSoon}
+      className={VIEW_MORE_CLASS_NAME}
+    >
+      {label}
+    </button>
+  );
+};
