@@ -33,7 +33,7 @@ reviews/                           # The owner's code reviews, one file per PR �
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
-├── specs/                         # One spec per page, or per section with content of its own; spec v2
+├── specs/                         # One spec per page, or per section with content of its own; common/ for a part several sections share; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
 ├── mockup-viewer/                 # Publishes the mockups as one claude.ai artifact, for the owner's phone
@@ -121,7 +121,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.** Content (a case's text, its metadata, its figure) lives in files under `src/`, not in components; a page component takes it as props. Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
 - **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type.
-- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme. `public/` holds photos, recordings and share images.
+- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
 - **If the site ever needs data**, it brings back `mars-workbench`'s Layers (actions → services → DAL) through a spike first.
 
 ## Coding Conventions

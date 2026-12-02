@@ -42,6 +42,18 @@ export const test = base.extend<{pageChecks: void}>({
   ],
 });
 
+/**
+ * Open the home page, at `hash` when given, and wait for its scripts and
+ * fonts. Not for the network to go idle: Chromium preloads only part of the
+ * demo video and keeps its request open, so the network goes idle about 15
+ * seconds late on desktop, and never while the video plays.
+ */
+export const openV1Page = async (page: Page, hash = '') => {
+  await page.goto(`${V1_PATH}${hash}`);
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready);
+};
+
 export const isPhone = (page: Page) =>
   isPhoneWidth(page.viewportSize()?.width ?? 0);
 
@@ -82,11 +94,13 @@ export const pageIsInk = (page: Page) =>
     return (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255 < 0.5;
   });
 
+/** A section, by its address: About has no title to find it by */
+export const sectionOf = (page: Page, section: Section) =>
+  page.locator(`#${section.id}`);
+
 /** A section's top edge in the window */
 export const sectionTop = async (page: Page, section: Section) =>
-  (await sectionTitle(page, section).evaluate(
-    title => title.closest('section')?.getBoundingClientRect().top,
-  )) ?? Number.NaN;
+  (await sectionOf(page, section).boundingBox())?.y ?? Number.NaN;
 
 /** Whether each rail dot is filled red, top to bottom */
 export const dotsFilled = (page: Page) =>
@@ -143,3 +157,16 @@ export const expectCurrent = (page: Page, index: number) =>
       underlined: SECTIONS.map((_, linkIndex) => linkIndex === index),
       big: SECTIONS.map((_, dotIndex) => dotIndex === index),
     });
+
+/** Wait until the page is scrolled to its bottom. */
+export const expectAtBottom = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollHeight -
+          window.innerHeight -
+          window.scrollY,
+      ),
+    )
+    .toBeLessThan(2);

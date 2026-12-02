@@ -14,10 +14,12 @@ import {
   fillShare,
   headerLinks,
   isPhone,
+  openV1Page,
   pageIsInk,
   railDot,
   seal,
   dotsFilled,
+  expectAtBottom,
   sealCharacter,
   sectionTitle,
   sectionTop,
@@ -34,16 +36,11 @@ const SEAL_GLYPH: Record<Theme, string> = {
   [Theme.Ink]: '纸',
 };
 
-/** Each section's address, as the spec writes it (SEC-4) */
+/** Each section's address, as the spec writes it (SEC-9) */
 const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 
 const otherTheme = (theme: Theme) =>
   theme === Theme.Ink ? Theme.Paper : Theme.Ink;
-
-const openPage = async (page: Page, hash = '') => {
-  await page.goto(`${V1_PATH}${hash}`);
-  await page.waitForLoadState('networkidle');
-};
 
 /** Wait until the page shows `theme`, with the seal saying so. */
 const expectTheme = async (page: Page, theme: Theme) => {
@@ -63,11 +60,11 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back to the top, reload', async ({
+test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
-  await openPage(page);
+  await openV1Page(page);
 
   await test.step('open the page: paper, About current, the fill empty', async () => {
     await expectTheme(page, Theme.Paper);
@@ -109,8 +106,9 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back t
     await expectTheme(page, Theme.Ink);
   });
 
-  await test.step('A7 scroll to the bottom: Contact is current, and the fill is full', async () => {
-    await scrollTo(page, 100_000);
+  await test.step('A1 click Contact in the header: the page is at the bottom, Contact is current, and the fill is full', async () => {
+    await headerLinks(page).getByText('Contact', {exact: true}).click();
+    await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
     await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
   });
@@ -147,14 +145,24 @@ test('ST-1 TH-1 before any script runs, the page and the seal already show the s
   }
 });
 
-test('SEC-4 opening a section address lands on that section, with its title below the header', async ({
+test('SEC-9 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
-    await openPage(page, ADDRESSES[index]);
-    await expectSectionAtTop(page, index);
+    await openV1Page(page, ADDRESSES[index]);
+    if (index === 0) {
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      continue;
+    }
+    if (index === LAST_INDEX) {
+      await expectAtBottom(page);
+      const {y: titleTop} = (await sectionTitle(page, section).boundingBox())!;
+      expect(titleTop).toBeGreaterThan(page.viewportSize()!.height / 2);
+    } else {
+      await expectSectionAtTop(page, index);
+    }
     const {y: headerTop, height: headerHeight} = (await page
       .getByRole('banner')
       .boundingBox())!;

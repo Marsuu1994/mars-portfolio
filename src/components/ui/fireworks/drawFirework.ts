@@ -5,15 +5,14 @@ const {line: LINE, alpha: PASS_ALPHA, spark: SPARK} = DRAWING;
 
 const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
-/** Draw the first `length` pixels of a stroke. */
-const strokePart = (
+/** Add the first `length` pixels of a stroke to the path being built. */
+const tracePart = (
   context: CanvasRenderingContext2D,
   {points, lengths}: Stroke,
   length: number,
 ) => {
   if (length <= 0) return;
   const [{x: startX, y: startY}] = points;
-  context.beginPath();
   context.moveTo(startX, startY);
   for (let i = 1; i < points.length; i++) {
     const {x: pointX, y: pointY} = points[i];
@@ -28,6 +27,21 @@ const strokePart = (
       previousY + (pointY - previousY) * share,
     );
     break;
+  }
+};
+
+/**
+ * Draw the first `progress` (0 to 1) of every stroke as one path, so a pass
+ * of the burst costs the canvas a single `stroke()`.
+ */
+const strokeAll = (
+  context: CanvasRenderingContext2D,
+  strokes: Stroke[],
+  progress: number,
+) => {
+  context.beginPath();
+  for (const stroke of strokes) {
+    tracePart(context, stroke, stroke.total * progress);
   }
   context.stroke();
 };
@@ -47,14 +61,10 @@ const drawBurst = (
   context.translate(-x, -y);
   context.globalAlpha = alpha * PASS_ALPHA.firm;
   context.lineWidth = LINE.firm / scale;
-  strokes.forEach(stroke =>
-    strokePart(context, stroke, stroke.total * progress),
-  );
+  strokeAll(context, strokes, progress);
   context.globalAlpha = alpha * PASS_ALPHA.echo;
   context.lineWidth = LINE.echo / scale;
-  echoes.forEach(stroke =>
-    strokePart(context, stroke, stroke.total * progress),
-  );
+  strokeAll(context, echoes, progress);
   context.restore();
 };
 
@@ -80,7 +90,7 @@ const drawRise = (
   context.fill();
 };
 
-/** The sparks flying out of a burst. */
+/** The sparks flying out of a burst, drawn as one path. */
 const drawSparks = (
   context: CanvasRenderingContext2D,
   {x, y, size, sparks}: Firework,
@@ -90,18 +100,18 @@ const drawSparks = (
   const flight = easeOut(Math.min(1, sinceBurst / (BURST_MS + HOLD_MS)));
   context.globalAlpha = alpha * PASS_ALPHA.spark * (1 - flight * SPARK.fadeTo);
   context.lineWidth = LINE.spark;
+  context.beginPath();
   for (const {angle, reach} of sparks) {
     const distance = size * (SPARK.from + (reach - SPARK.from) * flight);
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
-    context.beginPath();
     context.moveTo(
       x + cos * (distance - SPARK.length),
       y + sin * (distance - SPARK.length),
     );
     context.lineTo(x + cos * distance, y + sin * distance);
-    context.stroke();
   }
+  context.stroke();
 };
 
 /**

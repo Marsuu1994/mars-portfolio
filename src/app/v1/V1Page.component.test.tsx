@@ -1,11 +1,12 @@
 // Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {commands, page, userEvent} from 'vitest/browser';
+import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
-import {
-  DEMO_PLACEHOLDER_LABEL,
-  PRODUCT_TAGLINE,
-} from '@/content/productSection';
+import {PRODUCT_TAGLINE} from '@/content/productSection';
+import {demoFrame} from '../../../test/component/demoVideo';
+import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
+import {CONTACT_TAGLINE} from '@/content/contactSection';
+import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
 import {type Section, SECTIONS} from '@/content/sections';
 import {
   brand,
@@ -40,6 +41,7 @@ import {
   sectionOf,
   sectionTitle,
   tooltip,
+  transitionsOnPage,
 } from '../../../test/component/homePage';
 
 const [ABOUT, WORKBENCH, PROJECTS, WORK, CONTACT] = SECTIONS;
@@ -206,7 +208,8 @@ describe('home page', () => {
       sectionOf(WORKBENCH).style.minHeight = '170vh';
       sectionOf(WORK).style.minHeight = '130vh';
       await nextFrames(4);
-      for (const section of SECTIONS) {
+      // Contact is shorter than the window, so its start never reaches the top
+      for (const section of SECTIONS.filter(other => other !== CONTACT)) {
         await scrollSectionTo(section, 0);
         expect(
           Math.abs(sectionOf(section).getBoundingClientRect().top),
@@ -265,10 +268,12 @@ describe('home page', () => {
     });
 
     it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
-      const before = dotPosition(railDot(WORK).element());
-      sectionOf(PROJECTS).style.minHeight = '600vh';
+      // Let the page settle into its layout first
+      await nextFrames(4);
+      const before = dotPosition(railDot(PROJECTS).element());
+      sectionOf(WORKBENCH).style.minHeight = '1200vh';
       await expect
-        .poll(() => dotPosition(railDot(WORK).element()))
+        .poll(() => dotPosition(railDot(PROJECTS).element()))
         .toBeGreaterThan(before + 0.05);
       for (const section of [WORKBENCH, PROJECTS, WORK]) {
         await scrollSectionTo(section, 0);
@@ -280,30 +285,56 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-5 five sections, in order: Mars Workbench shows its title and its content, and the other four only their title', () => {
+    it('SEC-10 five sections, in order: About shows its content, Mars Workbench, Work and Contact their title and their content, and Projects only its title', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
-      expect(
-        sections.map(section => section.querySelector('h2')?.textContent),
-      ).toEqual(['About', 'Mars Workbench', 'Projects', 'Work', 'Contact']);
-      for (const section of SECTIONS) {
+      expect(sections.map(section => section.id)).toEqual([
+        'about',
+        'workbench',
+        'projects',
+        'work',
+        'contact',
+      ]);
+      const [about, workbench, projects, work, contact] = sections;
+      // About: its name, punchline and role words (about-section.md LAY-1), and no title
+      expect(about.querySelector('h2')).toBeNull();
+      expect(about.querySelector('h1')?.textContent).toBe(ABOUT_NAME);
+      expect(about.textContent).toContain(ABOUT_PUNCHLINE);
+      expect(about.querySelectorAll('li')).toHaveLength(ROLE_WORDS.length);
+      // Mars Workbench, Work and Contact: their title, a tagline, and more below the title
+      expect(workbench.querySelector('h2')?.textContent).toBe('Mars Workbench');
+      expect(workbench.textContent).toContain(PRODUCT_TAGLINE);
+      expect(work.querySelector('h2')?.textContent).toBe('Work');
+      expect(work.textContent).toContain(WORK_TAGLINE);
+      expect(work.querySelectorAll('[role="region"]')).toHaveLength(
+        WORK_CASES.length,
+      );
+      expect(contact.querySelector('h2')?.textContent).toBe('Contact');
+      expect(contact.textContent).toContain(CONTACT_TAGLINE);
+      for (const section of [workbench, work, contact]) {
+        expect(section.querySelector('h2')?.nextElementSibling).not.toBeNull();
+      }
+      // Projects: only its title, with no WIP label
+      expect(projects.textContent).toBe('Projects');
+      for (const section of [WORKBENCH, PROJECTS, WORK, CONTACT]) {
         expect(sectionTitle(section).element().closest('section')).toBe(
           sectionOf(section),
         );
       }
-      const [about, workbench, projects, work, contact] = sections;
-      expect(
-        [about, projects, work, contact].map(section => section.textContent),
-      ).toEqual(['About', 'Projects', 'Work', 'Contact']);
-      // The product section's content: its tagline, and more below it
-      expect(workbench.textContent).toContain(PRODUCT_TAGLINE);
-      expect(workbench.querySelector('h2')?.nextElementSibling).not.toBeNull();
     });
 
-    it('SEC-2 each section is as tall as its content; with no content yet, one window tall', async () => {
-      for (const section of [ABOUT, PROJECTS, WORK, CONTACT]) {
-        const {height} = sectionOf(section).getBoundingClientRect();
-        expect(Math.abs(height - window.innerHeight)).toBeLessThanOrEqual(1);
-      }
+    it('SEC-8 each section is as tall as its content, except About and Contact, whose heights are their own; with no content yet, one window tall', async () => {
+      const {height: projectsHeight} =
+        sectionOf(PROJECTS).getBoundingClientRect();
+      expect(Math.abs(projectsHeight - window.innerHeight)).toBeLessThanOrEqual(
+        1,
+      );
+      // About is neither one window tall nor as short as its content
+      const about = sectionOf(ABOUT).getBoundingClientRect().height;
+      expect(about).toBeLessThan(window.innerHeight - 100);
+      const aboutContent = sectionOf(ABOUT).firstElementChild!;
+      expect(about).toBeGreaterThan(
+        aboutContent.getBoundingClientRect().height + 100,
+      );
       // Mars Workbench has content, and is as tall as it
       const workbench = sectionOf(WORKBENCH);
       const lastCard = Array.from(
@@ -315,6 +346,15 @@ describe('home page', () => {
       expect(
         workbench.getBoundingClientRect().bottom -
           lastCard.getBoundingClientRect().bottom,
+      ).toBeLessThan(100);
+      // So is Work, ending just below its last box
+      const work = sectionOf(WORK);
+      const lastBox = Array.from(work.querySelectorAll('[role="region"]')).at(
+        -1,
+      )!;
+      expect(
+        work.getBoundingClientRect().bottom -
+          lastBox.getBoundingClientRect().bottom,
       ).toBeLessThan(100);
       // Content taller than the window makes its section taller
       const content = document.createElement('div');
@@ -367,20 +407,25 @@ describe('home page', () => {
           expect(right).toBeLessThan(sectionRight);
         }
       };
-      for (const section of SECTIONS) {
+      for (const section of [WORKBENCH, PROJECTS, WORK, CONTACT]) {
         // A block under the title is as wide as its section lets content be
         const block = document.createElement('div');
         sectionTitle(section).element().after(block);
         expectInPlace(block, section, true);
         block.remove();
       }
-      // What the product section holds: its frame and its cards span it,
-      // and every button on a card, its peek too, keeps inside
+      // About has no title: a block stretched across the room its content is centred in spans it the same way
+      const aboutBlock = document.createElement('div');
+      aboutBlock.style.alignSelf = 'stretch';
+      sectionOf(ABOUT).firstElementChild!.append(aboutBlock);
+      expectInPlace(aboutBlock, ABOUT, true);
+      aboutBlock.remove();
+      // What the product section holds: its demo video and its cards span
+      // it, and every button on a card, its peek too, keeps inside
       const workbench = sectionOf(WORKBENCH);
-      const frame = page.getByText(DEMO_PLACEHOLDER_LABEL, {exact: true});
       const cards = workbench.querySelectorAll(SECTION_CARD_SELECTOR);
       expect(cards).toHaveLength(4);
-      for (const part of [frame.element(), ...cards]) {
+      for (const part of [demoFrame(), ...cards]) {
         expectInPlace(part, WORKBENCH, true);
       }
       for (const button of workbench.querySelectorAll('button')) {
@@ -431,7 +476,7 @@ describe('home page', () => {
       await commands.emulateMedia({colorScheme: 'dark'});
       await expect.poll(pageIsInk).toBe(true);
       await nextFrames();
-      expect(motionsOnPage()).toEqual([]);
+      expect(transitionsOnPage()).toEqual([]);
     });
 
     it('R1 a section becomes current when it reaches the upper half of the window; at the bottom the last section is current', async () => {
