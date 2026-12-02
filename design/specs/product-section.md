@@ -31,32 +31,28 @@
 
 ## Section
 
-- *(removing)* **SEC-1** The section shows, from top to bottom: its title, the tagline, the demo's placeholder and the four section cards. Replaced by SEC-4.
-- *(pending)* **SEC-4** The section shows, from top to bottom: its title, the tagline, the demo video, its caption and the four section cards.
-- *(removing)* **SEC-2** Replaced by DEMO-1. The demo's placeholder is a frame with a dashed edge, and reads **Demo**:
-  - desktop: the frame is wider than it is tall;
-  - phone: the frame is taller than it is wide.
+- **SEC-4** The section shows, from top to bottom: its title, the tagline, the demo video, its caption and the four section cards.
 - **SEC-3** The cards sit one to a row, in the order **Design**, **Engineering**, **Product**, **Future**, on desktop and on a phone alike.
 
 ## Demo
 
-- *(pending)* **DEMO-1** The demo video is as wide as the section's content. Which version shows:
+- **DEMO-1** The demo video is as wide as the section's content. Which version shows:
   - desktop: the desktop version, wider than it is tall;
   - phone: the mobile version, taller than it is wide.
-- *(pending)* **DEMO-2** The demo video has no sound and no controls of its own, such as a play bar or a full-screen button. It plays inside the page, on a phone too, never full screen.
-- *(pending)* **DEMO-3** Until the demo video starts, it shows its poster.
-- *(pending)* **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
-- *(pending)* **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
+- **DEMO-2** The demo video has no sound and no controls of its own, such as a play bar or a full-screen button. It plays inside the page, on a phone too, never full screen.
+- **DEMO-3** Until the demo video starts, it shows its poster.
+- **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
+- **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
   - Reduced motion: the same, once the Play button has been pressed (A11).
-- *(pending)* **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
-- *(pending)* **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
-- *(pending)* **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
-- *(pending)* **DEMO-9** Changing the theme leaves the demo video as it is: it looks the same in both themes, and it doesn't stop or start.
-- *(pending)* **DEMO-10** When the window changes between the desktop and the phone layout while the page is open, such as a tablet turned on its side, the other version takes the demo video's place (DEMO-1). It starts over as it does when the page opens: it shows its poster until it starts (DEMO-3, DEMO-4).
+- **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
+- **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
+- **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
+- **DEMO-9** Changing the theme leaves the demo video as it is: it looks the same in both themes, and it doesn't stop or start.
+- **DEMO-10** When the window changes between the desktop and the phone layout while the page is open, such as a tablet turned on its side, the other version takes the demo video's place (DEMO-1). It starts over as it does when the page opens: it shows its poster until it starts (DEMO-3, DEMO-4).
 
 ### Caption
 
-- *(pending)* **CAP-1** The caption reads **\*Product demo with real data, the Claude chat is translated into English and trimmed for speed**, with no line break of its own:
+- **CAP-1** The caption reads **\*Product demo with real data, the Claude chat is translated into English and trimmed for speed**, with no line break of its own:
   - desktop: on one line;
   - phone: it wraps onto more lines wherever it runs out of room.
 
@@ -91,7 +87,7 @@
   - Reduced motion: it goes and comes back at once.
 - **MO-3** A peek, or the arrow at a middle case, darkens (DRAW-4) over about 0.2 seconds.
   - Reduced motion: at once.
-- *(pending)* **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
+- **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
   - Reduced motion: it shows at once.
 
 ## Actions
@@ -104,9 +100,9 @@
 | A4 | Change case from the keyboard | press the left or the right arrow key while a card's drawing area has keyboard focus | the card shows the previous or the next case, as in A1 |
 | A6 | See that a peek or the arrow can be pressed | point at a peek, or at the arrow at a middle case, on desktop | the whole strip darkens a little (DRAW-4, MO-3) |
 | A8 | Open a case: display-box.md A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (display-box.md A2, TXT-6). | | |
-| *(pending)* A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
-| *(pending)* A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
-| *(pending)* A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
+| A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
+| A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
+| A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
 
 ## Rules
 
@@ -125,11 +121,11 @@
   - click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
 - **J2 Looking through the cases - mobile**: J1 on a phone, with the same steps, except:
   - press the right arrow key: on a phone, swipe the Engineering card's drawing area to the left instead (A3)
-- *(pending)* **J3 Watching the demo - desktop**:
+- **J3 Watching the demo - desktop**:
   - open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
   - scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
   - scroll back up to it (A9): it goes on from where it paused
   - let it play to the end: it stays on its last picture, and the Replay button shows (DEMO-6)
   - click Replay (A10): the video plays again from the start
-- *(pending)* **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
+- **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
   - the mobile version plays instead of the desktop one (DEMO-1)

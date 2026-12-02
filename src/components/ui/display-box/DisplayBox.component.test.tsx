@@ -200,7 +200,7 @@ describe('display box', () => {
         pressViewMore(label);
         const pressedAt = performance.now();
         await expect.poll(() => banners().length).toBe(1);
-        await expectMotion(bannerBox, {name: 'toast-in', duration: 200});
+        await expectMotion(bannerBox, {name: 'fade-in', duration: 200});
 
         const {top, left, width} = boxOf(bannerBox());
         const headerBottom = boxOf(header()).bottom;
@@ -215,7 +215,7 @@ describe('display box', () => {
 
         await expect
           .poll(() => motionsOn(bannerBox()), {interval: 16, timeout: 3000})
-          .toContainEqual({name: 'toast-out', duration: 200});
+          .toContainEqual({name: 'fade-out', duration: 200});
         const shownFor = performance.now() - pressedAt;
         expect(shownFor).toBeGreaterThan(1200);
         expect(shownFor).toBeLessThan(1700);

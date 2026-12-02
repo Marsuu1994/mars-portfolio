@@ -32,7 +32,7 @@ export const Toast = ({
         'rounded-[2px] bg-ink px-3 py-[7px]',
         'font-mono text-[12px] leading-none whitespace-nowrap text-sheet',
         // Fades in and out over 0.2 s
-        'animate-toast-in data-[state=closed]:animate-toast-out',
+        'animate-fade-in data-[state=closed]:animate-fade-out',
       )}
     >
       <RadixToast.Description>{message}</RadixToast.Description>
