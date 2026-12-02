@@ -8,10 +8,8 @@
   - Tagline: one line under the title.
   - Demo: a demo of the product. It isn't designed yet (#21), so a placeholder keeps its place.
   - Section cards: four cards, **Design**, **Engineering**, **Product** and **Future**. They look and work the same, and differ only in what they hold.
-- Section card: a display box ([common/display-box.md](./common/display-box.md)) that shows its cases one at a time. Its parts, from top to bottom:
-  - Seal strip: the box's seal strip, with the card's name and, at its right end, its position.
-  - Drawing area: the box's picture, which shows the current case's drawing.
-  - Text: the box's text, with the current case's title and description, and View more.
+- Section card: a display box ([common/display-box.md](./common/display-box.md)), with what a plain box doesn't have: a carousel of cases, and the position at the right end of its seal strip.
+- Drawing area: the box's picture on a section card, which shows the current case's drawing.
 - Case: one thing a section card tells about. It has a drawing, a title and a description. A drawing is a concept illustration, never a screenshot. Each card holds three cases for now, and their titles, descriptions and drawings are placeholders until the owner writes each one.
 - Carousel: how a card shows its cases: one at a time, moving one case forward or back.
 - Peek: a narrow strip of the next or the previous case's drawing, at one edge of the drawing area. It is also the button that goes to that case.

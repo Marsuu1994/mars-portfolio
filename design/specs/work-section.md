@@ -16,7 +16,12 @@
 ## Section
 
 - *(pending)* **SEC-1** The section shows, from top to bottom: its title, the tagline and the three cases' boxes.
-- *(pending)* **SEC-2** The three boxes, from top to bottom, with the name on each seal strip (display-box.md BOX-3): **App - Jarvis**, **Systems - Email V2 Migration**, **Platform - Chase Commerce Center**. Nothing shows at the right end of a seal strip.
+- *(pending)* **SEC-2** The three boxes, from top to bottom, each with its name on its seal strip (display-box.md BOX-3):
+  - **App - Jarvis**;
+  - **Systems - Email V2 Migration**;
+  - **Platform - Chase Commerce Center**.
+
+  Nothing shows at the right end of a seal strip.
 - *(pending)* **SEC-3** Each box is wider than the one above it, and all three line up on the left. The last box is as wide as the section's content.
   - desktop: the first box is about two thirds of that width, and the second about four fifths;
   - phone: the boxes differ less, the first about seven eighths of that width and the second a little more.
@@ -40,9 +45,7 @@
 
 ## Actions
 
-| ID | Action | Where & how | Result |
-| --- | --- | --- | --- |
-| *(pending)* A1 | Open a case | click View more on a case's box | the Coming soon banner shows (SEC-5) |
+Work has no actions of its own. Opening a case is View more on its box (display-box.md A1), and where it leads is SEC-5.
 
 ## Rules
 
@@ -52,6 +55,6 @@
 
 - *(pending)* **J1 Looking at the work - desktop**:
   - open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-3, SEC-4); the App figure shows Before on the left of After (FIG-2)
-  - click View more on the Systems box (A1): the Coming soon banner shows
+  - click View more on the Systems box (display-box.md A1): the Coming soon banner shows (SEC-5)
 - *(pending)* **J2 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - the App figure shows Before above After (FIG-2)
