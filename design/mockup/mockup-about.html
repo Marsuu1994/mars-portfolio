@@ -32,7 +32,7 @@
   }
 })();
 </script>
-<!-- About section · round 1 · the session's pick, for the owner to review. Issue #9.
+<!-- About section · final version · decided 2026-12-02 (the owner, round 6; reviews/pr-044.md). Issue #9.
      The About section as the first section of /v1, right under the header, ported from the v1 mockup's About
      (the private claude.ai artifact the issue links) and fitted to what is built: the seal sits at the right of the
      header, the colours are the theme's variables. The options turned down are in the 决策 tab only. -->
@@ -119,8 +119,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <h2>第 1 轮的决策 · 每个问题一块</h2>
-    <p>Issue #9 的开放问题，加上我画的时候发现的问题，都由我先定，设计 tab 只画选中的。每块写选了什么、考虑过又去掉的选项、理由。去掉的选项只记在这里；想看哪一个画出来，告诉我。</p>
+    <h2>决策 · 2026-12-02 定档</h2>
+    <p>第 6 轮 Mars 定档。Issue #9 的开放问题，加上我画的时候发现的问题，第 1 轮由我先定，之后每轮 Mars 改的都记在对应的块里。设计 tab 只画定下的。每块写选了什么、考虑过又去掉的选项、理由。去掉的选项只记在这里；想看哪一个画出来，告诉我。</p>
 
     <div class="round"><h3><span>1</span>布局：居中（第 3 轮）</h3><dl>
       <dt>选了</dt><dd>名字、punchline、角色词都居中（v1 的 A），没有签名。第 3 轮 Mars 定：整个 About 居中。手机上角色词竖排，也居中。</dd>
@@ -130,11 +130,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>签名</dt><dd>v1 的 B 里签名后面跟着印章，签名加印章是一个落款。印章移到 header 以后，签名只剩一条短线和一个斜体名字，落款的意思没了，而 header 左边已经有「Mars」。它唯一的加分是和 Contact 信纸的「Thanks, your name」呼应，不够留下。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>2</span>字体：只用站点已经加载的三家</h3><dl>
-      <dt>选了</dt><dd>名字 Geist Mono（大写、加字距，照 v1）；punchline Source Serif 4；角色词：software engineer Monocraft（第 3 轮，见下）、imperfect perfectionist Geist 半粗（破碎效果见决策 9）、pragmatic thinker Geist 细体、code artist Source Serif 4 斜体、raver Geist 粗体加字距。</dd>
-      <dt>去掉</dt><dd>v1 的五种字体（多加载 Nunito、Cormorant Garamond 两个字体文件，只为两个词）；全 Geist（punchline 也用 Geist，角色词只靠颜色和字重分）。</dd>
+    <div class="round"><h3><span>2</span>字体：站点已有的三家，加两个角色词专用的字体</h3><dl>
+      <dt>选了</dt><dd>名字 Geist Mono（大写、加字距，照 v1）；punchline Source Serif 4；角色词：software engineer Monocraft（第 3 轮，见下）、imperfect perfectionist Geist 半粗（破碎效果见决策 9）、pragmatic thinker Geist 细体、code artist Cormorant Garamond 斜体（第 6 轮）、raver Geist 粗体加字距。</dd>
+      <dt>去掉</dt><dd>v1 的 Nunito（self explorer 已换掉）；code artist 用 Source Serif 4 斜体（第 1 轮我的推荐，第 6 轮换回 Cormorant）；全 Geist（punchline 也用 Geist，角色词只靠颜色和字重分）。</dd>
       <dt>理由</dt><dd>Apple HIG Typography：尽量少用字体，太多会让层级不清、界面不一致。三家都已在 <code>layout.tsx</code> 里加载，不多下载东西；靠字重、斜体、字距仍然给每个词一种自己的声音，守住「细节可以精致，例如 About 的角色词」。混字体只限这一行。Source Serif 4 在 design language 里本来就写着留给后面 section 的标题，这是它第一次用上。</dd>
-      <dt>代价</dt><dd>Cormorant 的斜体最像「artist」，Source Serif 4 的斜体没有那么华丽。</dd>
+      <dt>第 6 轮</dt><dd>code artist 换回 v1 的 Cormorant Garamond 斜体半粗（Mars 定）：它最像「artist」。为这一个词多加载一个字体文件。Monocraft 也照用，不用另开 spike（Mars 定）。</dd>
       <dt>第 2 轮</dt><dd>Punchline 照 Mars 的标准缩小：桌面一行，手机两行。</dd>
       <dt>第 3 轮</dt><dd>Punchline 随宽度变：字号按 About 内容区的宽度算，桌面上整句正好一行（1280 宽约 30px，1440 约 34px，1024 约 23px），手机上正好两行（390 宽约 24px，360 约 21px，430 约 27px）。最小 20px（手机 18px），最大 56px（手机 36px）。</dd>
       <dt>第 3 轮</dt><dd>software engineer 换成 Monocraft：照 Minecraft 字形画的等宽编程字体（Idrees Hassan，SIL OFL 1.1，github.com/IdreesInc/Monocraft）。像素块感就是「我的世界」的味道，又是 code font。18px：它的一个像素是 1/9 em，18px 时每个像素落在 2 个屏幕像素上，边缘清楚。站点做的时候只需要带这十几个字母的子集（mockup 里嵌的那份不到 1KB）。也看过 Pixelify Sans、Silkscreen、VT323、Press Start 2P（Google Fonts 上的像素字体），它们是像素字但不是 Minecraft 的字形，Press Start 2P 太粗太宽。</dd>
@@ -151,19 +151,20 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>选了</dt><dd>第 4 轮 Mars 定：彩虹一直从左往右流，一圈约 2.6 秒，打开页面就开始，不靠读者操作。整个 About 没有任何交互。Reduced motion：静止的彩虹。</dd>
       <dt>去掉</dt><dd>指着才流动、手机点一下流一圈（第 1 轮我的推荐）；永远静止。</dd>
       <dt>第 1 轮</dt><dd>我原来推荐指着才流动，理由如下；Mars 第 4 轮改回 v1 的一直流动。</dd>
-      <dt>要跟着改</dt><dd>design language › Motion 写着「除了背景烟花，读者不操作就什么都不动」。raver 是第二个例外，做 spec 时 Motion 规则要加上它。WCAG 2.2.2 要求超过 5 秒的自动动画能暂停：这里只有 reduced motion 能让它停，页面上没有暂停按钮，这一点照 Mars 的决定留着。</dd>
-      <dt>理由</dt><dd>一直循环和 Motion 规则「除了背景烟花，读者不操作就什么都不动」冲突，也不满足 WCAG 2.2 SC 2.2.2 Pause, Stop, Hide（A 级：自动开始、超过 5 秒、和别的内容同时显示的动画必须能暂停，装饰性的也算）。Apple HIG Motion：不要为了动而动。指着才动是读者触发的，留住了 raver 会动的那点趣味。</dd>
+      <dt>规则</dt><dd>第 6 轮 Mars 改了 design language › Motion：除了背景烟花，别的东西自己动要克制，不是不能动；raver 的彩虹是例子。本 PR 已改。WCAG 2.2.2 要求超过 5 秒的自动动画能暂停：这里只有 reduced motion 能让它停，页面上没有暂停按钮，这一点照 Mars 的决定留着。</dd>
+      <dt>理由</dt><dd>（第 1 轮）一直循环和当时的 Motion 规则「除了背景烟花，读者不操作就什么都不动」冲突，也不满足 WCAG 2.2 SC 2.2.2 Pause, Stop, Hide（A 级：自动开始、超过 5 秒、和别的内容同时显示的动画必须能暂停，装饰性的也算）。Apple HIG Motion：不要为了动而动。指着才动是读者触发的，留住了 raver 会动的那点趣味。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>5</span>&lt;h1&gt;：名字「Liangjun (Mars) Chu」</h3><dl>
+    <div class="round"><h3><span>5</span>&lt;h1&gt;：名字「Liangjun (Mars) Chu」（第 6 轮 Mars 确认）</h3><dl>
       <dt>选了</dt><dd>小号的名字是页面的 <code>&lt;h1&gt;</code>，样子不变；punchline 是普通段落。取代现在视觉隐藏的 <code>&lt;h1&gt;Mars Chu&lt;/h1&gt;</code>。</dd>
       <dt>去掉</dt><dd>punchline 做 h1（skeleton spike 的计划，v1 原稿也是这样写的）。</dd>
       <dt>理由</dt><dd>页面的标题结构读起来是「Mars Chu → Mars Workbench / Projects / Work / Contact」；读屏幕的人按标题跳读，第一个听到的是这是谁的页面。个人主页的搜索主要是搜名字（Ahrefs、Search Engine Land 的 homepage / h1 指南）；paco.me、brittanychiang.com 的 h1 都是名字。视觉上两种完全一样。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>6</span>第一屏：窗口高度的约 4/5</h3><dl>
-      <dt>选了</dt><dd>About 高 78% 窗口；内容在 header 以下的空间里垂直居中、稍偏上。第一屏底部露出 Mars Workbench 的标题（1280×800、390×844 都量过）。名字、punchline、角色词之间 30px（手机 22px），照 v1。</dd>
-      <dt>去掉</dt><dd>一整屏（v1）；和别的 section 一样随内容高。</dd>
+    <div class="round"><h3><span>6</span>第一屏：窗口高度的 60%（第 6 轮）</h3><dl>
+      <dt>第 6 轮</dt><dd>Mars 定：从 78% 降到 60%。字变小以后内容只有约 150px 高，78% 留白太多；60% 时下面的 Mars Workbench 露出更多。</dd>
+      <dt>选了</dt><dd>About 高 60% 窗口；内容在 header 以下的空间里垂直居中、稍偏上。第一屏底部露出 Mars Workbench 的标题（1280×800、390×844 都量过）。名字、punchline、角色词之间 30px（手机 22px），照 v1。</dd>
+      <dt>去掉</dt><dd>78%（第 1 轮）；一整屏（v1）；和别的 section 一样随内容高。</dd>
       <dt>理由</dt><dd>NN/g 的 illusion of completeness：一整屏的封面会让人以为页面到底了，建议让下面的内容露出来，只放向下的箭头不够。随内容高的话 About 只有约 250px，第一屏就塞进了 Mars Workbench 的 demo，About 不像开场。</dd>
     </dl></div>
 
@@ -195,11 +196,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>Punchline 字号随宽度变（Mars，第 3 轮；决策 2）。</li>
       <li>self explorer 换成 imperfect perfectionist，黑白破碎（Mars，第 2 轮；决策 9）。</li>
       <li>Punchline 小很多：桌面一行、手机两行（Mars，第 2 轮）。</li>
-      <li>不加载 Nunito、Cormorant Garamond；code artist 换成 Source Serif 4 斜体（2）。</li>
+      <li>不加载 Nunito；code artist 照 v1 用 Cormorant Garamond（2）。</li>
       <li>paper 下金、彩虹的几个颜色调深；彩虹一圈缩到一个词宽（3）。</li>
       <li>raver 照 v1 一直流动，但彩虹一圈缩到一个词宽（3、4）。</li>
       <li>h1 是名字，不是 punchline（5）。</li>
-      <li>高度 78% 窗口，不是一整屏；没有 scroll snap（6，以及已建好的页面）。</li>
+      <li>高度 60% 窗口，不是一整屏；没有 scroll snap（6，以及已建好的页面）。</li>
       <li>手机上角色词一行一个，不是两列（7）。</li>
       <li>v1 的 eyebrow 在 B 布局下隐藏；这里一直显示（1、8）。</li>
     </ul>
@@ -232,7 +233,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li><b>software engineer</b>：Monocraft（照 Minecraft 字形画的等宽编程字体，SIL OFL 1.1），常规字重，18px，ink（<code>#1b1a18</code> / <code>#ebe9e4</code>）。像素方块的写代码的感觉。18px 是为了每个像素格正好落在 2 个屏幕像素上。静止。</li>
       <li><b>imperfect perfectionist</b>：Geist 半粗（600），15px，字距 0.01em，ink。字裂成五块：裂缝斜着、有折角，每块挪开不到 1px、转不到 1 度，中间偏右那块用 ink-soft（<code>#3d3b37</code> / <code>#cfccc5</code>），所以裂缝处字形对不齐、有一点深浅差。黑白，两个主题都没有彩色。静止。读屏幕时读完整的词。</li>
       <li><b>pragmatic thinker</b>：Geist 细体（300），15px，ink-soft。五个里最朴素的一个，务实就是不加装饰。静止。</li>
-      <li><b>code artist</b>：Source Serif 4 斜体半粗（600），比基准大一点（约 17px），金色渐变：从左到右深金、金、亮金、金、深金（paper <code>#6b4e0e</code> <code>#7a5a12</code> <code>#8f6d16</code>；ink <code>#c49a3c</code> <code>#d9b456</code> <code>#f1d993</code>）。衬线斜体加金色，像手写的签名。静止。</li>
+      <li><b>code artist</b>：Cormorant Garamond 斜体半粗（600），比基准大（约 19px），字距 0.01em，金色渐变：从左到右深金、金、亮金、金、深金（paper <code>#6b4e0e</code> <code>#7a5a12</code> <code>#8f6d16</code>；ink <code>#c49a3c</code> <code>#d9b456</code> <code>#f1d993</code>）。衬线斜体加金色，像手写的签名。静止。</li>
       <li><b>raver</b>：Geist 粗体（700），15px，字距 0.04em，六色彩虹渐变（paper <code>#d6336c</code> <code>#c94f0a</code> <code>#a87400</code> <code>#23803d</code> <code>#1c7ed6</code> <code>#7048e8</code>；ink <code>#ff6b9a</code> <code>#ff9a4d</code> <code>#ffd43b</code> <code>#69db7c</code> <code>#4dabf7</code> <code>#b197fc</code>）。一圈彩虹约等于这个词的宽度，一直从左往右流，一圈约 2.6 秒，匀速。Reduced motion 下是静止的彩虹。五个词里唯一会动的。</li>
     </ul>
 
@@ -282,7 +283,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <h3>Layout</h3>
     <ul class="outline">
       <li>三样东西都居中。</li>
-      <li>About 大约是窗口高度的五分之四，内容在 header 下面的空间里居中。打开页面时，屏幕底部能看到 Mars Workbench 的标题：
+      <li>About 大约是窗口高度的五分之三，内容在 header 下面的空间里居中。打开页面时，屏幕底部能看到 Mars Workbench 的标题：
         <ul>
           <li>桌面：1280×800 的窗口；</li>
           <li>手机：390×844 的窗口。</li>
@@ -304,7 +305,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
           <li>software engineer：像《我的世界》那样的像素方块字，写代码的字体，黑白。</li>
           <li>imperfect perfectionist：黑白的，像裂成几块又没对齐的字；一直这样，不会动。</li>
           <li>pragmatic thinker：最朴素，细的无衬线字，深灰。</li>
-          <li>code artist：衬线斜体，金色渐变。</li>
+          <li>code artist：优雅的衬线斜体，金色渐变。</li>
           <li>raver：彩虹色，彩虹一直从左往右流。</li>
         </ul>
       </li>
@@ -330,7 +331,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>留给 owner 的问题</h3>
     <ul class="outline">
-      <li class="ask">h1 用名字，和 spike 的计划不一样（决策 5）。</li>
+      <li>没有了：第 6 轮全部定了。h1 用名字（决策 5），skeleton spike 里「punchline 变成 h1」的计划不再照做。</li>
     </ul>
   </div>
 </div>
@@ -339,7 +340,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 <title>Mars Chu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400..600&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E5%A2%A8%E7%BA%B8&display=swap">
 <style>
 /* The theme's variables (src/app/globals.css), plus the role words' new touches. */
@@ -375,6 +376,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --f-pixel: "Monocraft", "Geist Mono", ui-monospace, monospace;
   --f-serif: "Source Serif 4", Georgia, serif;
+  --f-elegant: "Cormorant Garamond", Garamond, Georgia, serif;
   --f-song: "Noto Serif SC", "Songti SC", serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -411,8 +413,8 @@ section:first-of-type { border-top: 0; }
 
 /* ===== the About section ===== */
 .ab { position: relative; display: flex; align-items: center; padding-top: 56px; padding-bottom: 24px; }
-/* 78% of the window, so the next section's title shows at the bottom of the first screen */
-.ab { min-height: 78svh; }
+/* 60% of the window, so the next section shows well inside the first screen */
+.ab { min-height: 60svh; }
 /* Lifted a little above the true middle, as v1 did */
 /* Centred; the stack is the container the punchline sizes itself against */
 .ab-stack { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; margin-top: -24px; text-align: center; container-type: inline-size; }
@@ -438,7 +440,7 @@ section:first-of-type { border-top: 0; }
 .shard-4 { clip-path: polygon(50% 0, 78% 0, 72% 60%, 52% 100%, 45% 38%); transform-origin: 62% 40%; transform: translate(.4px, -.4px) rotate(-.5deg); color: var(--ink-soft); }
 .shard-5 { clip-path: polygon(78% 0, 100% 0, 100% 100%, 52% 100%, 72% 60%); transform-origin: 85% 60%; transform: translate(1px, .3px) rotate(.8deg); }
 .r-pt { font: 300 1em/1.3 var(--f-sans); }
-.r-ca { font: italic 600 1.12em/1.2 var(--f-serif); }
+.r-ca { font: italic 600 1.24em/1.1 var(--f-elegant); letter-spacing: .01em; }
 .r-rv { font: 700 1em/1.3 var(--f-sans); letter-spacing: .04em; }
 /* Colours: ink and ink-soft, and two touches: gold and a rainbow */
 .r-se { color: var(--ink); }
