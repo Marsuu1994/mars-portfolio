@@ -13,6 +13,10 @@ import {
   RAIL_LABEL,
 } from '@/components/site/page-shell/constants';
 import {railDotLabel} from '@/components/site/page-shell/sectionNames';
+import {
+  CANVAS_LAYERS,
+  type CanvasLayer,
+} from '@/components/ui/fireworks/constants';
 import {type Section} from '@/content/sections';
 import {isPhoneWidth} from '../widths';
 
@@ -218,9 +222,11 @@ export interface Box {
   height: number;
 }
 
-/** The canvases the fireworks draw on */
-export const fireworksCanvases = () =>
-  Array.from(document.querySelectorAll('canvas'));
+/** The canvases the fireworks draw on; only those on `layer`, when given */
+export const fireworksCanvases = (layer?: CanvasLayer) =>
+  Array.from(document.querySelectorAll('canvas')).filter(
+    (_, index) => !layer || CANVAS_LAYERS[index] === layer,
+  );
 
 /** The canvases' pixel ratio: canvas pixels per CSS pixel */
 export const fireworksRatio = () =>
@@ -228,15 +234,15 @@ export const fireworksRatio = () =>
 
 /**
  * What the fireworks have drawn across the window, at the canvases' pixel
- * ratio: every canvas copied to where it sits.
+ * ratio: every canvas, or every one on `canvasLayer`, copied to where it sits.
  */
-const fireworksLayer = () => {
+const fireworksLayer = (canvasLayer?: CanvasLayer) => {
   const ratio = fireworksRatio();
   const layer = document.createElement('canvas');
   layer.width = Math.round(window.innerWidth * ratio);
   layer.height = Math.round(window.innerHeight * ratio);
   const context = layer.getContext('2d')!;
-  for (const canvas of fireworksCanvases()) {
+  for (const canvas of fireworksCanvases(canvasLayer)) {
     if (canvas.width === 0) continue;
     const {left} = canvas.getBoundingClientRect();
     context.drawImage(canvas, Math.round(left * ratio), 0);
@@ -244,9 +250,9 @@ const fireworksLayer = () => {
   return {layer, context};
 };
 
-/** How many of the window's pixels in `box` the fireworks have drawn on */
-export const drawnPixels = (box?: Box) => {
-  const {layer, context} = fireworksLayer();
+/** How many of the window's pixels in `box` the fireworks have drawn on: on any canvas, or on those on `canvasLayer` */
+export const drawnPixels = (box?: Box, canvasLayer?: CanvasLayer) => {
+  const {layer, context} = fireworksLayer(canvasLayer);
   const {width: layerWidth, height: layerHeight} = layer;
   const ratio = fireworksRatio();
   const {left, top, width, height} = box ?? {

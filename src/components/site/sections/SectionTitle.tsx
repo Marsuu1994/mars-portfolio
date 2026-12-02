@@ -6,7 +6,7 @@ interface SectionTitleProps {
   section: Section;
 }
 
-/** A section's title. On a phone, fireworks keep off it. */
+/** A section's title. On a phone, fireworks keep off it, unless its section is open to them. */
 export const SectionTitle = ({section: {title}}: SectionTitleProps) => (
   <h2
     {...FIREWORKS_AVOID_PROPS}

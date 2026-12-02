@@ -1,4 +1,3 @@
-import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
 import {classNames} from '@/components/ui/classNames';
 import {CrackedText} from '@/components/ui/cracked-text/CrackedText';
 import {RoleLettering, type RoleWord} from '@/content/aboutSection';
@@ -22,7 +21,7 @@ interface RoleWordsProps {
 
 /**
  * The role words: one line with a thin upright line between each two on
- * desktop, one to a line on a phone. On a phone, fireworks keep off them.
+ * desktop, one to a line on a phone.
  */
 export const RoleWords = ({words}: RoleWordsProps) => {
   /** A word in its own lettering; the cracked one is drawn in shards */
@@ -35,7 +34,6 @@ export const RoleWords = ({words}: RoleWordsProps) => {
 
   return (
     <ul
-      {...FIREWORKS_AVOID_PROPS}
       aria-label={ROLE_WORDS_LABEL}
       className={classNames(
         'm-0 list-none p-0 text-[15px] text-ink-soft',

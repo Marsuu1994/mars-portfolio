@@ -10,7 +10,7 @@
   - Projects (#11)
   - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, [work-section.md](./work-section.md).
   - Contact (#13): the last section. What it shows is in its own spec, [contact-section.md](./contact-section.md).
-- Fireworks: small pencil fireworks that go off in the background.
+- Fireworks: small pencil fireworks that go off in the background, and in About and Contact.
 - Themes: `paper` (light) and `ink` (dark).
 - Seal: the red stamp in the header that switches the theme.
 - Sheet: on desktop, the lighter paper in the middle that the sections sit on, with darker paper on either side.
@@ -84,10 +84,10 @@
 
 ## Fireworks
 
-- **FW-1** Fireworks go off in the background, behind the content. They never block a click.
+- **FW-1** Fireworks go off in the background, behind the content, except on desktop in About and Contact, where they go off on top of the words. They never block a click.
 - **FW-7** Where they go off:
-  - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, but never on a section title, on About's name, punchline or role words, or on the header: neither where a firework bursts nor along the trail it rises on.
+  - desktop: in the margins on either side of the sheet, and on the sheet only in About and Contact;
+  - phone: anywhere, About's and Contact's words included, but never on another section's title or on the header: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.

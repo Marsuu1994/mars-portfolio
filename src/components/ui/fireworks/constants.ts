@@ -19,7 +19,7 @@ export const FIREWORK_SIZE: Record<Width, number> = {
   [Width.Desktop]: 9,
   [Width.Phone]: 8,
 };
-/** How strongly fireworks show: they sit behind the content */
+/** How strongly fireworks show */
 export const FIREWORK_OPACITY: Record<Width, number> = {
   [Width.Desktop]: 0.65,
   [Width.Phone]: 0.45,
@@ -62,8 +62,10 @@ export const CLEARANCE = {
   sheetGap: 28,
   windowEdge: 16,
   rail: 64,
-  /** A margin narrower than this holds no fireworks */
-  minZoneWidth: 30,
+  /** Desktop: how far fireworks on the sheet keep from its edges */
+  sheetInset: 16,
+  /** A zone narrower or shorter than this holds no fireworks */
+  minZoneSize: 30,
   /** Phone: the screen's edges, and a little give at the top and bottom */
   phoneEdge: 10,
   phoneTopGive: 12,
@@ -74,13 +76,31 @@ export const CLEARANCE = {
 
 /** How far off screen a firework is still drawn */
 export const DRAW_MARGIN = 80;
+/** How far a firework's pencil lines reach past where it goes off and bursts: their width, and the rise's head */
+export const DRAW_PADDING = 3;
 /** The canvases are drawn at the screen's pixel ratio, at most this */
 export const MAX_PIXEL_RATIO = 2;
+
+/** Where a canvas sits: behind the page's content, or on top of it */
+export enum CanvasLayer {
+  Behind = 'behind',
+  Over = 'over',
+}
 /**
- * How many canvases the fireworks draw on: on desktop one per margin beside
- * the sheet, which hides whatever is under it; a phone uses the first alone.
+ * The canvases the fireworks draw on, in order: on desktop one per margin
+ * beside the sheet, behind it, and one across the sheet, on top of it, for
+ * the sections open to fireworks; a phone uses the first alone.
  */
-export const CANVAS_COUNT = 2;
+export const CANVAS_LAYERS: readonly CanvasLayer[] = [
+  CanvasLayer.Behind,
+  CanvasLayer.Behind,
+  CanvasLayer.Over,
+];
+/** Each layer's place in the page's stacking: behind the sheet (`z-1`), or above it and below the header (`z-20`) */
+export const CANVAS_LAYER_CLASSES: Record<CanvasLayer, string> = {
+  [CanvasLayer.Behind]: 'z-0',
+  [CanvasLayer.Over]: 'z-2',
+};
 
 /** The fireworks draw at most this many frames a second, however fast the screen refreshes. */
 export const MAX_FRAMES_PER_SECOND = 60;
@@ -88,12 +108,18 @@ export const FRAME_MS = 1000 / MAX_FRAMES_PER_SECOND;
 /** A frame this much early still counts as on time, so a 60 Hz screen never drops one */
 export const FRAME_SLACK_MS = 2;
 
-/** Marks an element fireworks never go off on, on a phone (spec FW-7). */
+/** Marks an element fireworks never go off on, on a phone, unless it is in a section open to them (spec FW-7). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};
 /** Marks the sheet, whose margins hold the fireworks on desktop. */
 export const FIREWORKS_SHEET_PROPS = {'data-fireworks-sheet': ''};
+/**
+ * Marks a section open to fireworks: on desktop they go off on the sheet
+ * there, on top of its words, and on a phone over its words too.
+ */
+export const FIREWORKS_OPEN_PROPS = {'data-fireworks-open': ''};
 export const FIREWORKS_AVOID_SELECTOR = '[data-fireworks-avoid]';
 export const FIREWORKS_SHEET_SELECTOR = '[data-fireworks-sheet]';
+export const FIREWORKS_OPEN_SELECTOR = '[data-fireworks-open]';
 
 /** Each firework's colour: any hue, lighter in ink (spec FW-4) */
 export const COLOUR = {

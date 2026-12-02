@@ -4,6 +4,7 @@ import {
   FIREWORK_OPACITY,
   FIREWORK_SIZE,
   FIREWORKS_AVOID_SELECTOR,
+  FIREWORKS_OPEN_SELECTOR,
   FIREWORKS_SHEET_SELECTOR,
   FRAME_MS,
   MAX_PIXEL_RATIO,
@@ -12,14 +13,19 @@ import {REDUCED_MOTION_QUERY} from '../motion';
 import {DESKTOP_QUERY} from '../screens';
 import {drawFirework} from './drawFirework';
 import {
+  type Area,
   type Firework,
   type Pane,
   avoidArea,
+  canvasArea,
   canvasPanes,
+  closedSheetAreas,
   createFirework,
+  drawnArea,
   findSpot,
   fireworkColour,
   isOnScreen,
+  joinAreas,
   launchZones,
   mostOnScreen,
   planFrame,
@@ -31,12 +37,32 @@ import {
 interface Surface {
   canvas: HTMLCanvasElement;
   context: CanvasRenderingContext2D;
+  /** What the last frame drew on, in the canvas's pixels: the next frame clears only this */
+  drawn: Area | null;
 }
 
+/** The boxes of every element matching `selector`, in page coordinates; `keep` picks which elements count */
+const pageBoxes = (
+  selector: string,
+  scrollY: number,
+  keep: (element: Element) => boolean = () => true,
+): Area[] =>
+  Array.from(document.querySelectorAll(selector))
+    .filter(keep)
+    .map(element => element.getBoundingClientRect())
+    .filter(rect => rect.width > 0)
+    .map(({left, top, right, bottom}) => ({
+      left,
+      top: top + scrollY,
+      right,
+      bottom: bottom + scrollY,
+    }));
+
 /**
- * Runs the pencil fireworks on `canvases` until the returned function stops
- * them. Each canvas is the window's height and covers a pane of its width:
- * on desktop the margins beside the sheet, on a phone the whole width.
+ * Runs the pencil fireworks on `canvases`, laid out as `CANVAS_LAYERS`, until
+ * the returned function stops them. Each canvas is the window's height and
+ * covers a pane of its width: on desktop the margins beside the sheet and the
+ * sheet itself, on a phone the whole width.
  *
  * With motion allowed, fireworks go off one after another in a frame loop of
  * at most 60 frames a second, which stops when the window loses focus: the
@@ -48,7 +74,7 @@ interface Surface {
 export const startFireworks = (canvases: HTMLCanvasElement[]) => {
   const surfaces = canvases.flatMap((canvas): Surface[] => {
     const context = canvas.getContext('2d');
-    return context ? [{canvas, context}] : [];
+    return context ? [{canvas, context, drawn: null}] : [];
   });
   if (surfaces.length === 0) return () => {};
 
@@ -84,22 +110,28 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
 
   const launch = (born: number, wholePage: boolean) => {
     const {scrollY} = window;
+    const isDesktop = desktop.matches;
+    const pageHeight = document.documentElement.scrollHeight;
+    const openAreas = pageBoxes(FIREWORKS_OPEN_SELECTOR, scrollY);
     const zones = launchZones({
-      isDesktop: desktop.matches,
+      isDesktop,
       viewportWidth: width,
       viewportHeight: height,
       scrollY,
-      pageHeight: document.documentElement.scrollHeight,
+      pageHeight,
       sheetLeft,
       sheetRight,
+      openAreas,
       wholePage,
     });
-    const avoid = desktop.matches
-      ? []
-      : Array.from(document.querySelectorAll(FIREWORKS_AVOID_SELECTOR))
-          .map(element => element.getBoundingClientRect())
-          .filter(rect => rect.width > 0)
-          .map(rect => avoidArea(rect, scrollY));
+    // Desktop: off the sheet but where it is open. Phone: off the words marked to avoid, but in an open section
+    const avoid = isDesktop
+      ? closedSheetAreas({sheetLeft, sheetRight, pageHeight, openAreas})
+      : pageBoxes(
+          FIREWORKS_AVOID_SELECTOR,
+          scrollY,
+          element => !element.closest(FIREWORKS_OPEN_SELECTOR),
+        ).map(avoidArea);
     const size = FIREWORK_SIZE[widthKey()];
     const spot = findSpot({zones, avoid, others: live, size, random});
     if (spot) live.push(createFirework(spot, size, born, random));
@@ -113,13 +145,28 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
     return colour;
   };
 
-  /** Draw each canvas's fireworks as they are at `now`, on the fireworks' clock. */
+  /**
+   * Draw each canvas's fireworks as they are at `now`, on the fireworks'
+   * clock. Each canvas clears only what its last frame drew on, so one with
+   * nothing to draw, such as the sheet's away from its open sections, costs
+   * nothing.
+   */
   const render = (now: number) => {
     const {scrollY} = window;
     const opacity = FIREWORK_OPACITY[widthKey()];
-    surfaces.forEach(({canvas, context}, index) => {
+    surfaces.forEach((surface, index) => {
+      const {context, drawn} = surface;
       context.setTransform(1, 0, 0, 1, 0, 0);
-      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (drawn) {
+        const {left: drawnLeft, top: drawnTop, right, bottom} = drawn;
+        context.clearRect(
+          drawnLeft,
+          drawnTop,
+          right - drawnLeft,
+          bottom - drawnTop,
+        );
+      }
+      surface.drawn = null;
       const pane = panes[index];
       if (!pane) return;
       const {left, right} = pane;
@@ -138,6 +185,10 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
         const offScreen =
           y + DRAW_MARGIN < scrollY || y - DRAW_MARGIN > scrollY + height;
         if (offScreen || x < left || x >= right) continue;
+        surface.drawn = joinAreas(
+          surface.drawn,
+          canvasArea(drawnArea(firework), pane, scrollY, pixelRatio),
+        );
         const colour = colourOf(firework);
         context.strokeStyle = colour;
         context.fillStyle = colour;
@@ -232,7 +283,8 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       sheetLeft,
       sheetRight,
     });
-    surfaces.forEach(({canvas}, index) => {
+    surfaces.forEach((surface, index) => {
+      const {canvas} = surface;
       const {left: paneLeft, right: paneRight} = panes[index] ?? {
         left: 0,
         right: 0,
@@ -240,8 +292,10 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       const paneWidth = Math.max(0, paneRight - paneLeft);
       canvas.style.left = `${paneLeft}px`;
       canvas.style.width = `${paneWidth}px`;
+      // Sizing a canvas clears it
       canvas.width = Math.round(paneWidth * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
+      surface.drawn = null;
     });
     live = [];
     if (still) coverPageWithStillFireworks();

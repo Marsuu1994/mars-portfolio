@@ -1,4 +1,3 @@
-import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
 import {classNames} from '@/components/ui/classNames';
 import type {RoleWord} from '@/content/aboutSection';
 import type {Section} from '@/content/sections';
@@ -17,7 +16,7 @@ interface AboutSectionProps {
  * About, the first section: the name, which is the page's heading, the
  * punchline and the role words, centred, with no section title. It is three
  * fifths of the window tall, its content in the middle of the space below
- * the header.
+ * the header. Fireworks go off over it.
  */
 export const AboutSection = ({
   section,
@@ -27,6 +26,7 @@ export const AboutSection = ({
 }: AboutSectionProps) => (
   <SectionShell
     section={section}
+    openToFireworks
     className={classNames(
       monocraftFont.variable,
       // Three fifths of the window; the header's height on top, so the content centres below it
@@ -39,14 +39,10 @@ export const AboutSection = ({
       'sheet:-mx-4 sheet:w-[calc(100%+2rem)]',
     )}
   >
-    <h1
-      {...FIREWORKS_AVOID_PROPS}
-      className="m-0 font-mono text-xs leading-none font-medium tracking-[0.24em] text-ink-muted uppercase"
-    >
+    <h1 className="m-0 font-mono text-xs leading-none font-medium tracking-[0.24em] text-ink-muted uppercase">
       {name}
     </h1>
     <p
-      {...FIREWORKS_AVOID_PROPS}
       className={classNames(
         'm-0 font-serif tracking-[-0.01em] text-balance text-ink',
         // Sized by the width it has: one line on desktop, two on a phone (spec PUN-2).
