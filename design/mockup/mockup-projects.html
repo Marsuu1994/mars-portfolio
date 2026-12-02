@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects Section</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<!-- Projects section · round 1 · 2026-12-02 · not decided. Issue #11.
+     The Projects section of the home page: its title, its tagline, View all, and four projects, each in a
+     display box (design/specs/common/display-box.md, as built): Mars Portfolio, Diary to Paint, Idea Library,
+     Color GAN v2. View all leads to a page of every project, for when there are more than four.
+     Two choices are drawn as switches at the top of 设计: the layout (two to a row, or one) and where View all sits
+     (the title's line, or below the boxes). The pictures are placeholder sketches; titles and descriptions are placeholders. -->
+<!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width, paper or ink),
+     with the options switched at the top; 决策 holds each decision, the options weighed and why, with sources;
+     注释 lists what the design adds and every motion; 大纲 is the spec outline. The page itself is the <template> below. -->
+<style>
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --ink: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1917; --panel: #232220; --ink: #ebe9e4; --muted: #9b968e; --hair: rgba(235, 233, 228, 0.12); --red: #e8695a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 var(--font); }
+/* The tabs float at the bottom. Each tab is a whole page of its own: switching swaps the page, nothing is laid over it. */
+.review-bar, .option-bar {
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+.review-bar { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* The options of round 1, at the top of 设计 only */
+.option-bar { top: calc(10px + env(safe-area-inset-top, 0px)); padding: 4px 6px 4px 12px; }
+.option-bar .group { display: flex; align-items: center; gap: 2px; }
+.option-bar .group + .group { padding-left: 10px; border-left: 1px solid var(--hair); }
+.option-bar .name { font: 500 11px/1 var(--mono); color: var(--muted); margin-right: 6px; white-space: nowrap; }
+.tabs, .widths, .themes { display: flex; gap: 2px; }
+.widths, .themes { padding-left: 10px; border-left: 1px solid var(--hair); }
+.review-bar button, .option-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.option-bar button { font-size: 12px; padding: 7px 10px; }
+.review-bar button[aria-selected="true"], .review-bar button[aria-pressed="true"], .option-bar button[aria-pressed="true"] { color: var(--panel); background: var(--ink); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; }
+.pane[hidden] { display: none !important; }
+#pane-design { display: flex; justify-content: center; background: var(--bg); }
+#pane-design iframe { border: 0; width: 100%; height: 100%; display: block; background: var(--panel); }
+#pane-design.phone iframe { width: 392px; max-width: 100%; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+.doc { overflow-y: auto; }
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(110px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+.doc h2 { margin: 0; font: 600 16px/1.3 var(--font); }
+.doc h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc ol, .doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc p { margin: 0; color: var(--muted); }
+.doc code { font: 12px/1.4 var(--mono); }
+.outline { margin: 0; padding-left: 20px !important; list-style: disc; display: grid; gap: 8px; }
+.outline ul { margin: 4px 0 0; padding-left: 18px !important; list-style: circle; display: grid; gap: 4px; }
+.ask { color: var(--red); }
+/* Decisions: one block per question, the recommendation first. */
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+.round a { color: inherit; }
+.widths[hidden], .themes[hidden], .option-bar[hidden] { display: none; }
+@media (max-width: 700px) {
+  .widths { display: none; }
+  #pane-design.phone iframe { width: 100%; border: 0; }
+}
+@media (max-width: 440px) {
+  .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
+  .option-bar { padding-left: 8px; gap: 6px; }
+  .option-bar .group + .group { padding-left: 6px; }
+  .option-bar .name { margin-right: 2px; }
+  .option-bar button { padding: 7px 7px; }
+}
+</style>
+</head>
+<body>
+<div class="option-bar" id="option-bar" aria-label="Options">
+  <div class="group" aria-label="Layout">
+    <span class="name">布局</span>
+    <button type="button" data-layout-pick="grid" aria-pressed="true">两个一排</button>
+    <button type="button" data-layout-pick="column" aria-pressed="false">一个一排</button>
+  </div>
+  <div class="group" aria-label="View all">
+    <span class="name">View all</span>
+    <button type="button" data-view-all-pick="head" aria-pressed="true">标题行</button>
+    <button type="button" data-view-all-pick="foot" aria-pressed="false">box 下面</button>
+  </div>
+</div>
+
+<div class="review-bar">
+  <div class="tabs" role="tablist" aria-label="Mockup">
+    <button type="button" role="tab" id="tab-design" aria-controls="pane-design" aria-selected="true">设计<span class="en"> Design</span></button>
+    <button type="button" role="tab" id="tab-decisions" aria-controls="pane-decisions" aria-selected="false">决策<span class="en"> Decisions</span></button>
+    <button type="button" role="tab" id="tab-notes" aria-controls="pane-notes" aria-selected="false">注释<span class="en"> Notes</span></button>
+    <button type="button" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="false">大纲<span class="en"> Outline</span></button>
+  </div>
+  <div class="widths" aria-label="Width">
+    <button type="button" id="width-desktop" aria-pressed="true">桌面</button>
+    <button type="button" id="width-phone" aria-pressed="false">手机 390</button>
+  </div>
+  <div class="themes" aria-label="Theme">
+    <button type="button" id="theme-paper" data-theme-pick="paper" aria-pressed="false">纸</button>
+    <button type="button" id="theme-ink" data-theme-pick="ink" aria-pressed="false">墨</button>
+  </div>
+</div>
+
+<div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
+  <iframe id="site-frame" title="Projects section"></iframe>
+</div>
+
+<div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+  <div class="doc-inner">
+    <p>每一轮最新的在上面。设计 tab 顶上的两组开关切换这一轮要选的方案，默认是推荐的那个；底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。</p>
+    <h2>第 1 轮 · 2026-12-02 · 等 Mars 选</h2>
+    <p>Mars 要的：四个 project（mars-portfolio、日记转 paint、idea library、color GAN v2），都用 display box；加一个 View all，以后 project 多了用。下面每一条先写推荐，再写考虑过的。</p>
+
+    <div class="round"><h3><span>Q1</span>View all 放哪 · 推荐：标题行的最右边</h3><dl>
+      <dt>推荐</dt><dd><b>标题行</b>：<b>View all →</b> 放在标题 <b>Projects</b> 那一行的最右边，和标题对齐在同一条 baseline 上；tagline 还在标题下面。样子和 box 里的 View more 一模一样：12px 红字、后面一个 →，桌面指着加下划线，手机没变化。</dd>
+      <dt>理由</dt><dd>View all 是整个 section 的动作，不属于哪个 box，所以跟着 section 的标题走；box 里的 View more 管一个 project，两个链接各在自己那一层（原则 5.1：一个 slot 一个用处）。一眼就能看到（4.1），和标题分在两头（4.3），不多加一行（1.1、1.2）。</dd>
+      <dt>考虑过</dt><dd><b>box 下面</b>：四个 box 下面单独一行，靠右放 View all。读完四个再给「还有更多」，顺序也说得通；手机上划到最后正好碰到。代价：多一行；手机上离标题有四个 box 那么远，不往下划看不到。<br><b>当成第五个格子</b>：两个一排时第五格单独占一行，网格就不整齐了；而且它不是 project，长得像 box 却没有 seal、picture、text（违反 5.1），没画。</dd>
+      <dt>来源</dt><dd id="q1-sources">调研进行中，下一次推送补上。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q2</span>布局 · 推荐：桌面两个一排，手机一个一排</h3><dl>
+      <dt>推荐</dt><dd><b>两个一排</b>：桌面两行两列，四个 box 一样宽（1280 宽的窗口每个约 363px），每一排的两个一样高；顺序先左后右、先上后下。手机（窄于 560px）一个一排。</dd>
+      <dt>理由</dt><dd>四个 project 是并列的，没有先后和大小（不像 Work 是一级比一级大），两个一排最直接地说「这四个是一组同级的东西」。整个 section 在桌面上约一屏半；一个一排要约四屏。Picture 和 product 的 card 一样是 4:3，图里的字在 363px 宽时显示约 11px，读得清。</dd>
+      <dt>考虑过</dt><dd><b>一个一排</b>（开关里的第二个）：和 product section 的四张 card 一样，每个 box 占满内容宽度，图最大；但四个 project 在桌面上每个约 650px 高，比 product 和 Work 都长，扫一遍要滚四屏。<br><b>手机横向滑</b>：像 App Store 的一排可以左右滑；但 product section 的 card 里已经有左右滑的 carousel，section 本身再横着滑，两种左右滑叠在一页上容易搞混，没画。</dd>
+      <dt>来源</dt><dd id="q2-sources">调研进行中，下一次推送补上。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q3</span>Seal strip 写什么 · 推荐：只写名字</h3><dl>
+      <dt>推荐</dt><dd>Seal strip 写 project 的名字：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>（大写是 seal strip 的样式）。右端什么都不放，和 Work 一样。</dd>
+      <dt>理由</dt><dd>和 product 的 card 一样，seal 是这个 box 的名字（display-box.md BOX-3）。Text 的标题留给一句话说这个 project 做了什么（占位，由 Mars 写），这样名字和标题不重复（1.1）。</dd>
+      <dt>考虑过</dt><dd><b>「类别 - 名字」</b>，像 Work 的 App - Jarvis：比如 Web - Mars Portfolio、ML - Color GAN v2。多一个信息，但四个 project 的类别要 Mars 定。<br><b>右端写年份</b>（如 2026）：以后 project 多了，年份能帮读者排先后；现在四个都看不出要它的理由，先不放。</dd>
+      <dt class="ask">问</dt><dd class="ask">名字照这样写吗？mars-portfolio 写成 Mars Portfolio，日记转 paint 用 v1 原稿的 Diary to Paint。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q4</span>Picture 放什么 · 推荐：先用概念草图，同另外两个 section</h3><dl>
+      <dt>现在</dt><dd>四张都是占位草图，右上角写着 placeholder sketch，画法和 product 的草图一样（theme 的变量、Geist / Geist Mono），两个主题都跟着变。图里没有红：红只给能点的东西和印章（Work 第 1 轮 Q4）。</dd>
+      <dt>草图</dt><dd><b>Mars Portfolio</b>：这个网站自己，desk 上一张 sheet、header 里的红点和印章、一个 display box、右边的 rail 和两边的烟花。<b>Diary to Paint</b>：一页日记，箭头指向画架上的一幅画。<b>Idea Library</b>：一个书架，一张卡片从空出来的位置抽出来。<b>Color GAN v2</b>：一张灰度图经过 G 变成彩色图，D 判断真假。</dd>
+      <dt class="ask">问</dt><dd class="ask">四张图最后放什么？A. 像 product 和 Work 一样的概念图（SVG，跟着主题变）；B. 项目真实的产出或截图（比如 Diary to Paint 真画出来的画、Color GAN 上色前后），是图片文件，不跟主题变。我对 Idea Library 和 Color GAN v2 具体做什么不清楚，草图是猜的，画错了告诉我。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>Q5</span>View all 什么时候出现 · 推荐：一直在</h3><dl>
+      <dt>推荐</dt><dd>View all 一直在。现在还没有「所有 project」那一页，按下去弹已建的 Coming soon banner（header 下面正中，约 1.3 秒后自己走），和 View more 共用同一条 banner。</dd>
+      <dt>考虑过</dt><dd><b>超过四个才出现</b>：现在四个全在这里，View all 点进去还是这四个，按原则 3.6（字只说屏幕知道的）有点多余；但 Mars 这次就要它，那一页以后也可以放更多东西（年份、链接）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>其他</span>留给 Mars 的问题</h3><dl>
+      <dt class="ask">问</dt><dd class="ask">以后超过四个时，section 放哪四个：Mars 挑的四个，还是最新的四个？</dd>
+      <dt class="ask">问</dt><dd class="ask">View more 以后去哪：这个网站上 project 自己的页面，还是外面的链接（GitHub、在线 demo）？display-box.md BOX-8 现在只允许「自己的页面」或 Coming soon banner，要外链得改那一条。</dd>
+      <dt class="ask">问</dt><dd class="ask">View all 去的那一页（所有 project）要单独设计，要不要开一个 design issue？</dd>
+      <dt>字体</dt><dd>Issue 里还开着的 section 字体：同 product 和 Work，标题 Geist 700，tagline Geist 15px，box 全照 display box。</dd>
+    </dl></div>
+  </div>
+</div>
+
+<div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+  <div class="doc-inner">
+    <h2>Projects section · 第 1 轮 · 2026-12-02</h2>
+
+    <h3>这一版是什么</h3>
+    <ul>
+      <li>首页第三个 section「Projects」：标题、tagline、View all、四个 project box。从 v1 原稿的 Projects 出发（四格 image、标题、描述），按 Mars 的要求换成 display box、加 View all。</li>
+      <li>Tagline、每个 box 的标题和描述是占位（红色虚线下划线），由 Mars 写。四张图是占位草图（决策 Q4）。</li>
+      <li>颜色全部来自 themes.md 的变量，两个主题都画了；没有新变量。</li>
+      <li>Header 和 rail 只是参照，按已建的样子简化过。上下的「↑ Mars Workbench」「↓ Work」也是参照。</li>
+    </ul>
+
+    <h3>Section 里有什么</h3>
+    <ul>
+      <li>从上到下：标题 <b>Projects</b>（同一行最右边是 <b>View all →</b>，Q1 推荐）、tagline、四个 box。</li>
+      <li>四个 box 的顺序：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>。</li>
+      <li>桌面两个一排、两排，四个一样宽，每排的两个一样高，间距 14px（同 product 的 card）；手机一个一排（Q2）。</li>
+      <li>每个 box 是已建的 display box，不加任何东西：
+        <ul>
+          <li>Seal strip：红点、project 的名字。右端什么都不放。</li>
+          <li>Picture：这个 project 的图，4:3，占满 box 的宽度（同 product 的 drawing area）。</li>
+          <li>Text：标题在左、<b>View more →</b> 在同一行最右；描述在下面，最多两行。</li>
+        </ul>
+      </li>
+      <li>View all：和 View more 同一个样子，12px 红字、后面一个 →。</li>
+    </ul>
+
+    <h3>动效和交互清单</h3>
+    <ul>
+      <li>指着 View all 或 View more（桌面）：加下划线，没有过渡。手机上没有变化。</li>
+      <li>点 View all：「所有 project」那一页还没有，header 下面正中弹 <b>Coming soon</b> banner，淡入约 0.2 秒，约 1.3 秒后淡出。</li>
+      <li>点 View more：四个 project 都还没有自己的页面，弹同一条 Coming soon banner。</li>
+      <li>同一时间只有一条 banner；还在的时候再点 View all 或 View more，重新计时（同 display-box.md BOX-10）。</li>
+      <li>点 seal strip、picture、标题、描述：没有反应。Box 本身没有 hover、press 的样子。</li>
+      <li>四张图都是静的，没有东西自己动。</li>
+      <li>系统开了减少动效：banner 直接出现、直接消失。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
+  <div class="doc-inner">
+    <h2>Spec 大纲 · 第 1 轮 · 按推荐的方案写</h2>
+    <p>定档后 <code>write-spec</code> 新写 <code>design/specs/projects-section.md</code>，改 <code>home.md</code> 和 <code>common/display-box.md</code> 各一处。每条一行，括号里是打算用的 ID；颜色、字号、尺寸以 mockup 为准，不进 spec。Mars 选了别的方案，这里跟着改。</p>
+
+    <h3>一 · projects-section.md（新）</h3>
+    <ul class="outline">
+      <li><b>Context</b>
+        <ul>
+          <li>Projects section：首页第三个 section，标题 <b>Projects</b>，header 里的链接也是 <b>Projects</b>。周围的页面见 home.md。</li>
+          <li>从上到下：标题（同一行有 View all）、tagline（占位）、四个 project。</li>
+          <li>Project：Mars 自己做的一样东西。每个 project 是一个 display box（链到 common/display-box.md）：seal strip 写名字，picture 是它的图，text 是标题和描述（占位）。</li>
+          <li>View all：去「所有 project」那一页的链接。</li>
+          <li>Projects page：所有 project 的那一页，还没设计（<span class="ask">issue 待开</span>）。</li>
+        </ul>
+      </li>
+      <li><b>Section</b>
+        <ul>
+          <li>（SEC-1）从上到下：标题、tagline、四个 box；View all 在标题那一行的最右边。</li>
+          <li>（SEC-2）四个 box 的顺序和 seal strip 上的名字（BOX-3）：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>。右端什么都不放。</li>
+          <li>（SEC-3）怎么排：
+            <ul>
+              <li>桌面：两个一排、两排，四个一样宽，先左后右、先上后下；同一排的两个一样高；</li>
+              <li>手机：一个一排，从上到下同一个顺序。</li>
+            </ul>
+          </li>
+          <li>（SEC-4）每个 box 的 picture 是这个 project 的图，和 box 一样宽，比例和 product 的 drawing area 一样。<span class="ask">图是什么等 Q4。</span></li>
+        </ul>
+      </li>
+      <li><b>View all</b>
+        <ul>
+          <li>（ALL-1）View all 和 View more 一个样子（display-box.md BOX-6），指着它也一样（BOX-7）。</li>
+          <li>（ALL-2）Projects page 还没有，按 View all 弹 Coming soon banner（display-box.md BOX-9、BOX-10），页面不动。</li>
+        </ul>
+      </li>
+      <li><b>View more</b>：（SEC-5）四个 project 都还没有自己的页面，按 View more 都弹 Coming soon banner（BOX-8）。</li>
+      <li><b>Motion</b>：（MO-1）Projects 里没有东西自己动；banner 的动效是 BOX-11。</li>
+      <li><b>Actions</b>：（A1）打开一个 project：display-box.md A1，还没建，先弹 banner（SEC-5）；（A2）按 View all → ALL-2；（A3）桌面指着 View all → 下划线（ALL-1）。</li>
+      <li><b>Rules</b>：（R1）图不能点；入口只有 View more 和 View all。<span class="ask">（R2）超过四个时放哪四个：等 Mars 答。</span></li>
+      <li><b>Journeys</b>
+        <ul>
+          <li>（J1 Looking at the projects - desktop）滚到 Projects：四个 box 两个一排（SEC-3）；按 Idea Library 的 View more（A1）：banner 出现；按 View all（A2）：banner 重新计时。</li>
+          <li>（J2 Looking at the projects - mobile）同 J1，只是四个 box 一个一排。</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>二 · home.md（改）</h3>
+    <ul class="outline">
+      <li>Context 里 Projects (#11) 那一行：改成指向 projects-section.md。</li>
+      <li>SEC-10 里「Projects: WIP」那一条：已建的 item 要换，按 specs/README 标 <i>(removing)</i>、写 replaced by，新的一条（SEC-11）标 <i>(pending)</i>：「Projects：标题和内容，见 projects-section.md」。SEC-8「没有内容的 section 一屏高」跟着看还要不要。</li>
+    </ul>
+
+    <h3>三 · common/display-box.md（改一处）</h3>
+    <ul class="outline">
+      <li>Context 里 Coming soon banner 现在写的是「按 View more、而它还没有页面时」。View all 也要用这条 banner：改成「一个链接去的页面还没有时」，或者把 banner 搬到 home.md。<span class="ask">倾向前者，改动最小；写 spec 时定。</span></li>
+    </ul>
+  </div>
+</div>
+
+<template id="site">
+<title>Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Serif+SC:wght@900&text=%E5%A2%A8%E7%BA%B8&display=swap">
+<style>
+/* The site's two themes, copied from src/app/globals.css */
+:root, [data-theme="paper"] {
+  --desk: #ece8df; --sheet: #fbfaf6; --card: #fdfcf9; --desk-veil: rgba(236, 232, 223, 0.74); --sheet-shadow: rgba(40, 34, 26, 0.08);
+  --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6;
+  --hairline: rgba(27, 26, 24, 0.12); --edge: rgba(27, 26, 24, 0.2); --tint: rgba(27, 26, 24, 0.07);
+  --accent: #b3262a; --on-accent: #fbf8f2; --accent-text: #b3262a; --indigo: #3d5a6c; --umber: #8a5a3c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --desk: #1a1917; --sheet: #232220; --card: #262523; --desk-veil: rgba(26, 25, 23, 0.74); --sheet-shadow: rgba(0, 0, 0, 0.3);
+    --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e;
+    --hairline: rgba(235, 233, 228, 0.12); --edge: rgba(235, 233, 228, 0.22); --tint: rgba(235, 233, 228, 0.09);
+    --accent: #d8443f; --on-accent: #160f0e; --accent-text: #e8695a; --indigo: #9dbccd; --umber: #d1a283;
+    color-scheme: dark;
+  }
+}
+[data-theme="ink"] {
+  --desk: #1a1917; --sheet: #232220; --card: #262523; --desk-veil: rgba(26, 25, 23, 0.74); --sheet-shadow: rgba(0, 0, 0, 0.3);
+  --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e;
+  --hairline: rgba(235, 233, 228, 0.12); --edge: rgba(235, 233, 228, 0.22); --tint: rgba(235, 233, 228, 0.09);
+  --accent: #d8443f; --on-accent: #160f0e; --accent-text: #e8695a; --indigo: #9dbccd; --umber: #d1a283;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--desk); color: var(--ink);
+  font: 400 16px/1.55 "Geist", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+  transition: background-color .45s ease, color .45s ease;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ===== page shell, drawn only for reference: header, rail, desk and sheet ===== */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: var(--desk-veil); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline); }
+.nav-inner { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; padding: 0 24px; }
+.brand { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 22px; }
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-muted); }
+.nav-links .on { color: var(--ink); position: relative; }
+.nav-links .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--accent); }
+.seal { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 3px; transform: rotate(-4deg); background: var(--accent); color: var(--on-accent); font: 900 16px/1 "Noto Serif SC", serif; }
+.rail { position: fixed; z-index: 15; right: 22px; top: 50%; transform: translateY(-50%); height: min(44vh, 360px); width: 12px; }
+.rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--hairline); }
+.rail::after { content: ""; position: absolute; left: 50%; top: 0; height: 50%; width: 1px; background: var(--accent); }
+.rail i { position: absolute; left: 50%; width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--accent); z-index: 1; }
+.rail i.now { width: 11px; height: 11px; box-shadow: 0 0 0 4px var(--desk), 0 0 0 5px var(--accent); }
+.rail i.after { background: var(--sheet); border: 1px solid var(--ink-muted); }
+main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(--sheet); box-shadow: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow); min-height: 100vh; }
+.ref { padding: 72px 56px 28px; font: 400 11px/1.4 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+.ref::after { content: ""; display: block; margin-top: 10px; border-top: 1px dashed var(--edge); }
+.ref.below { padding: 0 56px 120px; }
+.ref.below::after { display: none; }
+.ref.below::before { content: ""; display: block; margin-bottom: 10px; border-top: 1px dashed var(--edge); }
+
+/* ===== the Projects section ===== */
+.projects { padding: 96px 56px 72px; border-top: 1px solid var(--hairline); }
+.projects > header { margin-bottom: 28px; }
+/* The title's line: the title on the left, View all at its right end, on one baseline */
+.title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.sec-h { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 "Geist", sans-serif; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.sec-tag { margin: 6px 0 0; font: 400 15px/1.4 "Geist", sans-serif; color: var(--ink-muted); }
+.ph-copy { text-decoration: underline dashed var(--accent) 1px; text-underline-offset: 3px; }
+/* The four boxes: two to a row on desktop, one to a row on a phone (or always one, with the other layout) */
+.boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+[data-layout="column"] .boxes { grid-template-columns: minmax(0, 1fr); }
+/* View all, in one of two places: on the title's line, or in a row of its own below the boxes */
+.foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+[data-view-all="head"] .foot, [data-view-all="foot"] .title-line .more { display: none; }
+
+/* The display box, as built (src/components/ui/display-box/DisplayBox.tsx) */
+.box { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-width: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--ink); }
+.seal-strip { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--hairline); font: 500 11px/1 "Geist Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+.seal-strip .dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--accent); }
+.pic { margin: 0; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--hairline); }
+.pic svg { display: block; width: 100%; height: 100%; }
+.text { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 14px 14px; }
+.case-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.name { margin: 0; min-width: 0; font: 600 16px/1.3 "Geist", sans-serif; letter-spacing: -0.005em; color: var(--ink); }
+.desc { margin: 0; font: 400 13.5px/1.5 "Geist", sans-serif; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* View more, as built (src/components/ui/display-box/ViewMore.tsx); View all is the same */
+.more { flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer; white-space: nowrap; font: 400 12px/1.3 "Geist", sans-serif; letter-spacing: .02em; color: var(--accent-text); }
+@media (hover: hover) {
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* The sketches' pen: the theme's variables, Geist and Geist Mono (product-section/sketches/sketchStyles.ts) */
+.sk .line { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.sk .qline { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.sk .dash { stroke-dasharray: 3 4; }
+.sk .bx { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1.3; }
+.sk .qbx { fill: var(--card); stroke: var(--ink-faint); stroke-width: 1; }
+.sk .wash { fill: var(--wash); stroke: none; }
+.sk .solid { fill: var(--ink-soft); stroke: none; }
+.sk .site-red { fill: var(--accent); stroke: none; }
+.sk .indigo { fill: var(--indigo); stroke: none; }
+.sk .umber { fill: var(--umber); stroke: none; }
+.sk .spark-i { fill: none; stroke: var(--indigo); stroke-width: 1.1; stroke-linecap: round; }
+.sk .spark-u { fill: none; stroke: var(--umber); stroke-width: 1.1; stroke-linecap: round; }
+.sk .word { fill: var(--ink-soft); font: 600 14px "Geist", sans-serif; }
+.sk .label { fill: var(--ink-muted); font: 500 9.5px "Geist Mono", monospace; letter-spacing: .08em; }
+.sk .note { fill: var(--ink-faint); font: 9px "Geist Mono", monospace; letter-spacing: .06em; }
+
+/* The Coming soon banner, as built (src/components/ui/toast/Toast.tsx) */
+.banner { position: fixed; z-index: 40; left: 50%; top: 72px; transform: translateX(-50%); padding: 7px 12px; border-radius: 2px; background: var(--ink); color: var(--sheet); font: 400 12px/1 "Geist Mono", monospace; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.banner.on { opacity: 1; }
+
+/* ===== desktop below 900px wide, and phone ===== */
+@media (max-width: 899px) {
+  body { background: var(--sheet); }
+  .nav-inner, main { width: 100%; }
+  main { box-shadow: none; }
+  .projects { padding: 96px 48px 64px 16px; }
+  .ref { padding: 72px 48px 24px 16px; }
+  .ref.below { padding: 0 48px 120px 16px; }
+  .rail { right: 8px; height: min(36vh, 280px); }
+}
+@media (max-width: 559px) {
+  .nav-inner { height: 50px; padding: 0 16px; }
+  .brand { font-size: 0; gap: 0; }
+  .nav-right { gap: 14px; }
+  .nav-links { gap: 14px; font-size: 12.5px; }
+  .seal { width: 28px; height: 28px; font-size: 15px; }
+  .projects { padding-top: 82px; }
+  .boxes { grid-template-columns: minmax(0, 1fr); }
+  .banner { top: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .banner { transition: none !important; }
+}
+</style>
+
+<header class="nav"><div class="nav-inner">
+  <span class="brand">Mars</span>
+  <div class="nav-right">
+    <ul class="nav-links"><li>About</li><li>Product</li><li class="on">Projects</li><li>Work</li><li>Contact</li></ul>
+    <span class="seal" aria-hidden="true">墨</span>
+  </div>
+</div></header>
+<div class="rail" aria-hidden="true"><i style="top:0%"></i><i style="top:25%"></i><i class="now" style="top:50%"></i><i class="after" style="top:75%"></i><i class="after" style="top:100%"></i></div>
+
+<main>
+  <div class="ref" aria-hidden="true">↑ Mars Workbench（参照，不在这次设计里）</div>
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <header>
+      <div class="title-line">
+        <h2 class="sec-h" id="projects-title">Projects</h2>
+        <button type="button" class="more">View all <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="sec-tag"><span class="ph-copy">Tagline placeholder</span></p>
+    </header>
+    <div class="boxes">
+      <article class="box" aria-label="Mars Portfolio">
+        <div class="seal-strip"><span class="dot"></span><span>Mars Portfolio</span></div>
+        <figure class="pic" data-sketch="portfolio"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View more <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
+      </article>
+      <article class="box" aria-label="Diary to Paint">
+        <div class="seal-strip"><span class="dot"></span><span>Diary to Paint</span></div>
+        <figure class="pic" data-sketch="diary"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View more <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
+      </article>
+      <article class="box" aria-label="Idea Library">
+        <div class="seal-strip"><span class="dot"></span><span>Idea Library</span></div>
+        <figure class="pic" data-sketch="library"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View more <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
+      </article>
+      <article class="box" aria-label="Color GAN v2">
+        <div class="seal-strip"><span class="dot"></span><span>Color GAN v2</span></div>
+        <figure class="pic" data-sketch="gan"></figure>
+        <div class="text">
+          <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View more <span aria-hidden="true">→</span></button></div>
+          <p class="desc"><span class="ph-copy">Description placeholder</span></p>
+        </div>
+      </article>
+    </div>
+    <div class="foot"><button type="button" class="more">View all <span aria-hidden="true">→</span></button></div>
+  </section>
+  <div class="ref below" aria-hidden="true">↓ Work（参照，不在这次设计里）</div>
+</main>
+
+<div class="banner" id="banner" role="status">Coming soon</div>
+
+<script>
+(function () {
+  /* ---- the pen: small helpers that write SVG ---- */
+  function attrs(cls, more) { return ' class="' + cls + '"' + (more || ''); }
+  function rect(x, y, w, h, cls, r, more) { return '<rect' + attrs(cls, more) + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r === undefined ? 3 : r) + '"/>'; }
+  function circle(x, y, r, cls) { return '<circle' + attrs(cls) + ' cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+  function path(d, cls) { return '<path' + attrs(cls || 'line') + ' d="' + d + '"/>'; }
+  function text(x, y, s, cls, anchor) { return '<text' + attrs(cls) + ' x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>'; }
+  function arrow(x1, y, x2, cls) { return path('M' + x1 + ' ' + y + 'H' + x2, cls) + path('M' + (x2 - 6) + ' ' + (y - 4) + 'L' + x2 + ' ' + y + 'L' + (x2 - 6) + ' ' + (y + 4), cls); }
+  /* A pencil firework: short rays around a point */
+  function burst(x, y, size, cls) {
+    var d = '';
+    for (var i = 0; i < 8; i++) {
+      var a = i / 8 * Math.PI * 2 + 0.3, r0 = size * 0.35, r1 = size * (i % 2 ? 0.8 : 1);
+      d += 'M' + (x + Math.cos(a) * r0).toFixed(1) + ' ' + (y + Math.sin(a) * r0).toFixed(1) + 'L' + (x + Math.cos(a) * r1).toFixed(1) + ' ' + (y + Math.sin(a) * r1).toFixed(1);
+    }
+    return path(d, cls);
+  }
+  /* A line of handwriting: a small wave, n bumps long */
+  function scribble(x, y, n) {
+    var d = 'M' + x + ' ' + y + 'q5 -4 10 0';
+    for (var i = 1; i < n; i++) d += 't10 0';
+    return path(d, 'qline');
+  }
+
+  /* ---- Mars Portfolio: this site, a sheet on a desk ---- */
+  function portfolio() {
+    var s = rect(44, 40, 312, 222, 'qbx', 6) + path('M44 58H356', 'qline')
+      + circle(56, 49, 2.6, 'qbx') + circle(66, 49, 2.6, 'qbx') + circle(76, 49, 2.6, 'qbx')
+      + rect(45, 59, 310, 202, 'wash', 0)
+      + rect(132, 59, 136, 202, 'bx', 0)
+      + path('M132 76H268', 'qline') + circle(142, 67.5, 2.6, 'site-red')
+      + path('M196 67.5H204M210 67.5H218M224 67.5H232', 'qline')
+      + rect(250, 62, 11, 11, 'site-red', 1.5, ' transform="rotate(-4 255.5 67.5)"')
+      + rect(144, 90, 56, 8, 'solid', 1) + path('M144 108H226', 'qline')
+      + rect(144, 120, 112, 86, 'qbx', 2) + path('M144 130H256', 'qline') + circle(150, 125, 1.7, 'site-red')
+      + rect(148, 134, 104, 48, 'wash', 1) + path('M150 192H196', 'qline') + path('M236 192H250', 'qline')
+      + rect(144, 216, 112, 45, 'qbx', 2) + path('M144 226H256', 'qline') + circle(150, 221, 1.7, 'site-red')
+      + path('M304 104V214', 'qline') + path('M304 104V159', 'line');
+    [104, 131.5].forEach(function (y) { s += circle(304, y, 2.4, 'solid'); });
+    s += circle(304, 159, 3.4, 'solid') + circle(304, 186.5, 2.4, 'qbx') + circle(304, 214, 2.4, 'qbx');
+    s += burst(84, 104, 12, 'spark-i') + burst(98, 206, 9, 'spark-u') + burst(332, 84, 8, 'spark-u') + burst(334, 236, 11, 'spark-i');
+    return s + text(56, 36, 'THIS SITE', 'label');
+  }
+
+  /* ---- Diary to Paint: a diary page, turned into a painting ---- */
+  function diary() {
+    var s = text(52, 58, 'DIARY', 'label') + rect(52, 66, 124, 170, 'bx') + path('M64 66V236', 'qline')
+      + text(74, 88, 'OCT 12', 'label');
+    [[106, 8], [122, 9], [138, 7], [154, 8], [170, 5], [186, 8], [202, 6], [218, 3]].forEach(function (row) { s += scribble(76, row[0], row[1]); });
+    s += arrow(190, 150, 226, 'line');
+    s += text(240, 58, 'PAINTING', 'label')
+      + path('M262 178L248 248M334 178L348 248M298 178V242M256 214H340', 'line')
+      + rect(240, 66, 116, 112, 'bx', 2)
+      + circle(326, 94, 10, 'umber')
+      + path('M241 160L270 120L289 140L312 108L355 160Z', 'wash')
+      + path('M241 160L270 120L289 140L312 108L355 160', 'line')
+      + path('M252 168H290M302 170H344', 'qline');
+    return s;
+  }
+
+  /* ---- Idea Library: a shelf of ideas, one card pulled out ---- */
+  function library() {
+    var s = text(52, 52, 'IDEAS', 'label') + path('M48 60H352M48 60V240M352 60V240', 'qline')
+      + path('M48 150H352M48 240H352', 'line');
+    function shelf(bottom, widths, heights, gap) {
+      var x = 56, out = '';
+      widths.forEach(function (w, i) {
+        var h = heights[i % heights.length];
+        out += i === gap
+          ? rect(x, bottom - h, w, h, 'qline dash', 1)
+          : rect(x, bottom - h, w, h, i % 3 === 1 ? 'wash' : 'qbx', 1);
+        x += w + 3;
+      });
+      return out;
+    }
+    s += shelf(150, [14, 12, 16, 12, 10, 14, 12, 16, 13, 11, 15, 12, 14, 10, 16, 12, 14, 12, 15], [58, 66, 52, 70, 62, 56, 68, 60], 8);
+    s += shelf(240, [12, 16, 10, 14, 13, 15, 11, 16, 12, 14, 10, 13, 16, 12, 14, 11, 15, 13, 12], [64, 54, 70, 60, 66, 52, 62], -1);
+    s += path('M200 88Q206 70 222 66', 'qline dash')
+      + '<g transform="rotate(-6 278 100)">' + rect(220, 58, 128, 82, 'bx')
+      + text(232, 78, 'NO. 042', 'label') + path('M232 96H332M232 110H320M232 124H296', 'qline') + '</g>';
+    return s;
+  }
+
+  /* ---- Color GAN v2: a grey picture coloured by G, checked by D ---- */
+  function gan() {
+    var shade = [
+      [.10, .14, .30, .42], [.12, .26, .48, .38], [.36, .52, .30, .20], [.58, .44, .24, .16]
+    ];
+    var tint = ['indigo', 'indigo', 'umber', 'umber'];
+    var s = text(44, 88, 'GRAY', 'label') + text(260, 88, 'COLOR', 'label');
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 4; col++) {
+        s += rect(44 + col * 24, 96 + row * 24, 24, 24, 'solid', 0, ' fill-opacity="' + shade[row][col] + '"');
+        s += rect(260 + col * 24, 96 + row * 24, 24, 24, tint[(row + col) % 4 === 3 ? 2 : (row < 2 ? 0 : 2)], 0, ' fill-opacity="' + (0.2 + shade[row][col]).toFixed(2) + '"');
+      }
+    }
+    s += rect(44, 96, 96, 96, 'qline', 0) + rect(260, 96, 96, 96, 'qline', 0);
+    s += arrow(148, 144, 172, 'line') + arrow(228, 144, 252, 'line');
+    s += rect(176, 120, 48, 48, 'bx', 4) + text(200, 149, 'G', 'word', 'middle') + text(200, 112, 'V2', 'label', 'middle');
+    s += rect(176, 214, 48, 34, 'qbx', 4) + text(200, 236, 'D', 'word', 'middle')
+      + path('M308 200V231H232', 'qline dash') + path('M238 227L232 231L238 235', 'qline')
+      + text(200, 266, 'REAL?', 'label', 'middle');
+    return s;
+  }
+
+  var SKETCHES = {
+    portfolio: {draw: portfolio, label: 'This site: a sheet on a desk, with its header, a display box and the rail'},
+    diary: {draw: diary, label: 'A diary page turned into a painting on an easel'},
+    library: {draw: library, label: 'A shelf of ideas, one card pulled out'},
+    gan: {draw: gan, label: 'A grey picture coloured by a generator, checked by a discriminator'}
+  };
+  document.querySelectorAll('[data-sketch]').forEach(function (figure) {
+    var sketch = SKETCHES[figure.dataset.sketch];
+    figure.innerHTML = '<svg class="sk" viewBox="0 0 400 300" role="img" aria-label="' + sketch.label + '">'
+      + sketch.draw() + text(388, 22, 'placeholder sketch', 'note', 'end') + '</svg>';
+  });
+
+  /* ---- View more and View all: the Coming soon banner, one at a time, its time restarting on each press ---- */
+  var banner = document.getElementById('banner'), timer;
+  function showBanner() { banner.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { banner.classList.remove('on'); }, 1300); }
+  document.querySelectorAll('.more').forEach(function (button) { button.addEventListener('click', showBanner); });
+})();
+</script>
+</template>
+
+<script>
+/* The page runs in its own frame, so it lays out at the frame's width. The frame gets the page through srcdoc,
+   not a blob: URL: inside the Mockup Viewer artifact on claude.ai a blob: frame stays blank. */
+(function () {
+  var source = document.getElementById('site').innerHTML;
+  var frame = document.getElementById('site-frame');
+  frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '</head><body>' + source + '</body></html>';
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var widths = document.querySelector('.widths'), themes = document.querySelector('.themes'), options = document.getElementById('option-bar');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (other) {
+        var on = other === tab;
+        other.setAttribute('aria-selected', String(on));
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+      });
+      widths.hidden = themes.hidden = options.hidden = tab.id !== 'tab-design';
+    });
+  });
+
+  /* Width */
+  var pane = document.getElementById('pane-design');
+  var desktop = document.getElementById('width-desktop'), phone = document.getElementById('width-phone');
+  function setWidth(isPhone) {
+    pane.classList.toggle('phone', isPhone);
+    desktop.setAttribute('aria-pressed', String(!isPhone));
+    phone.setAttribute('aria-pressed', String(isPhone));
+  }
+  desktop.addEventListener('click', function () { setWidth(false); });
+  phone.addEventListener('click', function () { setWidth(true); });
+
+  /* Theme and options: attributes on the frame's <html>, applied again whenever the frame loads */
+  var state = {theme: null, layout: 'grid', viewAll: 'head'};
+  function apply() {
+    var doc = frame.contentDocument;
+    if (!doc || !doc.documentElement) return;
+    var root = doc.documentElement;
+    if (state.theme) root.setAttribute('data-theme', state.theme); else root.removeAttribute('data-theme');
+    root.setAttribute('data-layout', state.layout);
+    root.setAttribute('data-view-all', state.viewAll);
+  }
+  frame.addEventListener('load', apply);
+  function pick(selector, key, dataKey) {
+    document.querySelectorAll(selector).forEach(function (button) {
+      button.addEventListener('click', function () {
+        state[key] = button.dataset[dataKey];
+        document.querySelectorAll(selector).forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+        apply();
+      });
+    });
+  }
+  pick('[data-theme-pick]', 'theme', 'themePick');
+  pick('[data-layout-pick]', 'layout', 'layoutPick');
+  pick('[data-view-all-pick]', 'viewAll', 'viewAllPick');
+})();
+</script>
+</body>
+</html>
