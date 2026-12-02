@@ -50,10 +50,12 @@
 - *(pending)* **DEMO-3** Until the demo video starts, it shows its poster.
 - *(pending)* **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
 - *(pending)* **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
+  - Reduced motion: the same, once the Play button has been pressed (A10).
 - *(pending)* **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - *(pending)* **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A10), unless it can't be loaded (DEMO-8).
 - *(pending)* **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
 - *(pending)* **DEMO-9** Changing the theme leaves the demo video as it is: it looks the same in both themes, and it doesn't stop or start.
+- *(pending)* **DEMO-10** When the window changes between the desktop and the phone layout while the page is open, such as a tablet turned on its side, the other version takes the demo video's place (DEMO-1). It starts over as it does when the page opens: it shows its poster until it starts (DEMO-3, DEMO-4).
 
 ### Caption
 
