@@ -36,8 +36,9 @@
      The Projects section of the home page: its title, its tagline, View all, and four projects, each in a
      display box (design/specs/common/display-box.md, as built): Mars Portfolio, Diary to Paint, Idea Library,
      Color GAN v2. View all leads to a page of every project, for when there are more than four.
-     Two choices are drawn as switches at the top of 设计: the layout (two to a row, or one) and where View all sits
-     (the title's line, or below the boxes). The pictures are placeholder sketches; titles and descriptions are placeholders. -->
+     Switches at the top of 设计: the layout (two to a row, or one), where View all sits (the title's line, or below
+     the boxes), and how many projects there are (four, as now, or more, when View all shows in the recommended design).
+     The pictures are placeholder sketches; titles and descriptions are placeholders. -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the section in a frame (desktop or phone width, paper or ink),
      with the options switched at the top; 决策 holds each decision, the options weighed and why, with sources;
      注释 lists what the design adds and every motion; 大纲 is the spec outline. The page itself is the <template> below. -->
@@ -62,7 +63,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 }
 .review-bar { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 /* The options of round 1, at the top of 设计 only */
-.option-bar { top: calc(10px + env(safe-area-inset-top, 0px)); padding: 4px 6px 4px 12px; }
+.option-bar { top: calc(10px + env(safe-area-inset-top, 0px)); padding: 4px 6px 4px 12px; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
 .option-bar .group { display: flex; align-items: center; gap: 2px; }
 .option-bar .group + .group { padding-left: 10px; border-left: 1px solid var(--hair); }
 .option-bar .name { font: 500 11px/1 var(--mono); color: var(--muted); margin-right: 6px; white-space: nowrap; }
@@ -103,8 +104,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (max-width: 440px) {
   .review-bar button .en { display: none; }
   .review-bar button { padding: 9px 9px; }
-  .option-bar { padding-left: 8px; gap: 6px; }
-  .option-bar .group + .group { padding-left: 6px; }
+  .option-bar { padding-left: 8px; gap: 6px; border-radius: 18px; }
+  /* Wrapped onto rows of their own, the groups need no rule between them */
+  .option-bar .group + .group { padding-left: 0; border-left: 0; }
   .option-bar .name { margin-right: 2px; }
   .option-bar button { padding: 7px 7px; }
 }
@@ -121,6 +123,11 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     <span class="name">View all</span>
     <button type="button" data-view-all-pick="head" aria-pressed="true">标题行</button>
     <button type="button" data-view-all-pick="foot" aria-pressed="false">box 下面</button>
+  </div>
+  <div class="group" aria-label="Projects">
+    <span class="name">项目</span>
+    <button type="button" data-count-pick="four" aria-pressed="false">4 个</button>
+    <button type="button" data-count-pick="more" aria-pressed="true">超过 4 个</button>
   </div>
 </div>
 
@@ -147,7 +154,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <p>每一轮最新的在上面。设计 tab 顶上的两组开关切换这一轮要选的方案，默认是推荐的那个；底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。</p>
+    <p>每一轮最新的在上面。设计 tab 顶上的开关切换这一轮要选的方案：「布局」和「View all」默认是推荐的那个；「项目」切 project 的数量，4 个是现在的样子，超过 4 个是以后多了的样子（默认显示这个，好看到 View all）。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。</p>
     <h2>第 1 轮 · 2026-12-02 · 等 Mars 选</h2>
     <p>Mars 要的：四个 project（mars-portfolio、日记转 paint、idea library、color GAN v2），都用 display box；加一个 View all，以后 project 多了用。下面每一条先写推荐，再写考虑过的。</p>
 
@@ -155,14 +162,14 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>推荐</dt><dd><b>标题行</b>：<b>View all →</b> 放在标题 <b>Projects</b> 那一行的最右边，和标题对齐在同一条 baseline 上；tagline 还在标题下面。样子和 box 里的 View more 一模一样：12px 红字、后面一个 →，桌面指着加下划线，手机没变化。</dd>
       <dt>理由</dt><dd>View all 是整个 section 的动作，不属于哪个 box，所以跟着 section 的标题走；box 里的 View more 管一个 project，两个链接各在自己那一层（原则 5.1：一个 slot 一个用处）。一眼就能看到（4.1），和标题分在两头（4.3），不多加一行（1.1、1.2）。</dd>
       <dt>考虑过</dt><dd><b>box 下面</b>：四个 box 下面单独一行，靠右放 View all。读完四个再给「还有更多」，顺序也说得通；手机上划到最后正好碰到。代价：多一行；手机上离标题有四个 box 那么远，不往下划看不到。<br><b>当成第五个格子</b>：两个一排时第五格单独占一行，网格就不整齐了；而且它不是 project，长得像 box 却没有 seal、picture、text（违反 5.1），没画。</dd>
-      <dt>来源</dt><dd id="q1-sources">调研进行中，下一次推送补上。</dd>
+      <dt>来源</dt><dd>两种放法都常见。<b>标题行</b>：apple.com 的 iPhone 页，每个 section 标题那一行的最右边是「Compare all models ›」这样的链接，桌面上和标题同一条 baseline（<a href="https://www.apple.com/iphone/">apple.com/iphone</a>）；Material 3 的 carousel 允许「紧挨着标题或在同一行」放一个去全部的按钮（<a href="https://m3.material.io/components/carousel/accessibility">m3.material.io</a>）。<b>下面</b>：Brittany Chiang 的作品集先放四个 project，下面一行「View Full Project Archive →」，进去是「All Projects」一页（<a href="https://brittanychiang.com">brittanychiang.com</a>）；jhey.dev 列表下面一个小的、颜色浅的「View all →」（<a href="https://jhey.dev">jhey.dev</a>）；Material 3 的 Compose 示例把「Show all」放在 carousel 下面、靠右。<b>最后一格</b>：paco.me 的「All writing」长得和上面的文章一样（<a href="https://paco.me">paco.me</a>），在文字列表里可以，在两个一排的图片网格里会多出一格。</dd>
     </dl></div>
 
     <div class="round"><h3><span>Q2</span>布局 · 推荐：桌面两个一排，手机一个一排</h3><dl>
       <dt>推荐</dt><dd><b>两个一排</b>：桌面两行两列，四个 box 一样宽（1280 宽的窗口每个约 363px），每一排的两个一样高；顺序先左后右、先上后下。手机（窄于 560px）一个一排。</dd>
       <dt>理由</dt><dd>四个 project 是并列的，没有先后和大小（不像 Work 是一级比一级大），两个一排最直接地说「这四个是一组同级的东西」。整个 section 在桌面上约一屏半；一个一排要约四屏。Picture 和 product 的 card 一样是 4:3，图里的字在 363px 宽时显示约 11px，读得清。</dd>
       <dt>考虑过</dt><dd><b>一个一排</b>（开关里的第二个）：和 product section 的四张 card 一样，每个 box 占满内容宽度，图最大；但四个 project 在桌面上每个约 650px 高，比 product 和 Work 都长，扫一遍要滚四屏。<br><b>手机横向滑</b>：像 App Store 的一排可以左右滑；但 product section 的 card 里已经有左右滑的 carousel，section 本身再横着滑，两种左右滑叠在一页上容易搞混，没画。</dd>
-      <dt>来源</dt><dd id="q2-sources">调研进行中，下一次推送补上。</dd>
+      <dt>来源</dt><dd>Apple HIG › Collections：「尽量用标准的 row 或 grid 布局」（<a href="https://developer.apple.com/design/human-interface-guidelines/collections">developer.apple.com</a>），横着滚动的 section 留给视频、音乐、书这类以媒体为主的 app（HIG › Layout）。Maggie Appleton 首页的四张卡在约 740px 宽时两个一排、约 330px 时一个一排（<a href="https://maggieappleton.com">maggieappleton.com</a>），和这里的宽度正好一样。NN/g《Mobile carousels》：横着滑时后面的几项常被跳过，项目多就改用列表（<a href="https://www.nngroup.com/articles/mobile-carousels/">nngroup.com</a>）。Brittany Chiang 一个一排，但每一排是小缩略图在文字旁边；这里的图是 4:3 占满宽度，一个一排每个约 555px 高。</dd>
     </dl></div>
 
     <div class="round"><h3><span>Q3</span>Seal strip 写什么 · 推荐：只写名字</h3><dl>
@@ -178,9 +185,13 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt class="ask">问</dt><dd class="ask">四张图最后放什么？A. 像 product 和 Work 一样的概念图（SVG，跟着主题变）；B. 项目真实的产出或截图（比如 Diary to Paint 真画出来的画、Color GAN 上色前后），是图片文件，不跟主题变。我对 Idea Library 和 Color GAN v2 具体做什么不清楚，草图是猜的，画错了告诉我。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q5</span>View all 什么时候出现 · 推荐：一直在</h3><dl>
-      <dt>推荐</dt><dd>View all 一直在。现在还没有「所有 project」那一页，按下去弹已建的 Coming soon banner（header 下面正中，约 1.3 秒后自己走），和 View more 共用同一条 banner。</dd>
-      <dt>考虑过</dt><dd><b>超过四个才出现</b>：现在四个全在这里，View all 点进去还是这四个，按原则 3.6（字只说屏幕知道的）有点多余；但 Mars 这次就要它，那一页以后也可以放更多东西（年份、链接）。</dd>
+    <div class="round"><h3><span>Q5</span>View all 什么时候出现 · 推荐：超过四个才出现</h3><dl>
+      <dt>推荐</dt><dd><b>超过四个才出现</b>：section 最多放四个 project；有第五个时，标题行出现 View all，四个 box 不变。只有四个或更少时，标题那一行只有标题（设计 tab 顶上「项目」切 4 个看）。View all 去「所有 project」那一页；那一页还没有时，按下去弹已建的 Coming soon banner（header 下面正中，约 1.3 秒后自己走），和 View more 共用同一条。</dd>
+      <dt>理由</dt><dd>四个全在这里时，View all 点进去还是这四个，说的比屏幕上有的多（原则 3.6），拿掉也什么都不少（1.1）。Mars 说的是「in case 以后会再多」，正好是这个时机。</dd>
+      <dt>代价</dt><dd>现在只有四个，所以上线时还看不到 View all；它要等第五个 project。实现时用五个 project 的测试数据把它测住。</dd>
+      <dt>考虑过</dt><dd><b>一直在</b>：现在就能看到、能点（弹 Coming soon），spec 也少一个条件；那一页以后也可以放比 box 多的东西（年份、链接），不全是重复。如果 Mars 想现在就看到它，选这个。</dd>
+      <dt>来源</dt><dd>SAP Fiori for iOS：carousel 里卡片太多时，才在标题加一个「See All」（<a href="https://www.sap.com/design-system/fiori-design-ios/v25-8/components/cards-and-layouts/carousel-layout/usage">sap.com</a>）。Apple 网页版的 App Store 和 Music，全部放得下的 shelf 标题后面没有去全部的箭头（如 App Store 的「Featured In」）。paco.me（三个 project）和 emilkowal.ski（四个 project）都没有 View all。</dd>
+      <dt>文案</dt><dd>按 Mars 说的写 <b>View all</b>。apple.com 习惯把东西说出来（「See all games」「Compare all models」），作品集常见「View all」「All projects」「View Full Project Archive」。要写成 View all projects 告诉我。</dd>
     </dl></div>
 
     <div class="round"><h3><span>其他</span>留给 Mars 的问题</h3><dl>
@@ -206,7 +217,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
     <h3>Section 里有什么</h3>
     <ul>
-      <li>从上到下：标题 <b>Projects</b>（同一行最右边是 <b>View all →</b>，Q1 推荐）、tagline、四个 box。</li>
+      <li>从上到下：标题 <b>Projects</b>、tagline、四个 box。超过四个 project 时，标题同一行的最右边多一个 <b>View all →</b>（Q1、Q5 推荐）；只有四个时没有。</li>
       <li>四个 box 的顺序：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>。</li>
       <li>桌面两个一排、两排，四个一样宽，每排的两个一样高，间距 14px（同 product 的 card）；手机一个一排（Q2）。</li>
       <li>每个 box 是已建的 display box，不加任何东西：
@@ -222,7 +233,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     <h3>动效和交互清单</h3>
     <ul>
       <li>指着 View all 或 View more（桌面）：加下划线，没有过渡。手机上没有变化。</li>
-      <li>点 View all：「所有 project」那一页还没有，header 下面正中弹 <b>Coming soon</b> banner，淡入约 0.2 秒，约 1.3 秒后淡出。</li>
+      <li>点 View all（只在超过四个 project 时有）：「所有 project」那一页还没有，header 下面正中弹 <b>Coming soon</b> banner，淡入约 0.2 秒，约 1.3 秒后淡出。</li>
       <li>点 View more：四个 project 都还没有自己的页面，弹同一条 Coming soon banner。</li>
       <li>同一时间只有一条 banner；还在的时候再点 View all 或 View more，重新计时（同 display-box.md BOX-10）。</li>
       <li>点 seal strip、picture、标题、描述：没有反应。Box 本身没有 hover、press 的样子。</li>
@@ -242,7 +253,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <li><b>Context</b>
         <ul>
           <li>Projects section：首页第三个 section，标题 <b>Projects</b>，header 里的链接也是 <b>Projects</b>。周围的页面见 home.md。</li>
-          <li>从上到下：标题（同一行有 View all）、tagline（占位）、四个 project。</li>
+          <li>从上到下：标题、tagline（占位）、四个 project；超过四个时标题那一行有 View all。</li>
           <li>Project：Mars 自己做的一样东西。每个 project 是一个 display box（链到 common/display-box.md）：seal strip 写名字，picture 是它的图，text 是标题和描述（占位）。</li>
           <li>View all：去「所有 project」那一页的链接。</li>
           <li>Projects page：所有 project 的那一页，还没设计（<span class="ask">issue 待开</span>）。</li>
@@ -250,7 +261,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       </li>
       <li><b>Section</b>
         <ul>
-          <li>（SEC-1）从上到下：标题、tagline、四个 box；View all 在标题那一行的最右边。</li>
+          <li>（SEC-1）从上到下：标题、tagline、四个 box。</li>
           <li>（SEC-2）四个 box 的顺序和 seal strip 上的名字（BOX-3）：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>。右端什么都不放。</li>
           <li>（SEC-3）怎么排：
             <ul>
@@ -263,6 +274,12 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       </li>
       <li><b>View all</b>
         <ul>
+          <li>（ALL-3）View all 什么时候有：
+            <ul>
+              <li>四个或更少的 project：没有，标题那一行只有标题；</li>
+              <li>超过四个：有，在标题那一行的最右边；section 还是只放四个 box（R2）。</li>
+            </ul>
+          </li>
           <li>（ALL-1）View all 和 View more 一个样子（display-box.md BOX-6），指着它也一样（BOX-7）。</li>
           <li>（ALL-2）Projects page 还没有，按 View all 弹 Coming soon banner（display-box.md BOX-9、BOX-10），页面不动。</li>
         </ul>
@@ -270,11 +287,12 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <li><b>View more</b>：（SEC-5）四个 project 都还没有自己的页面，按 View more 都弹 Coming soon banner（BOX-8）。</li>
       <li><b>Motion</b>：（MO-1）Projects 里没有东西自己动；banner 的动效是 BOX-11。</li>
       <li><b>Actions</b>：（A1）打开一个 project：display-box.md A1，还没建，先弹 banner（SEC-5）；（A2）按 View all → ALL-2；（A3）桌面指着 View all → 下划线（ALL-1）。</li>
-      <li><b>Rules</b>：（R1）图不能点；入口只有 View more 和 View all。<span class="ask">（R2）超过四个时放哪四个：等 Mars 答。</span></li>
-      <li><b>Journeys</b>
+      <li><b>Rules</b>：（R1）图不能点；入口只有 View more 和 View all。（R2）Section 最多放四个 project。<span class="ask">超过四个时放哪四个：等 Mars 答。</span></li>
+      <li><b>Journeys</b>（按现在的四个 project 写，所以没有 View all）
         <ul>
-          <li>（J1 Looking at the projects - desktop）滚到 Projects：四个 box 两个一排（SEC-3）；按 Idea Library 的 View more（A1）：banner 出现；按 View all（A2）：banner 重新计时。</li>
+          <li>（J1 Looking at the projects - desktop）滚到 Projects：四个 box 两个一排（SEC-3），标题那一行没有 View all（ALL-3）；按 Idea Library 的 View more（A1）：banner 出现。</li>
           <li>（J2 Looking at the projects - mobile）同 J1，只是四个 box 一个一排。</li>
+          <li>View all 走的那条路（A2）等有第五个 project 时再加一条 journey；在那之前由 ALL-1 到 ALL-3 的测试用五个 project 的测试数据测住。</li>
         </ul>
       </li>
     </ul>
@@ -368,6 +386,8 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
 /* View all, in one of two places: on the title's line, or in a row of its own below the boxes */
 .foot { display: flex; justify-content: flex-end; margin-top: 16px; }
 [data-view-all="head"] .foot, [data-view-all="foot"] .title-line .more { display: none; }
+/* With four projects or fewer, every one is already here: no View all */
+[data-count="four"] .view-all, [data-count="four"] .foot { display: none; }
 
 /* The display box, as built (src/components/ui/display-box/DisplayBox.tsx) */
 .box { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-width: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--ink); }
@@ -446,7 +466,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
     <header>
       <div class="title-line">
         <h2 class="sec-h" id="projects-title">Projects</h2>
-        <button type="button" class="more">View all <span aria-hidden="true">→</span></button>
+        <button type="button" class="more view-all">View all <span aria-hidden="true">→</span></button>
       </div>
       <p class="sec-tag"><span class="ph-copy">Tagline placeholder</span></p>
     </header>
@@ -484,7 +504,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
         </div>
       </article>
     </div>
-    <div class="foot"><button type="button" class="more">View all <span aria-hidden="true">→</span></button></div>
+    <div class="foot"><button type="button" class="more view-all">View all <span aria-hidden="true">→</span></button></div>
   </section>
   <div class="ref below" aria-hidden="true">↓ Work（参照，不在这次设计里）</div>
 </main>
@@ -653,7 +673,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
   phone.addEventListener('click', function () { setWidth(true); });
 
   /* Theme and options: attributes on the frame's <html>, applied again whenever the frame loads */
-  var state = {theme: null, layout: 'grid', viewAll: 'head'};
+  var state = {theme: null, layout: 'grid', viewAll: 'head', count: 'more'};
   function apply() {
     var doc = frame.contentDocument;
     if (!doc || !doc.documentElement) return;
@@ -661,6 +681,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
     if (state.theme) root.setAttribute('data-theme', state.theme); else root.removeAttribute('data-theme');
     root.setAttribute('data-layout', state.layout);
     root.setAttribute('data-view-all', state.viewAll);
+    root.setAttribute('data-count', state.count);
   }
   frame.addEventListener('load', apply);
   function pick(selector, key, dataKey) {
@@ -675,6 +696,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
   pick('[data-theme-pick]', 'theme', 'themePick');
   pick('[data-layout-pick]', 'layout', 'layoutPick');
   pick('[data-view-all-pick]', 'viewAll', 'viewAllPick');
+  pick('[data-count-pick]', 'count', 'countPick');
 })();
 </script>
 </body>
