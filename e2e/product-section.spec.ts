@@ -12,7 +12,7 @@ import {
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
 import {swipeWithFinger} from '../test/fingerSwipe';
-import {V1_PATH, isPhone, sectionTitle, test} from '../test/v1Page';
+import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -93,8 +93,7 @@ const swipeLeft = async (page: Page, target: Locator) => {
 test('J1 J2 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
   page,
 }) => {
-  await page.goto(V1_PATH);
-  await page.waitForLoadState('networkidle');
+  await openV1Page(page);
 
   await test.step('ST-1 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
@@ -148,8 +147,7 @@ test('J1 J2 looking through the cases: to the last case and back by the peeks, o
 test('J3 J4 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
   page,
 }) => {
-  await page.goto(V1_PATH);
-  await page.waitForLoadState('networkidle');
+  await openV1Page(page);
   const video = demoVideo(page);
   let pausedAt = 0;
 
