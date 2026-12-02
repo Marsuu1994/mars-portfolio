@@ -32,7 +32,7 @@
   }
 })();
 </script>
-<!-- Contact section · final version · decided 2026-12-02 (the owner, round 2). Issue #13.
+<!-- Contact section · final version · decided 2026-12-02 (the owner, rounds 2–3). Issue #13.
      The Contact section as it sits at the bottom of the home page (/v1): its title, its line, and three ways to reach Mars.
      No form and no input of any kind (the owner's brief). The addresses are the owner's own, given in round 2.
      Built from the v1 mockup's Contact (the private claude.ai artifact the owner decided), minus its letter form. -->
@@ -120,7 +120,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <h2>决策 · 2026-12-02 定档</h2>
-    <p>第 2 轮在最上面；下面 1–8 是第 1 轮 agent 自己定的决定，第 2 轮改过的地方已经照改。第 1 轮 Mars 交代：不要表单、不要任何输入，联系方式全放占位，中间要决定的事 agent 自己定、最后给理由。下面每一块是一个决定：选了什么、比过什么、为什么。去掉的方案只记在这里，设计 tab 只画选中的。</p>
+    <p>第 2、3 轮在最上面；下面 1–8 是第 1 轮 agent 自己定的决定，后两轮改过的地方已经照改。第 1 轮 Mars 交代：不要表单、不要任何输入，联系方式全放占位，中间要决定的事 agent 自己定、最后给理由。下面每一块是一个决定：选了什么、比过什么、为什么。去掉的方案只记在这里，设计 tab 只画选中的。</p>
+
+    <div class="round"><h3><span>第 3 轮 · 12-02</span>高度 60%，大纲只写有的东西</h3><dl>
+      <dt>改了</dt><dd>Contact 不再至少一屏高，改成至少窗口高度的 60%，内容仍在中间。大纲去掉「没有表单」「没有 footer」两句：spec 只陈述有什么，不说没有什么。</dd>
+      <dt>带来</dt><dd>滚到底时 Contact 的开头停在窗口约 40% 的地方，到不了 header 下面；点 header 的 Contact 或 rail 的第五个点，页面滚到底，Contact 的标题在窗口中间偏下（1280×800 的桌面上约在 500px 处）。Rail 照样填满，Contact 照样是当前 section（R1）。</dd>
+    </dl></div>
 
     <div class="round"><h3><span>第 2 轮 · 12-02</span>定档</h3><dl>
       <dt>改了</dt><dd>三条填上 Mars 给的真实地址：cljmars@gmail.com、linkedin.com/in/liangjun-chu、github.com/marsuu1994；占位的红色虚线没了。LinkedIn 和 GitHub 改成在新标签页打开（决策 5 原来是同一个标签页）。Email 还是 <code>mailto:</code>，打开邮件 app，不开标签页。</dd>
@@ -171,7 +176,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <dt>和 v1</dt><dd>一样：v1 也是 mono 标签加地址、桌面一行。不一样：v1 的虚线下划线是「这里是占位」的意思，第 1 轮也照这个用法（红色虚线），第 2 轮填了真实地址就去掉了。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>7</span>页面底部怎么收：没有 footer，Contact 至少一屏高</h3><dl>
+    <div class="round"><h3><span>7</span>页面底部怎么收：没有 footer，Contact 至少一屏高（第 3 轮改成 60%）</h3><dl>
       <dt>选了</dt><dd>不加 footer（版权、年份都没有）。Contact 至少和窗口一样高，内容在中间，和现在还没内容的 section 一样；滚到底，rail 的红色填满，Contact 是当前 section。</dd>
       <dt>比过</dt><dd>A Contact 下面一行灰色 mono 的 footer（比如版权和年份，文案要 Mars 写）；B 只在 sheet 最底下留一条 hairline；C 不加（选这个）。高度：Contact 按内容高（很矮）vs 至少一屏（选这个）。</dd>
       <dt>理由</dt><dd>站点只有一页，footer 常放的东西（站点地图、法律链接）都没有；版权在中美都是自动的，不用写出来才算。Footer 指南的共同说法是「宁少勿多」、不要当杂物筐（Hennepin County、Visa 的设计系统）。读到底的信号已经有了：rail 填满、header 的 Contact 下划线（1.1）。高度：如果 Contact 只有内容那么高，它的开头永远滚不到窗口顶上，点 header 的 Contact 时标题会停在窗口下半部；至少一屏才能让它像别的 section 一样，点了以后标题在 header 下面（SEC-4）。</dd>
@@ -204,7 +209,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
       <li>标题「Contact」：和其他 section 同一个标题。</li>
       <li>一行 tagline「Write me a letter.」：和 Mars Workbench 的 tagline 同一个样子。</li>
       <li>三条联系方式：Email、LinkedIn、GitHub。每条是灰色 mono 标签，下面是地址。桌面三条排一行，手机一条一行。</li>
-      <li>Section 至少一屏高，内容在中间。没有 footer。</li>
+      <li>Section 至少是窗口高度的 60%，内容在中间。</li>
     </ul>
 
     <h3>动效和交互清单</h3>
@@ -228,7 +233,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
     <ul>
       <li>「Write me a letter.」放 tagline 位置，Geist（决策 2、8）。</li>
       <li>LinkedIn、GitHub 在新标签页打开（第 2 轮）。</li>
-      <li>底部留白，不加 footer（决策 7）。</li>
+      <li>底部留白，不加 footer（决策 7）；Contact 至少是窗口高度的 60%（第 3 轮）。</li>
       <li>三条用真实地址（第 2 轮）。</li>
     </ul>
   </div>
@@ -254,8 +259,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
           <li>手机：一条一行。</li>
         </ul>
       </li>
-      <li>没有表单，没有可以输入的地方。</li>
-      <li>Contact 至少一屏高，内容在中间。下面没有别的东西了（没有 footer）。</li>
+      <li>Contact 至少是窗口高度的 60%，内容在中间。</li>
     </ul>
 
     <h3>Actions</h3>
@@ -273,19 +277,19 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
 
     <h3>Motion</h3>
     <ul class="outline">
-      <li>Contact 自己没有动效。下划线立刻出现、立刻消失。</li>
+      <li>下划线立刻出现、立刻消失。</li>
     </ul>
 
     <h3>首页 spec 里跟着改的</h3>
     <ul class="outline">
       <li>SEC-5：Contact 不再只有标题，显示它的标题和内容。</li>
-      <li>SEC-2：Contact 有了内容以后，仍然至少一屏高。</li>
+      <li>SEC-2：Contact 至少是窗口高度的 60%。</li>
       <li>RL-2、R1 不变：滚到底时 rail 填满，Contact 是当前 section。</li>
     </ul>
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>桌面：点 header 的 Contact，Contact 的标题停在 header 下面，rail 填满；指着 GitHub 的地址，地址加下划线；点它，GitHub 在新标签页打开；点 Email 的地址，邮件 app 打开，收件人已填好。</li>
+      <li>桌面：点 header 的 Contact，页面滚到底，rail 填满，Contact 是当前 section；指着 GitHub 的地址，地址加下划线；点它，GitHub 在新标签页打开；点 Email 的地址，邮件 app 打开，收件人已填好。</li>
       <li>手机：一样，只是没有「指着」那一步，三条一条一行。</li>
     </ul>
   </div>
@@ -374,8 +378,8 @@ section:first-of-type { border-top: 0; }
 .sec-title { margin: 0; font: 700 clamp(28px, 5vw, 48px)/1.1 var(--sans); letter-spacing: -.01em; text-wrap: balance; color: var(--ink); }
 .elsewhere { margin: 6px 0 0; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
 
-/* ===== Contact: the title, its tagline, three ways to reach Mars. At least one window tall, the content in the middle. ===== */
-#contact { display: flex; align-items: center; min-height: 100svh; }
+/* ===== Contact: the title, its tagline, three ways to reach Mars. At least 60% of the window tall, the content in the middle. ===== */
+#contact { display: flex; align-items: center; min-height: 60svh; }
 .tagline { margin: 6px 0 0; font: 400 15px/1.4 var(--sans); color: var(--ink-muted); }
 .ways { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 32px 0 0; padding: 0; list-style: none; }
 .ways li { display: grid; gap: 4px; min-width: 0; }
