@@ -57,7 +57,7 @@
 ## Body - sections
 
 - *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title. Replaced by SEC-7.
-- *(pending)* **SEC-7** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. About shows its content, with no title, which [about-section.md](./about-section.md) describes. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other three show only their title.
+- *(pending)* **SEC-7** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. About shows its content, which [about-section.md](./about-section.md) describes (LAY-1). Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other three show only their title.
 - *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
 - *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
@@ -99,8 +99,10 @@
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - Reduced motion: the page jumps there at once.
-- **MO-2** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+- *(removing)* **MO-2** Replaced by MO-9. Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
   - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-2 allows.
+- *(pending)* **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+  - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - Reduced motion: no stamp.
 - **MO-4** Pointing at and pressing the seal:

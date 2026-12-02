@@ -17,7 +17,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 - *(pending)* **LAY-1** About shows, from top to bottom: the name, the punchline and the role words, each centred. It has no section title such as **About**.
 - *(pending)* **LAY-2** About is three fifths of the window tall, and its content sits in the middle of the space below the header.
-- *(pending)* **LAY-3** When the page opens, the Mars Workbench title shows at the bottom of the window, below About:
+- *(pending)* **LAY-3** When the page opens, the Mars Workbench title shows in full in the window, below About:
   - desktop: in a window 1280 wide and 800 tall;
   - phone: in a window 390 wide and 844 tall.
 - *(pending)* **LAY-4** What About's content is centred in:
@@ -27,7 +27,6 @@ About has no states of its own: it looks the same whenever the page is open, in 
 ## Name
 
 - *(pending)* **NAME-1** The name, **Liangjun (Mars) Chu**, is one line of small grey capitals with wide spacing.
-- *(pending)* **NAME-2** The name is the page's main title. The page has no other main title.
 
 ## Punchline
 
@@ -38,11 +37,11 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 ## Role words
 
-- *(pending)* **ROLE-1** Five role words, in this order, each in its own lettering and colour, and each easy to read in both themes:
+- *(pending)* **ROLE-1** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes:
   - **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
-  - **imperfect perfectionist**: black in `paper`, white in `ink`, with no other colour. The word is cracked into a few pieces that don't quite line up, one of them a shade lighter, yet it still reads as the whole phrase. It never moves.
+  - **imperfect perfectionist**: black in `paper`, white in `ink`, with no other colour. The word is cracked into a few pieces that don't quite line up, one of them a shade lighter, yet it still reads as the whole phrase.
   - **pragmatic thinker**: the plainest of the five: thin plain letters, in dark grey.
-  - **code artist**: an elegant serif italic, a little larger than the others, in a gold that shades from dark to light and back.
+  - **code artist**: an elegant serif italic, in a gold that shades from dark to light and back.
   - **raver**: bold letters, spaced out, in the rainbow. One whole rainbow is about as wide as the word.
 - *(pending)* **ROLE-2** How the role words sit:
   - desktop: all five in one line, with a thin upright line between each two;
@@ -66,7 +65,7 @@ About has no actions.
 ## Journeys
 
 - *(pending)* **J1 Opening the page - desktop**, with the system set to light:
-  - open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, and the Mars Workbench title shows at the bottom of the window
+  - open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, and the Mars Workbench title shows in full in the window, below About
   - the rainbow flows through **raver**
   - click the seal ([home.md](./home.md) A4): the page is in `ink`, About's colours change with it, and the rainbow keeps flowing
 - *(pending)* **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
