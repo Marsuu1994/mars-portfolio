@@ -32,12 +32,24 @@ export const BoxText = ({
     )}
   >
     <div className="flex min-w-0 items-baseline justify-between gap-3">
-      <h3 className="m-0 min-w-0 text-[16px] leading-[1.3] font-semibold tracking-[-0.005em] text-ink">
+      <h3
+        className={classNames(
+          'm-0 min-w-0 text-ink',
+          // Geist 600 at 16px, set a little tight
+          'text-[16px] leading-[1.3] font-semibold tracking-[-0.005em]',
+        )}
+      >
         {title}
       </h3>
       <ViewMore href={href} hidden={hidden} />
     </div>
-    <p className="m-0 line-clamp-2 text-[13.5px] leading-normal text-ink-muted">
+    <p
+      className={classNames(
+        'm-0 text-[13.5px] leading-normal text-ink-muted',
+        // Any length: cut at two lines with an ellipsis
+        'line-clamp-2',
+      )}
+    >
       {description}
     </p>
   </div>

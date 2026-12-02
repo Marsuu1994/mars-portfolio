@@ -13,6 +13,8 @@ import {
   sectionOf,
   sectionTitle,
 } from '../../../../test/component/homePage';
+import {banners, pressViewMore} from '../../../../test/component/displayBox';
+import {cardLabel} from './constants';
 import {
   arrowIsShown,
   card,
@@ -50,18 +52,6 @@ const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 /** The demo's placeholder, by what the spec says it reads (SEC-2) */
 const demoPlaceholder = () => page.getByText('Demo', {exact: true});
-/** View more on the case a card shows now */
-const viewMore = (name: string) =>
-  card(name).getByRole('button', {name: 'View more'});
-/**
- * Presses View more at once, without the pointer moving there first, so the
- * test can time what follows from the press itself.
- */
-const pressViewMore = (name: string) =>
-  (viewMore(name).element() as HTMLElement).click();
-/** The Coming soon banner, by what it reads (display-box.md BOX-9) */
-const banners = () =>
-  page.getByText('Coming soon', {exact: true}).elements() as HTMLElement[];
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const backgroundOf = (element: Element) =>
@@ -322,7 +312,7 @@ describe('product section', () => {
 
     it('TXT-6 View more on every card shows the Coming soon banner', async () => {
       for (const name of CARD_NAMES) {
-        pressViewMore(name);
+        pressViewMore(cardLabel(name));
         await expect.poll(() => banners().length).toBe(1);
         await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
       }

@@ -2,7 +2,7 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {WORK_TAGLINE} from '@/content/workSection';
+import {AFTER_LABEL, BEFORE_LABEL, WORK_TAGLINE} from '@/content/workSection';
 import {
   isPhone,
   nextFrames,
@@ -208,8 +208,8 @@ describe('work section', () => {
   it('FIG-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
     for (const name of [APP, SYSTEMS]) {
       const figure = shownFigure(name);
-      const before = boxOf(wordIn(figure, 'BEFORE')!);
-      const after = boxOf(wordIn(figure, 'AFTER')!);
+      const before = boxOf(wordIn(figure, BEFORE_LABEL)!);
+      const after = boxOf(wordIn(figure, AFTER_LABEL)!);
       const heads = directionHeads(figure);
       if (isPhone()) {
         expect(after.top).toBeGreaterThan(before.bottom + 100);
@@ -231,8 +231,8 @@ describe('work section', () => {
 
   it('FIG-3 the Platform figure is one drawing, with no Before or After; on a phone it is narrower and taller, showing the same things', () => {
     const figure = shownFigure(PLATFORM);
-    expect(wordIn(figure, 'BEFORE')).toBeUndefined();
-    expect(wordIn(figure, 'AFTER')).toBeUndefined();
+    expect(wordIn(figure, BEFORE_LABEL)).toBeUndefined();
+    expect(wordIn(figure, AFTER_LABEL)).toBeUndefined();
     const {width, height} = boxOf(figure);
     if (isPhone()) {
       expect(height).toBeGreaterThan(width);

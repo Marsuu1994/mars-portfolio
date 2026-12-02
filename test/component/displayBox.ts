@@ -12,11 +12,15 @@ import {WORK_CASES} from '@/content/workSection';
 export const displayBox = (label: string) =>
   page.getByRole('region', {name: label, exact: true});
 
-/** Every display box on the home page, by accessible name and by the name on its seal strip */
-export const HOME_BOXES = [
-  ...SECTION_CARDS.map(({name}) => ({label: cardLabel(name), name})),
-  ...WORK_CASES.map(({name}) => ({label: name, name})),
-];
+/** The product section's cards, by accessible name and by the name on their seal strip */
+export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
+  label: cardLabel(name),
+  name,
+}));
+/** The Work section's boxes: each named by its case's name */
+export const WORK_BOXES = WORK_CASES.map(({name}) => ({label: name, name}));
+/** Every display box on the home page */
+export const HOME_BOXES = [...PRODUCT_BOXES, ...WORK_BOXES];
 
 /** A box's three parts, top to bottom: the seal strip, the picture and the text */
 export const boxParts = (label: string) =>

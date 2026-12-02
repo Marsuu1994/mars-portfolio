@@ -2,8 +2,6 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
-import {cardLabel} from '@/components/site/product-section/constants';
-import {WORK_CASES} from '@/content/workSection';
 import {
   expectMotion,
   header,
@@ -15,6 +13,8 @@ import {
 } from '../../../../test/component/homePage';
 import {
   HOME_BOXES,
+  PRODUCT_BOXES,
+  WORK_BOXES,
   bannerBox,
   banners,
   boxDescription,
@@ -34,9 +34,8 @@ import {ComingSoonBanner} from './ComingSoonBanner';
 import {DisplayBox} from './DisplayBox';
 
 /** A product section card and a Work box: the box shows the same in both sections */
-const DESIGN = cardLabel('Design');
-const ENGINEERING = cardLabel('Engineering');
-const [{name: APP}, {name: SYSTEMS}] = WORK_CASES;
+const [{label: DESIGN}, {label: ENGINEERING}] = PRODUCT_BOXES;
+const [{label: APP}, {label: SYSTEMS}] = WORK_BOXES;
 const ONE_OF_EACH = [DESIGN, APP];
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';

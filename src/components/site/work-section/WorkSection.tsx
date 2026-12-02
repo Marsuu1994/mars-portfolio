@@ -6,7 +6,7 @@ import type {WorkCase} from '@/content/workSection';
 import {SectionShell} from '../sections/SectionShell';
 import {SectionHeading} from '../sections/SectionHeading';
 import {CaseFigure} from './CaseFigure';
-import {BOX_WIDTH_CLASS_NAME, LEVEL_ARROW_PLACE_CLASS_NAME} from './constants';
+import {boxWidthStyle} from './constants';
 import {LevelArrow} from './LevelArrow';
 
 interface WorkSectionProps {
@@ -28,14 +28,13 @@ export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
   ) => (
     <Fragment key={id}>
       {index > 0 && (
-        <LevelArrow
-          placeClassName={LEVEL_ARROW_PLACE_CLASS_NAME[cases[index - 1].id]}
-        />
+        <LevelArrow upperBoxWidthStyle={boxWidthStyle(cases[index - 1].id)} />
       )}
       <DisplayBox
         name={name}
         label={name}
-        className={BOX_WIDTH_CLASS_NAME[id]}
+        style={boxWidthStyle(id)}
+        className="w-(--box-width) max-phone:w-(--box-width-phone)"
         picture={<CaseFigure caseId={id} label={figureLabel} />}
       >
         <BoxText title={title} description={description} />

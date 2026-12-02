@@ -4,6 +4,7 @@
 // the component tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
+import {AFTER_LABEL, BEFORE_LABEL} from '../src/content/workSection';
 import {V1_PATH, isPhone, sectionTitle, test} from '../test/v1Page';
 
 const [, , , WORK] = SECTIONS;
@@ -47,9 +48,11 @@ test('J1 J2 looking at the work: three boxes growing a level at a time, the App 
     const figure = shownAppFigure(page);
     await expect(figure).toHaveCount(1);
     const before = await figure
-      .getByText('BEFORE', {exact: true})
+      .getByText(BEFORE_LABEL, {exact: true})
       .boundingBox();
-    const after = await figure.getByText('AFTER', {exact: true}).boundingBox();
+    const after = await figure
+      .getByText(AFTER_LABEL, {exact: true})
+      .boundingBox();
     if (isPhone(page)) {
       expect(after!.y).toBeGreaterThan(before!.y + before!.height);
     } else {

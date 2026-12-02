@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import {classNames} from '../classNames';
 
 interface DisplayBoxProps {
@@ -15,6 +15,8 @@ interface DisplayBoxProps {
   /** The bottom of the box: its text (`BoxText`), or a stack of them */
   children: ReactNode;
   className?: string;
+  /** Dynamic values the section sets on the box, such as its width as a CSS variable */
+  style?: CSSProperties;
 }
 
 /**
@@ -31,18 +33,24 @@ export const DisplayBox = ({
   picture,
   children,
   className = '',
+  style,
 }: DisplayBoxProps) => (
   <div
     role="region"
     aria-roledescription={roleDescription}
     aria-label={label}
+    style={style}
     className={classNames(
       className,
-      'grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr] rounded-[3px] border border-hairline bg-card text-ink',
+      // Three parts, top to bottom; the text takes the height left
+      'grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr]',
+      // A card on the sheet: its paper, a hairline edge and softly rounded corners
+      'rounded-[3px] border border-hairline bg-card text-ink',
     )}
   >
     <div
       className={classNames(
+        // A row across the top, a hairline below it
         'flex items-center gap-2 border-b border-hairline px-3.5 py-[9px]',
         // The box's name, as a mono label in capitals
         'font-mono text-[11px] leading-none font-medium tracking-[0.22em] text-ink-soft uppercase',

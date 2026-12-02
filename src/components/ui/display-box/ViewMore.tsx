@@ -12,8 +12,10 @@ interface ViewMoreProps {
 }
 
 const VIEW_MORE_CLASS_NAME = classNames(
+  // A bare control, kept to one line at the end of the title's row
+  'shrink-0 cursor-pointer border-0 bg-transparent p-0 whitespace-nowrap no-underline',
   // Small red text
-  'shrink-0 cursor-pointer border-0 bg-transparent p-0 text-[12px] leading-[1.3] tracking-[0.02em] whitespace-nowrap text-accent-text no-underline',
+  'text-[12px] leading-[1.3] tracking-[0.02em] text-accent-text',
   // Underlined at once while pointed at (desktop only: `hover:`)
   'hover:underline hover:underline-offset-3',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
