@@ -106,7 +106,7 @@ test('J1 J2 looking through the cases: to the last case and back by the peeks, o
     });
   }
 
-  await test.step('A5 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
     await card(page, ENGINEERING)
       .getByRole('button', {name: 'View more'})
       .click();

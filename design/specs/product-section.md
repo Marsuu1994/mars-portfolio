@@ -62,14 +62,11 @@
 
 ## Section card
 
-- *(removing)* **CARD-1** Replaced by display-box.md BOX-1. A card has three parts, from top to bottom: the seal strip, the drawing area and the text.
-- *(removing)* **CARD-2** Replaced by display-box.md BOX-2 and CARD-4. A card looks the same when you point at it or press it. Only its peek or its arrow (DRAW-4) and View more (TXT-4) change.
-- *(pending)* **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4).
+- **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4).
 - **CARD-3** A card is the same height whichever case it shows: the height that the case with the tallest text needs.
 
 ### Seal strip
 
-- *(removing)* **SEAL-1** Replaced by display-box.md BOX-3. The left of the seal strip shows a red dot, then the card's name. The strip itself has no red background.
 - **SEAL-2** The right end of the seal strip shows the position. It changes with the case.
 
 ### Drawing area
@@ -83,19 +80,8 @@
 
 ### Text
 
-- *(removing)* **TXT-1** Replaced by display-box.md BOX-4 and TXT-5. The text is the current case's: its title on the left, **View more** at the right end of the same line, and its description below.
-- *(removing)* **TXT-2** Replaced by display-box.md BOX-5. A description can be any length. It shows on at most two lines, and a longer one is cut there with an ellipsis.
-- *(removing)* **TXT-3** Replaced by display-box.md BOX-6. View more is small red text followed by an arrow, **→**. It looks the same as the read-more link in the Work section (#12).
-- *(removing)* **TXT-4** Replaced by display-box.md BOX-7. Pointing at View more:
-  - desktop: it gets an underline;
-  - phone: nothing changes.
-- *(pending)* **TXT-5** A card's text is its current case's: the title and the description change with the case (MO-1).
-- *(pending)* **TXT-6** No case has a detail page yet, so View more on every card shows the Coming soon banner (display-box.md BOX-8).
-
-## Coming soon banner
-
-- *(removing)* **BAN-1** Replaced by display-box.md BOX-9. The banner reads **Coming soon**. It shows below the home page's header, in the middle of the window's width, and goes by itself after about 1.3 seconds.
-- *(removing)* **BAN-2** Replaced by display-box.md BOX-10. Only one banner shows at a time. Pressing View more while the banner shows starts its time (BAN-1) again.
+- **TXT-5** A card's text is its current case's: the title and the description change with the case (MO-1).
+- **TXT-6** No case has a detail page yet, so View more on every card shows the Coming soon banner (display-box.md BOX-8).
 
 ## Motion
 
@@ -105,8 +91,6 @@
   - Reduced motion: it goes and comes back at once.
 - **MO-3** A peek, or the arrow at a middle case, darkens (DRAW-4) over about 0.2 seconds.
   - Reduced motion: at once.
-- *(removing)* **MO-4** Replaced by display-box.md BOX-11. When View more is pressed (A5), the Coming soon banner (BAN-1) fades in over about 0.2 seconds. It fades out when its time is up.
-  - Reduced motion: it shows and goes at once.
 - *(pending)* **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
   - Reduced motion: it shows at once.
 
@@ -118,17 +102,14 @@
 | A2 | Go back a case | click the arrow on the left of a section card, at a middle case | the card shows the previous case, as in A1 |
 | A3 | Change case by swiping | swipe sideways on a card's drawing area, with a finger or on a trackpad | a swipe to the left shows the next case, and one to the right the previous case, as in A1 |
 | A4 | Change case from the keyboard | press the left or the right arrow key while a card's drawing area has keyboard focus | the card shows the previous or the next case, as in A1 |
-| *(removing)* A5 | Open a case | click View more on a section card | Replaced by A8. The case's detail page opens. Until the detail pages exist, the Coming soon banner shows instead (BAN-1, MO-4) |
 | A6 | See that a peek or the arrow can be pressed | point at a peek, or at the arrow at a middle case, on desktop | the whole strip darkens a little (DRAW-4, MO-3) |
-| *(pending)* A8 | Open a case: display-box.md A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (display-box.md A2, TXT-6). | | |
-| *(removing)* A7 | See that View more can be pressed | point at View more, on desktop | Replaced by display-box.md A3. It gets an underline (TXT-4) |
+| A8 | Open a case: display-box.md A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (display-box.md A2, TXT-6). | | |
 | *(pending)* A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | *(pending)* A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | *(pending)* A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
 
 ## Rules
 
-- *(removing)* **R1** Replaced by display-box.md R1. Only View more opens a case. Clicking the current case's drawing, title or description does nothing.
 - **R2** A section card moves one case at a time. A swipe always stops on one case, never between two. Left open on purpose: on desktop, one long swipe on a trackpad can carry a card past its middle case.
 - **R3** A card doesn't wrap around: going back from the first case, or forward from the last, does nothing.
 - **R4** Each card moves on its own: changing one card's case leaves the other three where they were.

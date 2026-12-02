@@ -56,12 +56,7 @@
 
 ## Body - sections
 
-- *(removing)* **SEC-7** Replaced by SEC-10. Five sections, in this order:
-  - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
-  - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects** and **Work**: WIP (work in progress), not built yet, so each shows only its title for now;
-  - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- *(pending)* **SEC-10** Five sections, in this order:
+- **SEC-10** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
   - **Projects**: WIP (work in progress), not built yet, so it shows only its title for now;

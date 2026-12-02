@@ -6,6 +6,9 @@ import {SectionPlaceholder} from '@/components/site/sections/SectionPlaceholder'
 import {classNames} from '@/components/ui/classNames';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
+import {WorkSection} from '@/components/site/work-section/WorkSection';
+import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
 import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
 import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
@@ -15,7 +18,7 @@ import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 /** The page lives at /v1 until every section is built (#7). */
 export const metadata: Metadata = {robots: {index: false, follow: false}};
 
-/** About, Mars Workbench and Contact have their content; the other sections are only a title for now. */
+/** Every section but Projects has its content; Projects is only a title for now. */
 const renderSection = (section: Section) => {
   switch (section.id) {
     case SectionId.About:
@@ -37,6 +40,15 @@ const renderSection = (section: Section) => {
           cards={SECTION_CARDS}
         />
       );
+    case SectionId.Work:
+      return (
+        <WorkSection
+          key={section.id}
+          section={section}
+          tagline={WORK_TAGLINE}
+          cases={WORK_CASES}
+        />
+      );
     case SectionId.Contact:
       return (
         <ContactSection
@@ -47,7 +59,6 @@ const renderSection = (section: Section) => {
         />
       );
     case SectionId.Projects:
-    case SectionId.Work:
       return <SectionPlaceholder key={section.id} section={section} />;
     default: {
       const unhandled: never = section.id;
@@ -70,7 +81,8 @@ export default function V1Page() {
             'paper-grain bg-sheet sheet:shadow-sheet max-sheet:bg-transparent max-sheet:bg-none',
           )}
         >
-          {SECTIONS.map(renderSection)}
+          {/* The one Coming soon banner every display box on the page shares */}
+          <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
         </main>
       </PageChrome>
     </>

@@ -24,9 +24,10 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--edge` | `#1b1a18` at 20% | — | `#ebe9e4` at 22% | — | the dashed edge of a placeholder's frame; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (Colour) |
+| `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
-| `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction (not used yet) |
-| `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure (not used yet) |
+| `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction: the Work figures' arrows |
+| `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure: the Work figures' tangles and nests |
 | `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |
 | `--gold` | `#7a5a12` | 6.1 / 5.2 | `#d9b456` | 8.0 / 8.9 | the gold between its ends and its light |
 | `--gold-light` | `#8f6d16` | 4.6 / 3.9 | `#f1d993` | 11.4 / 12.6 | the light in the middle of the gold |
@@ -37,7 +38,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--rainbow-blue` | `#1c7ed6` | 4.0 / 3.4 | `#4dabf7` | 6.4 / 7.1 | …blue… |
 | `--rainbow-violet` | `#7048e8` | 5.3 / 4.5 | `#b197fc` | 6.6 / 7.3 | …to violet |
 
-Indigo and umber are the two tints of 浅绛, kept for the case figures. The red in ink is 3.6:1 on the sheet, and 3.5:1 on a card: the skeleton uses it only for dots, lines and fills, never text. The product section's View more is the first red text, at 12px, as its mockup drew it; `#e8695a` (5.0:1 on the sheet) is the alternative to weigh. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
+Indigo and umber are the two tints of 浅绛, used by the Work section's complexity figures. The red in ink, `--accent`, is 3.6:1 on the sheet, and 3.5:1 on a card: it is only for dots, lines and fills, never text. Red text, such as a display box's View more at 12px, is `--accent-text`: the same red in paper, and in ink `#e8695a`, the same red made lighter, at 5.0:1 on the sheet and 4.8:1 on a card. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
 
 The gold and the rainbow are About's two touches of colour, on its role words only, which the Colour rules allow ("details may be refined, such as the role words in About"). Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`). In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet; in ink they are v1's.
 

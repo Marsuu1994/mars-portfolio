@@ -2,6 +2,7 @@
 
 import {type KeyboardEvent, useRef, useState} from 'react';
 import {classNames} from '@/components/ui/classNames';
+import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
 import type {SectionCard as SectionCardContent} from '@/content/productSection';
 import {ArrowDirection, CarouselArrow} from './CarouselArrow';
@@ -12,23 +13,19 @@ import {CaseDrawingFigure} from './sketches/CaseDrawingFigure';
 
 interface SectionCardProps {
   card: SectionCardContent;
-  /** View more was pressed on the case the card shows */
-  onViewMore: () => void;
 }
 
 /**
- * A section card: a carousel of its cases. The seal strip names the card and
- * its position, the drawing area shows the current case's drawing with a
- * peek of its neighbour, and the text below is the current case's.
+ * A section card: a display box holding a carousel of its cases. The seal
+ * strip ends with the card's position, the picture is the drawing area,
+ * which shows the current case's drawing with a peek of its neighbour, and
+ * the text is the current case's.
  *
  * The drawing area is a strip of drawings that scrolls sideways and stops on
  * one of them, so a swipe moves it as the arrows do; the current case is
  * read back from where it has scrolled to.
  */
-export const SectionCard = ({
-  card: {name, cases},
-  onViewMore,
-}: SectionCardProps) => {
+export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   /** The case an arrow or a key is scrolling to, until the strip gets there */
@@ -94,27 +91,11 @@ export const SectionCard = ({
     stepBy(event.key === 'ArrowRight' ? 1 : -1);
   };
 
-  const renderSealStrip = () => (
-    <div
-      className={classNames(
-        'flex items-center gap-2 border-b border-hairline px-3.5 py-[9px]',
-        // The card's name, as a mono label in capitals
-        'font-mono text-[11px] leading-none font-medium tracking-[0.22em] text-ink-soft uppercase',
-      )}
-    >
-      <span className="size-[7px] shrink-0 rounded-full bg-accent" />
-      <span>{name}</span>
-      <span className="ml-auto font-normal tracking-[0.06em] whitespace-nowrap text-ink-muted tabular-nums">
-        {positionLabel(currentIndex, caseCount)}
-      </span>
-    </div>
-  );
-
   const renderDrawingArea = () => (
     <div
       style={PEEK_STYLE}
       onKeyDown={handleKeyDown}
-      className="relative min-w-0 overflow-hidden border-b border-hairline"
+      className="relative min-w-0 overflow-hidden"
     >
       <div
         ref={stripRef}
@@ -162,24 +143,26 @@ export const SectionCard = ({
   );
 
   return (
-    <div
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={cardLabel(name)}
-      className="grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr] rounded-[3px] border border-hairline bg-card text-ink"
+    <DisplayBox
+      name={name}
+      label={cardLabel(name)}
+      roleDescription="carousel"
+      sealEnd={
+        <span className="ml-auto font-normal tracking-[0.06em] whitespace-nowrap text-ink-muted tabular-nums">
+          {positionLabel(currentIndex, caseCount)}
+        </span>
+      }
+      picture={renderDrawingArea()}
     >
-      {renderSealStrip()}
-      {renderDrawingArea()}
       <div className="grid min-w-0">
         {cases.map((productCase, index) => (
           <CaseText
             key={productCase.drawingLabel}
             productCase={productCase}
             isCurrent={index === currentIndex}
-            onViewMore={onViewMore}
           />
         ))}
       </div>
-    </div>
+    </DisplayBox>
   );
 };

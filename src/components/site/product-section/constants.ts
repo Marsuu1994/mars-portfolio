@@ -9,13 +9,6 @@ const PEEK_SHARE = 1 / 15;
  */
 export const PEEK_STYLE = {'--peek': `${PEEK_SHARE * 100}%`} as CSSProperties;
 
-/** The link to a case's detail page */
-export const VIEW_MORE_LABEL = 'View more';
-/** The banner that stands in for a case's detail page until it exists (#14) */
-export const COMING_SOON_LABEL = 'Coming soon';
-/** How long the banner shows before it goes by itself (spec BAN-1) */
-export const COMING_SOON_MS = 1300;
-
 /** The arrows' accessible names */
 export const PREVIOUS_CASE_LABEL = 'Previous case';
 export const NEXT_CASE_LABEL = 'Next case';
