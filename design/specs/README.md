@@ -4,6 +4,13 @@
 
 One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
+A part that several sections show the same way, such as the display box that the product section and the Work section both use, gets one spec of its own in `common/` (`common/display-box.md`), named for the part as a reader would call it:
+
+- The common spec holds what the part is wherever it shows: its parts, how it looks, what pressing it does. A section's spec says only what that section puts in it, how many, how they are laid out, and what the section adds on top, such as the product section's carousel.
+- The section's spec names the part in its Context and links the common spec there; an item that needs one of the part's facts points to its ID (`display-box.md BOX-3`) instead of saying it again.
+- A part gets a common spec once a second section shows it. Until then its items stay in the one section's spec.
+- A test of the part names the common spec on its first line (`// Spec: design/specs/common/display-box.md`); a test file that holds items of both names both specs, a line each. `npm run check:spec -- --list common/display-box` lists its items.
+
 This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule); how a test holds an item is `test/README.md`'s.
 
 ## Spec v2

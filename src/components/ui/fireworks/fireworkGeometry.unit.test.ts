@@ -93,7 +93,7 @@ const placeMany = (
 };
 
 describe('fireworkGeometry', () => {
-  it('FW-2 on desktop, fireworks go off only in the margins on either side of the sheet, below the header and clear of the rail', () => {
+  it('FW-7 on desktop, fireworks go off only in the margins on either side of the sheet, below the header and clear of the rail', () => {
     const random = seededRandom(1);
     const zones = launchZones(DESKTOP);
     expect(zones).toHaveLength(2);
@@ -121,7 +121,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-2 on a phone, fireworks go off anywhere but a section title, the header or the rail, their rising trail included', () => {
+  it("FW-7 on a phone, fireworks go off anywhere but the words marked to avoid (a section title, About's name, punchline and role words), the header or the rail, their rising trail included", () => {
     const random = seededRandom(2);
     const title = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
@@ -210,7 +210,7 @@ describe('fireworkGeometry', () => {
     );
   });
 
-  it('MO-2 each firework lasts about 1.3 seconds, from going off to gone', () => {
+  it('MO-9 each firework lasts about 1.3 seconds, from going off to gone', () => {
     const random = seededRandom(7);
     for (let index = 0; index < 50; index++) {
       const {life} = createFirework({x: 0, y: 0}, 9, 0, random);

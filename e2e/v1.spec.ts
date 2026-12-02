@@ -35,7 +35,7 @@ const SEAL_GLYPH: Record<Theme, string> = {
   [Theme.Ink]: '纸',
 };
 
-/** Each section's address, as the spec writes it (SEC-4) */
+/** Each section's address, as the spec writes it (SEC-9) */
 const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 
 const otherTheme = (theme: Theme) =>
@@ -149,13 +149,17 @@ test('ST-1 TH-1 before any script runs, the page and the seal already show the s
   }
 });
 
-test('SEC-4 opening a section address lands on that section, with its title below the header; Contact at the bottom of the page, its title in the lower half of the window', async ({
+test('SEC-9 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
     await openPage(page, ADDRESSES[index]);
+    if (index === 0) {
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      continue;
+    }
     if (index === LAST_INDEX) {
       await expectAtBottom(page);
       const {y: titleTop} = (await sectionTitle(page, section).boundingBox())!;

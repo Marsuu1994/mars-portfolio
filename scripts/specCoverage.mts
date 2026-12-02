@@ -102,7 +102,21 @@ export interface ListedItem {
   heldBy: string[];
 }
 
-/** A spec by its file name (`home.md`). */
+/** The name of a folder's own README, which is never a spec. */
+const README = 'README.md';
+
+/**
+ * The specs among the files under design/specs, by their path from there:
+ * a page's or a section's spec at the top (`home.md`), and a spec shared by
+ * several sections in `common/` (`common/display-box.md`). A README is never
+ * a spec, in any folder.
+ */
+export const pickSpecDocNames = (paths: string[]): string[] =>
+  paths
+    .filter(path => path.endsWith('.md') && path.split('/').at(-1) !== README)
+    .sort();
+
+/** A spec by its path from design/specs (`home.md`, `common/display-box.md`). */
 export interface SpecDoc {
   name: string;
   markdown: string;
