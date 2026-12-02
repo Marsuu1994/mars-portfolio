@@ -5,6 +5,8 @@ import {PageChrome} from '@/components/site/page-shell/PageChrome';
 import {SectionPlaceholder} from '@/components/site/sections/SectionPlaceholder';
 import {classNames} from '@/components/ui/classNames';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
+import {ContactSection} from '@/components/site/contact-section/ContactSection';
+import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
 import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
 import {AboutSection} from '@/components/site/about-section/AboutSection';
@@ -13,7 +15,7 @@ import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 /** The page lives at /v1 until every section is built (#7). */
 export const metadata: Metadata = {robots: {index: false, follow: false}};
 
-/** About and Mars Workbench have their content; the other sections are only a title for now. */
+/** About, Mars Workbench and Contact have their content; the other sections are only a title for now. */
 const renderSection = (section: Section) => {
   switch (section.id) {
     case SectionId.About:
@@ -35,9 +37,17 @@ const renderSection = (section: Section) => {
           cards={SECTION_CARDS}
         />
       );
+    case SectionId.Contact:
+      return (
+        <ContactSection
+          key={section.id}
+          section={section}
+          tagline={CONTACT_TAGLINE}
+          lines={CONTACT_LINES}
+        />
+      );
     case SectionId.Projects:
     case SectionId.Work:
-    case SectionId.Contact:
       return <SectionPlaceholder key={section.id} section={section} />;
     default: {
       const unhandled: never = section.id;

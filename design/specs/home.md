@@ -4,12 +4,12 @@
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: a line down the right side, with one dot for each section.
-- Body - sections: five sections. About and Mars Workbench have content, and the other three are each only a title for now.
+- Body - sections:
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
   - Work (#12)
-  - Contact (#13)
+  - Contact (#13): the last section. What it shows is in its own spec, [contact-section.md](./contact-section.md).
 - Fireworks: small pencil fireworks that go off in the background.
 - Themes: `paper` (light) and `ink` (dark).
 - Seal: the red stamp in the header that switches the theme.
@@ -59,8 +59,9 @@
 - **SEC-7** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects**, **Work** and **Contact**: WIP (work in progress), not built yet, so each shows only its title for now.
-- **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
+  - **Projects** and **Work**: WIP (work in progress), not built yet, so each shows only its title for now;
+  - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
+- **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
@@ -69,6 +70,7 @@
   - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
 - **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
   - `#about`: the top of the page;
+  - `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
   - any other: the section's title just below the header.
 
 ## Theme
@@ -142,7 +144,7 @@
   - point at the fourth dot (A5): it shows **04 Work**
   - click the fourth dot (A3): Work is at the top and current
   - click the seal (A4): the page is in `ink`, and the seal shows 纸
-  - scroll to the bottom (A7): Contact is current, and the fill is full
+  - click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
   - click the brand (A2): About is at the top, and the fill is empty
   - reload: the page is in `paper` again (ST-4)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
