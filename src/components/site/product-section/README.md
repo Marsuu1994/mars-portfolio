@@ -6,7 +6,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 `src/app/v1/page.tsx` renders `ProductSection` for the Mars Workbench section, and hands it its content from `src/content/productSection.ts`: the tagline, the demo (its two videos with their posters, and its caption), and the four cards with their cases. The videos and the posters are files in `public/`: the MP4s come from the releases of the private `mars-video` repository, and each poster is the video's frame at 33.5 s, where the plan has landed on the board.
 
-Where a section's content sits on the sheet and beside the rail is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
 
 ## Components
 

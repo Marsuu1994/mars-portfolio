@@ -205,9 +205,7 @@ describe('fireworkGeometry', () => {
       random,
     );
     expect(spots.length).toBeGreaterThan(10);
-    const xs = spots.map(spot => spot.x);
-    expect(Math.min(...xs)).toBeLessThan(PHONE.viewportWidth / 3);
-    expect(Math.max(...xs)).toBeGreaterThan((PHONE.viewportWidth * 2) / 3);
+    const drawnXs: number[] = [];
     for (const spot of spots) {
       for (const point of drawnPoints(
         spot,
@@ -217,10 +215,17 @@ describe('fireworkGeometry', () => {
         const {x, y} = point;
         expect(inside(point, title)).toBe(false);
         expect(y).toBeGreaterThan(50);
-        expect(x).toBeGreaterThan(0);
-        expect(x).toBeLessThan(PHONE.viewportWidth);
+        drawnXs.push(x);
       }
     }
+    // Across the whole width: as near the right edge, where the rail once was, as the left
+    const edgeStrip = 32;
+    expect(Math.min(...drawnXs)).toBeGreaterThan(0);
+    expect(Math.min(...drawnXs)).toBeLessThan(edgeStrip);
+    expect(Math.max(...drawnXs)).toBeLessThan(PHONE.viewportWidth);
+    expect(Math.max(...drawnXs)).toBeGreaterThan(
+      PHONE.viewportWidth - edgeStrip,
+    );
   });
 
   it('FW-3 no more than 22 fireworks are on screen at once on desktop, and 12 on a phone', () => {
