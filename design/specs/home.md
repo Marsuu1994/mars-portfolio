@@ -4,8 +4,8 @@
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: a line down the right side, with one dot for each section.
-- Body - sections: five sections. Mars Workbench has content, and the other four are each only a title for now.
-  - About (#9)
+- Body - sections: five sections. About and Mars Workbench have content, and the other three are each only a title for now.
+  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
   - Work (#12)
@@ -56,15 +56,20 @@
 
 ## Body - sections
 
-- **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title.
-- **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall.
+- *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title. Replaced by SEC-7.
+- *(pending)* **SEC-7** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. About shows its content, with no title, which [about-section.md](./about-section.md) describes. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other three show only their title.
+- *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
+- *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
 - **SEC-6** Where a section's content sits in it:
   - desktop: across the sheet, with the same margin on its left and its right;
   - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
-- **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header.
+- *(removing)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header. Replaced by SEC-9.
+- *(pending)* **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
+  - `#about`: the top of the page;
+  - any other: the section's title just below the header.
 
 ## Theme
 
@@ -77,9 +82,12 @@
 ## Fireworks
 
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
-- **FW-2** Where they go off:
+- *(removing)* **FW-2** Replaced by FW-7. Where they go off:
   - desktop: only in the margins on either side of the sheet;
   - phone: anywhere, but never on a section title, the header or the rail: neither where a firework bursts nor along the trail it rises on.
+- *(pending)* **FW-7** Where they go off:
+  - desktop: only in the margins on either side of the sheet;
+  - phone: anywhere, but never on a section title, on About's name, punchline or role words, on the header or on the rail: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.
