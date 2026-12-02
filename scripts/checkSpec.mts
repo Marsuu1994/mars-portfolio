@@ -8,13 +8,15 @@
  * design/specs has IDs (design/specs/README.md › Items and IDs).
  *
  * `npm run check:spec -- --list home` prints home.md's items, each with where
- * it stands and the tests holding it. In CI, every spec's list goes into the
+ * it stands and the tests holding it; `--list common/display-box` does the
+ * same for a spec in design/specs/common. In CI, every spec's list goes into the
  * job summary.
  */
 import {appendFileSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {
   findDocsWithoutIds,
+  pickSpecDocNames,
   findSpecProblems,
   formatSpecList,
   formatSpecTable,
@@ -27,9 +29,9 @@ const TEST_ROOTS = ['src', 'e2e', 'scripts', 'test'];
 const TEST_FILE = /\.(test\.tsx?|spec\.ts)$/;
 const LIST_FLAG = '--list';
 
-const docs = readdirSync(SPECS_DIR)
-  .filter(name => name.endsWith('.md') && name !== 'README.md')
-  .map(name => ({name, markdown: readFileSync(join(SPECS_DIR, name), 'utf8')}));
+const docs = pickSpecDocNames(
+  readdirSync(SPECS_DIR, {recursive: true, encoding: 'utf8'}),
+).map(name => ({name, markdown: readFileSync(join(SPECS_DIR, name), 'utf8')}));
 
 const specs = docs.map(({name, markdown}) => ({
   path: join(SPECS_DIR, name),

@@ -8,6 +8,7 @@ import {
   formatSpecTable,
   listSpecItems,
   parseSpecItems,
+  pickSpecDocNames,
   parseTestTitles,
   type ListedItem,
 } from './specCoverage.mts';
@@ -393,5 +394,21 @@ describe('findDocsWithoutIds', () => {
     expect(findDocsWithoutIds([BOARD_DOC, NOTES_DOC])).toEqual([
       'design/specs/notes.md has no IDs: every spec is written in spec v2 (design/specs/README.md › Spec v2).',
     ]);
+  });
+});
+
+describe('pickSpecDocNames', () => {
+  it('picks the specs at the top and in common/, and no README in any folder', () => {
+    expect(
+      pickSpecDocNames([
+        'README.md',
+        'product-section.md',
+        'common',
+        'common/README.md',
+        'common/display-box.md',
+        'home.md',
+        'notes.txt',
+      ]),
+    ).toEqual(['common/display-box.md', 'home.md', 'product-section.md']);
   });
 });

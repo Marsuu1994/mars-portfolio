@@ -1,8 +1,25 @@
 # Spike: 共用的 display box 写进 spec，还是只在实现里共用
 
-**Status: awaiting owner review** · 2026-12-02 · 起因：PR #46 第 3 轮（`reviews/pr-046.md`），Work section 的 case 改成和 product section 一样的 box 之后，owner 问要不要把这个 box 拆出来写在 `design/specs/common/display-box.md`。
+**Status: decided** · 2026-12-02（owner 在 PR #46 第 3 轮回答，`reviews/pr-046.md`）· 起因：PR #46 第 3 轮（`reviews/pr-046.md`），Work section 的 case 改成和 product section 一样的 box 之后，owner 问要不要把这个 box 拆出来写在 `design/specs/common/display-box.md`。
 
 > 语言约定：叙述用中文；产品词和代码标识保留英文（section card、seal strip、spec item、`check:spec`）。**Display box** 指 product section 的 section card 和 Work section 的 case box 共用的那个框：seal strip、picture、text 三块。
+
+## Decision
+
+Owner 的回答：
+
+> A，名字就叫display box，划分没问题，然后还有一个就是view more的link指向，这个应该是在display-box里面有个assertion就是view more either trigger一个banner或者一个portfolio的link。
+
+> 然后harness的部分你这边也做了吧
+
+| # | 决定 |
+| --- | --- |
+| Q1 | **A**：共用的 box 写进 `design/specs/common/display-box.md` |
+| Q2 | 名字叫 **display box**，文件 `common/display-box.md`，ID 用 `BOX-n` |
+| Q3 | 划分照下面 Open questions 第 3 条；Coming soon banner 算 box 的一部分。新加一条 box 的 item：按 View more 只会做两件事中的一件，有自己的页面就打开它，还没有就弹 Coming soon banner |
+| Q4 | Harness 在 PR #46 里一起做（owner 要的），不单开 PR：`check:spec` 读 `design/specs/common/`（`pickSpecDocNames`），`design/specs/README.md` 写了 common spec 的规则，AGENTS.md 的目录说明加一句 |
+
+三份 spec 的大纲在 `design/mockup/mockup-work.html` 的大纲 tab，等 owner review；定档后由 `write-spec` 写。
 
 ## Trigger · 起因
 

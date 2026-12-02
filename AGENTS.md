@@ -33,7 +33,7 @@ reviews/                           # The owner's code reviews, one file per PR �
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
-├── specs/                         # One spec per page, or per section with content of its own; spec v2
+├── specs/                         # One spec per page, or per section with content of its own; common/ for a part several sections share; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
 ├── mockup/                        # Self-contained HTML mockups of designs not yet built
 └── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
