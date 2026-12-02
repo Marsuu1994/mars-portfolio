@@ -81,12 +81,12 @@
 
 ## Contact
 
-- *(pending)* **CT-1** Contact shows, from top to bottom: its title **Contact**, the line **Write me a letter.**, and three contact lines.
-- *(pending)* **CT-2** The three contact lines, in this order: **Email**, **LinkedIn**, **GitHub**. Each shows its name with its address below it.
+- **CT-1** Contact shows, from top to bottom: its title **Contact**, the line **Write me a letter.**, and three contact lines.
+- **CT-2** The three contact lines, in this order: **Email**, **LinkedIn**, **GitHub**. Each shows its name with its address below it.
   - desktop: the three sit side by side in one row;
   - phone: one line under the other.
-- *(pending)* **CT-3** Contact is at least 60% of the window tall, with its content halfway down it. When its content is taller, Contact is as tall as its content.
-- *(pending)* **CT-4** The three addresses, shown and opened: **cljmars@gmail.com**, **linkedin.com/in/liangjun-chu** and **github.com/marsuu1994**.
+- **CT-3** Contact is at least 60% of the window tall, with its content halfway down it. When its content is taller, Contact is as tall as its content.
+- **CT-4** The three addresses, shown and opened: **cljmars@gmail.com**, **linkedin.com/in/liangjun-chu** and **github.com/marsuu1994**.
 
 ## Theme
 
@@ -136,7 +136,7 @@
   - Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
   - Reduced motion: at once.
-- *(pending)* **MO-10** A contact address's underline (A10) shows and goes at once, with no fade.
+- **MO-10** A contact address's underline (A10) shows and goes at once, with no fade.
 
 ## Actions
 
@@ -149,17 +149,17 @@
 | A5 | See a dot's name | point at a dot on the rail, on desktop | its name shows (RL-5) |
 | A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it turns and grows a little (MO-4) |
 | A7 | Read on | scroll the page | the fill (RL-2) and the current section (R1) follow |
-| *(pending)* A8 | Write to Mars | click the Email address in Contact | the mail app opens a new email to that address |
-| *(pending)* A9 | Visit Mars's profile | click the LinkedIn or GitHub address in Contact | that profile opens in a new tab, and the page stays open in its own tab |
-| *(pending)* A10 | See that an address can be clicked | point at a contact address, on desktop | the address is underlined (MO-10); on a phone nothing changes |
+| A8 | Write to Mars | click the Email address in Contact | the mail app opens a new email to that address |
+| A9 | Visit Mars's profile | click the LinkedIn or GitHub address in Contact | that profile opens in a new tab, and the page stays open in its own tab |
+| A10 | See that an address can be clicked | point at a contact address, on desktop | the address is underlined (MO-10); on a phone nothing changes |
 
 ## Rules
 
 - **R1** A section becomes the current one when it reaches the upper half of the window. At the bottom of the page, the last section is current.
 - **R2** The page only scrolls up and down, never sideways.
 - **R3** The page stops wherever you stop scrolling. It never pulls you to the start of a section.
-- *(pending)* **R4** In Contact only the addresses can be clicked; a contact line's name can't.
-- *(pending)* **R5** A contact address is text you can select and copy.
+- **R4** In Contact only the addresses can be clicked; a contact line's name can't.
+- **R5** A contact address is text you can select and copy.
 
 ## Journeys
 

@@ -52,6 +52,24 @@ const expectTheme = async (page: Page, theme: Theme) => {
   await expect(sealCharacter(page, SEAL_GLYPH[otherTheme(theme)])).toBeHidden();
 };
 
+/** Two of Contact's addresses, as the spec writes them (CT-4) */
+const EMAIL_ADDRESS = 'cljmars@gmail.com';
+const GITHUB_ADDRESS = 'github.com/marsuu1994';
+const GITHUB_URL = 'https://github.com/marsuu1994';
+
+/** Wait until the page is scrolled to its bottom. */
+const expectAtBottom = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollHeight -
+          window.innerHeight -
+          window.scrollY,
+      ),
+    )
+    .toBeLessThan(2);
+
 const expectSectionAtTop = (page: Page, index: number) =>
   expect
     .poll(async () => Math.abs(await sectionTop(page, SECTIONS[index])))
@@ -63,7 +81,7 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back to the top, reload', async ({
+test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, reach Mars, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -109,10 +127,46 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, back t
     await expectTheme(page, Theme.Ink);
   });
 
-  await test.step('A7 scroll to the bottom: Contact is current, and the fill is full', async () => {
-    await scrollTo(page, 100_000);
+  await test.step('A1 click Contact in the header: the page is at the bottom, Contact is current, and the fill is full', async () => {
+    await headerLinks(page).getByText('Contact', {exact: true}).click();
+    await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
     await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
+  });
+
+  const github = page.getByRole('link', {name: GITHUB_ADDRESS, exact: true});
+  if (!isPhone(page)) {
+    await test.step('A10 point at the GitHub address: it is underlined', async () => {
+      await github.hover();
+      await expect(github).toHaveCSS('text-decoration-line', 'underline');
+    });
+  }
+
+  await test.step('A9 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
+    // GitHub itself is stood in for, so the journey never leaves the test
+    await page.context().route(GITHUB_URL, route =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: '<title>GitHub</title>',
+      }),
+    );
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    const [newTab] = await Promise.all([
+      page.context().waitForEvent('page'),
+      github.click(),
+    ]);
+    await newTab.waitForLoadState();
+    expect(newTab.url()).toBe(GITHUB_URL);
+    await newTab.close();
+    expect(page.url()).toContain(V1_PATH);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+  });
+
+  await test.step('A8 the Email address writes a new email to Mars', async () => {
+    // The mail app is outside the browser: the link is what reaches it
+    await expect(
+      page.getByRole('link', {name: EMAIL_ADDRESS, exact: true}),
+    ).toHaveAttribute('href', `mailto:${EMAIL_ADDRESS}`);
   });
 
   await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
@@ -147,14 +201,20 @@ test('ST-1 TH-1 before any script runs, the page and the seal already show the s
   }
 });
 
-test('SEC-4 opening a section address lands on that section, with its title below the header', async ({
+test('SEC-4 opening a section address lands on that section, with its title below the header; Contact at the bottom of the page, its title in the lower half of the window', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
     await openPage(page, ADDRESSES[index]);
-    await expectSectionAtTop(page, index);
+    if (index === LAST_INDEX) {
+      await expectAtBottom(page);
+      const {y: titleTop} = (await sectionTitle(page, section).boundingBox())!;
+      expect(titleTop).toBeGreaterThan(page.viewportSize()!.height / 2);
+    } else {
+      await expectSectionAtTop(page, index);
+    }
     const {y: headerTop, height: headerHeight} = (await page
       .getByRole('banner')
       .boundingBox())!;
