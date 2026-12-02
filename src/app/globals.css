@@ -159,7 +159,7 @@
 @theme {
   /* At 900px and up the sections sit on the sheet; below, the page is one paper. */
   --breakpoint-sheet: 56.25rem;
-  /* Below 560px the header and the rail go compact. Used only as `max-phone:`. */
+  /* Below 560px the header and the rail go compact. Used as `max-phone:`, and as `phone:` where only wider screens add something. */
   --breakpoint-phone: 35rem;
 
   /* The seal's stamp when it is pressed */

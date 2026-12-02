@@ -47,8 +47,9 @@ export const AboutSection = ({
       {...FIREWORKS_AVOID_PROPS}
       className={classNames(
         'm-0 font-serif tracking-[-0.01em] text-balance text-ink',
-        // Sized by the width it has: one line on desktop, two on a phone (spec PUN-2)
-        'text-[clamp(20px,4cqi,56px)] leading-[1.2]',
+        // Sized by the width it has: one line on desktop, two on a phone (spec PUN-2).
+        // One optical size at every size, so its width keeps in step with its size
+        "text-[clamp(19px,4cqi,56px)] leading-[1.2] [font-variation-settings:'opsz'_30]",
         'max-sheet:text-[clamp(18px,7.25cqi,36px)] max-sheet:leading-[1.25]',
       )}
     >

@@ -48,7 +48,8 @@ export const RoleWords = ({words}: RoleWordsProps) => {
         <li
           key={word.text}
           className={classNames(
-            'whitespace-nowrap',
+            // Each word's own leading sets its line's height, as the mockup draws it
+            'leading-none whitespace-nowrap',
             // A thin upright line before every word but the first; a phone has none
             "phone:not-first:before:mx-[0.5em] phone:not-first:before:font-sans phone:not-first:before:text-[1rem] phone:not-first:before:font-light phone:not-first:before:text-ink-faint phone:not-first:before:content-['｜']",
           )}

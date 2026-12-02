@@ -95,22 +95,6 @@ test('J1 J2 opening the page: About shows its name, punchline and role words, th
       expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(8);
     }
     await expect(sectionTitle(page, WORKBENCH)).toBeInViewport({ratio: 1});
-    // The punchline, software engineer and code artist are drawn in the faces the build serves (PUN-1, ROLE-1)
-    const facesLoaded = await page.evaluate(() =>
-      [
-        document.querySelector('#about p')!,
-        ...Array.from(document.querySelectorAll('#about li > span')),
-      ].map(element => {
-        const {fontFamily, fontStyle, fontWeight, fontSize} =
-          getComputedStyle(element);
-        const face = fontFamily.split(',')[0];
-        return document.fonts.check(
-          `${fontStyle} ${fontWeight} ${fontSize} ${face}`,
-          element.textContent ?? '',
-        );
-      }),
-    );
-    expect(facesLoaded).toEqual(Array(1 + ROLE_WORDS.length).fill(true));
   });
 
   await test.step('the rainbow flows through raver', async () => {
@@ -137,10 +121,46 @@ test('PUN-2 the punchline takes one line on desktop and two on a phone, at any w
   page,
 }) => {
   const {height} = page.viewportSize()!;
-  const widths = isPhone(page) ? [360, 390, 430] : [1024, 1280, 1440, 1920];
+  // The phone's layout runs up to 899 wide, the desktop's from 900
+  const widths = isPhone(page)
+    ? [360, 390, 430, 600, 899]
+    : [900, 960, 1024, 1280, 1440, 1920];
   await openPage(page);
   for (const width of widths) {
     await page.setViewportSize({width, height});
     await expect.poll(() => lineCount(page)).toBe(isPhone(page) ? 2 : 1);
   }
+});
+
+test('PUN-1 ROLE-1 the punchline is drawn in a serif, software engineer in square pixel letters and code artist in an elegant serif italic, in the faces the build serves', async ({
+  page,
+}) => {
+  await openPage(page);
+  /** The face an element is drawn in, and whether the page has it loaded */
+  const faceOf = (element: Element) => {
+    const {fontFamily, fontStyle, fontWeight, fontSize} =
+      getComputedStyle(element);
+    const face = fontFamily.split(',')[0].replaceAll('"', '').trim();
+    return {
+      face,
+      loaded: document.fonts.check(
+        `${fontStyle} ${fontWeight} ${fontSize} "${face}"`,
+        element.textContent ?? '',
+      ),
+    };
+  };
+  expect(await punchline(page).evaluate(faceOf)).toEqual({
+    face: 'Source Serif 4',
+    loaded: true,
+  });
+  const words = roleItems(page);
+  // next/font names a local font after the variable that loads it
+  expect(await words.nth(0).getByText(ROLE_WORDS[0]).evaluate(faceOf)).toEqual({
+    face: 'monocraftFont',
+    loaded: true,
+  });
+  expect(await words.nth(3).getByText(ROLE_WORDS[3]).evaluate(faceOf)).toEqual({
+    face: 'Cormorant Garamond',
+    loaded: true,
+  });
 });
