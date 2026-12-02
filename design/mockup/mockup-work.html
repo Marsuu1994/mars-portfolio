@@ -32,7 +32,7 @@
   }
 })();
 </script>
-<!-- Work section · round 4 · awaiting the owner's review. Issue #12, PR #46 (reviews/pr-046.md).
+<!-- Work section · final version · decided 2026-12-02 (the owner, after round 4). Issue #12, PR #46 (reviews/pr-046.md).
      The Work section of the home page: its title, its tagline and three cases, each a box like the product
      section's card (seal strip, picture, text) growing small, medium, large, with a thin red dashed arrow
      from each level to the next. The picture is the case's complexity figure (Before → After). Started from the v1 mockup's Work; the case pages are #14.
@@ -125,6 +125,11 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <p>每一轮最新的在上面。设计 tab 只画定下来的；考虑过、没选的只记在这里。底部标签栏的「纸 / 墨」切主题，「桌面 / 手机」切宽度。</p>
+    <h2>定档 · 2026-12-02</h2>
+    <div class="round"><h3><span>定档</span>Mars 批准</h3><dl>
+      <dt>定档</dt><dd>PR #46 合并后 Mars 说可以定档：整个设计照画的定了，大纲 tab 的三份 spec 计划也照着写。Tagline、每个 box 的标题和描述还是占位，由 Mars 写。</dd>
+    </dl></div>
+
     <h2>第 4 轮 · Mars 的回答 · 2026-12-02</h2>
     <div class="round"><h3><span>R4</span>共用的 display box 写进 spec</h3><dl>
       <dt>定了</dt><dd>Spike 选 A：共用的 box 写进 <code>design/specs/common/display-box.md</code>，名字叫 <b>display box</b>，box 和 section 的划分照 spike。Coming soon banner 算 box 的一部分。</dd>
@@ -234,7 +239,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Work section · 第 3 轮 · 等 Mars review</h2>
+    <h2>Work section · 2026-12-02 定档</h2>
 
     <h3>这一版是什么</h3>
     <ul>
@@ -279,7 +284,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 4 轮 · 三份 spec</h2>
+    <h2>Spec 大纲 · 2026-12-02 定档 · 三份 spec</h2>
     <p>第 4 轮 Mars 定了 spike 的 A（<code>design/spike/display-box-spec.md</code>）：共用的 box 写进 <code>design/specs/common/display-box.md</code>。所以定档后 <code>write-spec</code> 改三份：新写 display-box 和 work-section，改 product-section。下面每条一行，括号里是打算用的 ID；颜色、字号、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>一 · common/display-box.md（新）</h3>
