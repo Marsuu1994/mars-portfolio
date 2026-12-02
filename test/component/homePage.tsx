@@ -217,13 +217,37 @@ export interface Box {
   height: number;
 }
 
-const fireworksCanvas = () => document.querySelector('canvas')!;
+/** The canvases the fireworks draw on */
+export const fireworksCanvases = () =>
+  Array.from(document.querySelectorAll('canvas'));
 
-/** How many of the fireworks canvas's pixels in `box` have anything drawn on them */
+/** The canvases' pixel ratio: canvas pixels per CSS pixel */
+export const fireworksRatio = () =>
+  fireworksCanvases()[0].height / window.innerHeight;
+
+/**
+ * What the fireworks have drawn across the window, at the canvases' pixel
+ * ratio: every canvas copied to where it sits.
+ */
+const fireworksLayer = () => {
+  const ratio = fireworksRatio();
+  const layer = document.createElement('canvas');
+  layer.width = Math.round(window.innerWidth * ratio);
+  layer.height = Math.round(window.innerHeight * ratio);
+  const context = layer.getContext('2d')!;
+  for (const canvas of fireworksCanvases()) {
+    if (canvas.width === 0) continue;
+    const {left} = canvas.getBoundingClientRect();
+    context.drawImage(canvas, Math.round(left * ratio), 0);
+  }
+  return {layer, context};
+};
+
+/** How many of the window's pixels in `box` the fireworks have drawn on */
 export const drawnPixels = (box?: Box) => {
-  const canvas = fireworksCanvas();
-  const {width: canvasWidth, height: canvasHeight} = canvas;
-  const ratio = canvasWidth / window.innerWidth;
+  const {layer, context} = fireworksLayer();
+  const {width: layerWidth, height: layerHeight} = layer;
+  const ratio = fireworksRatio();
   const {left, top, width, height} = box ?? {
     left: 0,
     top: 0,
@@ -232,24 +256,23 @@ export const drawnPixels = (box?: Box) => {
   };
   const x = Math.max(0, Math.floor(left * ratio));
   const y = Math.max(0, Math.floor(top * ratio));
-  const columns = Math.min(canvasWidth - x, Math.ceil(width * ratio));
-  const rows = Math.min(canvasHeight - y, Math.ceil(height * ratio));
+  const columns = Math.min(layerWidth - x, Math.ceil(width * ratio));
+  const rows = Math.min(layerHeight - y, Math.ceil(height * ratio));
   if (columns <= 0 || rows <= 0) return 0;
-  const {data} = canvas.getContext('2d')!.getImageData(x, y, columns, rows);
+  const {data} = context.getImageData(x, y, columns, rows);
   let count = 0;
   for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count++;
   return count;
 };
 
-/** The fireworks canvas's pixels now */
-export const fireworksPixels = () => {
-  const canvas = fireworksCanvas();
-  const {width, height} = canvas;
-  return canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
+/** What the fireworks have drawn across the window now, a row of pixels after another */
+export const fireworksImage = () => {
+  const {layer, context} = fireworksLayer();
+  return context.getImageData(0, 0, layer.width, layer.height);
 };
 
-/** The canvas's pixel ratio: canvas pixels per CSS pixel */
-export const fireworksRatio = () => fireworksCanvas().width / window.innerWidth;
+/** The fireworks' pixels across the window now */
+export const fireworksPixels = () => fireworksImage().data;
 
 /** The average lightness (0 to 1) of what the fireworks have drawn */
 export const fireworksLightness = () => {

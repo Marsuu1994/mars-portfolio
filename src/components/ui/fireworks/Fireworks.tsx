@@ -1,29 +1,34 @@
 'use client';
 
 import {useEffect, useRef} from 'react';
+import {CANVAS_COUNT} from './constants';
 import {startFireworks} from './fireworksEngine';
 
 /**
  * Pencil fireworks in the background, behind the content: they never take a
  * click. On desktop they stay in the margins of the element marked with
- * `FIREWORKS_SHEET_PROPS`; on a phone they stay off every element marked with
- * `FIREWORKS_AVOID_PROPS`.
+ * `FIREWORKS_SHEET_PROPS`, drawn on a canvas per margin; on a phone they stay
+ * off every element marked with `FIREWORKS_AVOID_PROPS`, drawn on one canvas
+ * across the window. The engine sizes and places each canvas.
  */
 export const Fireworks = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
-    return startFireworks(canvas, context);
+    const layer = layerRef.current;
+    if (!layer) return;
+    return startFireworks(Array.from(layer.querySelectorAll('canvas')));
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={layerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 size-full"
-    />
+      className="pointer-events-none fixed inset-0 z-0"
+    >
+      {Array.from({length: CANVAS_COUNT}, (_, index) => (
+        <canvas key={index} className="absolute top-0 left-0 h-full w-0" />
+      ))}
+    </div>
   );
 };
