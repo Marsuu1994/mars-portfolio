@@ -4,17 +4,18 @@
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: a line down the right side, with one dot for each section.
-- Body - sections: five sections. About and Mars Workbench have content, and the other three are each only a title for now.
+- Body - sections: five sections. About, Mars Workbench and Contact have content, and the other two are each only a title for now.
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
   - Work (#12)
-  - Contact (#13)
+  - Contact (#13): the last section, with a short line under its title and three ways to reach Mars.
 - Fireworks: small pencil fireworks that go off in the background.
 - Themes: `paper` (light) and `ink` (dark).
 - Seal: the red stamp in the header that switches the theme.
 - Sheet: on desktop, the lighter paper in the middle that the sections sit on, with darker paper on either side.
 - Current section: the section you're reading (R1).
+- Contact line: one way to reach Mars, a name (**Email**, **LinkedIn** or **GitHub**) and an address you can click.
 - Address: the page is at `/v1` for now. It moves to `/` once every section is done (#7).
 
 ## States
@@ -56,23 +57,36 @@
 
 ## Body - sections
 
-- *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes. The other four show only their title. Replaced by SEC-7.
+- *(removing)* **SEC-5** Five sections, in this order: **About**, **Mars Workbench**, **Projects**, **Work**, **Contact**. Mars Workbench shows its title and its content, which [product-section.md](./product-section.md) describes, and Contact its title and its content (CT-1). The other three show only their title. Replaced by SEC-7.
 - *(pending)* **SEC-7** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects**, **Work** and **Contact**: WIP (work in progress), not built yet, so each shows only its title for now.
-- *(removing)* **SEC-2** Each section is as tall as its content. With no content yet, each is one window tall. Replaced by SEC-8.
-- *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives. A section with no content yet is one window tall.
+  - **Projects** and **Work**: WIP (work in progress), not built yet, so each shows only its title for now;
+  - **Contact**: its title and its content (CT-1).
+- *(removing)* **SEC-2** Each section is as tall as its content, except Contact, whose height CT-3 gives. With no content yet, each is one window tall. Replaced by SEC-8.
+- *(pending)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height CT-3 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
 - **SEC-6** Where a section's content sits in it:
   - desktop: across the sheet, with the same margin on its left and its right;
   - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
-- *(removing)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section, with its title below the header. Replaced by SEC-9.
+- *(removing)* **SEC-4** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Replaced by SEC-9. Opening one lands on that section:
+  - `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
+  - any other: the section's title below the header.
 - *(pending)* **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
   - `#about`: the top of the page;
+  - `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
   - any other: the section's title just below the header.
+
+## Contact
+
+- *(pending)* **CT-1** Contact shows, from top to bottom: its title **Contact**, the line **Write me a letter.**, and three contact lines.
+- *(pending)* **CT-2** The three contact lines, in this order: **Email**, **LinkedIn**, **GitHub**. Each shows its name with its address below it.
+  - desktop: the three sit side by side in one row;
+  - phone: one line under the other.
+- *(pending)* **CT-3** Contact is at least 60% of the window tall, with its content halfway down it. When its content is taller, Contact is as tall as its content.
+- *(pending)* **CT-4** The three addresses, shown and opened: **cljmars@gmail.com**, **linkedin.com/in/liangjun-chu** and **github.com/marsuu1994**.
 
 ## Theme
 
@@ -122,6 +136,7 @@
   - Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
   - Reduced motion: at once.
+- *(pending)* **MO-10** A contact address's underline (A10) shows and goes at once, with no fade.
 
 ## Actions
 
@@ -134,12 +149,17 @@
 | A5 | See a dot's name | point at a dot on the rail, on desktop | its name shows (RL-5) |
 | A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it turns and grows a little (MO-4) |
 | A7 | Read on | scroll the page | the fill (RL-2) and the current section (R1) follow |
+| *(pending)* A8 | Write to Mars | click the Email address in Contact | the mail app opens a new email to that address |
+| *(pending)* A9 | Visit Mars's profile | click the LinkedIn or GitHub address in Contact | that profile opens in a new tab, and the page stays open in its own tab |
+| *(pending)* A10 | See that an address can be clicked | point at a contact address, on desktop | the address is underlined (MO-10); on a phone nothing changes |
 
 ## Rules
 
 - **R1** A section becomes the current one when it reaches the upper half of the window. At the bottom of the page, the last section is current.
 - **R2** The page only scrolls up and down, never sideways.
 - **R3** The page stops wherever you stop scrolling. It never pulls you to the start of a section.
+- *(pending)* **R4** In Contact only the addresses can be clicked; a contact line's name can't.
+- *(pending)* **R5** A contact address is text you can select and copy.
 
 ## Journeys
 
@@ -150,9 +170,13 @@
   - point at the fourth dot (A5): it shows **04 Work**
   - click the fourth dot (A3): Work is at the top and current
   - click the seal (A4): the page is in `ink`, and the seal shows 纸
-  - scroll to the bottom (A7): Contact is current, and the fill is full
+  - click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
+  - point at the GitHub address (A10): it's underlined
+  - click the GitHub address (A9): GitHub opens in a new tab, and the page stays where it was
+  - click the Email address (A8): a new email to Mars opens in the mail app
   - click the brand (A2): About is at the top, and the fill is empty
   - reload: the page is in `paper` again (ST-4)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
   - open the page: the brand is only its red dot
   - point at the fourth dot: no name shows on a phone (RL-5), so this step is left out
+  - point at the GitHub address: nothing changes on a phone (A10), so this step is left out
