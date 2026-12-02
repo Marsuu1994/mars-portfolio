@@ -30,6 +30,16 @@
   /* two tints, for touches in later figures */
   --indigo: #3d5a6c;
   --umber: #8a5a3c;
+  /* the role words' two touches in About: a gold, and a rainbow from pink to violet */
+  --gold-dark: #6b4e0e;
+  --gold: #7a5a12;
+  --gold-light: #8f6d16;
+  --rainbow-pink: #d6336c;
+  --rainbow-orange: #c94f0a;
+  --rainbow-yellow: #a87400;
+  --rainbow-green: #23803d;
+  --rainbow-blue: #1c7ed6;
+  --rainbow-violet: #7048e8;
   color-scheme: light;
 }
 
@@ -52,6 +62,15 @@
     --on-accent: #160f0e;
     --indigo: #9dbccd;
     --umber: #d1a283;
+    --gold-dark: #c49a3c;
+    --gold: #d9b456;
+    --gold-light: #f1d993;
+    --rainbow-pink: #ff6b9a;
+    --rainbow-orange: #ff9a4d;
+    --rainbow-yellow: #ffd43b;
+    --rainbow-green: #69db7c;
+    --rainbow-blue: #4dabf7;
+    --rainbow-violet: #b197fc;
     color-scheme: dark;
   }
 }
@@ -74,6 +93,15 @@
   --on-accent: #160f0e;
   --indigo: #9dbccd;
   --umber: #d1a283;
+  --gold-dark: #c49a3c;
+  --gold: #d9b456;
+  --gold-light: #f1d993;
+  --rainbow-pink: #ff6b9a;
+  --rainbow-orange: #ff9a4d;
+  --rainbow-yellow: #ffd43b;
+  --rainbow-green: #69db7c;
+  --rainbow-blue: #4dabf7;
+  --rainbow-violet: #b197fc;
   color-scheme: dark;
 }
 
@@ -115,6 +143,10 @@
     var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  /* Two faces for About's role words alone: pixel letters and an elegant italic */
+  --font-pixel:
+    var(--font-monocraft), var(--font-geist-mono), ui-monospace, monospace;
+  --font-elegant: var(--font-cormorant), Garamond, Georgia, serif;
   /* The sheet's hairline edge and soft shadow on the desk */
   --shadow-sheet: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow);
   /* The current rail dot's red ring, a gap of desk inside it */
@@ -127,7 +159,7 @@
 @theme {
   /* At 900px and up the sections sit on the sheet; below, the page is one paper. */
   --breakpoint-sheet: 56.25rem;
-  /* Below 560px the header and the rail go compact. Used only as `max-phone:`. */
+  /* Below 560px the header and the rail go compact. Used as `max-phone:`, and as `phone:` where only wider screens add something. */
   --breakpoint-phone: 35rem;
 
   /* The seal's stamp when it is pressed */
@@ -135,6 +167,8 @@
   /* A tooltip fades in and out, sliding 4px from the side it opens on */
   --animate-tooltip-in: tooltip-in 0.2s ease;
   --animate-tooltip-out: tooltip-out 0.2s ease forwards;
+  /* The rainbow flows through About's raver, one whole rainbow every 2.6s, forever */
+  --animate-rainbow-flow: rainbow-flow 2.6s linear infinite;
   /* A toast fades in and out where it sits */
   --animate-toast-in: toast-in 0.2s ease;
   --animate-toast-out: toast-out 0.2s ease forwards;
@@ -169,6 +203,14 @@
         var(--tooltip-shift-x, 0),
         var(--tooltip-shift-y, 0)
       );
+    }
+  }
+  @keyframes rainbow-flow {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: var(--rainbow-width) 0;
     }
   }
   @keyframes toast-in {
@@ -227,6 +269,43 @@
   @variant max-phone {
     top: calc(66px + env(safe-area-inset-top, 0px));
   }
+}
+
+/*
+ * Text drawn in a gradient: the gradient shows only through the letters.
+ * `text-gold` shades from dark gold to light and back; `text-rainbow` repeats
+ * the rainbow from pink to violet, one rainbow about the width of a short word.
+ */
+@utility text-gold {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold-dark) 0%,
+    var(--gold) 30%,
+    var(--gold-light) 52%,
+    var(--gold) 74%,
+    var(--gold-dark) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@utility text-rainbow {
+  --rainbow-width: 3em;
+  background-image: linear-gradient(
+    90deg,
+    var(--rainbow-pink),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet),
+    var(--rainbow-pink)
+  );
+  background-size: var(--rainbow-width) 100%;
+  background-repeat: repeat-x;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* The fine grain of both papers */

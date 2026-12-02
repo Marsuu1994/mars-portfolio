@@ -20,8 +20,16 @@ import {
   seal,
   sectionTitle,
 } from '../../../../test/component/homePage';
+import {
+  aboutName,
+  punchline,
+  roleList,
+} from '../../../../test/component/aboutSection';
 
 const [ABOUT, , , , CONTACT] = SECTIONS;
+
+/** About's name, punchline and role words */
+const aboutParts = () => [aboutName(), punchline(), roleList()];
 
 /** The rail's box, with a little room either side */
 const railArea = () => {
@@ -40,18 +48,13 @@ describe('Fireworks', () => {
     it('FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const centres = [
-        brand(),
-        headerLinks().nth(1),
-        seal(),
-        railDot(CONTACT),
-        sectionTitle(ABOUT),
-      ].map(target => {
-        const {left, top, width, height} = target
-          .element()
-          .getBoundingClientRect();
-        return {x: left + width / 2, y: top + height / 2};
-      });
+      const centres = [brand(), headerLinks().nth(1), seal(), railDot(CONTACT)]
+        .map(target => target.element())
+        .concat(aboutParts())
+        .map(target => {
+          const {left, top, width, height} = target.getBoundingClientRect();
+          return {x: left + width / 2, y: top + height / 2};
+        });
       // A click on each lands on the page, never on the fireworks
       for (const {x, y} of centres) {
         expect(document.elementFromPoint(x, y)?.tagName).not.toBe('CANVAS');
@@ -66,7 +69,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it('FW-2 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but a section title, the header or the rail', async () => {
+    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but About's name, punchline and role words, a section title, the header or the rail", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -75,7 +78,9 @@ describe('Fireworks', () => {
         expect(drawnPixels(boxOf(header()))).toBe(0);
         if (isPhone()) {
           expect(drawnPixels(railArea())).toBe(0);
-          expect(drawnPixels(boxOf(sectionTitle(ABOUT).element()))).toBe(0);
+          for (const part of aboutParts()) {
+            expect(drawnPixels(boxOf(part))).toBe(0);
+          }
         } else {
           const sheet = sheetColumn();
           expect(drawnPixels(sheet)).toBe(0);
@@ -85,7 +90,7 @@ describe('Fireworks', () => {
       if (!isPhone()) expect(inMargins).toBeGreaterThan(0);
     });
 
-    it('MO-2 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
+    it('MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(fireworksPixels());
@@ -98,7 +103,7 @@ describe('Fireworks', () => {
   });
 
   describe('under reduced motion', () => {
-    it('MO-2 FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
+    it('MO-9 FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -136,7 +141,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it('FW-2 still fireworks keep to the margins on desktop, and off the titles, the header and the rail on a phone', async () => {
+    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off About's name, punchline and role words, the titles, the header and the rail", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -144,7 +149,13 @@ describe('Fireworks', () => {
       for (const section of SECTIONS) {
         await scrollSectionTo(section, 0.2);
         if (isPhone()) {
-          expect(drawnPixels(boxOf(sectionTitle(section).element()))).toBe(0);
+          const words =
+            section === ABOUT
+              ? aboutParts()
+              : [sectionTitle(section).element()];
+          for (const part of words) {
+            expect(drawnPixels(boxOf(part))).toBe(0);
+          }
           expect(drawnPixels(railArea())).toBe(0);
         } else {
           expect(drawnPixels(sheetColumn())).toBe(0);

@@ -9,14 +9,25 @@ import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
 import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
-import {PAGE_HEADING} from './constants';
+import {AboutSection} from '@/components/site/about-section/AboutSection';
+import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 
 /** The page lives at /v1 until every section is built (#7). */
 export const metadata: Metadata = {robots: {index: false, follow: false}};
 
-/** Mars Workbench and Contact have their content; the other sections are only a title for now. */
+/** About, Mars Workbench and Contact have their content; the other sections are only a title for now. */
 const renderSection = (section: Section) => {
   switch (section.id) {
+    case SectionId.About:
+      return (
+        <AboutSection
+          key={section.id}
+          section={section}
+          name={ABOUT_NAME}
+          punchline={ABOUT_PUNCHLINE}
+          roleWords={ROLE_WORDS}
+        />
+      );
     case SectionId.Workbench:
       return (
         <ProductSection
@@ -35,7 +46,6 @@ const renderSection = (section: Section) => {
           lines={CONTACT_LINES}
         />
       );
-    case SectionId.About:
     case SectionId.Projects:
     case SectionId.Work:
       return <SectionPlaceholder key={section.id} section={section} />;
@@ -60,7 +70,6 @@ export default function V1Page() {
             'paper-grain bg-sheet sheet:shadow-sheet max-sheet:bg-transparent max-sheet:bg-none',
           )}
         >
-          <h1 className="sr-only">{PAGE_HEADING}</h1>
           {SECTIONS.map(renderSection)}
         </main>
       </PageChrome>
