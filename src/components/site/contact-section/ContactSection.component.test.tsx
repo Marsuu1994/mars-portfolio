@@ -1,4 +1,4 @@
-// Spec: design/specs/home.md
+// Spec: design/specs/contact-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
@@ -13,7 +13,7 @@ import {
 
 const [, , , , CONTACT] = SECTIONS;
 
-/** The section's line and its three contact lines, as the spec writes them (CT-1, CT-2, CT-4) */
+/** The section's tagline and its three contact lines, as the spec writes them (Context, CT-2, CT-4) */
 const TAGLINE = 'Write me a letter.';
 const LINES = [
   {
@@ -104,7 +104,7 @@ describe('contact section', () => {
       .toBeGreaterThan(1600);
   });
 
-  it('CT-4 A8 A9 the Email address writes to Mars in the mail app, and LinkedIn and GitHub open in a new tab with the page staying in its own', () => {
+  it('CT-4 A1 A2 the Email address writes to Mars in the mail app, and LinkedIn and GitHub open in a new tab with the page staying in its own', () => {
     for (const {address, href} of LINES) {
       const link = addressLink(address).element() as HTMLAnchorElement;
       expect(link.textContent).toBe(address);
@@ -120,7 +120,7 @@ describe('contact section', () => {
     }
   });
 
-  it('A10 MO-10 pointing at an address underlines it at once on desktop, and changes nothing on a phone', async () => {
+  it('A3 MO-1 pointing at an address underlines it at once on desktop, and changes nothing on a phone', async () => {
     const link = addressLink(LINES[2].address);
     const underlined = () =>
       getComputedStyle(link.element()).textDecorationLine.includes('underline');
@@ -140,7 +140,7 @@ describe('contact section', () => {
     expect(underlined()).toBe(false);
   });
 
-  it('R4 R5 in Contact only the three addresses can be clicked, and an address is text you can select and copy', () => {
+  it('R1 R2 in Contact only the three addresses can be clicked, and an address is text you can select and copy', () => {
     const links = Array.from(contact().querySelectorAll('a'));
     expect(links.map(link => link.textContent)).toEqual(
       LINES.map(({address}) => address),

@@ -15,8 +15,8 @@ Each line is a component, then the part of the section it draws. Indentation say
 ```text
 ProductSection                     the section: title, tagline, demo, cards
 ├── SectionShell                   ../sections: the address, margins and hairline every section shares
-│   ├── SectionTitle               ../sections: the title, Mars Workbench
-│   ├── the tagline                a line of ProductSection's own
+│   ├── SectionHeading             ../sections: the title, Mars Workbench, with the tagline below it
+│   │   └── SectionTitle           ../sections: the title
 │   ├── DemoPlaceholder            the dashed frame that keeps the demo's place (#21)
 │   └── SectionCards               client: the four cards, and the one Coming soon banner they share
 │       ├── SectionCard × 4        client: one card, a carousel of its cases

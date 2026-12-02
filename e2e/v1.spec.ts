@@ -18,6 +18,7 @@ import {
   railDot,
   seal,
   dotsFilled,
+  expectAtBottom,
   sealCharacter,
   sectionTitle,
   sectionTop,
@@ -52,24 +53,6 @@ const expectTheme = async (page: Page, theme: Theme) => {
   await expect(sealCharacter(page, SEAL_GLYPH[otherTheme(theme)])).toBeHidden();
 };
 
-/** Two of Contact's addresses, as the spec writes them (CT-4) */
-const EMAIL_ADDRESS = 'cljmars@gmail.com';
-const GITHUB_ADDRESS = 'github.com/marsuu1994';
-const GITHUB_URL = 'https://github.com/marsuu1994';
-
-/** Wait until the page is scrolled to its bottom. */
-const expectAtBottom = (page: Page) =>
-  expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          document.documentElement.scrollHeight -
-          window.innerHeight -
-          window.scrollY,
-      ),
-    )
-    .toBeLessThan(2);
-
 const expectSectionAtTop = (page: Page, index: number) =>
   expect
     .poll(async () => Math.abs(await sectionTop(page, SECTIONS[index])))
@@ -81,7 +64,7 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, reach Mars, back to the top, reload', async ({
+test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -132,54 +115,6 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, reach 
     await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
     await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
-  });
-
-  const github = page.getByRole('link', {name: GITHUB_ADDRESS, exact: true});
-  if (!isPhone(page)) {
-    await test.step('A10 point at the GitHub address: it is underlined', async () => {
-      await github.hover();
-      await expect(github).toHaveCSS('text-decoration-line', 'underline');
-    });
-  }
-
-  await test.step('A9 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
-    // GitHub itself is stood in for, so the journey never leaves the test
-    await page.context().route(GITHUB_URL, route =>
-      route.fulfill({
-        contentType: 'text/html',
-        body: '<title>GitHub</title>',
-      }),
-    );
-    const scrollBefore = await page.evaluate(() => window.scrollY);
-    const [newTab] = await Promise.all([
-      page.context().waitForEvent('page'),
-      github.click(),
-    ]);
-    await newTab.waitForLoadState();
-    expect(newTab.url()).toBe(GITHUB_URL);
-    await newTab.close();
-    expect(page.url()).toContain(V1_PATH);
-    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
-  });
-
-  await test.step('A8 click the Email address: the browser hands a new email to Mars to the mail app', async () => {
-    // The mail app is outside the browser: what reaches it is the mailto: navigation
-    const handedOff = page.evaluate(
-      () =>
-        new Promise<string>(resolve =>
-          document.addEventListener(
-            'click',
-            event => {
-              const link = (event.target as Element).closest('a');
-              event.preventDefault();
-              resolve(link?.href ?? '');
-            },
-            {once: true},
-          ),
-        ),
-    );
-    await page.getByRole('link', {name: EMAIL_ADDRESS, exact: true}).click();
-    expect(await handedOff).toBe(`mailto:${EMAIL_ADDRESS}`);
   });
 
   await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
