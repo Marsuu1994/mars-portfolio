@@ -6,7 +6,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 `src/app/v1/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the tagline, and the three cases with their names, titles, descriptions and what each figure shows. The words drawn in the figures live in the same file.
 
-Where a section's content sits on the sheet and beside the rail is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
 
 ## Components
 
