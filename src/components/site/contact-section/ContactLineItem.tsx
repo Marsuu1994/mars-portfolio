@@ -14,7 +14,7 @@ export const ContactLineItem = ({
   <li className="grid min-w-0 gap-1">
     <span
       className={classNames(
-        // A small mono label, like the rail's names
+        // A small mono label in capitals
         'font-mono text-[11px] leading-[1.3] font-medium tracking-[0.08em] uppercase',
         'text-ink-muted',
       )}
