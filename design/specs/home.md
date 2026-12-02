@@ -8,7 +8,7 @@
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
   - Projects (#11)
-  - Work (#12)
+  - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, [work-section.md](./work-section.md).
   - Contact (#13): the last section. What it shows is in its own spec, [contact-section.md](./contact-section.md).
 - Fireworks: small pencil fireworks that go off in the background.
 - Themes: `paper` (light) and `ink` (dark).
@@ -56,10 +56,16 @@
 
 ## Body - sections
 
-- **SEC-7** Five sections, in this order:
+- *(removing)* **SEC-7** Replaced by SEC-10. Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
   - **Projects** and **Work**: WIP (work in progress), not built yet, so each shows only its title for now;
+  - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
+- *(pending)* **SEC-10** Five sections, in this order:
+  - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
+  - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
+  - **Projects**: WIP (work in progress), not built yet, so it shows only its title for now;
+  - **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
   - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
 - **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives. A section with no content yet is one window tall.
 - **SEC-3** Where the sections sit:
