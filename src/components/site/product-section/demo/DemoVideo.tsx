@@ -24,8 +24,17 @@ export const DemoVideo = ({videos}: DemoVideoProps) => {
     [DemoVersion.Desktop]: {poster: desktopPoster},
     [DemoVersion.Mobile]: {poster: mobilePoster},
   } = videos;
-  // Unknown on the server and while the page hydrates: the poster alone shows
-  const version = desktop === undefined ? null : versionFor(desktop);
+
+  /**
+   * The video, once the browser knows which version to play: on the server
+   * and while the page hydrates, the poster alone shows. A new version starts
+   * over from its poster (spec DEMO-10).
+   */
+  const renderPlayer = () => {
+    if (desktop === undefined) return null;
+    const version = versionFor(desktop);
+    return <DemoPlayer key={version} files={videos[version]} />;
+  };
 
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] max-sheet:aspect-[4/5]">
@@ -38,8 +47,7 @@ export const DemoVideo = ({videos}: DemoVideoProps) => {
           className="absolute inset-0 size-full object-cover"
         />
       </picture>
-      {/* A new version starts over from its poster (spec DEMO-10) */}
-      {version && <DemoPlayer key={version} files={videos[version]} />}
+      {renderPlayer()}
     </div>
   );
 };

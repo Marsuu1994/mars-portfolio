@@ -18,7 +18,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--ink` | `#1b1a18` | 16.7 / 14.2 | `#ebe9e4` | 13.1 / 14.5 | titles, the current link |
 | `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's lines and words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring |
-| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and the bars between About's role words; never text that has to be read |
+| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, a placeholder sketch's note, and the bars between About's role words; never text that has to be read |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |

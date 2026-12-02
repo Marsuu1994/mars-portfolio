@@ -50,7 +50,11 @@ export const DemoPlayer = ({files: {video, label}}: DemoPlayerProps) => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setHalfInWindow(entry.intersectionRatio >= IN_VIEW_SHARE),
+      // The latest entry, should several crossings come in one callback
+      entries =>
+        setHalfInWindow(
+          entries[entries.length - 1].intersectionRatio >= IN_VIEW_SHARE,
+        ),
       // The page's own window, even when the page sits in a frame
       {root: document, threshold: IN_VIEW_SHARE},
     );

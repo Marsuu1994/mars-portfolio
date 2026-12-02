@@ -81,9 +81,11 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('DEMO-1 the demo video is as wide as the section content: the desktop version, wider than tall, on desktop; the mobile version, taller than wide, on a phone', async () => {
+    it('DEMO-1 DEMO-2 DEMO-3 DEMO-4 DEMO-5 DEMO-6 MO-5 A9 A10 scrolled in, out, back and to its end, the demo video shows its version across the section, silent and without controls, its poster first; it plays from the start, pauses and goes on with the window, plays once, and its Replay fades in over about 0.2 s and plays it again', async () => {
       const video = demoVideo();
-      const {video: file} = versionFiles();
+      const {video: file, poster} = versionFiles();
+
+      // DEMO-1: the version this width shows, as wide as the section's content
       expect(videoPath()).toBe(file);
       await expect.poll(() => video.videoWidth).toBeGreaterThan(0);
       const content = demoFigure().parentElement!;
@@ -101,7 +103,7 @@ describe('the demo video', () => {
         expect(video.videoWidth).toBeGreaterThan(video.videoHeight);
         expect(width).toBeGreaterThan(height);
       }
-      // The video fills its frame, cut nowhere
+      // It fills its frame, cut nowhere
       const frame = boxOf(demoFrame());
       expect(Math.abs(frame.width - width)).toBeLessThan(1);
       expect(Math.abs(frame.height - height)).toBeLessThan(1);
@@ -109,28 +111,13 @@ describe('the demo video', () => {
         video.videoHeight / video.videoWidth,
         2,
       );
-    });
 
-    it('DEMO-2 the demo video has no sound and no controls of its own, and plays inside the page, never full screen', async () => {
-      const video = demoVideo();
+      // DEMO-2: no sound, no controls, inside the page
       expect(video.muted).toBe(true);
       expect(video.controls).toBe(false);
       expect(video.playsInline).toBe(true);
-      const before = boxOf(video);
-      await showShareOfDemo(1, CutEdge.Bottom);
-      await expectPlaying();
-      expect(document.fullscreenElement).toBeNull();
-      expect(document.pictureInPictureElement).toBeNull();
-      expect(video.muted).toBe(true);
-      expect(video.controls).toBe(false);
-      const after = boxOf(video);
-      expect(after.width).toBe(before.width);
-      expect(after.height).toBe(before.height);
-    });
 
-    it('DEMO-3 DEMO-4 A9 until the demo video starts it shows its poster; the first time half of it is in the window it starts playing from the beginning', async () => {
-      const video = demoVideo();
-      const {poster} = versionFiles();
+      // DEMO-3: less than half in the window, it shows its poster
       await showShareOfDemo(0.3, CutEdge.Bottom);
       expect(shareInWindow()).toBeLessThan(0.5);
       await wait(SETTLE_MS);
@@ -139,39 +126,36 @@ describe('the demo video', () => {
       expect(video.paused).toBe(true);
       expect(video.currentTime).toBe(0);
 
+      // DEMO-4 A9: half in the window, it plays from the beginning
       await showShareOfDemo(0.6, CutEdge.Bottom);
       await expectPlaying();
       expect(playedInOneStretchFromStart()).toBe(true);
       expect(videoShows()).toBe(true);
-    });
+      // DEMO-2: still silent, in its place, never full screen
+      expect(document.fullscreenElement).toBeNull();
+      expect(document.pictureInPictureElement).toBeNull();
+      expect(video.muted).toBe(true);
+      expect(video.controls).toBe(false);
+      expect(boxOf(video).width).toBe(width);
+      expect(boxOf(video).height).toBe(height);
 
-    it('DEMO-5 A9 while the demo video plays it pauses when less than half of it is in the window, and goes on from where it paused when half is back', async () => {
-      const video = demoVideo();
-      await showShareOfDemo(1, CutEdge.Bottom);
-      await expectPlaying();
-
-      // Scrolling on down until less than half is in the window
+      // DEMO-5 A9: scrolled on until less than half is in, it pauses
       await showShareOfDemo(0.3, CutEdge.Top);
       await expectPaused();
       const pausedAt = video.currentTime;
       await wait(SETTLE_MS);
       expect(video.currentTime).toBe(pausedAt);
       expect(videoShows()).toBe(true);
-
+      // and scrolled back, it goes on from where it paused
       await showShareOfDemo(0.6, CutEdge.Top);
       await expectPlaying();
       expect(video.currentTime).toBeGreaterThan(pausedAt);
       expect(playedInOneStretchFromStart()).toBe(true);
-    });
 
-    it('DEMO-6 MO-5 A10 the demo video plays once: at its end it stays on its last picture, and the Replay button fades in over about 0.2 s in its middle, over it, so nothing moves; Replay plays it again from the start', async () => {
-      const video = demoVideo();
-      await showShareOfDemo(1, CutEdge.Bottom);
-      await expectPlaying();
+      // DEMO-6 MO-5: it plays once, then Replay fades in, in its middle
       expect(video.loop).toBe(false);
       const caption = demoFigure().querySelector('figcaption')!;
       const captionBefore = boxOf(caption);
-
       await playToEnd();
       const replay = demoButton('Replay');
       await expect.element(replay).toBeVisible();
@@ -189,12 +173,12 @@ describe('the demo video', () => {
       // Nothing around it moved
       expect(boxOf(caption)).toEqual(captionBefore);
 
+      // A10: Replay plays it again from the start, and shows again at its end
       await replay.click();
       await expect.element(replay).not.toBeInTheDocument();
       await expect.poll(() => video.paused).toBe(false);
       expect(video.currentTime).toBeLessThan(1);
       await expectPlaying();
-
       await playToEnd();
       await expect.element(demoButton('Replay')).toBeVisible();
     });

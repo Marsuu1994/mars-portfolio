@@ -51,6 +51,7 @@ export const DemoButton = ({kind, onPress}: DemoButtonProps) => (
       'font-sans text-[13px] leading-none font-medium text-on-video',
       // Fades in over 0.2 s when it shows (spec MO-5)
       'animate-fade-in',
+      // A red ring under keyboard focus
       'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
     )}
   >
@@ -58,7 +59,9 @@ export const DemoButton = ({kind, onPress}: DemoButtonProps) => (
       viewBox="0 0 24 24"
       aria-hidden="true"
       className={classNames(
+        // An 18px icon, its lines with round ends and corners
         'size-[18px] [stroke-linecap:round] [stroke-linejoin:round]',
+        // Filled or drawn as a line, by the icon
         ICON_LOOK[kind],
       )}
     >
