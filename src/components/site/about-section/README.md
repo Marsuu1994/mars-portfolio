@@ -26,10 +26,9 @@ Every component here is rendered on the server: nothing in About responds to the
 
 ## The other files
 
-- `monocraftFont.ts`: loads Monocraft, the pixel face of software engineer.
-- `monocraft-subset.woff2`: Monocraft cut down to the letters of "software engineer"; `MONOCRAFT-OFL.txt` is its licence, the SIL Open Font License 1.1.
+- `monocraftFont.ts`: loads Monocraft, the pixel face of software engineer, from `public/fonts/monocraft-subset.woff2`: Monocraft cut down to the letters of "software engineer". Its licence, the SIL Open Font License 1.1, is `public/fonts/Monocraft-OFL.txt`.
 - `constants.ts`: the role words' list label.
-- Elsewhere: Cormorant Garamond, code artist's face, and Source Serif 4, the punchline's, are loaded in `src/app/layout.tsx`. The gold, the rainbow, `text-gold`, `text-rainbow` and the rainbow's flow are in `src/app/globals.css`, and the colours are measured in `design/design-language/themes.md`.
+- Elsewhere: Cormorant Garamond, code artist's face, and Source Serif 4, the punchline's, are loaded in `src/app/fonts.ts`. The gold, the rainbow, `text-gold`, `text-rainbow` and the rainbow's flow are in `src/app/globals.css`, and the colours are measured in `design/design-language/themes.md`.
 
 ## Tests
 
