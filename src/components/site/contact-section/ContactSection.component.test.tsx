@@ -84,12 +84,18 @@ describe('contact section', () => {
     const box = contact().getBoundingClientRect();
     expect(box.height).toBeGreaterThanOrEqual(window.innerHeight * 0.6 - 1);
     expect(box.height).toBeLessThan(window.innerHeight * 0.6 + 1);
+    // Halfway down the room the section leaves its content, between its padding
+    const {paddingTop, paddingBottom} = getComputedStyle(contact());
+    const roomMiddle =
+      (box.top +
+        parseFloat(paddingTop) +
+        box.bottom -
+        parseFloat(paddingBottom)) /
+      2;
     const content = contact().firstElementChild!.getBoundingClientRect();
-    const contentMiddle = (content.top + content.bottom) / 2;
-    const sectionMiddle = (box.top + box.bottom) / 2;
-    expect(Math.abs(contentMiddle - sectionMiddle)).toBeLessThan(
-      box.height * 0.1,
-    );
+    expect(
+      Math.abs((content.top + content.bottom) / 2 - roomMiddle),
+    ).toBeLessThan(2);
     const tall = document.createElement('div');
     tall.style.height = '1600px';
     contact().firstElementChild!.append(tall);

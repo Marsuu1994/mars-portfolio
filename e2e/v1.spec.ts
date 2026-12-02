@@ -162,11 +162,24 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, reach 
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
   });
 
-  await test.step('A8 the Email address writes a new email to Mars', async () => {
-    // The mail app is outside the browser: the link is what reaches it
-    await expect(
-      page.getByRole('link', {name: EMAIL_ADDRESS, exact: true}),
-    ).toHaveAttribute('href', `mailto:${EMAIL_ADDRESS}`);
+  await test.step('A8 click the Email address: the browser hands a new email to Mars to the mail app', async () => {
+    // The mail app is outside the browser: what reaches it is the mailto: navigation
+    const handedOff = page.evaluate(
+      () =>
+        new Promise<string>(resolve =>
+          document.addEventListener(
+            'click',
+            event => {
+              const link = (event.target as Element).closest('a');
+              event.preventDefault();
+              resolve(link?.href ?? '');
+            },
+            {once: true},
+          ),
+        ),
+    );
+    await page.getByRole('link', {name: EMAIL_ADDRESS, exact: true}).click();
+    expect(await handedOff).toBe(`mailto:${EMAIL_ADDRESS}`);
   });
 
   await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
