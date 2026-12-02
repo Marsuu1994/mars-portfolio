@@ -35,6 +35,8 @@ export const AboutSection = ({
     contentClassName={classNames(
       // A centred stack, the width the punchline sizes itself against
       '@container flex flex-col items-center gap-[30px] text-center max-sheet:gap-[22px]',
+      // Centred, it may reach 16px into the sheet's margins, so the role words' one line has room to spare
+      'sheet:-mx-4 sheet:w-[calc(100%+2rem)]',
     )}
   >
     <h1
@@ -49,7 +51,7 @@ export const AboutSection = ({
         'm-0 font-serif tracking-[-0.01em] text-balance text-ink',
         // Sized by the width it has: one line on desktop, two on a phone (spec PUN-2).
         // One optical size at every size, so its width keeps in step with its size
-        "text-[clamp(19px,4cqi,56px)] leading-[1.2] [font-variation-settings:'opsz'_30]",
+        "text-[clamp(19px,3.8cqi,56px)] leading-[1.2] [font-variation-settings:'opsz'_30]",
         'max-sheet:text-[clamp(18px,7.25cqi,36px)] max-sheet:leading-[1.25]',
       )}
     >
