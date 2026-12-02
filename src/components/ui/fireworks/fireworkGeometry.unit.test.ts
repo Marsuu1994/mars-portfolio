@@ -13,6 +13,7 @@ import {
   fireworkColour,
   launchZones,
   mostOnScreen,
+  overSheetBand,
   planFrame,
   planLaunches,
   randomHue,
@@ -335,6 +336,21 @@ describe('fireworkGeometry', () => {
         }
       }
     }
+  });
+
+  it('FW-1 on desktop the canvas on top of the sheet covers only the sections open to fireworks in the window, and nothing while none is', () => {
+    const {openAreas, viewportHeight} = DESKTOP_OPEN;
+    expect(overSheetBand(openAreas, 0, viewportHeight)).toEqual({
+      top: 0,
+      bottom: 480,
+    });
+    expect(overSheetBand(openAreas, 1600, viewportHeight)).toBeNull();
+    expect(overSheetBand(openAreas, 3200, viewportHeight)).toEqual({
+      top: 3400,
+      bottom: 4000,
+    });
+    // A window tall enough to hold both
+    expect(overSheetBand(openAreas, 0, 4000)).toEqual({top: 0, bottom: 4000});
   });
 
   it('keeps fireworks off the sheet between the sections open to them, from the top of the page to the bottom', () => {

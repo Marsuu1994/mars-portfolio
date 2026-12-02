@@ -243,9 +243,13 @@ const fireworksLayer = (canvasLayer?: CanvasLayer) => {
   layer.height = Math.round(window.innerHeight * ratio);
   const context = layer.getContext('2d')!;
   for (const canvas of fireworksCanvases(canvasLayer)) {
-    if (canvas.width === 0) continue;
-    const {left} = canvas.getBoundingClientRect();
-    context.drawImage(canvas, Math.round(left * ratio), 0);
+    if (canvas.width === 0 || canvas.height === 0) continue;
+    const {left, top} = canvas.getBoundingClientRect();
+    context.drawImage(
+      canvas,
+      Math.round(left * ratio),
+      Math.round(top * ratio),
+    );
   }
   return {layer, context};
 };

@@ -392,6 +392,29 @@ export const canvasPanes = ({
     : [{left: 0, right: viewportWidth}];
 };
 
+/** A stretch of the page from top to bottom */
+export type Band = Pick<Area, 'top' | 'bottom'>;
+
+/**
+ * The stretch of the page the canvas over the sheet covers, in whole pixels:
+ * from the top of the first section open to fireworks that is in the window
+ * to the bottom of the last; none when none is.
+ */
+export const overSheetBand = (
+  openAreas: Area[],
+  scrollY: number,
+  viewportHeight: number,
+): Band | null => {
+  const inWindow = openAreas.filter(
+    ({top, bottom}) => bottom > scrollY && top < scrollY + viewportHeight,
+  );
+  if (inWindow.length === 0) return null;
+  return {
+    top: Math.floor(Math.min(...inWindow.map(({top}) => top))),
+    bottom: Math.ceil(Math.max(...inWindow.map(({bottom}) => bottom))),
+  };
+};
+
 /** The area around an element's box a firework must keep clear of. */
 export const avoidArea = ({left, top, right, bottom}: Area): Area => ({
   left: left - CLEARANCE.avoidPadding,
@@ -434,19 +457,18 @@ export const drawnArea = (firework: Firework): Area => {
 };
 
 /**
- * A page area on a canvas covering `pane` with the page scrolled to
- * `scrollY`, in the canvas's pixels, rounded out to whole pixels.
+ * A page area on a canvas whose top left corner is at `origin` on the page,
+ * in the canvas's pixels, rounded out to whole pixels.
  */
 export const canvasArea = (
   {left, top, right, bottom}: Area,
-  {left: paneLeft}: Pane,
-  scrollY: number,
+  {x, y}: Point,
   pixelRatio: number,
 ): Area => ({
-  left: Math.floor((left - paneLeft) * pixelRatio),
-  top: Math.floor((top - scrollY) * pixelRatio),
-  right: Math.ceil((right - paneLeft) * pixelRatio),
-  bottom: Math.ceil((bottom - scrollY) * pixelRatio),
+  left: Math.floor((left - x) * pixelRatio),
+  top: Math.floor((top - y) * pixelRatio),
+  right: Math.ceil((right - x) * pixelRatio),
+  bottom: Math.ceil((bottom - y) * pixelRatio),
 });
 
 /** The smallest area holding both; `first` may be none yet. */

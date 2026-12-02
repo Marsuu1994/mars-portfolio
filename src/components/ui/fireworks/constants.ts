@@ -81,25 +81,32 @@ export const DRAW_PADDING = 3;
 /** The canvases are drawn at the screen's pixel ratio, at most this */
 export const MAX_PIXEL_RATIO = 2;
 
-/** Where a canvas sits: behind the page's content, or on top of it */
+/**
+ * Where a canvas sits: fixed to the window behind the page's content, or on
+ * the page on top of it, over the sections open to fireworks in the window.
+ */
 export enum CanvasLayer {
   Behind = 'behind',
   Over = 'over',
 }
 /**
  * The canvases the fireworks draw on, in order: on desktop one per margin
- * beside the sheet, behind it, and one across the sheet, on top of it, for
- * the sections open to fireworks; a phone uses the first alone.
+ * beside the sheet, behind it, and one on the sheet, on top of it, for the
+ * sections open to fireworks; a phone uses the first alone.
  */
 export const CANVAS_LAYERS: readonly CanvasLayer[] = [
   CanvasLayer.Behind,
   CanvasLayer.Behind,
   CanvasLayer.Over,
 ];
-/** Each layer's place in the page's stacking: behind the sheet (`z-1`), or above it and below the header (`z-20`) */
+/**
+ * Each layer's place: fixed to the window behind the sheet (`z-1`), or on the
+ * page above the sheet and below the header (`z-20`), as tall as the engine
+ * makes it.
+ */
 export const CANVAS_LAYER_CLASSES: Record<CanvasLayer, string> = {
-  [CanvasLayer.Behind]: 'z-0',
-  [CanvasLayer.Over]: 'z-2',
+  [CanvasLayer.Behind]: 'fixed z-0 h-full',
+  [CanvasLayer.Over]: 'absolute z-2 h-0',
 };
 
 /** The fireworks draw at most this many frames a second, however fast the screen refreshes. */
