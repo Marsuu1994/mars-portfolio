@@ -48,8 +48,9 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| *(pending)* A1 | Open the thing a box tells about | click View more on a display box | its page opens, or the Coming soon banner shows (BOX-8) |
-| *(pending)* A2 | See that View more can be pressed | point at View more, on desktop | it gets an underline (BOX-7) |
+| *(pending)* A1 | Open the thing a box tells about | click View more on a box whose thing has a page of its own | that page opens (BOX-8) |
+| *(pending)* A2 | Find that the page isn't there yet | click View more on a box whose thing has no page of its own yet | the Coming soon banner shows, and the page stays where it is (BOX-8, BOX-9) |
+| *(pending)* A3 | See that View more can be pressed | point at View more, on desktop | it gets an underline (BOX-7) |
 
 ## Rules
 

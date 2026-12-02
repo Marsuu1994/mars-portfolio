@@ -87,9 +87,10 @@
 | A2 | Go back a case | click the arrow on the left of a section card, at a middle case | the card shows the previous case, as in A1 |
 | A3 | Change case by swiping | swipe sideways on a card's drawing area, with a finger or on a trackpad | a swipe to the left shows the next case, and one to the right the previous case, as in A1 |
 | A4 | Change case from the keyboard | press the left or the right arrow key while a card's drawing area has keyboard focus | the card shows the previous or the next case, as in A1 |
-| *(removing)* A5 | Open a case | click View more on a section card | Replaced by display-box.md A1 and TXT-6. The case's detail page opens. Until the detail pages exist, the Coming soon banner shows instead (BAN-1, MO-4) |
+| *(removing)* A5 | Open a case | click View more on a section card | Replaced by A8. The case's detail page opens. Until the detail pages exist, the Coming soon banner shows instead (BAN-1, MO-4) |
 | A6 | See that a peek or the arrow can be pressed | point at a peek, or at the arrow at a middle case, on desktop | the whole strip darkens a little (DRAW-4, MO-3) |
-| *(removing)* A7 | See that View more can be pressed | point at View more, on desktop | Replaced by display-box.md A2. It gets an underline (TXT-4) |
+| *(pending)* A8 | Open a case: display-box.md A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (display-box.md A2, TXT-6). | | |
+| *(removing)* A7 | See that View more can be pressed | point at View more, on desktop | Replaced by display-box.md A3. It gets an underline (TXT-4) |
 
 ## Rules
 
@@ -106,6 +107,6 @@
   - click the peek on the Design card twice (A1): it shows its third case, **3 / 3**, and the second case's drawing peeks in on the left (ST-3)
   - click that peek on the left (A1): the Design card shows its second case, **2 / 3** (ST-2)
   - put keyboard focus on the Engineering card's drawing area and press the right arrow key (A4): the Engineering card shows **2 / 3**, and the Design card is still at **2 / 3** (R4)
-  - click View more on the Engineering card (display-box.md A1): the Coming soon banner shows (TXT-6)
+  - click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
 - **J2 Looking through the cases - mobile**: J1 on a phone, with the same steps, except:
   - press the right arrow key: on a phone, swipe the Engineering card's drawing area to the left instead (A3)

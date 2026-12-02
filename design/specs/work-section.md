@@ -45,7 +45,9 @@
 
 ## Actions
 
-Work has no actions of its own. Opening a case is View more on its box (display-box.md A1), and where it leads is SEC-5.
+| ID | Action | Where & how | Result |
+| --- | --- | --- | --- |
+| *(pending)* A1 | Open a case: display-box.md A1, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (display-box.md A2, SEC-5). | | |
 
 ## Rules
 
@@ -55,6 +57,6 @@ Work has no actions of its own. Opening a case is View more on its box (display-
 
 - *(pending)* **J1 Looking at the work - desktop**:
   - open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-3, SEC-4); the App figure shows Before on the left of After (FIG-2)
-  - click View more on the Systems box (display-box.md A1): the Coming soon banner shows (SEC-5)
+  - click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
 - *(pending)* **J2 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - the App figure shows Before above After (FIG-2)
