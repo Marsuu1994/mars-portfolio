@@ -14,6 +14,7 @@ import {
   fillShare,
   headerLinks,
   isPhone,
+  openV1Page,
   pageIsInk,
   railDot,
   seal,
@@ -41,11 +42,6 @@ const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 const otherTheme = (theme: Theme) =>
   theme === Theme.Ink ? Theme.Paper : Theme.Ink;
 
-const openPage = async (page: Page, hash = '') => {
-  await page.goto(`${V1_PATH}${hash}`);
-  await page.waitForLoadState('networkidle');
-};
-
 /** Wait until the page shows `theme`, with the seal saying so. */
 const expectTheme = async (page: Page, theme: Theme) => {
   await expect.poll(() => pageIsInk(page)).toBe(theme === Theme.Ink);
@@ -68,7 +64,7 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
-  await openPage(page);
+  await openV1Page(page);
 
   await test.step('open the page: paper, About current, the fill empty', async () => {
     await expectTheme(page, Theme.Paper);
@@ -155,7 +151,7 @@ test('SEC-9 opening a section address lands on that section: #about at the top o
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
-    await openPage(page, ADDRESSES[index]);
+    await openV1Page(page, ADDRESSES[index]);
     if (index === 0) {
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       continue;

@@ -18,10 +18,9 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--ink` | `#1b1a18` | 16.7 / 14.2 | `#ebe9e4` | 13.1 / 14.5 | titles, the current link |
 | `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's lines and words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring |
-| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and a placeholder's label; never text that has to be read |
+| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, a placeholder sketch's note, and the bars between About's role words; never text that has to be read |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
-| `--edge` | `#1b1a18` at 20% | — | `#ebe9e4` at 22% | — | the dashed edge of a placeholder's frame; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (Colour) |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
@@ -42,7 +41,9 @@ Indigo and umber are the two tints of 浅绛, used by the Work section's complex
 
 The gold and the rainbow are About's two touches of colour, on its role words only, which the Colour rules allow ("details may be refined, such as the role words in About"). Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`). In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet; in ink they are v1's.
 
-The fireworks' colours are the one colour that doesn't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
+The fireworks' colours don't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
+
+Nor do the Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words, declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`) rather than in each theme.
 
 ## Contrast method & bars
 

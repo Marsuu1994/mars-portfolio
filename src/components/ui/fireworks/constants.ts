@@ -3,9 +3,6 @@
  * milliseconds and lengths in CSS pixels.
  */
 
-/** At this width and up, the fireworks go off only in the sheet's margins. */
-export const DESKTOP_QUERY = '(min-width: 900px)';
-
 /** The two widths the fireworks are tuned for */
 export enum Width {
   Desktop = 'desktop',

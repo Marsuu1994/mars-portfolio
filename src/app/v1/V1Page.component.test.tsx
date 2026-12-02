@@ -1,11 +1,9 @@
 // Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {commands, page, userEvent} from 'vitest/browser';
+import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
-import {
-  DEMO_PLACEHOLDER_LABEL,
-  PRODUCT_TAGLINE,
-} from '@/content/productSection';
+import {PRODUCT_TAGLINE} from '@/content/productSection';
+import {demoFrame} from '../../../test/component/demoVideo';
 import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 import {CONTACT_TAGLINE} from '@/content/contactSection';
 import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
@@ -422,13 +420,12 @@ describe('home page', () => {
       sectionOf(ABOUT).firstElementChild!.append(aboutBlock);
       expectInPlace(aboutBlock, ABOUT, true);
       aboutBlock.remove();
-      // What the product section holds: its frame and its cards span it,
-      // and every button on a card, its peek too, keeps inside
+      // What the product section holds: its demo video and its cards span
+      // it, and every button on a card, its peek too, keeps inside
       const workbench = sectionOf(WORKBENCH);
-      const frame = page.getByText(DEMO_PLACEHOLDER_LABEL, {exact: true});
       const cards = workbench.querySelectorAll(SECTION_CARD_SELECTOR);
       expect(cards).toHaveLength(4);
-      for (const part of [frame.element(), ...cards]) {
+      for (const part of [demoFrame(), ...cards]) {
         expectInPlace(part, WORKBENCH, true);
       }
       for (const button of workbench.querySelectorAll('button')) {

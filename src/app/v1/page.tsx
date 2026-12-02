@@ -10,7 +10,11 @@ import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
 import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
-import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
+import {
+  PRODUCT_DEMO,
+  PRODUCT_TAGLINE,
+  SECTION_CARDS,
+} from '@/content/productSection';
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
 import {AboutSection} from '@/components/site/about-section/AboutSection';
 import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
@@ -37,6 +41,7 @@ const renderSection = (section: Section) => {
           key={section.id}
           section={section}
           tagline={PRODUCT_TAGLINE}
+          demo={PRODUCT_DEMO}
           cards={SECTION_CARDS}
         />
       );
