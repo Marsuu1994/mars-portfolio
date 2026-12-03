@@ -32,3 +32,5 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 1. Report to the owner: the items added and marked *(removing)*, by ID, one line each; the reviewer's verdict; and the questions, each with your recommendation.
 2. The spec lands with no code, on the design PR or a spec PR of its own (AGENTS.md › UI Workflow). The spec PR closes the `feature-spec` issue; the questions still open go on the `feature-implement` issue, where the implementing session reads them (AGENTS.md › Issues).
 3. The implementation starts from `main` with the `implement-spec` skill, from the spec and the mockup, not from this session's context.
+
+In a design handoff, the `design-handoff` skill's Spec session part says where the questions and the implementation go instead.
