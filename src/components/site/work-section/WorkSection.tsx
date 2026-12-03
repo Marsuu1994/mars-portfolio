@@ -2,12 +2,13 @@ import {Fragment} from 'react';
 import {BoxText} from '@/components/ui/display-box/BoxText';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import type {Section} from '@/content/sections';
-import type {WorkCase} from '@/content/workSection';
+import type {WorkCase, WorkCaseId} from '@/content/workSection';
 import {SectionShell} from '../sections/SectionShell';
 import {SectionHeading} from '../sections/SectionHeading';
 import {CaseFigure} from './CaseFigure';
-import {boxWidthStyle} from './constants';
+import {boxWidthStyle, phoneBoxWidthPercent} from './constants';
 import {LevelArrow} from './LevelArrow';
+import {ZoomLines} from './ZoomLines';
 
 interface WorkSectionProps {
   section: Section;
@@ -18,18 +19,27 @@ interface WorkSectionProps {
 /**
  * The Work section: its title, its tagline, and its three cases, each in a
  * display box a level bigger than the one above it, with a level arrow
- * between each two. No case has a page of its own yet (#14), so each View
+ * between each two on desktop and the zoom lines on a phone. No case has a page of its own yet (#14), so each View
  * more shows the Coming soon banner. The folder's README maps its components.
  */
 export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
+  /** What sits between two boxes: the level arrow on desktop, the zoom lines on a phone */
+  const renderLevelMarks = (upperId: WorkCaseId, lowerId: WorkCaseId) => (
+    <>
+      <LevelArrow upperBoxWidthStyle={boxWidthStyle(upperId)} />
+      <ZoomLines
+        upperWidthPercent={phoneBoxWidthPercent(upperId)}
+        lowerWidthPercent={phoneBoxWidthPercent(lowerId)}
+      />
+    </>
+  );
+
   const renderCase = (
     {id, name, title, description, figureLabel}: WorkCase,
     index: number,
   ) => (
     <Fragment key={id}>
-      {index > 0 && (
-        <LevelArrow upperBoxWidthStyle={boxWidthStyle(cases[index - 1].id)} />
-      )}
+      {index > 0 && renderLevelMarks(cases[index - 1].id, id)}
       <DisplayBox
         name={name}
         label={name}
@@ -50,7 +60,10 @@ export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
       contentClassName="flex flex-col gap-7"
     >
       <SectionHeading section={section} tagline={tagline} />
-      <div className="flex flex-col items-start">{cases.map(renderCase)}</div>
+      {/* Every box on the left on desktop, centred on a phone */}
+      <div className="flex flex-col items-start max-phone:items-center">
+        {cases.map(renderCase)}
+      </div>
     </SectionShell>
   );
 };

@@ -24,25 +24,33 @@ const box = (page: Page, name: string) =>
 const shownAppFigure = (page: Page) =>
   box(page, APP).getByRole('img').locator('visible=true');
 
-test('J1 J2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
+test('J1 J3 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
 
-  await test.step('scroll to Work: three boxes, each wider than the one above, a level arrow between each two, and the App figure Before beside or above After', async () => {
+  await test.step('scroll to Work: three boxes, each wider than the one above, on the left on desktop and centred on a phone, a level arrow or the zoom lines between each two, and the App figure Before beside or above After', async () => {
     await sectionTitle(page, WORK).scrollIntoViewIfNeeded();
     const boxes = await Promise.all(
       BOX_NAMES.map(name => box(page, name).boundingBox()),
     );
+    const middleOf = ({x, width}: {x: number; width: number}) => x + width / 2;
     for (let i = 1; i < boxes.length; i++) {
       expect(boxes[i]!.width).toBeGreaterThan(boxes[i - 1]!.width);
-      expect(boxes[i]!.x).toBeCloseTo(boxes[0]!.x, 0);
-      // The gap between two boxes holds a level arrow
-      const arrow = await box(page, BOX_NAMES[i - 1])
-        .locator('xpath=following-sibling::*[1]')
-        .boundingBox();
-      expect(arrow!.y).toBeCloseTo(boxes[i - 1]!.y + boxes[i - 1]!.height, 0);
-      expect(arrow!.y + arrow!.height).toBeCloseTo(boxes[i]!.y, 0);
+      if (isPhone(page)) {
+        expect(middleOf(boxes[i]!)).toBeCloseTo(middleOf(boxes[0]!), 0);
+      } else {
+        expect(boxes[i]!.x).toBeCloseTo(boxes[0]!.x, 0);
+      }
+      // The gap between two boxes holds the level arrow on desktop, the zoom lines on a phone
+      const mark = box(page, BOX_NAMES[i - 1])
+        .locator('xpath=following-sibling::*')
+        .locator('visible=true')
+        .first();
+      const markBox = await mark.boundingBox();
+      expect(markBox!.y).toBeCloseTo(boxes[i - 1]!.y + boxes[i - 1]!.height, 0);
+      expect(markBox!.y + markBox!.height).toBeCloseTo(boxes[i]!.y, 0);
+      await expect(mark.locator('line')).toHaveCount(isPhone(page) ? 2 : 0);
     }
     const figure = shownAppFigure(page);
     await expect(figure).toHaveCount(1);
