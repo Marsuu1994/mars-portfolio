@@ -47,4 +47,4 @@ The decided mockup and the review log are the handoff: together they say what wa
 
 ## After the design is decided
 
-The `write-spec` skill writes the design's spec items next, and the implementation follows from `main` (AGENTS.md › UI Workflow).
+The `write-spec` skill writes the design's spec items next, and the implementation follows from `main` (AGENTS.md › UI Workflow). When the owner asks for the spec and the build to be handed off, the `design-handoff` skill takes it from here instead.

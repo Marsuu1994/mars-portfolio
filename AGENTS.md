@@ -30,7 +30,7 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, or per section with content of its own; common/ for a part several sections share; spec v2
@@ -81,7 +81,7 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Adding a rule
 
@@ -107,6 +107,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and also sends the mockup's file into the conversation (`SendUserFile`), so the owner can open it with a tap in the Claude app on a phone.
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
   - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
+  - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
