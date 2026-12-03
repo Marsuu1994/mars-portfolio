@@ -1,6 +1,7 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
-import {commands} from 'vitest/browser';
+import {commands, page} from 'vitest/browser';
+import {CONTACT_TAGLINE} from '@/content/contactSection';
 import {SECTIONS} from '@/content/sections';
 import {
   boxOf,
@@ -36,7 +37,7 @@ const [, PRODUCT, , WORK, CONTACT] = SECTIONS;
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
 
-/** What fireworks keep off on a phone, but the header: the demo, every display box, and Contact's links */
+/** What fireworks keep off on a phone, but the header: the demo, every display box, and Contact's addresses */
 const keptOffParts = () => [
   demoFigure(),
   ...HOME_BOXES.map(({label}) => displayBox(label).element()),
@@ -46,6 +47,28 @@ const keptOffParts = () => [
 /** How much the fireworks have drawn on `parts`, in the window */
 const drawnOn = (parts: Element[]) =>
   parts.reduce((total, part) => total + drawnPixels(boxOf(part)), 0);
+
+/** Contact's title and tagline */
+const contactHeading = () => [
+  sectionTitle(CONTACT).element(),
+  page.getByText(CONTACT_TAGLINE).element(),
+];
+
+/** Wait, up to `timeout` milliseconds, until fireworks have gone off on each of `parts` at least once */
+const expectEachDrawnOn = (parts: () => Element[], timeout: number) => {
+  const drawnOnOnce = new Set<Element>();
+  return expect
+    .poll(
+      () => {
+        for (const part of parts()) {
+          if (drawnOn([part]) > 0) drawnOnOnce.add(part);
+        }
+        return drawnOnOnce.size;
+      },
+      {timeout},
+    )
+    .toBe(parts().length);
+};
 
 /**
  * The share of the pixels drawn in `before` or `after` that are drawn alike
@@ -132,7 +155,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it('FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, a link or the header', async () => {
+    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -149,7 +172,7 @@ describe('Fireworks', () => {
         expect(inMargins).toBeGreaterThan(0);
         return;
       }
-      // By the demo and Product's boxes, by Work's boxes, and by Contact's links
+      // By the demo and Product's boxes, by Work's boxes, and by Contact's addresses
       for (const section of [PRODUCT, WORK, CONTACT]) {
         await scrollSectionTo(section, 0);
         for (let frame = 0; frame < 40; frame++) {
@@ -159,30 +182,14 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title", async () => {
+    it("FW-7 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
       if (!isPhone()) return;
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      // Sooner or later, on each of About's parts
-      const drawnOnOnce = new Set<Element>();
-      await expect
-        .poll(
-          () => {
-            for (const part of aboutParts()) {
-              if (drawnOn([part]) > 0) drawnOnOnce.add(part);
-            }
-            return drawnOnOnce.size;
-          },
-          {timeout: 12000},
-        )
-        .toBe(aboutParts().length);
+      await expectEachDrawnOn(aboutParts, 12000);
       await scrollToInstantly(maxScroll());
-      await expect
-        .poll(() => drawnOn([sectionTitle(CONTACT).element()]), {
-          timeout: 8000,
-        })
-        .toBeGreaterThan(0);
-    });
+      await expectEachDrawnOn(contactHeading, 8000);
+    }, 25000);
 
     it('MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
       await renderHomePage();
@@ -249,7 +256,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it('FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, the links and the header', async () => {
+    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
