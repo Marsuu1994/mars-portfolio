@@ -1,4 +1,4 @@
-import {SKETCH} from './sketchStyles';
+import {SKETCH} from '@/components/ui/sketch/sketchStyles';
 
 const COLUMNS = [0, 1, 2];
 const ROWS = [0, 1, 2];

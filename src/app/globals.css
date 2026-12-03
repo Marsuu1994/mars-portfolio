@@ -162,6 +162,8 @@
   --breakpoint-sheet: 56.25rem;
   /* Below 560px the header goes compact. Used as `max-phone:`, and as `phone:` where only wider screens add something. */
   --breakpoint-phone: 35rem;
+  /* At 1440px and up, the wide desktop, the product section's cards and the Projects section's boxes sit two to a row. */
+  --breakpoint-wide: 90rem;
 
   /*
    * The Play and Replay buttons over the demo video: a dark veil with white

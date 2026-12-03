@@ -54,7 +54,7 @@ describe('display box', () => {
 
     it('BOX-1 BOX-3 every box is its seal strip, its picture and its text, from top to bottom; the strip shows a red dot, then the box name, on no red background', () => {
       const red = resolveColour('var(--accent)');
-      expect(HOME_BOXES).toHaveLength(7);
+      expect(HOME_BOXES).toHaveLength(11);
       for (const {label, name} of HOME_BOXES) {
         const parts = boxParts(label);
         expect(parts).toHaveLength(3);

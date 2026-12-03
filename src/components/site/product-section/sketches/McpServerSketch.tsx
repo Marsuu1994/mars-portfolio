@@ -1,5 +1,9 @@
 import {classNames} from '@/components/ui/classNames';
-import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './sketchStyles';
+import {
+  ArrowHeadDirection,
+  SKETCH,
+  arrowHeadPath,
+} from '@/components/ui/sketch/sketchStyles';
 
 /** Placeholder sketch: Claude and the board both talk to one MCP server. */
 export const McpServerSketch = () => (

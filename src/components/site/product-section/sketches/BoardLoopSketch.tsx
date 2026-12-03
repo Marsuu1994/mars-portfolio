@@ -1,5 +1,9 @@
 import {classNames} from '@/components/ui/classNames';
-import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './sketchStyles';
+import {
+  ArrowHeadDirection,
+  SKETCH,
+  arrowHeadPath,
+} from '@/components/ui/sketch/sketchStyles';
 
 /** Where the three columns of the small board in the middle start */
 const BOARD_COLUMN_XS = [174, 193, 212];

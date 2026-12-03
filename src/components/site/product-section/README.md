@@ -21,12 +21,12 @@ ProductSection                     the section: title, tagline, demo, cards
 │   │   └── DemoVideo              demo/, client: the frame, the poster under it, and the version this width plays
 │   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window
 │   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
-│   └── SectionCards               the four cards, one to a row
+│   └── SectionCards               the four cards, one to a row, two on a wide desktop
 │       └── SectionCard × 4        client: one card, a carousel of its cases
 │           └── DisplayBox         ../../ui/display-box: the seal strip with the card's name, the picture, the text
 │               ├── the position   at the seal strip's right end
 │               ├── drawing area   a render function, the box's picture: the strip of drawings that scrolls sideways
-│               │   ├── CaseDrawingFigure × 3    sketches/: a case's drawing, as an SVG
+│               │   ├── CaseDrawingFigure × 3    sketches/: a case's drawing, in a SketchFrame (../../ui/sketch)
 │               │   │   └── one sketch           sketches/: the one the case's `drawing` names
 │               │   └── CarouselArrow × 2        previous and next: a strip at each edge, with a chevron
 │               └── CaseText × 3   a case's text, a BoxText (../../ui/display-box); only the current case's shows
@@ -45,7 +45,7 @@ ProductSection                     the section: title, tagline, demo, cards
 - `carouselPosition.ts`: the carousel's arithmetic, as pure functions: which case the strip has scrolled to, which case a step leads to, and the position's text.
 - `constants.ts`: the peek's width and the labels.
 - `demo/constants.ts`: how much of the demo video has to be in the window for it to play.
-- `sketches/sketchStyles.ts`: the pencil strokes and fills the sketches share.
+- `../../ui/sketch/sketchStyles.ts`: the pencil strokes and fills the sketches share, with the Projects section's.
 - `sketches/*Sketch.tsx`: six placeholder sketches. `CaseDrawingFigure` picks one by the case's `drawing`, so a new drawing is a new sketch, a new value of `CaseDrawing` in the content file, and a line in its map.
 
 ## Tests

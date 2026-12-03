@@ -56,22 +56,13 @@
 
 ## Body - sections
 
-- *(removing)* **SEC-10** Five sections, in this order:
-  - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
-  - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects**: WIP (work in progress), not built yet, so it shows only its title for now;
-  - **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
-  - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-
-  Replaced by SEC-11.
-- *(pending)* **SEC-11** Five sections, in this order:
+- **SEC-11** Five sections, in this order:
   - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
   - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
   - **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
   - **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
   - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- *(removing)* **SEC-8** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives. A section with no content yet is one window tall. Replaced by SEC-12.
-- *(pending)* **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives.
+- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives.
 - **SEC-3** Where the sections sit:
   - desktop: on the sheet;
   - phone: across the full width, on one paper.
