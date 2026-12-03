@@ -7,7 +7,7 @@ import {
 } from '@/content/aboutSection';
 import {ROLE_WORDS_LABEL} from './constants';
 
-/** Each lettering's face, size and colour (spec ROLE-3; the mockup's notes) */
+/** Each lettering's face, size and colour (spec ROLE-1; the mockup's notes) */
 const LETTERING_CLASSES: Record<RoleLettering, string> = {
   // Monocraft at 18px: a pixel of it lands on two screen pixels and stays crisp
   [RoleLettering.Pixel]: 'font-pixel text-[18px] leading-none text-ink',

@@ -19,7 +19,7 @@ import {
 
 const [ABOUT, WORKBENCH] = SECTIONS;
 
-/** What About shows, as the spec writes it (Context, ROLE-3) */
+/** What About shows, as the spec writes it (Context, ROLE-1) */
 const NAME = 'Liangjun (Mars) Chu';
 const PUNCHLINE =
   'Crafting artifacts on an eternal journey of self exploration';
@@ -78,13 +78,13 @@ const expectRainbowFlowing = async (page: Page) => {
   await expect.poll(() => rainbowOffset(page)).not.toBe(first);
 };
 
-test('J3 J4 opening the page: About shows its name, punchline and role words, the rainbow flows and the grey wash drifts, and its colours follow the theme', async ({
+test('J1 J1-4 J1-5 J1-6 J2 J2-1 opening the page: About shows its name, punchline and role words, the rainbow flows and the grey wash drifts, and its colours follow the theme', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
   await openV1Page(page);
 
-  await test.step('open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
+  await test.step('J1-4 J2-1 open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(NAME);
     await expect(punchline(page)).toBeVisible();
     expect(await lineCount(page)).toBe(isPhone(page) ? 2 : 1);
@@ -105,12 +105,12 @@ test('J3 J4 opening the page: About shows its name, punchline and role words, th
     await expect(sectionTitle(page, WORKBENCH)).toBeInViewport({ratio: 1});
   });
 
-  await test.step('the rainbow flows through raver, and the grey wash drifts through critical thinker', async () => {
+  await test.step('J1-5 the rainbow flows through raver, and the grey wash drifts through critical thinker', async () => {
     await expectRainbowFlowing(page);
     await expectWashDrifting(page);
   });
 
-  await test.step("click the seal: the page is in ink, About's colours change with it, and the rainbow and the grey wash keep moving", async () => {
+  await test.step("J1-6 click the seal: the page is in ink, About's colours change with it, and the rainbow and the grey wash keep moving", async () => {
     const nameColour = () =>
       page
         .getByRole('heading', {level: 1})
@@ -142,7 +142,7 @@ test('PUN-2 the punchline takes one line on desktop and two on a phone, at any w
   }
 });
 
-test('PUN-1 ROLE-3 the punchline is drawn in a serif, software engineer in square pixel letters, perfectionist in carved capitals on its guide lines and code artist in an elegant serif italic, in the faces the build serves', async ({
+test('PUN-1 ROLE-1-1 ROLE-1-4 ROLE-1-6 the punchline is drawn in a serif, software engineer in square pixel letters, perfectionist in carved capitals on its guide lines and code artist in an elegant serif italic, in the faces the build serves', async ({
   page,
 }) => {
   await openV1Page(page);

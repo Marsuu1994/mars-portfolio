@@ -9,8 +9,12 @@
  * is scripts/checkSpec.mts.
  */
 
-/** An item's ID: `<AREA>-n` (`COL-2`), or `A`, `R` or `J` and a number. */
-const ID = String.raw`(?:[A-Z]+-\d+|[ARJ]\d+)`;
+/**
+ * An item's ID: `<AREA>-n` (`COL-2`), or `A`, `R` or `J` and a number; a
+ * bullet of an item can carry a sub-ID of its own, the item's ID and a
+ * number (`ROLE-1-2`, `J1-3`), which is an item of its own.
+ */
+const ID = String.raw`(?:[A-Z]+-\d+|[ARJ]\d+)(?:-\d+)?`;
 
 /** An item's marker, read only where it belongs: before the ID (`*(pending)* **BL-8**`). */
 const MARKER = String.raw`\*\((pending|removing|bug)\)\*`;
@@ -79,8 +83,8 @@ export interface Spec {
   markdown: string;
 }
 
-/** How wide the terminal list's ID column is: the longest ID (`CARD-7`) and a gap. */
-const ID_COLUMN_WIDTH = 8;
+/** How wide the terminal list's ID column is: the longest sub-ID (`ROLE-1-1`) and a gap. */
+const ID_COLUMN_WIDTH = 10;
 
 /** A test holding an item. */
 interface Holder {

@@ -9,7 +9,7 @@ export const ABOUT_NAME = 'Liangjun (Mars) Chu';
 export const ABOUT_PUNCHLINE =
   'Crafting artifacts on an eternal journey of self exploration';
 
-/** How a word of a role is lettered (spec ROLE-3) */
+/** How a word of a role is lettered (spec ROLE-1) */
 export enum RoleLettering {
   /** Square pixel letters in a coding font */
   Pixel = 'pixel',

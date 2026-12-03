@@ -119,6 +119,31 @@ describe('parseSpecItems', () => {
     ]);
   });
 
+  it("reads a bullet's sub-ID as an item of its own, with its marker", () => {
+    const markdown = [
+      '- **ROLE-1** Five role words:',
+      '  - **ROLE-1-1** software engineer',
+      '  - *(removing)* **ROLE-1-2** imperfect perfectionist; replaced by ROLE-1-6.',
+      '  - *(pending)* **ROLE-1-6** pragmatic perfectionist',
+      '- **J1 Opening the page**:',
+      '  - **J1-1** open the page',
+    ].join('\n');
+    expect(
+      parseSpecItems(markdown).map(({id, pending, removing}) => ({
+        id,
+        pending,
+        removing,
+      })),
+    ).toEqual([
+      {id: 'ROLE-1', pending: false, removing: false},
+      {id: 'ROLE-1-1', pending: false, removing: false},
+      {id: 'ROLE-1-2', pending: false, removing: true},
+      {id: 'ROLE-1-6', pending: true, removing: false},
+      {id: 'J1', pending: false, removing: false},
+      {id: 'J1-1', pending: false, removing: false},
+    ]);
+  });
+
   it("reads a marker before a table row's ID", () => {
     expect(
       parseSpecItems('| *(pending)* A8 | Open a queue | the card |'),
@@ -184,6 +209,18 @@ describe('parseTestTitles', () => {
       },
       {title: 'MV-4 a refused move goes back', ids: ['MV-4'], fails: false},
       {title: 'ST-2 recaps every kind', ids: ['ST-2'], fails: true},
+    ]);
+  });
+
+  it('reads sub-IDs in a title', () => {
+    expect(
+      parseTestTitles(call('it', 'ROLE-1 ROLE-1-1 J1-2 the role words')),
+    ).toEqual([
+      {
+        title: 'ROLE-1 ROLE-1-1 J1-2 the role words',
+        ids: ['ROLE-1', 'ROLE-1-1', 'J1-2'],
+        fails: false,
+      },
     ]);
   });
 });
@@ -356,10 +393,10 @@ describe('formatSpecList', () => {
       [
         SPEC_PATH,
         '',
-        'COL-1   held',
+        'COL-1     held',
         '  a.test.ts › COL-1 a | b',
         '  b.test.ts › COL-1 c',
-        'BL-8    pending',
+        'BL-8      pending',
         '',
       ].join('\n'),
     );

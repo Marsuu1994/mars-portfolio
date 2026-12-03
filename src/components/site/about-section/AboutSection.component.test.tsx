@@ -33,7 +33,7 @@ import {
 
 const [, WORKBENCH] = SECTIONS;
 
-/** The role words, in order, as the spec writes them (ROLE-3) */
+/** The role words, in order, as the spec writes them (ROLE-1) */
 const ROLE_WORDS = [
   'software engineer',
   'pragmatic perfectionist',
@@ -283,7 +283,7 @@ describe('About section', () => {
       );
     });
 
-    it('ROLE-3 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
+    it('ROLE-1 ROLE-1-1 ROLE-1-4 ROLE-1-5 ROLE-1-6 ROLE-1-7 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
       expect(roleItems().map(spokenText)).toEqual(ROLE_WORDS);
       const sizeOf = (element: Element) =>
         parseFloat(getComputedStyle(element).fontSize);
