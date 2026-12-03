@@ -62,7 +62,7 @@ const expectRainbowFlowing = async (page: Page) => {
   await expect.poll(() => rainbowOffset(page)).not.toBe(first);
 };
 
-test('J1 J2 opening the page: About shows its name, punchline and role words, the rainbow flows, and its colours follow the theme', async ({
+test('J1 J1-1 J1-2 J1-3 J2 J2-1 opening the page: About shows its name, punchline and role words, the rainbow flows, and its colours follow the theme', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -126,7 +126,7 @@ test('PUN-2 the punchline takes one line on desktop and two on a phone, at any w
   }
 });
 
-test('PUN-1 ROLE-1 the punchline is drawn in a serif, software engineer in square pixel letters and code artist in an elegant serif italic, in the faces the build serves', async ({
+test('PUN-1 ROLE-1-1 ROLE-1-4 the punchline is drawn in a serif, software engineer in square pixel letters and code artist in an elegant serif italic, in the faces the build serves', async ({
   page,
 }) => {
   await openV1Page(page);
