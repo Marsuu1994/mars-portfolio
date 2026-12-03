@@ -25,8 +25,8 @@ const PUNCHLINE =
   'Crafting artifacts on an eternal journey of self exploration';
 const ROLE_WORDS = [
   'software engineer',
-  'imperfect perfectionist',
-  'pragmatic thinker',
+  'pragmatic perfectionist',
+  'critical thinker',
   'code artist',
   'raver',
 ];
@@ -37,6 +37,10 @@ const punchline = (page: Page) =>
   sectionOf(page, ABOUT).getByText(PUNCHLINE, {exact: true});
 const raver = (page: Page) =>
   roleItems(page).last().getByText(ROLE_WORDS[4], {exact: true});
+const criticalThinker = (page: Page) =>
+  roleItems(page).nth(2).getByText(ROLE_WORDS[2], {exact: true});
+const perfectionist = (page: Page) =>
+  roleItems(page).nth(1).getByText('perfectionist', {exact: true});
 
 /** How many lines a block of text takes, from where its words are drawn */
 const lineCount = (page: Page) =>
@@ -56,27 +60,37 @@ const rainbowOffset = (page: Page) =>
     parseFloat(getComputedStyle(word).backgroundPositionX),
   );
 
+/** Where the grey wash's patches are now, sideways */
+const washOffsets = (page: Page) =>
+  criticalThinker(page).evaluate(
+    word => getComputedStyle(word).backgroundPositionX,
+  );
+
+/** The grey wash drifts: it is somewhere else a moment later. */
+const expectWashDrifting = async (page: Page) => {
+  const first = await washOffsets(page);
+  await expect.poll(() => washOffsets(page)).not.toBe(first);
+};
+
 /** The rainbow flows: it is somewhere else a moment later. */
 const expectRainbowFlowing = async (page: Page) => {
   const first = await rainbowOffset(page);
   await expect.poll(() => rainbowOffset(page)).not.toBe(first);
 };
 
-test('J1 J1-1 J1-2 J1-3 J2 J2-1 opening the page: About shows its name, punchline and role words, the rainbow flows, and its colours follow the theme', async ({
+test('J1 J1-4 J1-5 J1-6 J2 J2-1 opening the page: About shows its name, punchline and role words, the rainbow flows and the grey wash drifts, and its colours follow the theme', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
   await openV1Page(page);
 
-  await test.step('open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
+  await test.step('J1-4 J2-1 open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(NAME);
     await expect(punchline(page)).toBeVisible();
     expect(await lineCount(page)).toBe(isPhone(page) ? 2 : 1);
-    await expect(roleItems(page)).toHaveCount(ROLE_WORDS.length);
-    for (const [index, word] of ROLE_WORDS.entries()) {
-      await expect(
-        roleItems(page).nth(index).getByText(word, {exact: true}).first(),
-      ).toBeVisible();
+    await expect(roleItems(page)).toHaveText(ROLE_WORDS);
+    for (const item of await roleItems(page).all()) {
+      await expect(item).toBeVisible();
     }
     const tops = await roleItems(page).evaluateAll(items =>
       items.map(item => Math.round(item.getBoundingClientRect().top)),
@@ -91,11 +105,12 @@ test('J1 J1-1 J1-2 J1-3 J2 J2-1 opening the page: About shows its name, punchlin
     await expect(sectionTitle(page, WORKBENCH)).toBeInViewport({ratio: 1});
   });
 
-  await test.step('the rainbow flows through raver', async () => {
+  await test.step('J1-5 the rainbow flows through raver, and the grey wash drifts through critical thinker', async () => {
     await expectRainbowFlowing(page);
+    await expectWashDrifting(page);
   });
 
-  await test.step("click the seal: the page is in ink, About's colours change with it, and the rainbow keeps flowing", async () => {
+  await test.step("J1-6 click the seal: the page is in ink, About's colours change with it, and the rainbow and the grey wash keep moving", async () => {
     const nameColour = () =>
       page
         .getByRole('heading', {level: 1})
@@ -108,6 +123,7 @@ test('J1 J1-1 J1-2 J1-3 J2 J2-1 opening the page: About shows its name, punchlin
     await expect.poll(nameColour).not.toBe(paperName);
     await expect.poll(rainbow).not.toBe(paperRainbow);
     await expectRainbowFlowing(page);
+    await expectWashDrifting(page);
   });
 });
 
@@ -126,7 +142,7 @@ test('PUN-2 PUN-2-1 PUN-2-2 the punchline takes one line on desktop and two on a
   }
 });
 
-test('PUN-1 ROLE-1-1 ROLE-1-4 the punchline is drawn in a serif, software engineer in square pixel letters and code artist in an elegant serif italic, in the faces the build serves', async ({
+test('PUN-1 ROLE-1-1 ROLE-1-4 ROLE-1-6 the punchline is drawn in a serif, software engineer in square pixel letters, perfectionist in carved capitals on its guide lines and code artist in an elegant serif italic, in the faces the build serves', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -157,4 +173,39 @@ test('PUN-1 ROLE-1-1 ROLE-1-4 the punchline is drawn in a serif, software engine
     face: 'cormorant',
     loaded: true,
   });
+  expect(await perfectionist(page).evaluate(faceOf)).toEqual({
+    face: 'cinzelFont',
+    loaded: true,
+  });
+  // In Cinzel, the guide lines fall at the top of perfectionist's letters and at their foot
+  const {lines, top, baseline} = await perfectionist(page).evaluate(word => {
+    const box = word.getBoundingClientRect();
+    const before = getComputedStyle(word, '::before');
+    const linesTop = box.top + parseFloat(before.top);
+    // The baseline: where an empty box set on the word's line sits
+    const probe = document.createElement('span');
+    probe.style.display = 'inline-block';
+    probe.style.height = '0';
+    word.append(probe);
+    const foot = probe.getBoundingClientRect().bottom;
+    probe.remove();
+    // The letters' top, from how far the word's ink rises above the baseline
+    const {fontStyle, fontWeight, fontSize, fontFamily} =
+      getComputedStyle(word);
+    const context = document.createElement('canvas').getContext('2d')!;
+    context.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+    const rise = context.measureText(
+      word.textContent ?? '',
+    ).actualBoundingBoxAscent;
+    return {
+      lines: before.backgroundPositionY
+        .split(',')
+        .map(offset => linesTop + parseFloat(offset)),
+      top: foot - rise,
+      baseline: foot,
+    };
+  });
+  const [upper, lower] = lines;
+  expect(Math.abs(upper - top)).toBeLessThan(1.5);
+  expect(Math.abs(lower - baseline)).toBeLessThan(1.5);
 });

@@ -27,15 +27,12 @@ export const roleItems = () =>
     .getByRole('listitem')
     .elements();
 
-/** What draws a role word: the element its lettering is set on */
-export const roleWord = (index: number) =>
-  roleItems()[index].firstElementChild as HTMLElement;
-
-/** The pieces the cracked word is drawn in: every copy of it a reader sees */
-export const crackedPieces = () =>
-  Array.from(roleWord(1).querySelectorAll('[aria-hidden="true"]')).filter(
-    piece => getComputedStyle(piece).visibility !== 'hidden',
-  ) as HTMLElement[];
+/**
+ * What draws a role word, or one of its parts: the element its lettering is
+ * set on. pragmatic perfectionist has two parts, each lettered on its own.
+ */
+export const roleWord = (index: number, part = 0) =>
+  roleItems()[index].children[part] as HTMLElement;
 
 /** An `rgb(…)` colour's red, green and blue, from 0 to 255 */
 export const channels = (colour: string) =>

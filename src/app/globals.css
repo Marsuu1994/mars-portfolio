@@ -144,10 +144,12 @@
     var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
-  /* Two faces for About's role words alone: pixel letters and an elegant italic */
+  /* Three faces for About's role words alone: pixel letters, an elegant italic and carved capitals */
   --font-pixel:
     var(--font-monocraft), var(--font-geist-mono), ui-monospace, monospace;
   --font-elegant: var(--font-cormorant), Garamond, Georgia, serif;
+  /* Carved Roman capitals, its lower case drawn as small capitals: About's perfectionist */
+  --font-carved: var(--font-cinzel), Georgia, serif;
   /* The sheet's hairline edge and soft shadow on the desk */
   --shadow-sheet: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow);
   /* The current rail dot's red ring, a gap of desk inside it */
@@ -181,6 +183,15 @@
   --animate-tooltip-out: tooltip-out 0.2s ease forwards;
   /* The rainbow flows through About's raver, one whole rainbow every 2.6s, forever */
   --animate-rainbow-flow: rainbow-flow 2.6s linear infinite;
+  /*
+   * The grey wash drifts through About's critical thinker: each patch along
+   * the word and back, at a pace of its own, so together they never fall
+   * into step
+   */
+  --animate-grey-wash:
+    grey-wash-first 8.3s ease-in-out infinite alternate,
+    grey-wash-second 11.7s ease-in-out infinite alternate,
+    grey-wash-third 6.1s ease-in-out infinite alternate;
   /* A toast, or the demo video's Replay button, fades in and out where it sits */
   --animate-fade-in: fade-in 0.2s ease;
   --animate-fade-out: fade-out 0.2s ease forwards;
@@ -223,6 +234,21 @@
     }
     to {
       background-position: var(--rainbow-width) 0;
+    }
+  }
+  @keyframes grey-wash-first {
+    to {
+      --grey-wash-first: 4.4em;
+    }
+  }
+  @keyframes grey-wash-second {
+    to {
+      --grey-wash-second: 4.8em;
+    }
+  }
+  @keyframes grey-wash-third {
+    to {
+      --grey-wash-third: 3.6em;
     }
   }
   @keyframes fade-in {
@@ -318,6 +344,90 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+/*
+ * How far each patch of the grey wash has drifted from where it starts.
+ * Registered as lengths so that an animation can move them.
+ */
+@property --grey-wash-first {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --grey-wash-second {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --grey-wash-third {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * The grey wash: letters in ink, with three soft patches of the paler greys
+ * showing through them, the first and third drifting right, the second left
+ * (`animate-grey-wash`). The greys fade the letters toward the page in both
+ * themes.
+ */
+@utility grey-wash {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(closest-side, var(--ink-faint), transparent),
+    radial-gradient(closest-side, var(--ink-muted), transparent),
+    radial-gradient(closest-side, var(--ink-faint), transparent);
+  background-size:
+    2.4em 1.5em,
+    3em 1.8em,
+    2.1em 1.4em;
+  background-repeat: no-repeat;
+  background-position:
+    calc(0.3em + var(--grey-wash-first)) 0.1em,
+    calc(5.6em - var(--grey-wash-second)) -0.2em,
+    calc(3.2em + var(--grey-wash-third)) 0.15em;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/*
+ * A type designer's guide lines under a word set in Cinzel: two faint red
+ * lines, at the top of its small capitals and at its baseline, reaching a
+ * little past the word at each end, and a small upright tick at each end of
+ * the lower line. The word's letters show over them. Where the lines fall is
+ * measured on Cinzel, in a line 1em tall.
+ */
+@utility guide-lines {
+  --guide-top: 0.2em;
+  --guide-base: 0.8em;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &::before {
+    inset: 0 -0.28em;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 var(--guide-top) / 100%
+        1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 0 var(--guide-base) / 100%
+        1px no-repeat;
+  }
+  &::after {
+    left: -0.06em;
+    right: -0.06em;
+    top: calc(var(--guide-base) - 0.12em);
+    height: 0.25em;
+    border-inline: 1px solid var(--accent);
+  }
 }
 
 /*

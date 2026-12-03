@@ -2,6 +2,7 @@ import {classNames} from '@/components/ui/classNames';
 import type {RoleWord} from '@/content/aboutSection';
 import type {Section} from '@/content/sections';
 import {SectionShell} from '../sections/SectionShell';
+import {cinzelFont} from './cinzelFont';
 import {monocraftFont} from './monocraftFont';
 import {RoleWords} from './RoleWords';
 
@@ -28,6 +29,7 @@ export const AboutSection = ({
     section={section}
     className={classNames(
       monocraftFont.variable,
+      cinzelFont.variable,
       // Three fifths of the window; the header's height on top, so the content centres below it
       'flex min-h-[60svh] items-center pt-14 max-phone:pt-[50px]',
     )}
