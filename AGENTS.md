@@ -30,7 +30,7 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, or per section with content of its own; common/ for a part several sections share; spec v2
@@ -81,7 +81,7 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Adding a rule
 
@@ -104,9 +104,10 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
-  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and also sends the mockup's file into the conversation (`SendUserFile`), so the owner can open it with a tap in the Claude app on a phone.
+  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
   - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
+  - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
@@ -171,7 +172,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
-  2. README Current State: update the row of each part the change touches, and the status line when a version moves. It stays one line and one table — each part, its content and its status in a few words; the detail lives in the specs.
+  2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
