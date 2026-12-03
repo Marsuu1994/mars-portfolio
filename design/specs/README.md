@@ -1,6 +1,6 @@
 # Specs
 
-> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities. The examples below (the board, its server) are the product's; the rules hold the same here.
+> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (Items and IDs) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
 
 One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
@@ -30,6 +30,7 @@ Sections, in order:
 ### Items and IDs
 
 - Every item starts with an ID: `<AREA>-n` (`COL-2`, `BL-5`), `A` for actions, `R` for rules, `J` for journeys. A new ID is one more than the highest its area has in the doc (`BL-9` → `BL-10`), whether the item is new or replaces a changed one. IDs are never renumbered. When the highest ID of an area is deleted, the next new item takes its number again: an ID names one item in the spec as it stands, and an older PR or review that names it meant the item of its day.
+- **Sub-IDs**: each bullet of an item has an ID of its own, a sub-ID: the item's ID, a dash and a number (`ROLE-1-2`, `J1-3`). A sub-ID follows every rule here for IDs, and the item's ID still names its own sentence. Sub-IDs go one level only: a bullet under a bullet has no ID, so `ROLE-1-1-1` is never written.
 - Items sit where a reader looks for them, not in ID order: the IDs only name items. A new item sits beside the one it replaces or the ones it belongs with, and an area with many items on one subject gives them a `###` heading of their own (Board › Backlog › Groups).
 - One ID is one thing a test's title can state in a sentence. A card's parts are one item, not one per field. Two statements are two items, even about the same thing: Done cards locked on the board is one, the server refusing the move another.
 - A fact is stated once, in the item it belongs to. Another item that needs it points to that item's ID instead of saying it again.

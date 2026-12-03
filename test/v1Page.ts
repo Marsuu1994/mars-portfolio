@@ -75,10 +75,10 @@ export const brand = (page: Page) =>
   page.getByRole('link', {name: BRAND_LABEL});
 export const seal = (page: Page) =>
   page.getByRole('banner').getByRole('button');
+export const rail = (page: Page) =>
+  page.getByRole('navigation', {name: RAIL_LABEL});
 export const railDot = (page: Page, section: Section) =>
-  page
-    .getByRole('navigation', {name: RAIL_LABEL})
-    .getByRole('link', {name: railDotLabel(section)});
+  rail(page).getByRole('link', {name: railDotLabel(section)});
 export const sectionTitle = (page: Page, section: Section) =>
   page.getByRole('heading', {level: 2, name: section.title, exact: true});
 

@@ -148,7 +148,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-2 the three boxes are App - Jarvis, Systems - Email V2 Migration and Platform - Chase Commerce Center, each name on its seal strip, with nothing at the strip right end', () => {
+  it('SEC-2 SEC-2-1 SEC-2-2 SEC-2-3 the three boxes are App - Jarvis, Systems - Email V2 Migration and Platform - Chase Commerce Center, each name on its seal strip, with nothing at the strip right end', () => {
     const regions = Array.from(
       sectionOf(WORK).querySelectorAll('[role="region"]'),
     );
@@ -162,7 +162,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-6 each box is wider than the one above and the last is as wide as the content: on desktop all on the left, about two thirds and four fifths above it; on a phone all centred, about seven tenths and a little under nine tenths', () => {
+  it('SEC-6 SEC-6-1 SEC-6-2 each box is wider than the one above and the last is as wide as the content: on desktop all on the left, about two thirds and four fifths above it; on a phone all centred, about seven tenths and a little under nine tenths', () => {
     const content = boxOf(contentOf());
     const [first, second, last] = BOX_NAMES.map(name =>
       boxOf(boxElement(name)),
@@ -195,7 +195,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-7 between each two boxes, nothing but a level arrow down from the middle of the upper box on desktop, or on a phone the zoom lines from the upper box bottom corners to the lower box top corners', () => {
+  it('SEC-7 SEC-7-1 SEC-7-2 between each two boxes, nothing but a level arrow down from the middle of the upper box on desktop, or on a phone the zoom lines from the upper box bottom corners to the lower box top corners', () => {
     const between = shownBetweenBoxes();
     expect(between).toHaveLength(2);
     const red = resolveColour('var(--accent)');
@@ -274,7 +274,7 @@ describe('work section', () => {
     }
   });
 
-  it('FIG-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
+  it('FIG-2 FIG-2-1 FIG-2-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
     for (const name of [APP, SYSTEMS]) {
       const figure = shownFigure(name);
       const before = boxOf(wordIn(figure, BEFORE_LABEL)!);

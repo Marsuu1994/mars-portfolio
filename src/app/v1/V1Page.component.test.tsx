@@ -93,7 +93,7 @@ describe('home page', () => {
       expect(header().getBoundingClientRect().top).toBe(0);
     });
 
-    it('HD-2 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
+    it('HD-2 HD-2-1 HD-2-2 HD-2-3 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
       // Left to right on screen, whatever their order in the page's markup
       const links = headerLinks()
         .elements()
@@ -156,7 +156,7 @@ describe('home page', () => {
       await expect.poll(() => linkLook(about).dark).toBe(false);
     });
 
-    it('HD-4 MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+    it('HD-4 HD-4-1 HD-4-2 MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
       const link = headerLinks().nth(2);
       await userEvent.hover(link);
       if (isPhone()) {
@@ -169,7 +169,7 @@ describe('home page', () => {
       await expect.poll(() => linkLook(link.element()).dark).toBe(true);
     });
 
-    it('RL-1 desktop: the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom; phone: there is no rail', async () => {
+    it('RL-1 RL-1-1 RL-1-2 desktop: the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom; phone: there is no rail', async () => {
       if (isPhone()) {
         await nextFrames(2);
         expect(rail().query()).toBeNull();
@@ -235,7 +235,7 @@ describe('home page', () => {
       }
     });
 
-    it('RL-4 MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
+    it('RL-4 RL-4-1 RL-4-2 RL-4-3 MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
       // A phone has no rail (RL-1)
       if (isPhone()) return;
       await scrollSectionTo(PROJECTS, 0);
@@ -297,7 +297,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-11 five sections, in order: About shows its content, and Mars Workbench, Projects, Work and Contact their title and their content', () => {
+    it('SEC-11 SEC-11-1 SEC-11-2 SEC-11-3 SEC-11-4 SEC-11-5 five sections, in order: About shows its content, and Mars Workbench, Projects, Work and Contact their title and their content', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
       expect(sections.map(section => section.id)).toEqual([
         'about',
@@ -361,7 +361,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-3 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', () => {
+    it('SEC-3 SEC-3-1 SEC-3-2 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', () => {
       for (const section of SECTIONS) {
         const {left, width} = sectionOf(section).getBoundingClientRect();
         if (isPhone()) {
@@ -383,7 +383,7 @@ describe('home page', () => {
       }
     });
 
-    it("SEC-6 a section's content sits across the sheet on desktop and across the screen on a phone, with the same margin on each side", () => {
+    it("SEC-6 SEC-6-1 SEC-6-2 a section's content sits across the sheet on desktop and across the screen on a phone, with the same margin on each side", () => {
       /** Asserts where a part of a section's content sits in its section. */
       const expectInPlace = (
         part: Element,
@@ -457,7 +457,7 @@ describe('home page', () => {
       expect(scrollsSmoothly(toTop, 0)).toBe(true);
     });
 
-    it('MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s; a system change switches at once', async () => {
+    it('MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
       await userEvent.click(seal());
       const fades = motionsOnPage().filter(
         ({name}) => name === 'background-color' || name === 'color',
@@ -469,7 +469,7 @@ describe('home page', () => {
       await expect.poll(pageIsInk).toBe(true);
     });
 
-    it('MO-5 a change of the system setting switches every colour at once, with no fade', async () => {
+    it('MO-5-2 a change of the system setting switches every colour at once, with no fade', async () => {
       await commands.emulateMedia({colorScheme: 'dark'});
       await expect.poll(pageIsInk).toBe(true);
       await nextFrames();
@@ -512,7 +512,7 @@ describe('home page', () => {
       await renderHomePage();
     });
 
-    it('MO-1 a header link, the brand and a dot jump to their section at once', async () => {
+    it('MO-1-1 a header link, the brand and a dot jump to their section at once', async () => {
       // A phone has no rail (RL-1), so it goes to Work by its header link
       const toWork = isPhone() ? headerLinks().nth(3) : railDot(WORK);
       for (const [target, section] of [
@@ -526,7 +526,7 @@ describe('home page', () => {
       }
     });
 
-    it('TH-2 MO-5 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
+    it('TH-2 MO-5-1 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const before = fireworksLightness();
       await userEvent.click(seal());
@@ -536,7 +536,7 @@ describe('home page', () => {
       expect(fireworksLightness()).toBeGreaterThan(before + 0.05);
     });
 
-    it('MO-6 MO-7 MO-8 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
+    it('MO-6-1 MO-7-1 MO-8-1 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
       if (!isPhone()) {
         await userEvent.hover(railDot(PROJECTS));
         await expect.element(tooltip(DOT_NAMES[2])).toBeVisible();

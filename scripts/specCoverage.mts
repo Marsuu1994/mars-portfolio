@@ -16,6 +16,15 @@
  */
 const ID = String.raw`(?:[A-Z]+-\d+|[ARJ]\d+)(?:-\d+)?`;
 
+/** A list item whose ID goes a second level down (`ROLE-1-1-1`), which a spec never writes. */
+const NESTED_SUB_ID = new RegExp(
+  String.raw`^\s*-\s+(?:\*\((?:pending|removing|bug)\)\*\s+)?\*\*((?:[A-Z]+-\d+|[ARJ]\d+)(?:-\d+){2,})\b`,
+);
+
+/** The item a sub-ID belongs to: `ROLE-1` for `ROLE-1-2`, `J1` for `J1-3`; null for an item's own ID. */
+const parentOf = (id: string): string | null =>
+  id.match(/^([A-Z]+-\d+|[ARJ]\d+)-\d+$/)?.[1] ?? null;
+
 /** An item's marker, read only where it belongs: before the ID (`*(pending)* **BL-8**`). */
 const MARKER = String.raw`\*\((pending|removing|bug)\)\*`;
 
@@ -242,7 +251,8 @@ const findHolders = (specs: Spec[], testFiles: TestFile[]) => {
  * Everything wrong between the v2 specs and the tests, one sentence each:
  * a marker written after its ID, an item no test holds, a bug no `it.fails` holds, an item that isn't a bug
  * held only by `it.fails`, a title naming an ID its spec doesn't have (or one
- * still pending), an ID used twice, and a skipped block in a test file.
+ * still pending), an ID used twice, a sub-ID two levels down or without its
+ * item, and a skipped block in a test file.
  */
 export const findSpecProblems = (
   specs: Spec[],
@@ -250,12 +260,29 @@ export const findSpecProblems = (
 ): string[] => {
   const {problems, itemsBySpec, holdersBySpec} = findHolders(specs, testFiles);
 
+  for (const {path, markdown} of specs) {
+    for (const line of markdown.split('\n')) {
+      const nested = line.match(NESTED_SUB_ID)?.[1];
+      if (nested) {
+        problems.push(
+          `${path}: ${nested} goes two levels down — a sub-ID is one level only (\`ROLE-1-1\`), and a bullet under it has no ID.`,
+        );
+      }
+    }
+  }
+
   for (const [specPath, items] of itemsBySpec) {
     const seen = new Set<string>();
     const holders = holdersBySpec.get(specPath);
     for (const {id, pending, bug, misplacedMarker} of items) {
       if (seen.has(id)) problems.push(`${specPath}: ${id} is used twice.`);
       seen.add(id);
+      const parent = parentOf(id);
+      if (parent && !items.some(item => item.id === parent)) {
+        problems.push(
+          `${specPath}: ${id} is a sub-ID, but its item ${parent} isn't in the spec — a sub-ID sits under its item.`,
+        );
+      }
       if (misplacedMarker) {
         problems.push(
           `${specPath}: ${id}'s marker sits after its ID, where it isn't read — move it before the ID: \`${misplacedMarker}\`.`,

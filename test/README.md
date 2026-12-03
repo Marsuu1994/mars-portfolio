@@ -86,11 +86,11 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 ## Spec IDs
 
-A page with a spec (`design/specs/README.md`) has an ID on every item, and a test names the IDs it holds at the start of its title: `it('RL-4 MO-8 …')`, `test('J1 J2 …')`, a journey's `test.step('A1 …')`.
+A page with a spec (`design/specs/README.md`) has an ID on every item and a sub-ID on every bullet, one level only (`design/specs/README.md` › Items and IDs › Sub-IDs), and a test names the IDs it holds at the start of its title: `it('RL-4 MO-8 …')`, `test('J1 J1-1 J1-2 …')`, a journey's `test.step('A1 …')`.
 
 - **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`.
 - **Write it from the item's text**: the assertions are the outcomes the item states — its counts, caps, order and what is absent — read off the item, not off the code under test.
 - **Write tests sparingly**: the IDs one scenario can assert together share one test; split only when the layer differs or the scenario needs its own setup.
 - **A title names only what the test proves**: for each ID in its title, the test has an assertion that fails when that item breaks. A journey step that only reaches a state names no ID.
-- **`npm run check:spec`** (CI) fails when an item no test holds, a `(bug)` item no `it.fails` holds, a title naming an ID its spec doesn't have or one still pending, an item that isn't a `(bug)` held only by an `it.fails`, an ID used twice, or a doc in `design/specs/` with no IDs. A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
+- **`npm run check:spec`** (CI) fails when an item no test holds, a `(bug)` item no `it.fails` holds, a title naming an ID its spec doesn't have or one still pending, an item that isn't a `(bug)` held only by an `it.fails`, an ID used twice, a sub-ID more than one level down (`ROLE-1-1-1`, `J1-1-1`) or without its item, or a doc in `design/specs/` with no IDs. A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
 - **`npm run check:spec -- --list <page>`** prints the page's items, each with where it stands (held, pending, removing, bug) and the tests holding it. CI writes the same list for every spec into the job summary.

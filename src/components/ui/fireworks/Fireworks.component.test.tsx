@@ -155,7 +155,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
+    it("FW-7 FW-7-1 FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -182,7 +182,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
+    it("FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
       if (!isPhone()) return;
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -231,7 +231,7 @@ describe('Fireworks', () => {
   });
 
   describe('under reduced motion', () => {
-    it('MO-9 FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
+    it('MO-9-1 FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -256,7 +256,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
+    it("FW-7-1 FW-7-2 MO-9-1 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);

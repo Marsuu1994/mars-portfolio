@@ -18,24 +18,24 @@
 
 - **SEC-1** The section shows, from top to bottom: its title, the tagline and the three cases' boxes.
 - **SEC-2** The three boxes, from top to bottom, each with its name on its seal strip (display-box.md BOX-3):
-  - **App - Jarvis**;
-  - **Systems - Email V2 Migration**;
-  - **Platform - Chase Commerce Center**.
+  - **SEC-2-1** **App - Jarvis**;
+  - **SEC-2-2** **Systems - Email V2 Migration**;
+  - **SEC-2-3** **Platform - Chase Commerce Center**.
 
   Nothing shows at the right end of a seal strip.
 - **SEC-6** Each box is wider than the one above it, and the last box is as wide as the section's content.
-  - desktop: all three line up on the left; the first box is about two thirds of that width, and the second about four fifths;
-  - phone: all three are centred; the first box is about seven tenths of that width, and the second a little under nine tenths.
+  - **SEC-6-1** desktop: all three line up on the left; the first box is about two thirds of that width, and the second about four fifths;
+  - **SEC-6-2** phone: all three are centred; the first box is about seven tenths of that width, and the second a little under nine tenths.
 - **SEC-7** Between the App and the Systems box, and between the Systems and the Platform box:
-  - desktop: a level arrow, running down from the middle of the upper box's bottom edge to the top edge of the box below, and pointing down;
-  - phone: no arrow, and in its place the zoom lines: the left one runs from the upper box's bottom-left corner to the lower box's top-left corner, and the right one from the upper box's bottom-right corner to the lower box's top-right corner. Nothing else is between the two boxes.
+  - **SEC-7-1** desktop: a level arrow, running down from the middle of the upper box's bottom edge to the top edge of the box below, and pointing down;
+  - **SEC-7-2** phone: no arrow, and in its place the zoom lines: the left one runs from the upper box's bottom-left corner to the lower box's top-left corner, and the right one from the upper box's bottom-right corner to the lower box's top-right corner. Nothing else is between the two boxes.
 
 ## Complexity figure
 
 - **FIG-1** A box's picture is its case's complexity figure, as wide as the box, with no peek of another drawing.
 - **FIG-2** The App and the Systems figures each have a Before and an After:
-  - desktop: Before on the left and After on the right, with an arrow between them pointing to After;
-  - phone: Before above After, with an arrow between them pointing down.
+  - **FIG-2-1** desktop: Before on the left and After on the right, with an arrow between them pointing to After;
+  - **FIG-2-2** phone: Before above After, with an arrow between them pointing down.
 - **FIG-3** The Platform figure is a single drawing, with no Before or After. On a phone it is laid out narrower and taller, showing the same things.
 
 ## View more
@@ -59,8 +59,8 @@
 ## Journeys
 
 - **J1 Looking at the work - desktop**:
-  - open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-6, SEC-7); the App figure shows Before on the left of After (FIG-2)
-  - click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-1** open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-6, SEC-7); the App figure shows Before on the left of After (FIG-2)
+  - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
 - **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
-  - the three boxes are centred, each wider than the one above, with zoom lines between each two instead of a level arrow (SEC-6, SEC-7)
-  - the App figure shows Before above After (FIG-2)
+  - **J3-1** the three boxes are centred, each wider than the one above, with zoom lines between each two instead of a level arrow (SEC-6, SEC-7)
+  - **J3-2** the App figure shows Before above After (FIG-2)

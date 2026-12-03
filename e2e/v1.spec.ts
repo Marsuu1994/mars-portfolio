@@ -16,6 +16,7 @@ import {
   isPhone,
   openV1Page,
   pageIsInk,
+  rail,
   railDot,
   seal,
   dotsFilled,
@@ -60,7 +61,7 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
+test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J1-6 J1-7 J1-8 J1-9 J2 J2-1 J2-2 J2-3 J2-4 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -73,6 +74,8 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await expectTheme(page, Theme.Paper);
     await expectCurrent(page, 0);
     if (desktop) expect(await fillShare(page)).toBe(0);
+    // On a phone there is no rail to look at or point at (J2-1, J2-3)
+    else await expect(rail(page)).toHaveCount(0);
     await expect(brand(page).getByText('Mars', {exact: true})).toBeVisible({
       visible: !isPhone(page),
     });
@@ -135,7 +138,7 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
   });
 });
 
-test('ST-1 TH-1 before any script runs, the page and the seal already show the system theme', async ({
+test('ST-1 ST-1-1 ST-1-2 TH-1 before any script runs, the page and the seal already show the system theme', async ({
   browser,
   page,
 }) => {
@@ -154,7 +157,7 @@ test('ST-1 TH-1 before any script runs, the page and the seal already show the s
   }
 });
 
-test('SEC-9 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
+test('SEC-9 SEC-9-1 SEC-9-2 SEC-9-3 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {

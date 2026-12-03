@@ -85,7 +85,7 @@ New UI runs through three issues in order, each closed by its own PR: `design`, 
 
 ### Adding a rule
 
-Every rule has one home, and everything else points to it: code taste and the rules every task needs live in this file, and a rule only one kind of file needs lives where the table above says. A skill, a subagent or a `.claude/context/` file points to a rule's home and never restates it. A rule a linter or script can check goes into the tool, with at most one line here. A rule that overlaps an existing one rewrites that rule instead of adding a second.
+Every rule has one home, and everything else points to it: code taste and the rules every task needs live in this file, and a rule only one kind of file needs lives where the table above says. A skill, a subagent or a `.claude/context/` file points to a rule's home and never restates it. A rule a linter or script can check goes into the tool, with at most one line here. A rule that overlaps an existing one rewrites that rule instead of adding a second. Before adding a rule, read the whole doc it goes into for rules it would repeat: move what they share into one place they all point to, or write only what is new and say which rule the rest follows (a sub-ID is an ID for a bullet, and follows the rules for IDs).
 
 ### Spike first for complex tasks
 

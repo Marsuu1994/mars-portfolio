@@ -13,8 +13,8 @@
 
 - **CT-1** Contact shows, from top to bottom: its title, its tagline, and the three contact lines.
 - **CT-2** The three contact lines, in this order: **Email**, **LinkedIn**, **GitHub**. Each shows its name with its address below it.
-  - desktop: the three sit side by side in one row;
-  - phone: one line under the other.
+  - **CT-2-1** desktop: the three sit side by side in one row;
+  - **CT-2-2** phone: one line under the other.
 - **CT-3** Contact is at least 60% of the window tall, with its content halfway down it. When its content is taller, Contact is as tall as its content.
 - **CT-4** The three addresses, shown and opened: **cljmars@gmail.com**, **linkedin.com/in/liangjun-chu** and **github.com/marsuu1994**.
 
@@ -38,9 +38,9 @@
 ## Journeys
 
 - **J1 Reaching Mars - desktop**:
-  - click **Contact** in the header: the page scrolls to the bottom, to Contact
-  - point at the GitHub address (A3): it's underlined
-  - click the GitHub address (A2): GitHub opens in a new tab, and the page stays where it was
-  - click the Email address (A1): a new email to Mars opens in the mail app
+  - **J1-1** click **Contact** in the header: the page scrolls to the bottom, to Contact
+  - **J1-2** point at the GitHub address (A3): it's underlined
+  - **J1-3** click the GitHub address (A2): GitHub opens in a new tab, and the page stays where it was
+  - **J1-4** click the Email address (A1): a new email to Mars opens in the mail app
 - **J2 Reaching Mars - mobile**: J1 on a phone, with the same steps, except:
-  - point at the GitHub address: nothing changes on a phone (A3), so this step is left out
+  - **J2-1** point at the GitHub address: nothing changes on a phone (A3), so this step is left out

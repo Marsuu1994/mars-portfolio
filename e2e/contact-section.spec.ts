@@ -17,7 +17,7 @@ const EMAIL_ADDRESS = 'cljmars@gmail.com';
 const GITHUB_ADDRESS = 'github.com/marsuu1994';
 const GITHUB_URL = 'https://github.com/marsuu1994';
 
-test('J1 J2 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
+test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -28,12 +28,13 @@ test('J1 J2 reaching Mars: to Contact, point at GitHub, open it in a new tab, th
   });
 
   const github = page.getByRole('link', {name: GITHUB_ADDRESS, exact: true});
-  if (!isPhone(page)) {
-    await test.step('A3 point at the GitHub address: it is underlined', async () => {
-      await github.hover();
-      await expect(github).toHaveCSS('text-decoration-line', 'underline');
-    });
-  }
+  await test.step('A3 point at the GitHub address: it is underlined on desktop, and nothing changes on a phone', async () => {
+    await github.hover();
+    await expect(github).toHaveCSS(
+      'text-decoration-line',
+      isPhone(page) ? 'none' : 'underline',
+    );
+  });
 
   await test.step('A2 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
     // GitHub itself is stood in for, so the journey never leaves the test

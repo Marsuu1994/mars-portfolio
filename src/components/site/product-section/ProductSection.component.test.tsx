@@ -130,7 +130,7 @@ describe('product section', () => {
       }
     });
 
-    it('CAP-1 the caption reads its line with no break of its own: on one line on desktop, wrapping where it runs out of room on a phone', () => {
+    it('CAP-1 CAP-1-1 CAP-1-2 the caption reads its line with no break of its own: on one line on desktop, wrapping where it runs out of room on a phone', () => {
       const caption = page.getByText(CAPTION, {exact: true}).element();
       expect(caption.textContent).toBe(CAPTION);
       const lineHeight = parseFloat(getComputedStyle(caption).lineHeight);
@@ -147,7 +147,7 @@ describe('product section', () => {
       );
     });
 
-    it('SEC-5 MO-6 the cards sit in the order Design, Engineering, Product, Future, all four the same width: one to a row on desktop and on a phone, two to a row on a wide desktop; crossing 1440 changes it at once, with no motion', async () => {
+    it('SEC-5 SEC-5-1 SEC-5-2 MO-6 the cards sit in the order Design, Engineering, Product, Future, all four the same width: one to a row on desktop and on a phone, two to a row on a wide desktop; crossing 1440 changes it at once, with no motion', async () => {
       // Four cards and no more: each position on the page is one of theirs, in order
       const positions = page.getByText(/^\d+ \/ \d+$/).elements();
       expect(positions).toHaveLength(4);
@@ -276,7 +276,7 @@ describe('product section', () => {
       }
     });
 
-    it('CARD-5 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
+    it('CARD-5 CARD-5-1 CARD-5-2 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
       // Design's second case has the long description, and its first and third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
@@ -357,7 +357,7 @@ describe('product section', () => {
       }
     });
 
-    it('DRAW-4 MO-3 A6 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+    it('DRAW-4 DRAW-4-1 DRAW-4-2 MO-3 A6 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
       /** Points at an arrow of the Design card, and asserts what its strip does. */
       const expectDarkensWhenPointedAt = async (arrowOf: typeof nextArrow) => {
         const strip = () => arrowOf(DESIGN).element();
@@ -524,14 +524,14 @@ describe('product section', () => {
       await renderHomePage();
     });
 
-    it('MO-1 MO-2 MO-3 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
+    it('MO-1-1 MO-2-1 MO-3-1 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
       const cardElement = card(DESIGN).element();
       const next = () => nextArrow(DESIGN).element() as HTMLButtonElement;
       const previous = () =>
         previousArrow(DESIGN).element() as HTMLButtonElement;
       const [, second] = drawings(DESIGN);
 
-      // MO-1, and MO-2 for the arrow on the left coming in
+      // MO-1-1, and MO-2-1 for the arrow on the left coming in
       let tracking = trackStripScroll(DESIGN, 400);
       let motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -541,7 +541,7 @@ describe('product section', () => {
       expect(opacityOf(caseText(DESIGN))).toBe('1');
       expect(opacityOf(previous())).toBe('1');
 
-      // MO-2 for the chevron on the right going
+      // MO-2-1 for the chevron on the right going
       tracking = trackStripScroll(DESIGN, 400);
       motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -550,7 +550,7 @@ describe('product section', () => {
       expect(positionOf(DESIGN)).toBe('3 / 3');
       expect(opacityOf(next())).toBe('0');
 
-      // MO-3
+      // MO-3-1
       if (!isPhone()) {
         motions = mostMotionsDuring(cardElement, 400);
         await userEvent.hover(previousArrow(DESIGN));

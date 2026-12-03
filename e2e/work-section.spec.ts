@@ -24,7 +24,7 @@ const box = (page: Page, name: string) =>
 const shownAppFigure = (page: Page) =>
   box(page, APP).getByRole('img').locator('visible=true');
 
-test('J1 J3 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
+test('J1 J1-1 J1-2 J3 J3-1 J3-2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
