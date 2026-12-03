@@ -531,7 +531,7 @@ describe('product section', () => {
         previousArrow(DESIGN).element() as HTMLButtonElement;
       const [, second] = drawings(DESIGN);
 
-      // MO-1, and MO-2 for the arrow on the left coming in
+      // MO-1-1, and MO-2-1 for the arrow on the left coming in
       let tracking = trackStripScroll(DESIGN, 400);
       let motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -541,7 +541,7 @@ describe('product section', () => {
       expect(opacityOf(caseText(DESIGN))).toBe('1');
       expect(opacityOf(previous())).toBe('1');
 
-      // MO-2 for the chevron on the right going
+      // MO-2-1 for the chevron on the right going
       tracking = trackStripScroll(DESIGN, 400);
       motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -550,7 +550,7 @@ describe('product section', () => {
       expect(positionOf(DESIGN)).toBe('3 / 3');
       expect(opacityOf(next())).toBe('0');
 
-      // MO-3
+      // MO-3-1
       if (!isPhone()) {
         motions = mostMotionsDuring(cardElement, 400);
         await userEvent.hover(previousArrow(DESIGN));

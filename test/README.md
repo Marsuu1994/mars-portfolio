@@ -86,7 +86,7 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 ## Spec IDs
 
-A page with a spec (`design/specs/README.md`) has an ID on every item, and on every bullet of an item a sub-ID, and a test names the IDs it holds at the start of its title: `it('RL-4 MO-8 …')`, `test('J1 J1-1 J1-2 …')`, a journey's `test.step('A1 …')`.
+A page with a spec (`design/specs/README.md`) has an ID on every item and a sub-ID on every bullet (`design/specs/README.md` › Items and IDs), and a test names the IDs it holds at the start of its title: `it('RL-4 MO-8 …')`, `test('J1 J1-1 J1-2 …')`, a journey's `test.step('A1 …')`.
 
 - **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`.
 - **Write it from the item's text**: the assertions are the outcomes the item states — its counts, caps, order and what is absent — read off the item, not off the code under test.

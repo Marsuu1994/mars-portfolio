@@ -16,6 +16,7 @@ import {
   isPhone,
   openV1Page,
   pageIsInk,
+  rail,
   railDot,
   seal,
   dotsFilled,
@@ -73,6 +74,8 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J1-6 J1-7 J1-8 J1-9 J2 J2-1 J2-2 J2-3 J2-4 rea
     await expectTheme(page, Theme.Paper);
     await expectCurrent(page, 0);
     if (desktop) expect(await fillShare(page)).toBe(0);
+    // On a phone there is no rail to look at or point at (J2-1, J2-3)
+    else await expect(rail(page)).toHaveCount(0);
     await expect(brand(page).getByText('Mars', {exact: true})).toBeVisible({
       visible: !isPhone(page),
     });

@@ -28,12 +28,13 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub,
   });
 
   const github = page.getByRole('link', {name: GITHUB_ADDRESS, exact: true});
-  if (!isPhone(page)) {
-    await test.step('A3 point at the GitHub address: it is underlined', async () => {
-      await github.hover();
-      await expect(github).toHaveCSS('text-decoration-line', 'underline');
-    });
-  }
+  await test.step('A3 point at the GitHub address: it is underlined on desktop, and nothing changes on a phone', async () => {
+    await github.hover();
+    await expect(github).toHaveCSS(
+      'text-decoration-line',
+      isPhone(page) ? 'none' : 'underline',
+    );
+  });
 
   await test.step('A2 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
     // GitHub itself is stood in for, so the journey never leaves the test

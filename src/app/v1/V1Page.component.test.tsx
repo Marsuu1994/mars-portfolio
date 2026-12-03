@@ -457,7 +457,7 @@ describe('home page', () => {
       expect(scrollsSmoothly(toTop, 0)).toBe(true);
     });
 
-    it('MO-5 MO-5-2 pressing the seal fades every colour to the new theme together over about 0.45 s; a system change switches at once', async () => {
+    it('MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
       await userEvent.click(seal());
       const fades = motionsOnPage().filter(
         ({name}) => name === 'background-color' || name === 'color',
