@@ -17,7 +17,7 @@ WorkSection                        the section: title, tagline, the three cases
 ├── SectionShell                   ../sections: the address, margins and hairline every section shares
 │   ├── SectionHeading             ../sections: the title, Work, with the tagline below it
 │   │   └── SectionTitle           ../sections: the title
-│   └── the cases                  a column of WorkSection's own, every box on its left edge
+│   └── the cases                  a column of WorkSection's own: every box on its left edge on desktop, centred on a phone
 │       ├── DisplayBox × 3         ../../ui/display-box: the box, a level wider than the one above
 │       │   ├── CaseFigure         the picture: the case's complexity figure
 │       │   │   └── one figure     figures/: JarvisFigure, EmailFigure or CommerceCenterFigure

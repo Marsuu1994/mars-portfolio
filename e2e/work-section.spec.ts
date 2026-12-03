@@ -34,9 +34,12 @@ test('J1 J2 looking at the work: three boxes growing a level at a time, the App 
     const boxes = await Promise.all(
       BOX_NAMES.map(name => box(page, name).boundingBox()),
     );
+    // The line the boxes share: their left edge on desktop, their middle on a phone (SEC-3)
+    const lineOf = ({x, width}: {x: number; width: number}) =>
+      isPhone(page) ? x + width / 2 : x;
     for (let i = 1; i < boxes.length; i++) {
       expect(boxes[i]!.width).toBeGreaterThan(boxes[i - 1]!.width);
-      expect(boxes[i]!.x).toBeCloseTo(boxes[0]!.x, 0);
+      expect(lineOf(boxes[i]!)).toBeCloseTo(lineOf(boxes[0]!), 0);
       // The gap between two boxes holds a level arrow
       const arrow = await box(page, BOX_NAMES[i - 1])
         .locator('xpath=following-sibling::*[1]')

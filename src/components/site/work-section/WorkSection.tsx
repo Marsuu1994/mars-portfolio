@@ -50,7 +50,10 @@ export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
       contentClassName="flex flex-col gap-7"
     >
       <SectionHeading section={section} tagline={tagline} />
-      <div className="flex flex-col items-start">{cases.map(renderCase)}</div>
+      {/* The boxes line up on the left on desktop, and are centred on a phone (spec SEC-3) */}
+      <div className="flex flex-col items-start max-phone:items-center">
+        {cases.map(renderCase)}
+      </div>
     </SectionShell>
   );
 };

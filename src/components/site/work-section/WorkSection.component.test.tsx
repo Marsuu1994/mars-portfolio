@@ -133,13 +133,18 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-3 each box is wider than the one above, all three line up on the left, and the last is as wide as the content: on desktop about two thirds and four fifths above it, on a phone about seven eighths and a little more', () => {
+  it('SEC-3 each box is wider than the one above and the last is as wide as the content: on desktop all three line up on the left, about two thirds and four fifths above it; on a phone all three are centred, about seven eighths and a little more', () => {
     const content = boxOf(contentOf());
     const [first, second, last] = BOX_NAMES.map(name =>
       boxOf(boxElement(name)),
     );
+    const middleOf = ({left, width}: DOMRect) => left + width / 2;
     for (const box of [first, second, last]) {
-      expect(Math.abs(box.left - content.left)).toBeLessThan(1);
+      if (isPhone()) {
+        expect(Math.abs(middleOf(box) - middleOf(content))).toBeLessThan(1);
+      } else {
+        expect(Math.abs(box.left - content.left)).toBeLessThan(1);
+      }
     }
     expect(Math.abs(last.width - content.width)).toBeLessThan(1);
     const firstShare = first.width / content.width;

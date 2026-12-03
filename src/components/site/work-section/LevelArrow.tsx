@@ -2,7 +2,7 @@ import type {CSSProperties} from 'react';
 import {classNames} from '@/components/ui/classNames';
 
 interface LevelArrowProps {
-  /** The widths of the box above it (`boxWidthStyle`), under whose middle it sits */
+  /** The widths of the box above it (`boxWidthStyle`), under whose middle it sits on desktop */
   upperBoxWidthStyle: CSSProperties;
 }
 
@@ -16,8 +16,8 @@ export const LevelArrow = ({upperBoxWidthStyle}: LevelArrowProps) => (
     aria-hidden="true"
     style={upperBoxWidthStyle}
     className={classNames(
-      // Under the middle of the box above: half its width, less half the arrow's own 12px
-      'ml-[calc(var(--box-width)/2-6px)] max-phone:ml-[calc(var(--box-width-phone)/2-6px)]',
+      // Under the middle of the box above: on desktop half its width, less half the arrow's own 12px; on a phone the column centres it, as it does the boxes
+      'ml-[calc(var(--box-width)/2-6px)] max-phone:ml-0',
       'block h-11 w-3 max-phone:h-9',
       // A 1px red line, dashed along its shaft
       'fill-none stroke-accent stroke-1 [stroke-linecap:round] [stroke-linejoin:round]',

@@ -14,8 +14,9 @@ const BOX_WIDTH_PERCENT: Record<WorkCaseId, {desktop: number; phone: number}> =
 
 /**
  * A case's widths as the CSS variables `--box-width` and
- * `--box-width-phone`: its box takes them, and so does the level arrow
- * below it, which sits under the box's middle.
+ * `--box-width-phone`: its box takes them, and on desktop, where the boxes
+ * line up on the left, the level arrow below it takes `--box-width` to sit
+ * under the box's middle. On a phone the boxes are centred, and so is the arrow.
  */
 export const boxWidthStyle = (caseId: WorkCaseId) => {
   const {desktop, phone} = BOX_WIDTH_PERCENT[caseId];

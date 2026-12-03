@@ -22,9 +22,9 @@
   - **Platform - Chase Commerce Center**.
 
   Nothing shows at the right end of a seal strip.
-- **SEC-3** Each box is wider than the one above it, and all three line up on the left. The last box is as wide as the section's content.
-  - desktop: the first box is about two thirds of that width, and the second about four fifths;
-  - phone: the boxes differ less, the first about seven eighths of that width and the second a little more.
+- **SEC-3** Each box is wider than the one above it. The last box is as wide as the section's content.
+  - desktop: all three line up on the left; the first box is about two thirds of that width, and the second about four fifths;
+  - phone: all three are centred; the boxes differ less, the first about seven eighths of that width and the second a little more.
 - **SEC-4** Two level arrows: one from the App box to the Systems box, one from the Systems box to the Platform box. Each runs down from the middle of the upper box's bottom edge to the top edge of the box below, and points down.
 
 ## Complexity figure
