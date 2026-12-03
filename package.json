@@ -12,6 +12,9 @@
       "onFail": "error"
     }
   },
+  "config": {
+    "demoVideoRelease": "v1.1.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
