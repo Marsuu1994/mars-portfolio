@@ -30,14 +30,11 @@ Sections, in order:
 ### Items and IDs
 
 - Every item starts with an ID: `<AREA>-n` (`COL-2`, `BL-5`), `A` for actions, `R` for rules, `J` for journeys. A new ID is one more than the highest its area has in the doc (`BL-9` → `BL-10`), whether the item is new or replaces a changed one. IDs are never renumbered. When the highest ID of an area is deleted, the next new item takes its number again: an ID names one item in the spec as it stands, and an older PR or review that names it meant the item of its day.
+- **Sub-IDs**: each bullet of an item has an ID of its own, a sub-ID: the item's ID, a dash and a number (`ROLE-1-2`, `J1-3`). A sub-ID follows every rule here for IDs, and the item's ID still names its own sentence. Sub-IDs go one level only: a bullet under a bullet has no ID, so `ROLE-1-1-1` is never written.
 - Items sit where a reader looks for them, not in ID order: the IDs only name items. A new item sits beside the one it replaces or the ones it belongs with, and an area with many items on one subject gives them a `###` heading of their own (Board › Backlog › Groups).
 - One ID is one thing a test's title can state in a sentence. A card's parts are one item, not one per field. Two statements are two items, even about the same thing: Done cards locked on the board is one, the server refusing the move another.
 - A fact is stated once, in the item it belongs to. Another item that needs it points to that item's ID instead of saying it again.
 - An item that covers more than one case, such as each width, each theme or each state, gives every case a bullet of its own.
-- **Sub-IDs**: an item with bullets gives each bullet a sub-ID, the item's ID, a dash and a number (`ROLE-1-2`, `J1-3`), so a design that changes one bullet changes only that bullet:
-  - Each sub-ID is an item of its own: it carries its own marker, and a test that proves it names it. The item's own sentence, before its bullets, stays held by the item's ID.
-  - Sub-IDs are numbered the way IDs are: from 1 in order, a new one is one more than the highest its item has (`ROLE-1-5` → `ROLE-1-6`), and they are never renumbered. A changed bullet is marked *(removing)*, with "replaced by" and the new sub-ID, which sits right after it.
-  - One level only: a bullet under a sub-ID has no ID of its own (`ROLE-1-1-1` is never written), and `check:spec` fails on one.
 - Every item is held by at least one test that names its ID in its title (`test/README.md` › Spec IDs).
 - An item's marker says where it stands, and sits before its ID, so it is the first thing a reader sees: `- *(pending)* **BL-8** …`, `| *(pending)* A8 | …`; `check:spec` reads a marker nowhere else. The markers matter most while the spec is merged and its implementation PR isn't yet:
   - no marker: built, and held by a test.

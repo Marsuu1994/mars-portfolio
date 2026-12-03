@@ -279,16 +279,27 @@ describe('findSpecProblems', () => {
     ]);
   });
 
-  it('reports a sub-ID two levels down, and one whose item is not in the spec', () => {
-    const markdown = `${SPEC}- **COL-2-1-1** Too deep.\n- **BL-3-1** No BL-3.\n`;
-    const problems = findSpecProblems(
+  it('reports a sub-ID more than one level down, counting from the item ID of either shape', () => {
+    // COL-2-1 and J1-1 are both one level down: an area ID has one more dash than A, R or J
+    const markdown = `${SPEC}- **COL-2-1** One level.\n- **J1-1** One level.\n- **COL-2-1-1** Too deep.\n- **J1-1-1** Too deep.\n`;
+    const depthProblems = findSpecProblems(
       [{path: SPEC_PATH, markdown}],
       [testFile(HOLDING_EVERY_ITEM)],
-    );
-    expect(problems).toContain(
+    ).filter(problem => problem.includes('levels down'));
+    expect(depthProblems).toEqual([
       `${SPEC_PATH}: COL-2-1-1 goes two levels down — a sub-ID is one level only (\`ROLE-1-1\`), and a bullet under it has no ID.`,
-    );
-    expect(problems).toContain(
+      `${SPEC_PATH}: J1-1-1 goes two levels down — a sub-ID is one level only (\`ROLE-1-1\`), and a bullet under it has no ID.`,
+    ]);
+  });
+
+  it('reports a sub-ID whose item is not in the spec', () => {
+    const markdown = `${SPEC}- **BL-3-1** No BL-3.\n`;
+    expect(
+      findSpecProblems(
+        [{path: SPEC_PATH, markdown}],
+        [testFile(HOLDING_EVERY_ITEM)],
+      ),
+    ).toContain(
       `${SPEC_PATH}: BL-3-1 is a sub-ID, but its item BL-3 isn't in the spec — a sub-ID sits under its item.`,
     );
   });
