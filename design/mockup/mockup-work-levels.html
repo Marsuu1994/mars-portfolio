@@ -32,14 +32,16 @@
   }
 })();
 </script>
-<!-- Work section on a phone · round 1 · awaiting the owner's pick.
+<!-- Work section on a phone · final version · decided 2026-12-03. PR #69 (reviews/pr-069.md).
      The problem: on a phone each case box is about one screen tall, so the three boxes are never on screen together,
-     and their widths (86 / 93 / 100%) differ by about 25px: the small-to-big progression doesn't read.
-     The design tab shows today's section (Before) and six options side by side, each in a phone frame (390 wide).
-     Every frame starts from the built section, snapshotted from main at 390 × 844 with the CSS it uses
-     (the <template id="built"> below); each option changes only what it says. -->
-<!-- Review shell: four tabs, not part of the site. 设计 shows the options; 决策 holds the research and each option's
-     trade-offs; 注释 lists what each option adds and every motion; 大纲 is the spec outline for the recommended option. -->
+     and their widths (86 / 93 / 100%) differ by about 25px: the small-to-big progression didn't read.
+     The owner picked D, zoom lines: on a phone the boxes step 72 / 86 / 100% wide, centred, and two thin red dashed
+     lines run from each box's bottom corners out to the next box's top corners, like a camera pulling back.
+     Desktop is unchanged. The other five options of round 1 are in this file's history and in the decisions tab.
+     The frame starts from the built section, snapshotted from main at 390 × 844 with the CSS it uses
+     (the <template id="built"> below), with D's change applied. -->
+<!-- Review shell: four tabs, not part of the site. 设计 shows the decided design in a phone frame; 决策 holds each round,
+     the research and the options weighed; 注释 lists what the design adds; 大纲 is the spec outline. -->
 <style>
 :root {
   --bg: #ece8df; --panel: #fbfaf6; --ink: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
@@ -74,13 +76,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .intro { max-width: 900px; margin: 0 0 12px; }
 .intro h2 { margin: 0 0 4px; font: 600 16px/1.3 var(--font); }
 .intro p { margin: 0; color: var(--muted); }
-.chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 14px; padding-bottom: 2px; scrollbar-width: none; }
-.chip { flex-shrink: 0; font: 500 12.5px/1 var(--font); color: var(--muted); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 11px; cursor: pointer; white-space: nowrap; }
-.chip[aria-pressed="true"] { color: var(--panel); background: var(--ink); border-color: var(--ink); }
-.chip b { font-weight: 600; }
 .options { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
 .option { flex: 0 0 392px; display: grid; grid-template-rows: auto 1fr; gap: 10px; scroll-snap-align: start; }
-.option-head { min-height: 150px; display: grid; gap: 4px; align-content: start; }
+.option-head { min-height: 0; display: grid; gap: 4px; align-content: start; }
 .rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
 .rank.best { color: var(--red); }
 .option-head h3 { margin: 0; font: 600 15px/1.35 var(--font); }
@@ -89,7 +87,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .option iframe { display: block; width: 392px; height: max(560px, calc(100vh - 290px)); border: 1px solid var(--hair); border-radius: 6px; background: var(--panel); }
 @media (max-width: 700px) {
   .design-inner { padding-left: 0; padding-right: 0; }
-  .intro, .chips { padding-left: 16px; padding-right: 16px; }
+  .intro { padding-left: 16px; padding-right: 16px; }
   .options { display: block; overflow: visible; }
   .option { display: none; }
   .option.on { display: grid; }
@@ -137,10 +135,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
   <div class="design-inner">
     <div class="intro">
-      <h2>Work · 手机上怎么看出从小到大 · 第 1 轮</h2>
-      <p>手机上每个 box 约 800px 高（一屏 844），三个 box 从不同屏，宽度只差约 25px，所以看不出递进。下面是现状和六个方案，按原则排好，A 推荐。桌面左右滚动并排看，手机点上面的标签切换；每个框里都能上下滚。</p>
+      <h2>Work · 手机上的从小到大 · final version · decided 2026-12-03</h2>
+      <p>选定 D 投影线：手机上三个 box 宽 72 / 86 / 100%，居中；两个 box 之间两条红色虚线，从上一个 box 底边两角斜到下一个 box 顶边两角。桌面不变。框里可以上下滚。</p>
     </div>
-    <div class="chips" id="chips"></div>
     <div class="options" id="options"></div>
   </div>
 </div>
@@ -148,7 +145,35 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <div class="pane" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <p>每一轮最新的在上面。底部的「纸 / 墨」切设计 tab 里所有框的主题。</p>
-    <h2>第 1 轮 · 六个方向 · 2026-12-03 · 等 Mars 挑</h2>
+    <h2>第 2 轮 · 定档 D 投影线 · 2026-12-03</h2>
+    <p>Mars：「选 d 投影线然后可以定档了，不需要开 issue，你直接 merge。」设计 tab 只留 D；其余五个方向的图在这个文件的 git 历史里，做法和理由在下面第 1 轮。</p>
+
+    <div class="round"><h3><span>R2-1</span>定的：D 投影线，只在手机上</h3><dl>
+      <dt>宽度</dt><dd>手机上三个 box 宽 72 / 86 / 100%（内容 358px 时约 258 / 308 / 358px），居中。</dd>
+      <dt>投影线</dt><dd>两个 box 之间的缝 44px 高，里面两条 1px <code>--accent</code> 虚线（3px 线、3px 空、圆头）：左边一条从上一个 box 底边的左角到下一个 box 顶边的左角，右边一条对称。手机上它们代替箭头，缝里没有别的东西。</dd>
+      <dt>接受的代价</dt><dd>App 的图跟着 box 缩到 72%，图里 11px 的字显示约 8.8px（第 1 轮 D 写过）。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-2</span>替 Mars 定的：桌面不变</h3><dl>
+      <dt>决定</dt><dd>桌面照旧：靠左，64 / 82 / 100%，红色虚线箭头。投影线只在手机上。</dd>
+      <dt>理由</dt><dd>Mars 问的是「vertical、width 不够的情况」，桌面的宽度差本来读得出来（PR #46 定的）；改最少（原则 1.2）。两边说的是同一件事「下一级、更大」，手机只是换了画法，没有少东西（原则 5.2）。</dd>
+      <dt>考虑过</dt><dd>桌面也居中加投影线：左边的边对不齐标题，PR #46 第 2 轮（R2-2）已经不选「居中像金字塔」。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-3</span>没选的五个方向</h3><dl>
+      <dt>A</dt><dd>嵌套方块：seal strip 右端一个 15px 记号，三个方块从小到大，这一级涂红（第 1 轮推荐）。</dd>
+      <dt>B</dt><dd>分段刻度：seal strip 右端三格，一、二、三格涂红。</dd>
+      <dt>C</dt><dd>左侧路径：左边一条红虚线贯穿三个 box，节点 7 / 11 / 15px。</dd>
+      <dt>E</dt><dd>吸顶刻度：header 下面停一条胶囊，滚到哪个 box 哪一级亮。</dd>
+      <dt>F</dt><dd>纸叠：box 底下露出一层、两层纸。</dd>
+      <dt>为什么</dt><dd>Mars 直接选了 D，没有说别的理由。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>#68</span>PR #68（手机居中）</h3><dl>
+      <dt>现在</dt><dd>D 的实现自己会把手机上的 box 和缝居中，包含了 #68 的改动；#68 不再需要合，留给 Mars 关。</dd>
+    </dl></div>
+
+    <h2>第 1 轮 · 六个方向 · 2026-12-03</h2>
     <p>Mars 在 PR #68（手机上三个 box 居中）之后说：「还是有点不满意，在这种 vertical 情况，width 不够的情况下，有什么方法能表现这种递进关系从小到大？做一下 product research，多出几个版本比较。」</p>
 
     <div class="round"><h3><span>问题</span>为什么现在看不出来</h3><dl>
@@ -210,93 +235,99 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>现在</dt><dd>#68 把手机上三个 box 居中，还没合。选 A、B、C、E、F 的话手机三个 box 都满宽，居中就没意义了；选 D 要居中，#68 的改动正好用得上。</dd>
     </dl></div>
 
-    <h3>要 Mars 决定的</h3>
+    <h3>第 1 轮留给 Mars 的问题 · 第 2 轮的答案</h3>
     <ul>
-      <li class="ask">选哪个方向？可以组合，比如 A 的方块 + D 的投影线。</li>
-      <li class="ask">手机上三个 box 都满宽（不再靠宽度表现递进），可以吗？</li>
-      <li class="ask">桌面也放同一个记号（原则 5.2：同一个意思两边一样），宽度 64 / 82 / 100% 照旧，可以吗？</li>
-      <li class="ask">PR #68 关掉，还是等这个定了再说？</li>
+      <li>选哪个方向？<b>D 投影线</b>。</li>
+      <li>手机上三个 box 都满宽？不适用：D 用宽度 72 / 86 / 100%。</li>
+      <li>桌面也放同一个记号？不适用：桌面不变（R2-2）。</li>
+      <li>PR #68？D 的实现包含居中，#68 留给 Mars 关。</li>
     </ul>
   </div>
 </div>
 
 <div class="pane" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Work · 手机上的从小到大 · 第 1 轮 · 等 Mars 挑</h2>
+    <h2>Work · 手机上的从小到大 · final version · decided 2026-12-03</h2>
 
     <h3>这一版是什么</h3>
     <ul>
-      <li>只改 Work section 里三个 case box 怎么表现「一级比一级大」。Box 本身、figure、文字、View more 都不变。</li>
-      <li>每个框都从 main 上建好的页面截下来（390 × 844 的 HTML 和它用到的 CSS），方案只改它说的那一点。Header 是真的，但点了不会动。</li>
-      <li>只画了手机。每个方案在桌面上怎么样写在下面；挑定以后下一轮补桌面的图。</li>
+      <li>只改手机上 Work section 三个 case box 的宽度、对齐，和两个 box 之间画什么。Box 本身、figure、文字、View more 都不变。桌面完全不变。</li>
+      <li>设计 tab 的框是从 main 上建好的页面截下来的（390 × 844 的 HTML 和它用到的 CSS），只加了 D 的改动。Header 是真的，但点了不会动。</li>
     </ul>
 
-    <h3>每个方案加了什么</h3>
+    <h3>手机上加了什么</h3>
     <ul>
-      <li><b>A 嵌套方块</b>：seal strip 右端一个 15 × 15 的记号，三个方块 5 / 9 / 14px，左下角对齐；这一级涂 <code>--accent</code>，小的在红里用 <code>--card</code> 描边，大的用 <code>--ink-faint</code> 描边。手机三个 box 满宽。桌面：同一个记号，宽度照旧。</li>
-      <li><b>B 分段刻度</b>：seal strip 右端三格，每格 8 × 6，间隔 2px；满的格涂 <code>--accent</code>，空的用 <code>--ink-faint</code> 描边。手机满宽。桌面：同一个刻度。</li>
-      <li><b>C 左侧路径</b>：两个箭头去掉；box 左边让出 24px，一条 1px 红色虚线从 App 的节点到 Platform 的节点；节点在 seal strip 那一行，7 / 11 / 15px 实心红点，外面一圈 sheet 色。桌面：同一条路径，宽度照旧。</li>
-      <li><b>D 投影线</b>：手机宽度 72 / 86 / 100% 居中；每个缝里两条 1px 红色虚线（3px 线、3px 空），从上一个 box 底边两角到下一个 box 顶边两角，缝高 44px。桌面：64 / 82 / 100% 也可以换成居中加投影线，或者保持靠左加箭头。</li>
-      <li><b>E 吸顶刻度</b>：第一个 box 上面一条胶囊，滚到三个 box 那一段时停在 header 下面 8px；三项各一个 6 / 9 / 12px 的方块加名字（Geist Mono 10px 大写）；当前那一项名字变 <code>--ink</code>、方块涂红，其余 <code>--ink-faint</code>。手机满宽。</li>
-      <li><b>F 纸叠</b>：Systems 底下露出一层纸（6px），Platform 两层（6px、12px），纸是 <code>--card</code> 加一圈细线。手机满宽。</li>
+      <li>三个 box 宽 72 / 86 / 100%（占 section 内容的宽度），都居中。</li>
+      <li>两个 box 之间的缝 44px 高。缝里没有箭头，换成两条投影线：
+        <ul>
+          <li>1px 的 <code>--accent</code> 红色虚线，3px 线、3px 空、圆头；</li>
+          <li>左边一条从上一个 box 底边的左角，斜到下一个 box 顶边的左角；右边一条从底边的右角到下一个 box 顶边的右角；</li>
+          <li>线的两端正好落在两个 box 的角上，所以第二个缝里的线落在内容的两边。</li>
+        </ul>
+      </li>
+      <li>投影线是装饰，读屏跳过，点了没有反应。</li>
+    </ul>
+
+    <h3>桌面</h3>
+    <ul>
+      <li>照旧：64 / 82 / 100%，靠左，每个缝里一个从上一个 box 底边正中往下的红色虚线箭头。</li>
     </ul>
 
     <h3>动效和交互清单</h3>
     <ul>
-      <li>A、B、C、D、F：都是静的，不随滚动出现，点了没有反应（同 R1）。</li>
-      <li>E：唯一随滚动变化的。某个 box 的顶边过了窗口高度的 45%，它就是当前那一项；切换是直接换，没有过渡。系统开了减少动效也一样。离开三个 box 那一段，胶囊跟着内容滚走。点胶囊没有反应。</li>
+      <li>投影线和 box 都是静的，不随滚动出现，没有动效。</li>
+      <li>点投影线没有反应（同箭头）。</li>
     </ul>
   </div>
 </div>
 
 <div class="pane" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 1 轮 · 按推荐的 A 写</h2>
-    <p>改 <code>design/specs/work-section.md</code>。选了别的方向，下一轮按它重写这份大纲。颜色、尺寸以 mockup 为准，不进 spec。</p>
+    <h2>Spec 大纲 · final version · decided 2026-12-03</h2>
+    <p>改 <code>design/specs/work-section.md</code>。颜色、尺寸以 mockup 为准，不进 spec。</p>
 
     <h3>Context</h3>
     <ul class="outline">
-      <li>加一条 Level mark：box 的 seal strip 右端一个小图，三个从小到大的方块叠在一起，这个 case 的那一级涂红。</li>
+      <li>Level arrow 那条改成只在桌面：两个 box 之间的红色虚线箭头。</li>
+      <li>加 Zoom lines：手机上两个 box 之间的两条细红虚线，从上一个 box 底边的两角斜着连到下一个 box 顶边的两角，像镜头往后拉，说明下一级更大。</li>
     </ul>
 
     <h3>Section</h3>
     <ul class="outline">
-      <li>SEC-2 去掉「seal strip 右端什么都没有」，改成指向 level mark 那一条。</li>
-      <li>新一条：每个 box 的 seal strip 右端是它的 level mark。
+      <li>SEC-3 改：每个 box 比上一个宽，最后一个和内容一样宽。
         <ul>
-          <li>App：最小的方块涂红，另外两个是框；</li>
-          <li>Systems：中间的方块涂红，最小的在红里看得见，最大的是框；</li>
-          <li>Platform：最大的方块涂红，两个小的在红里看得见。</li>
+          <li>桌面：照旧，三个靠左，第一个约三分之二，第二个约五分之四；</li>
+          <li>手机：三个居中，第一个约十分之七，第二个约十分之八到九（72% / 86%）。</li>
         </ul>
       </li>
-      <li>SEC-3 改：
+      <li>SEC-4 改：两个 box 之间画什么。
         <ul>
-          <li>桌面：照旧，一个比一个宽，靠左，最后一个和内容一样宽；</li>
-          <li>手机：三个 box 都和内容一样宽。</li>
+          <li>桌面：照旧，两个 level arrow，从上面 box 底边正中往下到下面 box 顶边，指向下；</li>
+          <li>手机：没有箭头；每个缝里两条 zoom lines，左边一条从上面 box 底边左角到下面 box 顶边左角，右边一条对称。</li>
         </ul>
       </li>
-      <li>SEC-4 照旧：箭头从上面 box 底边正中到下面 box 顶边；手机上 box 满宽，箭头就在正中。</li>
     </ul>
 
-    <h3>Rules</h3>
+    <h3>Motion · Rules</h3>
     <ul class="outline">
-      <li>R1 加上 level mark：点它没有反应。</li>
+      <li>MO-1 加上 zoom lines：滚到时已经在那里，不动。</li>
+      <li>R1 加上 zoom lines：点了没有反应。</li>
     </ul>
 
     <h3>Journeys</h3>
     <ul class="outline">
-      <li>J1 / J2 第一步加一句：三个 box 的 level mark 从小到大。</li>
+      <li>J2（手机）第一步：三个 box 一个比一个宽、居中，每两个之间是 zoom lines 而不是箭头。</li>
     </ul>
 
     <h3>留给 spec 的问题</h3>
     <ul class="outline">
-      <li class="ask">display-box.md BOX-3 已经允许 section 在 seal strip 右端放东西，不用改 common spec。要不要把 level mark 做成 ui 层的一个通用小组件，留给实现决定。</li>
+      <li>没有。桌面不变是替 Mars 定的（决策 R2-2），写进 spec 的 PR 描述，让 Mars 验收时看。</li>
     </ul>
   </div>
 </div>
 
 <!-- The built section: the site header and the Work section as main renders them at 390 × 844, with only the CSS rules they use.
-     Each option frame is this, with the option's change applied. -->
+     The frame is this, with D's change applied. -->
 <template id="built">
 <style>
 .geistsans_9da40bce-module__0GRONG__variable { --font-geist-sans: "geistSans", "geistSans Fallback"; }
@@ -795,170 +826,39 @@ html { scroll-behavior: smooth; }
 </template>
 
 <script>
-/* ===== the options: each is the built section with one change ===== */
-const OPTIONS = [
-  {id: 'before', chip: '现状', rank: '现状 · BEFORE', title: '宽度 86 / 93 / 100%，靠左',
-    idea: 'main 上的样子。每个 box 约一屏高，三个从不同屏，宽度只差约 25px。',
-    cost: '往下滚时只看得到一个 box，看不出谁大谁小。'},
-  {id: 'a', chip: 'A 嵌套方块', rank: '推荐 · 第 1', best: true, title: 'A · 嵌套方块 Nested scope mark',
-    idea: 'Seal strip 右端一个小图：三个方块从小到大叠在左下角，这一级涂红，小的露在红里（包含上一级）。手机三个 box 满宽。',
-    cost: '改动最小：用 seal strip 右端现成的位置，每个 box 单独看也读得出级别和大小。'},
-  {id: 'b', chip: 'B 分段刻度', rank: '第 2', title: 'B · 分段刻度 Level meter',
-    idea: 'Seal strip 右端三格：一格、两格、三格涂红（Apple HIG 的 discrete level indicator）。手机满宽。',
-    cost: '和 A 一样小；但只说第几级，不说大多少，还像评分或信号；刻度有 28px 宽，Platform 的名字在 390 宽下挤成两行。'},
-  {id: 'c', chip: 'C 左侧路径', rank: '第 3', title: 'C · 左侧路径 Growing-node spine',
-    idea: '去掉箭头，左边一条红色虚线贯穿三个 box，每个 box 顶上一个红点，从小到大（Duolingo 的路径）。',
-    cost: '线一直在屏上；但占 24px 宽，点的大小只差几 px。'},
-  {id: 'd', chip: 'D 投影线', rank: '第 4', title: 'D · 投影线 Zoom lines',
-    idea: '宽度拉大到 72 / 86 / 100% 居中，箭头换成从上一个 box 两角斜到下一个 box 两角的虚线，像镜头拉远。',
-    cost: '缝里最直观；但 App 的图缩到 72%，图里的字约 8.8px。'},
-  {id: 'e', chip: 'E 吸顶刻度', rank: '第 5', title: 'E · 吸顶刻度 Sticky level bar',
-    idea: '滚到三个 box 时 header 下面停一条胶囊：App · Systems · Platform，滚到哪个 box 哪一项涂红。手机满宽。',
-    cost: '随时知道在第几级；但多一个会变的东西，header 下面再叠一条。'},
-  {id: 'f', chip: 'F 纸叠', rank: '第 6', title: 'F · 纸叠 Stacked sheets',
-    idea: 'App 一张纸，Systems 底下露出一层，Platform 露出两层。手机满宽。',
-    cost: '最便宜；但露出的纸叠在原则 4.2 里是「后面还有更多」，会读成好几个项目。'},
-];
+/* ===== the decided design: the built section with D's change ===== */
+const OPTION = {id: 'd', rank: 'FINAL VERSION · DECIDED 2026-12-03', title: 'D · 投影线 Zoom lines',
+  idea: '手机上三个 box 宽 72 / 86 / 100%，居中；箭头换成从上一个 box 两角斜到下一个 box 两角的红色虚线，像镜头拉远。',
+  cost: '桌面不变。App 的图缩到 72%，图里的字约 8.8px。'};
 
-/* The marks the options draw, in the theme's variables */
-const SQUARES = [5, 9, 14];
-/** A: three squares sharing their bottom-left corner; this level filled, the smaller ones seen inside it */
-const nestedMark = level => {
-  const rects = SQUARES.map((size, index) => ({size, index})).reverse().map(({size, index}) => {
-    const look = index === level ? 'fill="var(--accent)" stroke="var(--accent)"'
-      : index < level ? 'fill="none" stroke="var(--card)"' : 'fill="none" stroke="var(--ink-faint)"';
-    return `<rect x="0.5" y="${14.5 - size}" width="${size}" height="${size}" ${look} stroke-width="1"/>`;
-  }).join('');
-  return `<svg class="mark" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">${rects}</svg>`;
-};
-/** B: three equal cells, as many filled as the level */
-const meterMark = level => {
-  const cells = [0, 1, 2].map(index => index <= level
-    ? `<rect x="${index * 10 + 0.5}" y="0.5" width="7" height="5" fill="var(--accent)" stroke="var(--accent)"/>`
-    : `<rect x="${index * 10 + 0.5}" y="0.5" width="7" height="5" fill="none" stroke="var(--ink-faint)"/>`).join('');
-  return `<svg class="mark" width="28" height="6" viewBox="0 0 28 6" aria-hidden="true">${cells}</svg>`;
-};
-
-/* What each option adds to the built page, scoped by html[data-option] */
+/* What D adds to the built page */
 const OPTION_CSS = `
 :root { --font-geist-sans: "Geist"; --font-geist-mono: "Geist Mono"; }
-.mark { margin-left: auto; flex-shrink: 0; display: block; }
-/* C: the spine */
-html[data-option="c"] .cases { position: relative; padding-left: 24px; align-items: stretch !important; }
-html[data-option="c"] .cases > [role="region"] + [role="region"] { margin-top: 36px; }
-html[data-option="c"] .spine { position: absolute; left: 7px; width: 0; border-left: 1px dashed var(--accent); }
-html[data-option="c"] .node { position: absolute; left: 7.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--sheet); transform: translate(-50%, -50%); }
-/* D: zoom lines in the gaps */
-html[data-option="d"] .cases { align-items: center !important; }
-html[data-option="d"] .zoom { display: block; width: 100%; height: 44px; overflow: visible; }
-html[data-option="d"] .zoom line { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-/* E: the sticky level bar */
-html[data-option="e"] .level-bar { position: sticky; top: calc(50px + env(safe-area-inset-top, 0px) + 8px); z-index: 10; align-self: center; display: flex; gap: 14px; margin-bottom: 14px; padding: 7px 12px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--desk-veil); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; line-height: 1; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
-html[data-option="e"] .level-bar span { display: inline-flex; align-items: center; gap: 6px; }
-html[data-option="e"] .level-bar i { display: block; border: 1px solid var(--ink-faint); border-radius: 1px; }
-html[data-option="e"] .level-bar .now { color: var(--ink); }
-html[data-option="e"] .level-bar .now i { background: var(--accent); border-color: var(--accent); }
-/* F: sheets under the box */
-html[data-option="f"] .sheets-1 { box-shadow: 0 6px 0 -3px var(--card), 0 6px 0 -2px color-mix(in srgb, var(--ink) 22%, transparent); margin-bottom: 6px; }
-html[data-option="f"] .sheets-2 { box-shadow: 0 6px 0 -3px var(--card), 0 6px 0 -2px color-mix(in srgb, var(--ink) 22%, transparent), 0 12px 0 -6px var(--card), 0 12px 0 -5px color-mix(in srgb, var(--ink) 16%, transparent); margin-bottom: 12px; }
+.cases { align-items: center !important; }
+.zoom { display: block; width: 100%; height: 44px; overflow: visible; }
+.zoom line { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 `;
 
-const partsOf = doc => {
+/** On a phone: the boxes 72 / 86 / 100% wide and centred, and each level arrow replaced by two zoom lines */
+const applyZoomLines = doc => {
   const boxes = [...doc.querySelectorAll('#work [role="region"]')];
-  const column = boxes[0].parentElement;
-  column.classList.add('cases');
-  return {boxes, column, arrows: boxes.slice(0, -1).map(box => box.nextElementSibling)};
-};
-/** Set each box's phone width, and the arrow below it to the same */
-const setPhoneWidths = ({boxes, arrows}, widths) => {
-  boxes.forEach((box, index) => box.style.setProperty('--box-width-phone', widths[index]));
-  arrows.forEach((arrow, index) => arrow.style.setProperty('--box-width-phone', widths[index]));
-};
-const FULL = ['100%', '100%', '100%'];
-const addToStrip = (box, html) => box.firstElementChild.insertAdjacentHTML('beforeend', html);
-
-const APPLY = {
-  before: () => {},
-  a: doc => {
-    const parts = partsOf(doc);
-    setPhoneWidths(parts, FULL);
-    parts.boxes.forEach((box, level) => addToStrip(box, nestedMark(level)));
-  },
-  b: doc => {
-    const parts = partsOf(doc);
-    setPhoneWidths(parts, FULL);
-    parts.boxes.forEach((box, level) => addToStrip(box, meterMark(level)));
-  },
-  c: doc => {
-    const {boxes, column, arrows} = partsOf(doc);
-    arrows.forEach(arrow => arrow.remove());
-    boxes.forEach(box => box.style.setProperty('--box-width-phone', '100%'));
-    const spine = doc.createElement('div');
-    spine.className = 'spine';
-    column.append(spine);
-    const nodes = [7, 11, 15].map(size => {
-      const node = doc.createElement('div');
-      node.className = 'node';
-      node.style.width = node.style.height = `${size}px`;
-      column.append(node);
-      return node;
-    });
-    const layout = () => {
-      const middles = boxes.map(box => box.offsetTop + box.firstElementChild.offsetHeight / 2);
-      nodes.forEach((node, index) => { node.style.top = `${middles[index]}px`; });
-      spine.style.top = `${middles[0]}px`;
-      spine.style.height = `${middles[2] - middles[0]}px`;
-    };
-    layout();
-    doc.fonts.ready.then(layout);
-    doc.defaultView.addEventListener('resize', layout);
-  },
-  d: doc => {
-    const parts = partsOf(doc);
-    const widths = [72, 86, 100];
-    setPhoneWidths(parts, widths.map(width => `${width}%`));
-    parts.arrows.forEach((arrow, index) => {
-      const upper = (100 - widths[index]) / 2;
-      const lower = (100 - widths[index + 1]) / 2;
-      arrow.outerHTML = `<svg class="zoom" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="${upper}" y1="0" x2="${lower}" y2="44"/><line x1="${100 - upper}" y1="0" x2="${100 - lower}" y2="44"/></svg>`;
-    });
-  },
-  e: doc => {
-    const parts = partsOf(doc);
-    setPhoneWidths(parts, FULL);
-    const sizes = [6, 9, 12];
-    const names = ['App', 'Systems', 'Platform'];
-    parts.column.insertAdjacentHTML('afterbegin', `<div class="level-bar">${names.map((name, index) =>
-      `<span><i style="width:${sizes[index]}px;height:${sizes[index]}px"></i>${name}</span>`).join('')}</div>`);
-    const items = [...doc.querySelectorAll('.level-bar span')];
-    const win = doc.defaultView;
-    const update = () => {
-      const now = parts.boxes.reduce((current, box, index) =>
-        box.getBoundingClientRect().top < win.innerHeight * 0.45 ? index : current, 0);
-      items.forEach((item, index) => item.classList.toggle('now', index === now));
-    };
-    update();
-    win.addEventListener('scroll', update, {passive: true});
-    win.addEventListener('resize', update);
-  },
-  f: doc => {
-    const parts = partsOf(doc);
-    setPhoneWidths(parts, FULL);
-    parts.boxes[1].classList.add('sheets-1');
-    parts.boxes[2].classList.add('sheets-2');
-  },
+  boxes[0].parentElement.classList.add('cases');
+  const arrows = boxes.slice(0, -1).map(box => box.nextElementSibling);
+  const widths = [72, 86, 100];
+  boxes.forEach((box, index) => box.style.setProperty('--box-width-phone', `${widths[index]}%`));
+  arrows.forEach((arrow, index) => {
+    const upper = (100 - widths[index]) / 2;
+    const lower = (100 - widths[index + 1]) / 2;
+    arrow.outerHTML = `<svg class="zoom" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="${upper}" y1="0" x2="${lower}" y2="44"/><line x1="${100 - upper}" y1="0" x2="${100 - lower}" y2="44"/></svg>`;
+  });
 };
 
-/* ===== the frames ===== */
+/* ===== the frame ===== */
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">';
 const built = document.getElementById('built').innerHTML;
 let pickedTheme = null;
-
-const frameDoc = option => `<!doctype html><html lang="en" data-option="${option.id}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">${FONTS}<style>${OPTION_CSS}</style></head>
-<body class="font-sans antialiased">${built}</body></html>`;
 
 const applyTheme = frame => {
   const root = frame.contentDocument && frame.contentDocument.documentElement;
@@ -966,47 +866,29 @@ const applyTheme = frame => {
   if (pickedTheme) root.dataset.theme = pickedTheme; else delete root.dataset.theme;
 };
 
-const optionsEl = document.getElementById('options');
-const chipsEl = document.getElementById('chips');
-const frames = OPTIONS.map((option, index) => {
-  const column = document.createElement('section');
-  column.className = 'option' + (index === 1 ? ' on' : '');
-  column.id = `option-${option.id}`;
-  column.innerHTML = `<div class="option-head"><div class="rank${option.best ? ' best' : ''}">${option.rank}</div>
-    <h3>${option.title}</h3><p>${option.idea}</p><p class="cost">${option.cost}</p></div>`;
-  const frame = document.createElement('iframe');
-  frame.title = option.title;
-  frame.addEventListener('load', () => {
-    APPLY[option.id](frame.contentDocument);
-    applyTheme(frame);
-  });
-  frame.srcdoc = frameDoc(option);
-  column.append(frame);
-  optionsEl.append(column);
-
-  const chip = document.createElement('button');
-  chip.type = 'button';
-  chip.className = 'chip';
-  chip.setAttribute('aria-pressed', String(index === 1));
-  chip.innerHTML = option.best ? `<b>${option.chip}</b> · 推荐` : option.chip;
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.option').forEach(el => el.classList.toggle('on', el === column));
-    document.querySelectorAll('.chip').forEach(el => el.setAttribute('aria-pressed', String(el === chip)));
-    if (!matchMedia('(max-width: 700px)').matches) {
-      column.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'});
-    }
-  });
-  chipsEl.append(chip);
-  return frame;
+const column = document.createElement('section');
+column.className = 'option on';
+column.innerHTML = `<div class="option-head"><div class="rank best">${OPTION.rank}</div>
+  <h3>${OPTION.title}</h3><p>${OPTION.idea}</p><p class="cost">${OPTION.cost}</p></div>`;
+const frame = document.createElement('iframe');
+frame.title = OPTION.title;
+frame.addEventListener('load', () => {
+  applyZoomLines(frame.contentDocument);
+  applyTheme(frame);
 });
+frame.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">${FONTS}<style>${OPTION_CSS}</style></head>
+<body class="font-sans antialiased">${built}</body></html>`;
+column.append(frame);
+document.getElementById('options').append(column);
 
-/* Themes: paper or ink in every frame; pressing the picked one again follows the system */
+/* Themes: paper or ink in the frame; pressing the picked one again follows the system */
 document.querySelectorAll('[data-theme-pick]').forEach(button => {
   button.addEventListener('click', () => {
     pickedTheme = pickedTheme === button.dataset.themePick ? null : button.dataset.themePick;
     document.querySelectorAll('[data-theme-pick]').forEach(other =>
       other.setAttribute('aria-pressed', String(other.dataset.themePick === pickedTheme)));
-    frames.forEach(applyTheme);
+    applyTheme(frame);
   });
 });
 
