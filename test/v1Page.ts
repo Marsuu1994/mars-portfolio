@@ -11,7 +11,7 @@ import {
 } from '../src/components/site/page-shell/constants';
 import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
 import {SECTIONS, type Section} from '../src/content/sections';
-import {isPhoneWidth} from './widths';
+import {WIDE_DESKTOP_SCREEN, isPhoneWidth} from './widths';
 
 export const V1_PATH = '/v1';
 
@@ -56,6 +56,18 @@ export const openV1Page = async (page: Page, hash = '') => {
 
 export const isPhone = (page: Page) =>
   isPhoneWidth(page.viewportSize()?.width ?? 0);
+
+/**
+ * Resize a `desktop` or `desktop-dark` page to the wide desktop, 1440 px
+ * wide, for a journey step whose item differs there (test/README.md › Wide
+ * desktop). The page keeps that size for the rest of its test.
+ */
+export const resizeToWideDesktop = async (page: Page) => {
+  if (isPhone(page)) {
+    throw new Error('Only a desktop project resizes to 1440');
+  }
+  await page.setViewportSize(WIDE_DESKTOP_SCREEN);
+};
 
 export const headerLinks = (page: Page) =>
   page.getByRole('navigation', {name: HEADER_NAV_LABEL}).getByRole('link');

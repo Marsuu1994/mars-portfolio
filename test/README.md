@@ -12,9 +12,9 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), and each page's helpers for finding and measuring its parts;
+- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), and each page's helpers for finding and measuring its parts;
 - `v1Page.ts`: the home page's e2e fixture and helpers;
-- `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on;
+- `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
@@ -71,6 +71,14 @@ Each item's layer is decided before it is built. When none of the three fits an 
 - **Any console error fails a test**, and so does a page that scrolls sideways (`test/v1Page.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
 - **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).
+
+## Wide desktop
+
+A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (design language › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the four e2e projects.
+
+- **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
+- **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
+- **e2e**: a journey step in `desktop` or `desktop-dark` calls `resizeToWideDesktop(page)` (`test/v1Page.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
 
 ## Copy
 
