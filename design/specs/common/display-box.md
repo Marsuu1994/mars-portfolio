@@ -2,13 +2,13 @@
 
 ## Context
 
-- Display box: the same kind of box that several sections of the home page show, each box telling about one thing, such as a case. The sections that show it: Mars Workbench, whose section cards are display boxes ([product-section.md](../product-section.md)), and Work, whose cases are ([work-section.md](../work-section.md)). A section's spec says what it puts in its boxes, how many there are, how they are laid out, and what it adds to them; this spec says what every display box is.
+- Display box: the same kind of box that several sections of the home page show, each box telling about one thing, such as a case. The sections that show it: Mars Workbench, whose section cards are display boxes ([product-section.md](../product-section.md)), Projects, whose projects are ([projects-section.md](../projects-section.md)), and Work, whose cases are ([work-section.md](../work-section.md)). A section's spec says what it puts in its boxes, how many there are, how they are laid out, and what it adds to them; this spec says what every display box is.
 - Box - parts, from top to bottom:
   - Seal strip: the strip across the top of the box, with the box's name. It isn't the seal in the header.
   - Picture: the middle of the box, where the section puts a drawing.
   - Text: a title, View more and a description.
 - View more: the link to the thing's own page.
-- Coming soon banner: a small banner that shows for a moment when View more is pressed and the thing has no page of its own yet.
+- Coming soon banner: a small banner that shows for a moment when a link is pressed and the page it leads to isn't there yet, such as View more on a box whose thing has no page of its own. A section may use it for a link of its own, such as View all in Projects ([projects-section.md](../projects-section.md)).
 
 ## Box
 

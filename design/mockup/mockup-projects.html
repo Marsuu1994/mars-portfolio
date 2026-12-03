@@ -32,8 +32,8 @@
   }
 })();
 </script>
-<!-- Projects section · round 3 · 2026-12-03 · not decided: the owner has answered round 1's questions, and the
-     Lets Cook sketch is new. Issue #11, PR #54 (reviews/pr-054.md).
+<!-- Projects section · final version · decided 2026-12-03 (the owner, after PR #54 merged, after round 3).
+     Issue #11, PR #54 (reviews/pr-054.md).
      The Projects section of the home page: its title, its tagline, View all, and four projects, each in a
      display box (design/specs/common/display-box.md, as built): Mars Portfolio, Diary to Paint, Idea Library,
      Lets Cook. View all sits at the right end of the title's line and shows only once there are more than four
@@ -157,7 +157,15 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <div class="doc-inner">
     <p>每一轮最新的在上面。设计 tab 顶上的「项目」切 project 的数量：4 个是现在的样子，没有 View all；超过 4 个是以后多了的样子（默认显示这个，好看到 View all）。底部标签栏的「1440 / 1280 / 手机 390」切宽度，屏幕比选的宽度窄时整页按比例缩小；「纸 / 墨」切主题。</p>
 
-    <h2>第 3 轮 · Mars 的回答 · 2026-12-03</h2>
+    <h2>定档 · 2026-12-03</h2>
+    <div class="round"><h3><span>定档</span>Mars 批准</h3><dl>
+      <dt>定档</dt><dd>PR #54 合并后 Mars 说定档：设计 tab 画的照定了，大纲 tab 的 spec 计划也照着写。Tagline、每个 box 的标题和描述还是占位，由 Mars 写；四张图先是概念草图。</dd>
+      <dt>改了</dt><dd>1440 的测试（<a href="https://github.com/Marsuu1994/mars-portfolio/issues/61">#61</a>）不再单独一个 PR：Mars 选了并进这个设计的实现 PR，先在单独的 commit 里给测试加上 1440，再实现。</dd>
+      <dt>写 spec 时定</dt><dd>大纲四：Coming soon banner 留在 display-box.md，Context 改成「一个链接去的页面还没有时」，View all 和 View more 共用。大纲五：design-language › Widths 的改动放在 spec PR 里。</dd>
+      <dt>还开着</dt><dd>超过四个时放哪四个、View more 以后去哪、所有 project 那一页，都以后再说。名字写 Lets Cook（Mars 的写法），草图照现在的；Mars 没回这两点，要改告诉我。</dd>
+    </dl></div>
+
+    <h2 style="margin-top:28px">第 3 轮 · Mars 的回答 · 2026-12-03</h2>
     <p>Mars 答了第 1 轮的问题，第四个 project 换成 Lets Cook，并让我为 1440 开一个 harness issue。下面是答案和照做的地方。</p>
 
     <div class="round"><h3><span>R3-1</span>第四个 project：Lets Cook</h3><dl>
@@ -249,7 +257,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Projects section · 第 3 轮 · 2026-12-03</h2>
+    <h2>Projects section · 2026-12-03 定档</h2>
 
     <h3>这一版是什么</h3>
     <ul>
@@ -305,7 +313,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 3 轮</h2>
+    <h2>Spec 大纲 · 2026-12-03 定档</h2>
     <p>定档后 <code>write-spec</code> 新写 <code>design/specs/projects-section.md</code>，改 <code>product-section.md</code>、<code>home.md</code>、<code>common/display-box.md</code>，以及 design-language 的 Widths。每条一行，括号里是打算用的 ID；颜色、字号、尺寸以 mockup 为准，不进 spec。下面的「宽桌面」指窗口 1440px 及以上，「桌面」指窄于 1440 的桌面。</p>
 
     <h3>一 · projects-section.md（新）</h3>
@@ -390,7 +398,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     <ul class="outline">
       <li><code>design/design-language/README.md</code> › Widths：页面还是按桌面 1280、手机 390 建和测；1440 是一些 section 变成两个一排的宽度，只有在 1440 不一样的 item 才在 1440 测。Spec 里这种 item 给宽桌面单独一个 bullet。</li>
       <li><code>design/specs/README.md</code> › Journeys 不用改：journey 还是在两个宽度上跑，1440 下不一样的地方由 item 的测试测住。</li>
-      <li>测试怎么到 1440：harness issue <a href="https://github.com/Marsuu1994/mars-portfolio/issues/61">#61</a>。已有的测试不动；单独一个 PR，在这个设计的实现 PR 之前合（AGENTS.md › Version Control）。</li>
+      <li>测试怎么到 1440：harness issue <a href="https://github.com/Marsuu1994/mars-portfolio/issues/61">#61</a>。已有的测试不动；定档时 Mars 选了并进这个设计的实现 PR，在它自己的 commit 里，先于实现。</li>
     </ul>
   </div>
 </div>
