@@ -88,11 +88,13 @@ export const FRAME_MS = 1000 / MAX_FRAMES_PER_SECOND;
 /** A frame this much early still counts as on time, so a 60 Hz screen never drops one */
 export const FRAME_SLACK_MS = 2;
 
-/** Marks an element fireworks never go off on, on a phone (spec FW-7). */
+/** Marks an element fireworks never go off on, on a phone, such as the demo or a display box (spec FW-7). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};
 /** Marks the sheet, whose margins hold the fireworks on desktop. */
 export const FIREWORKS_SHEET_PROPS = {'data-fireworks-sheet': ''};
-export const FIREWORKS_AVOID_SELECTOR = '[data-fireworks-avoid]';
+/** What fireworks keep off on a phone: every element marked to avoid, and everything that can be tapped */
+export const FIREWORKS_AVOID_SELECTOR =
+  '[data-fireworks-avoid], a[href], button';
 export const FIREWORKS_SHEET_SELECTOR = '[data-fireworks-sheet]';
 
 /** Each firework's colour: any hue, lighter in ink (spec FW-4) */

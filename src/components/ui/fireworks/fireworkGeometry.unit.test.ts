@@ -140,9 +140,9 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it("FW-7 on a phone, fireworks go off anywhere on the screen but the words marked to avoid (a section title, About's name, punchline and role words) or the header, their rising trail included", () => {
+  it('FW-7 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, anything that can be tapped) or the header, their rising trail included', () => {
     const random = seededRandom(2);
-    const title = {left: 16, top: 400, right: 300, bottom: 450};
+    const keptOff = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
     const avoid = [{left: 4, top: 388, right: 312, bottom: 462}];
     const spots = placeMany(
@@ -161,7 +161,7 @@ describe('fireworkGeometry', () => {
         random,
       )) {
         const {x, y} = point;
-        expect(inside(point, title)).toBe(false);
+        expect(inside(point, keptOff)).toBe(false);
         expect(y).toBeGreaterThan(50);
         drawnXs.push(x);
       }

@@ -8,8 +8,8 @@ import {startFireworks} from './fireworksEngine';
  * Pencil fireworks in the background, behind the content: they never take a
  * click. On desktop they stay in the margins of the element marked with
  * `FIREWORKS_SHEET_PROPS`, drawn on a canvas per margin; on a phone they stay
- * off every element marked with `FIREWORKS_AVOID_PROPS`, drawn on one canvas
- * across the window. The engine sizes and places each canvas.
+ * off every element marked with `FIREWORKS_AVOID_PROPS` and everything that
+ * can be tapped, drawn on one canvas across the window. The engine sizes and places each canvas.
  */
 export const Fireworks = () => {
   const layerRef = useRef<HTMLDivElement>(null);

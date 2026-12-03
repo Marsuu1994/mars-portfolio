@@ -61,7 +61,7 @@ Each item's layer is decided before it is built. When none of the three fits an 
 
 - **Two screens**: every component test runs in `component-desktop` (a 1280 × 800 window) and in `component-phone` (390 × 844, a touch screen that can't hover). A test branches on the width where the spec's item does (`isPhone()`), so it is written once.
 - **The real stylesheet**: `test/component/setup.ts` loads `globals.css` and starts each test with no theme picked, the system set to light, motion allowed, and the window at the top. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount.
-- **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the titles they avoid; `renderHomePage()` renders `/v1` as the route does.
+- **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the parts they keep off; `renderHomePage()` renders `/v1` as the route does.
 - **`next/font` has no build step here**: a component that loads a font gets its fallback (`test/component/nextFontLocal.ts`).
 - **Read what the reader sees**: computed styles, positions, scrolling, the transitions and animations playing (`getAnimations()`), the canvas's pixels. Read the DOM and retry with `expect.poll`.
 

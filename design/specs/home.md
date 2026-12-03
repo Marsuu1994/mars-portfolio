@@ -96,7 +96,11 @@
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
 - **FW-7** Where they go off:
   - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, but never on a section title, on About's name, punchline or role words, or on the header: neither where a firework bursts nor along the trail it rises on.
+  - phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on the following, neither where a firework bursts nor along the trail it rises on:
+    - the demo: the video with its caption ([product-section.md](./product-section.md));
+    - a display box ([common/display-box.md](./common/display-box.md));
+    - anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) CT-4);
+    - the header.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.

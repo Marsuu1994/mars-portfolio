@@ -255,10 +255,11 @@ export const drawnPixels = (box?: Box) => {
     width: window.innerWidth,
     height: window.innerHeight,
   };
+  // Only the part of the box inside the window: a box above or beside it counts none of its pixels
   const x = Math.max(0, Math.floor(left * ratio));
   const y = Math.max(0, Math.floor(top * ratio));
-  const columns = Math.min(layerWidth - x, Math.ceil(width * ratio));
-  const rows = Math.min(layerHeight - y, Math.ceil(height * ratio));
+  const columns = Math.min(layerWidth, Math.ceil((left + width) * ratio)) - x;
+  const rows = Math.min(layerHeight, Math.ceil((top + height) * ratio)) - y;
   if (columns <= 0 || rows <= 0) return 0;
   const {data} = context.getImageData(x, y, columns, rows);
   let count = 0;
