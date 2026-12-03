@@ -32,18 +32,19 @@
   }
 })();
 </script>
-<!-- About · two role words · round 2 · 2026-12-03.
+<!-- About · two role words · round 3 · 2026-12-03.
      The owner renames two of About's role words: imperfect perfectionist becomes pragmatic perfectionist, and
      pragmatic thinker becomes critical thinker. Round 1 drew nine versions; in round 2 the owner decided critical
      thinker's grey wash (B3) and picked construction guides for perfectionist (A3), in a more regular, sharper and
-     more elegant face whose e keeps a visible crossbar. The 设计 tab draws A3 in seven free faces (SIL Open Font
-     License 1.1), B3 as decided, and puts each face together with B3 in About as built (desktop 1280 and phone 390,
-     paper and ink). Round 1's other options are in this file's history and in the decisions tab. -->
+     more elegant face whose e keeps a visible crossbar; round 3 decided Cinzel (SIL Open Font License 1.1) and asks
+     for its weights. The 设计 tab draws A3 in Cinzel at six weights, B3 as decided, and puts each weight together with
+     B3 in About as built (desktop 1280 and phone 390, paper and ink). The options dropped in rounds 1 and 2 are in this
+     file's history and in the decisions tab. -->
 <!-- Review shell: four tabs, not part of the site. 设计 holds the options; 决策 holds each round, the research and the
      options weighed; 注释 lists what the design adds; 大纲 is the spec outline. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&family=Cormorant+Garamond:ital,wght@1,600&family=Cinzel:wght@400&family=Gilda+Display&family=Prata&family=Noto+Serif+Display:wdth,wght@87.5,400&family=Marcellus&family=Spectral:wght@300&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&family=Cormorant+Garamond:ital,wght@1,600&family=Cinzel:wght@400..900&display=swap">
 <style>
 /* Monocraft, a programming font drawn from Minecraft's lettering: (c) 2022 Idrees Hassan, SIL Open Font License 1.1
    (github.com/IdreesInc/Monocraft). Cut down to the letters of "software engineer" so the mockup stays self-contained. */
@@ -113,7 +114,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 /* Together: pick a face, see About as built */
 .pickers { display: grid; gap: 8px; }
 .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.picker b { font: 500 12px/1 var(--mono); color: var(--muted); width: 22px; }
+.picker b { font: 500 12px/1 var(--mono); color: var(--muted); margin-right: 4px; }
 .picker button { font: 500 13px/1 var(--font); color: var(--fg); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
 .picker button[aria-pressed="true"] { color: var(--panel); background: var(--fg); border-color: var(--fg); }
 .fit { font: 12px/1.5 var(--mono); color: var(--muted); }
@@ -204,14 +205,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   background: linear-gradient(var(--accent), var(--accent)) 0 var(--x-top) / 100% 1px no-repeat,
               linear-gradient(var(--accent), var(--accent)) 0 var(--base) / 100% 1px no-repeat; }
 .guides::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: calc(var(--base) - .12em); height: .25em; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: .5; pointer-events: none; }
-/* Cinzel draws lowercase as small capitals: its first line is their top. The tracking's last step is taken back. */
-.f-cinzel { font-family: "Cinzel", serif; font-weight: 400; font-size: 1.08em; letter-spacing: .04em; margin-right: -.04em; --x-top: .2em; --base: .8em; }
-.f-gilda { font-family: "Gilda Display", serif; font-size: 1.2em; --x-top: .33em; --base: .8025em; }
-.f-prata { font-family: "Prata", serif; font-size: 1.12em; --x-top: .2975em; --base: .815em; }
-.f-noto { font-family: "Noto Serif Display", serif; font-weight: 400; font-stretch: 87.5%; font-size: 1.25em; --x-top: .3525em; --base: .8875em; }
-.f-marcellus { font-family: "Marcellus", serif; font-size: 1.2em; --x-top: .3475em; --base: .8475em; }
-.f-spectral { font-family: "Spectral", serif; font-weight: 300; font-size: 1.2em; --x-top: .3475em; --base: .7975em; }
-.f-instrument { font-family: "Instrument Serif", serif; font-size: 1.4em; --x-top: .33em; --base: .84em; }
+/* Cinzel draws lowercase as small capitals: its first line is their top, the same at every weight. The tracking's
+   last step is taken back. The weight is each option's own. */
+.cinzel { font-family: "Cinzel", serif; font-weight: var(--weight); font-size: 1.08em; letter-spacing: .04em; margin-right: -.04em; --x-top: .2em; --base: .8em; }
 
 /* ===== B3 · critical thinker, decided ===== */
 @property --wash-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -252,9 +248,9 @@ body.still .rainbow, body.still .wash { animation: none; }
 <div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
   <div class="design-inner">
     <div class="intro">
-      <h2>About · 两个角色词的字 · 第 2 轮 · 2026-12-03</h2>
+      <h2>About · 两个角色词的字 · 第 3 轮 · 2026-12-03</h2>
       <p>imperfect perfectionist → <b>pragmatic perfectionist</b>，pragmatic thinker → <b>critical thinker</b>。其他三个词、顺序和排法都不变。</p>
-      <p>critical thinker 定档 B3 灰阶。pragmatic perfectionist 选了 A3 参考线，换一款更规矩、锐利、高雅的字，e 中间的横线要看得清：下面七款按设计原则排了名次。每张卡上下两块是纸和墨：上面放大，下面是网页上的实际大小。最下面「合起来看」把每一款和 B3 放进 About 里。</p>
+      <p>critical thinker 定档 B3 灰阶；pragmatic perfectionist 定档 A3 参考线 + Cinzel，这一轮看 Cinzel 的字重：400（第 2 轮画的）到 900 六档。每张卡上下两块是纸和墨：上面放大，下面是网页上的实际大小。最下面「合起来看」把每一档和 B3 放进 About 里。</p>
     </div>
 
     <div class="module-head">
@@ -264,8 +260,8 @@ body.still .rainbow, body.still .wash { animation: none; }
     <div class="cards" id="before"></div>
 
     <div class="module-head">
-      <h2>A3 · pragmatic perfectionist · 参考线 · 七款字体</h2>
-      <p>pragmatic 照 pragmatic thinker 现在的字：Geist 细体（300）、深灰。perfectionist 画在两条半透明的红色细线上：x-height 线和基线，左右各伸出一点，基线两头一个小刻度。每一款的线都按它自己的 x-height 和基线量过。</p>
+      <h2>A3 · pragmatic perfectionist · 参考线 · Cinzel · 六档字重</h2>
+      <p>pragmatic 照 pragmatic thinker 现在的字：Geist 细体（300）、深灰。perfectionist 是 Cinzel，画在两条半透明的红色细线上：小号大写的顶和基线，左右各伸出一点，基线两头一个小刻度。字重变了，字高和线的位置不变。</p>
     </div>
     <div class="cards" id="module-a"></div>
 
@@ -277,10 +273,10 @@ body.still .rainbow, body.still .wash { animation: none; }
 
     <div class="module-head">
       <h2>合起来看 · Together</h2>
-      <p>选一款字。桌面是 1280 宽的窗口（sheet 853px，角色词一行最多 773px），手机是 390 宽。</p>
+      <p>选一档字重。桌面是 1280 宽的窗口（sheet 853px，角色词一行最多 773px），手机是 390 宽。</p>
     </div>
     <div class="pickers">
-      <div class="picker" id="pick-a"><b>A3</b></div>
+      <div class="picker" id="pick-a"><b>字重</b></div>
       <div class="fit" id="fit"></div>
     </div>
     <div class="frames" id="frames"></div>
@@ -291,6 +287,29 @@ body.still .rainbow, body.still .wash { animation: none; }
 <div class="pane" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <p>每一轮最新的在上面。</p>
+    <h2>第 3 轮 · 定档 Cinzel，看字重 · 2026-12-03</h2>
+    <p>Mars：Cinzel 没问题，可以稍微加粗一点看看效果；定档 Cinzel，做不同粗细的版本看看。设计 tab 只留 Cinzel；其余六款字的做法和理由在下面第 2 轮。</p>
+
+    <div class="round"><h3><span>R3-1</span>定的：A3 参考线 + Cinzel</h3><dl>
+      <dt>字</dt><dd>Cinzel，1.08em，字距 0.04em，墨色；小写画成小号大写。参考线在小号大写的顶（0.2em）和基线（0.8em），和第 2 轮一样。</dd>
+      <dt>还没定</dt><dd>字重。Cinzel 是可变字体，400–900 都有，裁剪时只留选中的那一档。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R3-2</span>六档字重</h3><dl>
+      <dt>宽度</dt><dd>越粗越宽，但只从 127px 到 133px：配 B3 一行 754–760 / 773px，六档都放得下。字高不变，参考线不用重新量。</dd>
+      <dt>500 · 推荐</dt><dd>Mars 说「稍微加粗」：500 比 400 竖笔粗一点，楔形衬线更清楚，粗细对比还在，最像精细的刻字。比 pragmatic（Geist 300）重一层，反差刚好；不比 critical thinker（Geist 650）黑，一行里不抢。</dd>
+      <dt>600</dt><dd>和 critical thinker 差不多重，实际大小下最清楚；细线开始变粗，精致感少一些。</dd>
+      <dt>700</dt><dd>像碑上深刻的字；比 critical thinker 还黑，参考线相比显得细。</dd>
+      <dt>400</dt><dd>第 2 轮的样子，最轻；和 pragmatic 一样轻，反差只靠字形。</dd>
+      <dt>800 · 900</dt><dd>太重：字腔变小，「精细」没了，像标题字。</dd>
+    </dl></div>
+
+    <h3>第 3 轮留给 Mars 的问题</h3>
+    <ol>
+      <li class="ask">Cinzel 用哪一档字重？（推荐 500）</li>
+      <li class="ask">B3 按画的样子一直漂，About 里就有两个自己动的词（raver 和它）。可以吗？</li>
+    </ol>
+
     <h2>第 2 轮 · B3 定档，A3 换字体 · 2026-12-03</h2>
     <p>Mars：第一个（A）喜欢 A3 参考线，但这个字体 e 中间的横线看不清，而且字体本身不够高雅，要规矩、锐利一点，多找几个字体看；B 定档 B3。设计 tab 只留 A3 和 B3，其余七个版本的图在这个文件的 git 历史里，做法和理由在下面第 1 轮。</p>
 
@@ -307,7 +326,7 @@ body.still .rainbow, body.still .wash { animation: none; }
     </dl></div>
 
     <div class="round"><h3><span>R2-3</span>七款候选</h3><dl>
-      <dt>1 · Cinzel</dt><dd>照公元一世纪罗马碑文、古典比例画的（<a href="https://fonts.google.com/specimen/Cinzel">Google Fonts · Cinzel</a>），小写也画成小号大写。收尾是凿出来的楔形，横竖整齐，最规矩、最锐利；E 的中横是实打实的一条。配上参考线像刻在打好格子的石碑上。代价：一行里唯一的大写，像品牌 logo；比第 1 轮宽约 23px，配 B3 一行 754 / 773px。推荐。</dd>
+      <dt>1 · Cinzel</dt><dd>（第 3 轮定档）照公元一世纪罗马碑文、古典比例画的（<a href="https://fonts.google.com/specimen/Cinzel">Google Fonts · Cinzel</a>），小写也画成小号大写。收尾是凿出来的楔形，横竖整齐，最规矩、最锐利；E 的中横是实打实的一条。配上参考线像刻在打好格子的石碑上。代价：一行里唯一的大写，像品牌 logo；比第 1 轮宽约 23px，配 B3 一行 754 / 773px。推荐。</dd>
       <dt>2 · Gilda Display</dt><dd>古典比例、高对比、过渡顺滑，字体说明里写着适合时尚、珠宝、奢侈品（<a href="https://fonts.google.com/specimen/Gilda+Display">Google Fonts · Gilda Display</a>）。发丝比 Bodoni Moda 粗，e 的横线在实际大小下清楚；小写里最高雅的一款。代价：比 Cinzel 柔。</dd>
       <dt>3 · Prata</dt><dd>Didone，三角形的尖衬线、泪滴收尾，「锐利的特征」是它自己的描述（<a href="https://fonts.google.com/specimen/Prata">Google Fonts · Prata</a>）。小写里最锐利。代价：笔画偏重，四个衬线字里最黑。</dd>
       <dt>4 · Noto Serif Display</dt><dd>为大字号做的高对比衬线体（<a href="https://fonts.google.com/noto/specimen/Noto+Serif+Display">Google Fonts · Noto Serif Display</a>），收窄到 87.5% 宽，竖直、规整，像杂志标题。代价：发丝仍细，非视网膜屏上 e 的横线偏淡。</dd>
@@ -323,10 +342,10 @@ body.still .rainbow, body.still .wash { animation: none; }
       <dt>太重</dt><dd>Castoro、Hedvig Letters Serif：书本正文的气质，偏粗。</dd>
     </dl></div>
 
-    <h3>第 2 轮留给 Mars 的问题</h3>
+    <h3>第 2 轮留给 Mars 的问题 · 第 3 轮的答案</h3>
     <ol>
-      <li class="ask">A3 用哪款字？（推荐 Cinzel；小写里推荐 Gilda Display）</li>
-      <li class="ask">B3 按画的样子一直漂，About 里就有两个自己动的词。可以吗？</li>
+      <li>A3 用哪款字？→ Cinzel（R3-1）。</li>
+      <li>B3 一直漂可以吗？→ 还没答，带到第 3 轮。</li>
     </ol>
 
     <h2>第 1 轮 · 九个版本 · 2026-12-03</h2>
@@ -427,8 +446,8 @@ body.still .rainbow, body.still .wash { animation: none; }
 <!-- ===== 注释 ===== -->
 <div class="pane" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>About · 两个角色词 · 第 2 轮</h2>
-    <p>B3 定档；A3 的字还没选，下面列出每款字的数字。</p>
+    <h2>About · 两个角色词 · 第 3 轮</h2>
+    <p>B3 定档；A3 定档 Cinzel，字重还没选。</p>
     <h3>不变的</h3>
     <ul>
       <li>五个词的位置和排法：桌面一行、竖线隔开；手机一个一行（ROLE-2）。顺序：software engineer · pragmatic perfectionist · critical thinker · code artist · raver。</li>
@@ -438,18 +457,8 @@ body.still .rainbow, body.still .wash { animation: none; }
     <h3>pragmatic perfectionist · A3</h3>
     <ul>
       <li>pragmatic：Geist 300，15px，<code>ink-soft</code>，和现在的 pragmatic thinker 一样；后面一个普通空格，再接 perfectionist。</li>
-      <li>perfectionist：<code>ink</code>，行高 1。两条 1px <code>accent</code> 横线，透明度 50%，从字的左边 0.28em 外画到右边 0.28em 外：一条在 x-height（小写 x 的顶），一条在基线。基线两端各一条 1px 竖刻度，0.25em 高，中心在基线上，位置在字的两端外 0.06em。线和刻度都不挡住字，不响应鼠标。perfectionist 左边多留 0.1em，线的左端才不会碰到 pragmatic。静止。</li>
-      <li>每款字的大小和线的位置（都从 1em 行高的盒子顶部量，单位是这款字自己的 em）：
-        <ul>
-          <li>Cinzel 400：1.08em，字距 0.04em（最后一格收回）；x-height 线（小号大写的顶）0.2em，基线 0.8em。</li>
-          <li>Gilda Display 400：1.2em；0.33em，0.8025em。</li>
-          <li>Prata 400：1.12em；0.2975em，0.815em。</li>
-          <li>Noto Serif Display 400，宽 87.5%：1.25em；0.3525em，0.8875em。</li>
-          <li>Marcellus 400：1.2em；0.3475em，0.8475em。</li>
-          <li>Spectral 300：1.2em；0.3475em，0.7975em。</li>
-          <li>Instrument Serif 400：1.4em；0.33em，0.84em。</li>
-        </ul>
-      </li>
+      <li>perfectionist：Cinzel，1.08em，字距 0.04em（最后一格收回），<code>ink</code>，行高 1；小写画成小号大写。字重 400–900 里选一档（推荐 500）。两条 1px <code>accent</code> 横线，透明度 50%，从字的左边 0.28em 外画到右边 0.28em 外：一条在 x-height（小写 x 的顶），一条在基线。基线两端各一条 1px 竖刻度，0.25em 高，中心在基线上，位置在字的两端外 0.06em。线和刻度都不挡住字，不响应鼠标。perfectionist 左边多留 0.1em，线的左端才不会碰到 pragmatic。静止。</li>
+      <li>两条线的位置（从 1em 行高的盒子顶部量，单位是 Cinzel 自己的 em，每一档字重都一样）：小号大写的顶 0.2em，基线 0.8em。</li>
       <li>读屏读「pragmatic perfectionist」，线是装饰，不读。</li>
     </ul>
     <h3>critical thinker · B3 · decided</h3>
@@ -460,15 +469,15 @@ body.still .rainbow, body.still .wash { animation: none; }
       <li>减少动态时停在起点。</li>
     </ul>
     <h3>宽度</h3>
-    <p>「合起来看」底下量每一款配 B3 在 1280 窗口里的一行宽度，最多 773px（现在 731px）。</p>
+    <p>「合起来看」底下量每一档字重配 B3 在 1280 窗口里的一行宽度，最多 773px（现在 731px）：754（400）到 760（900），都放得下。</p>
   </div>
 </div>
 
 <!-- ===== 大纲 ===== -->
 <div class="pane" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 2 轮</h2>
-    <p>改的是 <code>design/specs/about-section.md</code> 的 ROLE-1 和 Motion。A3 的字还没定，那一行写成「锐利、规矩的衬线字」，定了再写具体的样子。</p>
+    <h2>Spec 大纲 · 第 3 轮</h2>
+    <p>改的是 <code>design/specs/about-section.md</code> 的 ROLE-1 和 Motion。字重定了以后，那一行写进它的轻重。</p>
     <h3>Context</h3>
     <ul class="outline">
       <li>Role words：五个短语，说 Mars 是谁，每个有自己的字和颜色（不变）。</li>
@@ -478,7 +487,7 @@ body.still .rainbow, body.still .wash { animation: none; }
       <li><b>ROLE-1</b> 五个角色词，顺序：
         <ul>
           <li>software engineer：不变。</li>
-          <li><b>pragmatic perfectionist</b>（替换 imperfect perfectionist）：pragmatic 是最朴素的细无衬线字、深灰；perfectionist 是锐利、规矩的衬线字，墨色，画在两条淡红色的细线上——它的 x-height 线和基线，左右各伸出一点，基线两头各一个小刻度，像字体设计稿。读屏读「pragmatic perfectionist」。</li>
+          <li><b>pragmatic perfectionist</b>（替换 imperfect perfectionist）：pragmatic 是最朴素的细无衬线字、深灰；perfectionist 是罗马碑文式的大写（小号大写），衬线像凿出来的楔形，墨色，画在两条淡红色的细线上——字母的顶和基线，左右各伸出一点，基线两头各一个小刻度，像字体设计稿。读屏读「pragmatic perfectionist」。</li>
           <li><b>critical thinker</b>（替换 pragmatic thinker）：粗一点的无衬线字，墨色，几团柔和的浅灰在字里漂过。</li>
           <li>code artist、raver：不变。</li>
         </ul>
@@ -499,7 +508,7 @@ body.still .rainbow, body.still .wash { animation: none; }
     </ul>
     <h3>Spec 以外要跟着改的</h3>
     <ul class="outline">
-      <li><code>design/design-language/README.md</code> › Type：角色词的字加上 perfectionist 的那款衬线字，裁成只含这个词的字母，OFL 授权文件放在 <code>public/fonts/</code>；critical thinker 用已有的 Geist。</li>
+      <li><code>design/design-language/README.md</code> › Type：角色词的字加上 Cinzel（perfectionist），选定的那一档字重，裁成只含这个词的字母，OFL 授权文件放在 <code>public/fonts/</code>；critical thinker 用已有的 Geist。</li>
       <li>themes.md：不加颜色（参考线用 <code>accent</code>，灰用 <code>ink-muted</code> 和 <code>ink-faint</code>）。</li>
       <li>CrackedText 不再被用到。</li>
     </ul>
@@ -514,43 +523,34 @@ const BEFORE = {
   pt: '<span class="w-pt">pragmatic thinker</span>',
 };
 
-/** A3's seven faces, ranked */
-const FACES = [
-  {id: 'cinzel', rank: '推荐 · 1', best: true, title: 'Cinzel',
-    idea: '照罗马碑文的比例画的，小写也是小号大写。收尾是凿出来的楔形，横竖整齐；E 的中横是一整条。配上参考线，像刻在打好格子的石碑上。',
-    face: 'Cinzel 400 · 1.08em · 字距 0.04em · ink · OFL',
-    cost: '最规矩、最锐利。一行里唯一的大写，像 logo；配 B3 一行约 754 / 773px。'},
-  {id: 'gilda', rank: '2 · 小写里推荐', title: 'Gilda Display',
-    idea: '古典比例、高对比、过渡顺滑，为时尚和珠宝做的展示字。发丝比 Bodoni 粗，e 的横线清楚。',
-    face: 'Gilda Display 400 · 1.2em · ink · OFL',
-    cost: '小写里最高雅；比 Cinzel 柔。'},
-  {id: 'prata', rank: '3', title: 'Prata',
-    idea: 'Didone，三角形的尖衬线、泪滴收尾，发丝够粗，小字也读得出。',
-    face: 'Prata 400 · 1.12em · ink · OFL',
-    cost: '小写里最锐利；笔画偏重、偏黑。'},
-  {id: 'noto', rank: '4', title: 'Noto Serif Display',
-    idea: '为大字号做的高对比衬线体，收窄到 87.5%，竖直、规整，像杂志标题。',
-    face: 'Noto Serif Display 400 · wdth 87.5 · 1.25em · ink · OFL',
-    cost: '发丝仍细，非视网膜屏上 e 的横线偏淡。'},
-  {id: 'marcellus', rank: '5', title: 'Marcellus',
-    idea: '也是罗马碑文来的，有小写，笔画末端微微张开，清楚、规矩。',
-    face: 'Marcellus 400 · 1.2em · ink · OFL',
-    cost: '张开的收尾偏柔，不够「锐」。'},
-  {id: 'spectral', rank: '6', title: 'Spectral',
-    idea: '为屏幕做的衬线体，三角形的尖衬线，比例理性；细体 300。',
-    face: 'Spectral 300 · 1.2em · ink · OFL',
-    cost: '偏书本正文，高雅不如前几款。'},
-  {id: 'instrument', rank: '7', title: 'Instrument Serif',
-    idea: '窄的展示衬线体，现代、利落。',
-    face: 'Instrument Serif 400 · 1.4em · ink · OFL',
-    cost: '旧式衬线的骨架，又窄又高，不算「规矩」。'},
+/** Cinzel's six weights, lightest first; the rank says which the session recommends */
+const WEIGHTS = [
+  {weight: 400, rank: '4', title: 'Cinzel 400 · Regular',
+    idea: '第 2 轮画的。笔画最细，最像刻在石头上的细线。',
+    cost: '和 pragmatic 的 Geist 300 差不多轻，两个词的反差靠字形，不靠粗细。'},
+  {weight: 500, rank: '推荐 · 1', best: true, title: 'Cinzel 500 · Medium',
+    idea: '「稍微加粗」：竖笔粗一点，楔形衬线更清楚，还保留细线的高雅。',
+    cost: '比 pragmatic 稍重一层，反差刚好；在一行里不抢 critical thinker。'},
+  {weight: 600, rank: '2', title: 'Cinzel 600 · SemiBold',
+    idea: '笔画和 critical thinker（Geist 650）差不多重，实际大小下最清楚。',
+    cost: '粗细对比开始变小，细线的精致感少了一些。'},
+  {weight: 700, rank: '3', title: 'Cinzel 700 · Bold',
+    idea: '粗，像碑上深刻的字。',
+    cost: '一行里最重的词之一，比 critical thinker 还黑；参考线显得细。'},
+  {weight: 800, rank: '5', title: 'Cinzel 800 · ExtraBold',
+    idea: '很粗，字腔开始变小。',
+    cost: '太重：压过 pragmatic 的反差，「精细」的感觉没了。'},
+  {weight: 900, rank: '6', title: 'Cinzel 900 · Black',
+    idea: '最粗的一档。',
+    cost: '像标题字，和整行的轻重都不搭。'},
 ];
+const FACE_LINE = weight => `Cinzel ${weight} · 1.08em · 字距 0.04em · ink · OFL`;
 
 const CRITICAL_THINKER = '<span class="wash">critical thinker</span>';
 const SOFTWARE_ENGINEER = '<span class="w-se">software engineer</span>';
 const CODE_ARTIST = '<span class="w-ca gilded">code artist</span>';
 const RAVER = '<span class="w-rv rainbow">raver</span>';
-const pragmaticPerfectionist = face => `<span class="prag">pragmatic</span> <span class="guides f-${face.id}">perfectionist</span>`;
+const pragmaticPerfectionist = option => `<span class="prag">pragmatic</span> <span class="guides cinzel" style="--weight: ${option.weight}">perfectionist</span>`;
 
 /** The five role words, in About's order */
 const roleWords = (second, third) => [SOFTWARE_ENGINEER, second, third, CODE_ARTIST, RAVER];
@@ -564,7 +564,7 @@ const card = (option, word) => `<article class="card">
   <h3>${option.title}</h3><p>${option.idea}</p><p class="face">${option.face}</p><p class="cost">${option.cost}</p>
   ${swatch('paper', word)}${swatch('ink', word)}</article>`;
 
-document.getElementById('module-a').innerHTML = FACES.map(face => card(face, pragmaticPerfectionist(face))).join('');
+document.getElementById('module-a').innerHTML = WEIGHTS.map(option => card({...option, face: FACE_LINE(option.weight)}, pragmaticPerfectionist(option))).join('');
 document.getElementById('module-b').innerHTML = card({rank: 'FINAL VERSION · DECIDED 2026-12-03', best: true, title: 'B3 · 灰阶',
   idea: '墨色的字里漂着三团柔和的浅灰，速度各不一样——灰色地带。',
   face: 'Geist 650 · 1.05em · ink → ink-muted / ink-faint · 不加字体',
@@ -575,12 +575,12 @@ document.getElementById('before').innerHTML = `<article class="card" style="grid
   <div class="rank">BEFORE · 现在</div>${beforeRow('paper')}${beforeRow('ink')}</article>`;
 
 /* ===== together ===== */
-let pickedFace = FACES[0];
+let pickedWeight = WEIGHTS.find(option => option.best);
 
 const about = (layout, theme) => `<div class="about ${layout} t-${theme}"><div class="stack">
   <h1 class="name">Liangjun (Mars) Chu</h1>
   <p class="punch">Crafting artifacts on an eternal journey of self exploration</p>
-  <ul class="roles" aria-label="Roles">${roleWords(pragmaticPerfectionist(pickedFace), CRITICAL_THINKER).map(word => `<li>${word}</li>`).join('')}</ul>
+  <ul class="roles" aria-label="Roles">${roleWords(pragmaticPerfectionist(pickedWeight), CRITICAL_THINKER).map(word => `<li>${word}</li>`).join('')}</ul>
 </div></div>`;
 
 const renderTogether = () => {
@@ -622,14 +622,14 @@ const measureRow = () => {
 };
 
 const holder = document.getElementById('pick-a');
-FACES.forEach(face => {
+WEIGHTS.forEach(option => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = face.title;
-  button.setAttribute('aria-pressed', String(face === pickedFace));
+  button.textContent = String(option.weight);
+  button.setAttribute('aria-pressed', String(option === pickedWeight));
   button.addEventListener('click', () => {
     holder.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    pickedFace = face;
+    pickedWeight = option;
     renderTogether();
   });
   holder.append(button);
