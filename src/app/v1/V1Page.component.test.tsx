@@ -165,7 +165,12 @@ describe('home page', () => {
       await expect.poll(() => linkLook(link.element()).dark).toBe(true);
     });
 
-    it('RL-1 the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom', async () => {
+    it('RL-1 desktop: the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom; phone: there is no rail', async () => {
+      if (isPhone()) {
+        await nextFrames(2);
+        expect(rail().query()).toBeNull();
+        return;
+      }
       const check = () => {
         const {top, bottom, right} = rail().element().getBoundingClientRect();
         expect(
@@ -185,10 +190,12 @@ describe('home page', () => {
     });
 
     it('RL-2 A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom, with the current section following', async () => {
-      await expect.poll(fillShare).toBe(0);
+      // A phone has no rail (RL-1): there, only the current section follows
+      const desktop = !isPhone();
+      if (desktop) await expect.poll(fillShare).toBe(0);
       await expectCurrent(0);
       await scrollToInstantly(maxScroll() / 2);
-      await expect.poll(fillShare).toBeCloseTo(0.5, 1);
+      if (desktop) await expect.poll(fillShare).toBeCloseTo(0.5, 1);
       // Halfway down, the current section is the last one to have reached the upper half (R1)
       const reachedUpperHalf = SECTIONS.filter(
         section =>
@@ -199,11 +206,13 @@ describe('home page', () => {
       expect(reachedUpperHalf.length).toBeLessThan(SECTIONS.length);
       await expectCurrent(reachedUpperHalf.length - 1);
       await scrollToInstantly(maxScroll());
-      await expect.poll(fillShare).toBeCloseTo(1, 2);
+      if (desktop) await expect.poll(fillShare).toBeCloseTo(1, 2);
       await expectCurrent(LAST_INDEX);
     });
 
     it('RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async () => {
+      // A phone has no rail (RL-1)
+      if (isPhone()) return;
       // Sections of different heights, so evenly spaced dots would miss
       sectionOf(WORKBENCH).style.minHeight = '170vh';
       sectionOf(WORK).style.minHeight = '130vh';
@@ -223,6 +232,8 @@ describe('home page', () => {
     });
 
     it('RL-4 MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
+      // A phone has no rail (RL-1)
+      if (isPhone()) return;
       await scrollSectionTo(PROJECTS, 0);
       await expectCurrent(2);
       await expect
@@ -238,16 +249,11 @@ describe('home page', () => {
       });
     });
 
-    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s and out the same way, on desktop; a phone shows no name', async () => {
+    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s and out the same way', async () => {
+      // A phone has no rail (RL-1)
+      if (isPhone()) return;
       for (const [index, section] of SECTIONS.entries()) {
         await userEvent.hover(railDot(section));
-        if (isPhone()) {
-          await nextFrames(10);
-          expect(tooltip(DOT_NAMES[index]).elements().some(isShown)).toBe(
-            false,
-          );
-          continue;
-        }
         if (index === 0) {
           await expectMotion(() => tooltip(DOT_NAMES[0]).element(), {
             name: 'tooltip-in',
@@ -268,6 +274,8 @@ describe('home page', () => {
     });
 
     it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
+      // A phone has no rail (RL-1)
+      if (isPhone()) return;
       // Let the page settle into its layout first
       await nextFrames(4);
       const before = dotPosition(railDot(PROJECTS).element());
@@ -387,8 +395,7 @@ describe('home page', () => {
       }
     });
 
-    it("SEC-6 desktop: a section's content sits across the sheet, with the same margin on each side; phone: to the left of the rail", () => {
-      const railLeft = rail().element().getBoundingClientRect().left;
+    it("SEC-6 a section's content sits across the sheet on desktop and across the screen on a phone, with the same margin on each side", () => {
       /** Asserts where a part of a section's content sits in its section. */
       const expectInPlace = (
         part: Element,
@@ -399,9 +406,7 @@ describe('home page', () => {
           sectionOf(section).getBoundingClientRect();
         const {left, right} = part.getBoundingClientRect();
         expect(left).toBeGreaterThan(sectionLeft);
-        if (isPhone()) {
-          expect(right).toBeLessThanOrEqual(railLeft);
-        } else if (spans) {
+        if (spans) {
           expect(sectionRight - right).toBeCloseTo(left - sectionLeft, 1);
         } else {
           expect(right).toBeLessThan(sectionRight);
@@ -442,8 +447,12 @@ describe('home page', () => {
       await expectCurrent(2);
       expect(scrollsSmoothly(toProjects, window.scrollY)).toBe(true);
 
+      // A phone has no rail (RL-1), so it goes to Work by its header link
       const toWork = await clickAndTrackScroll(
-        railDot(WORK).element() as HTMLElement,
+        (isPhone()
+          ? headerLinks().nth(3)
+          : railDot(WORK)
+        ).element() as HTMLElement,
         1500,
       );
       await expectSectionAtTop(WORK);
@@ -456,7 +465,7 @@ describe('home page', () => {
       );
       await expect.poll(() => window.scrollY).toBe(0);
       await expectCurrent(0);
-      await expect.poll(fillShare).toBe(0);
+      if (!isPhone()) await expect.poll(fillShare).toBe(0);
       expect(scrollsSmoothly(toTop, 0)).toBe(true);
     });
 
@@ -516,9 +525,11 @@ describe('home page', () => {
     });
 
     it('MO-1 a header link, the brand and a dot jump to their section at once', async () => {
+      // A phone has no rail (RL-1), so it goes to Work by its header link
+      const toWork = isPhone() ? headerLinks().nth(3) : railDot(WORK);
       for (const [target, section] of [
         [headerLinks().nth(2).element(), PROJECTS],
-        [railDot(WORK).element(), WORK],
+        [toWork.element(), WORK],
         [brand().element(), ABOUT],
       ] as const) {
         const samples = await clickAndTrackScroll(target as HTMLElement, 600);
@@ -555,8 +566,10 @@ describe('home page', () => {
       }
       await scrollSectionTo(WORKBENCH, 0);
       await expectCurrent(1);
-      expect(motionsOn(dotCircle(WORKBENCH))).toEqual([]);
       expect(motionsOn(headerLinks().elements()[1])).toEqual([]);
+      // A phone has no rail (RL-1)
+      if (isPhone()) return;
+      expect(motionsOn(dotCircle(WORKBENCH))).toEqual([]);
       expect(dotLooks()[1]).toBe('filled 11');
     });
   });

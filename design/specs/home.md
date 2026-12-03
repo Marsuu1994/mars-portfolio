@@ -3,7 +3,7 @@
 ## Context
 
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
-- Rail: a line down the right side, with one dot for each section.
+- Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
   - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
@@ -42,16 +42,16 @@
 
 ## Rail
 
-- **RL-1** The rail stays on the right, in the middle of the window, while you scroll. It has one dot for each section, top to bottom in the sections' order.
+- **RL-1** Where the rail is:
+  - desktop: on the right, in the middle of the window, staying there while you scroll. It has one dot for each section, top to bottom in the sections' order;
+  - phone: there is no rail, so a phone shows none of RL-2 to RL-6.
 - **RL-2** A red fill grows down the rail as you scroll. It's empty at the top of the page and full at the bottom.
 - **RL-3** Each dot marks where its section starts on the page. When a section's start is at the top of the window, the fill reaches that section's dot.
 - **RL-4** A dot looks one of three ways:
   - before the current section: filled red;
   - the current section: filled red and bigger;
   - after the current section: hollow.
-- **RL-5** A dot's name:
-  - desktop: pointing at a dot shows its number and title, **01 About**, **02 Mars Workbench**, **03 Projects**, **04 Work**, **05 Contact**;
-  - phone: no name shows.
+- **RL-5** Pointing at a dot shows its number and title, **01 About**, **02 Mars Workbench**, **03 Projects**, **04 Work**, **05 Contact**.
 - **RL-6** When a section changes size, the dots move to match (RL-3).
 
 ## Body - sections
@@ -68,7 +68,7 @@
   - phone: across the full width, on one paper.
 - **SEC-6** Where a section's content sits in it:
   - desktop: across the sheet, with the same margin on its left and its right;
-  - phone: to the left of the rail, so the rail is on the right of every section's content and never on it.
+  - phone: across the screen, with the same margin on its left and its right.
 - **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
   - `#about`: the top of the page;
   - `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
@@ -87,7 +87,7 @@
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
 - **FW-7** Where they go off:
   - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, but never on a section title, on About's name, punchline or role words, on the header or on the rail: neither where a firework bursts nor along the trail it rises on.
+  - phone: anywhere, but never on a section title, on About's name, punchline or role words, or on the header: neither where a firework bursts nor along the trail it rises on.
 - **FW-3** The most on screen at once:
   - desktop: 22;
   - phone: 12.
@@ -123,13 +123,13 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Go to a section | click a section link in the header | the page scrolls to that section (MO-1), and it becomes the current section (HD-3, RL-4) |
-| A2 | Back to the top | click the brand in the header | the page scrolls to About (MO-1), and the fill is empty (RL-2) |
-| A3 | Go to a section | click a dot on the rail | the same as A1 |
+| A1 | Go to a section | click a section link in the header | the page scrolls to that section (MO-1), and it becomes the current section (HD-3, and on desktop RL-4) |
+| A2 | Back to the top | click the brand in the header | the page scrolls to About (MO-1), and on desktop the fill is empty (RL-2) |
+| A3 | Go to a section | click a dot on the rail, on desktop | the same as A1 |
 | A4 | Switch the theme | click the seal in the header | the page switches theme (TH-2, MO-5), and the seal plays its stamp (MO-3) |
 | A5 | See a dot's name | point at a dot on the rail, on desktop | its name shows (RL-5) |
 | A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it turns and grows a little (MO-4) |
-| A7 | Read on | scroll the page | the fill (RL-2) and the current section (R1) follow |
+| A7 | Read on | scroll the page | the current section (R1) follows, and on desktop the fill (RL-2) |
 
 ## Rules
 
@@ -150,5 +150,7 @@
   - click the brand (A2): About is at the top, and the fill is empty
   - reload: the page is in `paper` again (ST-4)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
+  - a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - open the page: the brand is only its red dot
-  - point at the fourth dot: no name shows on a phone (RL-5), so this step is left out
+  - point at the fourth dot: left out
+  - click the fourth dot: click **Work** in the header instead (A1): Work is at the top and current

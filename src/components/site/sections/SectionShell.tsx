@@ -32,9 +32,6 @@ export const SectionShell = ({
       'border-t border-hairline first-of-type:border-t-0',
     )}
   >
-    {/* On a phone, the content ends to the left of the rail (home spec SEC-6) */}
-    <div className={classNames(contentClassName, 'w-full pr-8 sheet:pr-0')}>
-      {children}
-    </div>
+    <div className={classNames(contentClassName, 'w-full')}>{children}</div>
   </section>
 );

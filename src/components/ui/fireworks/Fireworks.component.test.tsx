@@ -14,7 +14,6 @@ import {
   headerLinks,
   isPhone,
   nextFrames,
-  rail,
   railDot,
   renderHomePage,
   scrollSectionTo,
@@ -32,12 +31,6 @@ const [ABOUT, , , , CONTACT] = SECTIONS;
 
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
-
-/** The rail's box, with a little room either side */
-const railArea = () => {
-  const {left, top, width, height} = boxOf(rail().element());
-  return {left: left - 4, top, width: width + 8, height};
-};
 
 /**
  * The share of the pixels drawn in `before` or `after` that are drawn alike
@@ -101,7 +94,9 @@ describe('Fireworks', () => {
     it('FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const centres = [brand(), headerLinks().nth(1), seal(), railDot(CONTACT)]
+      // A phone has no rail
+      const railDots = isPhone() ? [] : [railDot(CONTACT)];
+      const centres = [brand(), headerLinks().nth(1), seal(), ...railDots]
         .map(target => target.element())
         .concat(aboutParts())
         .map(target => {
@@ -122,7 +117,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but About's name, punchline and role words, a section title, the header or the rail", async () => {
+    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but About's name, punchline and role words, a section title or the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -130,7 +125,6 @@ describe('Fireworks', () => {
         await nextFrames(3);
         expect(drawnPixels(boxOf(header()))).toBe(0);
         if (isPhone()) {
-          expect(drawnPixels(railArea())).toBe(0);
           for (const part of aboutParts()) {
             expect(drawnPixels(boxOf(part))).toBe(0);
           }
@@ -208,7 +202,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off About's name, punchline and role words, the titles, the header and the rail", async () => {
+    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off About's name, punchline and role words, the titles and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -223,7 +217,6 @@ describe('Fireworks', () => {
           for (const part of words) {
             expect(drawnPixels(boxOf(part))).toBe(0);
           }
-          expect(drawnPixels(railArea())).toBe(0);
         } else {
           expect(drawnPixels(sheetColumn())).toBe(0);
         }

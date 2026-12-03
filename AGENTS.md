@@ -171,7 +171,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
-  2. README Current State: rewrite the sections the change touches.
+  2. README Current State: update the row of each part the change touches, and the status line when a version moves. It stays one line and one table — each part, its content and its status in a few words; the detail lives in the specs.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.

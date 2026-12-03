@@ -66,10 +66,13 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
   await page.emulateMedia({colorScheme: 'light'});
   await openV1Page(page);
 
+  // A phone has no rail (RL-1), so no step looks at the fill or a dot there
+  const desktop = !isPhone(page);
+
   await test.step('open the page: paper, About current, the fill empty', async () => {
     await expectTheme(page, Theme.Paper);
     await expectCurrent(page, 0);
-    expect(await fillShare(page)).toBe(0);
+    if (desktop) expect(await fillShare(page)).toBe(0);
     await expect(brand(page).getByText('Mars', {exact: true})).toBeVisible({
       visible: !isPhone(page),
     });
@@ -79,7 +82,7 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await scrollTo(page, page.viewportSize()!.height);
     await expectCurrent(page, 1);
     await expect(headerLinks(page).nth(1)).toHaveText('Product');
-    expect((await dotsFilled(page))[0]).toBe(true);
+    if (desktop) expect((await dotsFilled(page))[0]).toBe(true);
   });
 
   await test.step('A1 click Projects in the header: Projects is at the top and current', async () => {
@@ -88,18 +91,24 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await expectCurrent(page, 2);
   });
 
-  if (!isPhone(page)) {
+  if (desktop) {
     await test.step('A5 point at the fourth dot: it shows 04 Work', async () => {
       await railDot(page, WORK).hover();
       await expect(tooltip(page, '04 Work')).toBeVisible();
     });
-  }
 
-  await test.step('A3 click the fourth dot: Work is at the top and current', async () => {
-    await railDot(page, WORK).click();
-    await expectSectionAtTop(page, 3);
-    await expectCurrent(page, 3);
-  });
+    await test.step('A3 click the fourth dot: Work is at the top and current', async () => {
+      await railDot(page, WORK).click();
+      await expectSectionAtTop(page, 3);
+      await expectCurrent(page, 3);
+    });
+  } else {
+    await test.step('A1 click Work in the header: Work is at the top and current', async () => {
+      await headerLinks(page).getByText('Work', {exact: true}).click();
+      await expectSectionAtTop(page, 3);
+      await expectCurrent(page, 3);
+    });
+  }
 
   await test.step('A4 click the seal: the page is in ink, and the seal shows 纸', async () => {
     await seal(page).click();
@@ -110,14 +119,14 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await headerLinks(page).getByText('Contact', {exact: true}).click();
     await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
-    await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
+    if (desktop) await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
   });
 
   await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
     await brand(page).click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expectCurrent(page, 0);
-    await expect.poll(() => fillShare(page)).toBe(0);
+    if (desktop) await expect.poll(() => fillShare(page)).toBe(0);
   });
 
   await test.step('ST-4 reload: the page is in paper again', async () => {

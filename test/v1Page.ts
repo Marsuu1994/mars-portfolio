@@ -126,7 +126,8 @@ export const fillShare = (page: Page) =>
 
 /**
  * Wait until `index` is the current section: its header link alone is
- * underlined in red, and its dot alone is the big one.
+ * underlined in red, and on desktop its dot alone is the big one (a phone has
+ * no rail).
  */
 export const expectCurrent = (page: Page, index: number) =>
   expect
@@ -155,7 +156,7 @@ export const expectCurrent = (page: Page, index: number) =>
     )
     .toEqual({
       underlined: SECTIONS.map((_, linkIndex) => linkIndex === index),
-      big: SECTIONS.map((_, dotIndex) => dotIndex === index),
+      big: SECTIONS.map((_, dotIndex) => !isPhone(page) && dotIndex === index),
     });
 
 /** Wait until the page is scrolled to its bottom. */

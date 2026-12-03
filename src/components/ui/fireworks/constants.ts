@@ -64,9 +64,8 @@ export const CLEARANCE = {
   rail: 64,
   /** A margin narrower than this holds no fireworks */
   minZoneWidth: 30,
-  /** Phone: the left edge, the rail, and a little give at the top and bottom */
-  phoneLeft: 10,
-  phoneRail: 44,
+  /** Phone: the screen's edges, and a little give at the top and bottom */
+  phoneEdge: 10,
   phoneTopGive: 12,
   phoneBottomGive: 10,
   /** Phone: the room kept around each element marked to avoid */
