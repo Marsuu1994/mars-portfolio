@@ -45,6 +45,9 @@ const [SOFTWARE, PERFECTIONIST, WASHED, GILDED, RAVER] = [0, 1, 2, 3, 4];
 /** pragmatic perfectionist's two words, each lettered on its own */
 const [PRAGMATIC_PART, PERFECTIONIST_PART] = [0, 1];
 
+/** The least contrast the grey wash's patches keep on the sheet, so the letters under them still read */
+const WASH_READABLE_CONTRAST = 2;
+
 /** The least contrast a role word's colours have on the sheet, to read easily */
 const READABLE_CONTRAST = 3.5;
 
@@ -394,6 +397,8 @@ describe('About section', () => {
         for (const grey of greys) {
           expect(hsl(grey).saturation).toBeLessThan(0.15);
           expect(contrast(grey, sheet)).toBeLessThan(contrast(ink, sheet));
+          // and never so far that the letters fade into the page
+          expect(contrast(grey, sheet)).toBeGreaterThan(WASH_READABLE_CONTRAST);
         }
 
         // code artist: an italic in a gold that shades from dark to light and back
