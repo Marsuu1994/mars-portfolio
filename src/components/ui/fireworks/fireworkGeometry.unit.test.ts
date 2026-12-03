@@ -1,19 +1,16 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
-import {FIREWORK_SIZE, Width} from './constants';
+import {CANVAS_COUNT, FIREWORK_SIZE, Width} from './constants';
 import {
   type Area,
   type Point,
   type Random,
   canvasPanes,
-  closedSheetAreas,
   createFirework,
-  drawnArea,
   findSpot,
   fireworkColour,
   launchZones,
   mostOnScreen,
-  overSheetBand,
   planFrame,
   planLaunches,
   randomHue,
@@ -39,13 +36,8 @@ const DESKTOP = {
   pageHeight: 4000,
   sheetLeft: 320,
   sheetRight: 960,
-  openAreas: [],
   wholePage: false,
 };
-/** The same window with two sections open to fireworks: one at the top of the page, one at the bottom */
-const OPEN_TOP = {left: 320, top: 0, right: 960, bottom: 480};
-const OPEN_BOTTOM = {left: 320, top: 3400, right: 960, bottom: 4000};
-const DESKTOP_OPEN = {...DESKTOP, openAreas: [OPEN_TOP, OPEN_BOTTOM]};
 const PHONE = {
   ...DESKTOP,
   isDesktop: false,
@@ -102,16 +94,6 @@ const placeMany = (
   return spots;
 };
 
-/** Place fireworks on the open desktop window scrolled to `scrollY`, keeping off the closed sheet, as the page does. */
-const placeOnOpenDesktop = (scrollY: number, random: Random) =>
-  placeMany(
-    200,
-    launchZones({...DESKTOP_OPEN, scrollY}),
-    closedSheetAreas(DESKTOP_OPEN),
-    FIREWORK_SIZE[Width.Desktop],
-    random,
-  );
-
 /**
  * How many frames the fireworks draw in a second on a screen refreshing
  * `hertz` times a second, each frame up to `jitter` milliseconds early or late.
@@ -158,43 +140,9 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-7 on desktop, fireworks go off on the sheet only in a section open to them, their rising trail included, and below the header', () => {
-    const random = seededRandom(3);
-    const size = FIREWORK_SIZE[Width.Desktop];
-    // The window at the top of the page, halfway down, and at the bottom
-    for (const [scrollY, open] of [
-      [0, OPEN_TOP],
-      [1600, null],
-      [3200, OPEN_BOTTOM],
-    ] as const) {
-      const spots = placeOnOpenDesktop(scrollY, random);
-      expect(spots.length).toBeGreaterThan(10);
-      const onSheet = spots.filter(
-        ({x}) => x > DESKTOP.sheetLeft && x < DESKTOP.sheetRight,
-      );
-      if (!open) {
-        expect(onSheet).toEqual([]);
-        continue;
-      }
-      expect(onSheet.length).toBeGreaterThan(2);
-      const {top: openTop, bottom: openBottom} = open;
-      for (const spot of onSheet) {
-        for (const {x, y} of drawnPoints(spot, size, random)) {
-          // A trail may rise from below the window, where nothing shows
-          if (y > scrollY + DESKTOP.viewportHeight) continue;
-          expect(x).toBeGreaterThan(DESKTOP.sheetLeft);
-          expect(x).toBeLessThan(DESKTOP.sheetRight);
-          expect(y).toBeGreaterThanOrEqual(openTop);
-          expect(y).toBeLessThanOrEqual(openBottom);
-          expect(y - scrollY).toBeGreaterThan(56);
-        }
-      }
-    }
-  });
-
-  it('FW-7 on a phone, fireworks go off anywhere on the screen but the words marked to avoid (a section title outside About and Contact) or the header, their rising trail included', () => {
+  it('FW-7 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, a link) or the header, their rising trail included', () => {
     const random = seededRandom(2);
-    const title = {left: 16, top: 400, right: 300, bottom: 450};
+    const keptOff = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
     const avoid = [{left: 4, top: 388, right: 312, bottom: 462}];
     const spots = placeMany(
@@ -213,7 +161,7 @@ describe('fireworkGeometry', () => {
         random,
       )) {
         const {x, y} = point;
-        expect(inside(point, title)).toBe(false);
+        expect(inside(point, keptOff)).toBe(false);
         expect(y).toBeGreaterThan(50);
         drawnXs.push(x);
       }
@@ -296,18 +244,15 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-7 on desktop a canvas covers each margin beside the sheet and one covers the sheet, and every firework is drawn whole on one; on a phone one canvas covers the window', () => {
+  it('FW-7 on desktop the canvases cover only the margins beside the sheet, and every firework there is drawn whole on one; on a phone one canvas covers the window', () => {
     const panes = canvasPanes(DESKTOP);
     expect(panes).toEqual([
       {left: 0, right: DESKTOP.sheetLeft},
       {left: DESKTOP.sheetRight, right: DESKTOP.viewportWidth},
-      {left: DESKTOP.sheetLeft, right: DESKTOP.sheetRight},
     ]);
     const size = FIREWORK_SIZE[Width.Desktop];
     const random = seededRandom(11);
-    const spots = [0, 3200].flatMap(scrollY =>
-      placeOnOpenDesktop(scrollY, random),
-    );
+    const spots = placeMany(200, launchZones(DESKTOP), [], size, random);
     expect(spots.length).toBeGreaterThan(20);
     for (const spot of spots) {
       const pane = panes.find(
@@ -320,46 +265,7 @@ describe('fireworkGeometry', () => {
       }
     }
     expect(canvasPanes(PHONE)).toEqual([{left: 0, right: PHONE.viewportWidth}]);
-  });
-
-  it('a firework draws only inside its drawn area, so a canvas clears no more than that before the next frame', () => {
-    const random = seededRandom(12);
-    const spot = {x: 500, y: 500};
-    for (const size of [
-      FIREWORK_SIZE[Width.Desktop],
-      FIREWORK_SIZE[Width.Phone],
-    ]) {
-      const area = drawnArea(createFirework(spot, size, 0, random));
-      for (let index = 0; index < 50; index++) {
-        for (const point of drawnPoints(spot, size, random)) {
-          expect(inside(point, area)).toBe(true);
-        }
-      }
-    }
-  });
-
-  it('on desktop the canvas over the sheet covers only the sections open to fireworks in the window, and nothing while none is', () => {
-    const {openAreas, viewportHeight} = DESKTOP_OPEN;
-    expect(overSheetBand(openAreas, 0, viewportHeight)).toEqual({
-      top: 0,
-      bottom: 480,
-    });
-    expect(overSheetBand(openAreas, 1600, viewportHeight)).toBeNull();
-    expect(overSheetBand(openAreas, 3200, viewportHeight)).toEqual({
-      top: 3400,
-      bottom: 4000,
-    });
-    // A window tall enough to hold both
-    expect(overSheetBand(openAreas, 0, 4000)).toEqual({top: 0, bottom: 4000});
-  });
-
-  it('keeps fireworks off the sheet between the sections open to them, from the top of the page to the bottom', () => {
-    expect(closedSheetAreas(DESKTOP_OPEN)).toEqual([
-      {left: 320, top: 480, right: 960, bottom: 3400},
-    ]);
-    expect(closedSheetAreas(DESKTOP)).toEqual([
-      {left: 320, top: 0, right: 960, bottom: 4000},
-    ]);
+    expect(panes.length).toBeLessThanOrEqual(CANVAS_COUNT);
   });
 
   it('draws at most 60 frames a second however fast the screen refreshes, and every frame of a 60 Hz screen', () => {

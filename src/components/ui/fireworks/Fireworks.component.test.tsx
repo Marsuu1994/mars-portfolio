@@ -1,8 +1,7 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
 import {commands} from 'vitest/browser';
-import {SECTIONS, type Section} from '@/content/sections';
-import {CanvasLayer} from './constants';
+import {SECTIONS} from '@/content/sections';
 import {
   boxOf,
   brand,
@@ -29,24 +28,24 @@ import {
   punchline,
   roleList,
 } from '../../../../test/component/aboutSection';
+import {demoFigure} from '../../../../test/component/demoVideo';
+import {HOME_BOXES, displayBox} from '../../../../test/component/displayBox';
 
-const [ABOUT, , , , CONTACT] = SECTIONS;
-/** The sections open to fireworks: on desktop they go off on the sheet there, over the words */
-const OPEN_SECTIONS: readonly Section[] = [ABOUT, CONTACT];
-/** The sections with a title fireworks keep off on a phone */
-const CLOSED_SECTIONS = SECTIONS.filter(
-  section => !OPEN_SECTIONS.includes(section),
-);
+const [, PRODUCT, , WORK, CONTACT] = SECTIONS;
 
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
-/**
- * The words fireworks go off on, on a phone, only because their section is
- * open: About's name, punchline and role words, or Contact's title, which
- * fireworks keep off in every other section.
- */
-const openWords = (section: Section) =>
-  section === ABOUT ? aboutParts() : [sectionTitle(section).element()];
+
+/** What fireworks keep off on a phone, but the header: the demo, every display box, and Contact's links */
+const keptOffParts = () => [
+  demoFigure(),
+  ...HOME_BOXES.map(({label}) => displayBox(label).element()),
+  ...Array.from(sectionOf(CONTACT).querySelectorAll('a')),
+];
+
+/** How much the fireworks have drawn on `parts`, in the window */
+const drawnOn = (parts: Element[]) =>
+  parts.reduce((total, part) => total + drawnPixels(boxOf(part)), 0);
 
 /**
  * The share of the pixels drawn in `before` or `after` that are drawn alike
@@ -105,125 +104,84 @@ const sheetColumn = () => {
   return {left, top: 0, width, height: window.innerHeight};
 };
 
-/** The sheet's column from `top` to `bottom` in the window */
-const sheetBand = (top: number, bottom: number) => ({
-  ...sheetColumn(),
-  top,
-  height: bottom - top,
-});
-
-/**
- * How much the fireworks have drawn on the sheet outside `open`, in the
- * window, a pixel's give at its edges for a line's width.
- */
-const drawnOnSheetOutside = (open: Section) => {
-  const {top, bottom} = sectionOf(open).getBoundingClientRect();
-  return (
-    drawnPixels(sheetBand(0, top - 1)) +
-    drawnPixels(sheetBand(bottom + 1, window.innerHeight))
-  );
-};
-
-/** How much the fireworks have drawn on `section`'s part of the sheet, on the canvas over it */
-const drawnOverSheetIn = (section: Section) => {
-  const {top, bottom} = sectionOf(section).getBoundingClientRect();
-  return drawnPixels(sheetBand(top, bottom), CanvasLayer.Over);
-};
-
-/** How much the fireworks have drawn on an open section's words */
-const drawnOnWords = (section: Section) =>
-  openWords(section).reduce(
-    (total, word) => total + drawnPixels(boxOf(word)),
-    0,
-  );
-
-/** With `canvases` taking clicks, what is on top at each point */
-const onTopWithCanvases = (
-  canvases: HTMLCanvasElement[],
-  points: {x: number; y: number}[],
-) => {
-  for (const canvas of canvases) canvas.style.pointerEvents = 'auto';
-  const onTop = points.map(
-    ({x, y}) => document.elementFromPoint(x, y)?.tagName,
-  );
-  for (const canvas of canvases) canvas.style.pointerEvents = '';
-  return onTop;
-};
-
 describe('Fireworks', () => {
   describe('with motion allowed', () => {
-    it('FW-1 the fireworks go off behind the content, except on desktop in About and Contact, where they go off on top of the words, and never block a click', async () => {
+    it('FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const centreOf = (target: Element) => {
-        const {left, top, width, height} = target.getBoundingClientRect();
-        return {x: left + width / 2, y: top + height / 2};
-      };
       // A phone has no rail
       const railDots = isPhone() ? [] : [railDot(CONTACT)];
-      const chrome = [brand(), headerLinks().nth(1), seal(), ...railDots].map(
-        target => centreOf(target.element()),
-      );
-      const words = aboutParts().map(centreOf);
+      const centres = [brand(), headerLinks().nth(1), seal(), ...railDots]
+        .map(target => target.element())
+        .concat(aboutParts())
+        .map(target => {
+          const {left, top, width, height} = target.getBoundingClientRect();
+          return {x: left + width / 2, y: top + height / 2};
+        });
       // A click on each lands on the page, never on the fireworks
-      for (const {x, y} of [...chrome, ...words]) {
+      for (const {x, y} of centres) {
         expect(document.elementFromPoint(x, y)?.tagName).not.toBe('CANVAS');
       }
-      // Behind: were the canvases behind to take clicks, the content would still be on top of them
-      expect(
-        onTopWithCanvases(fireworksCanvases(CanvasLayer.Behind), [
-          ...chrome,
-          ...words,
-          {x: window.innerWidth / 2, y: 500},
-        ]),
-      ).not.toContain('CANVAS');
-      // On top: the canvas over the sheet is above About's words on desktop, and below the header and the rail
-      const over = fireworksCanvases(CanvasLayer.Over);
-      if (isPhone()) {
-        expect(over.every(({width}) => width === 0)).toBe(true);
-        return;
-      }
-      expect(onTopWithCanvases(over, words)).toEqual(words.map(() => 'CANVAS'));
-      expect(onTopWithCanvases(over, chrome)).not.toContain('CANVAS');
+      // Behind: were the canvases to take clicks, the content would still be on top of them
+      const canvases = fireworksCanvases();
+      for (const canvas of canvases) canvas.style.pointerEvents = 'auto';
+      const onTop = [...centres, {x: window.innerWidth / 2, y: 500}].map(
+        ({x, y}) => document.elementFromPoint(x, y)?.tagName,
+      );
+      for (const canvas of canvases) canvas.style.pointerEvents = '';
+      expect(onTop).not.toContain('CANVAS');
     });
 
-    it("FW-7 desktop: fireworks go off in the margins beside the sheet, and on the sheet only in About and Contact; phone: anywhere, About's and Contact's words included, but never on another section's title or on the header", async () => {
+    it('FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, a link or the header', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      // At the top of the page About is in the window, and at the bottom Contact
-      for (const [open, scrollY] of [
-        [ABOUT, 0],
-        [CONTACT, maxScroll()],
-      ] as const) {
-        await scrollToInstantly(scrollY);
-        let inMargins = 0;
-        for (let frame = 0; frame < 40; frame++) {
-          await nextFrames(3);
-          expect(drawnPixels(boxOf(header()))).toBe(0);
-          if (isPhone()) {
-            for (const section of CLOSED_SECTIONS) {
-              expect(drawnPixels(boxOf(sectionTitle(section).element()))).toBe(
-                0,
-              );
-            }
-          } else {
-            expect(drawnOnSheetOutside(open)).toBe(0);
-            const {left} = sheetColumn();
-            inMargins += drawnPixels({...sheetColumn(), left: 0, width: left});
-          }
-        }
-        // Words and all: sooner or later, one goes off on them
-        if (isPhone()) {
-          await expect
-            .poll(() => drawnOnWords(open), {timeout: 8000})
-            .toBeGreaterThan(0);
-        } else {
-          expect(inMargins).toBeGreaterThan(0);
-          await expect
-            .poll(() => drawnOverSheetIn(open), {timeout: 8000})
-            .toBeGreaterThan(0);
+      let inMargins = 0;
+      for (let frame = 0; frame < 40; frame++) {
+        await nextFrames(3);
+        expect(drawnPixels(boxOf(header()))).toBe(0);
+        if (!isPhone()) {
+          const sheet = sheetColumn();
+          expect(drawnPixels(sheet)).toBe(0);
+          inMargins += drawnPixels({...sheet, left: 0, width: sheet.left});
         }
       }
+      if (!isPhone()) {
+        expect(inMargins).toBeGreaterThan(0);
+        return;
+      }
+      // By the demo and Product's boxes, by Work's boxes, and by Contact's links
+      for (const section of [PRODUCT, WORK, CONTACT]) {
+        await scrollSectionTo(section, 0);
+        for (let frame = 0; frame < 40; frame++) {
+          await nextFrames(3);
+          expect(drawnOn(keptOffParts())).toBe(0);
+        }
+      }
+    });
+
+    it("FW-7 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title", async () => {
+      if (!isPhone()) return;
+      await renderHomePage();
+      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+      // Sooner or later, on each of About's parts
+      const drawnOnOnce = new Set<Element>();
+      await expect
+        .poll(
+          () => {
+            for (const part of aboutParts()) {
+              if (drawnOn([part]) > 0) drawnOnOnce.add(part);
+            }
+            return drawnOnOnce.size;
+          },
+          {timeout: 12000},
+        )
+        .toBe(aboutParts().length);
+      await scrollToInstantly(maxScroll());
+      await expect
+        .poll(() => drawnOn([sectionTitle(CONTACT).element()]), {
+          timeout: 8000,
+        })
+        .toBeGreaterThan(0);
     });
 
     it('MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
@@ -291,19 +249,17 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 MO-9 still fireworks keep to the margins on desktop and to About and Contact on the sheet, and on a phone off the other sections' titles and the header", async () => {
+    it('FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, the links and the header', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       expect(drawnPixels(boxOf(header()))).toBe(0);
-      if (!isPhone()) expect(drawnOverSheetIn(ABOUT)).toBeGreaterThan(0);
-      for (const section of CLOSED_SECTIONS) {
+      for (const section of SECTIONS) {
         await scrollSectionTo(section, 0.2);
         if (isPhone()) {
-          expect(drawnPixels(boxOf(sectionTitle(section).element()))).toBe(0);
+          expect(drawnOn(keptOffParts())).toBe(0);
         } else {
-          const {top, bottom} = sectionOf(section).getBoundingClientRect();
-          expect(drawnPixels(sheetBand(top + 1, bottom - 1))).toBe(0);
+          expect(drawnPixels(sheetColumn())).toBe(0);
         }
       }
     });

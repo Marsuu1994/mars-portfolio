@@ -1,18 +1,15 @@
 'use client';
 
 import {useEffect, useRef} from 'react';
-import {classNames} from '../classNames';
-import {CANVAS_LAYERS, CANVAS_LAYER_CLASSES} from './constants';
+import {CANVAS_COUNT} from './constants';
 import {startFireworks} from './fireworksEngine';
 
 /**
- * Pencil fireworks, drawn on canvases that never take a click. On desktop
- * they go off in the margins of the element marked with
- * `FIREWORKS_SHEET_PROPS`, drawn on a canvas per margin behind it, and on
- * the sheet in the sections marked with `FIREWORKS_OPEN_PROPS`, drawn on a
- * canvas on top of it that covers only those in the window. On a phone they go off behind the content, across the
- * window, and stay off every element marked with `FIREWORKS_AVOID_PROPS`
- * outside an open section. The engine sizes and places each canvas.
+ * Pencil fireworks in the background, behind the content: they never take a
+ * click. On desktop they stay in the margins of the element marked with
+ * `FIREWORKS_SHEET_PROPS`, drawn on a canvas per margin; on a phone they stay
+ * off every element marked with `FIREWORKS_AVOID_PROPS` and everything that
+ * can be tapped, drawn on one canvas across the window. The engine sizes and places each canvas.
  */
 export const Fireworks = () => {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -24,16 +21,13 @@ export const Fireworks = () => {
   }, []);
 
   return (
-    // Each canvas is placed on its own, so each takes its own place in the page's stacking
-    <div ref={layerRef} aria-hidden="true" className="contents">
-      {CANVAS_LAYERS.map((layer, index) => (
-        <canvas
-          key={index}
-          className={classNames(
-            'pointer-events-none top-0 left-0 w-0',
-            CANVAS_LAYER_CLASSES[layer],
-          )}
-        />
+    <div
+      ref={layerRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0"
+    >
+      {Array.from({length: CANVAS_COUNT}, (_, index) => (
+        <canvas key={index} className="absolute top-0 left-0 h-full w-0" />
       ))}
     </div>
   );

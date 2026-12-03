@@ -16,7 +16,7 @@ interface AboutSectionProps {
  * About, the first section: the name, which is the page's heading, the
  * punchline and the role words, centred, with no section title. It is three
  * fifths of the window tall, its content in the middle of the space below
- * the header. Fireworks go off over it.
+ * the header.
  */
 export const AboutSection = ({
   section,
@@ -26,7 +26,6 @@ export const AboutSection = ({
 }: AboutSectionProps) => (
   <SectionShell
     section={section}
-    openToFireworks
     className={classNames(
       monocraftFont.variable,
       // Three fifths of the window; the header's height on top, so the content centres below it

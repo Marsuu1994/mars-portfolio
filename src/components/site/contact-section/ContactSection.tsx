@@ -15,7 +15,7 @@ interface ContactSectionProps {
 /**
  * The Contact section, the last on the home page: its title, its tagline,
  * and the ways to reach Mars, side by side on desktop and one under the
- * other on a phone. Fireworks go off over it.
+ * other on a phone.
  */
 export const ContactSection = ({
   section,
@@ -24,7 +24,6 @@ export const ContactSection = ({
 }: ContactSectionProps) => (
   <SectionShell
     section={section}
-    openToFireworks
     // At least 60% of the window tall, its content halfway down, with room for the header above it
     className="flex min-h-[60svh] items-center pt-24 pb-16 max-phone:pt-[90px]"
   >

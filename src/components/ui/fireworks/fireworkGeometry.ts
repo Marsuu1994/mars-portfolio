@@ -9,7 +9,6 @@ import {
   BURST_MS,
   CLEARANCE,
   COLOUR,
-  DRAW_PADDING,
   FADE_MS,
   FRAME_MS,
   FRAME_SLACK_MS,
@@ -259,20 +258,14 @@ export interface ZoneLayout {
   /** The sheet's left and right edges in the window */
   sheetLeft: number;
   sheetRight: number;
-  /** The sections open to fireworks, in page coordinates */
-  openAreas: Area[];
   /** The whole page rather than the window: still fireworks, under reduced motion */
   wholePage: boolean;
 }
 
-const isBigEnough = ({left, top, right, bottom}: Area) =>
-  right - left > CLEARANCE.minZoneSize && bottom - top > CLEARANCE.minZoneSize;
-
 /**
  * Where fireworks may go off, in page coordinates. Always below the header.
- * Desktop: the margins on either side of the sheet, clear of the rail, and
- * the sheet where a section is open to fireworks. Phone: the full width,
- * which has no rail.
+ * Desktop: only the margins on either side of the sheet, clear of the rail.
+ * Phone: the full width, which has no rail.
  */
 export const launchZones = ({
   isDesktop,
@@ -282,7 +275,6 @@ export const launchZones = ({
   pageHeight,
   sheetLeft,
   sheetRight,
-  openAreas,
   wholePage,
 }: ZoneLayout): Area[] => {
   const top = (wholePage ? 0 : scrollY) + CLEARANCE.top;
@@ -312,50 +304,9 @@ export const launchZones = ({
       bottom,
     },
   ];
-  const onSheet = openAreas.map(({top: openTop, bottom: openBottom}) => ({
-    left: sheetLeft + CLEARANCE.sheetInset,
-    right: sheetRight - CLEARANCE.sheetInset,
-    top: Math.max(openTop, top),
-    bottom: Math.min(openBottom, bottom),
-  }));
-  return [...margins, ...onSheet].filter(isBigEnough);
-};
-
-type SheetLayout = Pick<
-  ZoneLayout,
-  'sheetLeft' | 'sheetRight' | 'pageHeight' | 'openAreas'
->;
-
-/**
- * The parts of the sheet a desktop firework keeps off, its rising trail
- * included: all of it, top to bottom of the page, but the sections open to
- * fireworks. In page coordinates.
- */
-export const closedSheetAreas = ({
-  sheetLeft,
-  sheetRight,
-  pageHeight,
-  openAreas,
-}: SheetLayout): Area[] => {
-  const closed: Area[] = [];
-  let from = 0;
-  for (const {top, bottom} of [...openAreas].sort(
-    (first, second) => first.top - second.top,
-  )) {
-    if (top > from) {
-      closed.push({left: sheetLeft, right: sheetRight, top: from, bottom: top});
-    }
-    from = Math.max(from, bottom);
-  }
-  if (from < pageHeight) {
-    closed.push({
-      left: sheetLeft,
-      right: sheetRight,
-      top: from,
-      bottom: pageHeight,
-    });
-  }
-  return closed;
+  return margins.filter(
+    ({left, right}) => right - left > CLEARANCE.minZoneWidth,
+  );
 };
 
 /** A stretch of the window a canvas covers, from its left edge to its right, in CSS pixels */
@@ -370,57 +321,32 @@ type PaneLayout = Pick<
 >;
 
 /**
- * The stretches of the window the fireworks' canvases cover, in the order of
- * `CANVAS_LAYERS`; every zone fireworks go off in lies inside one. Desktop:
- * the two margins beside the sheet, behind it, and the sheet, on top of it.
- * Phone: the whole width, behind the content.
+ * The stretches of the window the fireworks' canvases cover; every zone
+ * fireworks go off in lies inside one. Desktop: the two margins beside the
+ * sheet, since the sheet hides whatever is under it. Phone: the whole width.
  */
 export const canvasPanes = ({
   isDesktop,
   viewportWidth,
   sheetLeft,
   sheetRight,
-}: PaneLayout): Pane[] => {
-  const left = Math.round(sheetLeft);
-  const right = Math.round(sheetRight);
-  return isDesktop
+}: PaneLayout): Pane[] =>
+  isDesktop
     ? [
-        {left: 0, right: left},
-        {left: right, right: viewportWidth},
-        {left, right},
+        {left: 0, right: Math.round(sheetLeft)},
+        {left: Math.round(sheetRight), right: viewportWidth},
       ]
     : [{left: 0, right: viewportWidth}];
-};
 
-/** A stretch of the page from top to bottom */
-export type Band = Pick<Area, 'top' | 'bottom'>;
-
-/**
- * The stretch of the page the canvas over the sheet covers, in whole pixels:
- * from the top of the first section open to fireworks that is in the window
- * to the bottom of the last; none when none is.
- */
-export const overSheetBand = (
-  openAreas: Area[],
+/** The area around an element a firework must keep clear of, in page coordinates. */
+export const avoidArea = (
+  {left, top, right, bottom}: Area,
   scrollY: number,
-  viewportHeight: number,
-): Band | null => {
-  const inWindow = openAreas.filter(
-    ({top, bottom}) => bottom > scrollY && top < scrollY + viewportHeight,
-  );
-  if (inWindow.length === 0) return null;
-  return {
-    top: Math.floor(Math.min(...inWindow.map(({top}) => top))),
-    bottom: Math.ceil(Math.max(...inWindow.map(({bottom}) => bottom))),
-  };
-};
-
-/** The area around an element's box a firework must keep clear of. */
-export const avoidArea = ({left, top, right, bottom}: Area): Area => ({
+): Area => ({
   left: left - CLEARANCE.avoidPadding,
-  top: top - CLEARANCE.avoidPadding,
+  top: top + scrollY - CLEARANCE.avoidPadding,
   right: right + CLEARANCE.avoidPadding,
-  bottom: bottom + CLEARANCE.avoidPadding,
+  bottom: bottom + scrollY + CLEARANCE.avoidPadding,
 });
 
 const overlapsAny = (footprint: Area, areas: Area[]) => {
@@ -441,53 +367,6 @@ const footprintOf = ({x, y}: Point, reach: number): Area => ({
   right: x + reach + RISE_DRIFT,
   bottom: y + Math.max(reach, RISE_DISTANCE.max),
 });
-
-/** Every pixel a firework may colour, its lines' width included, in page coordinates. */
-export const drawnArea = (firework: Firework): Area => {
-  const {left, top, right, bottom} = footprintOf(
-    firework,
-    fireworkReach(firework.size),
-  );
-  return {
-    left: left - DRAW_PADDING,
-    top: top - DRAW_PADDING,
-    right: right + DRAW_PADDING,
-    bottom: bottom + DRAW_PADDING,
-  };
-};
-
-/**
- * A page area on a canvas whose top left corner is at `origin` on the page,
- * in the canvas's pixels, rounded out to whole pixels.
- */
-export const canvasArea = (
-  {left, top, right, bottom}: Area,
-  {x, y}: Point,
-  pixelRatio: number,
-): Area => ({
-  left: Math.floor((left - x) * pixelRatio),
-  top: Math.floor((top - y) * pixelRatio),
-  right: Math.ceil((right - x) * pixelRatio),
-  bottom: Math.ceil((bottom - y) * pixelRatio),
-});
-
-/** The smallest area holding both; `first` may be none yet. */
-export const joinAreas = (first: Area | null, second: Area): Area => {
-  if (!first) return second;
-  const {left, top, right, bottom} = first;
-  const {
-    left: secondLeft,
-    top: secondTop,
-    right: secondRight,
-    bottom: secondBottom,
-  } = second;
-  return {
-    left: Math.min(left, secondLeft),
-    top: Math.min(top, secondTop),
-    right: Math.max(right, secondRight),
-    bottom: Math.max(bottom, secondBottom),
-  };
-};
 
 interface SpotSearch {
   zones: Area[];
@@ -511,16 +390,11 @@ export const findSpot = ({
   size,
   random,
 }: SpotSearch): Point | null => {
+  if (zones.length === 0) return null;
   const reach = fireworkReach(size);
-  // A zone too small for a whole burst would put it partly outside
-  const roomy = zones.filter(
-    ({left, top, right, bottom}) =>
-      right - left > reach * 2 && bottom - top > reach * 2,
-  );
-  if (roomy.length === 0) return null;
   for (let tries = 0; tries < PLACEMENT_TRIES; tries++) {
     const {left, top, right, bottom} =
-      roomy[Math.floor(random() * roomy.length)];
+      zones[Math.floor(random() * zones.length)];
     const spot = {
       x: between(random, left + reach, right - reach),
       y: between(random, top + reach, bottom - reach),

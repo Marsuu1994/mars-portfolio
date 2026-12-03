@@ -1,5 +1,6 @@
 import type {CSSProperties, ReactNode} from 'react';
 import {classNames} from '../classNames';
+import {FIREWORKS_AVOID_PROPS} from '../fireworks/constants';
 
 interface DisplayBoxProps {
   /** The box's name, on its seal strip */
@@ -23,7 +24,7 @@ interface DisplayBoxProps {
  * A display box, the same in every section that shows one: the seal strip
  * with a red dot and the box's name, the picture, and the text, from top to
  * bottom (design/specs/common/display-box.md). The box itself doesn't change
- * when it is pointed at or pressed.
+ * when it is pointed at or pressed. On a phone, fireworks keep off it.
  */
 export const DisplayBox = ({
   name,
@@ -36,6 +37,7 @@ export const DisplayBox = ({
   style,
 }: DisplayBoxProps) => (
   <div
+    {...FIREWORKS_AVOID_PROPS}
     role="region"
     aria-roledescription={roleDescription}
     aria-label={label}
