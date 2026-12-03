@@ -20,7 +20,9 @@ What "black and white" means:
 
 ## Widths
 
-Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide. Other widths are neither specced nor tested.
+Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide.
+
+A third width, wide desktop, is a window 1440 px wide or wider, where some sections sit two to a row: the product section's cards and the Projects section's boxes. Only the items that differ there are specced and tested at 1440 as well. Such an item gives the wide desktop a bullet of its own, and its desktop bullet then means a desktop window narrower than 1440. Every other item and test stays on the two widths. Other widths are neither specced nor tested.
 
 ## Themes
 
