@@ -35,5 +35,5 @@ V0 is done; V1 is in progress. The page is at `/v1`, kept out of search engines,
 | About | Name, punchline and role words | v0 done |
 | Product | Demo video and highlights from Mars Workbench | v0 done - pending details |
 | Projects | Four projects in display boxes, each with its concept sketch | v0 done - pending details |
-| Work | Three cases from Mars's work, each with its complexity figure, growing a level at a time | v0 done, with zoom lines on a phone - pending details |
+| Work | Three cases from Mars's work, each with its complexity figure | v0 done - pending details |
 | Contact | Email, LinkedIn and GitHub | v0 done |
