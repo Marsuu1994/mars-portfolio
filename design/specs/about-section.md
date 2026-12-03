@@ -9,7 +9,7 @@
   - Role words: five short phrases that say who Mars is, each in its own lettering and colour.
 - Rainbow: the six colours that run through the word **raver**, side by side, from pink to violet.
 - Guide lines: two faint red lines that **perfectionist** sits on, one at the top of its letters and one at their foot, like the lines a type designer draws letters on.
-- Grey wash: a few soft patches of light grey that drift through the letters of **critical thinker**.
+- Grey wash: a few soft patches of grey that drift through the letters of **critical thinker**, fading them toward the colour of the page: lighter than the letters in `paper`, darker in `ink`.
 
 ## States
 
@@ -46,12 +46,13 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - **code artist**: an elegant serif italic, in a gold that shades from dark to light and back.
   - **raver**: bold letters, spaced out, in the rainbow. One whole rainbow is about as wide as the word.
 - *(pending)* **ROLE-3** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes:
-  - **software engineer**: as ROLE-1 had it.
+  - **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
   - **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
-    - **pragmatic**: thin plain letters, in dark grey, the lettering pragmatic thinker had.
-    - **perfectionist**: carved Roman capitals, like those cut in stone, with small capitals for its lower-case letters, of medium weight, black in `paper` and white in `ink`. It sits on the guide lines, which reach a little past the word at each end, with a small upright tick at each end of the lower line. The lines never cover a letter.
-  - **critical thinker**, in place of pragmatic thinker: plain letters a little bolder than the others, black in `paper` and white in `ink`, with the grey wash drifting through them.
-  - **code artist** and **raver**: as ROLE-1 had them.
+    - **pragmatic**: thin plain letters, in dark grey.
+    - **perfectionist**: carved Roman capitals, like those cut in stone, with small capitals for its lower-case letters, of medium weight, black in `paper` and white in `ink`. It sits on the guide lines, which reach a little past the word at each end without touching **pragmatic**, with a small upright tick at each end of the lower line. Where a line meets a letter, the letter shows over it.
+  - **critical thinker**, in place of pragmatic thinker: plain bold letters, about as bold as raver's, black in `paper` and white in `ink`, with the grey wash drifting through them.
+  - **code artist**: an elegant serif italic, in a gold that shades from dark to light and back.
+  - **raver**: bold letters, spaced out, in the rainbow. One whole rainbow is about as wide as the word.
 - **ROLE-2** How the role words sit:
   - desktop: all five in one line, with a thin upright line between each two;
   - phone: one to a line, with no lines between them.
@@ -60,7 +61,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 - **MO-1** The rainbow flows through **raver** from left to right, from the moment the page opens and without stopping, at an even pace: one whole rainbow passes about every 2.6 seconds. It flows the same on desktop and on a phone, and the word never changes size or place while it flows.
   - Reduced motion: the rainbow stands still.
-- *(pending)* **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping: each patch slowly goes across the word and back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
+- *(pending)* **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping: each patch takes between about 6 and 12 seconds to go along the word, and as long to come back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
   - Reduced motion: the grey wash stands still where it starts.
 - *(removing)* **MO-2**, replaced by MO-5: Nothing else in About moves: nothing comes in when the page opens, and the cracked word (ROLE-1) stays still.
 - *(pending)* **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.

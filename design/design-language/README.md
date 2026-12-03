@@ -20,9 +20,7 @@ What "black and white" means:
 
 ## Widths
 
-Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide.
-
-A third width, wide desktop, is a window 1440 px wide or wider, where some sections sit two to a row: the product section's cards and the Projects section's boxes. Only the items that differ there are specced and tested at 1440 as well. Such an item gives the wide desktop a bullet of its own, and its desktop bullet then means a desktop window narrower than 1440. Every other item and test stays on the two widths. Other widths are neither specced nor tested.
+Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide. Other widths are neither specced nor tested.
 
 ## Themes
 
@@ -33,9 +31,8 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 - **Source Serif 4** (`font-serif`): questions, stories, headings in later sections.
 - **Geist** (`font-sans`): what was built; body text; the skeleton's header and section titles.
 - **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names, a section card's name and position, a banner.
-- **About's role words** have a face each, for those words alone: **Monocraft**, a programming font drawn from Minecraft's lettering (SIL Open Font License 1.1), cut down to the letters of "software engineer"; and **Cormorant Garamond** italic 600 for "code artist". The punchline above them is the first text set in Source Serif 4, which comes with its optical sizes.
-- **Where the faces live**: every face is a file in `public/fonts/`, beside its licence (each is the SIL Open Font License 1.1), loaded with `next/font/local`: the four site faces in `src/app/fonts.ts`, Monocraft and the seal's next to the component that uses them. Each file holds only the letters the site sets in it: Latin, or a single phrase.
-- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters.
+- **About's role words** have a face each, for those words alone: **Monocraft**, a programming font drawn from Minecraft's lettering (SIL Open Font License 1.1), cut down to the letters of "software engineer" and served with the site (`src/components/site/about-section/monocraft-subset.woff2`, its licence beside it); and **Cormorant Garamond** italic 600 for "code artist". The punchline above them is the first text set in Source Serif 4, loaded with its optical sizes.
+- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters and served with the site (`src/components/ui/theme-toggle/seal-glyphs.woff2`).
 
 ## Motifs
 
@@ -237,4 +234,4 @@ phone width (#115 R2).
 
 ## Motion
 
-Motion is small and short. Apart from the fireworks in the background, what moves on its own is held back: something may move without the reader doing anything only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver and the grey wash drifting through its critical thinker. The paper never moves. Every transition uses the `ease` curve, and lasts longer the more of the page it changes: about 0.2 s for a change of colour or a label fading in or out, about 0.25 s for a control changing its shape or what it shows, and 0.4 to 0.45 s for the seal's stamp and the whole page fading to the other theme. A transition changes opacity or transform, and a colour or a size only where that is the change itself. `prefers-reduced-motion` turns every transition and animation off. A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
+Motion is small and short. Apart from the fireworks in the background, what moves on its own is held back: something may move without the reader doing anything only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver. The paper never moves. Every transition uses the `ease` curve, and lasts longer the more of the page it changes: about 0.2 s for a change of colour or a label fading in or out, about 0.25 s for a control changing its shape or what it shows, and 0.4 to 0.45 s for the seal's stamp and the whole page fading to the other theme. A transition changes opacity or transform, and a colour or a size only where that is the change itself. `prefers-reduced-motion` turns every transition and animation off. A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
