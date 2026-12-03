@@ -5,6 +5,8 @@ import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectMotion,
+  expectOneToARow,
+  expectTwoToARow,
   isPhone,
   motionsOn,
   nextFrames,
@@ -39,12 +41,16 @@ import {
   shownShare,
   trackStripScroll,
 } from '../../../../test/component/productSection';
+import {
+  resizeToDesktop,
+  resizeToWideDesktop,
+} from '../../../../test/component/wideDesktop';
 
 const [, WORKBENCH] = SECTIONS;
 
-/** The cards' names, in order, as the spec writes them (SEC-3) */
+/** The cards' names, in order, as the spec writes them (SEC-5) */
 const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
-const [DESIGN, ENGINEERING] = CARD_NAMES;
+const [DESIGN, ENGINEERING, PRODUCT, FUTURE] = CARD_NAMES;
 
 /** The peek's share of the drawing area's width, as the spec writes it (DRAW-1) */
 const PEEK_SHARE = 1 / 15;
@@ -60,6 +66,11 @@ const backgroundOf = (element: Element) =>
   getComputedStyle(element).backgroundColor;
 const opacityOf = (element: Element) => getComputedStyle(element).opacity;
 const heightOf = (element: Element) => boxOf(element).height;
+
+/** A description short enough for one line */
+const SHORT_DESCRIPTION = 'Short';
+
+const cardElements = () => CARD_NAMES.map(name => card(name).element());
 
 /** The scroll passed through places between where it started and `target`. */
 const scrollsSmoothly = (samples: number[], target: number) =>
@@ -136,20 +147,24 @@ describe('product section', () => {
       );
     });
 
-    it('SEC-3 the cards sit one to a row, in the order Design, Engineering, Product, Future', () => {
-      const cards = CARD_NAMES.map(name => card(name).element());
+    it('SEC-5 MO-6 the cards sit in the order Design, Engineering, Product, Future, all four the same width: one to a row on desktop and on a phone, two to a row on a wide desktop; crossing 1440 changes it at once, with no motion', async () => {
       // Four cards and no more: each position on the page is one of theirs, in order
       const positions = page.getByText(/^\d+ \/ \d+$/).elements();
       expect(positions).toHaveLength(4);
       expect(positions).toEqual(
         CARD_NAMES.map(name => position(name).element()),
       );
-      const boxes = cards.map(boxOf);
-      for (let i = 1; i < boxes.length; i++) {
-        expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
-        expect(boxes[i].left).toBe(boxes[0].left);
-        expect(boxes[i].width).toBe(boxes[0].width);
-      }
+      expectOneToARow(cardElements());
+      if (isPhone()) return;
+      const motions = mostMotionsDuring(sectionOf(WORKBENCH), 1500);
+      await resizeToWideDesktop();
+      await nextFrames(1);
+      // Design and Engineering in the first row, Product and Future in the second
+      expectTwoToARow(cardElements());
+      await resizeToDesktop();
+      await nextFrames(1);
+      expectOneToARow(cardElements());
+      expect(await motions).toBe(0);
     });
 
     it('ST-1 DRAW-1 every card opens at its first case: its whole drawing shows, the next one peeks in on the right at about a fifteenth of the width, and nothing is on the left', () => {
@@ -261,7 +276,7 @@ describe('product section', () => {
       }
     });
 
-    it('CARD-3 a card is the same height whichever case it shows: the height its tallest text needs', async () => {
+    it('CARD-5 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
       // Design's second case has the long description, and its first and third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
@@ -284,6 +299,35 @@ describe('product section', () => {
       await userEvent.click(nextArrow(DESIGN));
       await expectPosition(DESIGN, '3 / 3');
       expect(heightOf(cardElement)).toBe(heightAtFirst);
+
+      // With only short texts, Engineering needs less height than Design
+      const engineering = card(ENGINEERING).element();
+      for (const description of engineering.querySelectorAll('p')) {
+        description.textContent = SHORT_DESCRIPTION;
+      }
+      await nextFrames(2);
+      const engineeringAlone = heightOf(engineering);
+      expect(engineeringAlone).toBeLessThan(heightAtFirst - 10);
+      if (isPhone()) return;
+      await resizeToWideDesktop();
+      await nextFrames(1);
+      // In one row, Engineering takes Design's height, and Design's is only
+      // what its long text needs: on its own, at the top of its cell, it keeps it
+      const rows = [
+        [DESIGN, ENGINEERING],
+        [PRODUCT, FUTURE],
+      ];
+      for (const [tallest, beside] of rows) {
+        const rowHeight = heightOf(card(tallest).element());
+        expect(heightOf(card(beside).element())).toBe(rowHeight);
+        card(tallest).element().style.alignSelf = 'start';
+        await nextFrames(2);
+        expect(heightOf(card(tallest).element())).toBe(rowHeight);
+        card(tallest).element().style.alignSelf = '';
+      }
+      await resizeToDesktop();
+      await nextFrames(1);
+      expect(heightOf(engineering)).toBe(engineeringAlone);
     });
 
     it('TXT-5 the text is the current case: its title and its description change with the case', async () => {

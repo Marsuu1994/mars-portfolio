@@ -32,8 +32,7 @@
 ## Section
 
 - **SEC-4** The section shows, from top to bottom: its title, the tagline, the demo video, its caption and the four section cards.
-- *(removing)* **SEC-3** The cards sit one to a row, in the order **Design**, **Engineering**, **Product**, **Future**, on desktop and on a phone alike. Replaced by SEC-5.
-- *(pending)* **SEC-5** The cards sit in the order **Design**, **Engineering**, **Product**, **Future**, all four the same width:
+- **SEC-5** The cards sit in the order **Design**, **Engineering**, **Product**, **Future**, all four the same width:
   - wide desktop: two to a row, **Design** and **Engineering** in the first row, **Product** and **Future** in the second;
   - desktop and phone: one to a row, from top to bottom.
 
@@ -62,8 +61,7 @@
 ## Section card
 
 - **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4).
-- *(removing)* **CARD-3** A card is the same height whichever case it shows: the height that the case with the tallest text needs. Replaced by CARD-5.
-- *(pending)* **CARD-5** A card is the same height whichever case it shows:
+- **CARD-5** A card is the same height whichever case it shows:
   - wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
   - desktop and phone: the height that the case with the tallest text in that card needs.
 
@@ -93,7 +91,7 @@
   - Reduced motion: it goes and comes back at once.
 - **MO-3** A peek, or the arrow at a middle case, darkens (DRAW-4) over about 0.2 seconds.
   - Reduced motion: at once.
-- *(pending)* **MO-6** When the window's width crosses 1440 px, such as a browser window dragged narrower, the cards change between two and one to a row (SEC-5) at once, with no motion.
+- **MO-6** When the window's width crosses 1440 px, such as a browser window dragged narrower, the cards change between two and one to a row (SEC-5) at once, with no motion.
 - **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
   - Reduced motion: it shows at once.
 

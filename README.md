@@ -34,6 +34,6 @@ V0 is done; V1 is in progress. The page is at `/v1`, kept out of search engines,
 | Skeleton | Header with the section links and the seal that switches paper and ink; the rail on desktop; pencil fireworks | v0 done |
 | About | Name, punchline and role words | v0 done |
 | Product | Demo video and highlights from Mars Workbench | v0 done - pending details |
-| Projects | Title only; four projects in display boxes specced (`design/specs/projects-section.md`) | v0 done - spec written, pending build (#11) |
+| Projects | Four projects in display boxes, each with its concept sketch | v0 done - pending details |
 | Work | Three cases from Mars's work, each with its complexity figure | v0 done - pending details |
 | Contact | Email, LinkedIn and GitHub | v0 done |

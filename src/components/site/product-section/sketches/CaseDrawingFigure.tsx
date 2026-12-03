@@ -6,10 +6,7 @@ import {CrossedCircleSketch} from './CrossedCircleSketch';
 import {McpServerSketch} from './McpServerSketch';
 import {OpenPathsSketch} from './OpenPathsSketch';
 import {StackedSheetsSketch} from './StackedSheetsSketch';
-import {SKETCH} from './sketchStyles';
-
-/** The note in the corner of every placeholder sketch */
-const PLACEHOLDER_NOTE = 'placeholder sketch';
+import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
 
 const SKETCH_OF: Record<CaseDrawing, () => ReactNode> = {
   [CaseDrawing.BoardSheet]: BoardSheetSketch,
@@ -34,16 +31,8 @@ export const CaseDrawingFigure = ({drawing, label}: CaseDrawingFigureProps) => {
   const Sketch = SKETCH_OF[drawing];
 
   return (
-    <svg
-      viewBox="0 0 400 300"
-      role="img"
-      aria-label={label}
-      className="block size-full"
-    >
+    <SketchFrame label={label}>
       <Sketch />
-      <text className={SKETCH.note} x={388} y={22} textAnchor="end">
-        {PLACEHOLDER_NOTE}
-      </text>
-    </svg>
+    </SketchFrame>
   );
 };

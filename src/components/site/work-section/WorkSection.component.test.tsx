@@ -1,6 +1,6 @@
 // Spec: design/specs/work-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {page, userEvent} from 'vitest/browser';
+import {userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
 import {AFTER_LABEL, BEFORE_LABEL, WORK_TAGLINE} from '@/content/workSection';
 import {
@@ -105,11 +105,13 @@ describe('work section', () => {
   it('SEC-1 the section shows its title, the tagline and the three boxes, from top to bottom', () => {
     const parts = [
       sectionTitle(WORK).element(),
-      page.getByText(WORK_TAGLINE, {exact: true}).element(),
+      // Found in the section: the Projects section's placeholder reads the same
+      sectionOf(WORK).querySelector('header p')!,
       ...BOX_NAMES.map(boxElement),
     ];
     const section = sectionOf(WORK);
     for (const part of parts) expect(section.contains(part)).toBe(true);
+    expect(parts[1].textContent).toBe(WORK_TAGLINE);
     expect(section.querySelectorAll('[role="region"]')).toHaveLength(3);
     const boxes = parts.map(boxOf);
     for (let i = 1; i < boxes.length; i++) {

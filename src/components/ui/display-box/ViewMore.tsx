@@ -8,7 +8,9 @@ interface ViewMoreProps {
   /** The thing's own page; with none yet, View more shows the Coming soon banner */
   href?: string;
   /** Whether the text it sits in is hidden, so it can't take keyboard focus */
-  hidden: boolean;
+  hidden?: boolean;
+  /** Its words before the arrow: View more, or another link that looks the same, such as View all */
+  label?: string;
 }
 
 const VIEW_MORE_CLASS_NAME = classNames(
@@ -24,19 +26,25 @@ const VIEW_MORE_CLASS_NAME = classNames(
 /**
  * View more: a link to the thing's own page when it has one, and until then
  * a button that shows the Coming soon banner, leaving the page where it is.
+ * A section's own link to a page, such as View all, is a View more with its
+ * own words.
  */
-export const ViewMore = ({href, hidden}: ViewMoreProps) => {
+export const ViewMore = ({
+  href,
+  hidden = false,
+  label = VIEW_MORE_LABEL,
+}: ViewMoreProps) => {
   const showComingSoon = useShowComingSoon();
   const tabIndex = hidden ? -1 : 0;
-  const label = (
+  const content = (
     <>
-      {VIEW_MORE_LABEL} <span aria-hidden="true">→</span>
+      {label} <span aria-hidden="true">→</span>
     </>
   );
 
   return href ? (
     <a href={href} tabIndex={tabIndex} className={VIEW_MORE_CLASS_NAME}>
-      {label}
+      {content}
     </a>
   ) : (
     <button
@@ -45,7 +53,7 @@ export const ViewMore = ({href, hidden}: ViewMoreProps) => {
       onClick={showComingSoon}
       className={VIEW_MORE_CLASS_NAME}
     >
-      {label}
+      {content}
     </button>
   );
 };

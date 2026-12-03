@@ -1,4 +1,4 @@
-import {SKETCH} from './sketchStyles';
+import {SKETCH} from '@/components/ui/sketch/sketchStyles';
 
 /** Placeholder sketch: three sheets stacked, only so a change of case shows. */
 export const StackedSheetsSketch = () => (

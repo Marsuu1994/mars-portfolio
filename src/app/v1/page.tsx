@@ -2,13 +2,14 @@ import type {Metadata} from 'next';
 import {FIREWORKS_SHEET_PROPS} from '@/components/ui/fireworks/constants';
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {PageChrome} from '@/components/site/page-shell/PageChrome';
-import {SectionPlaceholder} from '@/components/site/sections/SectionPlaceholder';
+import {ProjectsSection} from '@/components/site/projects-section/ProjectsSection';
 import {classNames} from '@/components/ui/classNames';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
+import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
 import {
   PRODUCT_DEMO,
@@ -22,7 +23,7 @@ import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 /** The page lives at /v1 until every section is built (#7). */
 export const metadata: Metadata = {robots: {index: false, follow: false}};
 
-/** Every section but Projects has its content; Projects is only a title for now. */
+/** Each section, with its content. */
 const renderSection = (section: Section) => {
   switch (section.id) {
     case SectionId.About:
@@ -64,7 +65,14 @@ const renderSection = (section: Section) => {
         />
       );
     case SectionId.Projects:
-      return <SectionPlaceholder key={section.id} section={section} />;
+      return (
+        <ProjectsSection
+          key={section.id}
+          section={section}
+          tagline={PROJECTS_TAGLINE}
+          projects={PROJECTS}
+        />
+      );
     default: {
       const unhandled: never = section.id;
       throw new Error(`No section for ${String(unhandled)}`);

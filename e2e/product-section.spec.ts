@@ -16,7 +16,7 @@ import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
 const [, WORKBENCH] = SECTIONS;
 
-/** The cards' names, in order, as the spec writes them (SEC-3) */
+/** The cards' names, in order, as the spec writes them (SEC-5) */
 const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
 const [DESIGN, ENGINEERING] = CARD_NAMES;
 

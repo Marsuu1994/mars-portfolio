@@ -162,6 +162,8 @@
   --breakpoint-sheet: 56.25rem;
   /* Below 560px the header goes compact. Used as `max-phone:`, and as `phone:` where only wider screens add something. */
   --breakpoint-phone: 35rem;
+  /* At 1440px and up, the wide desktop, the product section's cards and the Projects section's boxes sit two to a row. */
+  --breakpoint-wide: 90rem;
 
   /*
    * The Play and Replay buttons over the demo video: a dark veil with white
@@ -316,6 +318,22 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+/*
+ * The room above and below a section with content: for the header above its
+ * title, and for the next section below. Narrower below the sheet, and less
+ * above the title where the header goes compact.
+ */
+@utility section-room {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  @variant max-sheet {
+    padding-bottom: 64px;
+  }
+  @variant max-phone {
+    padding-top: 82px;
+  }
 }
 
 /* The fine grain of both papers */

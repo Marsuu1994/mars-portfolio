@@ -298,3 +298,36 @@ export const boxOf = (element: Element): Box => {
   const {left, top, width, height} = element.getBoundingClientRect();
   return {left, top, width, height};
 };
+
+/** Boxes sit one to a row, top to bottom, all as wide as the first. */
+export const expectOneToARow = (elements: readonly Element[]) => {
+  const boxes = elements.map(element => element.getBoundingClientRect());
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
+    expect(boxes[i].left).toBe(boxes[0].left);
+    expect(boxes[i].width).toBe(boxes[0].width);
+  }
+};
+
+/**
+ * Four boxes sit two to a row, left to right and then top to bottom, all the
+ * same width, and the two in a row the same height.
+ */
+export const expectTwoToARow = (elements: readonly Element[]) => {
+  const [first, second, third, fourth] = elements.map(element =>
+    element.getBoundingClientRect(),
+  );
+  for (const [left, right] of [
+    [first, second],
+    [third, fourth],
+  ]) {
+    expect(right.top).toBe(left.top);
+    expect(right.left).toBeGreaterThan(left.right);
+    expect(right.height).toBe(left.height);
+  }
+  expect(third.top).toBeGreaterThan(first.bottom);
+  expect(third.left).toBe(first.left);
+  for (const box of [second, third, fourth]) {
+    expect(box.width).toBe(first.width);
+  }
+};

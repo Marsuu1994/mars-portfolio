@@ -1,5 +1,5 @@
 import {classNames} from '@/components/ui/classNames';
-import {SKETCH} from './sketchStyles';
+import {SKETCH} from '@/components/ui/sketch/sketchStyles';
 
 /** Placeholder sketch: one path branching into open options. */
 export const OpenPathsSketch = () => (

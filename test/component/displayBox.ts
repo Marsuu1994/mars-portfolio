@@ -6,6 +6,7 @@
 import {page} from 'vitest/browser';
 import {cardLabel} from '@/components/site/product-section/constants';
 import {SECTION_CARDS} from '@/content/productSection';
+import {PROJECTS} from '@/content/projectsSection';
 import {WORK_CASES} from '@/content/workSection';
 
 /** A display box, by its accessible name */
@@ -19,8 +20,11 @@ export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
 }));
 /** The Work section's boxes: each named by its case's name */
 export const WORK_BOXES = WORK_CASES.map(({name}) => ({label: name, name}));
+
+/** The Projects section's boxes: each named by its project's name */
+export const PROJECT_BOXES = PROJECTS.map(({name}) => ({label: name, name}));
 /** Every display box on the home page */
-export const HOME_BOXES = [...PRODUCT_BOXES, ...WORK_BOXES];
+export const HOME_BOXES = [...PRODUCT_BOXES, ...PROJECT_BOXES, ...WORK_BOXES];
 
 /** A box's three parts, top to bottom: the seal strip, the picture and the text */
 export const boxParts = (label: string) =>

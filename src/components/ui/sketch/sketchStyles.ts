@@ -1,6 +1,7 @@
 /**
  * The pen a placeholder sketch is drawn with: the ink of the page, flat
- * washes, and the one red accent. Each entry styles one kind of SVG shape.
+ * washes, the one red accent, and indigo and umber as small touches. Each
+ * entry styles one kind of SVG shape.
  */
 export const SKETCH = {
   /** A firm line */
@@ -15,6 +16,13 @@ export const SKETCH = {
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   wash: 'fill-wash stroke-none',
   solid: 'fill-ink stroke-none',
+  /** A solid shape in the softer ink */
+  softSolid: 'fill-ink-soft stroke-none',
+  indigo: 'fill-indigo stroke-none',
+  umber: 'fill-umber stroke-none',
+  /** A pencil firework's rays, in indigo or in umber */
+  indigoSpark: 'fill-none stroke-indigo stroke-[1.1] [stroke-linecap:round]',
+  umberSpark: 'fill-none stroke-umber stroke-[1.1] [stroke-linecap:round]',
   accent: 'fill-accent stroke-none',
   accentLine: 'fill-none stroke-accent stroke-[1.6] [stroke-linecap:round]',
   /** A word inside the sketch */

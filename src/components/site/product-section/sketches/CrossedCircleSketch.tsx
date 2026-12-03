@@ -1,5 +1,5 @@
 import {classNames} from '@/components/ui/classNames';
-import {SKETCH} from './sketchStyles';
+import {SKETCH} from '@/components/ui/sketch/sketchStyles';
 
 /** Placeholder sketch: a crossed circle, only so a change of case shows. */
 export const CrossedCircleSketch = () => (
