@@ -17,24 +17,25 @@ WorkSection                        the section: title, tagline, the three cases
 ├── SectionShell                   ../sections: the address, margins and hairline every section shares
 │   ├── SectionHeading             ../sections: the title, Work, with the tagline below it
 │   │   └── SectionTitle           ../sections: the title
-│   └── the cases                  a column of WorkSection's own, every box on its left edge
+│   └── the cases                  a column of WorkSection's own: boxes on the left on desktop, centred on a phone
 │       ├── DisplayBox × 3         ../../ui/display-box: the box, a level wider than the one above
 │       │   ├── CaseFigure         the picture: the case's complexity figure
 │       │   │   └── one figure     figures/: JarvisFigure, EmailFigure or CommerceCenterFigure
 │       │   │       └── FigureFrame    figures/: the wide drawing on desktop, the narrow one on a phone
 │       │   └── BoxText            ../../ui/display-box: the title, View more and the description
-│       └── LevelArrow × 2         the red dashed arrow down to the next box
+│       ├── LevelArrow × 2         desktop: the red dashed arrow down to the next box
+│       └── ZoomLines × 2          phone: the two red dashed lines from a box's bottom corners to the next box's top corners
 ```
 
 Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/v1/page.tsx` puts around the sections.
 
 ## The other files
 
-- `constants.ts`: each box's width and where the level arrow below it sits, on desktop and on a phone.
+- `constants.ts`: each box's width on desktop and on a phone, which the level arrow and the zoom lines below it follow, and the zoom lines' size.
 - `figures/figurePen.tsx`: the pen the figures are drawn with, the theme's variables and Geist, and the small drawing helpers they share: words, boxes, paths and arrow heads.
 
 ## Tests
 
 - `WorkSection.component.test.tsx`: the spec's items, on a desktop and a phone screen.
-- `e2e/work-section.spec.ts`: the two journeys.
+- `e2e/work-section.spec.ts`: the two journeys, one test for both widths.
 - The display box's own items are held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, with its helpers in `test/component/displayBox.ts`.

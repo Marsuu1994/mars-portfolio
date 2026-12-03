@@ -7,8 +7,9 @@ interface LevelArrowProps {
 }
 
 /**
- * The thin red dashed arrow from one case's box down to the next, bigger
- * level's. It is drawn, not pressed: it never moves and leads nowhere.
+ * On desktop, the thin red dashed arrow from one case's box down to the
+ * next, bigger level's. It is drawn, not pressed: it never moves and leads
+ * nowhere. A phone shows the zoom lines in its place.
  */
 export const LevelArrow = ({upperBoxWidthStyle}: LevelArrowProps) => (
   <svg
@@ -17,8 +18,9 @@ export const LevelArrow = ({upperBoxWidthStyle}: LevelArrowProps) => (
     style={upperBoxWidthStyle}
     className={classNames(
       // Under the middle of the box above: half its width, less half the arrow's own 12px
-      'ml-[calc(var(--box-width)/2-6px)] max-phone:ml-[calc(var(--box-width-phone)/2-6px)]',
-      'block h-11 w-3 max-phone:h-9',
+      'ml-[calc(var(--box-width)/2-6px)]',
+      // Desktop only
+      'block h-11 w-3 max-phone:hidden',
       // A 1px red line, dashed along its shaft
       'fill-none stroke-accent stroke-1 [stroke-linecap:round] [stroke-linejoin:round]',
     )}

@@ -36,11 +36,40 @@ const boxElement = (name: string) => displayBox(name).element() as HTMLElement;
 const contentOf = () =>
   sectionTitle(WORK).element().closest('header') as HTMLElement;
 
-/** The level arrows: what sits between two boxes */
-const levelArrows = () =>
-  BOX_NAMES.slice(0, -1).map(
-    name => boxElement(name).nextElementSibling as SVGSVGElement,
-  );
+/**
+ * What a reader sees between each two boxes: every element between them that
+ * is displayed at this width, the level arrow on desktop and the zoom lines on
+ * a phone.
+ */
+const shownBetweenBoxes = () =>
+  BOX_NAMES.slice(0, -1).map((name, index) => {
+    const shown: SVGSVGElement[] = [];
+    let element = boxElement(name).nextElementSibling;
+    while (element && element !== boxElement(BOX_NAMES[index + 1])) {
+      if (element.getClientRects().length > 0) {
+        shown.push(element as SVGSVGElement);
+      }
+      element = element.nextElementSibling;
+    }
+    return shown;
+  });
+
+/** The level arrows on desktop, or the zoom lines on a phone: one drawing between each two boxes */
+const levelMarks = () => shownBetweenBoxes().flat();
+
+/** A line's two ends where they are drawn on the screen, its top end first */
+const lineEnds = (line: SVGLineElement) => {
+  const matrix = line.getScreenCTM()!;
+  const pointAt = (xAttribute: string, yAttribute: string) =>
+    new DOMPoint(
+      Number(line.getAttribute(xAttribute)),
+      Number(line.getAttribute(yAttribute)),
+    ).matrixTransform(matrix);
+  const [start, end] = [pointAt('x1', 'y1'), pointAt('x2', 'y2')];
+  return start.y < end.y
+    ? {top: start, bottom: end}
+    : {top: end, bottom: start};
+};
 
 /** The figure a box shows at this width: its drawing that is displayed */
 const shownFigure = (name: string) => {
@@ -133,13 +162,20 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-3 each box is wider than the one above, all three line up on the left, and the last is as wide as the content: on desktop about two thirds and four fifths above it, on a phone about seven eighths and a little more', () => {
+  it('SEC-6 each box is wider than the one above and the last is as wide as the content: on desktop all on the left, about two thirds and four fifths above it; on a phone all centred, about seven tenths and a little under nine tenths', () => {
     const content = boxOf(contentOf());
     const [first, second, last] = BOX_NAMES.map(name =>
       boxOf(boxElement(name)),
     );
     for (const box of [first, second, last]) {
-      expect(Math.abs(box.left - content.left)).toBeLessThan(1);
+      if (isPhone()) {
+        const middle = box.left + box.width / 2;
+        expect(
+          Math.abs(middle - (content.left + content.width / 2)),
+        ).toBeLessThan(1);
+      } else {
+        expect(Math.abs(box.left - content.left)).toBeLessThan(1);
+      }
     }
     expect(Math.abs(last.width - content.width)).toBeLessThan(1);
     const firstShare = first.width / content.width;
@@ -147,9 +183,10 @@ describe('work section', () => {
     expect(secondShare).toBeGreaterThan(firstShare);
     expect(secondShare).toBeLessThan(1);
     if (isPhone()) {
-      expect(firstShare).toBeGreaterThan(0.84);
-      expect(firstShare).toBeLessThan(0.9);
-      expect(secondShare - firstShare).toBeLessThan(0.1);
+      expect(firstShare).toBeGreaterThan(0.67);
+      expect(firstShare).toBeLessThan(0.75);
+      expect(secondShare).toBeGreaterThan(0.83);
+      expect(secondShare).toBeLessThan(0.89);
     } else {
       expect(firstShare).toBeGreaterThan(0.6);
       expect(firstShare).toBeLessThan(0.7);
@@ -158,38 +195,68 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-4 two thin red dashed level arrows, each running down from the middle of the upper box bottom edge to the top edge of the box below, pointing down', () => {
-    const arrows = levelArrows();
-    expect(arrows).toHaveLength(2);
-    // Nothing else sits between the boxes
-    expect(boxElement(PLATFORM).previousElementSibling).toBe(arrows[1]);
-    expect(arrows[1].previousElementSibling).toBe(boxElement(SYSTEMS));
+  it('SEC-7 between each two boxes, nothing but a level arrow down from the middle of the upper box on desktop, or on a phone the zoom lines from the upper box bottom corners to the lower box top corners', () => {
+    const between = shownBetweenBoxes();
+    expect(between).toHaveLength(2);
     const red = resolveColour('var(--accent)');
-    arrows.forEach((arrow, index) => {
-      const upper = boxOf(boxElement(BOX_NAMES[index]));
-      const lower = boxOf(boxElement(BOX_NAMES[index + 1]));
-      const [shaft, head] = Array.from(arrow.querySelectorAll('path'));
-      const shaftBox = boxOf(shaft);
-      expect(
-        Math.abs(
-          shaftBox.left + shaftBox.width / 2 - (upper.left + upper.width / 2),
-        ),
-      ).toBeLessThan(1);
-      // From the upper box's bottom edge to the lower box's top edge
-      expect(Math.abs(boxOf(arrow).top - upper.bottom)).toBeLessThan(1);
-      expect(Math.abs(boxOf(arrow).bottom - lower.top)).toBeLessThan(1);
-      expect(shaftBox.height).toBeGreaterThan(boxOf(arrow).height * 0.8);
-      // Thin, red and dashed
-      const {stroke, strokeWidth, strokeDasharray} = getComputedStyle(shaft);
-      expect(stroke).toBe(red);
+    const expectThinRedDashed = (stroke: SVGGeometryElement) => {
+      const {
+        stroke: colour,
+        strokeWidth,
+        strokeDasharray,
+      } = getComputedStyle(stroke);
+      expect(colour).toBe(red);
       expect(parseFloat(strokeWidth)).toBe(1);
       expect(strokeDasharray).not.toBe('none');
-      // The head's tip is its lowest point, at the shaft's bottom
-      const length = head.getTotalLength();
-      const tip = head.getPointAtLength(length / 2);
-      expect(tip.y).toBeGreaterThan(head.getPointAtLength(0).y);
-      expect(tip.y).toBeGreaterThan(head.getPointAtLength(length).y);
-      expect(getComputedStyle(head).stroke).toBe(red);
+    };
+    between.forEach((shown, index) => {
+      // Nothing else is between the two boxes
+      expect(shown).toHaveLength(1);
+      const [mark] = shown;
+      const upper = boxOf(boxElement(BOX_NAMES[index]));
+      const lower = boxOf(boxElement(BOX_NAMES[index + 1]));
+      // From the upper box's bottom edge to the lower box's top edge
+      expect(Math.abs(boxOf(mark).top - upper.bottom)).toBeLessThan(1);
+      expect(Math.abs(boxOf(mark).bottom - lower.top)).toBeLessThan(1);
+      if (isPhone()) {
+        // No arrow: two straight lines, and no arrow head
+        expect(mark.querySelectorAll('path')).toHaveLength(0);
+        const lines = Array.from(mark.querySelectorAll('line'));
+        expect(lines).toHaveLength(2);
+        const ends = lines.map(lineEnds);
+        const [left, right] = ends.sort(
+          (one, other) => one.top.x - other.top.x,
+        );
+        const {top: leftTop, bottom: leftBottom} = left;
+        const {top: rightTop, bottom: rightBottom} = right;
+        const corners = [
+          [leftTop, upper.left, upper.bottom],
+          [leftBottom, lower.left, lower.top],
+          [rightTop, upper.right, upper.bottom],
+          [rightBottom, lower.right, lower.top],
+        ] as const;
+        for (const [point, cornerX, cornerY] of corners) {
+          expect(Math.abs(point.x - cornerX)).toBeLessThan(1);
+          expect(Math.abs(point.y - cornerY)).toBeLessThan(1);
+        }
+        for (const line of lines) expectThinRedDashed(line);
+      } else {
+        const [shaft, head] = Array.from(mark.querySelectorAll('path'));
+        const shaftBox = boxOf(shaft);
+        expect(
+          Math.abs(
+            shaftBox.left + shaftBox.width / 2 - (upper.left + upper.width / 2),
+          ),
+        ).toBeLessThan(1);
+        expect(shaftBox.height).toBeGreaterThan(boxOf(mark).height * 0.8);
+        expectThinRedDashed(shaft);
+        // The head's tip is its lowest point, at the shaft's bottom
+        const length = head.getTotalLength();
+        const tip = head.getPointAtLength(length / 2);
+        expect(tip.y).toBeGreaterThan(head.getPointAtLength(0).y);
+        expect(tip.y).toBeGreaterThan(head.getPointAtLength(length).y);
+        expect(getComputedStyle(head).stroke).toBe(red);
+      }
     });
   });
 
@@ -257,12 +324,12 @@ describe('work section', () => {
     }
   });
 
-  it('MO-1 nothing in Work moves on its own: the level arrows and the figures are already there as the section scrolls into view', async () => {
+  it('MO-2 nothing in Work moves on its own: the level arrows, the zoom lines and the figures are already there as the section scrolls into view', async () => {
     const section = sectionOf(WORK);
     const motions = mostMotionsDuring(section, 1000);
     section.scrollIntoView({behavior: 'instant'});
     await nextFrames(1);
-    for (const element of [...levelArrows(), ...BOX_NAMES.map(shownFigure)]) {
+    for (const element of [...levelMarks(), ...BOX_NAMES.map(shownFigure)]) {
       const {opacity, transform, visibility} = getComputedStyle(element);
       expect([opacity, transform, visibility]).toEqual([
         '1',
@@ -273,9 +340,9 @@ describe('work section', () => {
     expect(await motions).toBe(0);
   });
 
-  it('R1 clicking the level arrows or the figures does nothing', async () => {
+  it('R2 clicking the level arrows, the zoom lines or the figures does nothing', async () => {
     const addressAtRest = window.location.href;
-    for (const target of [...levelArrows(), ...BOX_NAMES.map(shownFigure)]) {
+    for (const target of [...levelMarks(), ...BOX_NAMES.map(shownFigure)]) {
       target.scrollIntoView({block: 'center', behavior: 'instant'});
       await nextFrames(2);
       const scrollAtRest = window.scrollY;
