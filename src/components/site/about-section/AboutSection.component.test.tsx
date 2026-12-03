@@ -240,7 +240,7 @@ describe('About section', () => {
       );
     });
 
-    it('ROLE-1 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
+    it('ROLE-1 ROLE-1-1 ROLE-1-2 ROLE-1-3 ROLE-1-4 ROLE-1-5 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
       expect(roleItems().map(spokenText)).toEqual(ROLE_WORDS);
       const sizeOf = (element: Element) =>
         parseFloat(getComputedStyle(element).fontSize);
