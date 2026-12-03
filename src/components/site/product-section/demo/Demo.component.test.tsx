@@ -130,7 +130,8 @@ describe('the demo video', () => {
       await showShareOfDemo(0.6, CutEdge.Bottom);
       await expectPlaying();
       expect(playedInOneStretchFromStart()).toBe(true);
-      expect(videoShows()).toBe(true);
+      // It shows once the page has drawn it started, which can come after it plays
+      await expect.poll(videoShows).toBe(true);
       // DEMO-2: still silent, in its place, never full screen
       expect(document.fullscreenElement).toBeNull();
       expect(document.pictureInPictureElement).toBeNull();
@@ -332,7 +333,7 @@ describe('the demo video', () => {
       await showShareOfDemo(1, CutEdge.Bottom);
       const play = demoButton('Play');
       await expect.element(play).toBeVisible();
-      expect(posterShows()).toBe(true);
+      await expect.poll(posterShows).toBe(true);
 
       vi.restoreAllMocks();
       await play.click();
