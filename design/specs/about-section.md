@@ -41,12 +41,10 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 - **ROLE-1** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes:
   - **ROLE-1-1** **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
-  - *(removing)* **ROLE-1-2**, replaced by ROLE-1-6: **imperfect perfectionist**: black in `paper`, white in `ink`, with no other colour. The word is cracked into a few pieces that don't quite line up, one of them a shade lighter, yet it still reads as the whole phrase.
-  - *(pending)* **ROLE-1-6** **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
+  - **ROLE-1-6** **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
     - **pragmatic**: thin plain letters, in dark grey.
     - **perfectionist**: carved Roman capitals, like those cut in stone, with small capitals for its lower-case letters, of medium weight, black in `paper` and white in `ink`. It sits on the guide lines, which reach a little past the word at each end without touching **pragmatic**, with a small upright tick at each end of the lower line. Where a line meets a letter, the letter shows over it.
-  - *(removing)* **ROLE-1-3**, replaced by ROLE-1-7: **pragmatic thinker**: the plainest of the five: thin plain letters, in dark grey.
-  - *(pending)* **ROLE-1-7** **critical thinker**, in place of pragmatic thinker: plain bold letters, about as bold as raver's, black in `paper` and white in `ink`, with the grey wash drifting through them.
+  - **ROLE-1-7** **critical thinker**, in place of pragmatic thinker: plain bold letters, about as bold as raver's, black in `paper` and white in `ink`, with the grey wash drifting through them.
   - **ROLE-1-4** **code artist**: an elegant serif italic, in a gold that shades from dark to light and back.
   - **ROLE-1-5** **raver**: bold letters, spaced out, in the rainbow. One whole rainbow is about as wide as the word.
 - **ROLE-2** How the role words sit:
@@ -57,12 +55,10 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 - **MO-1** The rainbow flows through **raver** from left to right, from the moment the page opens and without stopping, at an even pace: one whole rainbow passes about every 2.6 seconds. It flows the same on desktop and on a phone, and the word never changes size or place while it flows.
   - Reduced motion: the rainbow stands still.
-- *(pending)* **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping: each patch takes between about 6 and 12 seconds to go along the word, and as long to come back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
+- **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping: each patch takes between about 6 and 12 seconds to go along the word, and as long to come back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
   - Reduced motion: the grey wash stands still where it starts.
-- *(removing)* **MO-2**, replaced by MO-5: Nothing else in About moves: nothing comes in when the page opens, and the cracked word (ROLE-1) stays still.
-- *(pending)* **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
-- *(removing)* **MO-3**, replaced by MO-6: When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) MO-5), and the rainbow keeps flowing.
-- *(pending)* **MO-6** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) MO-5), the grey wash takes the new theme's greys, and the rainbow and the grey wash both keep moving.
+- **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
+- **MO-6** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) MO-5), the grey wash takes the new theme's greys, and the rainbow and the grey wash both keep moving.
 
 ## Actions
 
@@ -75,11 +71,8 @@ About has no actions.
 ## Journeys
 
 - **J1 Opening the page - desktop**, with the system set to light:
-  - *(removing)* **J1-1**, replaced by J1-4: open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, and the Mars Workbench title shows in full in the window, below About
-  - *(pending)* **J1-4** open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them, and the Mars Workbench title shows in full in the window, below About
-  - *(removing)* **J1-2**, replaced by J1-5: the rainbow flows through **raver**
-  - *(pending)* **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
-  - *(removing)* **J1-3**, replaced by J1-6: click the seal ([home.md](./home.md) A4): the page is in `ink`, About's colours change with it, and the rainbow keeps flowing
-  - *(pending)* **J1-6** click the seal ([home.md](./home.md) A4): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
+  - **J1-4** open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them, and the Mars Workbench title shows in full in the window, below About
+  - **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
+  - **J1-6** click the seal ([home.md](./home.md) A4): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
 - **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** open the page: the punchline is on two lines, and the role words are one to a line

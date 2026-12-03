@@ -4,7 +4,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/v1/page.tsx` renders `AboutSection` for the first section, and hands it its content from `src/content/aboutSection.ts`: the name, the punchline, and the five role words, each with the lettering it is drawn in.
+`src/app/v1/page.tsx` renders `AboutSection` for the first section, and hands it its content from `src/content/aboutSection.ts`: the name, the punchline, and the five role words, each in the lettering it is drawn in, or, like pragmatic perfectionist, in parts lettered unlike each other.
 
 Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
 
@@ -18,17 +18,18 @@ AboutSection                       the section: three fifths of the window, its 
 │   ├── the name                   the page's h1, Liangjun (Mars) Chu, a line of AboutSection's own
 │   ├── the punchline              a line of AboutSection's own, sized by the width it has
 │   └── RoleWords                  the five role words: one line on desktop, one to a line on a phone
-│       ├── a word × 4             a span in its own lettering, from RoleWords' map of letterings
-│       └── CrackedText            ../../ui/cracked-text: imperfect perfectionist, drawn in five shards
+│       └── a word × 5             a span in its own lettering, from RoleWords' map of letterings;
+│                                  pragmatic perfectionist is two, pragmatic and perfectionist, a space between
 ```
 
-Every component here is rendered on the server: nothing in About responds to the reader, and the rainbow through raver flows by CSS alone.
+Every component here is rendered on the server: nothing in About responds to the reader, and the rainbow through raver and the grey wash through critical thinker move by CSS alone.
 
 ## The other files
 
 - `monocraftFont.ts`: loads Monocraft, the pixel face of software engineer, from `public/fonts/monocraft-subset.woff2`: Monocraft cut down to the letters of "software engineer". Its licence, the SIL Open Font License 1.1, is `public/fonts/Monocraft-OFL.txt`.
+- `cinzelFont.ts`: loads Cinzel 500, the carved capitals of perfectionist, from `public/fonts/cinzel-500-subset.woff2`: Cinzel at weight 500, cut down to the letters of "perfectionist". Its licence, the SIL Open Font License 1.1, is `public/fonts/Cinzel-OFL.txt`.
 - `constants.ts`: the role words' list label.
-- Elsewhere: Cormorant Garamond, code artist's face, and Source Serif 4, the punchline's, are loaded in `src/app/fonts.ts`. The gold, the rainbow, `text-gold`, `text-rainbow` and the rainbow's flow are in `src/app/globals.css`, and the colours are measured in `design/design-language/themes.md`.
+- Elsewhere: Cormorant Garamond, code artist's face, and Source Serif 4, the punchline's, are loaded in `src/app/fonts.ts`. The gold, the rainbow, `text-gold`, `text-rainbow`, the rainbow's flow, `guide-lines` (perfectionist's guide lines), `grey-wash` and its drift are in `src/app/globals.css`, and the colours are measured in `design/design-language/themes.md`.
 
 ## Tests
 
