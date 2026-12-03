@@ -32,18 +32,18 @@
   }
 })();
 </script>
-<!-- About · two role words · round 1 · 2026-12-03.
+<!-- About · two role words · round 2 · 2026-12-03.
      The owner renames two of About's role words: imperfect perfectionist becomes pragmatic perfectionist, and
-     pragmatic thinker becomes critical thinker. In pragmatic perfectionist, pragmatic keeps pragmatic thinker's plain
-     lettering and perfectionist gets a precise, artistic one; critical thinker gets a "not black-or-white" one, black
-     and white mixing in an irregular flow. Every face here is free (SIL Open Font License 1.1).
-     The 设计 tab draws each option for the two words (module A and module B), then puts any pair together in About as
-     built (desktop 1280 and phone 390, paper and ink). -->
+     pragmatic thinker becomes critical thinker. Round 1 drew nine versions; in round 2 the owner decided critical
+     thinker's grey wash (B3) and picked construction guides for perfectionist (A3), in a more regular, sharper and
+     more elegant face whose e keeps a visible crossbar. The 设计 tab draws A3 in seven free faces (SIL Open Font
+     License 1.1), B3 as decided, and puts each face together with B3 in About as built (desktop 1280 and phone 390,
+     paper and ink). Round 1's other options are in this file's history and in the decisions tab. -->
 <!-- Review shell: four tabs, not part of the site. 设计 holds the options; 决策 holds each round, the research and the
-     options weighed; 注释 lists what each option adds; 大纲 is the spec outline. -->
+     options weighed; 注释 lists what the design adds; 大纲 is the spec outline. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&family=Cormorant+Garamond:ital,wght@1,600&family=Bodoni+Moda:opsz,wght@6..96,400&family=Playfair:opsz,wdth,wght@5..1200,100,400&family=Pinyon+Script&family=Recursive:wght,CASL,MONO@300..1000,0..1,1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&family=Cormorant+Garamond:ital,wght@1,600&family=Cinzel:wght@400&family=Gilda+Display&family=Prata&family=Noto+Serif+Display:wdth,wght@87.5,400&family=Marcellus&family=Spectral:wght@300&family=Instrument+Serif&display=swap">
 <style>
 /* Monocraft, a programming font drawn from Minecraft's lettering: (c) 2022 Idrees Hassan, SIL Open Font License 1.1
    (github.com/IdreesInc/Monocraft). Cut down to the letters of "software engineer" so the mockup stays self-contained. */
@@ -110,7 +110,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .swatch .real { display: flex; align-items: baseline; gap: 8px; font-size: 15px; color: var(--ink-soft); }
 .swatch .real small { font: 10px/1 var(--mono); letter-spacing: .06em; color: var(--ink-faint); }
 
-/* Together: pick one of each, see About as built */
+/* Together: pick a face, see About as built */
 .pickers { display: grid; gap: 8px; }
 .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .picker b { font: 500 12px/1 var(--mono); color: var(--muted); width: 22px; }
@@ -148,15 +148,12 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   --sheet: #fbfaf6; --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --accent: #b3262a;
   --gold-dark: #6b4e0e; --gold: #7a5a12; --gold-light: #8f6d16;
   --rainbow-pink: #d6336c; --rainbow-orange: #c94f0a; --rainbow-yellow: #a87400; --rainbow-green: #23803d; --rainbow-blue: #1c7ed6; --rainbow-violet: #7048e8;
-  /* A4 only: a platinum, the cool partner of code artist's gold */
-  --platinum-dark: #3a4047; --platinum: #58616b; --platinum-light: #7b8590;
   color-scheme: light;
 }
 .t-ink {
   --sheet: #232220; --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --accent: #d8443f;
   --gold-dark: #c49a3c; --gold: #d9b456; --gold-light: #f1d993;
   --rainbow-pink: #ff6b9a; --rainbow-orange: #ff9a4d; --rainbow-yellow: #ffd43b; --rainbow-green: #69db7c; --rainbow-blue: #4dabf7; --rainbow-violet: #b197fc;
-  --platinum-dark: #9aa2ab; --platinum: #c3cad1; --platinum-light: #eef1f4;
   color-scheme: dark;
 }
 
@@ -179,7 +176,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .w-se { font: 400 18px/1 "Monocraft", monospace; color: var(--ink); }
 .w-ca { font: italic 600 1.24em/1.1 "Cormorant Garamond", serif; letter-spacing: .01em; }
 .w-rv { font: 700 1em/1.3 "Geist", sans-serif; letter-spacing: .04em; }
-.gilded, .rainbow, .platinum { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.gilded, .rainbow { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .gilded { background-image: linear-gradient(100deg, var(--gold-dark) 0%, var(--gold) 30%, var(--gold-light) 52%, var(--gold) 74%, var(--gold-dark) 100%); }
 .rainbow { --rainbow-width: 3em; background-image: linear-gradient(90deg, var(--rainbow-pink), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-violet), var(--rainbow-pink)); background-size: var(--rainbow-width) 100%; background-repeat: repeat-x; animation: rainbow-flow 2.6s linear infinite; }
 @keyframes rainbow-flow { from { background-position: 0 0; } to { background-position: var(--rainbow-width) 0; } }
@@ -195,63 +192,32 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .w-ip .s4 { clip-path: polygon(50% 0, 78% 0, 72% 60%, 52% 100%, 45% 38%); transform-origin: 62% 40%; transform: translate(.4px, -.4px) rotate(-.5deg); color: var(--ink-soft); }
 .w-ip .s5 { clip-path: polygon(78% 0, 100% 0, 100% 100%, 52% 100%, 72% 60%); transform-origin: 85% 60%; transform: translate(1px, .3px) rotate(.8deg); }
 
-/* ===== Module A · pragmatic perfectionist ===== */
+/* ===== A3 · pragmatic perfectionist ===== */
 /* pragmatic keeps pragmatic thinker's lettering: Geist light, ink-soft */
 .prag { font: 300 1em/1.3 "Geist", sans-serif; color: var(--ink-soft); }
-/* A Didone at its largest optical size: hairline serifs and crossbars at any size */
-.bodoni { display: inline-block; font: 400 1.2em/1 "Bodoni Moda", serif; font-variation-settings: "opsz" 96; letter-spacing: .005em; color: var(--ink); }
-.playfair { display: inline-block; font: 400 1.2em/1 "Playfair", serif; font-variation-settings: "opsz" 1200, "wdth" 100; letter-spacing: .01em; color: var(--ink); }
-/* A1: each i is a dotless ı with a red dot set where Bodoni Moda draws its own (measured at 400px:
-   centred, 0.12em wide, its top 0.1025em below the top of a 1em line box) */
-.dotted-i { display: inline-block; position: relative; line-height: 1; }
-.dotted-i::after { content: ""; position: absolute; left: 50%; top: .1025em; width: .12em; height: .12em; margin-left: -.06em; border-radius: 50%; background: var(--accent); }
-/* A3: a type designer's guides in hairline red, a little past both ends: the x-height and the baseline,
-   with a short tick at each end of the baseline */
-.guides { position: relative; }
+/* perfectionist on a type designer's guides, in hairline red a little past both ends: its x-height and its baseline,
+   with a short tick across the baseline at each end. Each face says where its own two lines fall, measured at 400px
+   in a line box 1em tall: --x-top from the box's top to the top of its x, --base from the top to its baseline. */
+/* A little room on the left, so the guides' left ends stop short of pragmatic */
+.guides { position: relative; display: inline-block; margin-left: .1em; line-height: 1; color: var(--ink); }
 .guides::before { content: ""; position: absolute; left: -.28em; right: -.28em; top: 0; bottom: 0; pointer-events: none; opacity: .5;
-  background: linear-gradient(var(--accent), var(--accent)) 0 .4025em / 100% 1px no-repeat,
-              linear-gradient(var(--accent), var(--accent)) 0 .8625em / 100% 1px no-repeat; }
-.guides::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: .74em; height: .25em; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: .5; pointer-events: none; }
-.platinum { background-image: linear-gradient(100deg, var(--platinum-dark) 0%, var(--platinum) 30%, var(--platinum-light) 52%, var(--platinum) 74%, var(--platinum-dark) 100%); }
-.script { display: inline-block; font: 400 1.62em/1 "Pinyon Script", cursive; color: var(--ink); }
+  background: linear-gradient(var(--accent), var(--accent)) 0 var(--x-top) / 100% 1px no-repeat,
+              linear-gradient(var(--accent), var(--accent)) 0 var(--base) / 100% 1px no-repeat; }
+.guides::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: calc(var(--base) - .12em); height: .25em; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: .5; pointer-events: none; }
+/* Cinzel draws lowercase as small capitals: its first line is their top. The tracking's last step is taken back. */
+.f-cinzel { font-family: "Cinzel", serif; font-weight: 400; font-size: 1.08em; letter-spacing: .04em; margin-right: -.04em; --x-top: .2em; --base: .8em; }
+.f-gilda { font-family: "Gilda Display", serif; font-size: 1.2em; --x-top: .33em; --base: .8025em; }
+.f-prata { font-family: "Prata", serif; font-size: 1.12em; --x-top: .2975em; --base: .815em; }
+.f-noto { font-family: "Noto Serif Display", serif; font-weight: 400; font-stretch: 87.5%; font-size: 1.25em; --x-top: .3525em; --base: .8875em; }
+.f-marcellus { font-family: "Marcellus", serif; font-size: 1.2em; --x-top: .3475em; --base: .8475em; }
+.f-spectral { font-family: "Spectral", serif; font-weight: 300; font-size: 1.2em; --x-top: .3475em; --base: .7975em; }
+.f-instrument { font-family: "Instrument Serif", serif; font-size: 1.4em; --x-top: .33em; --base: .84em; }
 
-/* ===== Module B · critical thinker ===== */
-@property --tide-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --tide-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* ===== B3 · critical thinker, decided ===== */
 @property --wash-a { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --wash-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --wash-c { syntax: "<length>"; inherits: false; initial-value: 0px; }
-
-/* B1 tide: the letters hollow above a wavy line and solid ink below it. The hollow is the sheet's colour inside an
-   ink outline; the outline is a stroke painted under the fill, so no inner contour of the variable font shows.
-   The line is two waves of different lengths, solid only below both, drifting at different speeds. */
-.tide { position: relative; display: inline-block; font: 900 1.2em/1.2 "Geist", sans-serif; letter-spacing: .03em; }
-.tide > span { -webkit-text-stroke: .06em var(--ink); paint-order: stroke fill; }
-.tide .hollow { color: var(--sheet); }
-.tide .solid { position: absolute; inset: 0; color: var(--ink);
-  --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C 15 15, 30 15, 50 22 S 85 29, 100 22 V40 H0Z'/%3E%3C/svg%3E");
-  --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 21 C 20 28, 30 28, 50 20 S 80 13, 100 21 V40 H0Z'/%3E%3C/svg%3E");
-  -webkit-mask-image: var(--wave-a), var(--wave-b); mask-image: var(--wave-a), var(--wave-b);
-  -webkit-mask-size: 5.3em 100%, 3.1em 100%; mask-size: 5.3em 100%, 3.1em 100%;
-  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
-  -webkit-mask-position: calc(.9em + var(--tide-a)) 0, calc(2em + var(--tide-b)) 0; mask-position: calc(.9em + var(--tide-a)) 0, calc(2em + var(--tide-b)) 0;
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  animation: tide-a 11s linear infinite, tide-b 7s linear infinite; }
-@keyframes tide-a { to { --tide-a: 5.3em; } }
-@keyframes tide-b { to { --tide-b: -3.1em; } }
-
-/* B2 pool: two pools of ink drift through the word, and the letters over a pool turn the paper's colour; where the
-   two pools overlap they cancel, so those letters turn back. One rule for both themes: white, in difference. */
-.pool { position: relative; display: inline-block; padding: 0 .14em; font: 700 1.05em/1.3 "Geist", sans-serif; color: var(--ink); }
-.pool i { position: absolute; top: .02em; height: 1.26em; background: #fff; mix-blend-mode: difference; pointer-events: none; }
-.pool .p1 { left: .5em; width: 3.4em; border-radius: 46% 54% 61% 39% / 52% 38% 62% 48%; animation: pool-a 6.4s ease-in-out infinite alternate, morph-a 5.2s ease-in-out infinite alternate; }
-.pool .p2 { left: 5.1em; width: 2.5em; top: .1em; height: 1.1em; border-radius: 60% 40% 38% 62% / 45% 60% 40% 55%; animation: pool-b 4.6s ease-in-out infinite alternate, morph-b 7.3s ease-in-out infinite alternate; }
-@keyframes pool-a { to { transform: translateX(2.3em); } }
-@keyframes pool-b { to { transform: translateX(-2em); } }
-@keyframes morph-a { to { border-radius: 58% 42% 36% 64% / 40% 60% 40% 60%; } }
-@keyframes morph-b { to { border-radius: 38% 62% 58% 42% / 60% 42% 58% 40%; } }
-
-/* B3 wash: the letters in ink, with soft clouds of lighter grey drifting through them at different speeds */
+/* The letters in ink, with soft clouds of lighter grey drifting through them at different speeds */
 .wash { display: inline-block; font: 650 1.05em/1.3 "Geist", sans-serif; color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; background-color: var(--ink);
   background-image: radial-gradient(closest-side, var(--ink-faint), transparent), radial-gradient(closest-side, var(--ink-muted), transparent), radial-gradient(closest-side, var(--ink-faint), transparent);
   background-size: 2.4em 1.5em, 3em 1.8em, 2.1em 1.4em; background-repeat: no-repeat;
@@ -261,19 +227,10 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @keyframes wash-b { to { --wash-b: 4.8em; } }
 @keyframes wash-c { to { --wash-c: 3.6em; } }
 
-/* B4 flux: Recursive, monospaced, so a letter keeps its width at any weight. Each letter wanders on its own between
-   light, strict and grey, and heavy, casual and ink, at its own pace. */
-.flux { display: inline-block; font: 400 1.02em/1.3 "Recursive", monospace; letter-spacing: -.01em; }
-.flux span { font-variation-settings: "MONO" 1, "CASL" var(--casual), "wght" var(--weight); color: color-mix(in srgb, var(--ink) var(--depth), var(--ink-muted)); animation: flux var(--pace) ease-in-out var(--lag) infinite alternate; }
-@keyframes flux {
-  from { font-variation-settings: "MONO" 1, "CASL" 0, "wght" 320; color: var(--ink-muted); }
-  to { font-variation-settings: "MONO" 1, "CASL" 1, "wght" 900; color: var(--ink); }
-}
-
 /* Still: the motion button, and reduced motion, hold everything where it starts */
-body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wash, body.still .flux span { animation: none; }
+body.still .rainbow, body.still .wash { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .rainbow, .tide .solid, .pool i, .wash, .flux span { animation: none; }
+  .rainbow, .wash { animation: none; }
 }
 </style>
 </head>
@@ -295,9 +252,9 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
 <div class="pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
   <div class="design-inner">
     <div class="intro">
-      <h2>About · 两个角色词的字 · 第 1 轮 · 2026-12-03</h2>
+      <h2>About · 两个角色词的字 · 第 2 轮 · 2026-12-03</h2>
       <p>imperfect perfectionist → <b>pragmatic perfectionist</b>，pragmatic thinker → <b>critical thinker</b>。其他三个词、顺序和排法都不变。</p>
-      <p>A 是 pragmatic perfectionist 的五个版本，B 是 critical thinker 的四个版本，各按设计原则排了名次。每张卡上下两块是纸和墨两个主题：上面是放大的样子，下面是网页上的实际大小。最下面「合起来看」可以任选一个 A 和一个 B，放进 About 里看桌面和手机。底部「动 / 静」切换 B 的流动。</p>
+      <p>critical thinker 定档 B3 灰阶。pragmatic perfectionist 选了 A3 参考线，换一款更规矩、锐利、高雅的字，e 中间的横线要看得清：下面七款按设计原则排了名次。每张卡上下两块是纸和墨：上面放大，下面是网页上的实际大小。最下面「合起来看」把每一款和 B3 放进 About 里。</p>
     </div>
 
     <div class="module-head">
@@ -307,24 +264,23 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
     <div class="cards" id="before"></div>
 
     <div class="module-head">
-      <h2>A · pragmatic perfectionist</h2>
-      <p>pragmatic 都照 pragmatic thinker 现在的字：Geist 细体（300）、深灰，低调克制。变的只有 perfectionist。</p>
+      <h2>A3 · pragmatic perfectionist · 参考线 · 七款字体</h2>
+      <p>pragmatic 照 pragmatic thinker 现在的字：Geist 细体（300）、深灰。perfectionist 画在两条半透明的红色细线上：x-height 线和基线，左右各伸出一点，基线两头一个小刻度。每一款的线都按它自己的 x-height 和基线量过。</p>
     </div>
     <div class="cards" id="module-a"></div>
 
     <div class="module-head">
-      <h2>B · critical thinker</h2>
-      <p>不是非黑即白：黑和白在字里混在一起，界线不规则地流动。动起来的时候底部选「静」看停住的样子。</p>
+      <h2>B3 · critical thinker · final version · decided 2026-12-03</h2>
+      <p>墨色的字里漂着三团柔和的浅灰，速度各不一样。底部「动 / 静」切换。</p>
     </div>
     <div class="cards" id="module-b"></div>
 
     <div class="module-head">
       <h2>合起来看 · Together</h2>
-      <p>选一个 A、一个 B。桌面是 1280 宽的窗口（sheet 853px，角色词一行最多 773px），手机是 390 宽。</p>
+      <p>选一款字。桌面是 1280 宽的窗口（sheet 853px，角色词一行最多 773px），手机是 390 宽。</p>
     </div>
     <div class="pickers">
-      <div class="picker" id="pick-a"><b>A</b></div>
-      <div class="picker" id="pick-b"><b>B</b></div>
+      <div class="picker" id="pick-a"><b>A3</b></div>
       <div class="fit" id="fit"></div>
     </div>
     <div class="frames" id="frames"></div>
@@ -335,6 +291,44 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
 <div class="pane" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
     <p>每一轮最新的在上面。</p>
+    <h2>第 2 轮 · B3 定档，A3 换字体 · 2026-12-03</h2>
+    <p>Mars：第一个（A）喜欢 A3 参考线，但这个字体 e 中间的横线看不清，而且字体本身不够高雅，要规矩、锐利一点，多找几个字体看；B 定档 B3。设计 tab 只留 A3 和 B3，其余七个版本的图在这个文件的 git 历史里，做法和理由在下面第 1 轮。</p>
+
+    <div class="round"><h3><span>R2-1</span>定的：B3 灰阶</h3><dl>
+      <dt>字</dt><dd>Geist 650，1.05em，墨色；三团柔和的灰（<code>ink-faint</code>、<code>ink-muted</code>、<code>ink-faint</code>）在字里横着漂，各自 8.3、11.7、6.1 秒一趟、来回，速度不同所以不会同步。不加字体，不加颜色。</dd>
+      <dt>动</dt><dd>按第 1 轮画的样子：页面打开就漂，一直漂；减少动态时停在起点。这样 About 里有两个自己动的词（raver 和它），spec 的 MO-2「其他都不动」要改。<span class="ask">如果 Mars 要它静止，告诉我。</span></dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-2</span>选的：A3 参考线，换字体</h3><dl>
+      <dt>为什么换</dt><dd>第 1 轮的 Bodoni Moda 用了最大光学尺寸（opsz 96），e 的横线是发丝，18px 时不到半个像素，看不出来。字形本身是 Bodoni 的「机械」感，Mars 觉得不够高雅。</dd>
+      <dt>标准</dt><dd>规矩（比例和笔画整齐、竖直）、锐利（衬线和收尾尖、干净）、高雅；e 的横线在实际大小下看得清；宽度放得进一行。都是 OFL、Google Fonts 上有。</dd>
+      <dt>参考线</dt><dd>线的画法不变；因为每款字的 x-height 和基线位置不同，线按每款字在 400px 下量出来的位置放（注释 tab 有数字）。</dd>
+      <dt>还没定</dt><dd>A3 用哪款字。选定前 A 不算定档。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-3</span>七款候选</h3><dl>
+      <dt>1 · Cinzel</dt><dd>照公元一世纪罗马碑文、古典比例画的（<a href="https://fonts.google.com/specimen/Cinzel">Google Fonts · Cinzel</a>），小写也画成小号大写。收尾是凿出来的楔形，横竖整齐，最规矩、最锐利；E 的中横是实打实的一条。配上参考线像刻在打好格子的石碑上。代价：一行里唯一的大写，像品牌 logo；比第 1 轮宽约 23px，配 B3 一行 754 / 773px。推荐。</dd>
+      <dt>2 · Gilda Display</dt><dd>古典比例、高对比、过渡顺滑，字体说明里写着适合时尚、珠宝、奢侈品（<a href="https://fonts.google.com/specimen/Gilda+Display">Google Fonts · Gilda Display</a>）。发丝比 Bodoni Moda 粗，e 的横线在实际大小下清楚；小写里最高雅的一款。代价：比 Cinzel 柔。</dd>
+      <dt>3 · Prata</dt><dd>Didone，三角形的尖衬线、泪滴收尾，「锐利的特征」是它自己的描述（<a href="https://fonts.google.com/specimen/Prata">Google Fonts · Prata</a>）。小写里最锐利。代价：笔画偏重，四个衬线字里最黑。</dd>
+      <dt>4 · Noto Serif Display</dt><dd>为大字号做的高对比衬线体（<a href="https://fonts.google.com/noto/specimen/Noto+Serif+Display">Google Fonts · Noto Serif Display</a>），收窄到 87.5% 宽，竖直、规整，像杂志标题。代价：发丝仍细，非视网膜屏上 e 的横线偏淡。</dd>
+      <dt>5 · Marcellus</dt><dd>也是罗马碑文来的，有小写；笔画末端微微张开（flared），清楚、规矩（<a href="https://fonts.google.com/specimen/Marcellus">Google Fonts · Marcellus</a>）。代价：张开的收尾偏柔，不够「锐」。</dd>
+      <dt>6 · Spectral</dt><dd>Production Type 为屏幕做的衬线体（<a href="https://fonts.google.com/specimen/Spectral">Google Fonts · Spectral</a>），三角形的尖衬线，比例理性，用细体 300。代价：偏书本正文，高雅不如前几款。</dd>
+      <dt>7 · Instrument Serif</dt><dd>窄的展示衬线体（<a href="https://fonts.google.com/specimen/Instrument+Serif">Google Fonts · Instrument Serif</a>），现代、利落。代价：旧式衬线的骨架，又窄又高，和其他词的节奏不同，不算「规矩」。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R2-4</span>看过、筛掉的</h3><dl>
+      <dt>e 太细</dt><dd>Italiana、Libre Caslon Display、Noto Serif Display 300、Newsreader 300（opsz 72）：18px 时 e 的横线和 Bodoni Moda 一样看不清。</dd>
+      <dt>同一款</dt><dd>Bodoni Moda 降到 opsz 28 横线看得清，但还是 Mars 觉得不够高雅的那款字。Cormorant 正体很高雅、很锐利，但和 code artist 的 Cormorant Garamond 是一家，两个词会像。</dd>
+      <dt>不够锐</dt><dd>Playfair（opsz 36）的球形收尾偏圆；EB Garamond、Crimson Pro、Bellefair、Forum 是旧式衬线，柔。</dd>
+      <dt>太重</dt><dd>Castoro、Hedvig Letters Serif：书本正文的气质，偏粗。</dd>
+    </dl></div>
+
+    <h3>第 2 轮留给 Mars 的问题</h3>
+    <ol>
+      <li class="ask">A3 用哪款字？（推荐 Cinzel；小写里推荐 Gilda Display）</li>
+      <li class="ask">B3 按画的样子一直漂，About 里就有两个自己动的词。可以吗？</li>
+    </ol>
+
     <h2>第 1 轮 · 九个版本 · 2026-12-03</h2>
     <p>Mars：About 的角色词改两个——imperfect perfectionist 改成 pragmatic perfectionist，pragmatic thinker 改成 critical thinker，所以重新设计这两个词的字。pragmatic perfectionist 做反差：pragmatic 沿用 pragmatic thinker 的字，代表低调克制；perfectionist 要极度精细，一丝不苟又有艺术感，颜色交给调研。critical thinker 要「不是非黑即白」的感觉：黑白混合、不规律地流动。多出几个版本，字体都要免费、能用在项目里。</p>
 
@@ -420,12 +414,12 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
       <dt>彩色字体</dt><dd>Nabla、Bungee Spice 这类 COLR 字体可以把调色板改成黑白，但都是招牌式的展示字，和网站不搭。</dd>
     </dl></div>
 
-    <h3>留给 Mars 的问题</h3>
+    <h3>第 1 轮留给 Mars 的问题 · 第 2 轮的答案</h3>
     <ol>
-      <li class="ask">选哪个 A、哪个 B？（推荐 A1 + B1）</li>
-      <li class="ask">critical thinker 要不要动？动的话 About 里就有两个自己动的词（raver 的彩虹和它），spec 的 MO-2「其他都不动」要改；不动的话停在「静」的样子。</li>
-      <li class="ask">A1 的红点和 seal、导航的红是同一个红，可以吗？还是要更暗的红，或者不要红（A2）？</li>
-      <li class="ask">Bodoni / Playfair 的发丝在非视网膜屏上会变淡，接受吗？</li>
+      <li>选哪个 A、哪个 B？→ A 选 A3 参考线、换字体（R2-2）；B 定档 B3（R2-1）。</li>
+      <li>critical thinker 要不要动？→ 还没答；B3 按画的样子动（R2-1）。</li>
+      <li>A1 的红点和 seal 同一个红？→ 不用 A1，不再适用；A3 的参考线用的也是这个红，50% 透明。</li>
+      <li>发丝在非视网膜屏上变淡？→ 换字体后 e 的横线要看得清，筛字体时已经用上（R2-4）。</li>
     </ol>
   </div>
 </div>
@@ -433,41 +427,48 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
 <!-- ===== 注释 ===== -->
 <div class="pane" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>About · 两个角色词 · 第 1 轮</h2>
-    <p>还没选，下面列每个版本加了什么。选定后只留选中的。</p>
+    <h2>About · 两个角色词 · 第 2 轮</h2>
+    <p>B3 定档；A3 的字还没选，下面列出每款字的数字。</p>
     <h3>不变的</h3>
     <ul>
       <li>五个词的位置和排法：桌面一行、竖线隔开；手机一个一行（ROLE-2）。顺序：software engineer · pragmatic perfectionist · critical thinker · code artist · raver。</li>
       <li>software engineer、code artist、raver 不变；raver 的彩虹照旧流动。</li>
-      <li>pragmatic：Geist 300，15px，<code>ink-soft</code>，和现在的 pragmatic thinker 一样；后面一个普通空格，再接 perfectionist。</li>
-      <li>读屏读完整的词：拆开画的（A1 的点、B1 的两层、B4 的字母）只给读屏一份完整的。</li>
       <li>现在的破碎效果（CrackedText）不再用。</li>
     </ul>
-    <h3>A · perfectionist</h3>
+    <h3>pragmatic perfectionist · A3</h3>
     <ul>
-      <li>A1：Bodoni Moda 400，<code>opsz 96</code>，1.2em，<code>ink</code>，字距 0.005em。两个 i 用无点的 ı，点是 <code>accent</code> 正圆，直径 0.12em，水平居中，顶在 1em 行高盒子顶下 0.1025em（照 Bodoni Moda 自己的点量的）。静止。</li>
-      <li>A2：Playfair 400，<code>opsz 1200</code>，<code>wdth 100</code>，1.2em，<code>ink</code>，字距 0.01em。静止。</li>
-      <li>A3：A1 的字，不加红点；两条 1px <code>accent</code> 线、透明度 50%：x-height 线和基线，左右各伸出 0.28em；基线两端各一条 0.25em 高的竖刻度。静止。</li>
-      <li>A4：A1 的字，不加红点；铂银渐变，100°，深 0% → 中 30% → 浅 52% → 中 74% → 深 100%（和 code artist 的金同一个结构）。纸：<code>#3a4047 / #58616b / #7b8590</code>；墨：<code>#9aa2ab / #c3cad1 / #eef1f4</code>。静止。</li>
-      <li>A5：Pinyon Script，1.62em，<code>ink</code>。静止。</li>
+      <li>pragmatic：Geist 300，15px，<code>ink-soft</code>，和现在的 pragmatic thinker 一样；后面一个普通空格，再接 perfectionist。</li>
+      <li>perfectionist：<code>ink</code>，行高 1。两条 1px <code>accent</code> 横线，透明度 50%，从字的左边 0.28em 外画到右边 0.28em 外：一条在 x-height（小写 x 的顶），一条在基线。基线两端各一条 1px 竖刻度，0.25em 高，中心在基线上，位置在字的两端外 0.06em。线和刻度都不挡住字，不响应鼠标。perfectionist 左边多留 0.1em，线的左端才不会碰到 pragmatic。静止。</li>
+      <li>每款字的大小和线的位置（都从 1em 行高的盒子顶部量，单位是这款字自己的 em）：
+        <ul>
+          <li>Cinzel 400：1.08em，字距 0.04em（最后一格收回）；x-height 线（小号大写的顶）0.2em，基线 0.8em。</li>
+          <li>Gilda Display 400：1.2em；0.33em，0.8025em。</li>
+          <li>Prata 400：1.12em；0.2975em，0.815em。</li>
+          <li>Noto Serif Display 400，宽 87.5%：1.25em；0.3525em，0.8875em。</li>
+          <li>Marcellus 400：1.2em；0.3475em，0.8475em。</li>
+          <li>Spectral 300：1.2em；0.3475em，0.7975em。</li>
+          <li>Instrument Serif 400：1.4em；0.33em，0.84em。</li>
+        </ul>
+      </li>
+      <li>读屏读「pragmatic perfectionist」，线是装饰，不读。</li>
     </ul>
-    <h3>B · critical thinker</h3>
+    <h3>critical thinker · B3 · decided</h3>
     <ul>
-      <li>B1：Geist 900，1.2em，字距 0.03em。两层同样的字：底层空心（填 <code>sheet</code>，描边 0.06em <code>ink</code>，描边在填色下面，所以字形外扩 0.03em），上层实心 <code>ink</code>，只露出波浪线以下。波浪：两条不同长度的波（5.3em 和 3.1em 一个周期），只在两条都在下方的地方是实心。动：页面打开就开始，一直动，两条波各自横向漂，一条 11 秒漂一个周期向右，一条 7 秒向左，匀速；只有这个词在动（加上 raver）。减少动态时停住。</li>
-      <li>B2：Geist 700，1.05em，<code>ink</code>。两团墨池（3.4em 和 2.5em 宽，约一行高），白色 <code>difference</code> 混合，形状用不对称圆角。动：页面打开就开始，一直动；第一团 6.4 秒向右漂 2.3em 再回来，第二团 4.6 秒向左漂 2em 再回来，形状各自 5.2 秒和 7.3 秒变一次再变回，都是 ease-in-out。减少动态时停住。</li>
-      <li>B3：Geist 650，1.05em，<code>ink</code>，三团柔和的灰（<code>ink-faint</code>、<code>ink-muted</code>、<code>ink-faint</code>）。动：页面打开就开始，一直动；三团各自 8.3、11.7、6.1 秒横漂 4.4、4.8、3.6em 再回来，ease-in-out。减少动态时停住。</li>
-      <li>B4：Recursive，<code>MONO 1</code>，1.02em。每个字母在（<code>CASL 0</code>，<code>wght 320</code>，<code>ink-muted</code>）和（<code>CASL 1</code>，<code>wght 900</code>，<code>ink</code>）之间来回，每个字母 2.9–6.7 秒一趟、起点各不同，ease-in-out。字母宽度不变，所以词的大小和位置不变。减少动态时停在各自的起点。</li>
+      <li>Geist 650，1.05em，行高 1.3，字是 <code>ink</code>。</li>
+      <li>三团柔和的灰从中心向外淡到透明：<code>ink-faint</code> 2.4 × 1.5em，<code>ink-muted</code> 3 × 1.8em，<code>ink-faint</code> 2.1 × 1.4em，只在字里看得见。</li>
+      <li>动：页面打开就开始，一直动。三团各自横着漂再回来：第一团从左 0.3em 向右漂 4.4em，8.3 秒；第二团从左 5.6em 向左漂 4.8em，11.7 秒；第三团从左 3.2em 向右漂 3.6em，6.1 秒；都是 ease-in-out。三个时长不成整数比，所以合起来不规律。只有这一个词和 raver 在动。词的大小和位置不变。</li>
+      <li>减少动态时停在起点。</li>
     </ul>
     <h3>宽度</h3>
-    <p>「合起来看」底下量每一对在 1280 窗口里的一行宽度，最多 773px（现在 731px）。</p>
+    <p>「合起来看」底下量每一款配 B3 在 1280 窗口里的一行宽度，最多 773px（现在 731px）。</p>
   </div>
 </div>
 
 <!-- ===== 大纲 ===== -->
 <div class="pane" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 1 轮</h2>
-    <p>改的是 <code>design/specs/about-section.md</code> 的 ROLE-1，可能还有 Motion。按推荐的 A1 + B1 写；选别的版本时替换对应的那一行。</p>
+    <h2>Spec 大纲 · 第 2 轮</h2>
+    <p>改的是 <code>design/specs/about-section.md</code> 的 ROLE-1 和 Motion。A3 的字还没定，那一行写成「锐利、规矩的衬线字」，定了再写具体的样子。</p>
     <h3>Context</h3>
     <ul class="outline">
       <li>Role words：五个短语，说 Mars 是谁，每个有自己的字和颜色（不变）。</li>
@@ -477,8 +478,8 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
       <li><b>ROLE-1</b> 五个角色词，顺序：
         <ul>
           <li>software engineer：不变。</li>
-          <li><b>pragmatic perfectionist</b>（替换 imperfect perfectionist）：pragmatic 是最朴素的细无衬线字、深灰；perfectionist 是粗细对比极强的发丝衬线字（Didone），墨色，两个 i 的点是红色的正圆。读屏读「pragmatic perfectionist」。</li>
-          <li><b>critical thinker</b>（替换 pragmatic thinker）：粗的无衬线字，每个字母上半空心、下半实心墨，中间的界线是不规则的波浪。</li>
+          <li><b>pragmatic perfectionist</b>（替换 imperfect perfectionist）：pragmatic 是最朴素的细无衬线字、深灰；perfectionist 是锐利、规矩的衬线字，墨色，画在两条淡红色的细线上——它的 x-height 线和基线，左右各伸出一点，基线两头各一个小刻度，像字体设计稿。读屏读「pragmatic perfectionist」。</li>
+          <li><b>critical thinker</b>（替换 pragmatic thinker）：粗一点的无衬线字，墨色，几团柔和的浅灰在字里漂过。</li>
           <li>code artist、raver：不变。</li>
         </ul>
       </li>
@@ -487,18 +488,19 @@ body.still .rainbow, body.still .tide .solid, body.still .pool i, body.still .wa
     <h3>Motion</h3>
     <ul class="outline">
       <li><b>MO-1</b> raver 的彩虹：不变。</li>
-      <li>（如果 critical thinker 动）新的一条：critical thinker 里空心和实心的界线从页面打开起一直慢慢流动，形状一直在变、不重复；词的大小和位置不变。减少动态时停住。</li>
-      <li><b>MO-2</b> 改成：除了 raver 和 critical thinker，About 里什么都不动。（如果不动：MO-2 只删掉「cracked word」那半句。）</li>
+      <li>新的一条：critical thinker 里的几团灰从页面打开起一直慢慢横着漂，各自速度不同，所以合起来不规律；词的大小和位置不变。减少动态时停住。</li>
+      <li><b>MO-2</b> 改成：除了 raver 和 critical thinker，About 里什么都不动（删掉 cracked word 那半句）。</li>
+      <li><b>MO-3</b> 切主题时 critical thinker 的灰跟着主题变，继续漂。</li>
     </ul>
     <h3>Rules · Journeys</h3>
     <ul class="outline">
       <li><b>R1</b> 不变。</li>
-      <li><b>J1</b>（如果动）加一步：critical thinker 的界线在流动。</li>
+      <li><b>J1</b> 加一步：critical thinker 里的灰在漂。</li>
     </ul>
     <h3>Spec 以外要跟着改的</h3>
     <ul class="outline">
-      <li><code>design/design-language/README.md</code> › Type：角色词的字加上 Bodoni Moda（perfectionist），裁成只含那个词的字母，OFL 授权文件放在 <code>public/fonts/</code>；critical thinker 用已有的 Geist 900。</li>
-      <li>themes.md：A1 不加颜色（用 accent）；选 A4 才加三个铂银变量。</li>
+      <li><code>design/design-language/README.md</code> › Type：角色词的字加上 perfectionist 的那款衬线字，裁成只含这个词的字母，OFL 授权文件放在 <code>public/fonts/</code>；critical thinker 用已有的 Geist。</li>
+      <li>themes.md：不加颜色（参考线用 <code>accent</code>，灰用 <code>ink-muted</code> 和 <code>ink-faint</code>）。</li>
       <li>CrackedText 不再被用到。</li>
     </ul>
   </div>
@@ -512,73 +514,43 @@ const BEFORE = {
   pt: '<span class="w-pt">pragmatic thinker</span>',
 };
 
-/** Draws "perfectionist" with each i's dot in red, for screen readers as the whole word */
-const dottedPerfectionist = '<span class="sr">perfectionist</span><span aria-hidden="true">perfect<span class="dotted-i">ı</span>on<span class="dotted-i">ı</span>st</span>';
-
-const A = [
-  {id: 'a1', rank: '推荐 · 1', best: true, title: 'A1 · 发丝 + 红点',
-    idea: 'Bodoni Moda 最大光学尺寸：竖笔粗、衬线和横笔是发丝。两个 i 的点换成红色正圆——dot the i\'s，一丝不苟。',
-    face: 'Bodoni Moda 400 · opsz 96 · 1.2em · ink + accent · OFL',
-    cost: '反差最清楚，只加两个有意思的点。发丝在非视网膜屏上变淡。',
-    perfectionist: `<span class="bodoni">${dottedPerfectionist}</span>`},
-  {id: 'a2', rank: '2', title: 'A2 · 极细 · 纯墨',
-    idea: 'Playfair 2.0 的光学尺寸拉到 1200，发丝比 A1 还细；只用墨色，精细全在字形里。',
-    face: 'Playfair 400 · opsz 1200 · 1.2em · ink · OFL',
-    cost: '最克制，没有任何附加；少了 A1 的那一点巧思。',
-    perfectionist: '<span class="playfair">perfectionist</span>'},
-  {id: 'a4', rank: '3', title: 'A4 · 铂银',
-    idea: 'A1 的字填一条冷的铂银渐变，和 code artist 的金一冷一暖、做法一样。',
-    face: 'Bodoni Moda 400 · opsz 96 · 1.2em · 铂银渐变 · OFL',
-    cost: '多一种点缀色；纸上偏蓝灰。',
-    perfectionist: '<span class="bodoni platinum">perfectionist</span>'},
-  {id: 'a3', rank: '4', title: 'A3 · 参考线',
-    idea: 'A1 的字，周围画半透明红色细线：x-height 线、基线和两端的刻度，像字体设计稿。',
-    face: 'Bodoni Moda 400 · opsz 96 · 1.2em · ink · 线 accent 50% · OFL',
-    cost: '最直白的「测量」；15px 时线像删除线和下划线，挤。',
-    perfectionist: '<span class="bodoni guides">perfectionist</span>'},
-  {id: 'a5', rank: '5', title: 'A5 · 铜版体',
-    idea: 'Pinyon Script：铜版雕刻字帖的尖头笔书写，发丝和粗笔一笔一笔讲究。',
-    face: 'Pinyon Script · 1.62em · ink · OFL',
-    cost: '最「艺术」，但和 code artist 的优雅斜体抢；小字号难读。',
-    perfectionist: '<span class="script">perfectionist</span>'},
+/** A3's seven faces, ranked */
+const FACES = [
+  {id: 'cinzel', rank: '推荐 · 1', best: true, title: 'Cinzel',
+    idea: '照罗马碑文的比例画的，小写也是小号大写。收尾是凿出来的楔形，横竖整齐；E 的中横是一整条。配上参考线，像刻在打好格子的石碑上。',
+    face: 'Cinzel 400 · 1.08em · 字距 0.04em · ink · OFL',
+    cost: '最规矩、最锐利。一行里唯一的大写，像 logo；配 B3 一行约 754 / 773px。'},
+  {id: 'gilda', rank: '2 · 小写里推荐', title: 'Gilda Display',
+    idea: '古典比例、高对比、过渡顺滑，为时尚和珠宝做的展示字。发丝比 Bodoni 粗，e 的横线清楚。',
+    face: 'Gilda Display 400 · 1.2em · ink · OFL',
+    cost: '小写里最高雅；比 Cinzel 柔。'},
+  {id: 'prata', rank: '3', title: 'Prata',
+    idea: 'Didone，三角形的尖衬线、泪滴收尾，发丝够粗，小字也读得出。',
+    face: 'Prata 400 · 1.12em · ink · OFL',
+    cost: '小写里最锐利；笔画偏重、偏黑。'},
+  {id: 'noto', rank: '4', title: 'Noto Serif Display',
+    idea: '为大字号做的高对比衬线体，收窄到 87.5%，竖直、规整，像杂志标题。',
+    face: 'Noto Serif Display 400 · wdth 87.5 · 1.25em · ink · OFL',
+    cost: '发丝仍细，非视网膜屏上 e 的横线偏淡。'},
+  {id: 'marcellus', rank: '5', title: 'Marcellus',
+    idea: '也是罗马碑文来的，有小写，笔画末端微微张开，清楚、规矩。',
+    face: 'Marcellus 400 · 1.2em · ink · OFL',
+    cost: '张开的收尾偏柔，不够「锐」。'},
+  {id: 'spectral', rank: '6', title: 'Spectral',
+    idea: '为屏幕做的衬线体，三角形的尖衬线，比例理性；细体 300。',
+    face: 'Spectral 300 · 1.2em · ink · OFL',
+    cost: '偏书本正文，高雅不如前几款。'},
+  {id: 'instrument', rank: '7', title: 'Instrument Serif',
+    idea: '窄的展示衬线体，现代、利落。',
+    face: 'Instrument Serif 400 · 1.4em · ink · OFL',
+    cost: '旧式衬线的骨架，又窄又高，不算「规矩」。'},
 ];
 
-const B = [
-  {id: 'b1', rank: '推荐 · 1', best: true, title: 'B1 · 墨潮',
-    idea: '每个字母上半空心、下半实心墨，界线是两条不同长度的波浪叠出来的，反方向慢慢漂，形状一直在变。',
-    face: 'Geist 900 · 1.2em · 字距 0.03em · ink / sheet · 不加字体',
-    cost: '黑白在每个字母里，界线永远不直。和 raver 一起，一行有两个会动的词。',
-    word: '<span class="tide"><span class="hollow">critical thinker</span><span class="solid" aria-hidden="true">critical thinker</span></span>'},
-  {id: 'b2', rank: '2', title: 'B2 · 墨池',
-    idea: '两团不规则的墨池在词底下漂、变形；落在墨池上的字母变纸色，两团重叠处互相抵消、变回墨色。',
-    face: 'Geist 700 · 1.05em · ink · white in difference · 不加字体',
-    cost: '黑白互逆最直接；但墨池是 About 里最重的一块黑，抢眼。',
-    word: '<span class="pool"><i class="p1"></i><i class="p2"></i>critical thinker</span>'},
-  {id: 'b3', rank: '3', title: 'B3 · 灰阶',
-    idea: '墨色的字里漂着三团柔和的浅灰，速度各不一样——灰色地带。',
-    face: 'Geist 650 · 1.05em · ink → ink-muted / ink-faint · 不加字体',
-    cost: '最安静好读；看不到白，「黑白混合」最弱。',
-    word: '<span class="wash">critical thinker</span>'},
-  {id: 'b4', rank: '4', title: 'B4 · 浓淡',
-    idea: '等宽的 Recursive，每个字母自己在「细、规整、灰」和「粗、随性、墨」之间来回。',
-    face: 'Recursive · MONO 1 · CASL 0–1 · wght 320–900 · 1.02em · OFL',
-    cost: '字体层面的混合；黑白不强，和像素等宽的 software engineer 太像。',
-    word: (() => {
-      const paces = [4.1, 5.9, 3.3, 6.7, 4.8, 2.9, 5.2, 3.8, 6.1, 4.4, 3.1, 5.6, 4.9, 3.6, 6.4, 4.2];
-      const letters = [...'critical thinker'].map((letter, index) => {
-        const pace = paces[index];
-        const start = ((index * 7) % 11) / 11;
-        const weight = Math.round(320 + 580 * start);
-        return `<span style="--pace:${pace}s;--lag:-${(pace * start).toFixed(2)}s;--weight:${weight};--casual:${start.toFixed(2)};--depth:${Math.round(start * 100)}%">${letter === ' ' ? '&nbsp;' : letter}</span>`;
-      }).join('');
-      return `<span class="flux"><span class="sr">critical thinker</span><span aria-hidden="true">${letters}</span></span>`;
-    })()},
-];
-
+const CRITICAL_THINKER = '<span class="wash">critical thinker</span>';
 const SOFTWARE_ENGINEER = '<span class="w-se">software engineer</span>';
 const CODE_ARTIST = '<span class="w-ca gilded">code artist</span>';
 const RAVER = '<span class="w-rv rainbow">raver</span>';
-const pragmaticPerfectionist = option => `<span class="prag">pragmatic</span> ${option.perfectionist}`;
+const pragmaticPerfectionist = face => `<span class="prag">pragmatic</span> <span class="guides f-${face.id}">perfectionist</span>`;
 
 /** The five role words, in About's order */
 const roleWords = (second, third) => [SOFTWARE_ENGINEER, second, third, CODE_ARTIST, RAVER];
@@ -592,22 +564,23 @@ const card = (option, word) => `<article class="card">
   <h3>${option.title}</h3><p>${option.idea}</p><p class="face">${option.face}</p><p class="cost">${option.cost}</p>
   ${swatch('paper', word)}${swatch('ink', word)}</article>`;
 
-document.getElementById('module-a').innerHTML = A.map(option => card(option, pragmaticPerfectionist(option))).join('');
-document.getElementById('module-b').innerHTML = B.map(option => card(option, option.word)).join('');
+document.getElementById('module-a').innerHTML = FACES.map(face => card(face, pragmaticPerfectionist(face))).join('');
+document.getElementById('module-b').innerHTML = card({rank: 'FINAL VERSION · DECIDED 2026-12-03', best: true, title: 'B3 · 灰阶',
+  idea: '墨色的字里漂着三团柔和的浅灰，速度各不一样——灰色地带。',
+  face: 'Geist 650 · 1.05em · ink → ink-muted / ink-faint · 不加字体',
+  cost: '页面打开就漂，一直漂；减少动态时停住。'}, CRITICAL_THINKER);
 
 const beforeRow = theme => `<div class="swatch t-${theme}"><div class="desk"><ul class="roles">${roleWords(BEFORE.ip, BEFORE.pt).map(word => `<li>${word}</li>`).join('')}</ul></div></div>`;
 document.getElementById('before').innerHTML = `<article class="card" style="grid-column: 1 / -1">
-  <div class="rank">BEFORE · 现在</div>
-  <div class="scaler-before">${beforeRow('paper')}${beforeRow('ink')}</div></article>`;
+  <div class="rank">BEFORE · 现在</div>${beforeRow('paper')}${beforeRow('ink')}</article>`;
 
 /* ===== together ===== */
-let pickedA = A[0];
-let pickedB = B[0];
+let pickedFace = FACES[0];
 
 const about = (layout, theme) => `<div class="about ${layout} t-${theme}"><div class="stack">
   <h1 class="name">Liangjun (Mars) Chu</h1>
   <p class="punch">Crafting artifacts on an eternal journey of self exploration</p>
-  <ul class="roles" aria-label="Roles">${roleWords(pragmaticPerfectionist(pickedA), pickedB.word).map(word => `<li>${word}</li>`).join('')}</ul>
+  <ul class="roles" aria-label="Roles">${roleWords(pragmaticPerfectionist(pickedFace), CRITICAL_THINKER).map(word => `<li>${word}</li>`).join('')}</ul>
 </div></div>`;
 
 const renderTogether = () => {
@@ -615,8 +588,8 @@ const renderTogether = () => {
     <div><div class="frame-label">桌面 · 1280 · 纸</div><div class="scaler">${about('desk', 'paper')}</div></div>
     <div><div class="frame-label">桌面 · 1280 · 墨</div><div class="scaler">${about('desk', 'ink')}</div></div>
     <div class="phones">
-      <div><div class="frame-label">手机 · 390 · 纸</div><div class="scaler phone-scaler">${about('phone', 'paper')}</div></div>
-      <div><div class="frame-label">手机 · 390 · 墨</div><div class="scaler phone-scaler">${about('phone', 'ink')}</div></div>
+      <div><div class="frame-label">手机 · 390 · 纸</div><div class="scaler">${about('phone', 'paper')}</div></div>
+      <div><div class="frame-label">手机 · 390 · 墨</div><div class="scaler">${about('phone', 'ink')}</div></div>
     </div>`;
   fitFrames();
   requestAnimationFrame(measureRow);
@@ -624,11 +597,9 @@ const renderTogether = () => {
 
 /** Scales each drawn page down to the width it has, keeping its layout */
 const fitFrames = () => {
+  const available = document.getElementById('frames').clientWidth;
   document.querySelectorAll('.scaler').forEach(scaler => {
     const page = scaler.firstElementChild;
-    const available = scaler.parentElement.parentElement.classList.contains('phones')
-      ? Math.min(page.offsetWidth, document.getElementById('frames').clientWidth)
-      : document.getElementById('frames').clientWidth;
     const scale = Math.min(1, (available - 2) / page.offsetWidth);
     page.style.transform = scale < 1 ? `scale(${scale})` : '';
     scaler.style.width = `${page.offsetWidth * scale + 2}px`;
@@ -644,30 +615,25 @@ const measureRow = () => {
   const scale = row.getBoundingClientRect().width / row.offsetWidth || 1;
   const real = Math.round(width / scale);
   const oneLine = items.every(item => Math.abs(item.offsetTop - items[0].offsetTop) < 12);
+  const fits = oneLine && real <= 773;
   const fit = document.getElementById('fit');
-  fit.textContent = oneLine && real <= 773
-    ? `桌面一行宽 ${real} / 773px（现在 731px）· 放得下`
-    : `桌面一行宽 ${real} / 773px · 放不下，会换行`;
-  fit.classList.toggle('over', !(oneLine && real <= 773));
+  fit.textContent = `桌面一行宽 ${real} / 773px（现在 731px）· ${fits ? '放得下' : '放不下，会换行'}`;
+  fit.classList.toggle('over', !fits);
 };
 
-const picker = (id, options, onPick) => {
-  const holder = document.getElementById(id);
-  options.forEach(option => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = option.title.split(' · ').slice(0, 2).join(' · ');
-    button.setAttribute('aria-pressed', String(option.best === true));
-    button.addEventListener('click', () => {
-      holder.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-      onPick(option);
-      renderTogether();
-    });
-    holder.append(button);
+const holder = document.getElementById('pick-a');
+FACES.forEach(face => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = face.title;
+  button.setAttribute('aria-pressed', String(face === pickedFace));
+  button.addEventListener('click', () => {
+    holder.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    pickedFace = face;
+    renderTogether();
   });
-};
-picker('pick-a', A, option => { pickedA = option; });
-picker('pick-b', B, option => { pickedB = option; });
+  holder.append(button);
+});
 window.addEventListener('resize', fitFrames);
 document.fonts.ready.then(() => { fitFrames(); measureRow(); });
 renderTogether();
