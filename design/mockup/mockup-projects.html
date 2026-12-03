@@ -32,17 +32,20 @@
   }
 })();
 </script>
-<!-- Projects section · round 2 · 2026-12-03 · not decided. Issue #11, PR #54 (reviews/pr-054.md).
+<!-- Projects section · round 3 · 2026-12-03 · not decided: the owner has answered round 1's questions, and the
+     Lets Cook sketch is new. Issue #11, PR #54 (reviews/pr-054.md).
      The Projects section of the home page: its title, its tagline, View all, and four projects, each in a
      display box (design/specs/common/display-box.md, as built): Mars Portfolio, Diary to Paint, Idea Library,
-     Color GAN v2. View all leads to a page of every project, for when there are more than four.
-     Round 2 (the owner): a third width, 1440. In a window 1440 px wide or wider, the boxes sit two to a row, in Projects
-     and in the product section's cards alike; narrower, phones included, one to a row. A phone has no rail (#58).
+     Lets Cook. View all sits at the right end of the title's line and shows only once there are more than four
+     projects; it leads to a page of every project.
+     In a window 1440 px wide or wider, the boxes sit two to a row, in Projects and in the product section's cards alike;
+     narrower, phones included, one to a row (round 2). A phone has no rail (#58). Tests reach 1440 only for the items
+     that differ there (#61).
      The product section is drawn as built (the demo video's poster, its caption, the four carousel cards); only its
-     cards' layout is part of this design. Switches at the top of 设计: where View all sits, and how many projects there are.
-     The projects' pictures are placeholder sketches; titles and descriptions are placeholders. -->
+     cards' layout is part of this design. The switch at the top of 设计 shows four projects or more than four.
+     The projects' pictures are concept sketches for now; titles, descriptions and the tagline are placeholders. -->
 <!-- Review shell: four tabs, not part of the site. 设计 shows the page in a frame at 1440, 1280 or 390 px wide, scaled down
-     to fit a smaller screen, in paper or ink, with the options switched at the top; 决策 holds each decision, the options
+     to fit a smaller screen, in paper or ink, with the number of projects switched at the top; 决策 holds each decision, the options
      weighed and why, with sources; 注释 lists what the design adds and every motion; 大纲 is the spec outline.
      The page itself is the <template> below. -->
 <style>
@@ -66,7 +69,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.6 v
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
 }
 .review-bar { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-/* The options still open, at the top of 设计 only */
+/* The number of projects, at the top of 设计 only */
 .option-bar { top: calc(10px + env(safe-area-inset-top, 0px)); padding: 4px 6px 4px 12px; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
 .option-bar .group { display: flex; align-items: center; gap: 2px; }
 .option-bar .group + .group { padding-left: 10px; border-left: 1px solid var(--hair); }
@@ -121,11 +124,6 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </head>
 <body>
 <div class="option-bar" id="option-bar" aria-label="Options">
-  <div class="group" aria-label="View all">
-    <span class="name">View all</span>
-    <button type="button" data-view-all-pick="head" aria-pressed="true">标题行</button>
-    <button type="button" data-view-all-pick="foot" aria-pressed="false">box 下面</button>
-  </div>
   <div class="group" aria-label="Projects">
     <span class="name">项目</span>
     <button type="button" data-count-pick="four" aria-pressed="false">4 个</button>
@@ -157,16 +155,37 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
   <div class="doc-inner">
-    <p>每一轮最新的在上面。设计 tab 顶上的开关切换还没定的方案：「View all」切位置，默认是推荐的标题行；「项目」切 project 的数量，4 个是现在的样子，超过 4 个是以后多了的样子（默认显示这个，好看到 View all）。底部标签栏的「1440 / 1280 / 手机 390」切宽度，屏幕比选的宽度窄时整页按比例缩小；「纸 / 墨」切主题。</p>
+    <p>每一轮最新的在上面。设计 tab 顶上的「项目」切 project 的数量：4 个是现在的样子，没有 View all；超过 4 个是以后多了的样子（默认显示这个，好看到 View all）。底部标签栏的「1440 / 1280 / 手机 390」切宽度，屏幕比选的宽度窄时整页按比例缩小；「纸 / 墨」切主题。</p>
 
-    <h2>第 2 轮 · Mars 的回答 · 2026-12-03</h2>
+    <h2>第 3 轮 · Mars 的回答 · 2026-12-03</h2>
+    <p>Mars 答了第 1 轮的问题，第四个 project 换成 Lets Cook，并让我为 1440 开一个 harness issue。下面是答案和照做的地方。</p>
+
+    <div class="round"><h3><span>R3-1</span>第四个 project：Lets Cook</h3><dl>
+      <dt>改了</dt><dd>Color GAN v2 换成 <b>Lets Cook</b>，还是第四个：一个微信小程序，情侣两人一起放想吃的菜、想看的电影、想做的事，是两个人的私密 todo list。标题和描述还是占位。</dd>
+      <dt>草图</dt><dd>中间一部手机，就是这个小程序：顶上写 FOR TWO，旁边一把锁（私密）；下面三行，一碗菜（想吃）、一块放电影的屏幕（想看）、一面小旗（想做），每行右边一个圆圈，那碗菜已经勾掉了；最下面一个 + 加新的。左右各一个人，一个靛蓝一个赭色（图里不用红），头上的气泡是各自想加的：左边一碗菜，右边一部电影，箭头都指向同一张清单。</dd>
+      <dt class="ask">问</dt><dd class="ask">名字照 Mars 写的拼成 Lets Cook，seal strip 上显示成大写 LETS COOK；要写成 Let's Cook 告诉我。草图是我按描述画的，不像告诉我。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R3-2</span>第 1 轮的问题</h3><dl>
+      <dt>Q1</dt><dd>View all 放<b>标题行</b>的最右边。设计 tab 顶上 View all 的开关拿掉了，box 下面那一行也删了。</dd>
+      <dt>Q3</dt><dd>Seal strip 只写名字：Mars Portfolio、Diary to Paint、Idea Library、Lets Cook。</dd>
+      <dt>Q4</dt><dd>先放<b>概念图</b>（SVG，跟着主题变），同 product 和 Work。</dd>
+      <dt>Q5</dt><dd>View all <b>超过四个 project 才出现</b>。「项目」的开关留着，用来看两种样子。</dd>
+      <dt>其他</dt><dd>先不管：超过四个时放哪四个、View more 以后去哪、所有 project 那一页，都以后再说。</dd>
+    </dl></div>
+
+    <div class="round"><h3><span>R3-3</span>1440 怎么测</h3><dl>
+      <dt>定了</dt><dd>已有的测试都不动，还是两个屏幕；只有在 1440 下不一样的 item 才在 1440 测：product 的 card 怎么排、多高，Projects 的 box 怎么排。Harness issue 是 <a href="https://github.com/Marsuu1994/mars-portfolio/issues/61">#61</a>，单独一个 PR，在这个设计的实现之前合。</dd>
+    </dl></div>
+
+    <h2 style="margin-top:28px">第 2 轮 · Mars 的回答 · 2026-12-03</h2>
     <p>Mars 说两个一排看起来很好；新加一个 1440 的宽度，1440 及以上两个一排，以下（包括手机）一个一排，product section 的 card 也一样；手机现在没有 rail 了。下面是照做时我替 Mars 定的细节。</p>
 
     <div class="round"><h3><span>R2-1</span>三个宽度：1440 及以上两个一排</h3><dl>
       <dt>定了</dt><dd>窗口 <b>1440px 及以上</b>：Projects 的四个 box、product section 的四张 card 都两个一排，先左后右、先上后下。<b>窄于 1440</b>（1280 的桌面、手机）：一个一排。第 1 轮的 Q2 关掉。</dd>
       <dt>细节</dt><dd>1440 宽时 sheet 是窗口的三分之二，960px，内容 848px，两个之间 14px（和 card 现在上下的间距一样），每个 box 约 417px 宽；4:3 的图约 313px 高。同一排的两个一样高。1280 宽时一个一排，每个 box 约 741px 宽，图约 556px 高。</dd>
       <dt>代价</dt><dd>1280 时 Projects 一个一排，四个 box 加起来约 2500px 高，比第 1 轮的两个一排长一倍。</dd>
-      <dt>影响</dt><dd>网站从两个宽度变成三个（design-language › Widths 要改），每一页都要多测一个 1440 的屏幕。测试那部分是 harness 的改动，按 AGENTS.md 单独一个 PR，在实现之前合。见大纲 tab 五。</dd>
+      <dt>影响</dt><dd>网站从两个宽度变成三个（design-language › Widths 要改），每一页都要多测一个 1440 的屏幕。测试那部分是 harness 的改动，按 AGENTS.md 单独一个 PR，在实现之前合。第 3 轮改成只在 1440 不一样的地方测（R3-3）。</dd>
     </dl></div>
 
     <div class="round"><h3><span>R2-2</span>Product section 的 card 两个一排</h3><dl>
@@ -180,9 +199,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     </dl></div>
 
     <h2 style="margin-top:28px">第 1 轮 · 2026-12-02</h2>
-    <p>Mars 要的：四个 project（mars-portfolio、日记转 paint、idea library、color GAN v2），都用 display box；加一个 View all，以后 project 多了用。下面每一条先写推荐，再写考虑过的。Q2 第 2 轮定了，其余还开着。</p>
+    <p>Mars 要的：四个 project（mars-portfolio、日记转 paint、idea library、color GAN v2），都用 display box；加一个 View all，以后 project 多了用。下面每一条先写推荐，再写考虑过的。Q2 第 2 轮定了，Q1、Q3、Q4、Q5 第 3 轮定了，「其他」先不管。</p>
 
-    <div class="round"><h3><span>Q1</span>View all 放哪 · 推荐：标题行的最右边</h3><dl>
+    <div class="round"><h3><span>Q1</span>View all 放哪 · 第 3 轮定了：标题行的最右边</h3><dl>
       <dt>推荐</dt><dd><b>标题行</b>：<b>View all →</b> 放在标题 <b>Projects</b> 那一行的最右边，和标题对齐在同一条 baseline 上；tagline 还在标题下面。样子和 box 里的 View more 一模一样：12px 红字、后面一个 →，桌面指着加下划线，手机没变化。</dd>
       <dt>理由</dt><dd>View all 是整个 section 的动作，不属于哪个 box，所以跟着 section 的标题走；box 里的 View more 管一个 project，两个链接各在自己那一层（原则 5.1：一个 slot 一个用处）。一眼就能看到（4.1），和标题分在两头（4.3），不多加一行（1.1、1.2）。</dd>
       <dt>考虑过</dt><dd><b>box 下面</b>：四个 box 下面单独一行，靠右放 View all。读完四个再给「还有更多」，顺序也说得通；手机上划到最后正好碰到。代价：多一行；手机上离标题有四个 box 那么远，不往下划看不到。<br><b>当成第五个格子</b>：两个一排时第五格单独占一行，网格就不整齐了；而且它不是 project，长得像 box 却没有 seal、picture、text（违反 5.1），没画。</dd>
@@ -197,20 +216,20 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>来源</dt><dd>Apple HIG › Collections：「尽量用标准的 row 或 grid 布局」（<a href="https://developer.apple.com/design/human-interface-guidelines/collections">developer.apple.com</a>），横着滚动的 section 留给视频、音乐、书这类以媒体为主的 app（HIG › Layout）。Maggie Appleton 首页的四张卡在约 740px 宽时两个一排、约 330px 时一个一排（<a href="https://maggieappleton.com">maggieappleton.com</a>），和这里的宽度正好一样。NN/g《Mobile carousels》：横着滑时后面的几项常被跳过，项目多就改用列表（<a href="https://www.nngroup.com/articles/mobile-carousels/">nngroup.com</a>）。Brittany Chiang 一个一排，但每一排是小缩略图在文字旁边；这里的图是 4:3 占满宽度，一个一排每个约 555px 高。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q3</span>Seal strip 写什么 · 推荐：只写名字</h3><dl>
+    <div class="round"><h3><span>Q3</span>Seal strip 写什么 · 第 3 轮定了：只写名字</h3><dl>
       <dt>推荐</dt><dd>Seal strip 写 project 的名字：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>（大写是 seal strip 的样式）。右端什么都不放，和 Work 一样。</dd>
       <dt>理由</dt><dd>和 product 的 card 一样，seal 是这个 box 的名字（display-box.md BOX-3）。Text 的标题留给一句话说这个 project 做了什么（占位，由 Mars 写），这样名字和标题不重复（1.1）。</dd>
       <dt>考虑过</dt><dd><b>「类别 - 名字」</b>，像 Work 的 App - Jarvis：比如 Web - Mars Portfolio、ML - Color GAN v2。多一个信息，但四个 project 的类别要 Mars 定。<br><b>右端写年份</b>（如 2026）：以后 project 多了，年份能帮读者排先后；现在四个都看不出要它的理由，先不放。</dd>
-      <dt class="ask">问</dt><dd class="ask">名字照这样写吗？mars-portfolio 写成 Mars Portfolio，日记转 paint 用 v1 原稿的 Diary to Paint。</dd>
+      <dt>问</dt><dd>名字照这样写吗？mars-portfolio 写成 Mars Portfolio，日记转 paint 用 v1 原稿的 Diary to Paint。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q4</span>Picture 放什么 · 推荐：先用概念草图，同另外两个 section</h3><dl>
+    <div class="round"><h3><span>Q4</span>Picture 放什么 · 第 3 轮定了：先用概念草图，同另外两个 section</h3><dl>
       <dt>现在</dt><dd>四张都是占位草图，右上角写着 placeholder sketch，画法和 product 的草图一样（theme 的变量、Geist / Geist Mono），两个主题都跟着变。图里没有红：红只给能点的东西和印章（Work 第 1 轮 Q4）。</dd>
       <dt>草图</dt><dd><b>Mars Portfolio</b>：这个网站自己，desk 上一张 sheet、header 里的红点和印章、一个 display box、右边的 rail 和两边的烟花。<b>Diary to Paint</b>：一页日记，箭头指向画架上的一幅画。<b>Idea Library</b>：一个书架，一张卡片从空出来的位置抽出来。<b>Color GAN v2</b>：一张灰度图经过 G 变成彩色图，D 判断真假。</dd>
-      <dt class="ask">问</dt><dd class="ask">四张图最后放什么？A. 像 product 和 Work 一样的概念图（SVG，跟着主题变）；B. 项目真实的产出或截图（比如 Diary to Paint 真画出来的画、Color GAN 上色前后），是图片文件，不跟主题变。我对 Idea Library 和 Color GAN v2 具体做什么不清楚，草图是猜的，画错了告诉我。</dd>
+      <dt>问</dt><dd>四张图最后放什么？A. 像 product 和 Work 一样的概念图（SVG，跟着主题变）；B. 项目真实的产出或截图（比如 Diary to Paint 真画出来的画、Color GAN 上色前后），是图片文件，不跟主题变。我对 Idea Library 和 Color GAN v2 具体做什么不清楚，草图是猜的，画错了告诉我。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>Q5</span>View all 什么时候出现 · 推荐：超过四个才出现</h3><dl>
+    <div class="round"><h3><span>Q5</span>View all 什么时候出现 · 第 3 轮定了：超过四个才出现</h3><dl>
       <dt>推荐</dt><dd><b>超过四个才出现</b>：section 最多放四个 project；有第五个时，标题行出现 View all，四个 box 不变。只有四个或更少时，标题那一行只有标题（设计 tab 顶上「项目」切 4 个看）。View all 去「所有 project」那一页；那一页还没有时，按下去弹已建的 Coming soon banner（header 下面正中，约 1.3 秒后自己走），和 View more 共用同一条。</dd>
       <dt>理由</dt><dd>四个全在这里时，View all 点进去还是这四个，说的比屏幕上有的多（原则 3.6），拿掉也什么都不少（1.1）。Mars 说的是「in case 以后会再多」，正好是这个时机。</dd>
       <dt>代价</dt><dd>现在只有四个，所以上线时还看不到 View all；它要等第五个 project。实现时用五个 project 的测试数据把它测住。</dd>
@@ -219,7 +238,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>文案</dt><dd>按 Mars 说的写 <b>View all</b>。apple.com 习惯把东西说出来（「See all games」「Compare all models」），作品集常见「View all」「All projects」「View Full Project Archive」。要写成 View all projects 告诉我。</dd>
     </dl></div>
 
-    <div class="round"><h3><span>其他</span>留给 Mars 的问题</h3><dl>
+    <div class="round"><h3><span>其他</span>留给 Mars 的问题 · 第 3 轮：先不管</h3><dl>
       <dt class="ask">问</dt><dd class="ask">以后超过四个时，section 放哪四个：Mars 挑的四个，还是最新的四个？</dd>
       <dt class="ask">问</dt><dd class="ask">View more 以后去哪：这个网站上 project 自己的页面，还是外面的链接（GitHub、在线 demo）？display-box.md BOX-8 现在只允许「自己的页面」或 Coming soon banner，要外链得改那一条。</dd>
       <dt class="ask">问</dt><dd class="ask">View all 去的那一页（所有 project）要单独设计，要不要开一个 design issue？</dd>
@@ -230,13 +249,14 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
   <div class="doc-inner">
-    <h2>Projects section · 第 2 轮 · 2026-12-03</h2>
+    <h2>Projects section · 第 3 轮 · 2026-12-03</h2>
 
     <h3>这一版是什么</h3>
     <ul>
       <li>首页第三个 section「Projects」：标题、tagline、View all、四个 project box。从 v1 原稿的 Projects 出发（四格 image、标题、描述），按 Mars 的要求换成 display box、加 View all。</li>
       <li>第 2 轮加了 product section：它的四张 card 和 Projects 的 box 一起按宽度排。Product 其余部分照已建的画，只是参照。</li>
-      <li>Tagline、每个 box 的标题和描述是占位（红色虚线下划线），由 Mars 写。四张图是占位草图（决策 Q4）。</li>
+      <li>第 3 轮：第四个 project 换成 Lets Cook；View all 定在标题行，超过四个 project 才有；图先放概念草图。</li>
+      <li>Tagline、每个 box 的标题和描述是占位（红色虚线下划线），由 Mars 写。四张图是占位的概念草图（决策 Q4）。</li>
       <li>颜色全部来自 themes.md 的变量，两个主题都画了；没有新变量。</li>
       <li>Header 和 rail 只是参照，按已建的样子简化过。上下的「↑ About」「↓ Work」也是参照。</li>
     </ul>
@@ -250,8 +270,8 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
     <h3>Projects 里有什么</h3>
     <ul>
-      <li>从上到下：标题 <b>Projects</b>、tagline、四个 box。超过四个 project 时，标题同一行的最右边多一个 <b>View all →</b>（Q1、Q5 推荐）；只有四个时没有。</li>
-      <li>四个 box 的顺序：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>；两个一排时先左后右、先上后下。</li>
+      <li>从上到下：标题 <b>Projects</b>、tagline、四个 box。超过四个 project 时，标题同一行的最右边多一个 <b>View all →</b>（Q1、Q5）；只有四个时没有。</li>
+      <li>四个 box 的顺序：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Lets Cook</b>；两个一排时先左后右、先上后下。</li>
       <li>每个 box 是已建的 display box，不加任何东西：
         <ul>
           <li>Seal strip：红点、project 的名字。右端什么都不放。</li>
@@ -285,7 +305,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <div class="pane doc" id="pane-outline" role="tabpanel" aria-labelledby="tab-outline" hidden>
   <div class="doc-inner">
-    <h2>Spec 大纲 · 第 2 轮 · 按推荐的方案写</h2>
+    <h2>Spec 大纲 · 第 3 轮</h2>
     <p>定档后 <code>write-spec</code> 新写 <code>design/specs/projects-section.md</code>，改 <code>product-section.md</code>、<code>home.md</code>、<code>common/display-box.md</code>，以及 design-language 的 Widths。每条一行，括号里是打算用的 ID；颜色、字号、尺寸以 mockup 为准，不进 spec。下面的「宽桌面」指窗口 1440px 及以上，「桌面」指窄于 1440 的桌面。</p>
 
     <h3>一 · projects-section.md（新）</h3>
@@ -296,20 +316,20 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
           <li>从上到下：标题、tagline（占位）、四个 project；超过四个时标题那一行有 View all。</li>
           <li>Project：Mars 自己做的一样东西。每个 project 是一个 display box（链到 common/display-box.md）：seal strip 写名字，picture 是它的图，text 是标题和描述（占位）。</li>
           <li>View all：去「所有 project」那一页的链接。</li>
-          <li>Projects page：所有 project 的那一页，还没设计（<span class="ask">issue 待开</span>）。</li>
+          <li>Projects page：所有 project 的那一页，还没设计，以后再说。</li>
         </ul>
       </li>
       <li><b>Section</b>
         <ul>
           <li>（SEC-1）从上到下：标题、tagline、四个 box。</li>
-          <li>（SEC-2）四个 box 的顺序和 seal strip 上的名字（BOX-3）：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Color GAN v2</b>。右端什么都不放。</li>
+          <li>（SEC-2）四个 box 的顺序和 seal strip 上的名字（BOX-3）：<b>Mars Portfolio</b>、<b>Diary to Paint</b>、<b>Idea Library</b>、<b>Lets Cook</b>。右端什么都不放。</li>
           <li>（SEC-3）怎么排：
             <ul>
               <li>宽桌面：两个一排、两排，四个一样宽，先左后右、先上后下；同一排的两个一样高；</li>
               <li>桌面和手机：一个一排，从上到下同一个顺序。</li>
             </ul>
           </li>
-          <li>（SEC-4）每个 box 的 picture 是这个 project 的图，和 box 一样宽，比例和 product 的 drawing area 一样。<span class="ask">图是什么等 Q4。</span></li>
+          <li>（SEC-4）每个 box 的 picture 是这个 project 的图，和 box 一样宽，比例和 product 的 drawing area 一样。先放概念草图，跟着主题变（Q4）。</li>
         </ul>
       </li>
       <li><b>View all</b>
@@ -327,7 +347,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <li><b>View more</b>：（SEC-5）四个 project 都还没有自己的页面，按 View more 都弹 Coming soon banner（BOX-8）。</li>
       <li><b>Motion</b>：（MO-1）Projects 里没有东西自己动；banner 的动效是 BOX-11。</li>
       <li><b>Actions</b>：（A1）打开一个 project：display-box.md A1，还没建，先弹 banner（SEC-5）；（A2）按 View all → ALL-2；（A3）桌面指着 View all → 下划线（ALL-1）。</li>
-      <li><b>Rules</b>：（R1）图不能点；入口只有 View more 和 View all。（R2）Section 最多放四个 project。<span class="ask">超过四个时放哪四个：等 Mars 答。</span></li>
+      <li><b>Rules</b>：（R1）图不能点；入口只有 View more 和 View all。（R2）Section 最多放四个 project。超过四个时放哪四个，以后再定。</li>
       <li><b>Journeys</b>（按现在的四个 project 写，所以没有 View all）
         <ul>
           <li>（J1 Looking at the projects - desktop）滚到 Projects：四个 box，标题那一行没有 View all（ALL-3）；按 Idea Library 的 View more（A1）：banner 出现。宽桌面上两个一排，桌面上一个一排（SEC-3）。</li>
@@ -352,7 +372,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
           <li>桌面和手机：是它自己最长的那个 case 要的高度。</li>
         </ul>
       </li>
-      <li>其余不动；J1、J2 的步骤不变，宽桌面上照样走。</li>
+      <li>其余不动；J1、J2 的步骤不变。</li>
     </ul>
 
     <h3>三 · home.md（改）</h3>
@@ -366,11 +386,11 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <li>Context 里 Coming soon banner 现在写的是「按 View more、而它还没有页面时」。View all 也要用这条 banner：改成「一个链接去的页面还没有时」，或者把 banner 搬到 home.md。<span class="ask">倾向前者，改动最小；写 spec 时定。</span></li>
     </ul>
 
-    <h3>五 · 三个宽度（design-language 和 harness）</h3>
+    <h3>五 · 1440（design-language 和 harness）</h3>
     <ul class="outline">
-      <li><code>design/design-language/README.md</code> › Widths：从两个变三个，宽桌面 1440、桌面 1280、手机 390；spec 里「desktop」的 item 在两种桌面上不一样时，各写一个 bullet。</li>
-      <li><code>design/specs/README.md</code> › Journeys 说「一条 journey 在两个宽度上跑同样的步骤」：改成三个宽度，desktop 的 journey 在宽桌面和桌面上都跑。</li>
-      <li class="ask">测试多一个 1440 的屏幕（Playwright 的 project、Vitest browser 的 screen），是 harness 的改动：按 AGENTS.md › Version Control 单独一个 PR，在这个设计的实现 PR 之前合。要我开 issue 吗？</li>
+      <li><code>design/design-language/README.md</code> › Widths：页面还是按桌面 1280、手机 390 建和测；1440 是一些 section 变成两个一排的宽度，只有在 1440 不一样的 item 才在 1440 测。Spec 里这种 item 给宽桌面单独一个 bullet。</li>
+      <li><code>design/specs/README.md</code> › Journeys 不用改：journey 还是在两个宽度上跑，1440 下不一样的地方由 item 的测试测住。</li>
+      <li>测试怎么到 1440：harness issue <a href="https://github.com/Marsuu1994/mars-portfolio/issues/61">#61</a>。已有的测试不动；单独一个 PR，在这个设计的实现 PR 之前合（AGENTS.md › Version Control）。</li>
     </ul>
   </div>
 </div>
@@ -460,11 +480,8 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
 .projects > header { margin-bottom: 28px; }
 /* The title's line: the title on the left, View all at its right end, on one baseline */
 .title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-/* View all, in one of two places: on the title's line, or in a row of its own below the boxes */
-.foot { display: flex; justify-content: flex-end; margin-top: 16px; }
-[data-view-all="head"] .foot, [data-view-all="foot"] .title-line .more { display: none; }
 /* With four projects or fewer, every one is already here: no View all */
-[data-count="four"] .view-all, [data-count="four"] .foot { display: none; }
+[data-count="four"] .view-all { display: none; }
 
 /* The display box, as built (src/components/ui/display-box/DisplayBox.tsx) */
 .box { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-width: 0; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--ink); }
@@ -618,16 +635,15 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
           <p class="desc"><span class="ph-copy">Description placeholder</span></p>
         </div>
       </article>
-      <article class="box" aria-label="Color GAN v2">
-        <div class="seal-strip"><span class="dot"></span><span>Color GAN v2</span></div>
-        <figure class="pic" data-sketch="gan"></figure>
+      <article class="box" aria-label="Lets Cook">
+        <div class="seal-strip"><span class="dot"></span><span>Lets Cook</span></div>
+        <figure class="pic" data-sketch="cook"></figure>
         <div class="text">
           <div class="case-line"><h3 class="name"><span class="ph-copy">Title placeholder</span></h3><button type="button" class="more">View more <span aria-hidden="true">→</span></button></div>
           <p class="desc"><span class="ph-copy">Description placeholder</span></p>
         </div>
       </article>
     </div>
-    <div class="foot"><button type="button" class="more view-all">View all <span aria-hidden="true">→</span></button></div>
   </section>
 
   <div class="ref below" aria-hidden="true">↓ Work（参照，不在这次设计里）</div>
@@ -719,25 +735,26 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
     return s;
   }
 
-  /* ---- Color GAN v2: a grey picture coloured by G, checked by D ---- */
-  function gan() {
-    var shade = [
-      [.10, .14, .30, .42], [.12, .26, .48, .38], [.36, .52, .30, .20], [.58, .44, .24, .16]
-    ];
-    var tint = ['indigo', 'indigo', 'umber', 'umber'];
-    var s = text(44, 88, 'GRAY', 'label') + text(260, 88, 'COLOR', 'label');
-    for (var row = 0; row < 4; row++) {
-      for (var col = 0; col < 4; col++) {
-        s += rect(44 + col * 24, 96 + row * 24, 24, 24, 'solid', 0, ' fill-opacity="' + shade[row][col] + '"');
-        s += rect(260 + col * 24, 96 + row * 24, 24, 24, tint[(row + col) % 4 === 3 ? 2 : (row < 2 ? 0 : 2)], 0, ' fill-opacity="' + (0.2 + shade[row][col]).toFixed(2) + '"');
-      }
-    }
-    s += rect(44, 96, 96, 96, 'qline', 0) + rect(260, 96, 96, 96, 'qline', 0);
-    s += arrow(148, 144, 172, 'line') + arrow(228, 144, 252, 'line');
-    s += rect(176, 120, 48, 48, 'bx', 4) + text(200, 149, 'G', 'word', 'middle') + text(200, 112, 'V2', 'label', 'middle');
-    s += rect(176, 214, 48, 34, 'qbx', 4) + text(200, 236, 'D', 'word', 'middle')
-      + path('M308 200V231H232', 'qline dash') + path('M238 227L232 231L238 235', 'qline')
-      + text(200, 266, 'REAL?', 'label', 'middle');
+  /* ---- Lets Cook: a private list two people share, of dishes, films and things to do ---- */
+  function cook() {
+    /* Two people, each with what they want to add in a bubble over their head */
+    function person(x, cls) { return circle(x, 130, 13, cls) + path('M' + (x - 24) + ' 176a24 22 0 0 1 48 0Z', cls); }
+    function bowl(x, y) { return path('M' + x + ' ' + y + 'H' + (x + 20) + 'A10 9 0 0 1 ' + x + ' ' + y + 'Z', 'line'); }
+    function screen(x, y) { return rect(x, y, 20, 14, 'bx', 2) + path('M' + (x + 7.5) + ' ' + (y + 3.5) + 'L' + (x + 14) + ' ' + (y + 7) + 'L' + (x + 7.5) + ' ' + (y + 10.5) + 'Z', 'solid'); }
+    var s = person(84, 'indigo') + person(316, 'umber');
+    s += rect(62, 72, 44, 30, 'qbx', 8) + bowl(74, 84) + path('M80 80q1.5 -2.5 0 -5M88 80q1.5 -2.5 0 -5', 'qline') + circle(92, 108, 2, 'qbx');
+    s += rect(294, 72, 44, 30, 'qbx', 8) + screen(306, 80) + circle(308, 108, 2, 'qbx');
+    s += arrow(114, 160, 140, 'line') + path('M286 160H260', 'line') + path('M266 156L260 160L266 164', 'line');
+    /* The mini program: a list for two, locked, its rows a dish, a film and a thing to do */
+    s += rect(146, 40, 108, 222, 'bx', 14) + rect(186, 48, 28, 4, 'wash', 2)
+      + text(160, 76, 'FOR TWO', 'label') + rect(228, 67, 12, 9, 'solid', 1.5) + path('M230.5 67V64a3.5 3.5 0 0 1 7 0V67', 'line')
+      + path('M158 86H242', 'qline');
+    s += bowl(158, 106) + path('M164 101q1.5 -2.5 0 -5M171 101q1.5 -2.5 0 -5', 'qline')
+      + screen(158, 137)
+      + path('M161 190V170', 'line') + path('M161 171L176 175.5L161 180', 'line');
+    [110, 144, 180].forEach(function (y) { s += scribble(186, y, 4) + circle(238, y, 5, 'qbx'); });
+    s += path('M235.5 110L237.3 112L240.7 107.5', 'line');
+    s += rect(158, 220, 84, 24, 'wash', 12) + path('M200 226V238M194 232H206', 'line');
     return s;
   }
 
@@ -745,7 +762,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
     portfolio: {draw: portfolio, label: 'This site: a sheet on a desk, with its header, a display box and the rail'},
     diary: {draw: diary, label: 'A diary page turned into a painting on an easel'},
     library: {draw: library, label: 'A shelf of ideas, one card pulled out'},
-    gan: {draw: gan, label: 'A grey picture coloured by a generator, checked by a discriminator'}
+    cook: {draw: cook, label: 'A private list two people share: dishes to eat, films to watch, things to do'}
   };
   document.querySelectorAll('[data-sketch]').forEach(function (figure) {
     var sketch = SKETCHES[figure.dataset.sketch];
@@ -909,7 +926,7 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
 
   /* The frame keeps the chosen width, and is scaled down to fit a narrower screen */
   var WIDTH = {wide: 1440, desktop: 1280, phone: 390};
-  var state = {theme: null, width: pane.clientWidth >= 1000 ? 'wide' : 'phone', viewAll: 'head', count: 'more'};
+  var state = {theme: null, width: pane.clientWidth >= 1000 ? 'wide' : 'phone', count: 'more'};
   function fit() {
     var width = WIDTH[state.width], paneWidth = pane.clientWidth, paneHeight = pane.clientHeight;
     if (!paneWidth) return;
@@ -942,7 +959,6 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
     if (!doc || !doc.documentElement) return;
     var root = doc.documentElement;
     if (state.theme) root.setAttribute('data-theme', state.theme); else root.removeAttribute('data-theme');
-    root.setAttribute('data-view-all', state.viewAll);
     root.setAttribute('data-count', state.count);
   }
   frame.addEventListener('load', apply);
@@ -961,7 +977,6 @@ main { width: max(560px, calc(100vw * 2 / 3)); margin: 0 auto; background: var(-
   }
   pick('[data-theme-pick]', 'theme', 'themePick');
   pick('[data-width-pick]', 'width', 'widthPick');
-  pick('[data-view-all-pick]', 'viewAll', 'viewAllPick');
   pick('[data-count-pick]', 'count', 'countPick');
   fit();
 })();
