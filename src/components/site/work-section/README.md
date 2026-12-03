@@ -17,21 +17,20 @@ WorkSection                        the section: title, tagline, the three cases
 ├── SectionShell                   ../sections: the address, margins and hairline every section shares
 │   ├── SectionHeading             ../sections: the title, Work, with the tagline below it
 │   │   └── SectionTitle           ../sections: the title
-│   └── the cases                  a column of WorkSection's own: boxes on the left on desktop, centred on a phone
+│   └── the cases                  a column of WorkSection's own, every box centred
 │       ├── DisplayBox × 3         ../../ui/display-box: the box, a level wider than the one above
 │       │   ├── CaseFigure         the picture: the case's complexity figure
 │       │   │   └── one figure     figures/: JarvisFigure, EmailFigure or CommerceCenterFigure
 │       │   │       └── FigureFrame    figures/: the wide drawing on desktop, the narrow one on a phone
 │       │   └── BoxText            ../../ui/display-box: the title, View more and the description
-│       ├── LevelArrow × 2         desktop: the red dashed arrow down to the next box
-│       └── ZoomLines × 2          phone: the two red dashed lines from a box's bottom corners to the next box's top corners
+│       └── ZoomLines × 2 × 2      the two red dashed lines from a box's bottom corners to the next box's top corners, one drawing for desktop and one for a phone
 ```
 
 Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/v1/page.tsx` puts around the sections.
 
 ## The other files
 
-- `constants.ts`: each box's width on desktop and on a phone, which the level arrow and the zoom lines below it follow, and the zoom lines' size.
+- `constants.ts`: each box's width on desktop and on a phone, which the zoom lines below it follow, and the zoom lines' size.
 - `figures/figurePen.tsx`: the pen the figures are drawn with, the theme's variables and Geist, and the small drawing helpers they share: words, boxes, paths and arrow heads.
 
 ## Tests

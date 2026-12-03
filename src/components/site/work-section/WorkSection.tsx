@@ -6,8 +6,7 @@ import type {WorkCase, WorkCaseId} from '@/content/workSection';
 import {SectionShell} from '../sections/SectionShell';
 import {SectionHeading} from '../sections/SectionHeading';
 import {CaseFigure} from './CaseFigure';
-import {boxWidthStyle, phoneBoxWidthPercent} from './constants';
-import {LevelArrow} from './LevelArrow';
+import {Screen, boxWidthPercent, boxWidthStyle} from './constants';
 import {ZoomLines} from './ZoomLines';
 
 interface WorkSectionProps {
@@ -18,28 +17,28 @@ interface WorkSectionProps {
 
 /**
  * The Work section: its title, its tagline, and its three cases, each in a
- * display box a level bigger than the one above it, with a level arrow
- * between each two on desktop and the zoom lines on a phone. No case has a page of its own yet (#14), so each View
- * more shows the Coming soon banner. The folder's README maps its components.
+ * display box a level bigger than the one above it, all centred, with
+ * the zoom lines between each two. No case has a page of its own yet (#14),
+ * so each View more shows the Coming soon banner. The folder's README maps its components.
  */
 export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
-  /** What sits between two boxes: the level arrow on desktop, the zoom lines on a phone */
-  const renderLevelMarks = (upperId: WorkCaseId, lowerId: WorkCaseId) => (
-    <>
-      <LevelArrow upperBoxWidthStyle={boxWidthStyle(upperId)} />
+  /** What sits between two boxes: the zoom lines, drawn for each screen's widths */
+  const renderZoomLines = (upperId: WorkCaseId, lowerId: WorkCaseId) =>
+    Object.values(Screen).map(screen => (
       <ZoomLines
-        upperWidthPercent={phoneBoxWidthPercent(upperId)}
-        lowerWidthPercent={phoneBoxWidthPercent(lowerId)}
+        key={screen}
+        screen={screen}
+        upperWidthPercent={boxWidthPercent(upperId, screen)}
+        lowerWidthPercent={boxWidthPercent(lowerId, screen)}
       />
-    </>
-  );
+    ));
 
   const renderCase = (
     {id, name, title, description, figureLabel}: WorkCase,
     index: number,
   ) => (
     <Fragment key={id}>
-      {index > 0 && renderLevelMarks(cases[index - 1].id, id)}
+      {index > 0 && renderZoomLines(cases[index - 1].id, id)}
       <DisplayBox
         name={name}
         label={name}
@@ -60,10 +59,7 @@ export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
       contentClassName="flex flex-col gap-7"
     >
       <SectionHeading section={section} tagline={tagline} />
-      {/* Every box on the left on desktop, centred on a phone */}
-      <div className="flex flex-col items-start max-phone:items-center">
-        {cases.map(renderCase)}
-      </div>
+      <div className="flex flex-col items-center">{cases.map(renderCase)}</div>
     </SectionShell>
   );
 };
