@@ -47,7 +47,7 @@ describe('contact section', () => {
     await renderHomePage();
   });
 
-  it('CT-1 CT-2 CT-4 Contact shows its title, its line, then Email, LinkedIn and GitHub, each name above its address; in one row on desktop, one under the other on a phone', () => {
+  it('CT-1 CT-2 CT-2-1 CT-2-2 CT-4 Contact shows its title, its line, then Email, LinkedIn and GitHub, each name above its address; in one row on desktop, one under the other on a phone', () => {
     const title = sectionTitle(CONTACT).element();
     const tagline = page.getByText(TAGLINE, {exact: true}).element();
     expect(tagline.closest('section')).toBe(contact());

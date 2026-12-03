@@ -1,6 +1,6 @@
 # Specs
 
-> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities. The examples below (the board, its server) are the product's; the rules hold the same here.
+> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (Items and IDs) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
 
 One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
@@ -34,6 +34,10 @@ Sections, in order:
 - One ID is one thing a test's title can state in a sentence. A card's parts are one item, not one per field. Two statements are two items, even about the same thing: Done cards locked on the board is one, the server refusing the move another.
 - A fact is stated once, in the item it belongs to. Another item that needs it points to that item's ID instead of saying it again.
 - An item that covers more than one case, such as each width, each theme or each state, gives every case a bullet of its own.
+- **Sub-IDs**: an item with bullets gives each bullet a sub-ID, the item's ID, a dash and a number (`ROLE-1-2`, `J1-3`), so a design that changes one bullet changes only that bullet:
+  - Each sub-ID is an item of its own: it carries its own marker, and a test that proves it names it. The item's own sentence, before its bullets, stays held by the item's ID.
+  - Sub-IDs are numbered the way IDs are: from 1 in order, a new one is one more than the highest its item has (`ROLE-1-5` → `ROLE-1-6`), and they are never renumbered. A changed bullet is marked *(removing)*, with "replaced by" and the new sub-ID, which sits right after it.
+  - One level only: a bullet under a sub-ID has no ID of its own (`ROLE-1-1-1` is never written), and `check:spec` fails on one.
 - Every item is held by at least one test that names its ID in its title (`test/README.md` › Spec IDs).
 - An item's marker says where it stands, and sits before its ID, so it is the first thing a reader sees: `- *(pending)* **BL-8** …`, `| *(pending)* A8 | …`; `check:spec` reads a marker nowhere else. The markers matter most while the spec is merged and its implementation PR isn't yet:
   - no marker: built, and held by a test.

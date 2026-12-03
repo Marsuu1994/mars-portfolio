@@ -29,7 +29,7 @@ const box = (page: Page, name: string) =>
 const boxesOf = (page: Page) =>
   Promise.all(BOX_NAMES.map(name => box(page, name).boundingBox()));
 
-test('J1 J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
+test('J1 J1-1 J1-2 J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
   page,
 }) => {
   await openV1Page(page);

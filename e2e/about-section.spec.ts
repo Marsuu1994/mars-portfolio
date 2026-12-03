@@ -111,7 +111,7 @@ test('J1 J1-1 J1-2 J1-3 J2 J2-1 opening the page: About shows its name, punchlin
   });
 });
 
-test('PUN-2 the punchline takes one line on desktop and two on a phone, at any width', async ({
+test('PUN-2 PUN-2-1 PUN-2-2 the punchline takes one line on desktop and two on a phone, at any width', async ({
   page,
 }) => {
   const {height} = page.viewportSize()!;

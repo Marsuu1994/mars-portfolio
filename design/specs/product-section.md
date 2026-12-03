@@ -33,19 +33,19 @@
 
 - **SEC-4** The section shows, from top to bottom: its title, the tagline, the demo video, its caption and the four section cards.
 - **SEC-5** The cards sit in the order **Design**, **Engineering**, **Product**, **Future**, all four the same width:
-  - wide desktop: two to a row, **Design** and **Engineering** in the first row, **Product** and **Future** in the second;
-  - desktop and phone: one to a row, from top to bottom.
+  - **SEC-5-1** wide desktop: two to a row, **Design** and **Engineering** in the first row, **Product** and **Future** in the second;
+  - **SEC-5-2** desktop and phone: one to a row, from top to bottom.
 
 ## Demo
 
 - **DEMO-1** The demo video is as wide as the section's content. Which version shows:
-  - desktop: the desktop version, wider than it is tall;
-  - phone: the mobile version, taller than it is wide.
+  - **DEMO-1-1** desktop: the desktop version, wider than it is tall;
+  - **DEMO-1-2** phone: the mobile version, taller than it is wide.
 - **DEMO-2** The demo video has no sound and no controls of its own, such as a play bar or a full-screen button. It plays inside the page, on a phone too, never full screen.
 - **DEMO-3** Until the demo video starts, it shows its poster.
 - **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
 - **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
-  - Reduced motion: the same, once the Play button has been pressed (A11).
+  - **DEMO-5-1** Reduced motion: the same, once the Play button has been pressed (A11).
 - **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
 - **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
@@ -55,15 +55,15 @@
 ### Caption
 
 - **CAP-1** The caption reads **\*Product demo with real data, the Claude chat is translated into English and trimmed for speed**, with no line break of its own:
-  - desktop: on one line;
-  - phone: it wraps onto more lines wherever it runs out of room.
+  - **CAP-1-1** desktop: on one line;
+  - **CAP-1-2** phone: it wraps onto more lines wherever it runs out of room.
 
 ## Section card
 
 - **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4).
 - **CARD-5** A card is the same height whichever case it shows:
-  - wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
-  - desktop and phone: the height that the case with the tallest text in that card needs.
+  - **CARD-5-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
+  - **CARD-5-2** desktop and phone: the height that the case with the tallest text in that card needs.
 
 ### Seal strip
 
@@ -75,8 +75,8 @@
 - **DRAW-2** A peek has a chevron in its middle, pointing the way the peek goes: right on the right edge, left on the left edge.
 - **DRAW-3** The arrow at a middle case is a strip at the left edge of the drawing area, the size of a peek, with a chevron in its middle pointing left. It lies over the current case's own drawing, so no line parts it from the rest of the drawing, and nothing is behind the chevron but the drawing.
 - **DRAW-4** Pointing at a peek, or at the arrow at a middle case (DRAW-3):
-  - desktop: the whole strip darkens a little;
-  - phone: nothing changes.
+  - **DRAW-4-1** desktop: the whole strip darkens a little;
+  - **DRAW-4-2** phone: nothing changes.
 
 ### Text
 
@@ -86,14 +86,14 @@
 ## Motion
 
 - **MO-1** When a section card changes case, its drawing area scrolls smoothly to the new drawing. Its text fades out while the new text fades in, over about 0.25 seconds. Once both have ended, the card is as it is at rest, at the same height (CARD-5).
-  - Reduced motion: the drawing and the text change at once.
+  - **MO-1-1** Reduced motion: the drawing and the text change at once.
 - **MO-2** An arrow that can no longer be used fades out over about 0.2 seconds, and can't be pressed once it's gone: the arrow on the left when the card reaches its first case, and the chevron on the right when it reaches its last. It fades in the same way when it can be used again.
-  - Reduced motion: it goes and comes back at once.
+  - **MO-2-1** Reduced motion: it goes and comes back at once.
 - **MO-3** A peek, or the arrow at a middle case, darkens (DRAW-4) over about 0.2 seconds.
-  - Reduced motion: at once.
+  - **MO-3-1** Reduced motion: at once.
 - **MO-6** When the window's width crosses 1440 px, such as a browser window dragged narrower, the cards change between two and one to a row (SEC-5) at once, with no motion.
 - **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
-  - Reduced motion: it shows at once.
+  - **MO-5-1** Reduced motion: it shows at once.
 
 ## Actions
 
@@ -119,18 +119,18 @@
 ## Journeys
 
 - **J1 Looking through the cases - desktop**, with three cases in every card:
-  - open the home page and scroll to Mars Workbench: every card shows its first case, **1 / 3** (ST-1)
-  - click the peek on the Design card twice (A1): it shows its third case, **3 / 3**, and the second case's drawing peeks in on the left (ST-3)
-  - click that peek on the left (A1): the Design card shows its second case, **2 / 3** (ST-2)
-  - put keyboard focus on the Engineering card's drawing area and press the right arrow key (A4): the Engineering card shows **2 / 3**, and the Design card is still at **2 / 3** (R4)
-  - click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
+  - **J1-1** open the home page and scroll to Mars Workbench: every card shows its first case, **1 / 3** (ST-1)
+  - **J1-2** click the peek on the Design card twice (A1): it shows its third case, **3 / 3**, and the second case's drawing peeks in on the left (ST-3)
+  - **J1-3** click that peek on the left (A1): the Design card shows its second case, **2 / 3** (ST-2)
+  - **J1-4** put keyboard focus on the Engineering card's drawing area and press the right arrow key (A4): the Engineering card shows **2 / 3**, and the Design card is still at **2 / 3** (R4)
+  - **J1-5** click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
 - **J2 Looking through the cases - mobile**: J1 on a phone, with the same steps, except:
-  - press the right arrow key: on a phone, swipe the Engineering card's drawing area to the left instead (A3)
+  - **J2-1** press the right arrow key: on a phone, swipe the Engineering card's drawing area to the left instead (A3)
 - **J3 Watching the demo - desktop**:
-  - open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
-  - scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
-  - scroll back up to it (A9): it goes on from where it paused
-  - let it play to the end: it stays on its last picture, and the Replay button shows (DEMO-6)
-  - click Replay (A10): the video plays again from the start
+  - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
+  - **J3-2** scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
+  - **J3-3** scroll back up to it (A9): it goes on from where it paused
+  - **J3-4** let it play to the end: it stays on its last picture, and the Replay button shows (DEMO-6)
+  - **J3-5** click Replay (A10): the video plays again from the start
 - **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
-  - the mobile version plays instead of the desktop one (DEMO-1)
+  - **J4-1** the mobile version plays instead of the desktop one (DEMO-1)

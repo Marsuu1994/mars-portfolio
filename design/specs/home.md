@@ -20,8 +20,8 @@
 ## States
 
 - **ST-1** The page opens in the system's theme, and the seal shows it (TH-1):
-  - system set to light: `paper`;
-  - system set to dark: `ink`.
+  - **ST-1-1** system set to light: `paper`;
+  - **ST-1-2** system set to dark: `ink`.
 - **ST-2** Until you press the seal, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
 - **ST-3** Once you press the seal, the page stays on the theme you picked, even if the system's setting changes.
 - **ST-4** A theme you pick lasts for this visit only. Reloading opens the page in the system's theme again.
@@ -30,71 +30,71 @@
 
 - **HD-1** The header stays at the top while you scroll.
 - **HD-2** The header shows, from left to right:
-  - the brand:
+  - **HD-2-1** the brand:
     - desktop: a red dot and **Mars**;
     - phone: only the red dot;
-  - five links: **About**, **Product**, **Projects**, **Work**, **Contact**;
-  - the seal.
+  - **HD-2-2** five links: **About**, **Product**, **Projects**, **Work**, **Contact**;
+  - **HD-2-3** the seal.
 - **HD-3** The current section's link has darker text and a red underline. Only that link has the underline.
 - **HD-4** Pointing at a link:
-  - desktop: its text darkens;
-  - phone: nothing changes.
+  - **HD-4-1** desktop: its text darkens;
+  - **HD-4-2** phone: nothing changes.
 
 ## Rail
 
 - **RL-1** Where the rail is:
-  - desktop: on the right, in the middle of the window, staying there while you scroll. It has one dot for each section, top to bottom in the sections' order;
-  - phone: there is no rail, so a phone shows none of RL-2 to RL-6.
+  - **RL-1-1** desktop: on the right, in the middle of the window, staying there while you scroll. It has one dot for each section, top to bottom in the sections' order;
+  - **RL-1-2** phone: there is no rail, so a phone shows none of RL-2 to RL-6.
 - **RL-2** A red fill grows down the rail as you scroll. It's empty at the top of the page and full at the bottom.
 - **RL-3** Each dot marks where its section starts on the page. When a section's start is at the top of the window, the fill reaches that section's dot.
 - **RL-4** A dot looks one of three ways:
-  - before the current section: filled red;
-  - the current section: filled red and bigger;
-  - after the current section: hollow.
+  - **RL-4-1** before the current section: filled red;
+  - **RL-4-2** the current section: filled red and bigger;
+  - **RL-4-3** after the current section: hollow.
 - **RL-5** Pointing at a dot shows its number and title, **01 About**, **02 Mars Workbench**, **03 Projects**, **04 Work**, **05 Contact**.
 - **RL-6** When a section changes size, the dots move to match (RL-3).
 
 ## Body - sections
 
 - **SEC-11** Five sections, in this order:
-  - **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
-  - **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
-  - **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
-  - **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
+  - **SEC-11-1** **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
+  - **SEC-11-2** **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
+  - **SEC-11-3** **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
+  - **SEC-11-4** **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
+  - **SEC-11-5** **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
 - **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives.
 - **SEC-3** Where the sections sit:
-  - desktop: on the sheet;
-  - phone: across the full width, on one paper.
+  - **SEC-3-1** desktop: on the sheet;
+  - **SEC-3-2** phone: across the full width, on one paper.
 - **SEC-6** Where a section's content sits in it:
-  - desktop: across the sheet, with the same margin on its left and its right;
-  - phone: across the screen, with the same margin on its left and its right.
+  - **SEC-6-1** desktop: across the sheet, with the same margin on its left and its right;
+  - **SEC-6-2** phone: across the screen, with the same margin on its left and its right.
 - **SEC-9** Each section has its own address: the page's address followed by `#about`, `#workbench`, `#projects`, `#work` or `#contact`. Opening one lands on that section:
-  - `#about`: the top of the page;
-  - `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
-  - any other: the section's title just below the header.
+  - **SEC-9-1** `#about`: the top of the page;
+  - **SEC-9-2** `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
+  - **SEC-9-3** any other: the section's title just below the header.
 
 ## Theme
 
 - **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
 - **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
 - **TH-3** The seal's hint, **Switch paper and ink**:
-  - desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
-  - phone: no hint shows.
+  - **TH-3-1** desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
+  - **TH-3-2** phone: no hint shows.
 
 ## Fireworks
 
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
 - **FW-7** Where they go off:
-  - desktop: only in the margins on either side of the sheet;
-  - phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on the following, neither where a firework bursts nor along the trail it rises on:
+  - **FW-7-1** desktop: only in the margins on either side of the sheet;
+  - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on the following, neither where a firework bursts nor along the trail it rises on:
     - the demo: the video with its caption ([product-section.md](./product-section.md));
     - a display box ([common/display-box.md](./common/display-box.md));
     - anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) CT-4);
     - the header.
 - **FW-3** The most on screen at once:
-  - desktop: 22;
-  - phone: 12.
+  - **FW-3-1** desktop: 22;
+  - **FW-3-2** phone: 12.
 - **FW-4** Each firework has its own random colour, lighter in `ink`.
 - **FW-5** Fireworks scroll with the page.
 - **FW-6** Two fireworks never burst on top of each other.
@@ -102,26 +102,26 @@
 ## Motion
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
-  - Reduced motion: the page jumps there at once.
+  - **MO-1-1** Reduced motion: the page jumps there at once.
 - **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
-  - Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
+  - **MO-9-1** Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-10** While the reader is in another window or app, the fireworks stand still, and still scroll with the page (FW-5). When the reader comes back, they carry on from where they stopped.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
-  - Reduced motion: no stamp.
+  - **MO-3-1** Reduced motion: no stamp.
 - **MO-4** Pointing at and pressing the seal:
-  - desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
-  - phone: pointing does nothing;
-  - pressed, on both: it shrinks a little while held, and is back as it was once let go;
-  - reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
+  - **MO-4-1** desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
+  - **MO-4-2** phone: pointing does nothing;
+  - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
+  - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
 - **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
-  - Reduced motion: the theme switches at once.
-  - A change of the system's setting (ST-2) switches the page at once, without the fade.
+  - **MO-5-1** Reduced motion: the theme switches at once.
+  - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
 - **MO-6** A dot's name (RL-5) and the seal's hint (TH-3) fade in over about 0.2 seconds, and fade out the same way when they go.
-  - Reduced motion: they show and go at once.
+  - **MO-6-1** Reduced motion: they show and go at once.
 - **MO-7** A header link's text darkens or lightens over about 0.2 seconds: when you point at it (HD-4), and when its section becomes or stops being the current one (HD-3).
-  - Reduced motion: at once.
+  - **MO-7-1** Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
-  - Reduced motion: at once.
+  - **MO-8-1** Reduced motion: at once.
 
 ## Actions
 
@@ -144,17 +144,17 @@
 ## Journeys
 
 - **J1 Reading the page - desktop**, with the system set to light:
-  - open the page (ST-1): it's in `paper`, About is current, and the fill is empty
-  - scroll down one window (A7): Mars Workbench is current, so **Product** is underlined, and the first dot is passed
-  - click **Projects** in the header (A1): Projects is at the top and current
-  - point at the fourth dot (A5): it shows **04 Work**
-  - click the fourth dot (A3): Work is at the top and current
-  - click the seal (A4): the page is in `ink`, and the seal shows 纸
-  - click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
-  - click the brand (A2): About is at the top, and the fill is empty
-  - reload: the page is in `paper` again (ST-4)
+  - **J1-1** open the page (ST-1): it's in `paper`, About is current, and the fill is empty
+  - **J1-2** scroll down one window (A7): Mars Workbench is current, so **Product** is underlined, and the first dot is passed
+  - **J1-3** click **Projects** in the header (A1): Projects is at the top and current
+  - **J1-4** point at the fourth dot (A5): it shows **04 Work**
+  - **J1-5** click the fourth dot (A3): Work is at the top and current
+  - **J1-6** click the seal (A4): the page is in `ink`, and the seal shows 纸
+  - **J1-7** click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
+  - **J1-8** click the brand (A2): About is at the top, and the fill is empty
+  - **J1-9** reload: the page is in `paper` again (ST-4)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
-  - a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
-  - open the page: the brand is only its red dot
-  - point at the fourth dot: left out
-  - click the fourth dot: click **Work** in the header instead (A1): Work is at the top and current
+  - **J2-1** a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
+  - **J2-2** open the page: the brand is only its red dot
+  - **J2-3** point at the fourth dot: left out
+  - **J2-4** click the fourth dot: click **Work** in the header instead (A1): Work is at the top and current

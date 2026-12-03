@@ -25,14 +25,14 @@
 - **BOX-5** A description can be any length. It shows on at most two lines, and a longer one is cut there with an ellipsis.
 - **BOX-6** View more is small red text followed by an arrow, **→**.
 - **BOX-7** Pointing at View more:
-  - desktop: it gets an underline, at once, with no fade;
-  - phone: nothing changes.
+  - **BOX-7-1** desktop: it gets an underline, at once, with no fade;
+  - **BOX-7-2** phone: nothing changes.
 
 ### Where View more leads
 
 - **BOX-8** Pressing View more does one of two things, and nothing else:
-  - when the thing has a page of its own: that page opens;
-  - when it doesn't have one yet: the Coming soon banner shows, and the page stays where it is.
+  - **BOX-8-1** when the thing has a page of its own: that page opens;
+  - **BOX-8-2** when it doesn't have one yet: the Coming soon banner shows, and the page stays where it is.
 
 ## Coming soon banner
 
@@ -42,7 +42,7 @@
 ## Motion
 
 - **BOX-11** When the Coming soon banner shows (BOX-8), it fades in over about 0.2 seconds. It fades out when its time is up. Nothing on the page moves aside for it, and once it has gone the page is as it was.
-  - Reduced motion: it shows and goes at once.
+  - **BOX-11-1** Reduced motion: it shows and goes at once.
 
 ## Actions
 

@@ -279,6 +279,20 @@ describe('findSpecProblems', () => {
     ]);
   });
 
+  it('reports a sub-ID two levels down, and one whose item is not in the spec', () => {
+    const markdown = `${SPEC}- **COL-2-1-1** Too deep.\n- **BL-3-1** No BL-3.\n`;
+    const problems = findSpecProblems(
+      [{path: SPEC_PATH, markdown}],
+      [testFile(HOLDING_EVERY_ITEM)],
+    );
+    expect(problems).toContain(
+      `${SPEC_PATH}: COL-2-1-1 goes two levels down — a sub-ID is one level only (\`ROLE-1-1\`), and a bullet under it has no ID.`,
+    );
+    expect(problems).toContain(
+      `${SPEC_PATH}: BL-3-1 is a sub-ID, but its item BL-3 isn't in the spec — a sub-ID sits under its item.`,
+    );
+  });
+
   it('reports an ID used twice in a spec', () => {
     const twice = {path: SPEC_PATH, markdown: `${SPEC}- **COL-1** Again.\n`};
     expect(findSpecProblems([twice], [testFile(HOLDING_EVERY_ITEM)])).toContain(

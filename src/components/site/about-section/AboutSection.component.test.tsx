@@ -177,7 +177,7 @@ describe('About section', () => {
       ).toBeLessThan(2);
     });
 
-    it('LAY-3 when the page opens, the Mars Workbench title shows in full in the window, below About', () => {
+    it('LAY-3 LAY-3-1 LAY-3-2 when the page opens, the Mars Workbench title shows in full in the window, below About', () => {
       expect(window.innerWidth).toBe(
         (isPhone() ? PHONE_SCREEN : DESKTOP_SCREEN).viewport.width,
       );
@@ -190,7 +190,7 @@ describe('About section', () => {
       expect(bottom).toBeLessThanOrEqual(window.innerHeight);
     });
 
-    it("LAY-4 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
+    it("LAY-4 LAY-4-1 LAY-4-2 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
       if (isPhone()) {
         for (const part of parts()) {
           const {left, right} = part.getBoundingClientRect();
@@ -343,7 +343,7 @@ describe('About section', () => {
       }
     });
 
-    it('ROLE-2 desktop: the five role words on one line, a thin upright line between each two; phone: one to a line, with no lines', () => {
+    it('ROLE-2 ROLE-2-1 ROLE-2-2 desktop: the five role words on one line, a thin upright line between each two; phone: one to a line, with no lines', () => {
       const items = roleItems();
       expect(items).toHaveLength(5);
       const separators = items.map(
@@ -502,7 +502,7 @@ describe('About section', () => {
       await commands.emulateMedia({reducedMotion: 'no-preference'});
     });
 
-    it('MO-1 the rainbow stands still', async () => {
+    it('MO-1-1 the rainbow stands still', async () => {
       expect(roleWord(RAVER).getAnimations()).toEqual([]);
       const samples = await trackRainbow(400);
       expect(new Set(samples).size).toBe(1);

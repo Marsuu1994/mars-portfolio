@@ -81,7 +81,7 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('DEMO-1 DEMO-2 DEMO-3 DEMO-4 DEMO-5 DEMO-6 MO-5 A9 A10 scrolled in, out, back and to its end, the demo video shows its version across the section, silent and without controls, its poster first; it plays from the start, pauses and goes on with the window, plays once, and its Replay fades in over about 0.2 s and plays it again', async () => {
+    it('DEMO-1 DEMO-1-1 DEMO-1-2 DEMO-2 DEMO-3 DEMO-4 DEMO-5 DEMO-6 MO-5 A9 A10 scrolled in, out, back and to its end, the demo video shows its version across the section, silent and without controls, its poster first; it plays from the start, pauses and goes on with the window, plays once, and its Replay fades in over about 0.2 s and plays it again', async () => {
       const video = demoVideo();
       const {video: file, poster} = versionFiles();
 
@@ -251,7 +251,7 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('DEMO-7 A11 DEMO-5 MO-5 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
+    it('DEMO-7 A11 DEMO-5-1 MO-5-1 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
       const video = demoVideo();
       await showShareOfDemo(1, CutEdge.Bottom);
       await wait(SETTLE_MS);

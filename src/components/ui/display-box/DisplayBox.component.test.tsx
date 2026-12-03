@@ -115,7 +115,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-7 A3 pointing at View more underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
+    it('BOX-7 BOX-7-1 BOX-7-2 A3 pointing at View more underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
       for (const label of ONE_OF_EACH) {
         const more = viewMore(label);
         const decoration = () => getComputedStyle(more).textDecorationLine;
@@ -306,7 +306,7 @@ describe('display box', () => {
       expect(short.scrollHeight).toBeLessThanOrEqual(short.clientHeight);
     });
 
-    it('BOX-8 A1 A2 View more opens the thing page when it has one, with no banner; when it has none yet, it shows the banner and the address stays the same', async () => {
+    it('BOX-8 BOX-8-1 BOX-8-2 A1 A2 View more opens the thing page when it has one, with no banner; when it has none yet, it shows the banner and the address stays the same', async () => {
       await renderBoxes();
       const addressAtRest = window.location.href;
 
@@ -331,7 +331,7 @@ describe('display box', () => {
       await renderHomePage();
     });
 
-    it('BOX-11 the banner shows and goes at once', async () => {
+    it('BOX-11-1 the banner shows and goes at once', async () => {
       const motions = mostMotionsDuring(document, 1800);
       pressViewMore(APP);
       await expect.poll(() => banners().length).toBe(1);

@@ -90,7 +90,7 @@ const swipeLeft = async (page: Page, target: Locator) => {
   await session.detach();
 };
 
-test('J1 J2 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
+test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -144,7 +144,7 @@ test('J1 J2 looking through the cases: to the last case and back by the peeks, o
   });
 });
 
-test('J3 J4 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
+test('J3 J3-1 J3-2 J3-3 J3-4 J3-5 J4 J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
   page,
 }) => {
   await openV1Page(page);

@@ -121,7 +121,7 @@ describe('projects section', () => {
       expect(firstBox.top).toBeGreaterThanOrEqual(tagline.bottom);
     });
 
-    it('SEC-2 the four boxes are Mars Portfolio, Diary to Paint, Idea Library and Lets Cook, in that order, each name on its seal strip, with nothing at the strip right end', () => {
+    it('SEC-2 SEC-2-1 SEC-2-2 SEC-2-3 SEC-2-4 the four boxes are Mars Portfolio, Diary to Paint, Idea Library and Lets Cook, in that order, each name on its seal strip, with nothing at the strip right end', () => {
       expect(regionsIn(sectionOf(PROJECTS_SECTION))).toEqual(
         BOX_NAMES.map(boxElement),
       );
@@ -134,7 +134,7 @@ describe('projects section', () => {
       }
     });
 
-    it('SEC-3 MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
+    it('SEC-3 SEC-3-1 SEC-3-2 MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
       expectOneToARow(BOX_NAMES.map(boxElement));
       if (isPhone()) return;
       // A longer title makes the first box taller than the one beside it would be
@@ -187,7 +187,7 @@ describe('projects section', () => {
       }
     });
 
-    it('ALL-3 with four projects, View all does not show and the title line holds only the title', () => {
+    it('ALL-3 ALL-3-1 with four projects, View all does not show and the title line holds only the title', () => {
       expect(viewAll()).toEqual([]);
       // Nothing in the header sits beside the title, on its line
       const title = sectionTitle(PROJECTS_SECTION).element();
@@ -266,7 +266,7 @@ describe('projects section', () => {
       );
     });
 
-    it('ALL-3 R2 View all shows at the right end of the title line, and the section still shows only four boxes', () => {
+    it('ALL-3 ALL-3-2 R2 View all shows at the right end of the title line, and the section still shows only four boxes', () => {
       const [link] = viewAll();
       const title = sectionTitle(PROJECTS_SECTION).element();
       const line = title.parentElement!;

@@ -17,22 +17,22 @@
 
 - **SEC-1** The section shows, from top to bottom: its title line, the tagline and the projects' boxes.
 - **SEC-2** The four boxes, in this order, each with its project's name on its seal strip (display-box.md BOX-3):
-  - **Mars Portfolio**;
-  - **Diary to Paint**;
-  - **Idea Library**;
-  - **Lets Cook**.
+  - **SEC-2-1** **Mars Portfolio**;
+  - **SEC-2-2** **Diary to Paint**;
+  - **SEC-2-3** **Idea Library**;
+  - **SEC-2-4** **Lets Cook**.
 
   Nothing shows at the right end of a seal strip.
 - **SEC-3** How the boxes sit, in the order of SEC-2:
-  - wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
-  - desktop and phone: one to a row, from top to bottom.
+  - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
+  - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
 - **SEC-4** A box's picture is its project's drawing, as wide as the box, 4 wide to 3 tall: the shape of one drawing on a section card in the product section (product-section.md DRAW-1), with no peek of another drawing. Each drawing follows the theme.
 
 ## View all
 
 - **ALL-3** Whether View all shows:
-  - four projects or fewer: it doesn't, and the title line holds only the title;
-  - more than four: it shows at the right end of the title line. The section still shows only four boxes (R2).
+  - **ALL-3-1** four projects or fewer: it doesn't, and the title line holds only the title;
+  - **ALL-3-2** more than four: it shows at the right end of the title line. The section still shows only four boxes (R2).
 - **ALL-1** View all looks like View more (display-box.md BOX-6), and changes the same way when you point at it (display-box.md BOX-7).
 - **ALL-2** The projects page doesn't exist yet, so pressing View all shows the Coming soon banner (display-box.md BOX-9, BOX-11), and the page stays where it is. View all and View more share the one banner: pressing either while it shows starts its time again (display-box.md BOX-10).
 
@@ -61,6 +61,6 @@
 ## Journeys
 
 - **J1 Looking at the projects - desktop**, with the four projects of SEC-2:
-  - open the home page and scroll to Projects: four boxes, one to a row (SEC-3), and the title line holds only the title (ALL-3)
-  - click View more on the Idea Library box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-1** open the home page and scroll to Projects: four boxes, one to a row (SEC-3), and the title line holds only the title (ALL-3)
+  - **J1-2** click View more on the Idea Library box (A1): the Coming soon banner shows (SEC-5)
 - **J2 Looking at the projects - mobile**: J1 on a phone, with the same steps.

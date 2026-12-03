@@ -17,7 +17,7 @@ const EMAIL_ADDRESS = 'cljmars@gmail.com';
 const GITHUB_ADDRESS = 'github.com/marsuu1994';
 const GITHUB_URL = 'https://github.com/marsuu1994';
 
-test('J1 J2 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
+test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
   page,
 }) => {
   await openV1Page(page);
