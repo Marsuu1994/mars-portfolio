@@ -1,3 +1,4 @@
+import {BoxGrid} from '@/components/ui/display-box/BoxGrid';
 import type {SectionCard as SectionCardContent} from '@/content/productSection';
 import {SectionCard} from './SectionCard';
 
@@ -10,9 +11,9 @@ interface SectionCardsProps {
  * the two in a row are the same height.
  */
 export const SectionCards = ({cards}: SectionCardsProps) => (
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-3.5 wide:grid-cols-2">
+  <BoxGrid>
     {cards.map(card => (
       <SectionCard key={card.id} card={card} />
     ))}
-  </div>
+  </BoxGrid>
 );

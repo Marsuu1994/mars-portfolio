@@ -1,4 +1,8 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import {
+  ArrowHeadDirection,
+  SKETCH,
+  arrowHeadPath,
+} from '@/components/ui/sketch/sketchStyles';
 import {
   drawCircle,
   drawLabel,
@@ -50,7 +54,7 @@ export const LetsCookSketch = () => (
     {/* Both add to the one list */}
     {drawRightArrow(114, 160, 140)}
     {drawPath('M286 160H260')}
-    {drawPath('M266 156L260 160L266 164')}
+    {drawPath(arrowHeadPath(260, 160, ArrowHeadDirection.Left))}
     {/* The mini program: a list for two, locked */}
     {drawRect(146, 40, 108, 222, SKETCH.box, 14)}
     {drawRect(186, 48, 28, 4, SKETCH.wash, 2)}

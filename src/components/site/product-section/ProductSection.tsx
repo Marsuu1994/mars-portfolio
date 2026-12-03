@@ -26,7 +26,7 @@ export const ProductSection = ({
   <SectionShell
     section={section}
     // Room for the header above the title, and for the next section below
-    className="pt-24 pb-[72px] max-sheet:pb-16 max-phone:pt-[82px]"
+    className="section-room"
     contentClassName="flex flex-col gap-5"
   >
     <SectionHeading section={section} tagline={tagline} />

@@ -21,7 +21,7 @@ ProductSection                     the section: title, tagline, demo, cards
 │   │   └── DemoVideo              demo/, client: the frame, the poster under it, and the version this width plays
 │   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window
 │   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
-│   └── SectionCards               the four cards, one to a row, two on a wide desktop
+│   └── SectionCards               the four cards, in a BoxGrid (../../ui/display-box): one to a row, two on a wide desktop
 │       └── SectionCard × 4        client: one card, a carousel of its cases
 │           └── DisplayBox         ../../ui/display-box: the seal strip with the card's name, the picture, the text
 │               ├── the position   at the seal strip's right end

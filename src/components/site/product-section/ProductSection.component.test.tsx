@@ -5,6 +5,8 @@ import {PRODUCT_TAGLINE, SECTION_CARDS} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectMotion,
+  expectOneToARow,
+  expectTwoToARow,
   isPhone,
   motionsOn,
   nextFrames,
@@ -48,7 +50,7 @@ const [, WORKBENCH] = SECTIONS;
 
 /** The cards' names, in order, as the spec writes them (SEC-5) */
 const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
-const [DESIGN, ENGINEERING] = CARD_NAMES;
+const [DESIGN, ENGINEERING, PRODUCT, FUTURE] = CARD_NAMES;
 
 /** The peek's share of the drawing area's width, as the spec writes it (DRAW-1) */
 const PEEK_SHARE = 1 / 15;
@@ -68,17 +70,7 @@ const heightOf = (element: Element) => boxOf(element).height;
 /** A description short enough for one line */
 const SHORT_DESCRIPTION = 'Short';
 
-const cardBoxes = () => CARD_NAMES.map(name => boxOf(card(name).element()));
-
-/** The cards sit one to a row, top to bottom, all as wide as the first. */
-const expectOneToARow = () => {
-  const boxes = cardBoxes();
-  for (let i = 1; i < boxes.length; i++) {
-    expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
-    expect(boxes[i].left).toBe(boxes[0].left);
-    expect(boxes[i].width).toBe(boxes[0].width);
-  }
-};
+const cardElements = () => CARD_NAMES.map(name => card(name).element());
 
 /** The scroll passed through places between where it started and `target`. */
 const scrollsSmoothly = (samples: number[], target: number) =>
@@ -162,28 +154,16 @@ describe('product section', () => {
       expect(positions).toEqual(
         CARD_NAMES.map(name => position(name).element()),
       );
-      expectOneToARow();
+      expectOneToARow(cardElements());
       if (isPhone()) return;
       const motions = mostMotionsDuring(sectionOf(WORKBENCH), 1500);
       await resizeToWideDesktop();
       await nextFrames(1);
       // Design and Engineering in the first row, Product and Future in the second
-      const [design, engineering, product, future] = cardBoxes();
-      for (const [left, right] of [
-        [design, engineering],
-        [product, future],
-      ]) {
-        expect(right.top).toBe(left.top);
-        expect(right.left).toBeGreaterThan(left.right);
-      }
-      expect(product.top).toBeGreaterThan(design.bottom);
-      expect(product.left).toBe(design.left);
-      for (const box of [engineering, product, future]) {
-        expect(box.width).toBe(design.width);
-      }
+      expectTwoToARow(cardElements());
       await resizeToDesktop();
       await nextFrames(1);
-      expectOneToARow();
+      expectOneToARow(cardElements());
       expect(await motions).toBe(0);
     });
 
@@ -331,12 +311,20 @@ describe('product section', () => {
       if (isPhone()) return;
       await resizeToWideDesktop();
       await nextFrames(1);
-      // In one row, Engineering takes Design's height: what Design's long text needs
-      const designHeight = heightOf(cardElement);
-      expect(heightOf(engineering)).toBe(designHeight);
-      expect(
-        boxOf(cardElement).bottom - boxOf(caseText(DESIGN)).bottom,
-      ).toBeLessThan(2);
+      // In one row, Engineering takes Design's height, and Design's is only
+      // what its long text needs: on its own, at the top of its cell, it keeps it
+      const rows = [
+        [DESIGN, ENGINEERING],
+        [PRODUCT, FUTURE],
+      ];
+      for (const [tallest, beside] of rows) {
+        const rowHeight = heightOf(card(tallest).element());
+        expect(heightOf(card(beside).element())).toBe(rowHeight);
+        card(tallest).element().style.alignSelf = 'start';
+        await nextFrames(2);
+        expect(heightOf(card(tallest).element())).toBe(rowHeight);
+        card(tallest).element().style.alignSelf = '';
+      }
       await resizeToDesktop();
       await nextFrames(1);
       expect(heightOf(engineering)).toBe(engineeringAlone);

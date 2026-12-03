@@ -1,3 +1,4 @@
+import {BoxGrid} from '@/components/ui/display-box/BoxGrid';
 import {BoxText} from '@/components/ui/display-box/BoxText';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import {ViewMore} from '@/components/ui/display-box/ViewMore';
@@ -51,7 +52,7 @@ export const ProjectsSection = ({
     <SectionShell
       section={section}
       // Room for the header above the title, and for the next section below
-      className="pt-24 pb-[72px] max-sheet:pb-16 max-phone:pt-[82px]"
+      className="section-room"
       contentClassName="flex flex-col gap-7"
     >
       <SectionHeading
@@ -59,10 +60,7 @@ export const ProjectsSection = ({
         tagline={tagline}
         titleEnd={hasMore && <ViewMore label={VIEW_ALL_LABEL} />}
       />
-      {/* One to a row, two to a row on a wide desktop; the two in a row are the same height */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3.5 wide:grid-cols-2">
-        {shown.map(renderProject)}
-      </div>
+      <BoxGrid>{shown.map(renderProject)}</BoxGrid>
     </SectionShell>
   );
 };

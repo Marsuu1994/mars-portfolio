@@ -6,6 +6,8 @@ import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {
+  expectOneToARow,
+  expectTwoToARow,
   isPhone,
   motionsOn,
   nextFrames,
@@ -89,39 +91,6 @@ const paintOf = (picture: Element) =>
     })
     .filter(colour => colour !== 'none' && !colour.startsWith('url'));
 
-/** The boxes sit one to a row, top to bottom, all as wide as the first. */
-const expectOneToARow = (names: readonly string[]) => {
-  const boxes = names.map(name => boxOf(boxElement(name)));
-  for (let i = 1; i < boxes.length; i++) {
-    expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
-    expect(boxes[i].left).toBe(boxes[0].left);
-    expect(boxes[i].width).toBe(boxes[0].width);
-  }
-};
-
-/**
- * The boxes sit two to a row, left to right and then top to bottom, all the
- * same width, and the two in a row the same height.
- */
-const expectTwoToARow = (names: readonly string[]) => {
-  const [first, second, third, fourth] = names.map(name =>
-    boxOf(boxElement(name)),
-  );
-  for (const [left, right] of [
-    [first, second],
-    [third, fourth],
-  ]) {
-    expect(right.top).toBe(left.top);
-    expect(right.left).toBeGreaterThan(left.right);
-    expect(right.height).toBe(left.height);
-  }
-  expect(third.top).toBeGreaterThan(first.bottom);
-  expect(third.left).toBe(first.left);
-  for (const box of [second, third, fourth]) {
-    expect(box.width).toBe(first.width);
-  }
-};
-
 /**
  * Lengthens a box's title past one line, so the box is taller than it would
  * be with the placeholder.
@@ -166,7 +135,7 @@ describe('projects section', () => {
     });
 
     it('SEC-3 MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
-      expectOneToARow(BOX_NAMES);
+      expectOneToARow(BOX_NAMES.map(boxElement));
       if (isPhone()) return;
       // A longer title makes the first box taller than the one beside it would be
       lengthenTitle(PORTFOLIO);
@@ -177,10 +146,10 @@ describe('projects section', () => {
       const motions = mostMotionsDuring(sectionOf(PROJECTS_SECTION), 1500);
       await resizeToWideDesktop();
       await nextFrames(1);
-      expectTwoToARow(BOX_NAMES);
+      expectTwoToARow(BOX_NAMES.map(boxElement));
       await resizeToDesktop();
       await nextFrames(1);
-      expectOneToARow(BOX_NAMES);
+      expectOneToARow(BOX_NAMES.map(boxElement));
       expect(await motions).toBe(0);
     });
 
@@ -220,8 +189,18 @@ describe('projects section', () => {
 
     it('ALL-3 with four projects, View all does not show and the title line holds only the title', () => {
       expect(viewAll()).toEqual([]);
+      // Nothing in the header sits beside the title, on its line
       const title = sectionTitle(PROJECTS_SECTION).element();
-      expect(title.parentElement?.tagName).toBe('HEADER');
+      const titleBox = boxOf(title);
+      const header = title.closest('header')!;
+      const besideTitle = Array.from(header.querySelectorAll('*')).filter(
+        element => {
+          if (element.contains(title) || title.contains(element)) return false;
+          const {top, bottom} = boxOf(element);
+          return top < titleBox.bottom && bottom > titleBox.top;
+        },
+      );
+      expect(besideTitle).toEqual([]);
       expect(sectionOf(PROJECTS_SECTION).textContent).not.toContain('View all');
     });
 

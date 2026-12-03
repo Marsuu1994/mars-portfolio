@@ -320,6 +320,22 @@
   -webkit-text-fill-color: transparent;
 }
 
+/*
+ * The room above and below a section with content: for the header above its
+ * title, and for the next section below. Narrower below the sheet, and less
+ * above the title where the header goes compact.
+ */
+@utility section-room {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  @variant max-sheet {
+    padding-bottom: 64px;
+  }
+  @variant max-phone {
+    padding-top: 82px;
+  }
+}
+
 /* The fine grain of both papers */
 @utility paper-grain {
   background-image: var(--paper-grain);

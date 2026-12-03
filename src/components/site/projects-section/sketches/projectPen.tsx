@@ -1,4 +1,8 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import {
+  ArrowHeadDirection,
+  SKETCH,
+  arrowHeadPath,
+} from '@/components/ui/sketch/sketchStyles';
 
 /**
  * The small drawing helpers the projects' sketches share, each drawing one
@@ -52,7 +56,7 @@ export const drawLabel = (left: number, top: number, content: string) => (
 export const drawRightArrow = (fromX: number, rowY: number, toX: number) => (
   <>
     {drawPath(`M${fromX} ${rowY}H${toX}`)}
-    {drawPath(`M${toX - 6} ${rowY - 4}L${toX} ${rowY}L${toX - 6} ${rowY + 4}`)}
+    {drawPath(arrowHeadPath(toX, rowY, ArrowHeadDirection.Right))}
   </>
 );
 

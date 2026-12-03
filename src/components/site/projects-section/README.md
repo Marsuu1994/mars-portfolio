@@ -18,7 +18,7 @@ ProjectsSection                    the section: title line, tagline, the project
 │   ├── SectionHeading             ../sections: the title, Projects, with the tagline below it
 │   │   ├── SectionTitle           ../sections: the title
 │   │   └── ViewMore               ../../ui/display-box: View all, at the title line's right end, past four projects
-│   └── the projects               a grid of ProjectsSection's own: one to a row, two on a wide desktop
+│   └── BoxGrid                    ../../ui/display-box: the projects, one to a row, two on a wide desktop
 │       └── DisplayBox × 4         ../../ui/display-box: the box, with the project's name on its seal strip
 │           ├── ProjectPicture     the picture: the project's sketch, 4 wide to 3 tall
 │           │   └── SketchFrame    ../../ui/sketch: the SVG, with its placeholder note
