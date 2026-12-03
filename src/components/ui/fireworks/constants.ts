@@ -3,9 +3,6 @@
  * milliseconds and lengths in CSS pixels.
  */
 
-/** At this width and up, the fireworks go off only in the sheet's margins. */
-export const DESKTOP_QUERY = '(min-width: 900px)';
-
 /** The two widths the fireworks are tuned for */
 export enum Width {
   Desktop = 'desktop',
@@ -67,9 +64,8 @@ export const CLEARANCE = {
   rail: 64,
   /** A margin narrower than this holds no fireworks */
   minZoneWidth: 30,
-  /** Phone: the left edge, the rail, and a little give at the top and bottom */
-  phoneLeft: 10,
-  phoneRail: 44,
+  /** Phone: the screen's edges, and a little give at the top and bottom */
+  phoneEdge: 10,
   phoneTopGive: 12,
   phoneBottomGive: 10,
   /** Phone: the room kept around each element marked to avoid */
@@ -78,8 +74,19 @@ export const CLEARANCE = {
 
 /** How far off screen a firework is still drawn */
 export const DRAW_MARGIN = 80;
-/** The canvas is drawn at the screen's pixel ratio, at most this */
+/** The canvases are drawn at the screen's pixel ratio, at most this */
 export const MAX_PIXEL_RATIO = 2;
+/**
+ * How many canvases the fireworks draw on: on desktop one per margin beside
+ * the sheet, which hides whatever is under it; a phone uses the first alone.
+ */
+export const CANVAS_COUNT = 2;
+
+/** The fireworks draw at most this many frames a second, however fast the screen refreshes. */
+export const MAX_FRAMES_PER_SECOND = 60;
+export const FRAME_MS = 1000 / MAX_FRAMES_PER_SECOND;
+/** A frame this much early still counts as on time, so a 60 Hz screen never drops one */
+export const FRAME_SLACK_MS = 2;
 
 /** Marks an element fireworks never go off on, on a phone (spec FW-7). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};

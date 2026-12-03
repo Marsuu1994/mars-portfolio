@@ -14,6 +14,7 @@ import {
   fillShare,
   headerLinks,
   isPhone,
+  openV1Page,
   pageIsInk,
   railDot,
   seal,
@@ -41,11 +42,6 @@ const ADDRESSES = ['#about', '#workbench', '#projects', '#work', '#contact'];
 const otherTheme = (theme: Theme) =>
   theme === Theme.Ink ? Theme.Paper : Theme.Ink;
 
-const openPage = async (page: Page, hash = '') => {
-  await page.goto(`${V1_PATH}${hash}`);
-  await page.waitForLoadState('networkidle');
-};
-
 /** Wait until the page shows `theme`, with the seal saying so. */
 const expectTheme = async (page: Page, theme: Theme) => {
   await expect.poll(() => pageIsInk(page)).toBe(theme === Theme.Ink);
@@ -68,12 +64,15 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
-  await openPage(page);
+  await openV1Page(page);
+
+  // A phone has no rail (RL-1), so no step looks at the fill or a dot there
+  const desktop = !isPhone(page);
 
   await test.step('open the page: paper, About current, the fill empty', async () => {
     await expectTheme(page, Theme.Paper);
     await expectCurrent(page, 0);
-    expect(await fillShare(page)).toBe(0);
+    if (desktop) expect(await fillShare(page)).toBe(0);
     await expect(brand(page).getByText('Mars', {exact: true})).toBeVisible({
       visible: !isPhone(page),
     });
@@ -83,7 +82,7 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await scrollTo(page, page.viewportSize()!.height);
     await expectCurrent(page, 1);
     await expect(headerLinks(page).nth(1)).toHaveText('Product');
-    expect((await dotsFilled(page))[0]).toBe(true);
+    if (desktop) expect((await dotsFilled(page))[0]).toBe(true);
   });
 
   await test.step('A1 click Projects in the header: Projects is at the top and current', async () => {
@@ -92,18 +91,24 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await expectCurrent(page, 2);
   });
 
-  if (!isPhone(page)) {
+  if (desktop) {
     await test.step('A5 point at the fourth dot: it shows 04 Work', async () => {
       await railDot(page, WORK).hover();
       await expect(tooltip(page, '04 Work')).toBeVisible();
     });
-  }
 
-  await test.step('A3 click the fourth dot: Work is at the top and current', async () => {
-    await railDot(page, WORK).click();
-    await expectSectionAtTop(page, 3);
-    await expectCurrent(page, 3);
-  });
+    await test.step('A3 click the fourth dot: Work is at the top and current', async () => {
+      await railDot(page, WORK).click();
+      await expectSectionAtTop(page, 3);
+      await expectCurrent(page, 3);
+    });
+  } else {
+    await test.step('A1 click Work in the header: Work is at the top and current', async () => {
+      await headerLinks(page).getByText('Work', {exact: true}).click();
+      await expectSectionAtTop(page, 3);
+      await expectCurrent(page, 3);
+    });
+  }
 
   await test.step('A4 click the seal: the page is in ink, and the seal shows 纸', async () => {
     await seal(page).click();
@@ -114,14 +119,14 @@ test('J1 J2 reading the page: scroll, jump by link and dot, switch theme, to Con
     await headerLinks(page).getByText('Contact', {exact: true}).click();
     await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
-    await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
+    if (desktop) await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
   });
 
   await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
     await brand(page).click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expectCurrent(page, 0);
-    await expect.poll(() => fillShare(page)).toBe(0);
+    if (desktop) await expect.poll(() => fillShare(page)).toBe(0);
   });
 
   await test.step('ST-4 reload: the page is in paper again', async () => {
@@ -155,7 +160,7 @@ test('SEC-9 opening a section address lands on that section: #about at the top o
   for (const [index, section] of SECTIONS.entries()) {
     // A new document each time, as when the address is opened from elsewhere
     await page.goto('about:blank');
-    await openPage(page, ADDRESSES[index]);
+    await openV1Page(page, ADDRESSES[index]);
     if (index === 0) {
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       continue;

@@ -1,7 +1,7 @@
 /**
- * The product section of the home page, Mars Workbench: its tagline, what
- * the demo's placeholder reads, and its four section cards, each holding the
- * cases its carousel shows (design/specs/product-section.md).
+ * The product section of the home page, Mars Workbench: its tagline, the demo
+ * video with its caption, and its four section cards, each holding the cases
+ * its carousel shows (design/specs/product-section.md).
  *
  * Every case's title, description and drawing is a placeholder: the owner
  * writes each one, and decides what its drawing shows.
@@ -44,8 +44,48 @@ export interface SectionCard {
 export const PRODUCT_TAGLINE =
   'A productivity tool and gift I built for myself';
 
-/** What the demo's placeholder reads until the demo is designed (#21) */
-export const DEMO_PLACEHOLDER_LABEL = 'Demo';
+/**
+ * The demo video's two versions: the desktop one, a laptop and a phone side by
+ * side, and the mobile one, the phone alone. Both are rendered by the private
+ * mars-video repository and published as its releases.
+ */
+export enum DemoVersion {
+  Desktop = 'desktop',
+  Mobile = 'mobile',
+}
+
+export interface DemoVideoFiles {
+  /** The MP4, in `public/` */
+  video: string;
+  /** The picture it shows before it plays: the moment the plan lands on the board */
+  poster: string;
+  /** What the video shows, for a reader who can't see it */
+  label: string;
+}
+
+export interface ProductDemo {
+  videos: Record<DemoVersion, DemoVideoFiles>;
+  /** The line under the video, saying how it was made */
+  caption: string;
+}
+
+/** The videos are mars-video's release v1.0.0. */
+export const PRODUCT_DEMO: ProductDemo = {
+  videos: {
+    [DemoVersion.Desktop]: {
+      video: '/workbench-demo-desktop.mp4',
+      poster: '/workbench-demo-desktop-poster.webp',
+      label: 'Demo video: planning a week with Claude, on a laptop and a phone',
+    },
+    [DemoVersion.Mobile]: {
+      video: '/workbench-demo-mobile.mp4',
+      poster: '/workbench-demo-mobile-poster.webp',
+      label: 'Demo video: planning a week with Claude, on a phone',
+    },
+  },
+  caption:
+    '*Product demo with real data, the Claude chat is translated into English and trimmed for speed',
+};
 
 const SHORT_DESCRIPTION = '[Mars: one-line description of this case]';
 /** Long enough to be cut: it shows that every case keeps the card's height. */

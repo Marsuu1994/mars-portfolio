@@ -18,7 +18,7 @@ const lookOf = (index: number, currentIndex: number) => {
   return DotLook.Ahead;
 };
 
-/** The line down the right side: a red fill for how far you've read, and a dot per section. */
+/** The line down the right side on desktop: a red fill for how far you've read, and a dot per section. A phone has no rail. */
 export const ProgressRail = ({
   sections,
   currentIndex,
@@ -28,14 +28,12 @@ export const ProgressRail = ({
   <nav
     aria-label={RAIL_LABEL}
     className={classNames(
-      // Fixed on the right, in the middle of the window, under the header.
-      // Measured in svh, not top-1/2: a phone browser's toolbars change the
-      // window's height as they collapse, and a percentage would make the
-      // rail jump with them.
-      'fixed top-[50svh] z-15 w-6 -translate-y-1/2',
-      // Its distance from the edge and its length: shorter and closer on a phone
+      // Fixed on the right, in the middle of the window, under the header
+      'fixed top-1/2 z-15 w-6 -translate-y-1/2',
+      // Its distance from the edge and its length
       'right-[calc(22px+env(safe-area-inset-right,0px))] h-[min(44vh,360px)]',
-      'max-phone:right-[calc(8px+env(safe-area-inset-right,0px))] max-phone:h-[min(36vh,280px)]',
+      // A phone has no rail (home spec RL-1)
+      'max-sheet:hidden',
     )}
   >
     <div className="absolute top-0 left-1/2 -ml-[0.5px] h-full w-px bg-hairline" />

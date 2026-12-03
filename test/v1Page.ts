@@ -42,6 +42,18 @@ export const test = base.extend<{pageChecks: void}>({
   ],
 });
 
+/**
+ * Open the home page, at `hash` when given, and wait for its scripts and
+ * fonts. Not for the network to go idle: Chromium preloads only part of the
+ * demo video and keeps its request open, so the network goes idle about 15
+ * seconds late on desktop, and never while the video plays.
+ */
+export const openV1Page = async (page: Page, hash = '') => {
+  await page.goto(`${V1_PATH}${hash}`);
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready);
+};
+
 export const isPhone = (page: Page) =>
   isPhoneWidth(page.viewportSize()?.width ?? 0);
 
@@ -114,7 +126,8 @@ export const fillShare = (page: Page) =>
 
 /**
  * Wait until `index` is the current section: its header link alone is
- * underlined in red, and its dot alone is the big one.
+ * underlined in red, and on desktop its dot alone is the big one (a phone has
+ * no rail).
  */
 export const expectCurrent = (page: Page, index: number) =>
   expect
@@ -143,7 +156,7 @@ export const expectCurrent = (page: Page, index: number) =>
     )
     .toEqual({
       underlined: SECTIONS.map((_, linkIndex) => linkIndex === index),
-      big: SECTIONS.map((_, dotIndex) => dotIndex === index),
+      big: SECTIONS.map((_, dotIndex) => !isPhone(page) && dotIndex === index),
     });
 
 /** Wait until the page is scrolled to its bottom. */

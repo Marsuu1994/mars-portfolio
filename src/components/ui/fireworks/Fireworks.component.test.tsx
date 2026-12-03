@@ -6,13 +6,14 @@ import {
   boxOf,
   brand,
   drawnPixels,
+  fireworksCanvases,
+  fireworksImage,
   fireworksPixels,
   fireworksRatio,
   header,
   headerLinks,
   isPhone,
   nextFrames,
-  rail,
   railDot,
   renderHomePage,
   scrollSectionTo,
@@ -31,11 +32,56 @@ const [ABOUT, , , , CONTACT] = SECTIONS;
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
 
-/** The rail's box, with a little room either side */
-const railArea = () => {
-  const {left, top, width, height} = boxOf(rail().element());
-  return {left: left - 4, top, width: width + 8, height};
+/**
+ * The share of the pixels drawn in `before` or `after` that are drawn alike
+ * `rows` rows higher in `after`: 1 when the drawing moved up by exactly that.
+ */
+const shareMovedUp = (
+  before: Uint8ClampedArray,
+  after: Uint8ClampedArray,
+  rows: number,
+) => {
+  const rowLength = fireworksImage().width * 4;
+  let drawn = 0;
+  let same = 0;
+  for (let row = 0; row * rowLength < after.length - rows * rowLength; row++) {
+    for (let column = 3; column < rowLength; column += 4) {
+      const was = before[(row + rows) * rowLength + column];
+      const now = after[row * rowLength + column];
+      if (was === 0 && now === 0) continue;
+      drawn++;
+      if (Math.abs(was - now) <= 2) same++;
+    }
+  }
+  return drawn === 0 ? 0 : same / drawn;
 };
+
+/** How many pixels differ between `before` and `after`: a loop, quick on a whole window's pixels */
+const pixelsChanged = (before: Uint8ClampedArray, after: Uint8ClampedArray) => {
+  let changed = 0;
+  for (let i = 3; i < before.length; i += 4) {
+    if (before[i] !== after[i]) changed++;
+  }
+  return changed;
+};
+
+/** The share of the pixels drawn in `before` that are still drawn in `after` */
+const shareStillDrawn = (
+  before: Uint8ClampedArray,
+  after: Uint8ClampedArray,
+) => {
+  let drawn = 0;
+  let still = 0;
+  for (let i = 3; i < before.length; i += 4) {
+    if (before[i] === 0) continue;
+    drawn++;
+    if (after[i] > 0) still++;
+  }
+  return drawn === 0 ? 0 : still / drawn;
+};
+
+const wait = (milliseconds: number) =>
+  new Promise(resolve => setTimeout(resolve, milliseconds));
 
 /** The sheet's column, top to bottom of the window */
 const sheetColumn = () => {
@@ -48,7 +94,9 @@ describe('Fireworks', () => {
     it('FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const centres = [brand(), headerLinks().nth(1), seal(), railDot(CONTACT)]
+      // A phone has no rail
+      const railDots = isPhone() ? [] : [railDot(CONTACT)];
+      const centres = [brand(), headerLinks().nth(1), seal(), ...railDots]
         .map(target => target.element())
         .concat(aboutParts())
         .map(target => {
@@ -59,17 +107,17 @@ describe('Fireworks', () => {
       for (const {x, y} of centres) {
         expect(document.elementFromPoint(x, y)?.tagName).not.toBe('CANVAS');
       }
-      // Behind: were the canvas to take clicks, the content would still be on top of it
-      const canvas = document.querySelector('canvas')!;
-      canvas.style.pointerEvents = 'auto';
+      // Behind: were the canvases to take clicks, the content would still be on top of them
+      const canvases = fireworksCanvases();
+      for (const canvas of canvases) canvas.style.pointerEvents = 'auto';
       const onTop = [...centres, {x: window.innerWidth / 2, y: 500}].map(
         ({x, y}) => document.elementFromPoint(x, y)?.tagName,
       );
-      canvas.style.pointerEvents = '';
+      for (const canvas of canvases) canvas.style.pointerEvents = '';
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but About's name, punchline and role words, a section title, the header or the rail", async () => {
+    it("FW-7 desktop: fireworks go off only in the margins beside the sheet; phone: anywhere but About's name, punchline and role words, a section title or the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -77,7 +125,6 @@ describe('Fireworks', () => {
         await nextFrames(3);
         expect(drawnPixels(boxOf(header()))).toBe(0);
         if (isPhone()) {
-          expect(drawnPixels(railArea())).toBe(0);
           for (const part of aboutParts()) {
             expect(drawnPixels(boxOf(part))).toBe(0);
           }
@@ -94,11 +141,38 @@ describe('Fireworks', () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(fireworksPixels());
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await wait(300);
       expect(Array.from(fireworksPixels())).not.toEqual(first);
       // Still going after every firework of the first volley is gone
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await wait(2000);
       expect(drawnPixels()).toBeGreaterThan(0);
+    });
+
+    it('MO-10 FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
+      await renderHomePage();
+      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+      // Some fireworks have burst
+      await wait(700);
+      window.dispatchEvent(new Event('blur'));
+      await nextFrames(2);
+      const stood = fireworksPixels();
+      await wait(600);
+      expect(pixelsChanged(stood, fireworksPixels())).toBe(0);
+
+      // Scrolled 100px, the standing fireworks have moved up by exactly 100px
+      await scrollToInstantly(100);
+      const scrolled = fireworksPixels();
+      expect(
+        shareMovedUp(stood, scrolled, Math.round(100 * fireworksRatio())),
+      ).toBeGreaterThan(0.98);
+
+      // Standing longer than a firework lasts, then focused: the same fireworks carry on
+      await wait(800);
+      window.dispatchEvent(new Event('focus'));
+      await expect
+        .poll(() => pixelsChanged(scrolled, fireworksPixels()))
+        .toBeGreaterThan(0);
+      expect(shareStillDrawn(scrolled, fireworksPixels())).toBeGreaterThan(0.5);
     });
   });
 
@@ -107,32 +181,19 @@ describe('Fireworks', () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const first = Array.from(fireworksPixels());
-      await new Promise(resolve => setTimeout(resolve, 600));
-      expect(Array.from(fireworksPixels())).toEqual(first);
+      const first = fireworksPixels();
+      await wait(600);
+      expect(Array.from(fireworksPixels())).toEqual(Array.from(first));
 
       // Scrolled 100px, the drawing has moved up by exactly 100px
-      const shift = Math.round(100 * fireworksRatio());
-      const rowLength = document.querySelector('canvas')!.width * 4;
       await scrollToInstantly(100);
-      const after = fireworksPixels();
-      let drawn = 0;
-      let same = 0;
-      for (
-        let row = 0;
-        row * rowLength < after.length - shift * rowLength;
-        row++
-      ) {
-        for (let column = 3; column < rowLength; column += 4) {
-          const was = first[(row + shift) * rowLength + column];
-          const now = after[row * rowLength + column];
-          if (was === 0 && now === 0) continue;
-          drawn++;
-          if (Math.abs(was - now) <= 2) same++;
-        }
-      }
-      expect(drawn).toBeGreaterThan(0);
-      expect(same / drawn).toBeGreaterThan(0.98);
+      expect(
+        shareMovedUp(
+          first,
+          fireworksPixels(),
+          Math.round(100 * fireworksRatio()),
+        ),
+      ).toBeGreaterThan(0.98);
 
       // The page is covered from top to bottom
       for (const section of SECTIONS) {
@@ -141,7 +202,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off About's name, punchline and role words, the titles, the header and the rail", async () => {
+    it("FW-7 MO-9 still fireworks keep to the margins on desktop, and on a phone off About's name, punchline and role words, the titles and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -156,7 +217,6 @@ describe('Fireworks', () => {
           for (const part of words) {
             expect(drawnPixels(boxOf(part))).toBe(0);
           }
-          expect(drawnPixels(railArea())).toBe(0);
         } else {
           expect(drawnPixels(sheetColumn())).toBe(0);
         }

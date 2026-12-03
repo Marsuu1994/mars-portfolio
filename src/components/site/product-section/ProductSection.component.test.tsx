@@ -15,6 +15,7 @@ import {
 } from '../../../../test/component/homePage';
 import {banners, pressViewMore} from '../../../../test/component/displayBox';
 import {cardLabel} from './constants';
+import {demoVideo} from '../../../../test/component/demoVideo';
 import {
   arrowIsShown,
   card,
@@ -50,8 +51,9 @@ const PEEK_SHARE = 1 / 15;
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
-/** The demo's placeholder, by what the spec says it reads (SEC-2) */
-const demoPlaceholder = () => page.getByText('Demo', {exact: true});
+/** The caption under the demo video, as the spec writes it (CAP-1) */
+const CAPTION =
+  '*Product demo with real data, the Claude chat is translated into English and trimmed for speed';
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const backgroundOf = (element: Element) =>
@@ -101,11 +103,12 @@ describe('product section', () => {
       await renderHomePage();
     });
 
-    it('SEC-1 the section shows its title, the tagline, the demo placeholder and the four section cards, from top to bottom', () => {
+    it('SEC-4 the section shows its title, the tagline, the demo video, its caption and the four section cards, from top to bottom', () => {
       const parts = [
         sectionTitle(WORKBENCH).element(),
         page.getByText(PRODUCT_TAGLINE, {exact: true}).element(),
-        demoPlaceholder().element(),
+        demoVideo(),
+        page.getByText(CAPTION, {exact: true}).element(),
         ...CARD_NAMES.map(name => card(name).element()),
       ];
       const section = sectionOf(WORKBENCH);
@@ -116,29 +119,21 @@ describe('product section', () => {
       }
     });
 
-    it('SEC-2 the demo placeholder is a frame with a dashed edge that reads Demo: wider than tall on desktop, taller than wide on a phone', () => {
-      const frame = demoPlaceholder().element();
-      expect(frame.textContent).toBe('Demo');
-      const {
-        borderTopStyle,
-        borderRightStyle,
-        borderBottomStyle,
-        borderLeftStyle,
-        borderTopWidth,
-      } = getComputedStyle(frame);
-      expect([
-        borderTopStyle,
-        borderRightStyle,
-        borderBottomStyle,
-        borderLeftStyle,
-      ]).toEqual(['dashed', 'dashed', 'dashed', 'dashed']);
-      expect(parseFloat(borderTopWidth)).toBeGreaterThan(0);
-      const {width, height} = boxOf(frame);
+    it('CAP-1 the caption reads its line with no break of its own: on one line on desktop, wrapping where it runs out of room on a phone', () => {
+      const caption = page.getByText(CAPTION, {exact: true}).element();
+      expect(caption.textContent).toBe(CAPTION);
+      const lineHeight = parseFloat(getComputedStyle(caption).lineHeight);
+      const lines = Math.round(heightOf(caption) / lineHeight);
       if (isPhone()) {
-        expect(height).toBeGreaterThan(width);
+        expect(lines).toBeGreaterThan(1);
       } else {
-        expect(width).toBeGreaterThan(height);
+        expect(lines).toBe(1);
       }
+      // It never runs past its own box
+      expect(caption.scrollWidth).toBeLessThanOrEqual(caption.clientWidth);
+      expect(boxOf(caption).right).toBeLessThanOrEqual(
+        boxOf(demoVideo()).right + 0.5,
+      );
     });
 
     it('SEC-3 the cards sit one to a row, in the order Design, Engineering, Product, Future', () => {

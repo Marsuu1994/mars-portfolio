@@ -8,8 +8,8 @@ import {type Page, expect} from '@playwright/test';
 import {ROLE_WORDS_LABEL} from '../src/components/site/about-section/constants';
 import {SECTIONS} from '../src/content/sections';
 import {
-  V1_PATH,
   isPhone,
+  openV1Page,
   pageIsInk,
   seal,
   sectionOf,
@@ -62,17 +62,11 @@ const expectRainbowFlowing = async (page: Page) => {
   await expect.poll(() => rainbowOffset(page)).not.toBe(first);
 };
 
-const openPage = async (page: Page) => {
-  await page.goto(V1_PATH);
-  await page.waitForLoadState('networkidle');
-  await page.evaluate(() => document.fonts.ready);
-};
-
 test('J1 J2 opening the page: About shows its name, punchline and role words, the rainbow flows, and its colours follow the theme', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
-  await openPage(page);
+  await openV1Page(page);
 
   await test.step('open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(NAME);
@@ -125,7 +119,7 @@ test('PUN-2 the punchline takes one line on desktop and two on a phone, at any w
   const widths = isPhone(page)
     ? [360, 390, 430, 600, 899]
     : [900, 960, 1024, 1280, 1440, 1920];
-  await openPage(page);
+  await openV1Page(page);
   for (const width of widths) {
     await page.setViewportSize({width, height});
     await expect.poll(() => lineCount(page)).toBe(isPhone(page) ? 2 : 1);
@@ -135,7 +129,7 @@ test('PUN-2 the punchline takes one line on desktop and two on a phone, at any w
 test('PUN-1 ROLE-1 the punchline is drawn in a serif, software engineer in square pixel letters and code artist in an elegant serif italic, in the faces the build serves', async ({
   page,
 }) => {
-  await openPage(page);
+  await openV1Page(page);
   /** The face an element is drawn in, and whether the page has it loaded */
   const faceOf = (element: Element) => {
     const {fontFamily, fontStyle, fontWeight, fontSize} =

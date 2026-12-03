@@ -21,7 +21,6 @@ import {
   isPhone,
   nextFrames,
   pageIsInk,
-  rail,
   renderHomePage,
   resolveColour,
   seal,
@@ -191,16 +190,15 @@ describe('About section', () => {
       expect(bottom).toBeLessThanOrEqual(window.innerHeight);
     });
 
-    it("LAY-4 desktop: About's content is centred on the sheet; phone: between the left margin and the rail, a little left of the middle", () => {
+    it("LAY-4 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
       if (isPhone()) {
-        const railLeft = rail().element().getBoundingClientRect().left;
         for (const part of parts()) {
           const {left, right} = part.getBoundingClientRect();
           expect(left).toBeGreaterThanOrEqual(16);
-          expect(right).toBeLessThanOrEqual(railLeft);
-          const middle = window.innerWidth / 2;
-          expect(centreX(part)).toBeLessThan(middle - 2);
-          expect(centreX(part)).toBeGreaterThan(middle - 20);
+          expect(right).toBeLessThanOrEqual(window.innerWidth - 16);
+          expect(Math.abs(centreX(part) - window.innerWidth / 2)).toBeLessThan(
+            1,
+          );
         }
       } else {
         const sheet = document.querySelector('main')!;
