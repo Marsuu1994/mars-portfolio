@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jarvis case page · Round 2</title>
+<title>Jarvis case page · Round 3</title>
 <script data-mockup-latest>
 /* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
    A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&text=%E5%A2%A8%E7%BA%B8%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap">
 <style>
 /* VOICE  the portfolio's own v1 skeleton (/v1 on main @ 8cf3a90): calm paper, ink, one red
-   IDEA   Round 2: short. Each idea is one block or one line; nothing longer than a sentence or two
+   IDEA   Round 3: chapters, each told in short blocks, with context at the top; red is never a text colour; no display box inside the page
    PICTURE the real Jarvis complexity figure (JarvisFigure.tsx), ported with its pen and words
    COLOUR themes.md paper / ink variables, umber for the messy side, indigo for direction, red only as accent
    TYPE   Geist + Geist Mono as in the skeleton, Source Serif 4 for the few story lines
@@ -80,7 +80,7 @@ a{color:inherit}
 .frame{container:site/inline-size;background:var(--desk);background-image:var(--grain),var(--fibers)}
 .frame.phone{width:390px;max-width:100%;margin:16px auto;border:10px solid var(--ink-soft);border-radius:38px;overflow:clip}
 .variant{display:none}.variant.on{display:block}
-.tbd{border:1px dashed var(--accent);color:var(--accent-text);border-radius:3px;padding:0 5px;font:12px/1.6 var(--sans);white-space:nowrap}
+.tbd{border:1px dashed var(--ink-faint);color:var(--ink-muted);border-radius:3px;padding:0 5px;font:12px/1.6 var(--sans);white-space:nowrap}
 /* header: SiteHeader.tsx */
 .hdr{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--hairline);background:var(--desk-veil);backdrop-filter:blur(10px)}
 .hdr .in{margin:0 auto;display:flex;align-items:center;height:50px;gap:16px;padding:0 16px}
@@ -142,50 +142,46 @@ svg text{font-family:var(--sans)}
 .pdot{fill:none;stroke:var(--indigo);stroke-width:1.3;stroke-dasharray:2 4;stroke-linecap:round}
 .fig .wide{display:none}.fig .narrow{display:block}
 @container site (min-width:560px){.fig .wide{display:block}.fig .narrow{display:none}}
-/* ---------- A: four blocks ---------- */
-.va .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border-block:1px solid var(--hairline)}
-.va .stats div{padding:14px 0 14px 12px;border-left:1px solid var(--hairline)}
-.va .stats div:first-child{border-left:0;padding-left:0}
-.va .stats b{display:block;font:600 clamp(26px,4.4cqi,38px)/1 var(--sans);letter-spacing:-.02em}
-.va .stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--ink-muted)}
-.va .blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
-.va .blk{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:14px 16px 16px}
-.va .blk h2{margin:12px 0 8px;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
-.va .blk ul{margin:0;padding:0;list-style:none}
-.va .blk li{position:relative;padding-left:14px;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
-.va .blk li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--ink-faint)}
-.va .blk.lesson-blk{grid-column:1/-1;background:none;border:0;border-left:2px solid var(--accent);border-radius:0;padding:4px 0 4px 16px}
-@container site (min-width:560px){.va .blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* ---------- B: one line per chapter ---------- */
-.vb .ch{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:30px 0 6px;border-top:1px solid var(--hairline);margin-top:30px}
-.vb .ch:first-of-type{margin-top:26px}
-.vb .num{font:900 26px/1 var(--song);color:var(--accent)}
-.vb .ch h2{margin:0;font-size:clamp(24px,3.8cqi,34px);font-weight:700;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
-.vb .ch p{margin:6px 0 0;font:17px/1.5 var(--serif);color:var(--ink-soft);max-width:30em}
-.vb .ch .box{max-width:440px}
+/* ---------- Round 3: chapters, content in blocks (shared) ---------- */
+.cn{font:900 22px/1 var(--song);color:var(--ink-faint)}
+.chn{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.ch{border-top:1px solid var(--hairline);margin-top:34px;padding-top:26px}
+.ch h2{margin:10px 0 0;font-size:clamp(22px,3.4cqi,30px);font-weight:700;line-height:1.18;letter-spacing:-.015em;text-wrap:balance}
+.pts{margin:12px 0 0;padding:0;list-style:none}
+.pts li{position:relative;padding-left:16px;margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink-soft);max-width:34em}
+.pts li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--ink-faint)}
+.figwrap{margin-top:18px;max-width:420px}
+.figwrap svg{display:block;width:100%;height:auto}
+.close{margin:36px 0 0;border-left:2px solid var(--ink);padding:4px 0 4px 16px}
+.ctx{margin-top:24px}
+/* B1: context fields + block cards */
+.v1 .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--hairline)}
+.v1 .fields div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline)}
+.v1 .fields dt{font:500 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.v1 .fields dd{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.v1 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.v1 .card{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:12px 14px}
+.v1 .card .tag{display:block;margin-bottom:8px}
+.v1 .card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.v1 .card b{display:block;font:600 22px/1.1 var(--sans);letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+@container site (min-width:560px){.v1 .fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.v1 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.v1 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* B2: lede + side chapter labels */
+.v2 .lede{margin:0;font:18px/1.55 var(--serif);color:var(--ink-soft);max-width:32em}
+.v2 .side{display:flex;align-items:baseline;gap:10px}
 @container site (min-width:900px){
-.vb .ch{grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr);gap:0 24px;align-items:start}
-.vb .ch .num{padding-top:4px}
-.vb .ch .box{grid-column:3}
-.vb .ch.nofig .txt{grid-column:2/4}
+.v2 .ch{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 28px}
+.v2 .side{flex-direction:column;gap:10px;position:sticky;top:76px;align-self:start}
+.v2 .ch h2{margin-top:0}
 }
-/* ---------- C: figure captions ---------- */
-.vc .plates{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 20px;margin-top:30px}
-.vc .plate .frame-in{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:12px;min-height:120px;display:grid;align-items:center}
-.vc .plate svg{display:block;width:100%;height:auto;max-height:190px}
-.vc .plate figcaption{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline}
-.vc .plate figcaption .n{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--accent-text)}
-.vc .plate figcaption b{font-size:15px;font-weight:600;line-height:1.3}
-.vc .plate figcaption span{grid-column:2;font-size:13.5px;line-height:1.45;color:var(--ink-muted)}
-.vc figure{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chips span{border:1px solid var(--hairline);background:var(--sheet);border-radius:2.5px;padding:5px 9px;font-size:12.5px;line-height:1.3}
-.chips.mess span{border-color:color-mix(in srgb,var(--umber) 55%,transparent);color:var(--umber)}
-.chips.clean span{border-color:var(--ink-soft);color:var(--ink)}
-.chips .x{border:0;background:none;padding:0;color:var(--indigo)}
-.vc .stack{display:grid;gap:10px}
-.vc .stack .tag{margin-bottom:-4px}
-@container site (min-width:560px){.vc .plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* B3: one key number leads each chapter */
+.v3 .setting{display:grid;gap:8px;margin:0;padding:14px 16px;background:var(--tint);border-radius:3px}
+.v3 .setting p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.v3 .setting .tag{margin-right:8px}
+.v3 .ch{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.v3 .key b{display:block;font:600 clamp(40px,7cqi,60px)/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.v3 .key span{display:block;margin-top:6px;font:12px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-muted)}
+.v3 .ch h2{margin-top:6px}
+@container site (min-width:560px){.v3 .ch{grid-template-columns:160px minmax(0,1fr);gap:0 28px}}
 /* ---------- Chinese panes ---------- */
 .doc{max-width:860px;margin:0 auto;padding:28px max(16px,3vw) 40px;font:15px/1.65 var(--sans);background:var(--sheet);min-height:100vh}
 .doc h2{font-size:22px;margin:28px 0 8px}.doc h2:first-child{margin-top:0}
@@ -194,7 +190,7 @@ svg text{font-family:var(--sans)}
 .doc code{font:13px var(--mono);background:var(--tint);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
 .doc .card{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:12px 16px;margin:10px 0}
 .doc .card.cur{box-shadow:inset 3px 0 0 var(--accent)}
-.doc .rec{font-weight:600;color:var(--accent-text)}
+.doc .rec{font-weight:600;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -205,89 +201,128 @@ svg text{font-family:var(--sans)}
 <!-- ================= DESIGN ================= -->
 <div class="pane on" id="p-design"><div class="frame" id="frame">
 
-<!-- ===== A: four blocks ===== -->
-<article class="variant va on" data-v="a">
+<!-- ===== 1: context fields + block cards ===== -->
+<article class="variant v1 on" data-v="a">
   <header class="hdr"><div class="in"><a class="brand" href="#a"><i></i><span>Mars</span></a><ul><li><a href="#a">About</a></li><li><a href="#a">Product</a></li><li><a href="#a">Projects</a></li><li><a class="cur" href="#a">Work</a></li><li><a href="#a">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
   <div class="sheet"><div class="room">
     <a class="back" href="#a">← Work</a>
-    <div class="box">
-      <div class="strip"><i></i><span>App - Jarvis</span></div>
-      <div class="pic fig" data-fig="jarvis"></div>
-      <div class="txt"><h1 style="font-size:clamp(22px,3.6cqi,30px)">Angular to React, with zero downtime</h1>
-        <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul></div>
-    </div>
-    <div class="stats">
-      <div><b>10+</b><span>nested UI layers</span></div>
-      <div><b>0</b><span>downtime during the move</span></div>
-      <div><b>20+</b><span>panels built in parallel</span></div>
-    </div>
-    <div class="blocks">
-      <section class="blk"><div class="kicker"><i></i>Problem</div><h2>Nobody wanted to touch it</h2>
-        <ul><li>Risk team's review dashboard, in Angular</li><li>One new panel needed backend config, a production DB script and backend RBAC</li></ul></section>
-      <section class="blk"><div class="kicker"><i></i>Move</div><h2>React inside Angular, leaves first</h2>
-        <ul><li>Pitched it until approved</li><li>Flattened to App → Dashboard → Panel</li><li>Panel config moved to the frontend</li></ul></section>
-      <section class="blk"><div class="kicker"><i></i>Buy-in</div><h2>No UX change, no API change</h2>
-        <ul><li>Incremental rollout, both stacks live</li></ul></section>
-      <section class="blk"><div class="kicker"><i></i>Result</div><h2>People built on it again</h2>
-        <ul><li>UI changes skip production DB scripts</li><li>Visibility rules run in the frontend</li></ul></section>
-      <section class="blk lesson-blk"><p class="lesson">A legacy system nobody wants to touch often hides real opportunity.</p></section>
-    </div>
+    <div class="kicker"><i></i>App - Jarvis</div>
+    <h1 style="margin-top:12px">Jarvis</h1>
+    <p class="tagline">Angular to React, with zero downtime.</p>
+    <dl class="fields ctx">
+      <div><dt>What</dt><dd>The risk team's internal dashboard for manual reviews</dd></div>
+      <div><dt>Stack</dt><dd>Angular, while the rest of the company used React</dd></div>
+      <div><dt>My role</dt><dd>Pitched the migration, designed the framework, handed out the panels</dd></div>
+      <div><dt>Where</dt><dd>WePay · Internal Experience</dd></div>
+      <div><dt>When</dt><dd><span class="tbd">待补: 年份</span></dd></div>
+      <div><dt>Team</dt><dd><span class="tbd">待补: 团队规模</span></dd></div>
+    </dl>
+
+    <section class="ch"><div class="cn">一</div><div class="chn">The problem</div><h2>Nobody wanted to touch it.</h2>
+      <div class="cards two">
+        <div class="card"><b>10+</b><p>nested UI layers</p></div>
+        <div class="card"><span class="tag">To add one panel</span><p>A backend config change, a production DB script run by SRE, new backend RBAC logic</p></div>
+      </div>
+      <div class="figwrap" data-fig="before"></div></section>
+
+    <section class="ch"><div class="cn">二</div><div class="chn">The move</div><h2>React inside Angular, leaves first.</h2>
+      <div class="cards">
+        <div class="card"><span class="tag">Not a rewrite</span><p>React runs inside the Angular app. Both stacks live, zero downtime.</p></div>
+        <div class="card"><span class="tag">Bottom-up</span><p>Leaf panels move first, then up the tree</p></div>
+        <div class="card"><span class="tag">Flat tree</span><p>App → Dashboard → Panel. Panel config and visibility move to the frontend.</p></div>
+      </div>
+      <div class="figwrap" data-fig="after"></div></section>
+
+    <section class="ch"><div class="cn">三</div><div class="chn">Buy-in</div><h2>Pitched until approved.</h2>
+      <div class="cards two">
+        <div class="card"><span class="tag">The idea</span><p>Our previous tech lead floated a React rewrite. I picked it up and kept pitching.</p></div>
+        <div class="card"><span class="tag">The case</span><p>No UX change, no API change, incremental rollout</p></div>
+      </div></section>
+
+    <section class="ch"><div class="cn">四</div><div class="chn">The result</div><h2>Engineers built on Jarvis again.</h2>
+      <div class="cards">
+        <div class="card"><b>0</b><p>production DB scripts for a UI-only change</p></div>
+        <div class="card"><span class="tag">Frontend</span><p>Visibility rules run in the frontend</p></div>
+        <div class="card"><b>20+</b><p>panels built by teammates in parallel, after docs, examples and a live POC</p></div>
+      </div>
+      <div class="figwrap" data-fig="handoff"></div></section>
+
+    <p class="close lesson">A legacy system nobody wants to touch often hides real opportunity.</p>
     <div class="next"><span class="tag">Next case</span>
       <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
   </div></div>
 </article>
 
-<!-- ===== B: one line per chapter ===== -->
-<article class="variant vb" data-v="b">
+<!-- ===== 2: lede + side chapter labels ===== -->
+<article class="variant v2" data-v="b">
   <header class="hdr"><div class="in"><a class="brand" href="#b"><i></i><span>Mars</span></a><ul><li><a href="#b">About</a></li><li><a href="#b">Product</a></li><li><a href="#b">Projects</a></li><li><a class="cur" href="#b">Work</a></li><li><a href="#b">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
   <div class="sheet"><div class="room">
     <a class="back" href="#b">← Work</a>
     <div class="kicker"><i></i>App - Jarvis</div>
     <h1 style="margin-top:12px">Jarvis</h1>
     <p class="tagline">Angular to React, with zero downtime.</p>
-    <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul>
+    <div class="ctx"><p class="lede">Jarvis was the risk team's internal dashboard for manual reviews. It was built in Angular, while the rest of the company had moved to React.</p>
+      <ul class="meta"><li><b>My role:</b> pitched it, designed the framework, handed out the panels</li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li><li><span class="tbd">待补: 团队规模</span></li></ul></div>
 
-    <section class="ch"><div class="num">一</div>
-      <div class="txt"><h2>Nobody wanted to touch it.</h2><p>Ten-plus nested layers. One new panel took backend config, a production DB script and backend RBAC.</p></div>
-      <div class="box"><div class="pic fig" data-fig="before" style="border:0"></div></div></section>
-    <section class="ch"><div class="num">二</div>
-      <div class="txt"><h2>React inside Angular, leaves first.</h2><p>Flattened to App → Dashboard → Panel. Both stacks live, zero downtime.</p></div>
-      <div class="box"><div class="pic fig" data-fig="after" style="border:0"></div></div></section>
-    <section class="ch nofig"><div class="num">三</div>
-      <div class="txt"><h2>Sold as no UX change, no API change.</h2><p>Pitched until approved, rolled out bit by bit.</p></div></section>
-    <section class="ch"><div class="num">四</div>
-      <div class="txt"><h2>20+ panels, built in parallel.</h2><p>Docs, examples and a live POC. Engineers contributed to Jarvis again.</p></div>
-      <div class="box"><div class="pic fig" data-fig="handoff" style="border:0"></div></div></section>
+    <section class="ch"><div class="side"><div class="cn">一</div><div class="chn">The problem</div></div><div>
+      <h2>Nobody wanted to touch it.</h2>
+      <ul class="pts"><li>10+ nested UI layers</li><li>One new panel took a backend config change, a production DB script run by SRE, and new backend RBAC logic</li></ul>
+      <div class="figwrap" data-fig="before"></div></div></section>
 
+    <section class="ch"><div class="side"><div class="cn">二</div><div class="chn">The move</div></div><div>
+      <h2>React inside Angular, leaves first.</h2>
+      <ul class="pts"><li>No big-bang rewrite. Both stacks live, zero downtime.</li><li>Flattened into App → Dashboard → Panel</li><li>Panel config and visibility moved to the frontend</li></ul>
+      <div class="figwrap" data-fig="after"></div></div></section>
+
+    <section class="ch"><div class="side"><div class="cn">三</div><div class="chn">Buy-in</div></div><div>
+      <h2>Pitched until approved.</h2>
+      <ul class="pts"><li>Our previous tech lead floated a React rewrite; I picked it up</li><li>For PM and managers: no UX change, no API change, incremental rollout</li></ul></div></section>
+
+    <section class="ch"><div class="side"><div class="cn">四</div><div class="chn">The result</div></div><div>
+      <h2>Engineers built on Jarvis again.</h2>
+      <ul class="pts"><li>UI-only changes no longer needed production DB scripts</li><li>Visibility rules run in the frontend</li><li>Docs, examples and a live POC: 20+ panels built by teammates in parallel</li></ul>
+      <div class="figwrap" data-fig="handoff"></div></div></section>
+
+    <p class="close lesson">A legacy system nobody wants to touch often hides real opportunity.</p>
     <div class="next"><span class="tag">Next case</span>
       <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
   </div></div>
 </article>
 
-<!-- ===== C: figures with captions ===== -->
-<article class="variant vc" data-v="c">
+<!-- ===== 3: one key number leads each chapter ===== -->
+<article class="variant v3" data-v="c">
   <header class="hdr"><div class="in"><a class="brand" href="#c"><i></i><span>Mars</span></a><ul><li><a href="#c">About</a></li><li><a href="#c">Product</a></li><li><a href="#c">Projects</a></li><li><a class="cur" href="#c">Work</a></li><li><a href="#c">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
   <div class="sheet"><div class="room">
     <a class="back" href="#c">← Work</a>
     <div class="kicker"><i></i>App - Jarvis</div>
-    <h1 style="margin-top:12px">Angular to React, with zero downtime</h1>
-    <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul>
-
-    <div class="plates">
-      <figure class="plate"><div class="frame-in" data-fig="nest"></div>
-        <figcaption><span class="n">01</span><b>10+ nested layers</b><span>Nobody wanted to touch it.</span></figcaption></figure>
-      <figure class="plate"><div class="frame-in"><div class="stack">
-          <span class="tag" style="color:var(--umber)">Before</span>
-          <div class="chips mess"><span>Backend config</span><span class="x">+</span><span>Prod DB script, by SRE</span><span class="x">+</span><span>Backend RBAC</span></div>
-          <span class="tag">After</span>
-          <div class="chips clean"><span>Panel config in the frontend</span></div></div></div>
-        <figcaption><span class="n">02</span><b>Adding one panel</b><span>UI changes no longer need production DB scripts.</span></figcaption></figure>
-      <figure class="plate"><div class="frame-in" data-fig="tree"></div>
-        <figcaption><span class="n">03</span><b>React inside Angular, leaves first</b><span>App → Dashboard → Panel. Zero downtime, no API change.</span></figcaption></figure>
-      <figure class="plate"><div class="frame-in" data-fig="handoff"></div>
-        <figcaption><span class="n">04</span><b>20+ panels, in parallel</b><span>Docs, examples and a live POC. Engineers contributed again.</span></figcaption></figure>
+    <h1 style="margin-top:12px">Jarvis</h1>
+    <p class="tagline">Angular to React, with zero downtime.</p>
+    <div class="setting ctx">
+      <p><span class="tag">Setting</span>The risk team's internal dashboard for manual reviews, built in Angular in a React company.</p>
+      <p><span class="tag">My role</span>Pitched the migration, designed the framework, handed out the panels.</p>
+      <p><span class="tag">When</span>WePay · Internal Experience · <span class="tbd">待补: 年份</span> · <span class="tbd">待补: 团队规模</span></p>
     </div>
 
+    <section class="ch"><div class="key"><div class="cn">一</div><div class="chn">The problem</div><b style="margin-top:12px">10+</b><span>nested UI layers</span></div><div>
+      <h2>Nobody wanted to touch it.</h2>
+      <ul class="pts"><li>One new panel took a backend config change, a production DB script run by SRE, and new backend RBAC logic</li></ul>
+      <div class="figwrap" data-fig="nest"></div></div></section>
+
+    <section class="ch"><div class="key"><div class="cn">二</div><div class="chn">The move</div><b style="margin-top:12px">0</b><span>downtime</span></div><div>
+      <h2>React inside Angular, leaves first.</h2>
+      <ul class="pts"><li>No big-bang rewrite: both stacks live in one app</li><li>Flattened into App → Dashboard → Panel</li><li>Panel config and visibility moved to the frontend</li></ul>
+      <div class="figwrap" data-fig="tree"></div></div></section>
+
+    <section class="ch"><div class="key"><div class="cn">三</div><div class="chn">Buy-in</div><b style="margin-top:12px">0</b><span>UX or API changes</span></div><div>
+      <h2>Pitched until approved.</h2>
+      <ul class="pts"><li>Our previous tech lead floated a React rewrite; I picked it up</li><li>Sold to PM and managers as an incremental rollout</li></ul></div></section>
+
+    <section class="ch"><div class="key"><div class="cn">四</div><div class="chn">The result</div><b style="margin-top:12px">20+</b><span>panels in parallel</span></div><div>
+      <h2>Engineers built on Jarvis again.</h2>
+      <ul class="pts"><li>UI-only changes no longer needed production DB scripts</li><li>Visibility rules run in the frontend</li><li>Docs, examples and a live POC let teammates take the panels</li></ul>
+      <div class="figwrap" data-fig="handoff"></div></div></section>
+
+    <p class="close lesson">A legacy system nobody wants to touch often hides real opportunity.</p>
     <div class="next"><span class="tag">Next case</span>
       <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
   </div></div>
@@ -298,17 +333,24 @@ svg text{font-family:var(--sans)}
 <!-- ================= DECISIONS ================= -->
 <div class="pane" id="p-decisions"><div class="doc">
   <h2>决策 Decisions</h2>
+  <h3>Round 3 · 2026-12-04</h3>
+  <ul>
+    <li><b>你选的：</b>Round 2 的 B（一章一句话）方向：内容分章讲。A 四块卡片、C 图配图注去掉了。</li>
+    <li><b>新规则 · 红色：</b>红字不拿来标东西。章节号（一二三四）、待补、编号这些标记都不用红字；红色只留给印章、名字前的小圆点、导航当前项下面那条线这类小记号。这一轮章节号改成浅墨色，待补改成灰色虚线框。</li>
+    <li><b>新规则 · Display box：</b>display box 只在首页 Work 里当缩略图用，详情页里不用。这一轮详情页的图直接放在纸上，不套盒子。页尾的 next case 是下一个 case 的缩略图，所以它还是 display box。</li>
+    <li><b>你的角色：</b>写进了开头的 context：Pitched the migration, designed the framework, handed out the panels。都来自你粗稿的 Jarvis 故事。</li>
+    <li><b>这一轮：</b>还是一章一块，但每章不限一句话，按块来讲；最前面加了 context。三版只在「context 怎么放、每章内容怎么分块」上不同：1 字段 + 卡片 · 2 导语 + 侧栏章名 · 3 每章一个数字领头。</li>
+    <li><b>还开着：</b>选哪版（或混搭）；年份、团队规模；要不要提外包（这一轮没提）；SRE、RBAC 要不要泛化；「0」当数字用行不行（第 1、3 版用到）。</li>
+  </ul>
   <h3>Round 2 · 2026-12-04</h3>
   <ul>
     <li><b>你的反馈：</b>Round 1 三版都不满意，字太长，没人会看完；结尾的 next case 钩子保留。</li>
-    <li><b>这一轮：</b>每个意思一块，每块一个短标题加一两行。三版只在「怎么切块」上不同：A 四块卡片 · B 一章一句话 · C 图配图注。三版结尾都是 next case 盒子。</li>
-    <li><b>保留：</b>v1 骨架（header、desk + sheet、display box、Jarvis figure、paper / ink 主题）；next case 盒子。</li>
-    <li><b>去掉的 Round 1：</b>A 展开的盒子 + STAR 四段、B 章节 + 人物卡 + rail、C Before / After 五行对照。原因都是正文太长（每版 300 词上下）。rail 和人物卡这一轮也不再用。</li>
-    <li><b>放的位置：</b>样稿从 artifact 搬进 repo：<code>design/mockup/mockup-work-jarvis.html</code>，用 PR 描述里的 raw.githack 链接看，不再发单独的 artifact。</li>
-    <li><b>还开着：</b>方向（A / B / C 或混搭）；年份、团队规模；「0」当 zero downtime 的数字能不能用；要不要提 risk team 和外包；P0 故事放不放；SRE、RBAC 这类内部说法要不要泛化。</li>
+    <li><b>画了三版：</b>A 四块卡片（三个数字 + Problem / Move / Buy-in / Result）、B 一章一句话（四章，每章一句标题加一行，配半张图）、C 图配图注（四张小图配图注）。</li>
+    <li><b>放的位置：</b>样稿从 artifact 搬进 repo，用 PR 描述里的 raw.githack 链接看。</li>
+    <li><b>结果：</b>选 B。A、C 去掉。</li>
   </ul>
   <h3>Round 1 · 2026-12-04</h3>
-  <ul><li>改用 v1 骨架重画三版：A 展开的盒子、B 章节 + rail、C Before / After 对照。骨架对了，字太多。</li></ul>
+  <ul><li>改用 v1 骨架重画三版：A 展开的盒子、B 章节 + rail、C Before / After 对照。骨架对了，字太多（每版 300 词上下）。rail 和人物卡之后不再用。</li></ul>
   <h3>Round 0 · 2026-12-04</h3>
   <ul><li>四个方向，用的是旧样稿的视觉，底子不对。</li></ul>
 </div></div>
@@ -316,33 +358,35 @@ svg text{font-family:var(--sans)}
 <!-- ================= NOTES ================= -->
 <div class="pane" id="p-notes"><div class="doc">
   <h2>笔记 Notes</h2>
-  <h3>三个方向</h3>
-  <div class="card" data-n="a"><b>A 四块卡片 · Blocks</b> <span class="rec">推荐</span>
-    <ul><li><b>做法：</b>开头是首页那个 App - Jarvis 盒子，标题一句话；下面三个数字（10+ / 0 / 20+），再是四块卡片：Problem、Move、Buy-in、Result，每块一个短标题加一到三条短句；最后一句话的 takeaway。</li>
-    <li><b>正文：</b>约 80 词。扫一眼数字和四个标题就知道整件事。</li>
-    <li><b>代价：</b>像简历卡片，叙事感最弱；三个数字里「0」指 zero downtime，要你确认这样用可以。</li></ul></div>
-  <div class="card" data-n="b"><b>B 一章一句话 · One line per chapter</b>
-    <ul><li><b>做法：</b>一二三四四章，每章一个大字标题句加一行小字，Jarvis figure 拆成 Before、After 两半放在旁边，第四章配交接图。</li>
-    <li><b>正文：</b>约 70 词。读起来最像在讲故事，节奏最慢。</li>
-    <li><b>代价：</b>页面最长（四章都要滚），图拆开之后单看每半信息少一点。</li></ul></div>
-  <div class="card" data-n="c"><b>C 图配图注 · Figure captions</b>
-    <ul><li><b>做法：</b>四张小图排成两列，每张下面编号 + 一个短标题 + 一行图注：嵌套层、加一个面板前后、三层树、交接。</li>
-    <li><b>正文：</b>约 50 词，三版里最少。图先行，文字只是标签。</li>
-    <li><b>代价：</b>「为什么做、怎么说服的」几乎没地方放；第二张是文字块不是图，后面可以换成截图或图。</li></ul></div>
+  <h3>三个版本（都在 B 方向里）</h3>
+  <div class="card" data-n="a"><b>1 字段 + 卡片 · Fields and cards</b> <span class="rec">推荐</span>
+    <ul><li><b>Context：</b>标题下一张字段表：What、Stack、My role、Where、When、Team。</li>
+    <li><b>每章：</b>章节号 + 章名 + 一句标题，下面两到三张小卡片，每张一个小标签加一两行；第一、二、四章下面配图。</li>
+    <li><b>好处：</b>扫一眼字段表就知道背景和你的角色；卡片让每章的内容分得最清楚。</li>
+    <li><b>代价：</b>卡片多了会有点像表格，叙事感比 2 弱。</li></ul></div>
+  <div class="card" data-n="b"><b>2 导语 + 侧栏章名 · Lede and side labels</b>
+    <ul><li><b>Context：</b>两句话的导语（衬线字），下面一行 meta，写你的角色、组、年份、团队。</li>
+    <li><b>每章：</b>桌面左边一栏放章节号和章名，滚动时跟着停住；右边一句标题加两到三条短句和图。手机上章名在标题上面。</li>
+    <li><b>好处：</b>最像在读一篇短文，节奏最顺。</li>
+    <li><b>代价：</b>短句是列表，块感不如 1 强。</li></ul></div>
+  <div class="card" data-n="c"><b>3 数字领头 · A number per chapter</b>
+    <ul><li><b>Context：</b>一块浅底的 Setting：背景、你的角色、时间各一行。</li>
+    <li><b>每章：</b>左边一个大数字（10+ / 0 downtime / 0 UX or API changes / 20+），右边标题加短句和小图。</li>
+    <li><b>好处：</b>数字最抓眼，扫完四个数字就有印象。</li>
+    <li><b>代价：</b>两个「0」挨着有点重复；数字要都站得住。</li></ul></div>
 
   <h3>这一版里会动的东西</h3>
   <ul>
     <li>Header 的印章：点一下在 paper 和 ink 之间切换（墨 / 纸；悬停微转放大，按下缩小，0.25s）。</li>
+    <li>第 2 版桌面宽度下，左栏章名在滚动时停在 header 下面，直到这一章滚完。</li>
     <li>Next case 盒子的 View more 弹出 Coming soon，约 1.3s 后消失。</li>
     <li>减少动态效果时直接切换。</li>
   </ul>
   <h3>内容</h3>
   <ul>
-    <li>所有短句都是从你粗稿 Jarvis 故事里压出来的，没有加新的事实或数字。三个数字 10+、20+ 和 zero downtime 都是粗稿里的。</li>
-    <li>红色虚线框是待补：年份。团队规模这一轮没放位置，需要的话加在标题下那行。</li>
-    <li>粗稿写的是「前任 tech lead 提过，我接过来反复提案」，所以 meta 行写 Pitched and designed，没写 Proposed。</li>
-    <li>A 的 Problem 块提到了 risk team；外包（contractors）三版都没提。要不要提、提哪个，等你定。</li>
-    <li>骨架参照的文件和上一轮一样：<code>main</code> @ <code>8cf3a90</code> 的 design-language、globals.css、fonts.ts、home.md、SiteHeader、theme-toggle、work-section.md、JarvisFigure / figurePen、workSection.ts、display-box.md、DisplayBox。</li>
+    <li>所有句子都从你粗稿的 Jarvis 故事里压出来，没加新的事实或数字。</li>
+    <li>灰色虚线框是待补：年份、团队规模。</li>
+    <li>外包（contractors）这一轮没提，Stack 只写 Angular 对 React。</li>
   </ul>
 </div></div>
 
@@ -353,22 +397,25 @@ svg text{font-family:var(--sans)}
   <ul>
     <li>Case page（#14）：从 Work 里那个 case 的 View more 进入。这一页是 App - Jarvis。</li>
     <li>外壳和首页一样：header（Work 高亮）、desk + sheet、paper / ink 主题、印章。Back link「← Work」回到 <code>#work</code>。</li>
-    <li>文字规则：一个意思一块，块标题一句话，块内最多三行短句。</li>
-    <li>Next case：页面最后是下一个 case 的 display box，View more 进它的页面，没有页面时弹 Coming soon。</li>
+    <li>颜色：红色只做小记号（印章、圆点、导航当前线），不做文字颜色；章节号、待补、标签用墨色或灰色。</li>
+    <li>Display box 只在首页当缩略图；详情页的图直接放在 sheet 上，不套盒子。</li>
+    <li>结构：Heading（kicker + 名字 + 一句话）→ Context → 四章（一 The problem、二 The move、三 Buy-in、四 The result）→ 一句 takeaway → Next case。</li>
+    <li>文字规则：每章一句标题，下面按块讲，每块一两行。</li>
+    <li>Next case：页面最后是下一个 case 的 display box（缩略图），View more 进它的页面，没有页面时弹 Coming soon。</li>
   </ul>
-  <h3>A 四块卡片</h3>
-  <ul><li>Hero box（App - Jarvis + figure + 标题 + meta 行）→ Stats（三格）→ Blocks（Problem / Move / Buy-in / Result，桌面 2 列，手机 1 列）→ Takeaway 一句 → Next case。</li></ul>
-  <h3>B 一章一句话</h3>
-  <ul><li>Heading（kicker + Jarvis + 一句话 + meta）→ 四章（宋体章节号、标题句、一行，桌面右侧放图，手机图在下）→ Next case。</li></ul>
-  <h3>C 图配图注</h3>
-  <ul><li>Heading → Plates（四张，桌面 2 列，手机 1 列；编号、短标题、一行图注）→ Next case。</li></ul>
+  <h3>1 字段 + 卡片</h3>
+  <ul><li>Context = 字段表（桌面两列，手机一列）；每章 = 标题 + 2–3 张卡片（桌面并排，手机竖排）+ 可选图。</li></ul>
+  <h3>2 导语 + 侧栏章名</h3>
+  <ul><li>Context = 两句导语 + meta 行；每章 = 桌面左栏章名（sticky）+ 右栏标题、短句、图；手机章名在上。</li></ul>
+  <h3>3 数字领头</h3>
+  <ul><li>Context = Setting 块（三行）；每章 = 左边大数字和说明 + 右边标题、短句、图；手机数字在上。</li></ul>
 </div></div>
 
 <div class="dock">
-  <div class="pill" id="vsel" role="group" aria-label="方向">
-    <button data-v="a" aria-pressed="true">A 四块卡片</button>
-    <button data-v="b" aria-pressed="false">B 一章一句话</button>
-    <button data-v="c" aria-pressed="false">C 图配图注</button>
+  <div class="pill" id="vsel" role="group" aria-label="版本">
+    <button data-v="a" aria-pressed="true">1 字段 + 卡片</button>
+    <button data-v="b" aria-pressed="false">2 侧栏章名</button>
+    <button data-v="c" aria-pressed="false">3 数字领头</button>
     <button class="dev" id="dev" aria-pressed="false">手机框 390</button>
   </div>
   <div class="pill" role="tablist" aria-label="视图">
