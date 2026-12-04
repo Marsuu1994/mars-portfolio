@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis case page · Round 2</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&text=%E5%A2%A8%E7%BA%B8%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap">
+<style>
+/* VOICE  the portfolio's own v1 skeleton (/v1 on main @ 8cf3a90): calm paper, ink, one red
+   IDEA   Round 2: short. Each idea is one block or one line; nothing longer than a sentence or two
+   PICTURE the real Jarvis complexity figure (JarvisFigure.tsx), ported with its pen and words
+   COLOUR themes.md paper / ink variables, umber for the messy side, indigo for direction, red only as accent
+   TYPE   Geist + Geist Mono as in the skeleton, Source Serif 4 for the few story lines
+   LAYOUT desk + sheet (2/3 of the window, min 560px) at 900px and up; below it the page is one sheet */
+:root,[data-theme=paper],[data-theme=light]{
+--desk:#ece8df;--sheet:#fbfaf6;--card:#fdfcf9;--desk-veil:rgba(236,232,223,.74);--sheet-shadow:rgba(40,34,26,.08);
+--ink:#1b1a18;--ink-soft:#3d3b37;--ink-muted:#6b665e;--ink-faint:#a9a49b;--wash:#e3dfd6;
+--hairline:rgba(27,26,24,.12);--tint:rgba(27,26,24,.07);--accent:#b3262a;--on-accent:#fbf8f2;--accent-text:#b3262a;
+--indigo:#3d5a6c;--umber:#8a5a3c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+--desk:#1a1917;--sheet:#232220;--card:#262523;--desk-veil:rgba(26,25,23,.74);--sheet-shadow:rgba(0,0,0,.3);
+--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;--wash:#33312e;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.09);--accent:#d8443f;--on-accent:#160f0e;--accent-text:#e8695a;
+--indigo:#9dbccd;--umber:#d1a283;color-scheme:dark}}
+[data-theme=ink],[data-theme=dark]{
+--desk:#1a1917;--sheet:#232220;--card:#262523;--desk-veil:rgba(26,25,23,.74);--sheet-shadow:rgba(0,0,0,.3);
+--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;--wash:#33312e;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.09);--accent:#d8443f;--on-accent:#160f0e;--accent-text:#e8695a;
+--indigo:#9dbccd;--umber:#d1a283;color-scheme:dark}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--fibers:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+--sans:"Geist","Helvetica Neue",Arial,"PingFang SC","Noto Sans SC",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+--serif:"Source Serif 4",Georgia,"Noto Serif SC",serif;--song:"Noto Serif SC","Songti SC",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.pane{display:none}.pane.on{display:block}
+/* ---------- mockup dock (floating, bottom) ---------- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 16px)}
+.pill{display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--hairline),0 8px 28px var(--sheet-shadow);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.pill button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:38px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--ink-muted)}
+.pill button[aria-pressed=true],.pill button[aria-selected=true]{background:var(--ink);color:var(--sheet)}
+.pill button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill .dev{border-left:1px solid var(--hairline);border-radius:0 999px 999px 0}
+@media(max-width:700px){.pill .dev{display:none}}
+/* ---------- frame: the drawn site, container-sized so the phone toggle works ---------- */
+.frame{container:site/inline-size;background:var(--desk);background-image:var(--grain),var(--fibers)}
+.frame.phone{width:390px;max-width:100%;margin:16px auto;border:10px solid var(--ink-soft);border-radius:38px;overflow:clip}
+.variant{display:none}.variant.on{display:block}
+.tbd{border:1px dashed var(--accent);color:var(--accent-text);border-radius:3px;padding:0 5px;font:12px/1.6 var(--sans);white-space:nowrap}
+/* header: SiteHeader.tsx */
+.hdr{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--hairline);background:var(--desk-veil);backdrop-filter:blur(10px)}
+.hdr .in{margin:0 auto;display:flex;align-items:center;height:50px;gap:16px;padding:0 16px}
+.brand{margin-right:auto;display:inline-flex;align-items:center;gap:0;font-size:15px;font-weight:600;letter-spacing:.01em;text-decoration:none}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.brand span{display:none}
+.hdr ul{list-style:none;margin:0;padding:0;display:flex;gap:16px}
+.hdr li a{display:block;position:relative;padding:6px 0;font-size:12.5px;letter-spacing:.02em;color:var(--ink-muted);text-decoration:none;white-space:nowrap}
+.hdr li a:hover{color:var(--ink)}
+.hdr li a.cur{color:var(--ink)}.hdr li a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent)}
+.seal{width:32px;height:32px;flex:none;border:0;padding:0;border-radius:3px;background:var(--accent);opacity:.92;color:var(--on-accent);font:900 17px/1 var(--song);display:grid;place-items:center;transform:rotate(-4deg);filter:url(#seal-rough);cursor:pointer;transition:transform .25s ease}
+.seal:hover{transform:rotate(-1deg) scale(1.06);opacity:1}
+.seal:active{transform:rotate(-4deg) scale(.94)}
+.seal .k{display:none}
+:root[data-theme=ink] .seal .p,:root[data-theme=dark] .seal .p{display:none}:root[data-theme=ink] .seal .k,:root[data-theme=dark] .seal .k{display:inline}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .seal .p{display:none}:root:not([data-theme]) .seal .k{display:inline}}
+@container site (min-width:560px){.hdr .in{height:56px;gap:24px;padding:0 24px}.brand{gap:8px}.brand span{display:inline}.hdr ul{gap:26px}.hdr li a{font-size:13px}}
+@container site (min-width:900px){.hdr .in,.sheet{width:max(560px,calc(100cqw * 2 / 3))}}
+/* sheet */
+.sheet{margin:0 auto;background:var(--sheet);background-image:var(--grain);min-height:100vh}
+@container site (min-width:900px){.sheet{box-shadow:0 0 0 1px var(--hairline),0 24px 70px var(--sheet-shadow)}}
+.room{padding:28px 16px 64px}
+@container site (min-width:900px){.room{padding:40px 56px 72px}}
+.back{display:inline-block;font:12px/1 var(--mono);letter-spacing:.08em;color:var(--ink-muted);text-decoration:none;text-transform:uppercase;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+h1{margin:0;font-weight:700;font-size:clamp(28px,5cqi,44px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.tagline{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--ink-muted)}
+.kicker{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.tag{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--ink-muted)}
+.meta b{font-weight:500;color:var(--ink-soft)}
+.lesson{margin:0;font:italic 18px/1.45 var(--serif);color:var(--ink-soft);text-wrap:balance}
+/* display box: DisplayBox.tsx */
+.box{background:var(--card);border:1px solid var(--hairline);border-radius:3px}
+.box .strip{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--hairline);padding:9px 14px;font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.box .strip i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.box .pic{border-bottom:1px solid var(--hairline)}
+.box .pic svg{display:block;width:100%;height:auto}
+.box .txt{padding:12px 14px 14px}
+.box .txt .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.box .txt h3{margin:0;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
+.box .txt p{margin:6px 0 0;font-size:13.5px;color:var(--ink-muted)}
+.vm{border:0;background:none;padding:0;cursor:pointer;white-space:nowrap;font-size:12px;letter-spacing:.02em;color:var(--accent-text);text-decoration:none}
+.vm:hover{text-decoration:underline;text-underline-offset:3px}
+.next{margin-top:44px}
+.next .tag{display:block;margin-bottom:10px}
+.next .box{max-width:560px}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--sheet);font:500 12px/1 var(--mono);letter-spacing:.08em;padding:9px 14px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.toast.on{opacity:1}
+/* figure pen: figurePen.tsx */
+svg text{font-family:var(--sans)}
+.pw{font-size:11px;fill:var(--ink-soft)}.ph{font-size:11px;font-weight:600;fill:var(--ink)}.pc{font-size:12px;font-weight:500;fill:var(--ink)}
+.pt{font:500 9.5px var(--mono);letter-spacing:.08em;fill:var(--ink-muted)}.pd{font:10px var(--mono);fill:var(--indigo)}
+.po{font-size:10.5px;font-weight:500;fill:var(--card)}
+.pbox{fill:var(--card);stroke:var(--ink-soft);stroke-width:1}.pdash{fill:var(--card);stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:3 3}
+.psolid{fill:var(--ink-soft);stroke:none}.pnest{fill:none;stroke:var(--umber);stroke-width:1;opacity:.8}
+.pline{fill:none;stroke:var(--ink-soft);stroke-width:1.1}.pway{fill:none;stroke:var(--indigo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pdot{fill:none;stroke:var(--indigo);stroke-width:1.3;stroke-dasharray:2 4;stroke-linecap:round}
+.fig .wide{display:none}.fig .narrow{display:block}
+@container site (min-width:560px){.fig .wide{display:block}.fig .narrow{display:none}}
+/* ---------- A: four blocks ---------- */
+.va .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border-block:1px solid var(--hairline)}
+.va .stats div{padding:14px 0 14px 12px;border-left:1px solid var(--hairline)}
+.va .stats div:first-child{border-left:0;padding-left:0}
+.va .stats b{display:block;font:600 clamp(26px,4.4cqi,38px)/1 var(--sans);letter-spacing:-.02em}
+.va .stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--ink-muted)}
+.va .blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
+.va .blk{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:14px 16px 16px}
+.va .blk h2{margin:12px 0 8px;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.va .blk ul{margin:0;padding:0;list-style:none}
+.va .blk li{position:relative;padding-left:14px;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.va .blk li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--ink-faint)}
+.va .blk.lesson-blk{grid-column:1/-1;background:none;border:0;border-left:2px solid var(--accent);border-radius:0;padding:4px 0 4px 16px}
+@container site (min-width:560px){.va .blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- B: one line per chapter ---------- */
+.vb .ch{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:30px 0 6px;border-top:1px solid var(--hairline);margin-top:30px}
+.vb .ch:first-of-type{margin-top:26px}
+.vb .num{font:900 26px/1 var(--song);color:var(--accent)}
+.vb .ch h2{margin:0;font-size:clamp(24px,3.8cqi,34px);font-weight:700;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.vb .ch p{margin:6px 0 0;font:17px/1.5 var(--serif);color:var(--ink-soft);max-width:30em}
+.vb .ch .box{max-width:440px}
+@container site (min-width:900px){
+.vb .ch{grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr);gap:0 24px;align-items:start}
+.vb .ch .num{padding-top:4px}
+.vb .ch .box{grid-column:3}
+.vb .ch.nofig .txt{grid-column:2/4}
+}
+/* ---------- C: figure captions ---------- */
+.vc .plates{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 20px;margin-top:30px}
+.vc .plate .frame-in{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:12px;min-height:120px;display:grid;align-items:center}
+.vc .plate svg{display:block;width:100%;height:auto;max-height:190px}
+.vc .plate figcaption{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline}
+.vc .plate figcaption .n{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--accent-text)}
+.vc .plate figcaption b{font-size:15px;font-weight:600;line-height:1.3}
+.vc .plate figcaption span{grid-column:2;font-size:13.5px;line-height:1.45;color:var(--ink-muted)}
+.vc figure{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips span{border:1px solid var(--hairline);background:var(--sheet);border-radius:2.5px;padding:5px 9px;font-size:12.5px;line-height:1.3}
+.chips.mess span{border-color:color-mix(in srgb,var(--umber) 55%,transparent);color:var(--umber)}
+.chips.clean span{border-color:var(--ink-soft);color:var(--ink)}
+.chips .x{border:0;background:none;padding:0;color:var(--indigo)}
+.vc .stack{display:grid;gap:10px}
+.vc .stack .tag{margin-bottom:-4px}
+@container site (min-width:560px){.vc .plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- Chinese panes ---------- */
+.doc{max-width:860px;margin:0 auto;padding:28px max(16px,3vw) 40px;font:15px/1.65 var(--sans);background:var(--sheet);min-height:100vh}
+.doc h2{font-size:22px;margin:28px 0 8px}.doc h2:first-child{margin-top:0}
+.doc h3{font-size:16px;margin:18px 0 6px}
+.doc ul,.doc ol{padding-left:20px;margin:6px 0 10px}.doc li{margin-bottom:4px}
+.doc code{font:13px var(--mono);background:var(--tint);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.doc .card{background:var(--card);border:1px solid var(--hairline);border-radius:3px;padding:12px 16px;margin:10px 0}
+.doc .card.cur{box-shadow:inset 3px 0 0 var(--accent)}
+.doc .rec{font-weight:600;color:var(--accent-text)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="seal-rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
+<div class="toast" id="toast" role="status">Coming soon</div>
+
+<!-- ================= DESIGN ================= -->
+<div class="pane on" id="p-design"><div class="frame" id="frame">
+
+<!-- ===== A: four blocks ===== -->
+<article class="variant va on" data-v="a">
+  <header class="hdr"><div class="in"><a class="brand" href="#a"><i></i><span>Mars</span></a><ul><li><a href="#a">About</a></li><li><a href="#a">Product</a></li><li><a href="#a">Projects</a></li><li><a class="cur" href="#a">Work</a></li><li><a href="#a">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
+  <div class="sheet"><div class="room">
+    <a class="back" href="#a">← Work</a>
+    <div class="box">
+      <div class="strip"><i></i><span>App - Jarvis</span></div>
+      <div class="pic fig" data-fig="jarvis"></div>
+      <div class="txt"><h1 style="font-size:clamp(22px,3.6cqi,30px)">Angular to React, with zero downtime</h1>
+        <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul></div>
+    </div>
+    <div class="stats">
+      <div><b>10+</b><span>nested UI layers</span></div>
+      <div><b>0</b><span>downtime during the move</span></div>
+      <div><b>20+</b><span>panels built in parallel</span></div>
+    </div>
+    <div class="blocks">
+      <section class="blk"><div class="kicker"><i></i>Problem</div><h2>Nobody wanted to touch it</h2>
+        <ul><li>Risk team's review dashboard, in Angular</li><li>One new panel needed backend config, a production DB script and backend RBAC</li></ul></section>
+      <section class="blk"><div class="kicker"><i></i>Move</div><h2>React inside Angular, leaves first</h2>
+        <ul><li>Pitched it until approved</li><li>Flattened to App → Dashboard → Panel</li><li>Panel config moved to the frontend</li></ul></section>
+      <section class="blk"><div class="kicker"><i></i>Buy-in</div><h2>No UX change, no API change</h2>
+        <ul><li>Incremental rollout, both stacks live</li></ul></section>
+      <section class="blk"><div class="kicker"><i></i>Result</div><h2>People built on it again</h2>
+        <ul><li>UI changes skip production DB scripts</li><li>Visibility rules run in the frontend</li></ul></section>
+      <section class="blk lesson-blk"><p class="lesson">A legacy system nobody wants to touch often hides real opportunity.</p></section>
+    </div>
+    <div class="next"><span class="tag">Next case</span>
+      <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
+  </div></div>
+</article>
+
+<!-- ===== B: one line per chapter ===== -->
+<article class="variant vb" data-v="b">
+  <header class="hdr"><div class="in"><a class="brand" href="#b"><i></i><span>Mars</span></a><ul><li><a href="#b">About</a></li><li><a href="#b">Product</a></li><li><a href="#b">Projects</a></li><li><a class="cur" href="#b">Work</a></li><li><a href="#b">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
+  <div class="sheet"><div class="room">
+    <a class="back" href="#b">← Work</a>
+    <div class="kicker"><i></i>App - Jarvis</div>
+    <h1 style="margin-top:12px">Jarvis</h1>
+    <p class="tagline">Angular to React, with zero downtime.</p>
+    <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul>
+
+    <section class="ch"><div class="num">一</div>
+      <div class="txt"><h2>Nobody wanted to touch it.</h2><p>Ten-plus nested layers. One new panel took backend config, a production DB script and backend RBAC.</p></div>
+      <div class="box"><div class="pic fig" data-fig="before" style="border:0"></div></div></section>
+    <section class="ch"><div class="num">二</div>
+      <div class="txt"><h2>React inside Angular, leaves first.</h2><p>Flattened to App → Dashboard → Panel. Both stacks live, zero downtime.</p></div>
+      <div class="box"><div class="pic fig" data-fig="after" style="border:0"></div></div></section>
+    <section class="ch nofig"><div class="num">三</div>
+      <div class="txt"><h2>Sold as no UX change, no API change.</h2><p>Pitched until approved, rolled out bit by bit.</p></div></section>
+    <section class="ch"><div class="num">四</div>
+      <div class="txt"><h2>20+ panels, built in parallel.</h2><p>Docs, examples and a live POC. Engineers contributed to Jarvis again.</p></div>
+      <div class="box"><div class="pic fig" data-fig="handoff" style="border:0"></div></div></section>
+
+    <div class="next"><span class="tag">Next case</span>
+      <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
+  </div></div>
+</article>
+
+<!-- ===== C: figures with captions ===== -->
+<article class="variant vc" data-v="c">
+  <header class="hdr"><div class="in"><a class="brand" href="#c"><i></i><span>Mars</span></a><ul><li><a href="#c">About</a></li><li><a href="#c">Product</a></li><li><a href="#c">Projects</a></li><li><a class="cur" href="#c">Work</a></li><li><a href="#c">Contact</a></li></ul><button class="seal" type="button" aria-label="Switch paper and ink"><span class="p">墨</span><span class="k">纸</span></button></div></header>
+  <div class="sheet"><div class="room">
+    <a class="back" href="#c">← Work</a>
+    <div class="kicker"><i></i>App - Jarvis</div>
+    <h1 style="margin-top:12px">Angular to React, with zero downtime</h1>
+    <ul class="meta"><li><b>Pitched and designed</b></li><li>WePay · Internal Experience</li><li><span class="tbd">待补: 年份</span></li></ul>
+
+    <div class="plates">
+      <figure class="plate"><div class="frame-in" data-fig="nest"></div>
+        <figcaption><span class="n">01</span><b>10+ nested layers</b><span>Nobody wanted to touch it.</span></figcaption></figure>
+      <figure class="plate"><div class="frame-in"><div class="stack">
+          <span class="tag" style="color:var(--umber)">Before</span>
+          <div class="chips mess"><span>Backend config</span><span class="x">+</span><span>Prod DB script, by SRE</span><span class="x">+</span><span>Backend RBAC</span></div>
+          <span class="tag">After</span>
+          <div class="chips clean"><span>Panel config in the frontend</span></div></div></div>
+        <figcaption><span class="n">02</span><b>Adding one panel</b><span>UI changes no longer need production DB scripts.</span></figcaption></figure>
+      <figure class="plate"><div class="frame-in" data-fig="tree"></div>
+        <figcaption><span class="n">03</span><b>React inside Angular, leaves first</b><span>App → Dashboard → Panel. Zero downtime, no API change.</span></figcaption></figure>
+      <figure class="plate"><div class="frame-in" data-fig="handoff"></div>
+        <figcaption><span class="n">04</span><b>20+ panels, in parallel</b><span>Docs, examples and a live POC. Engineers contributed again.</span></figcaption></figure>
+    </div>
+
+    <div class="next"><span class="tag">Next case</span>
+      <div class="box"><div class="strip"><i></i><span>Systems - Email V2 Migration</span></div><div class="txt"><div class="row"><h3>Title placeholder</h3><button class="vm" type="button" data-soon>View more →</button></div><p>Description placeholder</p></div></div></div>
+  </div></div>
+</article>
+
+</div></div>
+
+<!-- ================= DECISIONS ================= -->
+<div class="pane" id="p-decisions"><div class="doc">
+  <h2>决策 Decisions</h2>
+  <h3>Round 2 · 2026-12-04</h3>
+  <ul>
+    <li><b>你的反馈：</b>Round 1 三版都不满意，字太长，没人会看完；结尾的 next case 钩子保留。</li>
+    <li><b>这一轮：</b>每个意思一块，每块一个短标题加一两行。三版只在「怎么切块」上不同：A 四块卡片 · B 一章一句话 · C 图配图注。三版结尾都是 next case 盒子。</li>
+    <li><b>保留：</b>v1 骨架（header、desk + sheet、display box、Jarvis figure、paper / ink 主题）；next case 盒子。</li>
+    <li><b>去掉的 Round 1：</b>A 展开的盒子 + STAR 四段、B 章节 + 人物卡 + rail、C Before / After 五行对照。原因都是正文太长（每版 300 词上下）。rail 和人物卡这一轮也不再用。</li>
+    <li><b>放的位置：</b>样稿从 artifact 搬进 repo：<code>design/mockup/mockup-work-jarvis.html</code>，用 PR 描述里的 raw.githack 链接看，不再发单独的 artifact。</li>
+    <li><b>还开着：</b>方向（A / B / C 或混搭）；年份、团队规模；「0」当 zero downtime 的数字能不能用；要不要提 risk team 和外包；P0 故事放不放；SRE、RBAC 这类内部说法要不要泛化。</li>
+  </ul>
+  <h3>Round 1 · 2026-12-04</h3>
+  <ul><li>改用 v1 骨架重画三版：A 展开的盒子、B 章节 + rail、C Before / After 对照。骨架对了，字太多。</li></ul>
+  <h3>Round 0 · 2026-12-04</h3>
+  <ul><li>四个方向，用的是旧样稿的视觉，底子不对。</li></ul>
+</div></div>
+
+<!-- ================= NOTES ================= -->
+<div class="pane" id="p-notes"><div class="doc">
+  <h2>笔记 Notes</h2>
+  <h3>三个方向</h3>
+  <div class="card" data-n="a"><b>A 四块卡片 · Blocks</b> <span class="rec">推荐</span>
+    <ul><li><b>做法：</b>开头是首页那个 App - Jarvis 盒子，标题一句话；下面三个数字（10+ / 0 / 20+），再是四块卡片：Problem、Move、Buy-in、Result，每块一个短标题加一到三条短句；最后一句话的 takeaway。</li>
+    <li><b>正文：</b>约 80 词。扫一眼数字和四个标题就知道整件事。</li>
+    <li><b>代价：</b>像简历卡片，叙事感最弱；三个数字里「0」指 zero downtime，要你确认这样用可以。</li></ul></div>
+  <div class="card" data-n="b"><b>B 一章一句话 · One line per chapter</b>
+    <ul><li><b>做法：</b>一二三四四章，每章一个大字标题句加一行小字，Jarvis figure 拆成 Before、After 两半放在旁边，第四章配交接图。</li>
+    <li><b>正文：</b>约 70 词。读起来最像在讲故事，节奏最慢。</li>
+    <li><b>代价：</b>页面最长（四章都要滚），图拆开之后单看每半信息少一点。</li></ul></div>
+  <div class="card" data-n="c"><b>C 图配图注 · Figure captions</b>
+    <ul><li><b>做法：</b>四张小图排成两列，每张下面编号 + 一个短标题 + 一行图注：嵌套层、加一个面板前后、三层树、交接。</li>
+    <li><b>正文：</b>约 50 词，三版里最少。图先行，文字只是标签。</li>
+    <li><b>代价：</b>「为什么做、怎么说服的」几乎没地方放；第二张是文字块不是图，后面可以换成截图或图。</li></ul></div>
+
+  <h3>这一版里会动的东西</h3>
+  <ul>
+    <li>Header 的印章：点一下在 paper 和 ink 之间切换（墨 / 纸；悬停微转放大，按下缩小，0.25s）。</li>
+    <li>Next case 盒子的 View more 弹出 Coming soon，约 1.3s 后消失。</li>
+    <li>减少动态效果时直接切换。</li>
+  </ul>
+  <h3>内容</h3>
+  <ul>
+    <li>所有短句都是从你粗稿 Jarvis 故事里压出来的，没有加新的事实或数字。三个数字 10+、20+ 和 zero downtime 都是粗稿里的。</li>
+    <li>红色虚线框是待补：年份。团队规模这一轮没放位置，需要的话加在标题下那行。</li>
+    <li>粗稿写的是「前任 tech lead 提过，我接过来反复提案」，所以 meta 行写 Pitched and designed，没写 Proposed。</li>
+    <li>A 的 Problem 块提到了 risk team；外包（contractors）三版都没提。要不要提、提哪个，等你定。</li>
+    <li>骨架参照的文件和上一轮一样：<code>main</code> @ <code>8cf3a90</code> 的 design-language、globals.css、fonts.ts、home.md、SiteHeader、theme-toggle、work-section.md、JarvisFigure / figurePen、workSection.ts、display-box.md、DisplayBox。</li>
+  </ul>
+</div></div>
+
+<!-- ================= OUTLINE ================= -->
+<div class="pane" id="p-outline"><div class="doc">
+  <h2>spec 大纲</h2>
+  <h3>Context</h3>
+  <ul>
+    <li>Case page（#14）：从 Work 里那个 case 的 View more 进入。这一页是 App - Jarvis。</li>
+    <li>外壳和首页一样：header（Work 高亮）、desk + sheet、paper / ink 主题、印章。Back link「← Work」回到 <code>#work</code>。</li>
+    <li>文字规则：一个意思一块，块标题一句话，块内最多三行短句。</li>
+    <li>Next case：页面最后是下一个 case 的 display box，View more 进它的页面，没有页面时弹 Coming soon。</li>
+  </ul>
+  <h3>A 四块卡片</h3>
+  <ul><li>Hero box（App - Jarvis + figure + 标题 + meta 行）→ Stats（三格）→ Blocks（Problem / Move / Buy-in / Result，桌面 2 列，手机 1 列）→ Takeaway 一句 → Next case。</li></ul>
+  <h3>B 一章一句话</h3>
+  <ul><li>Heading（kicker + Jarvis + 一句话 + meta）→ 四章（宋体章节号、标题句、一行，桌面右侧放图，手机图在下）→ Next case。</li></ul>
+  <h3>C 图配图注</h3>
+  <ul><li>Heading → Plates（四张，桌面 2 列，手机 1 列；编号、短标题、一行图注）→ Next case。</li></ul>
+</div></div>
+
+<div class="dock">
+  <div class="pill" id="vsel" role="group" aria-label="方向">
+    <button data-v="a" aria-pressed="true">A 四块卡片</button>
+    <button data-v="b" aria-pressed="false">B 一章一句话</button>
+    <button data-v="c" aria-pressed="false">C 图配图注</button>
+    <button class="dev" id="dev" aria-pressed="false">手机框 390</button>
+  </div>
+  <div class="pill" role="tablist" aria-label="视图">
+    <button role="tab" data-p="design" aria-selected="true">设计</button>
+    <button role="tab" data-p="decisions" aria-selected="false">决策</button>
+    <button role="tab" data-p="notes" aria-selected="false">笔记</button>
+    <button role="tab" data-p="outline" aria-selected="false">spec 大纲</button>
+  </div>
+</div>
+
+<script>
+{
+const T=(x,y,s,c='pw',a='start')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const L=(x,y,rows,c='pw',st=16)=>rows.map((r,i)=>T(x,y+i*st,r,c)).join('');
+const R=(x,y,w,h,c,r=2.5)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const P=(d,c='pline')=>`<path class="${c}" d="${d}"/>`;
+const B=(x,y,w,h,s)=>R(x,y,w,h,'pbox')+T(x+w/2,y+h/2+4,s,'pw','middle');
+const H={right:[-6,-4,-6,4],down:[-4,-6,4,-6],up:[-4,6,4,6]};
+const head=(x,y,d)=>{const[a,b,c,e]=H[d];return P(`M${x+a} ${y+b}L${x} ${y}L${x+c} ${y+e}`,'pway')};
+const G=(dx,dy,s)=>`<g transform="translate(${dx} ${dy})">${s}</g>`;
+const J={innermost:'panel',addPanelTitle:'To add one panel:',addPanelSteps:['· a backend config change','· a production database script, run by SRE','· new access rules in the backend'],beforeCaption:['10+ nested layers.','Nobody wanted to touch it.'],root:'App',branch:'Dashboard',direction:'leaves first',migrated:'React',notYet:'Angular, not yet',afterNote:['Both run in one app. No downtime, no UX change,','no API change: panels handed out in parallel.']};
+const PX=[356,402,448,500,546,592];
+const nest=()=>{let s='';for(let i=0;i<11;i++)s+=R(24+i*9,44+i*8,236-i*18,178-i*16,'pnest',2);return s+R(123,124,38,18,'psolid')+T(142,137,J.innermost,'po','middle')};
+const before=n=>T(24,26,'BEFORE','pt')+nest()+T(24,246,J.addPanelTitle,'ph')+L(24,266,J.addPanelSteps,'pw',18)+(n?L(24,330,J.beforeCaption,'pc',16):T(24,330,J.beforeCaption.join(' '),'pc'));
+const tree=()=>B(440,44,110,28,J.root)+B(372,118,110,28,J.branch)+B(508,118,110,28,J.branch)+P('M495 72V95H427V118M495 95H563V118')+P('M427 146V170H376V196M427 170H422V196M427 170H468V196')+P('M563 146V170H520V196M563 170H566V196M563 170H612V196')+PX.map((x,i)=>R(x,196,40,24,i<4?'psolid':'pdash')).join('')+P('M634 230V62','pdot')+head(634,60,'up');
+const after=()=>T(360,26,'AFTER','pt')+tree()+T(624,248,J.direction,'pd','end')+R(360,272,12,12,'psolid')+T(380,282,J.migrated)+R(440,272,12,12,'pdash')+T(460,282,J.notYet)+L(360,312,J.afterNote,'pw',18);
+const svg=(vb,body,label,cls='')=>`<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const LBL='Before: ten-plus nested layers. After: a flat tree migrated from the leaves up';
+const handoff=()=>{let s=T(20,26,'HANDOFF','pt')+R(20,44,52,34,'psolid')+T(46,65,'POC','po','middle')+P('M80 61H104','pway')+head(104,61,'right');
+ for(let i=0;i<21;i++){const c=i%7,r=Math.floor(i/7);s+=R(116+c*24,40+r*20,18,13,i<7?'psolid':'pbox',2)}
+ return s+T(290,110,'+','ph','end')+T(20,140,'20+ panels, built by teammates in parallel','pc')};
+const F={
+ jarvis:()=>svg('0 0 640 344',before(false)+P('M300 170H342','pway')+head(342,170,'right')+after(),LBL,'wide')+svg('0 0 320 720',G(-12,0,before(true))+P('M160 356V378','pway')+head(160,378,'down')+G(-344,382,after()),LBL,'narrow'),
+ before:()=>svg('0 0 300 344',before(false),'Before: ten-plus nested layers, and what one more panel took'),
+ after:()=>svg('340 0 300 344',after(),'After: a flat tree, its leaves migrated first'),
+ handoff:()=>svg('0 0 300 152',handoff(),'A live POC, then 20 plus panels built by teammates in parallel'),
+ nest:()=>svg('16 36 252 196',nest(),'Ten-plus nested layers'),
+ tree:()=>svg('352 36 292 196',tree(),'App, Dashboard, Panel tree, leaves migrated first')
+};
+document.querySelectorAll('[data-fig]').forEach(el=>{const f=F[el.dataset.fig];if(f)el.innerHTML=f()});
+
+/* theme: the seal switches paper and ink */
+const root=document.documentElement;
+const isInk=()=>{const t=root.dataset.theme;if(t==='ink'||t==='dark')return true;if(t==='paper'||t==='light')return false;return matchMedia('(prefers-color-scheme: dark)').matches};
+document.querySelectorAll('.seal').forEach(b=>b.addEventListener('click',()=>{root.dataset.theme=isInk()?'paper':'ink'}));
+
+/* Coming soon */
+const toast=document.getElementById('toast');let tt;
+document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1300)}));
+
+/* variants */
+const vb=[...document.querySelectorAll('#vsel [data-v]')],vs=[...document.querySelectorAll('.variant')],nc=[...document.querySelectorAll('.doc [data-n]')];
+const setV=v=>{vb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));vs.forEach(x=>x.classList.toggle('on',x.dataset.v===v));nc.forEach(n=>n.classList.toggle('cur',n.dataset.n===v))};
+const fromHash=()=>{const h=location.hash.slice(1);setV(h==='b'||h==='c'?h:'a')};
+vb.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;window.scrollTo(0,0)}));
+addEventListener('hashchange',fromHash);fromHash();
+
+/* phone frame */
+const dev=document.getElementById('dev'),fr=document.getElementById('frame');
+dev.addEventListener('click',()=>{const on=!fr.classList.contains('phone');fr.classList.toggle('phone',on);dev.setAttribute('aria-pressed',String(on))});
+
+/* tabs */
+const tb=[...document.querySelectorAll('[role=tab]')],vsel=document.getElementById('vsel');
+const setP=p=>{tb.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));vsel.style.display=p==='design'?'':'none';try{sessionStorage.setItem('jv-pane',p)}catch(e){}};
+tb.forEach(b=>b.addEventListener('click',()=>{setP(b.dataset.p);window.scrollTo(0,0)}));
+try{const p=sessionStorage.getItem('jv-pane');if(p)setP(p)}catch(e){}
+}
+</script>
+</body>
+</html>
