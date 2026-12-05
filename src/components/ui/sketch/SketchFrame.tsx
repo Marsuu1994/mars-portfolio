@@ -12,8 +12,8 @@ interface SketchFrameProps {
 }
 
 /**
- * A placeholder sketch, 4 wide to 3 tall, filling its place, with its note
- * in the top right corner. It is drawn in the theme's variables, so it
+ * A placeholder sketch, 4 wide to 3 tall, fitted to its place and centred
+ * in it, with its note in the top right corner. It is drawn in the theme's variables, so it
  * follows the theme.
  */
 export const SketchFrame = ({label, children}: SketchFrameProps) => (

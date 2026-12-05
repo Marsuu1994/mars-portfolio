@@ -46,7 +46,7 @@ ProductSection                     the section: title, tagline, demo, cards
 - `constants.ts`: the peek's width and the labels.
 - `demo/constants.ts`: how much of the demo video has to be in the window for it to play.
 - `../../ui/sketch/sketchStyles.ts`: the pencil strokes and fills the sketches share, with the Projects section's.
-- `sketches/*Sketch.tsx`: six placeholder sketches. `CaseDrawingFigure` picks one by the case's `drawing`, so a new drawing is a new sketch, a new value of `CaseDrawing` in the content file, and a line in its map.
+- `sketches/`: the case drawings. `AgenticWorkflowDrawing.tsx` is the Design card's first case, finished, on a page of its own; the five `*Sketch.tsx` are placeholder sketches, drawn in `SketchFrame`. `CaseDrawingFigure` picks one by the case's `drawing`, so a new drawing is a new component, a new value of `CaseDrawing` in the content file, and a line in its map.
 
 ## Tests
 

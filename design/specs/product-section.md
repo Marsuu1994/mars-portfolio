@@ -16,7 +16,7 @@
 - Caption: a line of small text under the demo video, saying how the video was made.
 - Section card: a display box ([common/display-box.md](./common/display-box.md)), with what a plain box doesn't have: a carousel of cases, and the position at the right end of its seal strip.
 - Drawing area: the box's picture on a section card, which shows the current case's drawing.
-- Case: one thing a section card tells about. It has a drawing, a title and a description. A drawing is a concept illustration, never a screenshot. Each card holds three cases for now, and their titles, descriptions and drawings are placeholders until the owner writes each one.
+- Case: one thing a section card tells about. It has a drawing, a title and a description. A drawing is a concept illustration, never a screenshot. Each card holds three cases for now. The owner writes each case's title, description and drawing; until then they are placeholders. The Design card's first case is written: **Autobiographical Agentic Workflow**.
 - Carousel: how a card shows its cases: one at a time, moving one case forward or back.
 - Peek: a narrow strip of the next or the previous case's drawing, at one edge of the drawing area. It is also the button that goes to that case.
 - Position: which case a card shows, written as the case's number and how many the card holds, such as **1 / 3**.
