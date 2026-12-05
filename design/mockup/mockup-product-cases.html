@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup · Mars Workbench · Design 第一张图</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+
+<!-- Mars Workbench · Design card · the first case's drawing · round 13 (2026-12-05).
+     The owner wants the Design card's first drawing to show, in the first person, how he builds the product with AI,
+     uses it himself every day, reflects, and improves it, with new ideas joining along the way. The drawing is a
+     triangle of me, the AI and the app, split into a user half and a builder half. Rounds 5 to 10 refine the version with me
+     at the bottom: daily use from the app, a reflect and observe loop below me that turns out pain points on the
+     user side and a new idea on the builder side, and an instruct edge to the AI; rounds 8 to 10 widen and lengthen it, tie a hat on each side to me, and centre me on the canvas. Round 11 freezes K10 and adds a tab with the whole display box; round 12 swaps in the Mars Workbench and Claude logos, realistic hats and a ME label, in three versions; round 13 settles on his own home-screen icons with ink hats. Earlier options are in this file's history. Only
+     the drawing is designed here; the case's title and description are the owner's to write. -->
+<!-- Review shell: five tabs, not part of the site. 图片 holds the drawing; 卡片 holds the whole display box; 决策 holds each round and the research;
+     注释 lists what the design adds; 大纲 is the spec outline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* ===== the review shell ===== */
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --fg: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1917; --panel: #232220; --fg: #ebe9e4; --muted: #9b968e; --hair: rgba(235, 233, 228, 0.12); --red: #e8695a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.review-bar {
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 2px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.review-bar button[aria-selected="true"] { color: var(--panel); background: var(--fg); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; overflow-y: auto; }
+.pane[hidden] { display: none !important; }
+@media (max-width: 440px) {
+  .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
+}
+
+/* ===== 设计 ===== */
+.design-inner { max-width: 1180px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; }
+@media (max-width: 700px) { .design-inner { padding-left: 12px; padding-right: 12px; } .card { padding: 12px 10px; } }
+.intro h2 { margin: 0 0 4px; font: 600 17px/1.3 var(--font); }
+.intro p { margin: 0 0 4px; color: var(--muted); }
+.card { display: grid; gap: 8px; align-content: start; padding: 14px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel); min-width: 0; }
+.rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.rank.best { color: var(--red); }
+.card h3 { margin: 0; font: 600 15px/1.35 var(--font); }
+.card p { margin: 0; font-size: 13px; line-height: 1.55; }
+.card .cost { color: var(--muted); }
+.frames { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.frame { margin: 0; flex: 0 1 400px; min-width: 0; }
+.frame.phone { flex-basis: 358px; max-width: 358px; }
+.frame svg { display: block; width: 100%; height: auto; border-radius: 6px; background-color: var(--card); background-image: var(--paper-grain); border: 1px solid var(--hairline); }
+.frame figcaption { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+
+/* ===== 决策, 注释, 大纲 ===== */
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+.doc-inner h2 { margin: 0; font: 600 16px/1.3 var(--font); }
+.doc-inner h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc-inner ol, .doc-inner ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc-inner p { margin: 0; color: var(--muted); }
+.doc-inner code { font: 12px/1.4 var(--mono); }
+.outline ul { margin: 4px 0 0; padding-left: 18px; list-style: circle; display: grid; gap: 4px; }
+.ask { color: var(--red); }
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--fg); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+
+/* ===== the site's two themes (src/app/globals.css), on the drawn figures only ===== */
+.t-paper, .t-ink { --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.t-paper { --card: #fdfcf9; --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6; --hairline: rgba(27, 26, 24, .12); --accent: #b3262a; --indigo: #3d5a6c; }
+.t-ink { --card: #262523; --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e; --hairline: rgba(235, 233, 228, .12); --accent: #d8443f; --indigo: #9dbccd; }
+
+/* ===== the sketch pen (src/components/ui/sketch/sketchStyles.ts) ===== */
+.l { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.ld { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 3 4; }
+.q { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-linecap: round; }
+.qd { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 3 4; }
+.box { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1.3; }
+.bg { fill: var(--card); stroke: none; }
+.wash { fill: var(--wash); }
+.solid { fill: var(--ink); }
+.soft { fill: var(--ink-soft); }
+.acc { fill: var(--accent); }
+.ind { fill: var(--indigo); }
+.indl { fill: none; stroke: var(--indigo); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 2 3; }
+.lab { fill: var(--ink-muted); font: 500 9.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; }
+.lt { fill: none; stroke: var(--ink-soft); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.boxt { fill: var(--card); stroke: var(--ink-soft); stroke-width: .9; }
+.ldt { fill: none; stroke: var(--ink-soft); stroke-width: .9; stroke-linecap: round; stroke-dasharray: 3 4; }
+.wbf { fill: #45cbe9; }
+.wbl { fill: none; stroke: #10293a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.clf { fill: #d97757; }
+.rayi { fill: none; stroke: var(--ink-soft); stroke-linecap: round; }
+.rayc { fill: none; stroke: #d97757; stroke-linecap: round; }
+.rayw { fill: none; stroke: #fdfcf9; stroke-linecap: round; }
+.yel { fill: #e9b949; }
+.capf { fill: var(--wash); }
+.thin { fill: none; stroke: var(--ink-soft); stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; }
+.mkf { fill: #11111f; }
+.mkm { fill: #9483ee; }
+.amp { fill: var(--ink); font: 500 13px "Geist Mono", ui-monospace, monospace; }
+.hair { fill: none; stroke: var(--ink-faint); stroke-width: .7; stroke-linecap: round; stroke-dasharray: 2 3; }
+.research { display: grid; gap: 8px; }
+.research li b { font-weight: 600; }
+.map { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-size: 13px; }
+.map dt { font: 12px/1.6 var(--mono); color: var(--muted); }
+.map dd { margin: 0; }
+</style>
+<style>
+.desc-pick { display: grid; gap: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--hair); border-radius: 6px; cursor: pointer; }
+.pick input { grid-row: span 2; margin: 0; accent-color: var(--red); }
+.pick .pk { font: 500 11px/1.3 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.pick .ptext { font-size: 13px; line-height: 1.5; }
+.pick:has(input:checked) { border-color: var(--red); }
+.boxes { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin-top: 6px; }
+.boxframe { margin: 0; flex: 0 1 560px; min-width: 0; }
+.boxframe figcaption { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.sheet { padding: 14px; border-radius: 6px; background: var(--sheet); }
+.sheet.t-paper { --sheet: #fbfaf6; --accent-text: #b3262a; --tint: rgba(27, 26, 24, .04); }
+.sheet.t-ink { --sheet: #232220; --accent-text: #e8695a; --tint: rgba(235, 233, 228, .05); }
+.dbox { display: grid; grid-template-rows: auto auto 1fr; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--ink); font-family: Geist, var(--font); }
+.dbox .seal { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hairline); padding: 9px 14px; font: 500 11px/1 "Geist Mono", var(--mono); letter-spacing: .22em; color: var(--ink-soft); text-transform: uppercase; }
+.dbox .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
+.dbox .pos { margin-left: auto; font-weight: 400; letter-spacing: .06em; color: var(--ink-muted); white-space: nowrap; }
+.dbox .pic { position: relative; overflow: hidden; border-bottom: 1px solid var(--hairline); --peek: 6.6667%; }
+.dbox .strip { display: flex; }
+.dbox .draw { flex: 0 0 calc(100% - var(--peek)); aspect-ratio: 480 / 340; border-right: 1px solid var(--hairline); }
+.dbox .draw svg { display: block; width: 100%; height: 100%; }
+.dbox .draw svg[hidden] { display: none; }
+.dbox .peekd { flex: 1 0 var(--peek); }
+.dbox .arr { position: absolute; top: 0; bottom: 0; right: 0; width: var(--peek); display: grid; place-items: center; color: var(--ink-soft); }
+.dbox .arr svg { width: 14px; height: 19.6px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.dbox .txt { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; min-width: 0; }
+.dbox .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.dbox h3 { margin: 0; min-width: 0; font: 600 16px/1.3 Geist, var(--font); letter-spacing: -.005em; color: var(--ink); }
+.dbox .vm { flex: none; white-space: nowrap; font: 400 12px/1.3 Geist, var(--font); letter-spacing: .02em; color: var(--accent-text); }
+.dbox .desc { margin: 0; font: 400 13.5px/1.5 Geist, var(--font); color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+
+</head>
+<body>
+<nav class="review-bar" role="tablist" aria-label="Review">
+  <button role="tab" aria-selected="true" data-pane="design">图片<span class="en"> Drawing</span></button>
+  <button role="tab" aria-selected="false" data-pane="box">卡片<span class="en"> Card</span></button>
+  <button role="tab" aria-selected="false" data-pane="decisions">决策<span class="en"> Decisions</span></button>
+  <button role="tab" aria-selected="false" data-pane="notes">注释<span class="en"> Notes</span></button>
+  <button role="tab" aria-selected="false" data-pane="outline">大纲<span class="en"> Outline</span></button>
+</nav>
+
+<main class="pane" id="design">
+<div class="design-inner">
+  <div class="intro">
+    <h2>Design 卡片 · 第一张图 · Round 13 · 两个 app 图标</h2>
+    <p>App 和 Claude 都用你手机上的 app 图标（L3 那种方块），帽子用墨线。</p>
+    <p>一版，画了 paper、ink 和手机宽度（约 358 宽）。</p>
+  </div>
+  
+<section class="card">
+  <div class="rank best">定档</div>
+  <h3>K13 · 你手机上的两个 app 图标，帽子墨线</h3>
+  <div class="frames"><figure class="frame t-paper" style="flex-basis:480px"><svg viewBox="0 0 480 340" role="img" aria-label=""><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg><figcaption>paper · 480×340</figcaption></figure><figure class="frame t-ink" style="flex-basis:480px"><svg viewBox="0 0 480 340" role="img" aria-label=""><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg><figcaption>ink · 480×340</figcaption></figure><figure class="frame t-paper phone"><svg viewBox="0 0 480 340" role="img" aria-label=""><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg><figcaption>phone · 358 宽</figcaption></figure></div>
+  <p>App 用你手机上 Mars Workbench（Kanban）的图标：深色圆角方块、紫色 M；Claude 用它的橙色图标、白色放射线。两个图标一样大。帽子回到墨线（wash 填色），标签 USER HAT / BUILDER HAT，我下面标 ME。</p>
+  <p><b>好：</b>两头就是读者手机上会看到的那两个图标，一眼认得出；帽子是墨线，和整张图一套画法。</p>
+  <p class="cost"><b>代价：</b>深紫和橙是图里新的两个颜色；原来只有黑、红（痛点）、indigo（New idea）。</p>
+</section>
+</div>
+</main>
+
+<main class="pane" id="box" hidden>
+<div class="design-inner">
+  <div class="intro">
+    <h2>Design 卡片 · 第一个 case · 整张卡片</h2>
+    <p>照网站上的 display box 画：顶上封条（红点、DESIGN、1 / 3），中间 K10，下面标题和描述；右边露出下一个 case 的一条边和箭头。</p>
+    <p>标题 Autobiographical Agentic Workflow，描述用 A，图是 K13。</p>
+  </div>
+  <section class="card">
+    <div class="boxes"><figure class="boxframe" style="flex-basis:560px;max-width:560px"><div class="sheet t-paper"><div class="dbox"><div class="seal"><span class="dot"></span><span>Design</span><span class="pos">1 / 3</span></div><div class="pic"><div class="strip"><div class="draw"><svg viewBox="0 0 480 340" role="img" aria-label="" data-k="K13"><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg></div><div class="peekd"></div></div><span class="arr"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></span></div><div class="txt"><div class="row"><h3>Autobiographical Agentic Workflow</h3><span class="vm">View more <span aria-hidden="true">→</span></span></div><p class="desc">One user, two hats, builder and user, in a loop of iteration and reflection.</p></div></div></div><figcaption>paper · 约 560 宽（宽屏一行两张）</figcaption></figure><figure class="boxframe" style="flex-basis:560px;max-width:560px"><div class="sheet t-ink"><div class="dbox"><div class="seal"><span class="dot"></span><span>Design</span><span class="pos">1 / 3</span></div><div class="pic"><div class="strip"><div class="draw"><svg viewBox="0 0 480 340" role="img" aria-label="" data-k="K13"><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg></div><div class="peekd"></div></div><span class="arr"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></span></div><div class="txt"><div class="row"><h3>Autobiographical Agentic Workflow</h3><span class="vm">View more <span aria-hidden="true">→</span></span></div><p class="desc">One user, two hats, builder and user, in a loop of iteration and reflection.</p></div></div></div><figcaption>ink · 约 560 宽</figcaption></figure><figure class="boxframe" style="flex-basis:358px;max-width:358px"><div class="sheet t-paper"><div class="dbox"><div class="seal"><span class="dot"></span><span>Design</span><span class="pos">1 / 3</span></div><div class="pic"><div class="strip"><div class="draw"><svg viewBox="0 0 480 340" role="img" aria-label="" data-k="K13"><g transform="translate(40 0)"><path class="wash" d="M200 37L104 37L200 170L200 37"/><path class="qd" d="M200 28L200 312"/><path class="lt" d="M120.4 59.7L123.2 63.6L125.9 67.3L128.4 70.9L130.9 74.2L133.2 77.5L135.4 80.5L137.6 83.5L139.6 86.3L141.6 89.1L143.5 91.8L145.4 94.3L147.2 96.9L149 99.4L150.8 101.9L152.6 104.3L154.4 106.8L156.1 109.2L157.9 111.7L159.8 114.3L161.6 116.9L163.6 119.5L165.6 122.3L167.6 125.1L169.7 128.1L172 131.2L174.3 134.4L176.7 137.7L179.3 141.3L182 145L184.8 148.9"/><path class="lt" d="M179.3 146.5L184.8 148.9M184.2 142.9L184.8 148.9"/><text class="lab" x="140" y="136" text-anchor="end">DAILY USE</text><path class="lt" d="M272 37L265.7 37L259.7 37L254 37L248.5 37L243.3 37L238.4 37L233.6 37L229 37L224.6 37L220.3 37L216.1 37L212 37L207.9 37L204 37L200 37L196 37L192.1 37L188 37L183.9 37L179.7 37L175.4 37L171 37L166.4 37L161.6 37L156.7 37L151.5 37L146 37L140.3 37L134.3 37L128 37"/><path class="lt" d="M133.2 34L128 37M133.2 40L128 37"/><rect class="bg" x="153.8" y="9" width="92.5" height="14" rx="3"/><text class="lab" x="200" y="19" text-anchor="middle">NEW ITERATION</text><path class="lt" d="M175.3 215.1L170.5 216.5L166 218.2L161.6 220L157.5 222.1L153.7 224.4L150.1 226.8L146.9 229.5L144 232.3L141.4 235.2L139.2 238.3L137.4 241.5L135.9 244.7L134.9 248L134.2 251.4L134 254.8L134.2 258.2L134.8 261.5L135.8 264.9L137.1 268.1L138.9 271.3L141.1 274.4L143.6 277.3L146.5 280.2L149.7 282.8L153.2 285.3L157 287.6L161.1 289.7L165.4 291.6L169.9 293.3L174.7 294.7L179.5 295.9L184.5 296.8L189.6 297.5L194.8 297.9L200 298L205.2 297.9L210.4 297.5L215.5 296.8L220.5 295.9L225.3 294.7L230.1 293.3L234.6 291.6L238.9 289.7L243 287.6L246.8 285.3L250.3 282.8L253.5 280.2L256.4 277.3L258.9 274.4L261.1 271.3L262.9 268.1L264.2 264.9L265.2 261.5L265.8 258.2L266 254.8L265.8 251.4L265.1 248L264.1 244.7L262.6 241.5L260.8 238.3L258.6 235.2L256 232.3L253.1 229.5L249.9 226.8L246.3 224.4L242.5 222.1L238.4 220L234 218.2L229.5 216.5L224.7 215.1"/><path class="lt" d="M230.6 213.7L224.7 215.1M228.9 219.5L224.7 215.1"/><rect class="bg" x="189.5" y="199" width="21" height="14" rx="3"/><text class="lab" x="200" y="209" text-anchor="middle">ME</text><text class="lab" x="190" y="328" text-anchor="end">REFLECT</text><text class="amp" x="200" y="329" text-anchor="middle">&amp;</text><text class="lab" x="210" y="328" text-anchor="start">OBSERVE</text><circle class="bg" cx="134" cy="255" r="13"/><circle class="acc" cx="134" cy="255" r="4.2"/><circle class="acc" cx="140.8" cy="258" r="3.6"/><circle class="acc" cx="128" cy="258.8" r="3.4"/><circle class="acc" cx="137" cy="249" r="3"/><circle class="acc" cx="131" cy="249.8" r="2.6"/><circle class="acc" cx="143.8" cy="252" r="2.4"/><text class="lab" x="114" y="259" text-anchor="end">PAIN POINTS</text><circle class="bg" cx="266" cy="255" r="13"/><path class="ind" d="M263 249.6Q264.2 254.8 269.4 256Q264.2 257.2 263 262.4Q261.8 257.2 256.6 256Q261.8 254.8 263 249.6Z"/><path class="ind" d="M272 245.8Q272.6 248.4 275.2 249Q272.6 249.6 272 252.2Q271.4 249.6 268.8 249Q271.4 248.4 272 245.8Z"/><text class="lab" x="286" y="259" text-anchor="start">NEW IDEA</text><path class="lt" d="M215.2 148.9L218 145L220.7 141.4L223.2 137.9L225.6 134.5L227.9 131.3L230.1 128.3L232.2 125.3L234.3 122.5L236.2 119.8L238.1 117.2L240 114.6L241.8 112.1L243.6 109.6L245.4 107.1L247.1 104.7L248.9 102.3L250.6 99.8L252.4 97.4L254.2 94.8L256.1 92.3L258 89.6L260 86.9L262 84.1L264.1 81.2L266.3 78.1L268.6 74.9L271 71.6L273.6 68.1L276.2 64.4L279 60.5"/><path class="lt" d="M278.4 66.5L279 60.5M273.6 63L279 60.5"/><text class="lab" x="260" y="136" text-anchor="start">INSTRUCT</text><path class="hair" d="M32 168L176 168"/><path class="hair" d="M224 168L366 168"/><path class="capf" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="capf" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="lt" d="M -17.2 171C -17.2 158 -9.4 150.2 1 150.2C 11.4 150.2 16.6 159.3 16.6 171Z"/><path class="lt" d="M 14 169.1C 21.8 167.8 29.6 169.1 36.1 172.3C 29.6 174.9 19.2 174.9 14 172.9Z"/><path class="thin" d="M -0.3 150.2C -4.2 158 -4.9 164.5 -3.5 171"/><path class="thin" d="M 8.8 152.2C 6.2 159.3 6.2 165.8 7.5 171"/><path class="thin" d="M -15.2 165.8C -6.8 167.1 6.2 167.1 16 165.8"/><circle class="soft" cx="0.2" cy="149.7" r="2"/><text class="lab" x="6" y="191" text-anchor="middle">USER HAT</text><path class="capf" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="capf" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="lt" d="M 380.1 169.7C 380.1 155.4 389.2 146.9 398.3 146.9C 408.7 146.9 415.2 155.4 415.2 169.7Z"/><path class="lt" d="M 367.1 171.7C 372.3 169.1 377.5 169.1 380.1 169.7L 415.2 169.7C 418.4 169.7 419.8 171 419.8 172.9L 373.6 173.6C 370.4 173.6 367.8 172.9 367.1 171.7Z"/><path class="thin" d="M 385.9 169.1C 385.9 158 392.4 150.8 399.6 150.8C 406.8 150.8 410.6 157.3 410.6 169.1"/><path class="thin" d="M 390.5 148.6C 393.1 147.3 400.9 147.3 404.8 148.9"/><path class="thin" d="M 382.7 164.5L 387.2 164.5"/><text class="lab" x="394" y="191" text-anchor="middle">BUILDER HAT</text><circle class="bg" cx="200" cy="170" r="22"/><circle class="q" cx="200" cy="170" r="22"/><circle class="solid" cx="200" cy="163" r="5.8"/><path class="lt" d="M190 183Q190 171.8 200 171.8Q210 171.8 210 183"/><rect class="mkf" x="84" y="17" width="40" height="40" rx="9.6"/><path class="mkm" d="M 95.6 46.2L 95.6 27.8L 100.3 27.8L 104 37.5L 107.7 27.8L 112.4 27.8L 112.4 46.2L 108.1 46.2L 108.1 34.9L 105.7 41L 102.3 41L 99.9 34.9L 99.9 46.2Z"/><rect class="clf" x="276" y="17" width="40" height="40" rx="9.6"/><path class="rayw" d="M296.3 34.7L298 22.7M297.4 35.2L303.1 27.9M298.1 36.1L308.5 31.4M298.3 37.3L307.1 38.4M297.8 38.4L307.3 45.9M296.9 39.1L300.7 48.1M295.7 39.3L294.1 50.3M294.6 38.8L289 46M293.9 37.9L282.8 42.3M293.7 36.7L284.1 35.5M294.2 35.6L285.6 29.2M295.1 34.9L291.7 26.8" stroke-width="2.7"/><text class="lab" x="74" y="41" text-anchor="end">APP</text><text class="lab" x="326" y="41" text-anchor="start">CLAUDE</text></g></svg></div><div class="peekd"></div></div><span class="arr"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></span></div><div class="txt"><div class="row"><h3>Autobiographical Agentic Workflow</h3><span class="vm">View more <span aria-hidden="true">→</span></span></div><p class="desc">One user, two hats, builder and user, in a loop of iteration and reflection.</p></div></div></div><figcaption>phone · 358 宽</figcaption></figure></div>
+  </section>
+</div>
+</main>
+
+<main class="pane" id="decisions" hidden>
+<div class="doc-inner">
+  <h2>决策 Decisions</h2>
+  <div class="round">
+    <h3><span>Round 13 · 2026-12-05</span>用手机上的两个 app 图标，帽子墨线</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>（附手机截图）我是说这个图标；帽子用墨线，品牌都用 L3 的 app 图标。</dd>
+      <dt>改了</dt><dd>App 换成截图里 Mars Workbench（Kanban）的图标：深色圆角方块 <code>#11111f</code>、紫色粗体 M <code>#9483ee</code>。Claude 保持 L3 的橙色方块，和 App 一样大（40）。帽子回到 L1 的墨线加 <code>wash</code> 填色。L1、L2 去掉（在文件历史里）。</dd>
+      <dt>Mars 说</dt><dd>K13 定档；照它做进网站。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 12 · 2026-12-05</span>Workbench 和 Claude 的 logo、ME、写实的帽子</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>描述用 A。图再细修：App 的图标用 Mars Workbench 的 branding；AI 那边用 Claude 的 logo，标签改成 Claude；我下面垂直方向标一个 me；左右的帽子画得写实一点，User 用鸭舌帽，Builder 用建筑工人的安全帽，标签 User Hat 和 Builder Hat。出几版看看。</dd>
+      <dt>理解</dt><dd>语音里的 "Cloud" 理解成 Claude。</dd>
+      <dt>改了</dt><dd>Workbench logo 照 app 侧栏的图标画：青色圆角方块里三层叠起来的线。Claude logo 是照它的放射线标志手画的替身，落地时换官方 SVG。AI 标签改 CLAUDE；APP 和 CLAUDE 两个标签挪到图标外侧，让开箭头。我下面加 ME（坐在环顶的开口里，环稍微压扁让位）。鸭舌帽有帽顶缝线、顶扣和帽檐；安全帽有中间的凸棱、一圈帽檐和前沿。标签 USER HAT / BUILDER HAT。描述定 A。</dd>
+      <dt>画了</dt><dd>L3 两个 app 图标（推荐）；L2 品牌色、Claude 不加底；L1 全部墨线。</dd>
+      <dt>Mars 说</dt><dd>App 是手机上的那个图标；帽子用墨线，品牌都用 L3 的 app 图标（Round 13）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 11 · 2026-12-05</span>K10 定档，加一个整张卡片的 tab</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>K10 可以定档。再做一个 tab：一个 tab 放图片，另一个放 display box。Display box 加上标题和描述。标题暂定 autobiographical agentic workflow（自传体设计，加上 AI）。描述写 one user, two different hats, builder and user, with iteration and reflection workflow 这类，把我的 workflow 高层概括一下。</dd>
+      <dt>改了</dt><dd>「设计」tab 改名「图片」，只放 K10（定档）。新加「卡片」tab：照网站的 display box 画整张卡片，封条、K10、标题 Autobiographical Agentic Workflow、View more、描述；paper、ink、手机三张。</dd>
+      <dt>画了</dt><dd>描述三版，按你的意思写，都在 100 字符以内（两行截断）：A 最贴原话；B 把循环说出来；C User 一句、Builder 一句。</dd>
+      <dt>注意</dt><dd>手机 358 宽时标题加 View more 放不下一行，标题会折成两行；卡片的 drawing 区域按 480×340 画，网站现在是 4:3。</dd>
+      <dt>Mars 说</dt><dd>描述用 A；图再细修（Round 12）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 10 · 2026-12-05</span>我在正中，上下标签离边一样远</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>图片尺寸不变。上面 NEW ITERATION 离页面上边的距离，要和下面 REFLECT &amp; OBSERVE 离下边的距离一样；上面拉长一点，三角和下面的圈也拉长，让 User 在正中。</dd>
+      <dt>改了</dt><dd>画布不变（480×340）。NEW ITERATION 挪到顶上，离上边框约 12，和 REFLECT &amp; OBSERVE 离下边框一样；App 和 AI 跟着上移。我挪到 y=170，正好是画布中心，帽子和细虚线也在正中这条线上。三角竖向从 108 拉到 133；环从 124×80 拉到 132×98，底边不动。分界虚线上下对称（28 到 312）。</dd>
+      <dt>定了</dt><dd>比例 480×340。</dd>
+      <dt>Mars 说</dt><dd>K10 定档（Round 11）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 9 · 2026-12-05</span>竖向也拉长，两边留白给帽子</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>现在这样可以，竖向也拉长一点。整张图中间是最核心的流程，两边留空加两顶帽子，让读者知道是什么意思。</dd>
+      <dt>改了</dt><dd>460×300 → 480×340。流程上下拉开（App/AI 下移，我和环往下挪，标签跟着走）；左右各多 10 留白，帽子和细虚线留在两边。</dd>
+      <dt>注意</dt><dd>卡片 drawing 区域现在是 4:3；480×340 落地时要改卡片的比例，或者两边留白。</dd>
+      <dt>Mars 说</dt><dd>尺寸不变，480×340 定了；上下边距对齐、我居中（Round 10）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 8 · 2026-12-05</span>拉宽，帽子挪到我两边，细虚线连上</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>把整个图拉长，不要太长；两顶帽子从左上、右上挪到图的中间，在"我"的左右两边，还是靠着左右边框；来一条很细的虚线连上去，代表戴上 User 和 Builder hat。先看看。</dd>
+      <dt>改了</dt><dd>"拉长"理解成横向拉宽：400×300 → 460×300，内容整体居中。帽子和标签放在我同一高度，贴左右边框；虚线用 <code>ink-faint</code>、0.7 粗、2 3 的短虚线，比分界线还细。</dd>
+      <dt>注意</dt><dd>卡片 drawing 区域现在是 4:3；460×300 落地时要么改卡片的 drawing 比例，要么两边留白。</dd>
+      <dt>Mars 说</dt><dd>横向可以，竖向也拉长（Round 9）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 7 · 2026-12-05</span>痛点和 New idea 放在环的两边</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>痛点放在圈的左边、产品那边；New idea 也不从外面来，放在 Builder 那一边；一个环上两处文字左右对称。用第二种（K6B，都回到我），不要大粗黑线，全部用简单的线。</dd>
+      <dt>改了</dt><dd>痛点（红点）坐在环的最左边，标签在外侧；New idea（两颗 <code>indigo</code> 小星）坐在环的最右边，标签在外侧，和左边对称。去掉了外面进来的 New idea、红线和汇合点；INSTRUCT 和 DAILY USE 也左右对齐。所有实线（边、箭头、环、AI 圈、App 框）从 1.3 换成 0.9 的细线。</dd>
+      <dt>画了</dt><dd>K7，一版，按 K6B 的结构。K6A 去掉（在文件历史里）。</dd>
+      <dt>Mars 说</dt><dd>帽子留，挪到我两边并连线（Round 8）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 6 · 2026-12-05</span>圈放到我下面，虚线落在 &amp; 上</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>K2 方向挺好。圈可以放在下面，整张图中间的字由虚线隔开；虚线正好在 Reflect and observe 的中间，落在 and 上，强调一下。</dd>
+      <dt>改了</dt><dd>圈从左半挪到我正下方，横跨两半；标签移到底部中间：REFLECT 在左、OBSERVE 在右，&amp; 坐在分界虚线的底端，用 <code>ink</code> 深墨、13px，比别的标签重一点。New idea 挪到右边中间，给圈让位。</dd>
+      <dt>画了</dt><dd>K6A：痛点和 New idea 在 Instruct 边上汇合；K6B：两样都回到我。</dd>
+      <dt>推荐</dt><dd>K6A，理由同 Round 5。</dd>
+      <dt>Mars 说</dt><dd>痛点和 New idea 改放在环的两边（Round 7）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 5 · 2026-12-05</span>K2 细化：Daily use、Reflect &amp; observe、混入 New idea、Instruct</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>App 不该把痛点直接传给 User，这条边改成 Daily use。User 这边下面加空间，加一条从我出发再回到我的 Reflect 线，线上写 Reflect &amp; observation，最后产出痛点。New idea 从外界进来，和痛点混在一起，我再交给 AI：不是 use AI，是 instruct，派它干活。</dd>
+      <dt>改了</dt><dd>三角往上收，下面留出循环的空间；App → 我标 DAILY USE；循环只在 User 那一半，标 REFLECT &amp; OBSERVE，痛点在循环快回到我的地方冒出来；我 → AI 标 INSTRUCT。</dd>
+      <dt>画了</dt><dd>K5A：痛点和 New idea 在 Instruct 边上汇成一点；K5B：两样都回到我，由我混合。</dd>
+      <dt>推荐</dt><dd>K5A：混合这个动作画了出来。想线少选 K5B。</dd>
+      <dt>理解</dt><dd>"图下面加空间"我理解为 K2（我在底下那版），所以 K1、K3 去掉了（在文件历史里）。</dd>
+      <dt>Mars 说</dt><dd>K2 方向好，圈挪到我下面（Round 6）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 4 · 2026-12-05</span>三角：我、AI、App，分 User 和 Builder 两半</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>不要太极，做成三角：我、AI、App。画面分两半，一边 User hat：我用产品察觉痛点，自己 Reflect，一条自我循环产出新 idea；另一边 Builder hat：告诉 AI，AI implement 新 iteration。</dd>
+      <dt>画了</dt><dd>K2 两半涂开、我在底下；K1 我在顶上；K3 我和 App 都在分界线上。</dd>
+      <dt>画法</dt><dd>帽子是两个小图标：User 是鸭舌帽，Builder 是安全帽，放在各自那一半的角上。Reflect 是我旁边一个自己转回来的小圈；New idea 是 <code>indigo</code> 小星，用虚线跨过分界线，表示换帽子。红色还是只给痛点。</dd>
+      <dt>推荐</dt><dd>K2：两半用颜色分开，三角最清楚。想让"我"在最上面选 K1。</dd>
+      <dt>去掉</dt><dd>Round 3 的两版太极（在文件历史里）。</dd>
+      <dt>Mars 说</dt><dd>在 K2 上改（Round 5）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 3 · 2026-12-05</span>太极：照 Gemini 样图的结构，换成 app 的画法</h3>
+    <dl>
+      <dt>Mars 选</dt><dd>Round 2 的太极。给了一张 Gemini 样图（"Self-Reflective App Design"），要做成贴合 app 的风格。</dd>
+      <dt>照搬</dt><dd>样图的结构：四站顺时针（Build → Use → Pain points → Improve），太极放在正中，两半是 Builder 和 User。</dd>
+      <dt>改了</dt><dd>颜色：样图的珊瑚红 + 青色两种箭头，改成墨色箭头，红只留给 Pain points（app 只有一个 accent）。线条：渐变和阴影换成铅笔线、<code>wash</code> 填色。人物：样图两顶帽子去掉，太极的两只"眼"就是"我"，一眼看出是同一个人，不用帽子再说一遍（Principles 1.1）。文字：样图的标题字去掉，只留短英文标签。</dd>
+      <dt>画了</dt><dd>T2 四站摊开在环上、T1 四张卡片。</dd>
+      <dt>推荐</dt><dd>T2：线最少，太极是视觉中心。想离样图近选 T1。</dd>
+      <dt>去掉</dt><dd>Round 2 的 ∞ 交点、两顶帽子、一根线，以及 Round 2 原来那版太极（在文件历史里）。</dd>
+      <dt>Mars 说</dt><dd>不要太极，改成三角（Round 4）。</dd>
+    </dl>
+  </div>
+
+  <div class="round">
+    <h3><span>Round 2 · 2026-12-04</span>Loop：把 Builder 我 和 User 我 连起来</h3>
+    <dl>
+      <dt>Mars 选</dt><dd>Round 1 的 A · Loop。要求：参考 Agent 的 Reflection Pattern；User 是我、Builder 也是我，两个 persona 要连在一起。</dd>
+      <dt>画了</dt><dd>四种 Loop：∞ 交点、两顶帽子、一根线、太极。</dd>
+      <dt>推荐</dt><dd>∞：两个 persona 是同一个人，靠的是"我"只画一次站在交点，不用标签解释（Principles 1.1）。想离 Round 1 近就选"两顶帽子"。</dd>
+      <dt>去掉</dt><dd>Round 1 的 B Coil、C Lanes、D Ensō（在文件历史里）。Round 1 的 A 原样也不再列：两个"我"没有连起来。</dd>
+      <dt>Mars 选</dt><dd>太极（Round 3）。</dd>
+    </dl>
+  </div>
+
+  <h3>研究（Round 2）：Reflection Pattern 和相关的循环图</h3>
+  <ul class="research">
+    <li><b>Reflection：</b>模型先产出，再批评自己的产出，按批评重写，可以重复多轮；也可以拆成两个 agent，一个生成、一个批评。（Andrew Ng, <a href="https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection">Agentic Design Patterns Part 2: Reflection</a>）</li>
+    <li><b>常见画法：</b>两个节点的环，generate ⇄ reflect，最终输出从 generator 出去，循环跑固定轮数。（LangChain, <a href="https://www.langchain.com/blog/reflection-agents">Reflection Agents</a>）</li>
+    <li><b>同一个角色同一种颜色：</b>Generate → Critique → Refine 的图里，Generate 和 Refine 都是同一个 Generator LLM，所以涂同一种颜色，Critic 用另一种。（<a href="https://fareedkhan-dev.github.io/all-agentic-architectures/architectures/01_reflection/">All Agentic Architectures · Reflection</a>）这一轮"我"在哪儿都画成同一个实心头，就是这个做法。</li>
+    <li><b>Reflexion 加了记忆：</b>Actor 产出，Evaluator 打分，Self-Reflection 写成文字反馈存进记忆，下一轮 Actor 带着记忆再做。（Shinn et al. 2023, <a href="https://ar5iv.labs.arxiv.org/html/2303.11366">Reflexion</a>）New ideas 对应的就是这份长期记忆，所以"两顶帽子"里新知识落进"我"。</li>
+    <li><b>Build–Measure–Learn：</b>三个动作连成环，环上传的是东西：想法变成产品，产品产生数据，数据变成学到的东西，再回到下一轮。（<a href="https://umbrex.com/resources/frameworks/organization-frameworks/lean-startup-build-measure-learn-loop/">Umbrex · Lean Startup loop</a>）"一根线"上半圈送产品、下半圈带回痛点，是这个画法。</li>
+    <li><b>DevOps ∞：</b>左半 Dev、右半 Ops，一个 ∞ 形的循环，表示两个角色一直一起迭代，不是做完交接。（<a href="https://www.atlassian.com/devops">Atlassian · DevOps</a>）∞ 那版就是这个形状，只是两个角色是同一个人。</li>
+  </ul>
+  <h3>对应关系</h3>
+  <dl class="map">
+    <dt>Generator / Actor</dt><dd>Builder：我 + AI</dd>
+    <dt>Critic / Evaluator</dt><dd>User：我，日常在用</dd>
+    <dt>Critique</dt><dd>Pain points</dd>
+    <dt>Refine</dt><dd>Improve：回到 Builder</dd>
+    <dt>Memory</dt><dd>New ideas：学到的新东西</dd>
+  </dl>
+  <p>和 Reflection 不一样的地方：agent 里 generator 和 critic 是同一个模型的两个 prompt；这里是同一个人的两种身份，所以要画出"是同一个人"。</p>
+
+  <div class="round">
+    <h3><span>Round 1 · 2026-12-04</span>四个方向</h3>
+    <dl>
+      <dt>画了</dt><dd>A Loop 循环、B Coil 螺旋上升、C Lanes 泳道时间线、D Ensō 一笔圆。</dd>
+      <dt>Mars 选</dt><dd>A · Loop。</dd>
+      <dt>去掉</dt><dd>B（元素多，手机上 board 太小）、C（最像流程图）、D（笔触和铅笔 sketch 不是一套画法）。</dd>
+    </dl>
+  </div>
+</div>
+</main>
+
+<main class="pane" id="notes" hidden>
+<div class="doc-inner">
+  <h2>注释 Notes</h2>
+  <ul>
+    <li>这张图替换 Design 卡片第一个 case 的 placeholder sketch（现在是 <code>BoardSheetSketch</code>）。其它 case、卡片的 carousel、peek、文字都不变。</li>
+    <li>静态图，没有 motion。换主题只换颜色（paper / ink 两套变量），构图不变。</li>
+    <li>画法沿用 <code>sketchStyles.ts</code>，但实线全部用 0.9 的细线（Mars 要"简单的线"）：<code>ink-soft</code> 实线、<code>ink-faint</code> 虚线（分界线）、<code>wash</code> 填充、唯一的红色 <code>accent</code>。</li>
+    <li>三个节点：我（<code>ink</code> 实心头的小人，在圆里，下面标 ME）、Claude（它的 app 图标，放射线现在是手画替身，落地时换官方 SVG）、App（Mars Workbench 手机上的 app 图标：深色圆角方块 <code>#11111f</code>、紫色 M <code>#9483ee</code>）。Claude 是橙色 <code>#d97757</code> 方块加白色放射线，和 App 一样大；这两个颜色两个主题都不变。</li>
+    <li>两顶帽子（侧面、写实一点）：User 是鸭舌帽（帽顶缝线、顶扣、帽檐朝我），Builder 是建筑安全帽（中间凸棱、一圈帽檐、前沿朝我），标签 USER HAT / BUILDER HAT；贴着左右边框、和"我"同一高度，各用一条 0.7 粗的 <code>ink-faint</code> 短虚线连到我。</li>
+    <li>颜色的意思固定：红 = Pain points；<code>indigo</code> 小星 = New idea。两者都在 Reflect &amp; observe 环上，左右对称。</li>
+    <li>Reflect &amp; observe 是一条从我出发、绕回我的循环，在我正下方、横跨两半。底部标签 REFLECT &amp; OBSERVE 的 &amp; 坐在分界虚线上，用 <code>ink</code>、13px。</li>
+    <li>标签是 Geist Mono 9.5px、<code>ink-muted</code>，和现有 sketch 的 label 一样。手机上图缩到约 0.9 倍。</li>
+    <li>整张卡片照 <code>DisplayBox</code> + <code>BoxText</code>：标题 Geist 600 16px，View more 红色 12px，描述 13.5px <code>ink-muted</code>、两行截断；drawing 区域右边留 1/15 的 peek 和下一个箭头。卡片 tab 里 drawing 区域按 480×340。</li>
+    <li>每张图有一句 <code>drawingLabel</code>（给读屏），现在是描述构图的占位句，Mars 可以改。</li>
+  </ul>
+</div>
+</main>
+
+<main class="pane" id="outline" hidden>
+<div class="doc-inner">
+  <h2>大纲 Spec outline</h2>
+  <h3>Context</h3>
+  <ul class="outline">
+    <li>Design card 的第一个 case 的 drawing：一张 concept illustration，我、AI、App 三角，画面分两半：User 一半（Daily use、Reflect &amp; observe 环左边的痛点），Builder 一半（New idea，我 Instruct AI，AI 交回 New iteration）。</li>
+    <li>元素："我"、AI、App（board）、两顶帽子、Reflect &amp; observe 循环、Pain points、New idea。</li>
+  </ul>
+  <h3>Drawing</h3>
+  <ul class="outline">
+    <li>480×340 的 SVG（比现在的 4:3 宽，卡片 drawing 区域跟着改），React component，跟主题变量和字体走。我在画布正中。</li>
+    <li>"我"只画一次，坐在两半的分界线上。</li>
+    <li>标签：短英文，Geist Mono；<span class="ask">边上标签的写法、帽子要不要，待定</span>。</li>
+    <li>颜色按角色：红只给 Pain points，indigo 只给 New idea。</li>
+    <li>两个主题看起来是同一张图；手机宽度下图跟 drawing area 一起缩放。</li>
+  </ul>
+  <h3>Content</h3>
+  <ul class="outline">
+    <li><code>CaseDrawing</code> 加一个新值，<code>drawingLabel</code> 给读屏的一句描述。</li>
+    <li>Title：Autobiographical Agentic Workflow（Mars 定，暂定）。</li>
+    <li>Description：One user, two hats, builder and user, in a loop of iteration and reflection.（Mars 定，A 版）</li>
+  </ul>
+</div>
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.review-bar button');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+  document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== tab.dataset.pane; });
+}));
+</script>
+
+<script>
+const DESCS = ["One user, two hats, builder and user, in a loop of iteration and reflection.", "One user in two hats: I use the app daily, reflect on it, and build the next iteration with AI.", "As its user, I find what to change. As its builder, I ship it with AI. Then the loop starts again."];
+document.querySelectorAll('input[name=draw]').forEach(r => r.addEventListener('change', () => {
+  document.querySelectorAll('#box .draw svg').forEach(s => { s.hidden = s.dataset.k !== r.value; });
+}));
+</script>
+
+</body>
+</html>
