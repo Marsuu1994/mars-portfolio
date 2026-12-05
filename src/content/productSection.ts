@@ -3,8 +3,8 @@
  * video with its caption, and its four section cards, each holding the cases
  * its carousel shows (design/specs/product-section.md).
  *
- * Every case's title, description and drawing is a placeholder: the owner
- * writes each one, and decides what its drawing shows.
+ * The owner writes each case's title, description and drawing. The Design
+ * card's first case is written; every other case is still a placeholder.
  */
 
 export enum SectionCardId {
@@ -14,9 +14,12 @@ export enum SectionCardId {
   Future = 'future',
 }
 
-/** The drawings a case can show. All six are placeholder sketches for now. */
+/**
+ * The drawings a case can show: the agentic workflow is finished, the other
+ * five are placeholder sketches.
+ */
 export enum CaseDrawing {
-  BoardSheet = 'board-sheet',
+  AgenticWorkflow = 'agentic-workflow',
   McpServer = 'mcp-server',
   BoardLoop = 'board-loop',
   OpenPaths = 'open-paths',
@@ -106,20 +109,38 @@ const placeholderCase = (
 });
 
 /**
- * A placeholder card's cases: a first case with a sketch of its own, then
- * two with neutral shapes, so a change of case shows. The first and the
- * third take the first description, the second the other, so a card shows
- * both a short description and one long enough to be cut.
+ * A placeholder card's second and third cases, with neutral shapes so a
+ * change of case shows. The third takes the first description, the second
+ * the other, so a card shows both a short description and one long enough
+ * to be cut.
  */
-const placeholderCases = (
-  firstDrawing: CaseDrawing,
-  firstDrawingLabel: string,
-  [firstDescription, secondDescription]: readonly [string, string],
-): readonly ProductCase[] => [
-  placeholderCase(1, firstDescription, firstDrawing, firstDrawingLabel),
+const laterPlaceholderCases = ([firstDescription, secondDescription]: readonly [
+  string,
+  string,
+]): readonly ProductCase[] => [
   placeholderCase(2, secondDescription, CaseDrawing.StackedSheets, 'case 2'),
   placeholderCase(3, firstDescription, CaseDrawing.CrossedCircle, 'case 3'),
 ];
+
+/** A placeholder card's cases: a first case with a sketch of its own, then two neutral ones. */
+const placeholderCases = (
+  firstDrawing: CaseDrawing,
+  firstDrawingLabel: string,
+  descriptions: readonly [string, string],
+): readonly ProductCase[] => [
+  placeholderCase(1, descriptions[0], firstDrawing, firstDrawingLabel),
+  ...laterPlaceholderCases(descriptions),
+];
+
+/** The Design card's first case, as the owner wrote it */
+const AGENTIC_WORKFLOW_CASE: ProductCase = {
+  title: 'Autobiographical Agentic Workflow',
+  description:
+    'One user, two hats, builder and user, in a loop of iteration and reflection.',
+  drawing: CaseDrawing.AgenticWorkflow,
+  drawingLabel:
+    'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
+};
 
 const SHORT_FIRST = [SHORT_DESCRIPTION, LONG_DESCRIPTION] as const;
 const LONG_FIRST = [LONG_DESCRIPTION, SHORT_DESCRIPTION] as const;
@@ -129,11 +150,7 @@ export const SECTION_CARDS: readonly SectionCard[] = [
   {
     id: SectionCardId.Design,
     name: 'Design',
-    cases: placeholderCases(
-      CaseDrawing.BoardSheet,
-      'a sheet laid over a kanban board',
-      SHORT_FIRST,
-    ),
+    cases: [AGENTIC_WORKFLOW_CASE, ...laterPlaceholderCases(SHORT_FIRST)],
   },
   {
     id: SectionCardId.Engineering,

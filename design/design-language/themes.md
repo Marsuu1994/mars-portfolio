@@ -45,6 +45,8 @@ The fireworks' colours don't come from these variables: each firework picks a ra
 
 Nor do the Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words, declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`) rather than in each theme.
 
+Nor do the two app icons in the Design card's agentic workflow drawing: like icons on a phone's home screen, they keep their own brand colours in both themes. Mars Workbench is a purple M, `#9483ee`, on a near-black tile, `#11111f`; Claude is a white mark, `#fff`, on its orange tile, `#d97757`. They are declared once in `globals.css`'s `@theme` (`workbench-tile`, `workbench-mark`, `claude-tile`, `on-claude`).
+
 ## Contrast method & bars
 
 Every palette value is measured: the WCAG contrast ratio of each colour on each paper. The ratio informs the choice and isn't a hard bar: text has to read comfortably on both papers, as the owner judges it, and 4.5:1 is the reference a colour below it is checked against. `--hairline` is never text. A palette change re-measures and updates the table above in the same change.
