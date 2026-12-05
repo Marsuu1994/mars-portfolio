@@ -277,18 +277,15 @@ describe('product section', () => {
     });
 
     it('CARD-5 CARD-5-1 CARD-5-2 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
-      // Design's second case has the long description, and its first and third the short one
+      // Design's second case has the long placeholder description, and its third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
-      const shortTextHeight = heightOf(caseDescription(DESIGN));
 
       await userEvent.click(nextArrow(DESIGN));
       await expectPosition(DESIGN, '2 / 3');
       expect(heightOf(cardElement)).toBe(heightAtFirst);
-      // The tallest text: taller than the short one, and it fits inside the card
-      expect(heightOf(caseDescription(DESIGN))).toBeGreaterThan(
-        shortTextHeight,
-      );
+      // The tallest text fits inside the card, at its bottom
+      const longTextHeight = heightOf(caseDescription(DESIGN));
       expect(boxOf(caseText(DESIGN)).bottom).toBeLessThanOrEqual(
         boxOf(cardElement).bottom,
       );
@@ -299,6 +296,8 @@ describe('product section', () => {
       await userEvent.click(nextArrow(DESIGN));
       await expectPosition(DESIGN, '3 / 3');
       expect(heightOf(cardElement)).toBe(heightAtFirst);
+      // The short text is shorter than the tallest, yet the card keeps its height
+      expect(heightOf(caseDescription(DESIGN))).toBeLessThan(longTextHeight);
 
       // With only short texts, Engineering needs less height than Design
       const engineering = card(ENGINEERING).element();
