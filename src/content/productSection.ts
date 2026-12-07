@@ -104,30 +104,6 @@ const placeholderCase = (
   drawingLabel: `Placeholder sketch: ${drawingLabel}`,
 });
 
-/**
- * A placeholder card's second and third cases, with neutral shapes so a
- * change of case shows. The third takes the first description, the second
- * the other, so a card shows both a short description and one long enough
- * to be cut.
- */
-const laterPlaceholderCases = ([firstDescription, secondDescription]: readonly [
-  string,
-  string,
-]): readonly ProductCase[] => [
-  placeholderCase(2, secondDescription, CaseDrawing.StackedSheets, 'case 2'),
-  placeholderCase(3, firstDescription, CaseDrawing.CrossedCircle, 'case 3'),
-];
-
-/** A placeholder card's cases: a first case with a sketch of its own, then two neutral ones. */
-const placeholderCases = (
-  firstDrawing: CaseDrawing,
-  firstDrawingLabel: string,
-  descriptions: readonly [string, string],
-): readonly ProductCase[] => [
-  placeholderCase(1, descriptions[0], firstDrawing, firstDrawingLabel),
-  ...laterPlaceholderCases(descriptions),
-];
-
 /** The Design card's first case, as the owner wrote it */
 const AGENTIC_WORKFLOW_CASE: ProductCase = {
   title: 'Autobiographical Agentic Workflow',
@@ -138,41 +114,81 @@ const AGENTIC_WORKFLOW_CASE: ProductCase = {
     'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
 };
 
-const SHORT_FIRST = [SHORT_DESCRIPTION, LONG_DESCRIPTION] as const;
-const LONG_FIRST = [LONG_DESCRIPTION, SHORT_DESCRIPTION] as const;
-
-/** The four section cards, in the order the section shows them. */
+/**
+ * The four section cards, in the order the section shows them, each with its
+ * cases in the order its carousel shows them. A card's placeholder cases mix
+ * the short description and the long one, so every card shows both.
+ */
 export const SECTION_CARDS: readonly SectionCard[] = [
   {
     id: SectionCardId.Design,
     name: 'Design',
-    cases: [AGENTIC_WORKFLOW_CASE, ...laterPlaceholderCases(SHORT_FIRST)],
+    cases: [
+      AGENTIC_WORKFLOW_CASE,
+      placeholderCase(2, LONG_DESCRIPTION, CaseDrawing.StackedSheets, 'case 2'),
+      placeholderCase(
+        3,
+        SHORT_DESCRIPTION,
+        CaseDrawing.CrossedCircle,
+        'case 3',
+      ),
+    ],
   },
   {
     id: SectionCardId.Engineering,
     name: 'Engineering',
-    cases: placeholderCases(
-      CaseDrawing.McpServer,
-      'Claude and the board both talk to one MCP server',
-      LONG_FIRST,
-    ),
+    cases: [
+      placeholderCase(
+        1,
+        LONG_DESCRIPTION,
+        CaseDrawing.McpServer,
+        'Claude and the board both talk to one MCP server',
+      ),
+      placeholderCase(
+        2,
+        SHORT_DESCRIPTION,
+        CaseDrawing.StackedSheets,
+        'case 2',
+      ),
+      placeholderCase(3, LONG_DESCRIPTION, CaseDrawing.CrossedCircle, 'case 3'),
+    ],
   },
   {
     id: SectionCardId.Product,
     name: 'Product',
-    cases: placeholderCases(
-      CaseDrawing.BoardLoop,
-      'a loop drawn around the board',
-      SHORT_FIRST,
-    ),
+    cases: [
+      placeholderCase(
+        1,
+        SHORT_DESCRIPTION,
+        CaseDrawing.BoardLoop,
+        'a loop drawn around the board',
+      ),
+      placeholderCase(2, LONG_DESCRIPTION, CaseDrawing.StackedSheets, 'case 2'),
+      placeholderCase(
+        3,
+        SHORT_DESCRIPTION,
+        CaseDrawing.CrossedCircle,
+        'case 3',
+      ),
+    ],
   },
   {
     id: SectionCardId.Future,
     name: 'Future',
-    cases: placeholderCases(
-      CaseDrawing.OpenPaths,
-      'one path branching into open options',
-      LONG_FIRST,
-    ),
+    cases: [
+      placeholderCase(
+        1,
+        LONG_DESCRIPTION,
+        CaseDrawing.OpenPaths,
+        'one path branching into open options',
+      ),
+      placeholderCase(
+        2,
+        SHORT_DESCRIPTION,
+        CaseDrawing.StackedSheets,
+        'case 2',
+      ),
+      placeholderCase(3, LONG_DESCRIPTION, CaseDrawing.CrossedCircle, 'case 3'),
+    ],
   },
 ];
