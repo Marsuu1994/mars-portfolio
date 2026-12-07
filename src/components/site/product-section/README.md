@@ -46,7 +46,7 @@ ProductSection                     the section: title, tagline, demo, cards
 - `constants.ts`: the peek's width and the labels.
 - `demo/constants.ts`: how much of the demo video has to be in the window for it to play.
 - `../../ui/sketch/sketchStyles.ts`: the pencil strokes and fills the sketches share, with the Projects section's.
-- `sketches/`: the product section's sketches.
+- `sketches/`: where the section's drawings go.
 
 ## Tests
 
