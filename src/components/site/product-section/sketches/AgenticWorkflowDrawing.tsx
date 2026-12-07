@@ -1,4 +1,5 @@
 import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import type {CaseDrawingProps} from './caseDrawingProps';
 
 /**
  * The finer pen this drawing adds to the sketch pen: thinner lines, so the
@@ -82,14 +83,6 @@ const HARD_HAT_SEAMS = [
   'M386.7 162L391.2 162',
 ];
 
-interface AgenticWorkflowDrawingProps {
-  /**
-   * The drawing's accessible name, the case's `drawingLabel`: a screen reader
-   * reads it out in place of the picture
-   */
-  label: string;
-}
-
 /**
  * Design case 1, Autobiographical Agentic Workflow: a triangle of me, the
  * Mars Workbench app and Claude, cut down the middle into my user half and
@@ -99,9 +92,7 @@ interface AgenticWorkflowDrawingProps {
  * page in the theme's variables, so it follows the theme; the two app icons
  * keep their own colours in both themes.
  */
-export const AgenticWorkflowDrawing = ({
-  label,
-}: AgenticWorkflowDrawingProps) => (
+export const AgenticWorkflowDrawing = ({label}: CaseDrawingProps) => (
   <svg
     viewBox={`0 0 ${PAGE_WIDTH} ${PAGE_HEIGHT}`}
     role="img"
