@@ -83,7 +83,10 @@ const HARD_HAT_SEAMS = [
 ];
 
 interface AgenticWorkflowDrawingProps {
-  /** What the drawing shows, for a reader who can't see it */
+  /**
+   * The drawing's accessible name, the case's `drawingLabel`: a screen reader
+   * reads it out in place of the picture
+   */
   label: string;
 }
 

@@ -3,8 +3,7 @@
  * video with its caption, and its four section cards, each holding the cases
  * its carousel shows (design/specs/product-section.md).
  *
- * The owner writes each case's title, description and drawing. The Design
- * card's first case is written; every other case is still a placeholder.
+ * A case not written yet shows a placeholder drawing and text.
  */
 
 export enum SectionCardId {
@@ -14,10 +13,7 @@ export enum SectionCardId {
   Future = 'future',
 }
 
-/**
- * The drawings a case can show: the agentic workflow is finished, the other
- * five are placeholder sketches.
- */
+/** The drawings a case can show */
 export enum CaseDrawing {
   AgenticWorkflow = 'agentic-workflow',
   McpServer = 'mcp-server',
