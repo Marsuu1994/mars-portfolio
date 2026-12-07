@@ -117,9 +117,8 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
             aria-label={caseLabel(name, index + 1, caseCount)}
             tabIndex={index === currentIndex ? 0 : -1}
             className={classNames(
-              // Each drawing takes all but the peek, so its neighbour shows at the edge,
-              // 480 wide to 340 tall like the drawings' pages
-              'aspect-[24/17] min-w-0 shrink-0 grow-0 basis-[calc(100%-var(--peek))]',
+              // Each drawing takes all but the peek, so its neighbour shows at the edge
+              'aspect-[4/3] min-w-0 shrink-0 grow-0 basis-[calc(100%-var(--peek))]',
               // The strip stops on every drawing, one at a time
               'snap-start snap-always',
               'border-r border-hairline last:border-r-0',
