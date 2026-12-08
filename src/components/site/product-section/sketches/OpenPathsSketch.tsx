@@ -1,9 +1,11 @@
 import {classNames} from '@/components/ui/classNames';
 import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
+import type {CaseDrawingProps} from './caseDrawingProps';
 
 /** Placeholder sketch: one path branching into open options. */
-export const OpenPathsSketch = () => (
-  <>
+export const OpenPathsSketch = ({label}: CaseDrawingProps) => (
+  <SketchFrame label={label}>
     <circle className={SKETCH.solid} cx={70} cy={150} r={10} />
     {/* Three paths from the start: one firm, one in red, one faint */}
     <path className={SKETCH.line} d="M80 146C150 120 190 80 268 72" />
@@ -39,5 +41,5 @@ export const OpenPathsSketch = () => (
       className={classNames(SKETCH.quietLine, SKETCH.dashed)}
       d="M308 150H360"
     />
-  </>
+  </SketchFrame>
 );
