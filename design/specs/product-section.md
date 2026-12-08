@@ -61,7 +61,9 @@
 - *(removing)* **CARD-5** A card is the same height whichever case it shows. Replaced by CARD-6 and display-box.md BOX-24:
   - *(removing)* **CARD-5-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
   - *(removing)* **CARD-5-2** desktop and phone: the height that the case with the tallest text in that card needs.
-- *(pending)* **CARD-6** Wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs. Elsewhere, a card's height is the display box's (display-box.md BOX-24).
+- *(pending)* **CARD-6** A card is the same height whichever case it shows:
+  - *(pending)* **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs, which can be taller than display-box.md BOX-24 alone makes it;
+  - *(pending)* **CARD-6-2** desktop and phone: the height display-box.md BOX-24 gives it.
 
 ### Seal strip
 
