@@ -1,6 +1,6 @@
 # Spike: 每个 display box 都是一组 case，图由 config 驱动、集中管理
 
-**Status: decided** · 2026-12-08（owner 在 PR #91 第 4 轮回答，`reviews/pr-091.md`）· Issue #92 · 起因：PR #89 的讨论（`reviews/pr-089.md` 第 2–4 轮）。Product section 的 case drawing 已经按 config 驱动重做，owner 想把同一个模式推广到 Projects 和 Work section。在 PR #91 里，owner 又把推广的范围从"图怎么选"扩大到"box 怎么装 case"，再到"所有的图放在一个地方"。
+**Status: decided** · 2026-12-08（owner 在 PR #91 第 4、5 轮回答，`reviews/pr-091.md`）· Issue #92 · 起因：PR #89 的讨论（`reviews/pr-089.md` 第 2–4 轮）。Product section 的 case drawing 已经按 config 驱动重做，owner 想把同一个模式推广到 Projects 和 Work section。在 PR #91 里，owner 又把推广的范围从"图怎么选"扩大到"box 怎么装 case"，再到"所有的图放在一个地方"。
 
 > 语言约定：叙述用中文；产品词和代码标识保留英文（display box、section card、case、carousel、peek、position、drawing、placeholder、`SECTION_CARDS`）。**Drawing** 指一个 case 的那张 SVG 图，完成的图和 placeholder 都算。
 
@@ -8,11 +8,11 @@
 
 Owner 在 PR #89 和 PR #91 里的话：
 
-> 我想直接你把 placeholder 的东西也全部改成 agentic workflow join 这种形式，这样以后我们方便替换嘛。
+> 我想直接你把 placeholder 的东西也全部改成 AgenticWorkflowDrawing 这种形式，这样以后我们方便替换嘛。
 
-> 或者说是那个每个 section 它就会传入一个图的 array，有几有几个 key 就 render 几个轮廓图，是这个样子。
+> 或者说是那个每个 section 它就会传入一个图的 array，有几个 key 就 render 几个轮播图，是这个样子。
 
-> 我觉得不应该为单独你做了一张图去给它做一个…整体的嗯文书的改动……只记述那个尺寸相关的东西……只用在那个 map 上面标清楚。OK，这是放放图片的地方。
+> 我觉得不应该为单独你做了一张图去给它做一个…整体的嗯文档的改动……只记述那个尺寸相关的东西……只用在那个 map 上面标清楚。OK，这是放图片的地方。
 
 > 我想把这个模式推广到我的所有的 like project 还有 work section……等我们开始 work on……work 或者 project section 第一张图的时候，我们就可以来做这个事情了。
 
@@ -22,19 +22,26 @@ Owner 在 PR #89 和 PR #91 里的话：
 
 > 1选b，图的文字就该跟图在一起 2照算 3等merge 89之后开工。4放site/drawing。
 
+> 关于 spike，我刚刚 review 了一下，啊，就是关于那个 FigureFrame 这个地方，为什么 work 这边的图还要专门单做一个 component 做它的 frame？嗯，我的想象中不是 SVG 的高度自己决定之后就不需要 frame 什么事吗？用一个 common frame 不就好了吗？
+
+> 每次做之前看看有哪些 common 的 element 可以拆出来，比如说你看现在看的这个 pen。包括我们这个 Mars Workbench 的 logo，还有 Claude 的 logo，包括未来可能会加其他 AI provider logo，它都可以抽出来做一个怎么说呢？Common 的 elements，对吧？还有各种 persona 这边的对应，user 啊，AI 长什么样？当然不要说啊，出现一次我就拆出来。不用，这是当出现两到三次之后，你就把它拆出来作为一个复用元件。
+
+> 然后我想你把 sketch 的话单独放到一个 folder 里面去，这样的话那个 folder 里面就是 Autobiographical Agentic Workflow，就是我们真正定档的 sketch 就放在那个里面，外面的那些待定的就无所谓了。每做一张就把那个东西放进去，放到 folder 下面。
+
 | # | 决定 |
 | --- | --- |
 | D1 | **每个 display box 装一组 case。** Product 的 section card、每个 project、每个 work case 在 config 里都写成 `cases: [...]`。每个 case 是 `{title, description, drawing, drawingLabel}`，在 config 里一条条写全，有几条就 render 几个。Projects 和 Work 现在每个 box 一条。 |
 | D2 | **Carousel 是 display box 的行为，不再只属于 product。** Box 里有不止一个 case 时，就是现在 product 的 carousel：peek、箭头、seal strip 右端的 position、键盘、滑动。只有一个 case 时，图占满整个 picture，不出现 peek、箭头和 position。 |
 | D3 | **Config 决定画哪张图。** Case 的 `drawing` 是一个 enum key。整个站只有一个 `Drawing` enum，列出所有的图。组件里不写死哪个 case 配哪张图。 |
 | D4 | **整个站只有一处 lookup。** 一个 `Record<Drawing, ComponentType<DrawingProps>>`，放在一个薄组件里，按 key 取出组件，把 `drawingLabel` 当 label 传进去。三个 section 都用它。 |
-| D5 | **每张图都是一个自成一体的组件，完成的图和 placeholder 同一个形状。** 它只收 `{label}`，自己画整个 `<svg>`：viewBox、`role="img"`、`aria-label`。Placeholder 包在 `SketchFrame` 里，完成的图带自己的画布。换图只碰这个组件，再加上 map 的一行或 config 的一个 key。 |
+| D5 | **每张图都是一个自成一体的组件，完成的图和 placeholder 同一个形状。** 它只收 `{label}`，通过全站唯一的 `DrawingFrame` 画自己的 `<svg>`：frame 管 `role="img"`、`aria-label` 和 `w-full h-auto`，图只给 viewBox 和内容。一张图要在手机上换一种布局时（Work 的 figure），再给 frame 一个手机版的 viewBox 和内容。Placeholder 用 `SketchFrame`，也就是 `DrawingFrame` 加上角落的 placeholder note。换图只碰这个组件，再加上 map 的一行或 config 的一个 key。 |
 | D6 | **形状按 design language 的规则来**（`design/design-language/README.md` › Drawings）：4 宽 3 高。另一个形状只在 owner 要求时用，并且由 spec 写明。Work 的 figure 是已经写好的例外。 |
-| D7 | **文档只记录尺寸规则。** 一张图的细节（坐标、颜色、画了什么）留在代码里，不写进 spec 或 `themes.md`。图的文件夹有一个 README，只说哪张图在哪个文件；section 的 README 指向它。 |
-| D8 | **所有的图放在一个地方集中管理**，不再分散在每个 section 的 `sketches/` 和 `figures/` 里。完成的图、placeholder、它们共用的 pen 和 frame，都在这个文件夹里。文件夹是 `src/components/site/drawings/`（Q4）。 |
+| D7 | **文档只记录尺寸规则。** 一张图的细节（坐标、颜色、画了什么）留在代码里，不写进 spec 或 `themes.md`。图的文件夹有一个 README，只说哪张图在哪个文件，以及画图前的复用规则（D12）；section 的 README 指向它。 |
+| D8 | **所有的图放在一个地方集中管理**，不再分散在每个 section 的 `sketches/` 和 `figures/` 里。文件夹是 `src/components/site/drawings/`（Q4）。定档的图放在它的 `final/` 里，每定一张就放进去一张；还没定的 placeholder 散放在 `drawings/` 下，被替换时删掉。共用的 frame、pen 和元素也在这个文件夹里。 |
 | D9 | **时机。** PR #89 合并之后开工（Q3），按 AGENTS.md › UI Workflow 走两个 PR：先改 spec，再实现。只有一个 case 的 box 就是今天 Projects 和 Work 的样子，不需要 mockup。实现的 PR 把这份 spike 移进 `archived/`。 |
 | D10 | **图里的字跟图在一起**（Q1）：写在图的组件里，不放进 content 文件。`AgenticWorkflowDrawing` 已经是这样；Work 的 `JARVIS_FIGURE`、`EMAIL_FIGURE`、`COMMERCE_CENTER_FIGURE`、`BEFORE_LABEL`、`AFTER_LABEL` 从 `workSection.ts` 搬进各自的图。 |
 | D11 | **Peek 照算**（Q2）：始终是 picture 宽度的十五分之一，宽度不同的 box 不另外规定。 |
+| D12 | **画图前先看能复用什么，重复两到三次的元素拆成共用元件。** 共用元件放在 `drawings/common/`：pen、app 和 AI provider 的 logo（Mars Workbench、Claude，以后其他的 provider）、persona（user、AI 长什么样）。一个元素只出现一次时不拆；出现两到三次之后，就拆成一个共用元件，用到它的图都改成引用它。这条规则写进 `drawings/README.md`，每次画图前读。 |
 
 ## Trigger · 起因
 
@@ -123,18 +130,28 @@ Projects 和 Work 只换成 drawing enum 加 map，box 不动。
 
   ```text
   drawings/
-  ├── README.md               哪张图在哪个文件（D7）
+  ├── README.md               哪张图在哪个文件；画图前先看 common/（D7、D12）
   ├── DrawingFigure.tsx       DRAWING_OF：Drawing → 组件，把 label 传下去（D4）
   ├── drawingProps.ts         DrawingProps，取代 product 的 CaseDrawingProps
-  ├── AgenticWorkflowDrawing.tsx, JarvisFigure.tsx, …   完成的图，一张一个文件
-  ├── FigureFrame.tsx         Work 的宽图加窄图的 frame
-  ├── placeholders/           九张 placeholder：product 五张、Projects 四张；被替换一张就删一张
-  └── pens/                   figurePen、projectPen：画图用的小工具
+  ├── DrawingFrame.tsx        全站唯一的 frame（D5），取代 Work 的 FigureFrame
+  ├── SketchFrame.tsx         placeholder 的 frame：DrawingFrame 加 placeholder note
+  ├── final/                  定档的图：AgenticWorkflowDrawing、JarvisFigure、EmailFigure、CommerceCenterFigure
+  ├── common/                 共用元件（D12）：pens（sketchStyles、projectPen、figurePen），以后的 logo 和 persona
+  └── *Sketch.tsx             九张 placeholder：product 五张、Projects 四张，被替换一张就删一张
   ```
 
-  `SketchFrame` 和 `sketchStyles` 是通用的画图工具，留在 `ui/sketch/`。
+  `ui/sketch/` 的 `SketchFrame` 和 `sketchStyles` 也搬进来，图相关的东西都在一处。
 
-  按 AGENTS.md › Component placement，组件分层看 import：import 内容类型的是 `site`，其他的是 `ui`，也就是"任何网站都能用的 primitive"。`DrawingFigure` import `Drawing` enum，属于 `site`。每一张图本身不 import 内容（D10），但它画的是这个网站自己的内容，不是哪个网站都能用的 primitive。实现的 PR 要在 Component placement 里补一句：图都放在 `site/drawings/`，不论它 import 什么。
+  **Frame。** Work 现在的 `FigureFrame` 不是为了高度：它画两个 `<svg>`，桌面上一张宽图（640×344），手机上一张窄而高的图（320 宽），靠 CSS 在两个宽度之间切换，因为同一张图在两个宽度上的布局不一样。其他的图只有一种布局，所以没有 frame，各自写自己的 `<svg>`。统一成一个 `DrawingFrame`：
+
+  ```tsx
+  <DrawingFrame label={label} viewBox="0 0 444 333">…</DrawingFrame>
+  <DrawingFrame label={label} viewBox="0 0 640 344" phone={{viewBox: `0 0 320 ${narrowHeight}`, content: …}}>…</DrawingFrame>
+  ```
+
+  它负责 `role`、`aria-label` 和 `w-full h-auto`，有 `phone` 时多画一张只在手机上显示的图。这样每张图都不用自己写 `<svg>`，高度也只由 viewBox 决定（下面的 Picture 的高度）。
+
+  按 AGENTS.md › Component placement，组件分层看 import：import 内容类型的是 `site`，其他的是 `ui`，也就是"任何网站都能用的 primitive"。`DrawingFigure` import `Drawing` enum，属于 `site`。每一张图本身不 import 内容（D10），但它画的是这个网站自己的内容，不是哪个网站都能用的 primitive。实现的 PR 要在 Component placement 里补一句：图都放在 `site/drawings/`，不论它 import 什么；并在 AGENTS.md › Where the rules live 的表里加一行：改一张图之前先读 `drawings/README.md`（D12）。
 - **Work 的字**（D10）：从 `workSection.ts` 搬进各自的图，`workSection.ts` 只留 tagline 和 `WORK_CASES`。
 - **每个 section**：把 config 的 cases 映射成 slide，drawing 都由 `DrawingFigure` 出。`SectionCard` 缩成这一层映射，`ProjectsSection` 和 `WorkSection` 也一样。三个 section 的 `sketches/`、`figures/`、`CaseDrawingFigure`、`ProjectPicture`、`CaseFigure` 都删掉。
 - **Picture 的高度只由图的 viewBox 决定。** 现在有两种写法：
