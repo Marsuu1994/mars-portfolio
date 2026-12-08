@@ -1,6 +1,6 @@
-# Spike: 每个 display box 都是一组 case，由 config 驱动
+# Spike: 每个 display box 都是一组 case，图由 config 驱动、集中管理
 
-**Status: awaiting owner review** · 2026-12-08 · 起因：PR #89 的讨论（`reviews/pr-089.md` 第 2–4 轮）。Product section 的 case drawing 已经按 config 驱动重做，owner 想把同一个模式推广到 Projects 和 Work section。在 PR #91 里，owner 又把推广的范围从"图怎么选"扩大到"box 怎么装 case"。
+**Status: awaiting owner review** · 2026-12-08 · 起因：PR #89 的讨论（`reviews/pr-089.md` 第 2–4 轮）。Product section 的 case drawing 已经按 config 驱动重做，owner 想把同一个模式推广到 Projects 和 Work section。在 PR #91 里，owner 又把推广的范围从"图怎么选"扩大到"box 怎么装 case"，再到"所有的图放在一个地方"。
 
 > 语言约定：叙述用中文；产品词和代码标识保留英文（display box、section card、case、carousel、peek、position、drawing、placeholder、`SECTION_CARDS`）。**Drawing** 指一个 case 的那张 SVG 图，完成的图和 placeholder 都算。
 
@@ -18,16 +18,19 @@ Owner 在 PR #89 和 PR #91 里的话：
 
 > 为什么不能全部都following product这边的做法呢，section card和case drawing，project和work完全可以只pass一个只有一个drawing的array然后display box当drawing array只有一个元素自动从carousel去掉箭头和右上角的进度标
 
+> 然后如果aspect没问题，我想push one step further，svg图片完全可以centrallized management单独放在一个位置like root？
+
 | # | 决定 |
 | --- | --- |
 | D1 | **每个 display box 装一组 case。** Product 的 section card、每个 project、每个 work case 在 config 里都写成 `cases: [...]`。每个 case 是 `{title, description, drawing, drawingLabel}`，在 config 里一条条写全，有几条就 render 几个。Projects 和 Work 现在每个 box 一条。 |
 | D2 | **Carousel 是 display box 的行为，不再只属于 product。** Box 里有不止一个 case 时，就是现在 product 的 carousel：peek、箭头、seal strip 右端的 position、键盘、滑动。只有一个 case 时，图占满整个 picture，不出现 peek、箭头和 position。 |
-| D3 | **Config 决定画哪张图。** Case 的 `drawing` 是一个 enum key，每个 section 一个 enum。组件里不写死哪个 case 配哪张图。 |
-| D4 | **一个 section 只有一处 lookup。** 一个 `Record<DrawingEnum, ComponentType<DrawingProps>>`，放在 section 的一个薄组件里，按 key 取出组件，把 `drawingLabel` 当 label 传进去。 |
+| D3 | **Config 决定画哪张图。** Case 的 `drawing` 是一个 enum key。整个站只有一个 `Drawing` enum，列出所有的图。组件里不写死哪个 case 配哪张图。 |
+| D4 | **整个站只有一处 lookup。** 一个 `Record<Drawing, ComponentType<DrawingProps>>`，放在一个薄组件里，按 key 取出组件，把 `drawingLabel` 当 label 传进去。三个 section 都用它。 |
 | D5 | **每张图都是一个自成一体的组件，完成的图和 placeholder 同一个形状。** 它只收 `{label}`，自己画整个 `<svg>`：viewBox、`role="img"`、`aria-label`。Placeholder 包在 `SketchFrame` 里，完成的图带自己的画布。换图只碰这个组件，再加上 map 的一行或 config 的一个 key。 |
 | D6 | **形状按 design language 的规则来**（`design/design-language/README.md` › Drawings）：4 宽 3 高。另一个形状只在 owner 要求时用，并且由 spec 写明。Work 的 figure 是已经写好的例外。 |
-| D7 | **文档只记录尺寸规则。** 一张图的细节（坐标、颜色、画了什么）留在代码里，不写进 spec 或 `themes.md`。Section 的 README 只说图放在哪。 |
-| D8 | **时机。** 现在不动代码。等 Projects 或 Work 画第一张新图时开工，开工时的顺序见 Open questions 第 3 条。全部做完后，这份 spike 移进 `archived/`。 |
+| D7 | **文档只记录尺寸规则。** 一张图的细节（坐标、颜色、画了什么）留在代码里，不写进 spec 或 `themes.md`。图的文件夹有一个 README，只说哪张图在哪个文件；section 的 README 指向它。 |
+| D8 | **所有的图放在一个地方集中管理**，不再分散在每个 section 的 `sketches/` 和 `figures/` 里。完成的图、placeholder、它们共用的 pen 和 frame，都在这个文件夹里。放在哪见 Open questions 第 4 条。 |
+| D9 | **时机。** 现在不动代码。等 Projects 或 Work 画第一张新图时开工，开工时的顺序见 Open questions 第 3 条。全部做完后，这份 spike 移进 `archived/`。 |
 
 ## Trigger · 起因
 
@@ -82,7 +85,19 @@ Projects 和 Work 只换成 drawing enum 加 map，box 不动。
   - 一次重构：carousel 从 `product-section/` 搬进 `ui/display-box/`，它的 spec item 从 product 的 spec 搬进 display box 的 spec，测试跟着搬。
   - Projects 和 Work 的 config 多套一层：title 和 description 从 project 挪到它唯一的 case 里。
 
-### C. Config 里直接放组件（不选）
+### C. 图分散在各个 section 里（现状，不选，D8）
+
+每个 section 有自己的 `sketches/` 或 `figures/`、自己的 enum 和自己的 map。
+
+- 好处：一个 section 的东西都在它自己的文件夹里。
+- 坏处：
+  - 三份 enum、三份 map、三个 lookup 组件，做的是同一件事。
+  - 找一张图要先知道它属于哪个 section。
+  - 一张图不能直接拿到另一个 section 去用。
+
+集中之后，换图、找图、复用图都只看一个地方，config 里写的 `Drawing.X` 在全站是同一个意思。所有的图都是 server component，一个 map import 全部的图，不会增加浏览器端的 JS。
+
+### D. Config 里直接放组件（不选）
 
 `drawing: AgenticWorkflowDrawing`，不要 enum，也不要 map。这样 `src/content/` 就得 import `src/components/`，内容层依赖了组件层（AGENTS.md › Page structure），config 也不能再被纯数据测试读。
 
@@ -90,18 +105,31 @@ Projects 和 Work 只换成 drawing enum 加 map，box 不动。
 
 ### Content
 
-- 共用的 case 形状写一次，放在 `src/content/displayCase.ts`：`DisplayCase<Drawing> {title, description, drawing: Drawing, drawingLabel}`。
-- `ProductCase` 改成 `DisplayCase<CaseDrawing>`。
-- `Project` 变成 `{id, name, cases: readonly DisplayCase<ProjectDrawing>[]}`，`WorkCase` 同理。原来的 `title`、`description`、`pictureLabel` / `figureLabel` 挪进它唯一的 case。
-- Projects 和 Work 各加一个 drawing enum。
+- `src/content/drawings.ts`：全站的 `Drawing` enum（D3），取代 product 的 `CaseDrawing`。
+- 共用的 case 形状写一次，放在 `src/content/displayCase.ts`：`DisplayCase {title, description, drawing: Drawing, drawingLabel}`。
+- `ProductCase` 改成 `DisplayCase`。
+- `Project` 变成 `{id, name, cases: readonly DisplayCase[]}`，`WorkCase` 同理。原来的 `title`、`description`、`pictureLabel` / `figureLabel` 挪进它唯一的 case。
 
 ### Components
 
 - **`ui/display-box/`**：`DisplayBox` 收一组 slide，每个 slide 是 `{key, drawing: ReactNode, title, description}`。它不 import 任何内容类型，所以留在 `ui` 层。
   - 只有一个 slide：直接 render，留在 server 上，不带 carousel 的 JS。
   - 不止一个 slide：交给一个 client 组件 `BoxCarousel`，它就是今天 `SectionCard` 里的 strip、peek、`CarouselArrow`、position、键盘和 `CaseText` 的淡入淡出，原样搬过来。`carouselPosition.ts` 跟着搬。
-- **每个 section**：把 config 的 cases 映射成 slide，drawing 由自己的 lookup 组件出（D4）。`SectionCard` 缩成这一层映射，`ProjectsSection` 和 `WorkSection` 也一样。
-- **Props 类型**：`DrawingProps` 放进 `ui/sketch/drawingProps.ts`，取代 product 的 `CaseDrawingProps`。三个 section 的图都用它。
+- **图的文件夹**（D8，以 `src/components/site/drawings/` 为例）：
+
+  ```text
+  drawings/
+  ├── README.md               哪张图在哪个文件（D7）
+  ├── DrawingFigure.tsx       DRAWING_OF：Drawing → 组件，把 label 传下去（D4）
+  ├── drawingProps.ts         DrawingProps，取代 product 的 CaseDrawingProps
+  ├── AgenticWorkflowDrawing.tsx, JarvisFigure.tsx, …   完成的图，一张一个文件
+  ├── FigureFrame.tsx         Work 的宽图加窄图的 frame
+  ├── placeholders/           九张 placeholder：product 五张、Projects 四张；被替换一张就删一张
+  └── pens/                   figurePen、projectPen：画图用的小工具
+  ```
+
+  `SketchFrame` 和 `sketchStyles` 不 import 内容，所以留在 `ui/sketch/`。
+- **每个 section**：把 config 的 cases 映射成 slide，drawing 都由 `DrawingFigure` 出。`SectionCard` 缩成这一层映射，`ProjectsSection` 和 `WorkSection` 也一样。三个 section 的 `sketches/`、`figures/`、`CaseDrawingFigure`、`ProjectPicture`、`CaseFigure` 都删掉。
 - **Picture 的高度只由图的 viewBox 决定。** 现在有两种写法：
   - Work 的 figure 是 `w-full h-auto`，SVG 的高度由 viewBox 算出来。
   - Product 和 Projects 的图（`SketchFrame`、`AgenticWorkflowDrawing`）是 `size-full`：SVG 填满父元素给的框，框的高度由外层写死的 `aspect-[4/3]` 决定（`SectionCard` 里每个 slide 上一个，`ProjectPicture` 上一个）。图的 viewBox 比例和这个框不一样时，图在框里缩小并留白（`preserveAspectRatio` 默认是 meet），框本身不变。#89 第一版把画布改成 24:17 时，连卡片的比例也得一起改，原因就在这里：形状写在了两处。
@@ -137,3 +165,8 @@ Projects 和 Work 只换成 drawing enum 加 map，box 不动。
 3. **开工的顺序。** 这是一次 spec 改动加一次重构，按 AGENTS.md › UI Workflow 走两个 PR：先改 spec，再实现。只有一个 case 的 box 就是今天 Projects 和 Work 的样子，所以我认为不需要 mockup。
    - (a) Projects 或 Work 画第一张新图时，先做这两个 PR，再在新的结构上画图。
    - (b) 不等新图，下一次就单独做这两个 PR。
+4. **图的文件夹放在哪。** AGENTS.md › Component placement 规定组件只有两层，按 import 来分：import 内容类型的是 `site/`，其他的是 `ui/`。
+   - (a) `src/components/site/drawings/`：不用改规则。如果第 1 条选 (a)，图会 import 内容文件，本来就属于 `site` 层。
+   - (b) `src/drawings/`，和 `components/`、`content/` 并列，更像"根目录下的一个素材库"。代价是要在 AGENTS.md 的目录说明和 Component placement 里加一条：图不算 ui 也不算 site，由这个文件夹单独管。
+
+   我推荐 (a)：位置已经足够集中，也不用多一条规则。
