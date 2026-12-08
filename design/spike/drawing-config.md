@@ -102,7 +102,11 @@ Projects 和 Work 只换成 drawing enum 加 map，box 不动。
   - 不止一个 slide：交给一个 client 组件 `BoxCarousel`，它就是今天 `SectionCard` 里的 strip、peek、`CarouselArrow`、position、键盘和 `CaseText` 的淡入淡出，原样搬过来。`carouselPosition.ts` 跟着搬。
 - **每个 section**：把 config 的 cases 映射成 slide，drawing 由自己的 lookup 组件出（D4）。`SectionCard` 缩成这一层映射，`ProjectsSection` 和 `WorkSection` 也一样。
 - **Props 类型**：`DrawingProps` 放进 `ui/sketch/drawingProps.ts`，取代 product 的 `CaseDrawingProps`。三个 section 的图都用它。
-- **Picture 的高度**：carousel 里每张图现在写死 `aspect-[4/3]`。改成由图自己的 viewBox 决定，Work 的宽图和窄图才能放得进去。
+- **Picture 的高度只由图的 viewBox 决定。** 现在有两种写法：
+  - Work 的 figure 是 `w-full h-auto`，SVG 的高度由 viewBox 算出来。
+  - Product 和 Projects 的图（`SketchFrame`、`AgenticWorkflowDrawing`）是 `size-full`：SVG 填满父元素给的框，框的高度由外层写死的 `aspect-[4/3]` 决定（`SectionCard` 里每个 slide 上一个，`ProjectPicture` 上一个）。图的 viewBox 比例和这个框不一样时，图在框里缩小并留白（`preserveAspectRatio` 默认是 meet），框本身不变。#89 第一版把画布改成 24:17 时，连卡片的比例也得一起改，原因就在这里：形状写在了两处。
+
+  统一成 Work 的写法：所有图都用 `w-full h-auto`，去掉 `SectionCard` 和 `ProjectPicture` 外层的 `aspect-[4/3]`。这样形状只写在图自己的 viewBox 里，一张图换了比例，它的 box 也跟着变。同一个 box 里的 case 应当是同一个比例（D6 已经保证），否则 carousel 的 strip 会按最高的那张来定高度。
 
 ### Spec
 
