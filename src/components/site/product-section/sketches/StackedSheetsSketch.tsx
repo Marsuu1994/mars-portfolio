@@ -1,8 +1,10 @@
 import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
+import type {CaseDrawingProps} from './caseDrawingProps';
 
 /** Placeholder sketch: three sheets stacked, only so a change of case shows. */
-export const StackedSheetsSketch = () => (
-  <>
+export const StackedSheetsSketch = ({label}: CaseDrawingProps) => (
+  <SketchFrame label={label}>
     <rect
       className={SKETCH.wash}
       x={70}
@@ -51,5 +53,5 @@ export const StackedSheetsSketch = () => (
       height={18}
       rx={2}
     />
-  </>
+  </SketchFrame>
 );

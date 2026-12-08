@@ -4,13 +4,15 @@ import {
   SKETCH,
   arrowHeadPath,
 } from '@/components/ui/sketch/sketchStyles';
+import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
+import type {CaseDrawingProps} from './caseDrawingProps';
 
 /** Where the three columns of the small board in the middle start */
 const BOARD_COLUMN_XS = [174, 193, 212];
 
 /** Placeholder sketch: a loop drawn around the board. */
-export const BoardLoopSketch = () => (
-  <>
+export const BoardLoopSketch = ({label}: CaseDrawingProps) => (
+  <SketchFrame label={label}>
     <circle
       className={classNames(SKETCH.quietLine, SKETCH.dashed)}
       cx={200}
@@ -56,5 +58,5 @@ export const BoardLoopSketch = () => (
         rx={2}
       />
     ))}
-  </>
+  </SketchFrame>
 );
