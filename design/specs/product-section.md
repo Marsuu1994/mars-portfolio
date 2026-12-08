@@ -14,7 +14,7 @@
 - Poster: the picture the demo video shows before it plays. It is the moment the plan lands on the board, on every device in the video.
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.
-- Section card: a display box ([common/display-box.md](./common/display-box.md)) holding its cases, which it shows in a carousel, with its position at the right end of its seal strip. The case, the carousel, the peek and the position are the display box's terms.
+- Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
 - Drawing area: the box's picture on a section card, which shows the current case's drawing.
 - Case (display-box.md): each card holds three for now, and their titles, descriptions and drawings are placeholders until the owner writes each one.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
@@ -58,9 +58,10 @@
 ## Section card
 
 - *(removing)* **CARD-4** Apart from View more (display-box.md BOX-7), the only parts of a card that change when you point at them are its peek and its arrow (DRAW-4). Replaced by display-box.md BOX-20.
-- **CARD-5** A card is the same height whichever case it shows:
-  - **CARD-5-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
-  - **CARD-5-2** desktop and phone: the height that the case with the tallest text in that card needs.
+- *(removing)* **CARD-5** A card is the same height whichever case it shows. Replaced by CARD-6 and display-box.md BOX-24:
+  - *(removing)* **CARD-5-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs;
+  - *(removing)* **CARD-5-2** desktop and phone: the height that the case with the tallest text in that card needs.
+- *(pending)* **CARD-6** Wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs. Elsewhere, a card's height is the display box's (display-box.md BOX-24).
 
 ### Seal strip
 

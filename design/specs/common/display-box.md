@@ -29,7 +29,8 @@ States of a box with more than one case. A box with one case has one state (BOX-
 - **BOX-1** A display box has three parts, from top to bottom: the seal strip, the picture and the text.
 - *(removing)* **BOX-2** A box looks the same when you point at it or press it. Only View more (BOX-7), and what a section adds to the picture, change. Replaced by BOX-20.
 - *(pending)* **BOX-20** A box looks the same when you point at it or press it. Only View more changes (BOX-7), and in a box with more than one case its peek and its arrow (BOX-19).
-- *(pending)* **BOX-12** The picture shows the current case's drawing, and the text is the current case's: the title and the description change with the case (BOX-21).
+- *(pending)* **BOX-12** The text is the current case's: the title and the description change with the case (BOX-21).
+- *(pending)* **BOX-24** A box with more than one case is the same height whichever case it shows: the height that its case with the tallest text needs.
 
 ### Seal strip
 
@@ -38,7 +39,7 @@ States of a box with more than one case. A box with one case has one state (BOX-
 
 ### Picture
 
-- *(pending)* **BOX-13** A box with one case shows its whole drawing across the picture, with no peek and no arrow, and nothing at the right end of its seal strip.
+- *(pending)* **BOX-13** A box with one case shows its whole drawing across the picture, with no peek and no arrow, and no position on its seal strip (BOX-15).
 - *(pending)* **BOX-16** In a box with more than one case, the picture shows the whole drawing of the current case, and a peek at one edge. The peek is about a fifteenth of the picture's width. BOX-14 says which edge.
 - *(pending)* **BOX-17** A peek has a chevron in its middle, pointing the way the peek goes: right on the right edge, left on the left edge.
 - *(pending)* **BOX-18** The arrow at a middle case is a strip at the left edge of the picture, the size of a peek, with a chevron in its middle pointing left. It lies over the current case's own drawing, so no line parts it from the rest of the drawing, and nothing is behind the chevron but the drawing.
@@ -68,7 +69,7 @@ States of a box with more than one case. A box with one case has one state (BOX-
 
 ## Motion
 
-- *(pending)* **BOX-21** When a box changes case, its picture scrolls smoothly to the new drawing. Its text fades out while the new text fades in, over about 0.25 seconds. Once both have ended, the box is as it is at rest.
+- *(pending)* **BOX-21** When a box changes case, its picture scrolls smoothly to the new drawing. Its text fades out while the new text fades in, over about 0.25 seconds. Once both have ended, the box is as it is at rest, at the same height (BOX-24).
   - *(pending)* **BOX-21-1** Reduced motion: the drawing and the text change at once.
 - *(pending)* **BOX-22** An arrow that can no longer be used fades out over about 0.2 seconds, and can't be pressed once it's gone: the arrow on the left when the box reaches its first case, and the chevron on the right when it reaches its last. It fades in the same way when it can be used again.
   - *(pending)* **BOX-22-1** Reduced motion: it goes and comes back at once.
@@ -92,7 +93,8 @@ States of a box with more than one case. A box with one case has one state (BOX-
 
 ## Rules
 
-- **R1** View more is the box's only way in. Clicking the seal strip, the picture, the title or the description does nothing, apart from what a section adds to the picture.
+- *(removing)* **R1** View more is the box's only way in. Clicking the seal strip, the picture, the title or the description does nothing, apart from what a section adds to the picture. Replaced by R5.
+- *(pending)* **R5** View more is the box's only way in. Clicking the seal strip, the picture, the title or the description does nothing, apart from the peek and the arrow in a box with more than one case (A4, A5).
 - *(pending)* **R2** A box moves one case at a time. A swipe always stops on one case, never between two. Left open on purpose: on desktop, one long swipe on a trackpad can carry a box past its middle case.
 - *(pending)* **R3** A box doesn't wrap around: going back from the first case, or forward from the last, does nothing.
 - *(pending)* **R4** Each box moves on its own: changing one box's case leaves the other boxes where they were.
