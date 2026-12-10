@@ -187,7 +187,7 @@ describe('product section', () => {
     const ONE_CASE_CARD = 'One case';
 
     beforeEach(async () => {
-      const [, firstCase] = SECTION_CARDS[0].cases;
+      const [firstCase] = SECTION_CARDS[0].cases;
       await render(
         <ComingSoonBanner>
           <SectionCards
