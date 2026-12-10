@@ -8,9 +8,9 @@ import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
 import {CommerceCenterFigure} from './final/CommerceCenterFigure';
 import {EmailFigure} from './final/EmailFigure';
 import {JarvisFigure} from './final/JarvisFigure';
+import {SpecBoundAutonomyDrawing} from './final/SpecBoundAutonomyDrawing';
 import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
-import {McpServerSketch} from './McpServerSketch';
 import {OpenPathsSketch} from './OpenPathsSketch';
 import {PortfolioSketch} from './PortfolioSketch';
 import {StackedSheetsSketch} from './StackedSheetsSketch';
@@ -18,10 +18,10 @@ import {StackedSheetsSketch} from './StackedSheetsSketch';
 /** The component that draws each drawing */
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.AgenticWorkflow]: AgenticWorkflowDrawing,
+  [Drawing.SpecBoundAutonomy]: SpecBoundAutonomyDrawing,
   [Drawing.Jarvis]: JarvisFigure,
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
-  [Drawing.McpServer]: McpServerSketch,
   [Drawing.BoardLoop]: BoardLoopSketch,
   [Drawing.OpenPaths]: OpenPathsSketch,
   [Drawing.StackedSheets]: StackedSheetsSketch,

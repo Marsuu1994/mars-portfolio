@@ -6,6 +6,11 @@
 export const SKETCH = {
   /** A firm line */
   line: 'fill-none stroke-ink-soft stroke-[1.3] [stroke-linecap:round] [stroke-linejoin:round]',
+  /** The finished drawings' line: thinner than the sketches', so a diagram reads light */
+  fineLine:
+    'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
+  /** The card's paper, laid under a label or a node so the lines stop short of it */
+  paper: 'fill-card stroke-none',
   /** A quiet line, behind the firm ones */
   quietLine: 'fill-none stroke-ink-faint stroke-1 [stroke-linecap:round]',
   /** Added to a line or an outline to dash it */
@@ -29,6 +34,8 @@ export const SKETCH = {
   word: 'fill-ink-soft font-sans text-[12px]',
   /** A small label, set in mono */
   label: 'fill-ink-muted font-mono text-[9.5px] font-medium tracking-[0.08em]',
+  /** An & set between two labels, or as a node of its own */
+  ampersand: 'fill-ink font-mono text-[13px] font-medium',
   /** The note in the corner that says the sketch is a placeholder */
   note: 'fill-ink-faint font-mono text-[9px] tracking-[0.06em]',
   /** The question mark on an open path */

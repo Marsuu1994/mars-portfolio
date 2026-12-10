@@ -9,8 +9,9 @@ Every drawing on the site lives here, whichever section shows it: a product case
 - `SketchFrame.tsx`: a placeholder sketch's frame, a `DrawingFrame` on the 400 by 300 sketch canvas, with the placeholder note in its corner.
 - `final/`: the decided drawings, one component a file. A drawing moves in here once the owner decides it, and the placeholder it replaces is deleted.
 - The `*Sketch.tsx` files at the top: the placeholder sketches, until each is drawn.
-- `common/`: what several drawings share: the pens they are drawn with (`sketchStyles.ts`, `projectPen.tsx`, `figurePen.tsx`), and the elements they draw alike.
-- `drawingProps.ts`: what every drawing takes, its label. `constants.ts`: the sketch canvas, and the words a test also reads.
+- `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen.
+- `drawingProps.ts`: the props every drawing takes.
+- `constants.ts`: fixed values the drawings use: the canvas sizes, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
 
 A drawing's words are part of the drawing, and stay in its file.
 
