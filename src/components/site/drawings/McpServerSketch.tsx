@@ -1,14 +1,10 @@
 import {classNames} from '@/components/ui/classNames';
-import {
-  ArrowHeadDirection,
-  SKETCH,
-  arrowHeadPath,
-} from '@/components/ui/sketch/sketchStyles';
-import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
-import type {CaseDrawingProps} from './caseDrawingProps';
+import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './common/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
 
 /** Placeholder sketch: Claude and the board both talk to one MCP server. */
-export const McpServerSketch = ({label}: CaseDrawingProps) => (
+export const McpServerSketch = ({label}: DrawingProps) => (
   <SketchFrame label={label}>
     <rect className={SKETCH.box} x={24} y={112} width={92} height={54} rx={4} />
     <text className={SKETCH.word} x={70} y={144} textAnchor="middle">

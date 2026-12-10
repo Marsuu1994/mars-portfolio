@@ -1,9 +1,9 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
-import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
-import type {CaseDrawingProps} from './caseDrawingProps';
+import {SKETCH} from './common/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
 
 /** Placeholder sketch: three sheets stacked, only so a change of case shows. */
-export const StackedSheetsSketch = ({label}: CaseDrawingProps) => (
+export const StackedSheetsSketch = ({label}: DrawingProps) => (
   <SketchFrame label={label}>
     <rect
       className={SKETCH.wash}

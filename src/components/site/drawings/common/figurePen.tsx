@@ -1,5 +1,4 @@
 import type {ReactNode} from 'react';
-import {classNames} from '@/components/ui/classNames';
 
 /**
  * The pen the complexity figures are drawn with: the theme's variables,
@@ -173,5 +172,14 @@ export const drawDownArrow = (fromY: number, toY: number) => (
   </>
 );
 
-/** Every class a figure's two drawings share: they fill the box's width */
-export const FIGURE_SVG_CLASS_NAME = classNames('block h-auto w-full');
+/** A figure's desktop canvas, wider than it is tall */
+export const FIGURE_CANVAS = {width: 640, height: 344} as const;
+
+/** How wide a figure's phone layout is; each figure sets its own height */
+export const PHONE_FIGURE_WIDTH = 320;
+
+/**
+ * A figure's closing line, the heaviest words in it: on one line on
+ * desktop, and broken after its first part on a phone.
+ */
+export type Caption = readonly [string, string];

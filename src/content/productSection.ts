@@ -1,3 +1,5 @@
+import {Drawing} from './drawings';
+
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
  * video with its caption, and its four section cards, each holding the cases
@@ -13,21 +15,11 @@ export enum SectionCardId {
   Future = 'future',
 }
 
-/** The drawings a case can show */
-export enum CaseDrawing {
-  AgenticWorkflow = 'agentic-workflow',
-  McpServer = 'mcp-server',
-  BoardLoop = 'board-loop',
-  OpenPaths = 'open-paths',
-  StackedSheets = 'stacked-sheets',
-  CrossedCircle = 'crossed-circle',
-}
-
 export interface ProductCase {
   title: string;
   /** Any length: the card cuts it at two lines */
   description: string;
-  drawing: CaseDrawing;
+  drawing: Drawing;
   /** What the drawing shows, for a reader who can't see it */
   drawingLabel: string;
 }
@@ -95,7 +87,7 @@ const LONG_DESCRIPTION =
 const placeholderCase = (
   number: number,
   description: string,
-  drawing: CaseDrawing,
+  drawing: Drawing,
   drawingLabel: string,
 ): ProductCase => ({
   title: `[Mars: case ${number} title]`,
@@ -109,7 +101,7 @@ const AGENTIC_WORKFLOW_CASE: ProductCase = {
   title: 'Autobiographical Agentic Workflow',
   description:
     'One user, two hats, builder and user, in a loop of iteration and reflection.',
-  drawing: CaseDrawing.AgenticWorkflow,
+  drawing: Drawing.AgenticWorkflow,
   drawingLabel:
     'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
 };
@@ -125,13 +117,8 @@ export const SECTION_CARDS: readonly SectionCard[] = [
     name: 'Design',
     cases: [
       AGENTIC_WORKFLOW_CASE,
-      placeholderCase(2, LONG_DESCRIPTION, CaseDrawing.StackedSheets, 'case 2'),
-      placeholderCase(
-        3,
-        SHORT_DESCRIPTION,
-        CaseDrawing.CrossedCircle,
-        'case 3',
-      ),
+      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
   },
   {
@@ -141,16 +128,11 @@ export const SECTION_CARDS: readonly SectionCard[] = [
       placeholderCase(
         1,
         LONG_DESCRIPTION,
-        CaseDrawing.McpServer,
+        Drawing.McpServer,
         'Claude and the board both talk to one MCP server',
       ),
-      placeholderCase(
-        2,
-        SHORT_DESCRIPTION,
-        CaseDrawing.StackedSheets,
-        'case 2',
-      ),
-      placeholderCase(3, LONG_DESCRIPTION, CaseDrawing.CrossedCircle, 'case 3'),
+      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
   },
   {
@@ -160,16 +142,11 @@ export const SECTION_CARDS: readonly SectionCard[] = [
       placeholderCase(
         1,
         SHORT_DESCRIPTION,
-        CaseDrawing.BoardLoop,
+        Drawing.BoardLoop,
         'a loop drawn around the board',
       ),
-      placeholderCase(2, LONG_DESCRIPTION, CaseDrawing.StackedSheets, 'case 2'),
-      placeholderCase(
-        3,
-        SHORT_DESCRIPTION,
-        CaseDrawing.CrossedCircle,
-        'case 3',
-      ),
+      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
   },
   {
@@ -179,16 +156,11 @@ export const SECTION_CARDS: readonly SectionCard[] = [
       placeholderCase(
         1,
         LONG_DESCRIPTION,
-        CaseDrawing.OpenPaths,
+        Drawing.OpenPaths,
         'one path branching into open options',
       ),
-      placeholderCase(
-        2,
-        SHORT_DESCRIPTION,
-        CaseDrawing.StackedSheets,
-        'case 2',
-      ),
-      placeholderCase(3, LONG_DESCRIPTION, CaseDrawing.CrossedCircle, 'case 3'),
+      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
   },
 ];

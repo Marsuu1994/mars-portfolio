@@ -1,4 +1,6 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
+import {SKETCH} from './common/sketchStyles';
 import {
   drawCircle,
   drawLabel,
@@ -6,7 +8,7 @@ import {
   drawRect,
   drawRightArrow,
   drawScribble,
-} from './projectPen';
+} from './common/projectPen';
 
 /** The diary's lines of handwriting: each one's height on the page and its length in bumps */
 const DIARY_LINES = [
@@ -21,8 +23,8 @@ const DIARY_LINES = [
 ];
 
 /** Concept sketch: a diary page, turned into a painting on an easel. */
-export const DiarySketch = () => (
-  <>
+export const DiarySketch = ({label}: DrawingProps) => (
+  <SketchFrame label={label}>
     {/* The diary page, with its margin, its date and its handwriting */}
     {drawLabel(52, 58, 'DIARY')}
     {drawRect(52, 66, 124, 170, SKETCH.box)}
@@ -40,5 +42,5 @@ export const DiarySketch = () => (
     {drawPath('M241 160L270 120L289 140L312 108L355 160Z', SKETCH.wash)}
     {drawPath('M241 160L270 120L289 140L312 108L355 160')}
     {drawPath('M252 168H290M302 170H344', SKETCH.quietLine)}
-  </>
+  </SketchFrame>
 );

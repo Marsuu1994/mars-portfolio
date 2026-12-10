@@ -1,8 +1,4 @@
-import {
-  ArrowHeadDirection,
-  SKETCH,
-  arrowHeadPath,
-} from '@/components/ui/sketch/sketchStyles';
+import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './sketchStyles';
 
 /**
  * The small drawing helpers the projects' sketches share, each drawing one

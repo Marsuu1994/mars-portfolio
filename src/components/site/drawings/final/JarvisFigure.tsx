@@ -1,5 +1,6 @@
-import {AFTER_LABEL, BEFORE_LABEL, JARVIS_FIGURE} from '@/content/workSection';
-import {FigureFrame} from './FigureFrame';
+import {AFTER_LABEL, BEFORE_LABEL} from '../constants';
+import {DrawingFrame} from '../DrawingFrame';
+import type {DrawingProps} from '../drawingProps';
 import {
   HeadDirection,
   PEN,
@@ -12,7 +13,34 @@ import {
   drawRightArrow,
   drawShifted,
   drawText,
-} from './figurePen';
+  FIGURE_CANVAS,
+  PHONE_FIGURE_WIDTH,
+  type Caption,
+} from '../common/figurePen';
+
+/** Jarvis: ten-plus nested layers, migrated from the leaves up into a flat tree */
+const JARVIS_FIGURE = {
+  innermost: 'panel',
+  addPanelTitle: 'To add one panel:',
+  addPanelSteps: [
+    '· a backend config change',
+    '· a production database script, run by SRE',
+    '· new access rules in the backend',
+  ],
+  beforeCaption: [
+    '10+ nested layers.',
+    'Nobody wanted to touch it.',
+  ] as Caption,
+  root: 'App',
+  branch: 'Dashboard',
+  direction: 'leaves first',
+  migrated: 'React',
+  notYet: 'Angular, not yet',
+  afterNote: [
+    'Both run in one app. No downtime, no UX change,',
+    'no API change: panels handed out in parallel.',
+  ],
+} as const;
 
 /** How many layers the Before nests */
 const LAYER_COUNT = 11;
@@ -90,28 +118,27 @@ const drawAfter = () => (
   </>
 );
 
-interface JarvisFigureProps {
-  label: string;
-}
-
 /** The App case's complexity figure: Jarvis, before and after. */
-export const JarvisFigure = ({label}: JarvisFigureProps) => (
-  <FigureFrame
+export const JarvisFigure = ({label}: DrawingProps) => (
+  <DrawingFrame
     label={label}
-    wide={
-      <>
-        {drawBefore(false)}
-        {drawRightArrow(300, 342)}
-        {drawAfter()}
-      </>
-    }
-    narrow={
-      <>
-        {drawShifted(-12, 0, drawBefore(true))}
-        {drawDownArrow(356, 378)}
-        {drawShifted(-344, 382, drawAfter())}
-      </>
-    }
-    narrowHeight={720}
-  />
+    {...FIGURE_CANVAS}
+    phone={{
+      width: PHONE_FIGURE_WIDTH,
+      height: 720,
+      content: (
+        <>
+          {drawShifted(-12, 0, drawBefore(true))}
+          {drawDownArrow(356, 378)}
+          {drawShifted(-344, 382, drawAfter())}
+        </>
+      ),
+    }}
+  >
+    <>
+      {drawBefore(false)}
+      {drawRightArrow(300, 342)}
+      {drawAfter()}
+    </>
+  </DrawingFrame>
 );

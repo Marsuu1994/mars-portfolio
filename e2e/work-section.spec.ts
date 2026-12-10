@@ -4,7 +4,10 @@
 // the component tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
-import {AFTER_LABEL, BEFORE_LABEL} from '../src/content/workSection';
+import {
+  AFTER_LABEL,
+  BEFORE_LABEL,
+} from '../src/components/site/drawings/constants';
 import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
 const [, , , WORK] = SECTIONS;

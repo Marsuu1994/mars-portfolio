@@ -1,8 +1,6 @@
-import {
-  ArrowHeadDirection,
-  SKETCH,
-  arrowHeadPath,
-} from '@/components/ui/sketch/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
+import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './common/sketchStyles';
 import {
   drawCircle,
   drawLabel,
@@ -10,7 +8,7 @@ import {
   drawRect,
   drawRightArrow,
   drawScribble,
-} from './projectPen';
+} from './common/projectPen';
 
 /** The list's three rows, top to bottom: a dish, a film and a thing to do */
 const LIST_ROWS_Y = [110, 144, 180];
@@ -39,8 +37,8 @@ const drawScreen = (left: number, top: number) => (
 );
 
 /** Concept sketch: a mini program where two people keep a private list of dishes, films and things to do. */
-export const LetsCookSketch = () => (
-  <>
+export const LetsCookSketch = ({label}: DrawingProps) => (
+  <SketchFrame label={label}>
     {/* Two people, each with what they want to add in a bubble over their head */}
     {drawPerson(84, SKETCH.indigo)}
     {drawPerson(316, SKETCH.umber)}
@@ -78,5 +76,5 @@ export const LetsCookSketch = () => (
     {/* The button that adds a new one */}
     {drawRect(158, 220, 84, 24, SKETCH.wash, 12)}
     {drawPath('M200 226V238M194 232H206')}
-  </>
+  </SketchFrame>
 );

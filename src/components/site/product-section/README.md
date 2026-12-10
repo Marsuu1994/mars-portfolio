@@ -26,8 +26,7 @@ ProductSection                     the section: title, tagline, demo, cards
 │           └── DisplayBox         ../../ui/display-box: the seal strip with the card's name, the picture, the text
 │               ├── the position   at the seal strip's right end
 │               ├── drawing area   a render function, the box's picture: the strip of drawings that scrolls sideways
-│               │   ├── CaseDrawingFigure × 3    sketches/: a case's drawing, in a SketchFrame (../../ui/sketch)
-│               │   │   └── one sketch           sketches/: the one the case's `drawing` names
+│               │   ├── DrawingFigure × 3        ../drawings: the drawing the case's `drawing` names
 │               │   └── CarouselArrow × 2        previous and next: a strip at each edge, with a chevron
 │               └── CaseText × 3   a case's text, a BoxText (../../ui/display-box); only the current case's shows
 ```
@@ -45,8 +44,7 @@ ProductSection                     the section: title, tagline, demo, cards
 - `carouselPosition.ts`: the carousel's arithmetic, as pure functions: which case the strip has scrolled to, which case a step leads to, and the position's text.
 - `constants.ts`: the peek's width and the labels.
 - `demo/constants.ts`: how much of the demo video has to be in the window for it to play.
-- `../../ui/sketch/sketchStyles.ts`: the pencil strokes and fills the sketches share, with the Projects section's.
-- `sketches/`: where the section's drawings go.
+- `../drawings/`: where the section's drawings are, with every other section's (its README).
 
 ## Tests
 
