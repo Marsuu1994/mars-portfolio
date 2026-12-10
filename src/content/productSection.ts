@@ -98,6 +98,16 @@ const AGENTIC_WORKFLOW_CASE: DisplayCase = {
     'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
 };
 
+/** The Engineering card's first case, as the owner decided it */
+const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
+  title: 'Spec-Bound Autonomy',
+  description:
+    'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.',
+  drawing: Drawing.SpecBoundAutonomy,
+  drawingLabel:
+    'I write the spec onto a stone stele, which reads BD-1, tap a card to mark it done, and BD-2, a done card flies into today’s ring. The spec goes into the harness, where Claude works. The harness sends the build to four tests at once, unit, component, integration and end to end, each behind a lock, and only when all four pass does it reach prod, the Mars Workbench app. Here the integration test fails, so the build goes back to the harness to redo.',
+};
+
 /**
  * The four section cards, in the order the section shows them, each with its
  * cases in the order its carousel shows them. A card's placeholder cases mix
@@ -117,12 +127,7 @@ export const SECTION_CARDS: readonly SectionCard[] = [
     id: SectionCardId.Engineering,
     name: 'Engineering',
     cases: [
-      placeholderCase(
-        1,
-        LONG_DESCRIPTION,
-        Drawing.McpServer,
-        'Claude and the board both talk to one MCP server',
-      ),
+      SPEC_BOUND_AUTONOMY_CASE,
       placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
       placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
