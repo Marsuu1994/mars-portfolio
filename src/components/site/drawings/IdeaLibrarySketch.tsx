@@ -1,5 +1,7 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
-import {drawLabel, drawPath, drawRect} from './projectPen';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
+import {SKETCH} from './common/sketchStyles';
+import {drawLabel, drawPath, drawRect} from './common/projectPen';
 
 /** Where a shelf's first card stands, and the room between two cards */
 const SHELF_LEFT = 56;
@@ -58,8 +60,8 @@ const drawShelf = ({bottom, widths, heights, gap}: Shelf) =>
   });
 
 /** Concept sketch: a shelf of ideas, one card pulled out. */
-export const IdeaLibrarySketch = () => (
-  <>
+export const IdeaLibrarySketch = ({label}: DrawingProps) => (
+  <SketchFrame label={label}>
     {drawLabel(52, 52, 'IDEAS')}
     {/* The bookcase and its two shelves */}
     {drawPath('M48 60H352M48 60V240M352 60V240', SKETCH.quietLine)}
@@ -74,5 +76,5 @@ export const IdeaLibrarySketch = () => (
       {drawLabel(232, 78, 'NO. 042')}
       {drawPath('M232 96H332M232 110H320M232 124H296', SKETCH.quietLine)}
     </g>
-  </>
+  </SketchFrame>
 );

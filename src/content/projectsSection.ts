@@ -1,3 +1,5 @@
+import {Drawing} from './drawings';
+
 /**
  * The Projects section of the home page: its tagline and its projects, each
  * shown in a display box (design/specs/projects-section.md).
@@ -21,6 +23,8 @@ export interface Project {
   title: string;
   /** Any length: the box cuts it at two lines */
   description: string;
+  /** The project's picture */
+  drawing: Drawing;
   /** What the project's picture shows, for a reader who can't see it */
   pictureLabel: string;
 }
@@ -36,6 +40,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'Mars Portfolio',
     title: TITLE_PLACEHOLDER,
     description: DESCRIPTION_PLACEHOLDER,
+    drawing: Drawing.Portfolio,
     pictureLabel:
       'This site: a sheet on a desk, with its header, a display box and the rail',
   },
@@ -44,6 +49,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'Diary to Paint',
     title: TITLE_PLACEHOLDER,
     description: DESCRIPTION_PLACEHOLDER,
+    drawing: Drawing.Diary,
     pictureLabel: 'A diary page turned into a painting on an easel',
   },
   {
@@ -51,6 +57,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'Idea Library',
     title: TITLE_PLACEHOLDER,
     description: DESCRIPTION_PLACEHOLDER,
+    drawing: Drawing.IdeaLibrary,
     pictureLabel: 'A shelf of ideas, one card pulled out',
   },
   {
@@ -58,6 +65,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'Lets Cook',
     title: TITLE_PLACEHOLDER,
     description: DESCRIPTION_PLACEHOLDER,
+    drawing: Drawing.LetsCook,
     pictureLabel:
       'A mini program where two people keep a private list of dishes, films and things to do',
   },

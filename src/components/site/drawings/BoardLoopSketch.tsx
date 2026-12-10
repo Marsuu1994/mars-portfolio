@@ -1,17 +1,13 @@
 import {classNames} from '@/components/ui/classNames';
-import {
-  ArrowHeadDirection,
-  SKETCH,
-  arrowHeadPath,
-} from '@/components/ui/sketch/sketchStyles';
-import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
-import type {CaseDrawingProps} from './caseDrawingProps';
+import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './common/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
 
 /** Where the three columns of the small board in the middle start */
 const BOARD_COLUMN_XS = [174, 193, 212];
 
 /** Placeholder sketch: a loop drawn around the board. */
-export const BoardLoopSketch = ({label}: CaseDrawingProps) => (
+export const BoardLoopSketch = ({label}: DrawingProps) => (
   <SketchFrame label={label}>
     <circle
       className={classNames(SKETCH.quietLine, SKETCH.dashed)}

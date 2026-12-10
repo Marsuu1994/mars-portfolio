@@ -2,7 +2,8 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {AFTER_LABEL, BEFORE_LABEL, WORK_TAGLINE} from '@/content/workSection';
+import {AFTER_LABEL, BEFORE_LABEL} from '@/components/site/drawings/constants';
+import {WORK_TAGLINE} from '@/content/workSection';
 import {
   isPhone,
   nextFrames,

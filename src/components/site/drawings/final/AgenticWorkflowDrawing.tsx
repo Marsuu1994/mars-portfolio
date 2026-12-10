@@ -1,5 +1,6 @@
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
-import type {CaseDrawingProps} from './caseDrawingProps';
+import {SKETCH} from '../common/sketchStyles';
+import {DrawingFrame} from '../DrawingFrame';
+import type {DrawingProps} from '../drawingProps';
 
 /**
  * The finer pen this drawing adds to the sketch pen: thinner lines, so the
@@ -92,13 +93,8 @@ const HARD_HAT_SEAMS = [
  * page in the theme's variables, so it follows the theme; the two app icons
  * keep their own colours in both themes.
  */
-export const AgenticWorkflowDrawing = ({label}: CaseDrawingProps) => (
-  <svg
-    viewBox={`0 0 ${PAGE_WIDTH} ${PAGE_HEIGHT}`}
-    role="img"
-    aria-label={label}
-    className="block size-full"
-  >
+export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
+  <DrawingFrame label={label} width={PAGE_WIDTH} height={PAGE_HEIGHT}>
     {/* The user half of the triangle, washed, and the divider between the halves */}
     <path className={SKETCH.wash} d="M222 34.5L126 34.5L222 167.5Z" />
     <path
@@ -242,5 +238,5 @@ export const AgenticWorkflowDrawing = ({label}: CaseDrawingProps) => (
     <text className={SKETCH.label} x={348} y={38.5}>
       CLAUDE
     </text>
-  </svg>
+  </DrawingFrame>
 );

@@ -1,5 +1,6 @@
-import {AFTER_LABEL, BEFORE_LABEL, EMAIL_FIGURE} from '@/content/workSection';
-import {FigureFrame} from './FigureFrame';
+import {AFTER_LABEL, BEFORE_LABEL} from '../constants';
+import {DrawingFrame} from '../DrawingFrame';
+import type {DrawingProps} from '../drawingProps';
 import {
   HeadDirection,
   PEN,
@@ -12,7 +13,37 @@ import {
   drawRightArrow,
   drawShifted,
   drawText,
-} from './figurePen';
+  FIGURE_CANVAS,
+  PHONE_FIGURE_WIDTH,
+  type Caption,
+} from '../common/figurePen';
+
+/** Email V2 Migration: an email flow across repos with no owner, gathered into one path and one schema */
+const EMAIL_FIGURE = {
+  scattered: [
+    'Download service',
+    'Partner service',
+    'Monolith (retiring)',
+    'Email code · repo A',
+    'repo B',
+    'repo C',
+    'Third-party mailer',
+  ],
+  noOwner: 'owner?',
+  beforeCaption: [
+    'Three teams, several repos,',
+    'one retiring monolith.',
+  ] as Caption,
+  path: [
+    'A download request',
+    'Download service',
+    'One message, one schema',
+    'Email service',
+  ],
+  addEmailTitle: 'To add an email',
+  addEmailSteps: ['1  Configure it.', '2  Write its business logic.'],
+  afterCaption: 'A new email became configuration.',
+} as const;
 
 /** Where each scattered service or repo sits in the Before, in the order the content names them */
 const SCATTERED_AT = [
@@ -105,28 +136,27 @@ const drawAfter = () => (
   </>
 );
 
-interface EmailFigureProps {
-  label: string;
-}
-
 /** The Systems case's complexity figure: the Email V2 Migration, before and after. */
-export const EmailFigure = ({label}: EmailFigureProps) => (
-  <FigureFrame
+export const EmailFigure = ({label}: DrawingProps) => (
+  <DrawingFrame
     label={label}
-    wide={
-      <>
-        {drawBefore(false)}
-        {drawRightArrow(318, 356)}
-        {drawAfter()}
-      </>
-    }
-    narrow={
-      <>
-        {drawShifted(-14, 0, drawBefore(true))}
-        {drawDownArrow(350, 372)}
-        {drawShifted(-344, 368, drawAfter())}
-      </>
-    }
-    narrowHeight={704}
-  />
+    {...FIGURE_CANVAS}
+    phone={{
+      width: PHONE_FIGURE_WIDTH,
+      height: 704,
+      content: (
+        <>
+          {drawShifted(-14, 0, drawBefore(true))}
+          {drawDownArrow(350, 372)}
+          {drawShifted(-344, 368, drawAfter())}
+        </>
+      ),
+    }}
+  >
+    <>
+      {drawBefore(false)}
+      {drawRightArrow(318, 356)}
+      {drawAfter()}
+    </>
+  </DrawingFrame>
 );

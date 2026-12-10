@@ -2,6 +2,7 @@
 
 import {type KeyboardEvent, useRef, useState} from 'react';
 import {classNames} from '@/components/ui/classNames';
+import {DrawingFigure} from '@/components/site/drawings/DrawingFigure';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
 import type {SectionCard as SectionCardContent} from '@/content/productSection';
@@ -9,7 +10,6 @@ import {ArrowDirection, CarouselArrow} from './CarouselArrow';
 import {CaseText} from './CaseText';
 import {caseAfterStep, caseAtScroll, positionLabel} from './carouselPosition';
 import {PEEK_STYLE, cardLabel, caseLabel} from './constants';
-import {CaseDrawingFigure} from './sketches/CaseDrawingFigure';
 
 interface SectionCardProps {
   card: SectionCardContent;
@@ -118,14 +118,14 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
             tabIndex={index === currentIndex ? 0 : -1}
             className={classNames(
               // Each drawing takes all but the peek, so its neighbour shows at the edge
-              'aspect-[4/3] min-w-0 shrink-0 grow-0 basis-[calc(100%-var(--peek))]',
+              'min-w-0 shrink-0 grow-0 basis-[calc(100%-var(--peek))]',
               // The strip stops on every drawing, one at a time
               'snap-start snap-always',
               'border-r border-hairline last:border-r-0',
               'focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-accent',
             )}
           >
-            <CaseDrawingFigure drawing={drawing} label={drawingLabel} />
+            <DrawingFigure drawing={drawing} label={drawingLabel} />
           </div>
         ))}
       </div>

@@ -4,7 +4,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/v1/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the tagline, and the three cases with their names, titles, descriptions and what each figure shows. The words drawn in the figures live in the same file.
+`src/app/v1/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the tagline, and the three cases with their names, titles, descriptions, which figure each shows and what it shows. The figures and the words drawn in them are in `../drawings/`.
 
 Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
 
@@ -19,9 +19,7 @@ WorkSection                        the section: title, tagline, the three cases
 │   │   └── SectionTitle           ../sections: the title
 │   └── the cases                  a column of WorkSection's own: boxes on the left on desktop, centred on a phone
 │       ├── DisplayBox × 3         ../../ui/display-box: the box, a level wider than the one above
-│       │   ├── CaseFigure         the picture: the case's complexity figure
-│       │   │   └── one figure     figures/: JarvisFigure, EmailFigure or CommerceCenterFigure
-│       │   │       └── FigureFrame    figures/: the wide drawing on desktop, the narrow one on a phone
+│       │   ├── DrawingFigure      ../drawings: the picture, the case's complexity figure
 │       │   └── BoxText            ../../ui/display-box: the title, View more and the description
 │       ├── LevelArrow × 2         desktop: the red dashed arrow down to the next box
 │       └── ZoomLines × 2          phone: the two red dashed lines from a box's bottom corners to the next box's top corners
@@ -32,7 +30,7 @@ Every component here renders on the server. View more is the display box's own c
 ## The other files
 
 - `constants.ts`: each box's width on desktop and on a phone, which the level arrow and the zoom lines below it follow, and the zoom lines' size.
-- `figures/figurePen.tsx`: the pen the figures are drawn with, the theme's variables and Geist, and the small drawing helpers they share: words, boxes, paths and arrow heads.
+- `../drawings/`: where the section's figures are, with every other section's drawings (its README).
 
 ## Tests
 

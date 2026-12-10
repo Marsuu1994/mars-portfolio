@@ -1,10 +1,10 @@
 import {classNames} from '@/components/ui/classNames';
-import {SKETCH} from '@/components/ui/sketch/sketchStyles';
-import {SketchFrame} from '@/components/ui/sketch/SketchFrame';
-import type {CaseDrawingProps} from './caseDrawingProps';
+import {SKETCH} from './common/sketchStyles';
+import {SketchFrame} from './SketchFrame';
+import type {DrawingProps} from './drawingProps';
 
 /** Placeholder sketch: a crossed circle, only so a change of case shows. */
-export const CrossedCircleSketch = ({label}: CaseDrawingProps) => (
+export const CrossedCircleSketch = ({label}: DrawingProps) => (
   <SketchFrame label={label}>
     <circle
       className={classNames(SKETCH.quietLine, SKETCH.dashed)}

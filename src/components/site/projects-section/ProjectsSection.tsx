@@ -1,3 +1,4 @@
+import {DrawingFigure} from '@/components/site/drawings/DrawingFigure';
 import {BoxGrid} from '@/components/ui/display-box/BoxGrid';
 import {BoxText} from '@/components/ui/display-box/BoxText';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
@@ -7,7 +8,6 @@ import type {Section} from '@/content/sections';
 import {SectionHeading} from '../sections/SectionHeading';
 import {SectionShell} from '../sections/SectionShell';
 import {VIEW_ALL_LABEL} from './constants';
-import {ProjectPicture} from './ProjectPicture';
 import {shownProjects} from './shownProjects';
 
 interface ProjectsSectionProps {
@@ -32,17 +32,17 @@ export const ProjectsSection = ({
   const {shown, hasMore} = shownProjects(projects);
 
   const renderProject = ({
-    id,
     name,
     title,
     description,
+    drawing,
     pictureLabel,
   }: Project) => (
     <DisplayBox
       key={name}
       name={name}
       label={name}
-      picture={<ProjectPicture projectId={id} label={pictureLabel} />}
+      picture={<DrawingFigure drawing={drawing} label={pictureLabel} />}
     >
       <BoxText title={title} description={description} />
     </DisplayBox>

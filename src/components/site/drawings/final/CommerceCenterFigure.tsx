@@ -1,5 +1,5 @@
-import {COMMERCE_CENTER_FIGURE} from '@/content/workSection';
-import {FigureFrame} from './FigureFrame';
+import {DrawingFrame} from '../DrawingFrame';
+import type {DrawingProps} from '../drawingProps';
 import {
   HeadDirection,
   PEN,
@@ -9,7 +9,28 @@ import {
   drawPath,
   drawRect,
   drawText,
-} from './figurePen';
+  FIGURE_CANVAS,
+  PHONE_FIGURE_WIDTH,
+} from '../common/figurePen';
+
+/** Chase Commerce Center: one shell that loads each part at runtime per merchant entitlement */
+const COMMERCE_CENTER_FIGURE = {
+  whoItServes: 'WHO IT SERVES',
+  segments: ['Small business', 'Mid-market', 'Enterprise', 'Several countries'],
+  shell: 'Shell',
+  shellDoes: [
+    'reads each merchant’s entitlements,',
+    'loads each part at runtime',
+  ],
+  parts: ['Onboarding', 'Payments', 'Transactions', 'Dashboards', 'Users'],
+  onboardingNote: [
+    'Onboarding: one entry point that says',
+    'where you stand and what to do next',
+  ],
+  componentLibrary: 'Shared component library and design tokens',
+  backendForFrontend: 'Backend-for-frontend',
+  caption: 'Domain services, across the payment stacks',
+} as const;
 
 /** How many domain services the bottom row draws */
 const SERVICE_COUNT = 26;
@@ -142,16 +163,13 @@ const drawNarrow = () => (
   </>
 );
 
-interface CommerceCenterFigureProps {
-  label: string;
-}
-
 /** The Platform case's complexity figure: Chase Commerce Center, one drawing with no Before or After. */
-export const CommerceCenterFigure = ({label}: CommerceCenterFigureProps) => (
-  <FigureFrame
+export const CommerceCenterFigure = ({label}: DrawingProps) => (
+  <DrawingFrame
     label={label}
-    wide={drawWide()}
-    narrow={drawNarrow()}
-    narrowHeight={462}
-  />
+    {...FIGURE_CANVAS}
+    phone={{width: PHONE_FIGURE_WIDTH, height: 462, content: drawNarrow()}}
+  >
+    {drawWide()}
+  </DrawingFrame>
 );
