@@ -2,7 +2,7 @@ import {ClaudeIcon} from '../common/ClaudeIcon';
 import {MePersona} from '../common/MePersona';
 import {SKETCH} from '../common/sketchStyles';
 import {WorkbenchIcon} from '../common/WorkbenchIcon';
-import {CASE_DRAWING_PAGE} from '../constants';
+import {CASE_DRAWING_CANVAS} from '../constants';
 import {DrawingFrame} from '../DrawingFrame';
 import type {DrawingProps} from '../drawingProps';
 
@@ -67,7 +67,7 @@ const HARD_HAT_SEAMS = [
  * keep their own colours in both themes.
  */
 export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
-  <DrawingFrame label={label} {...CASE_DRAWING_PAGE}>
+  <DrawingFrame label={label} {...CASE_DRAWING_CANVAS}>
     {/* The user half of the triangle, washed, and the divider between the halves */}
     <path className={SKETCH.wash} d="M222 34.5L126 34.5L222 167.5Z" />
     <path

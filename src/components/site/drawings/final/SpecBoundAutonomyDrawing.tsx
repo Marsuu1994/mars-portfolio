@@ -2,7 +2,7 @@ import {ClaudeIcon} from '../common/ClaudeIcon';
 import {MePersona} from '../common/MePersona';
 import {SKETCH} from '../common/sketchStyles';
 import {WorkbenchIcon} from '../common/WorkbenchIcon';
-import {CASE_DRAWING_PAGE} from '../constants';
+import {CASE_DRAWING_CANVAS} from '../constants';
 import {DrawingFrame} from '../DrawingFrame';
 import type {DrawingProps} from '../drawingProps';
 
@@ -79,7 +79,7 @@ const REDO_Y = 321;
  * harness forks to four test layers that run side by side, and they join so
  * the build reaches prod, the Mars Workbench app, only when every one passes.
  * One fails, and a red line runs from the join back to the harness to redo.
- * Drawn on the case drawing page in the theme's variables, so it follows the
+ * Drawn on the case drawing canvas in the theme's variables, so it follows the
  * theme; the two app icons keep their own colours in both themes.
  */
 export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
@@ -131,7 +131,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
   );
 
   return (
-    <DrawingFrame label={label} {...CASE_DRAWING_PAGE}>
+    <DrawingFrame label={label} {...CASE_DRAWING_CANVAS}>
       {/* Me, writing the spec */}
       <MePersona centreX={82} centreY={28} radius={14} />
       <path
