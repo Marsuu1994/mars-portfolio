@@ -20,7 +20,7 @@ export interface SectionCard {
   id: SectionCardId;
   /** The card's name on its seal strip */
   name: string;
-  /** In the order the carousel shows them: at most three (spec R5) */
+  /** In the order the carousel shows them: at most three (spec R6) */
   cases: readonly DisplayCase[];
 }
 

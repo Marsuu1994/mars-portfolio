@@ -214,6 +214,8 @@ describe('display box', () => {
           await userEvent.click(part, {position: {x: 4, y: 4}});
           await nextFrames(10);
           expect(Math.abs(window.scrollY - scrollBeforeClick)).toBeLessThan(2);
+          // A carousel stays on its case: only its peek and its arrow move it (R5)
+          if (label === DESIGN) expect(strip.textContent).toContain('1 / 3');
         }
         expect(banners()).toHaveLength(0);
         expect(window.location.href).toBe(addressAtRest);

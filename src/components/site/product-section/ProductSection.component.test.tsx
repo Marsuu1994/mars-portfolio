@@ -1,8 +1,11 @@
 // Spec: design/specs/product-section.md
-// Spec: design/specs/common/display-box.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
-import {PRODUCT_TAGLINE} from '@/content/productSection';
+import {
+  PRODUCT_TAGLINE,
+  SECTION_CARDS,
+  SectionCardId,
+} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectOneToARow,
@@ -13,8 +16,20 @@ import {
   sectionOf,
   sectionTitle,
 } from '../../../../test/component/homePage';
-import {banners, pressViewMore} from '../../../../test/component/displayBox';
-import {carouselLabel} from '@/components/ui/display-box/constants';
+import {render} from 'vitest-browser-react';
+import {
+  banners,
+  boxParts,
+  displayBox,
+  pressViewMore,
+} from '../../../../test/component/displayBox';
+import {
+  NEXT_CASE_LABEL,
+  PREVIOUS_CASE_LABEL,
+  carouselLabel,
+} from '@/components/ui/display-box/constants';
+import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {SectionCards} from './SectionCards';
 import {demoVideo} from '../../../../test/component/demoVideo';
 import {
   card,
@@ -107,7 +122,7 @@ describe('product section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('CARD-6 CARD-6-1 CARD-6-2 BOX-24 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
+    it('CARD-6 CARD-6-1 CARD-6-2 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
       // Design's second case has the long placeholder description, and its third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
@@ -166,6 +181,49 @@ describe('product section', () => {
         await expect.poll(() => banners().length).toBe(1);
         await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
       }
+    });
+  });
+  describe('a card with one case', () => {
+    const ONE_CASE_CARD = 'One case';
+
+    beforeEach(async () => {
+      const [, firstCase] = SECTION_CARDS[0].cases;
+      await render(
+        <ComingSoonBanner>
+          <SectionCards
+            cards={[
+              {
+                id: SectionCardId.Design,
+                name: ONE_CASE_CARD,
+                cases: [firstCase],
+              },
+            ]}
+          />
+        </ComingSoonBanner>,
+      );
+    });
+
+    it('R6 a card with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', () => {
+      const [strip, picture] = boxParts(ONE_CASE_CARD);
+      const shown = Array.from(
+        picture.querySelectorAll('svg[role="img"]'),
+      ).filter(svg => svg.getClientRects().length > 0);
+      expect(shown).toHaveLength(1);
+      const [drawing] = shown;
+      expect(Math.abs(boxOf(drawing).left - boxOf(picture).left)).toBeLessThan(
+        1,
+      );
+      expect(
+        Math.abs(boxOf(drawing).width - boxOf(picture).width),
+      ).toBeLessThan(1);
+      for (const arrow of [PREVIOUS_CASE_LABEL, NEXT_CASE_LABEL]) {
+        expect(
+          displayBox(ONE_CASE_CARD)
+            .getByRole('button', {name: arrow, includeHidden: true})
+            .elements(),
+        ).toHaveLength(0);
+      }
+      expect(strip.textContent).not.toMatch(/\d+ \/ \d+/);
     });
   });
 });

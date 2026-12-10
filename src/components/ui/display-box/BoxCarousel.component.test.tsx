@@ -204,6 +204,30 @@ describe('display box carousel', () => {
       }
     });
 
+    it('BOX-24 a box with more than one case is the same height whichever case it shows: the height that its case with the tallest text needs', async () => {
+      // Design's second case has the long placeholder description, and its third the short one
+      const cardElement = card(DESIGN).element();
+      const heightAtFirst = heightOf(cardElement);
+
+      await userEvent.click(nextArrow(DESIGN));
+      await expectPosition(DESIGN, '2 / 3');
+      expect(heightOf(cardElement)).toBe(heightAtFirst);
+      // The tallest text fits inside the card, at its bottom
+      const longTextHeight = heightOf(caseDescription(DESIGN));
+      expect(boxOf(caseText(DESIGN)).bottom).toBeLessThanOrEqual(
+        boxOf(cardElement).bottom,
+      );
+      expect(
+        boxOf(cardElement).bottom - boxOf(caseText(DESIGN)).bottom,
+      ).toBeLessThan(2);
+
+      await userEvent.click(nextArrow(DESIGN));
+      await expectPosition(DESIGN, '3 / 3');
+      expect(heightOf(cardElement)).toBe(heightAtFirst);
+      // The short text is shorter than the tallest, yet the card keeps its height
+      expect(heightOf(caseDescription(DESIGN))).toBeLessThan(longTextHeight);
+    });
+
     it('BOX-12 the text is the current case: its title and its description change with the case', async () => {
       const [firstCase, secondCase, thirdCase] = SECTION_CARDS[0].cases;
       const expectTextOf = ({

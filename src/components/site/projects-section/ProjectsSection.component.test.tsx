@@ -49,7 +49,7 @@ const [PORTFOLIO, DIARY] = BOX_NAMES;
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
 
-/** The theme's colours a picture may be drawn in (SEC-4) */
+/** The theme's colours a picture may be drawn in (SEC-6) */
 const THEME_COLOURS = [
   '--ink',
   '--ink-soft',
