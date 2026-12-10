@@ -61,7 +61,7 @@ const scrollTo = (page: Page, top: number) =>
     top,
   );
 
-test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J1-6 J1-7 J1-8 J1-9 J2 J2-1 J2-2 J2-3 J2-4 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
+test('home:J1 home:J1-1 home:J1-2 home:J1-3 home:J1-4 home:J1-5 home:J1-6 home:J1-7 home:J1-8 home:J1-9 home:J2 home:J2-1 home:J2-2 home:J2-3 home:J2-4 reading the page: scroll, jump by link and dot, switch theme, to Contact, back to the top, reload', async ({
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
@@ -81,64 +81,64 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J1-6 J1-7 J1-8 J1-9 J2 J2-1 J2-2 J2-3 J2-4 rea
     });
   });
 
-  await test.step('A7 scroll down one window: Mars Workbench is current, so Product is underlined, and the first dot is passed', async () => {
+  await test.step('home:A7 scroll down one window: Mars Workbench is current, so Product is underlined, and the first dot is passed', async () => {
     await scrollTo(page, page.viewportSize()!.height);
     await expectCurrent(page, 1);
     await expect(headerLinks(page).nth(1)).toHaveText('Product');
     if (desktop) expect((await dotsFilled(page))[0]).toBe(true);
   });
 
-  await test.step('A1 click Projects in the header: Projects is at the top and current', async () => {
+  await test.step('home:A1 click Projects in the header: Projects is at the top and current', async () => {
     await headerLinks(page).getByText('Projects', {exact: true}).click();
     await expectSectionAtTop(page, 2);
     await expectCurrent(page, 2);
   });
 
   if (desktop) {
-    await test.step('A5 point at the fourth dot: it shows 04 Work', async () => {
+    await test.step('home:A5 point at the fourth dot: it shows 04 Work', async () => {
       await railDot(page, WORK).hover();
       await expect(tooltip(page, '04 Work')).toBeVisible();
     });
 
-    await test.step('A3 click the fourth dot: Work is at the top and current', async () => {
+    await test.step('home:A3 click the fourth dot: Work is at the top and current', async () => {
       await railDot(page, WORK).click();
       await expectSectionAtTop(page, 3);
       await expectCurrent(page, 3);
     });
   } else {
-    await test.step('A1 click Work in the header: Work is at the top and current', async () => {
+    await test.step('home:A1 click Work in the header: Work is at the top and current', async () => {
       await headerLinks(page).getByText('Work', {exact: true}).click();
       await expectSectionAtTop(page, 3);
       await expectCurrent(page, 3);
     });
   }
 
-  await test.step('A4 click the seal: the page is in ink, and the seal shows 纸', async () => {
+  await test.step('home:A4 click the seal: the page is in ink, and the seal shows 纸', async () => {
     await seal(page).click();
     await expectTheme(page, Theme.Ink);
   });
 
-  await test.step('A1 click Contact in the header: the page is at the bottom, Contact is current, and the fill is full', async () => {
+  await test.step('home:A1 click Contact in the header: the page is at the bottom, Contact is current, and the fill is full', async () => {
     await headerLinks(page).getByText('Contact', {exact: true}).click();
     await expectAtBottom(page);
     await expectCurrent(page, LAST_INDEX);
     if (desktop) await expect.poll(() => fillShare(page)).toBeCloseTo(1, 2);
   });
 
-  await test.step('A2 click the brand: About is at the top, and the fill is empty', async () => {
+  await test.step('home:A2 click the brand: About is at the top, and the fill is empty', async () => {
     await brand(page).click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expectCurrent(page, 0);
     if (desktop) await expect.poll(() => fillShare(page)).toBe(0);
   });
 
-  await test.step('ST-4 reload: the page is in paper again', async () => {
+  await test.step('home:ST-4 reload: the page is in paper again', async () => {
     await page.reload();
     await expectTheme(page, Theme.Paper);
   });
 });
 
-test('ST-1 ST-1-1 ST-1-2 TH-1 before any script runs, the page and the seal already show the system theme', async ({
+test('home:ST-1 home:ST-1-1 home:ST-1-2 home:TH-1 before any script runs, the page and the seal already show the system theme', async ({
   browser,
   page,
 }) => {
@@ -157,7 +157,7 @@ test('ST-1 ST-1-1 ST-1-2 TH-1 before any script runs, the page and the seal alre
   }
 });
 
-test('SEC-9 SEC-9-1 SEC-9-2 SEC-9-3 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
+test('home:SEC-9 home:SEC-9-1 home:SEC-9-2 home:SEC-9-3 opening a section address lands on that section: #about at the top of the page, #contact at the bottom with its title in the lower half of the window, any other with its title just below the header', async ({
   page,
 }) => {
   for (const [index, section] of SECTIONS.entries()) {
