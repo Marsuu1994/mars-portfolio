@@ -1,23 +1,26 @@
 'use client';
 
-import {type KeyboardEvent, useRef, useState} from 'react';
-import {classNames} from '@/components/ui/classNames';
-import {DrawingFigure} from '@/components/site/drawings/DrawingFigure';
-import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
-import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
-import type {SectionCard as SectionCardContent} from '@/content/productSection';
+import {type CSSProperties, type KeyboardEvent, useRef, useState} from 'react';
+import {classNames} from '../classNames';
+import {REDUCED_MOTION_QUERY} from '../motion';
+import type {BoxCase} from './boxCase';
+import {BoxFrame} from './BoxFrame';
 import {ArrowDirection, CarouselArrow} from './CarouselArrow';
 import {CaseText} from './CaseText';
 import {caseAfterStep, caseAtScroll, positionLabel} from './carouselPosition';
-import {PEEK_STYLE, cardLabel, caseLabel} from './constants';
+import {PEEK_STYLE, carouselLabel, caseLabel} from './constants';
 
-interface SectionCardProps {
-  card: SectionCardContent;
+interface BoxCarouselProps {
+  name: string;
+  /** More than one case, in the order the carousel shows them */
+  cases: readonly BoxCase[];
+  className?: string;
+  style?: CSSProperties;
 }
 
 /**
- * A section card: a display box holding a carousel of its cases. The seal
- * strip ends with the card's position, the picture is the drawing area,
+ * A display box with more than one case, as a carousel. The seal strip ends
+ * with the box's position, the picture is the drawing area,
  * which shows the current case's drawing with a peek of its neighbour, and
  * the text is the current case's.
  *
@@ -25,7 +28,12 @@ interface SectionCardProps {
  * one of them, so a swipe moves it as the arrows do; the current case is
  * read back from where it has scrolled to.
  */
-export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
+export const BoxCarousel = ({
+  name,
+  cases,
+  className,
+  style,
+}: BoxCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   /** The case an arrow or a key is scrolling to, until the strip gets there */
@@ -67,7 +75,7 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
       caseCount,
     });
     // On the way to the case an arrow asked for, the strip passes over the
-    // one it left: the card already shows the one it is going to.
+    // one it left: the box already shows the one it is going to.
     if (scrollTargetRef.current !== null) {
       if (shownIndex !== scrollTargetRef.current) return;
       scrollTargetRef.current = null;
@@ -110,9 +118,9 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
           'snap-x snap-mandatory',
         )}
       >
-        {cases.map(({drawing, drawingLabel}, index) => (
+        {cases.map(({key, drawing}, index) => (
           <div
-            key={drawingLabel}
+            key={key}
             role="group"
             aria-label={caseLabel(name, index + 1, caseCount)}
             tabIndex={index === currentIndex ? 0 : -1}
@@ -125,7 +133,7 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
               'focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-accent',
             )}
           >
-            <DrawingFigure drawing={drawing} label={drawingLabel} />
+            {drawing}
           </div>
         ))}
       </div>
@@ -143,9 +151,11 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
   );
 
   return (
-    <DisplayBox
+    <BoxFrame
       name={name}
-      label={cardLabel(name)}
+      label={carouselLabel(name)}
+      className={className}
+      style={style}
       roleDescription="carousel"
       sealEnd={
         <span className="ml-auto font-normal tracking-[0.06em] whitespace-nowrap text-ink-muted tabular-nums">
@@ -155,14 +165,16 @@ export const SectionCard = ({card: {name, cases}}: SectionCardProps) => {
       picture={renderDrawingArea()}
     >
       <div className="grid min-w-0">
-        {cases.map((productCase, index) => (
+        {cases.map(({key, title, description, href}, index) => (
           <CaseText
-            key={productCase.drawingLabel}
-            productCase={productCase}
+            key={key}
+            title={title}
+            description={description}
+            href={href}
             isCurrent={index === currentIndex}
           />
         ))}
       </div>
-    </DisplayBox>
+    </BoxFrame>
   );
 };

@@ -1,5 +1,5 @@
 /**
- * A section card's carousel as numbers: which case its drawing area shows
+ * A display box's carousel as numbers: which case its drawing area shows
  * for a scroll position, which case a step lands on, and how its position
  * reads.
  */
@@ -44,6 +44,6 @@ export const caseAtScroll = ({
 export const caseAfterStep = (index: number, step: number, caseCount: number) =>
   Math.min(caseCount - 1, Math.max(0, index + step));
 
-/** A card's position as its seal strip writes it: `1 / 3` (spec SEAL-2). */
+/** A box's position as its seal strip writes it: `1 / 3` (display-box spec BOX-15). */
 export const positionLabel = (index: number, caseCount: number) =>
   `${index + 1} / ${caseCount}`;

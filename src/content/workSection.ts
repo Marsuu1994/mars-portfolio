@@ -1,3 +1,4 @@
+import type {DisplayCase} from './displayCase';
 import {Drawing} from './drawings';
 
 /**
@@ -20,13 +21,8 @@ export interface WorkCase {
   id: WorkCaseId;
   /** The case's name on its box's seal strip */
   name: string;
-  title: string;
-  /** Any length: the box cuts it at two lines */
-  description: string;
-  /** The case's complexity figure */
-  drawing: Drawing;
-  /** What the case's complexity figure shows, for a reader who can't see it */
-  figureLabel: string;
+  /** What the box tells about: one case for now */
+  cases: readonly DisplayCase[];
 }
 
 export const WORK_TAGLINE = 'Tagline placeholder';
@@ -38,28 +34,40 @@ export const WORK_CASES: readonly WorkCase[] = [
   {
     id: WorkCaseId.App,
     name: 'App - Jarvis',
-    title: TITLE_PLACEHOLDER,
-    description: DESCRIPTION_PLACEHOLDER,
-    drawing: Drawing.Jarvis,
-    figureLabel:
-      'Before: ten-plus nested layers. After: a flat tree migrated from the leaves up',
+    cases: [
+      {
+        title: TITLE_PLACEHOLDER,
+        description: DESCRIPTION_PLACEHOLDER,
+        drawing: Drawing.Jarvis,
+        drawingLabel:
+          'Before: ten-plus nested layers. After: a flat tree migrated from the leaves up',
+      },
+    ],
   },
   {
     id: WorkCaseId.Systems,
     name: 'Systems - Email V2 Migration',
-    title: TITLE_PLACEHOLDER,
-    description: DESCRIPTION_PLACEHOLDER,
-    drawing: Drawing.Email,
-    figureLabel:
-      'Before: an email flow spread across repos with no owner. After: one path and one schema',
+    cases: [
+      {
+        title: TITLE_PLACEHOLDER,
+        description: DESCRIPTION_PLACEHOLDER,
+        drawing: Drawing.Email,
+        drawingLabel:
+          'Before: an email flow spread across repos with no owner. After: one path and one schema',
+      },
+    ],
   },
   {
     id: WorkCaseId.Platform,
     name: 'Platform - Chase Commerce Center',
-    title: TITLE_PLACEHOLDER,
-    description: DESCRIPTION_PLACEHOLDER,
-    drawing: Drawing.CommerceCenter,
-    figureLabel:
-      'One shell that loads each part at runtime per merchant entitlement',
+    cases: [
+      {
+        title: TITLE_PLACEHOLDER,
+        description: DESCRIPTION_PLACEHOLDER,
+        drawing: Drawing.CommerceCenter,
+        drawingLabel:
+          'One shell that loads each part at runtime per merchant entitlement',
+      },
+    ],
   },
 ];

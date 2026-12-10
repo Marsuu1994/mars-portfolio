@@ -6,9 +6,9 @@ import {type Locator, type Page, expect} from '@playwright/test';
 import {
   NEXT_CASE_LABEL,
   PREVIOUS_CASE_LABEL,
-  cardLabel,
+  carouselLabel,
   caseLabel,
-} from '../src/components/site/product-section/constants';
+} from '../src/components/ui/display-box/constants';
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
 import {swipeWithFinger} from '../test/fingerSwipe';
@@ -21,7 +21,7 @@ const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
 const [DESIGN, ENGINEERING] = CARD_NAMES;
 
 const card = (page: Page, name: string) =>
-  page.getByRole('region', {name: cardLabel(name), exact: true});
+  page.getByRole('region', {name: carouselLabel(name), exact: true});
 /** The position on a card's seal strip: `1 / 3` */
 const position = (page: Page, name: string) =>
   card(page, name).getByText(/^\d+ \/ \d+$/);
@@ -90,19 +90,19 @@ const swipeLeft = async (page: Page, target: Locator) => {
   await session.detach();
 };
 
-test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
+test('J5 J5-1 J5-2 J5-3 J5-4 J5-5 J6 J6-1 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
 
-  await test.step('ST-1 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
+  await test.step('J5-1 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
     for (const name of CARD_NAMES) {
       await expect(position(page, name)).toHaveText('1 / 3');
     }
   });
 
-  await test.step('A1 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
+  await test.step('J5-2 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
     await nextArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
     await nextArrow(page, DESIGN).click();
@@ -116,19 +116,19 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last
     expect(right).toBeLessThan(0.5);
   });
 
-  await test.step('A1 click that peek on the left: the Design card shows 2 / 3', async () => {
+  await test.step('J5-3 click that peek on the left: the Design card shows 2 / 3', async () => {
     await previousArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
   });
 
   if (isPhone(page)) {
-    await test.step('A3 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('J6-1 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await swipeLeft(page, drawing(page, ENGINEERING, 1));
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
       await expect(position(page, DESIGN)).toHaveText('2 / 3');
     });
   } else {
-    await test.step('A4 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('J5-4 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await drawing(page, ENGINEERING, 1).focus();
       await page.keyboard.press('ArrowRight');
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
@@ -136,7 +136,7 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last
     });
   }
 
-  await test.step('A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('J5-5 A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
     await card(page, ENGINEERING)
       .getByRole('button', {name: 'View more'})
       .click();

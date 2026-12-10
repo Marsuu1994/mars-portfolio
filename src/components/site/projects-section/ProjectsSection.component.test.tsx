@@ -49,7 +49,7 @@ const [PORTFOLIO, DIARY] = BOX_NAMES;
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
 
-/** The theme's colours a picture may be drawn in (SEC-4) */
+/** The theme's colours a picture may be drawn in (SEC-6) */
 const THEME_COLOURS = [
   '--ink',
   '--ink-soft',
@@ -153,7 +153,7 @@ describe('projects section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('SEC-4 each picture is its project drawing, as wide as the box, 4 wide to 3 tall, with no peek of another drawing, and it follows the theme', async () => {
+    it('SEC-6 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing; and it follows the theme', async () => {
       const paintsIn = () => BOX_NAMES.map(name => paintOf(pictureOf(name)));
       for (const name of BOX_NAMES) {
         const picture = pictureOf(name);
@@ -161,7 +161,8 @@ describe('projects section', () => {
         expect(drawings).toHaveLength(1);
         const [drawing] = drawings;
         expect(drawing.getAttribute('aria-label')).toBe(
-          PROJECTS.find(project => project.name === name)!.pictureLabel,
+          PROJECTS.find(project => project.name === name)!.cases[0]
+            .drawingLabel,
         );
         const {width, height, left} = boxOf(drawing);
         expect(Math.abs(width - boxOf(picture).width)).toBeLessThan(1);
