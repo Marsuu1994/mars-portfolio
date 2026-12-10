@@ -55,7 +55,7 @@ if (listFlagIndex !== -1) {
     process.exit(1);
   }
   process.stdout.write(
-    formatSpecList(spec.path, listSpecItems(spec, testFiles)),
+    formatSpecList(spec.path, listSpecItems(spec, specs, testFiles)),
   );
   process.exit(0);
 }
@@ -65,7 +65,7 @@ if (summaryPath) {
   for (const spec of specs) {
     appendFileSync(
       summaryPath,
-      formatSpecTable(spec.path, listSpecItems(spec, testFiles)),
+      formatSpecTable(spec.path, listSpecItems(spec, specs, testFiles)),
     );
   }
 }

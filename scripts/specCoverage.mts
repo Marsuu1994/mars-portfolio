@@ -41,8 +41,18 @@ const TABLE_ROW_ID = new RegExp(
   String.raw`^\|\s*(?:${MARKER}\s+)?(${ID})\s*\|`,
 );
 
-/** The IDs at the start of a test's title: `CARD-2 R4 a Done card …`. */
-const TITLE_IDS = new RegExp(String.raw`^(?:${ID}\s+)+`);
+/** A whole ID, alone: `CARD-2`, `J1-3`. */
+const SHORT_ID = new RegExp(String.raw`^${ID}$`);
+
+/**
+ * A full ID, alone: its spec's name, a colon and its ID in that spec
+ * (`board:CARD-2`), unique across the site, as a test title writes it.
+ */
+const FULL_ID = new RegExp(String.raw`^([a-z0-9]+(?:-[a-z0-9]+)*):(${ID})$`);
+
+/** A spec's name in a full ID: its file name without `.md` (`display-box`). */
+export const specNameOf = (specPath: string) =>
+  specPath.split('/').at(-1)!.replace(/\.md$/, '');
 
 /**
  * A test call and its title: `it(`, `it.fails(`, `test(`, `test.step(`, …
@@ -77,7 +87,10 @@ export interface SpecItem {
 
 export interface TestTitle {
   title: string;
+  /** The full IDs at the start of the title: `board:CARD-2` */
   ids: string[];
+  /** IDs at the start of the title written without their spec, which a title never does */
+  shortIds: string[];
   /** An `it.fails`: it holds a `(bug)` item */
   fails: boolean;
 }
@@ -179,8 +192,16 @@ export const parseTestTitles = (source: string): TestTitle[] =>
   [...source.replace(COMMENT, '').matchAll(TEST_CALL)].flatMap(
     ([, , modifier, , title]) => {
       if (modifier === 'skip' || modifier === 'todo') return [];
-      const ids = title.match(TITLE_IDS)?.[0].trim().split(/\s+/) ?? [];
-      return ids.length > 0 ? [{title, ids, fails: modifier === 'fails'}] : [];
+      const ids: string[] = [];
+      const shortIds: string[] = [];
+      for (const word of title.trim().split(/\s+/)) {
+        if (FULL_ID.test(word)) ids.push(word);
+        else if (SHORT_ID.test(word)) shortIds.push(word);
+        else break;
+      }
+      return ids.length + shortIds.length > 0
+        ? [{title, ids, shortIds, fails: modifier === 'fails'}]
+        : [];
     },
   );
 
@@ -190,10 +211,12 @@ export const parseSpecComments = (source: string): string[] =>
 
 /**
  * Reads every spec's items and finds the tests holding each one. Only a file
- * that names its spec (`// Spec: …`) is read, so an unrelated title such as
- * `UTF-8 input is decoded` is never taken for an ID. A problem on the test
- * side (a title naming an ID its spec doesn't have, a skipped block) is
- * reported here, one sentence each.
+ * that names its specs (`// Spec: …`) is read, so an unrelated title such as
+ * `UTF-8 input is decoded` is never taken for an ID. A title names each item
+ * by its full ID (`board:COL-2`), whose spec part is one the file names, so
+ * a file naming two specs can hold items with the same ID in each. A problem
+ * on the test side (an ID written without its spec, one its spec doesn't
+ * have, a skipped block) is reported here, one sentence each.
  */
 const findHolders = (specs: Spec[], testFiles: TestFile[]) => {
   const problems: string[] = [];
@@ -219,26 +242,34 @@ const findHolders = (specs: Spec[], testFiles: TestFile[]) => {
       problems.push(`${path}: ${unknownSpec} isn't a spec in design/specs.`);
       continue;
     }
+    /** The specs the file names, by the name a full ID writes */
+    const namedSpecs = new Map(
+      specPaths.map(specPath => [specNameOf(specPath), specPath]),
+    );
+    const names = [...namedSpecs.keys()];
 
-    for (const {title, ids, fails} of titles) {
-      for (const id of ids) {
-        const owners = specPaths.filter(specPath =>
-          itemsBySpec.get(specPath)?.some(item => item.id === id),
+    for (const {title, ids, shortIds, fails} of titles) {
+      for (const shortId of shortIds) {
+        problems.push(
+          `${path}: a title names ${shortId} without its spec — write its full ID: ${names.map(name => `\`${name}:${shortId}\``).join(' or ')}.`,
         );
-        if (owners.length === 0) {
+      }
+      for (const fullId of ids) {
+        const [, name, id] = fullId.match(FULL_ID)!;
+        const specPath = namedSpecs.get(name);
+        if (!specPath) {
           problems.push(
-            `${path}: a title names ${id}, which ${specPaths.join(' or ')} doesn't have.`,
+            `${path}: a title names ${fullId}, but the file names no spec called ${name} on a \`// Spec:\` line.`,
           );
           continue;
         }
-        if (owners.length > 1) {
+        if (!itemsBySpec.get(specPath)?.some(item => item.id === id)) {
           problems.push(
-            `${path}: ${id} is in ${owners.join(' and ')}; split the file by spec.`,
+            `${path}: a title names ${fullId}, which ${specPath} doesn't have.`,
           );
           continue;
         }
-        const [owner] = owners;
-        const holders = holdersBySpec.get(owner);
+        const holders = holdersBySpec.get(specPath);
         holders?.set(id, [...(holders.get(id) ?? []), {path, title, fails}]);
       }
     }
@@ -259,6 +290,15 @@ export const findSpecProblems = (
   testFiles: TestFile[],
 ): string[] => {
   const {problems, itemsBySpec, holdersBySpec} = findHolders(specs, testFiles);
+
+  const specsByName = Map.groupBy(specs, ({path}) => specNameOf(path));
+  for (const [name, sameName] of specsByName) {
+    if (sameName.length > 1) {
+      problems.push(
+        `${sameName.map(({path}) => path).join(' and ')} share the name ${name}, so a full ID (\`${name}:…\`) can't tell them apart — rename one.`,
+      );
+    }
+  }
 
   for (const {path, markdown} of specs) {
     for (const line of markdown.split('\n')) {
@@ -293,12 +333,12 @@ export const findSpecProblems = (
       if (pending) {
         for (const {path} of heldBy) {
           problems.push(
-            `${path}: a title names ${id}, which is still pending in ${specPath} — drop "(pending)" in the same change.`,
+            `${path}: a title names ${specNameOf(specPath)}:${id}, which is still pending in ${specPath} — drop "(pending)" in the same change.`,
           );
         }
       } else if (heldBy.length === 0) {
         problems.push(
-          `${specPath}: no test holds ${id} — name it at the start of the title of the test that checks it.`,
+          `${specPath}: no test holds ${id} — name its full ID, \`${specNameOf(specPath)}:${id}\`, at the start of the title of the test that checks it.`,
         );
       } else if (bug && !heldBy.some(holder => holder.fails)) {
         problems.push(
@@ -325,12 +365,17 @@ const stateOf = (
   return heldBy.length > 0 ? 'held' : 'not held';
 };
 
-/** Every item in one spec, in order, with where it stands and the tests holding it. */
+/**
+ * Every item in one spec, in order, with where it stands and the tests
+ * holding it. Every spec is read, so a test file that names this spec and
+ * another counts too.
+ */
 export const listSpecItems = (
   spec: Spec,
+  specs: Spec[],
   testFiles: TestFile[],
 ): ListedItem[] => {
-  const {itemsBySpec, holdersBySpec} = findHolders([spec], testFiles);
+  const {itemsBySpec, holdersBySpec} = findHolders(specs, testFiles);
   const holders = holdersBySpec.get(spec.path);
   return (itemsBySpec.get(spec.path) ?? []).map(item => {
     const heldBy = holders?.get(item.id) ?? [];

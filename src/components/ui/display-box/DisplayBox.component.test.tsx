@@ -53,7 +53,7 @@ describe('display box', () => {
       await renderHomePage();
     });
 
-    it('BOX-1 BOX-3 every box is its seal strip, its picture and its text, from top to bottom; the strip shows a red dot, then the box name, on no red background', () => {
+    it('display-box:BOX-1 display-box:BOX-3 every box is its seal strip, its picture and its text, from top to bottom; the strip shows a red dot, then the box name, on no red background', () => {
       const red = resolveColour('var(--accent)');
       expect(HOME_BOXES).toHaveLength(11);
       for (const {label, name} of HOME_BOXES) {
@@ -88,7 +88,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-4 BOX-6 the text shows its title on the left, View more at the right end of the same line as small red text followed by an arrow, and its description below', () => {
+    it('display-box:BOX-4 display-box:BOX-6 the text shows its title on the left, View more at the right end of the same line as small red text followed by an arrow, and its description below', () => {
       for (const label of ONE_OF_EACH) {
         const titleElement = boxTitle(label).element();
         const more = viewMore(label);
@@ -116,7 +116,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-7 BOX-7-1 BOX-7-2 A3 pointing at View more underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
+    it('display-box:BOX-7 display-box:BOX-7-1 display-box:BOX-7-2 display-box:A3 pointing at View more underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
       for (const label of ONE_OF_EACH) {
         const more = viewMore(label);
         const decoration = () => getComputedStyle(more).textDecorationLine;
@@ -134,7 +134,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-13 a box with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', async () => {
+    it('display-box:BOX-13 a box with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', async () => {
       const oneCaseBoxes = [...PROJECT_BOXES, ...WORK_BOXES];
       expect(oneCaseBoxes).toHaveLength(7);
       for (const {label} of oneCaseBoxes) {
@@ -160,7 +160,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-20 R5 a box looks the same when pointed at or pressed, and its seal strip, picture, title and description lead nowhere', async () => {
+    it('display-box:BOX-20 display-box:R5 a box looks the same when pointed at or pressed, and its seal strip, picture, title and description lead nowhere', async () => {
       for (const label of ONE_OF_EACH) {
         const element = displayBox(label).element();
         const look = () => {
@@ -222,7 +222,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-9 A2 BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
+    it('display-box:BOX-9 display-box:A2 display-box:BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
       for (const label of ONE_OF_EACH) {
         viewMore(label).scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
@@ -258,7 +258,7 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-10 pressing View more while the banner shows, in the same section or another, keeps the one banner and starts its time again', async () => {
+    it('display-box:BOX-10 pressing View more while the banner shows, in the same section or another, keeps the one banner and starts its time again', async () => {
       pressViewMore(DESIGN);
       await expect.poll(() => banners().length).toBe(1);
       await wait(400);
@@ -321,7 +321,7 @@ describe('display box', () => {
       history.replaceState(null, '', window.location.pathname);
     });
 
-    it('BOX-5 a description shows on at most two lines: a longer one is cut there with an ellipsis, and a short one shows whole', async () => {
+    it('display-box:BOX-5 a description shows on at most two lines: a longer one is cut there with an ellipsis, and a short one shows whole', async () => {
       await renderBoxes();
       const linesOf = (description: HTMLElement) =>
         heightOf(description) /
@@ -337,7 +337,7 @@ describe('display box', () => {
       expect(short.scrollHeight).toBeLessThanOrEqual(short.clientHeight);
     });
 
-    it('BOX-8 BOX-8-1 BOX-8-2 A1 A2 View more opens the thing page when it has one, with no banner; when it has none yet, it shows the banner and the address stays the same', async () => {
+    it('display-box:BOX-8 display-box:BOX-8-1 display-box:BOX-8-2 display-box:A1 display-box:A2 View more opens the thing page when it has one, with no banner; when it has none yet, it shows the banner and the address stays the same', async () => {
       await renderBoxes();
       const addressAtRest = window.location.href;
 
@@ -362,7 +362,7 @@ describe('display box', () => {
       await renderHomePage();
     });
 
-    it('BOX-11-1 the banner shows and goes at once', async () => {
+    it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
       const motions = mostMotionsDuring(document, 1800);
       pressViewMore(APP);
       await expect.poll(() => banners().length).toBe(1);

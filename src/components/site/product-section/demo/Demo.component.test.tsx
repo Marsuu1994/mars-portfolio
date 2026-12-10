@@ -81,7 +81,7 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('DEMO-1 DEMO-1-1 DEMO-1-2 DEMO-2 DEMO-3 DEMO-4 DEMO-5 DEMO-6 MO-5 A9 A10 scrolled in, out, back and to its end, the demo video shows its version across the section, silent and without controls, its poster first; it plays from the start, pauses and goes on with the window, plays once, and its Replay fades in over about 0.2 s and plays it again', async () => {
+    it('product-section:DEMO-1 product-section:DEMO-1-1 product-section:DEMO-1-2 product-section:DEMO-2 product-section:DEMO-3 product-section:DEMO-4 product-section:DEMO-5 product-section:DEMO-6 product-section:MO-5 product-section:A9 product-section:A10 scrolled in, out, back and to its end, the demo video shows its version across the section, silent and without controls, its poster first; it plays from the start, pauses and goes on with the window, plays once, and its Replay fades in over about 0.2 s and plays it again', async () => {
       const video = demoVideo();
       const {video: file, poster} = versionFiles();
 
@@ -184,7 +184,7 @@ describe('the demo video', () => {
       await expect.element(demoButton('Replay')).toBeVisible();
     });
 
-    it('DEMO-9 changing the theme leaves the demo video as it is: it keeps playing, and looks the same in both themes', async () => {
+    it('product-section:DEMO-9 changing the theme leaves the demo video as it is: it keeps playing, and looks the same in both themes', async () => {
       const video = demoVideo();
       await showShareOfDemo(1, CutEdge.Bottom);
       await expectPlaying();
@@ -215,7 +215,7 @@ describe('the demo video', () => {
         if (window.innerWidth !== width) await page.viewport(width, height);
       });
 
-      it('DEMO-10 the other version takes the demo video place and starts over: its poster shows until half of it is in the window, then it plays from the beginning', async () => {
+      it('product-section:DEMO-10 the other version takes the demo video place and starts over: its poster shows until half of it is in the window, then it plays from the beginning', async () => {
         await showShareOfDemo(1, CutEdge.Bottom);
         await expectPlaying();
         // Back up to the top of the page, where less than half of it is in the window
@@ -251,7 +251,7 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('DEMO-7 A11 DEMO-5-1 MO-5-1 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
+    it('product-section:DEMO-7 product-section:A11 product-section:DEMO-5-1 product-section:MO-5-1 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
       const video = demoVideo();
       await showShareOfDemo(1, CutEdge.Bottom);
       await wait(SETTLE_MS);
@@ -300,7 +300,7 @@ describe('the demo video', () => {
       },
     };
 
-    it('DEMO-8 the demo video keeps showing its poster, with no button, with motion allowed and under reduced motion', async () => {
+    it('product-section:DEMO-8 the demo video keeps showing its poster, with no button, with motion allowed and under reduced motion', async () => {
       for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         await commands.emulateMedia({reducedMotion});
         await render(<Demo demo={MISSING} />);
