@@ -51,7 +51,7 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
-A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI runs, so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
+A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
 
 ### Where the rules live
 
