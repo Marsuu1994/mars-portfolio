@@ -86,14 +86,14 @@ describe('home page', () => {
       await renderHomePage();
     });
 
-    it('HD-1 the header stays at the top while you scroll', async () => {
+    it('home:HD-1 the header stays at the top while you scroll', async () => {
       expect(header().getBoundingClientRect().top).toBe(0);
       await scrollSectionTo(PROJECTS, 0.3);
       expect(window.scrollY).toBeGreaterThan(1000);
       expect(header().getBoundingClientRect().top).toBe(0);
     });
 
-    it('HD-2 HD-2-1 HD-2-2 HD-2-3 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
+    it('home:HD-2 home:HD-2-1 home:HD-2-2 home:HD-2-3 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
       // Left to right on screen, whatever their order in the page's markup
       const links = headerLinks()
         .elements()
@@ -135,7 +135,7 @@ describe('home page', () => {
       }
     });
 
-    it('HD-3 only the current section link has darker text and a red underline', async () => {
+    it('home:HD-3 only the current section link has darker text and a red underline', async () => {
       const looksFor = (index: number) =>
         SECTIONS.map((_, linkIndex) => ({
           dark: linkIndex === index,
@@ -146,7 +146,7 @@ describe('home page', () => {
       await expect.poll(linkLooks).toEqual(looksFor(3));
     });
 
-    it('MO-7 HD-3 a link darkens over about 0.2 s when its section becomes current, and the last one lightens the same way', async () => {
+    it('home:MO-7 home:HD-3 a link darkens over about 0.2 s when its section becomes current, and the last one lightens the same way', async () => {
       await expectCurrent(0);
       await scrollSectionTo(WORK, 0);
       const [about, , , work] = headerLinks().elements();
@@ -156,7 +156,7 @@ describe('home page', () => {
       await expect.poll(() => linkLook(about).dark).toBe(false);
     });
 
-    it('HD-4 HD-4-1 HD-4-2 MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+    it('home:HD-4 home:HD-4-1 home:HD-4-2 home:MO-7 pointing at a link darkens its text over about 0.2 s on desktop, and changes nothing on a phone', async () => {
       const link = headerLinks().nth(2);
       await userEvent.hover(link);
       if (isPhone()) {
@@ -169,7 +169,7 @@ describe('home page', () => {
       await expect.poll(() => linkLook(link.element()).dark).toBe(true);
     });
 
-    it('RL-1 RL-1-1 RL-1-2 desktop: the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom; phone: there is no rail', async () => {
+    it('home:RL-1 home:RL-1-1 home:RL-1-2 desktop: the rail stays on the right, in the middle of the window, with a dot for each section from top to bottom; phone: there is no rail', async () => {
       if (isPhone()) {
         await nextFrames(2);
         expect(rail().query()).toBeNull();
@@ -193,7 +193,7 @@ describe('home page', () => {
       check();
     });
 
-    it('RL-2 A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom, with the current section following', async () => {
+    it('home:RL-2 home:A7 the fill is empty at the top of the page, grows as you scroll, and is full at the bottom, with the current section following', async () => {
       // A phone has no rail (RL-1): there, only the current section follows
       const desktop = !isPhone();
       if (desktop) await expect.poll(fillShare).toBe(0);
@@ -214,7 +214,7 @@ describe('home page', () => {
       await expectCurrent(LAST_INDEX);
     });
 
-    it('RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async () => {
+    it('home:RL-3 each dot marks where its section starts: with that start at the top of the window, the fill reaches the dot', async () => {
       // A phone has no rail (RL-1)
       if (isPhone()) return;
       // Sections of different heights, so evenly spaced dots would miss
@@ -235,7 +235,7 @@ describe('home page', () => {
       }
     });
 
-    it('RL-4 RL-4-1 RL-4-2 RL-4-3 MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
+    it('home:RL-4 home:RL-4-1 home:RL-4-2 home:RL-4-3 home:MO-8 dots before the current section are filled, the current one filled and bigger, the rest hollow, changing over about 0.25 s', async () => {
       // A phone has no rail (RL-1)
       if (isPhone()) return;
       await scrollSectionTo(PROJECTS, 0);
@@ -253,7 +253,7 @@ describe('home page', () => {
       });
     });
 
-    it('RL-5 MO-6 A5 pointing at a dot shows its number and title, fading in over about 0.2 s and out the same way', async () => {
+    it('home:RL-5 home:MO-6 home:A5 pointing at a dot shows its number and title, fading in over about 0.2 s and out the same way', async () => {
       // A phone has no rail (RL-1)
       if (isPhone()) return;
       for (const [index, section] of SECTIONS.entries()) {
@@ -277,7 +277,7 @@ describe('home page', () => {
       }
     });
 
-    it('RL-6 when a section changes size, the dots move to match where the sections start', async () => {
+    it('home:RL-6 when a section changes size, the dots move to match where the sections start', async () => {
       // A phone has no rail (RL-1)
       if (isPhone()) return;
       // Let the page settle into its layout first
@@ -297,7 +297,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-11 SEC-11-1 SEC-11-2 SEC-11-3 SEC-11-4 SEC-11-5 five sections, in order: About shows its content, and Mars Workbench, Projects, Work and Contact their title and their content', () => {
+    it('home:SEC-11 home:SEC-11-1 home:SEC-11-2 home:SEC-11-3 home:SEC-11-4 home:SEC-11-5 five sections, in order: About shows its content, and Mars Workbench, Projects, Work and Contact their title and their content', () => {
       const sections = Array.from(document.querySelectorAll('main section'));
       expect(sections.map(section => section.id)).toEqual([
         'about',
@@ -337,7 +337,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-12 each section is as tall as its content, except About and Contact, whose heights are their own', () => {
+    it('home:SEC-12 each section is as tall as its content, except About and Contact, whose heights are their own', () => {
       // About is neither one window tall nor as short as its content
       const about = sectionOf(ABOUT).getBoundingClientRect().height;
       expect(about).toBeLessThan(window.innerHeight - 100);
@@ -361,7 +361,7 @@ describe('home page', () => {
       }
     });
 
-    it('SEC-3 SEC-3-1 SEC-3-2 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', () => {
+    it('home:SEC-3 home:SEC-3-1 home:SEC-3-2 desktop: the sections sit on the lighter sheet, with darker paper either side; phone: across the full width, on one paper', () => {
       for (const section of SECTIONS) {
         const {left, width} = sectionOf(section).getBoundingClientRect();
         if (isPhone()) {
@@ -383,7 +383,7 @@ describe('home page', () => {
       }
     });
 
-    it("SEC-6 SEC-6-1 SEC-6-2 a section's content sits across the sheet on desktop and across the screen on a phone, with the same margin on each side", () => {
+    it("home:SEC-6 home:SEC-6-1 home:SEC-6-2 a section's content sits across the sheet on desktop and across the screen on a phone, with the same margin on each side", () => {
       /** Asserts where a part of a section's content sits in its section. */
       const expectInPlace = (
         part: Element,
@@ -426,7 +426,7 @@ describe('home page', () => {
       }
     });
 
-    it('MO-1 A1 A2 A3 a header link, the brand and a dot scroll smoothly to their section', async () => {
+    it('home:MO-1 home:A1 home:A2 home:A3 a header link, the brand and a dot scroll smoothly to their section', async () => {
       const toProjects = await clickAndTrackScroll(
         headerLinks().nth(2).element() as HTMLElement,
         1500,
@@ -457,7 +457,7 @@ describe('home page', () => {
       expect(scrollsSmoothly(toTop, 0)).toBe(true);
     });
 
-    it('MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
+    it('home:MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
       await userEvent.click(seal());
       const fades = motionsOnPage().filter(
         ({name}) => name === 'background-color' || name === 'color',
@@ -469,14 +469,14 @@ describe('home page', () => {
       await expect.poll(pageIsInk).toBe(true);
     });
 
-    it('MO-5-2 a change of the system setting switches every colour at once, with no fade', async () => {
+    it('home:MO-5-2 a change of the system setting switches every colour at once, with no fade', async () => {
       await commands.emulateMedia({colorScheme: 'dark'});
       await expect.poll(pageIsInk).toBe(true);
       await nextFrames();
       expect(transitionsOnPage()).toEqual([]);
     });
 
-    it('R1 a section becomes current when it reaches the upper half of the window; at the bottom the last section is current', async () => {
+    it('home:R1 a section becomes current when it reaches the upper half of the window; at the bottom the last section is current', async () => {
       await scrollSectionTo(PROJECTS, CURRENT_SECTION_LINE + 0.15);
       await expectCurrent(1);
       await scrollSectionTo(PROJECTS, CURRENT_SECTION_LINE - 0.15);
@@ -489,14 +489,14 @@ describe('home page', () => {
       await expectCurrent(LAST_INDEX);
     });
 
-    it('R2 the page only scrolls up and down, never sideways', async () => {
+    it('home:R2 the page only scrolls up and down, never sideways', async () => {
       expectNoSidewaysScroll();
       window.scrollTo({left: 200, top: 0, behavior: 'instant'});
       await nextFrames();
       expect(window.scrollX).toBe(0);
     });
 
-    it('R3 the page stops wherever you stop scrolling, never pulled to the start of a section', async () => {
+    it('home:R3 the page stops wherever you stop scrolling, never pulled to the start of a section', async () => {
       for (const share of [0.3, 0.55, 0.8]) {
         await scrollSectionTo(PROJECTS, share);
         const stopped = window.scrollY;
@@ -512,7 +512,7 @@ describe('home page', () => {
       await renderHomePage();
     });
 
-    it('MO-1-1 a header link, the brand and a dot jump to their section at once', async () => {
+    it('home:MO-1-1 a header link, the brand and a dot jump to their section at once', async () => {
       // A phone has no rail (RL-1), so it goes to Work by its header link
       const toWork = isPhone() ? headerLinks().nth(3) : railDot(WORK);
       for (const [target, section] of [
@@ -526,7 +526,7 @@ describe('home page', () => {
       }
     });
 
-    it('TH-2 MO-5-1 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
+    it('home:TH-2 home:MO-5-1 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const before = fireworksLightness();
       await userEvent.click(seal());
@@ -536,7 +536,7 @@ describe('home page', () => {
       expect(fireworksLightness()).toBeGreaterThan(before + 0.05);
     });
 
-    it('MO-6-1 MO-7-1 MO-8-1 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
+    it('home:MO-6-1 home:MO-7-1 home:MO-8-1 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
       if (!isPhone()) {
         await userEvent.hover(railDot(PROJECTS));
         await expect.element(tooltip(DOT_NAMES[2])).toBeVisible();

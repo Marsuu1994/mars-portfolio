@@ -47,7 +47,7 @@ describe('contact section', () => {
     await renderHomePage();
   });
 
-  it('CT-1 CT-2 CT-2-1 CT-2-2 CT-4 Contact shows its title, its line, then Email, LinkedIn and GitHub, each name above its address; in one row on desktop, one under the other on a phone', () => {
+  it('contact-section:CT-1 contact-section:CT-2 contact-section:CT-2-1 contact-section:CT-2-2 contact-section:CT-4 Contact shows its title, its line, then Email, LinkedIn and GitHub, each name above its address; in one row on desktop, one under the other on a phone', () => {
     const title = sectionTitle(CONTACT).element();
     const tagline = page.getByText(TAGLINE, {exact: true}).element();
     expect(tagline.closest('section')).toBe(contact());
@@ -80,7 +80,7 @@ describe('contact section', () => {
     }
   });
 
-  it('CT-3 Contact is at least 60% of the window tall, with its content halfway down it, and grows with taller content', async () => {
+  it('contact-section:CT-3 Contact is at least 60% of the window tall, with its content halfway down it, and grows with taller content', async () => {
     const box = contact().getBoundingClientRect();
     expect(box.height).toBeGreaterThanOrEqual(window.innerHeight * 0.6 - 1);
     expect(box.height).toBeLessThan(window.innerHeight * 0.6 + 1);
@@ -104,7 +104,7 @@ describe('contact section', () => {
       .toBeGreaterThan(1600);
   });
 
-  it('CT-4 A1 A2 the Email address writes to Mars in the mail app, and LinkedIn and GitHub open in a new tab with the page staying in its own', () => {
+  it('contact-section:CT-4 contact-section:A1 contact-section:A2 the Email address writes to Mars in the mail app, and LinkedIn and GitHub open in a new tab with the page staying in its own', () => {
     for (const {address, href} of LINES) {
       const link = addressLink(address).element() as HTMLAnchorElement;
       expect(link.textContent).toBe(address);
@@ -120,7 +120,7 @@ describe('contact section', () => {
     }
   });
 
-  it('A3 MO-1 pointing at an address underlines it at once on desktop, and changes nothing on a phone', async () => {
+  it('contact-section:A3 contact-section:MO-1 pointing at an address underlines it at once on desktop, and changes nothing on a phone', async () => {
     const link = addressLink(LINES[2].address);
     const underlined = () =>
       getComputedStyle(link.element()).textDecorationLine.includes('underline');
@@ -140,7 +140,7 @@ describe('contact section', () => {
     expect(underlined()).toBe(false);
   });
 
-  it('R1 R2 in Contact only the three addresses can be clicked, and an address is text you can select and copy', () => {
+  it('contact-section:R1 contact-section:R2 in Contact only the three addresses can be clicked, and an address is text you can select and copy', () => {
     const links = Array.from(contact().querySelectorAll('a'));
     expect(links.map(link => link.textContent)).toEqual(
       LINES.map(({address}) => address),

@@ -27,7 +27,7 @@ const box = (page: Page, name: string) =>
 const shownAppFigure = (page: Page) =>
   box(page, APP).getByRole('img').locator('visible=true');
 
-test('J1 J1-1 J1-2 J3 J3-1 J3-2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
+test('work-section:J1 work-section:J1-1 work-section:J1-2 work-section:J3 work-section:J3-1 work-section:J3-2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -71,7 +71,7 @@ test('J1 J1-1 J1-2 J3 J3-1 J3-2 looking at the work: three boxes growing a level
     }
   });
 
-  await test.step('A1 click View more on the Systems box: the Coming soon banner shows', async () => {
+  await test.step('work-section:A1 click View more on the Systems box: the Coming soon banner shows', async () => {
     await box(page, SYSTEMS).getByRole('button', {name: 'View more'}).click();
     await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
   });

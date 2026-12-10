@@ -69,7 +69,7 @@ describe('product section', () => {
       await renderHomePage();
     });
 
-    it('SEC-4 the section shows its title, the tagline, the demo video, its caption and the four section cards, from top to bottom', () => {
+    it('product-section:SEC-4 the section shows its title, the tagline, the demo video, its caption and the four section cards, from top to bottom', () => {
       const parts = [
         sectionTitle(WORKBENCH).element(),
         page.getByText(PRODUCT_TAGLINE, {exact: true}).element(),
@@ -85,7 +85,7 @@ describe('product section', () => {
       }
     });
 
-    it('CAP-1 CAP-1-1 CAP-1-2 the caption reads its line with no break of its own: on one line on desktop, wrapping where it runs out of room on a phone', () => {
+    it('product-section:CAP-1 product-section:CAP-1-1 product-section:CAP-1-2 the caption reads its line with no break of its own: on one line on desktop, wrapping where it runs out of room on a phone', () => {
       const caption = page.getByText(CAPTION, {exact: true}).element();
       expect(caption.textContent).toBe(CAPTION);
       const lineHeight = parseFloat(getComputedStyle(caption).lineHeight);
@@ -102,7 +102,7 @@ describe('product section', () => {
       );
     });
 
-    it('SEC-5 SEC-5-1 SEC-5-2 MO-6 the cards sit in the order Design, Engineering, Product, Future, all four the same width: one to a row on desktop and on a phone, two to a row on a wide desktop; crossing 1440 changes it at once, with no motion', async () => {
+    it('product-section:SEC-5 product-section:SEC-5-1 product-section:SEC-5-2 product-section:MO-6 the cards sit in the order Design, Engineering, Product, Future, all four the same width: one to a row on desktop and on a phone, two to a row on a wide desktop; crossing 1440 changes it at once, with no motion', async () => {
       // Four cards and no more: each position on the page is one of theirs, in order
       const positions = page.getByText(/^\d+ \/ \d+$/).elements();
       expect(positions).toHaveLength(4);
@@ -122,7 +122,7 @@ describe('product section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('CARD-6 CARD-6-1 CARD-6-2 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
+    it('product-section:CARD-6 product-section:CARD-6-1 product-section:CARD-6-2 a card is the same height whichever case it shows: on desktop and on a phone the height its own tallest text needs; on a wide desktop the two cards in a row are the same height, the height the tallest text in either card needs', async () => {
       // Design's second case has the long placeholder description, and its third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
@@ -175,7 +175,7 @@ describe('product section', () => {
       expect(heightOf(engineering)).toBe(engineeringAlone);
     });
 
-    it('TXT-6 View more on every card shows the Coming soon banner', async () => {
+    it('product-section:TXT-6 View more on every card shows the Coming soon banner', async () => {
       for (const name of CARD_NAMES) {
         pressViewMore(carouselLabel(name));
         await expect.poll(() => banners().length).toBe(1);
@@ -203,7 +203,7 @@ describe('product section', () => {
       );
     });
 
-    it('R6 a card with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', () => {
+    it('product-section:R6 a card with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', () => {
       const [strip, picture] = boxParts(ONE_CASE_CARD);
       const shown = Array.from(
         picture.querySelectorAll('svg[role="img"]'),

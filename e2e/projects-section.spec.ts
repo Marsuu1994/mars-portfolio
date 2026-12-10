@@ -29,7 +29,7 @@ const box = (page: Page, name: string) =>
 const boxesOf = (page: Page) =>
   Promise.all(BOX_NAMES.map(name => box(page, name).boundingBox()));
 
-test('J1 J1-1 J1-2 J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
+test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-section:J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -46,7 +46,7 @@ test('J1 J1-1 J1-2 J2 looking at the projects: four boxes one to a row, with no 
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
   });
 
-  await test.step('A1 click View more on the Idea Library box: the Coming soon banner shows', async () => {
+  await test.step('projects-section:A1 click View more on the Idea Library box: the Coming soon banner shows', async () => {
     await box(page, IDEA_LIBRARY)
       .getByRole('button', {name: 'View more'})
       .click();

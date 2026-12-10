@@ -183,7 +183,7 @@ describe('About section', () => {
       await renderHomePage();
     });
 
-    it('LAY-1 About shows the name, the punchline and the role words, top to bottom, each centred, with no section title', () => {
+    it('about-section:LAY-1 About shows the name, the punchline and the role words, top to bottom, each centred, with no section title', () => {
       const [name, line, roles] = parts();
       expect(name.getBoundingClientRect().bottom).toBeLessThanOrEqual(
         line.getBoundingClientRect().top,
@@ -207,7 +207,7 @@ describe('About section', () => {
       expect(aboutSection().textContent).not.toMatch(/^About/);
     });
 
-    it('LAY-2 About is three fifths of the window tall, its content in the middle of the space below the header', () => {
+    it('about-section:LAY-2 About is three fifths of the window tall, its content in the middle of the space below the header', () => {
       const {top, bottom, height} = aboutSection().getBoundingClientRect();
       expect(top).toBe(0);
       expect(Math.abs(height - window.innerHeight * 0.6)).toBeLessThanOrEqual(
@@ -223,7 +223,7 @@ describe('About section', () => {
       ).toBeLessThan(2);
     });
 
-    it('LAY-3 LAY-3-1 LAY-3-2 when the page opens, the Mars Workbench title shows in full in the window, below About', () => {
+    it('about-section:LAY-3 about-section:LAY-3-1 about-section:LAY-3-2 when the page opens, the Mars Workbench title shows in full in the window, below About', () => {
       expect(window.innerWidth).toBe(
         (isPhone() ? PHONE_SCREEN : DESKTOP_SCREEN).viewport.width,
       );
@@ -236,7 +236,7 @@ describe('About section', () => {
       expect(bottom).toBeLessThanOrEqual(window.innerHeight);
     });
 
-    it("LAY-4 LAY-4-1 LAY-4-2 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
+    it("about-section:LAY-4 about-section:LAY-4-1 about-section:LAY-4-2 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
       if (isPhone()) {
         for (const part of parts()) {
           const {left, right} = part.getBoundingClientRect();
@@ -254,7 +254,7 @@ describe('About section', () => {
       }
     });
 
-    it('NAME-1 the name is one line of small grey capitals with wide spacing', () => {
+    it('about-section:NAME-1 the name is one line of small grey capitals with wide spacing', () => {
       const name = aboutName();
       expect(name.textContent).toBe('Liangjun (Mars) Chu');
       expect(lineCount(name)).toBe(1);
@@ -270,7 +270,7 @@ describe('About section', () => {
       expect(lightness).toBeLessThan(0.75);
     });
 
-    it('PUN-1 the punchline reads its sentence, larger than the name and smaller than the section titles below', () => {
+    it('about-section:PUN-1 the punchline reads its sentence, larger than the name and smaller than the section titles below', () => {
       const line = punchline();
       expect(line.textContent).toBe(
         'Crafting artifacts on an eternal journey of self exploration',
@@ -286,7 +286,7 @@ describe('About section', () => {
       );
     });
 
-    it('ROLE-1 ROLE-1-1 ROLE-1-4 ROLE-1-5 ROLE-1-6 ROLE-1-7 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
+    it('about-section:ROLE-1 about-section:ROLE-1-1 about-section:ROLE-1-4 about-section:ROLE-1-5 about-section:ROLE-1-6 about-section:ROLE-1-7 the five role words, in order, each in its own lettering and colour, easy to read in both themes', async () => {
       expect(roleItems().map(spokenText)).toEqual(ROLE_WORDS);
       const sizeOf = (element: Element) =>
         parseFloat(getComputedStyle(element).fontSize);
@@ -455,7 +455,7 @@ describe('About section', () => {
       }
     });
 
-    it('ROLE-2 ROLE-2-1 ROLE-2-2 desktop: the five role words on one line, a thin upright line between each two; phone: one to a line, with no lines', () => {
+    it('about-section:ROLE-2 about-section:ROLE-2-1 about-section:ROLE-2-2 desktop: the five role words on one line, a thin upright line between each two; phone: one to a line, with no lines', () => {
       const items = roleItems();
       expect(items).toHaveLength(5);
       const separators = items.map(
@@ -488,7 +488,7 @@ describe('About section', () => {
       });
     });
 
-    it('MO-1 the rainbow flows through raver from left to right from the moment the page opens, one rainbow about every 2.6 s, at an even pace, the word never changing size or place', async () => {
+    it('about-section:MO-1 the rainbow flows through raver from left to right from the moment the page opens, one rainbow about every 2.6 s, at an even pace, the word never changing size or place', async () => {
       const [flow, ...others] = roleWord(RAVER).getAnimations();
       expect(others).toEqual([]);
       const timing = flow.effect!.getComputedTiming();
@@ -522,7 +522,7 @@ describe('About section', () => {
       );
     });
 
-    it('MO-4 the grey wash drifts through critical thinker from the moment the page opens, each patch along the word and back in 6 to 12 s at a pace of its own, the word never changing size or place', async () => {
+    it('about-section:MO-4 the grey wash drifts through critical thinker from the moment the page opens, each patch along the word and back in 6 to 12 s at a pace of its own, the word never changing size or place', async () => {
       const word = roleWord(WASHED);
       const drifts = word.getAnimations();
       expect(drifts.length).toBeGreaterThanOrEqual(2);
@@ -567,7 +567,7 @@ describe('About section', () => {
       expect(JSON.stringify(word.getBoundingClientRect())).toBe(place);
     });
 
-    it('MO-5 nothing in About moves but the rainbow and the grey wash: nothing comes in when the page opens, and perfectionist and its guide lines stay still', async () => {
+    it('about-section:MO-5 nothing in About moves but the rainbow and the grey wash: nothing comes in when the page opens, and perfectionist and its guide lines stay still', async () => {
       const moving = [roleWord(RAVER), roleWord(WASHED)];
       const othersMoving = () =>
         aboutSection()
@@ -587,7 +587,7 @@ describe('About section', () => {
       expect(perfectionistLook()).toBe(before);
     });
 
-    it("MO-6 when the theme switches, About's colours change with the page, the grey wash takes the new theme's greys, and the rainbow and the grey wash both keep moving", async () => {
+    it("about-section:MO-6 when the theme switches, About's colours change with the page, the grey wash takes the new theme's greys, and the rainbow and the grey wash both keep moving", async () => {
       const [flow] = roleWord(RAVER).getAnimations();
       const drifts = roleWord(WASHED).getAnimations();
       const colours = () => ({
@@ -629,7 +629,7 @@ describe('About section', () => {
       expect(washOffsets()).not.toEqual(washBefore);
     });
 
-    it('R1 nothing in About responds to the reader: pointing, clicking, tapping or pressing a key changes nothing', async () => {
+    it('about-section:R1 nothing in About responds to the reader: pointing, clicking, tapping or pressing a key changes nothing', async () => {
       const focusable = aboutSection().querySelectorAll(
         'a, button, input, select, textarea, [tabindex], [contenteditable]',
       );
@@ -667,14 +667,14 @@ describe('About section', () => {
       await commands.emulateMedia({reducedMotion: 'no-preference'});
     });
 
-    it('MO-1-1 the rainbow stands still', async () => {
+    it('about-section:MO-1-1 the rainbow stands still', async () => {
       expect(roleWord(RAVER).getAnimations()).toEqual([]);
       const samples = await trackRainbow(400);
       expect(new Set(samples).size).toBe(1);
       expect(gradientColours(roleWord(RAVER)).length).toBeGreaterThanOrEqual(6);
     });
 
-    it('MO-4-1 the grey wash stands still where it starts', async () => {
+    it('about-section:MO-4-1 the grey wash stands still where it starts', async () => {
       expect(roleWord(WASHED).getAnimations()).toEqual([]);
       const still = washOffsets();
       expect(solidColours(roleWord(WASHED)).length).toBeGreaterThanOrEqual(2);

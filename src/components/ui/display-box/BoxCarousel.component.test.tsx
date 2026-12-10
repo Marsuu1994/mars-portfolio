@@ -95,7 +95,7 @@ describe('display box carousel', () => {
       await renderHomePage();
     });
 
-    it('BOX-14 BOX-14-1 BOX-16 every box with more than one case opens at its first case: its whole drawing shows, the next one peeks in on the right at about a fifteenth of the width, and nothing is on the left', () => {
+    it('display-box:BOX-14 display-box:BOX-14-1 display-box:BOX-16 every box with more than one case opens at its first case: its whole drawing shows, the next one peeks in on the right at about a fifteenth of the width, and nothing is on the left', () => {
       for (const name of CARD_NAMES) {
         expect(positionOf(name)).toBe('1 / 3');
         const area = drawingArea(name);
@@ -113,7 +113,7 @@ describe('display box carousel', () => {
       }
     });
 
-    it('BOX-14-2 BOX-18 BOX-15 A4 A5 at a middle case the next drawing peeks on the right, and the arrow is a strip the size of a peek on the left, over the current drawing; it goes back a case, and the position at the right end of the seal strip follows', async () => {
+    it('display-box:BOX-14-2 display-box:BOX-18 display-box:BOX-15 display-box:A4 display-box:A5 at a middle case the next drawing peeks on the right, and the arrow is a strip the size of a peek on the left, over the current drawing; it goes back a case, and the position at the right end of the seal strip follows', async () => {
       const positionBox = boxOf(position(DESIGN).element());
       const stripBox = boxOf(sealStrip(DESIGN));
       expect(stripBox.right - positionBox.right).toBeGreaterThanOrEqual(0);
@@ -151,7 +151,7 @@ describe('display box carousel', () => {
       await expectPosition(DESIGN, '1 / 3');
     });
 
-    it('BOX-14-3 BOX-17 A4 at the last case the previous drawing peeks in on the left and nothing is on the right; each peek is a strip with a chevron in its middle, pointing its way', async () => {
+    it('display-box:BOX-14-3 display-box:BOX-17 display-box:A4 at the last case the previous drawing peeks in on the left and nothing is on the right; each peek is a strip with a chevron in its middle, pointing its way', async () => {
       const area = drawingArea(DESIGN);
       const next = nextArrow(DESIGN).element();
       expectStrip(next, area, 'right');
@@ -177,7 +177,7 @@ describe('display box carousel', () => {
       await expectPosition(DESIGN, '2 / 3');
     });
 
-    it('BOX-20 in a box with more than one case, apart from View more only the peek and the arrow change when pointed at: the seal strip, the drawing, the title and the description do not', async () => {
+    it('display-box:BOX-20 in a box with more than one case, apart from View more only the peek and the arrow change when pointed at: the seal strip, the drawing, the title and the description do not', async () => {
       const cardElement = card(DESIGN).element();
       const looks = () =>
         Array.from(cardElement.querySelectorAll('*')).map(element => {
@@ -204,7 +204,7 @@ describe('display box carousel', () => {
       }
     });
 
-    it('BOX-24 a box with more than one case is the same height whichever case it shows: the height that its case with the tallest text needs', async () => {
+    it('display-box:BOX-24 a box with more than one case is the same height whichever case it shows: the height that its case with the tallest text needs', async () => {
       // Design's second case has the long placeholder description, and its third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
@@ -228,7 +228,7 @@ describe('display box carousel', () => {
       expect(heightOf(caseDescription(DESIGN))).toBeLessThan(longTextHeight);
     });
 
-    it('BOX-12 the text is the current case: its title and its description change with the case', async () => {
+    it('display-box:BOX-12 the text is the current case: its title and its description change with the case', async () => {
       const [firstCase, secondCase, thirdCase] = SECTION_CARDS[0].cases;
       const expectTextOf = ({
         title,
@@ -247,7 +247,7 @@ describe('display box carousel', () => {
       expectTextOf(thirdCase);
     });
 
-    it('BOX-19 BOX-19-1 BOX-19-2 BOX-23 A8 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
+    it('display-box:BOX-19 display-box:BOX-19-1 display-box:BOX-19-2 display-box:BOX-23 display-box:A8 pointing at a peek, or at the arrow at a middle case, darkens the whole strip a little over about 0.2 s on desktop, and changes nothing on a phone', async () => {
       /** Points at an arrow of the Design card, and asserts what its strip does. */
       const expectDarkensWhenPointedAt = async (arrowOf: typeof nextArrow) => {
         const strip = () => arrowOf(DESIGN).element();
@@ -280,7 +280,7 @@ describe('display box carousel', () => {
       await expectDarkensWhenPointedAt(previousArrow);
     });
 
-    it('BOX-21 changing case scrolls the picture smoothly to the new drawing and fades the old text out and the new one in over about 0.25 s; then the box is as at rest, the same height', async () => {
+    it('display-box:BOX-21 changing case scrolls the picture smoothly to the new drawing and fades the old text out and the new one in over about 0.25 s; then the box is as at rest, the same height', async () => {
       const cardElement = card(DESIGN).element();
       const heightAtRest = heightOf(cardElement);
       const oldText = caseText(DESIGN);
@@ -309,7 +309,7 @@ describe('display box carousel', () => {
       expect(heightOf(cardElement)).toBe(heightAtRest);
     });
 
-    it('BOX-22 an arrow that can no longer be used fades out over about 0.2 s and can no longer be pressed, and fades back in the same way when it can be used again', async () => {
+    it('display-box:BOX-22 an arrow that can no longer be used fades out over about 0.2 s and can no longer be pressed, and fades back in the same way when it can be used again', async () => {
       const previous = () =>
         previousArrow(DESIGN).element() as HTMLButtonElement;
       const next = () => nextArrow(DESIGN).element() as HTMLButtonElement;
@@ -346,7 +346,7 @@ describe('display box carousel', () => {
       expect(getComputedStyle(previous()).pointerEvents).toBe('none');
     });
 
-    it('A6 R2 a swipe to the left shows the next case and one to the right the previous, and a swipe always stops on a case, never between two', async () => {
+    it('display-box:A6 display-box:R2 a swipe to the left shows the next case and one to the right the previous, and a swipe always stops on a case, never between two', async () => {
       const source = isPhone() ? 'touch' : 'mouse';
       const area = drawingAreaSelector(DESIGN);
       const [first, second] = drawings(DESIGN);
@@ -377,7 +377,7 @@ describe('display box carousel', () => {
         .toBe(second.offsetLeft);
     });
 
-    it('A7 R2 R3 R4 the arrow keys change the case of the box whose picture has keyboard focus, one case a press, do nothing past either end, and leave the other boxes where they were', async () => {
+    it('display-box:A7 display-box:R2 display-box:R3 display-box:R4 the arrow keys change the case of the box whose picture has keyboard focus, one case a press, do nothing past either end, and leave the other boxes where they were', async () => {
       drawings(ENGINEERING)[0].focus();
       await userEvent.keyboard('{ArrowLeft}');
       await nextFrames(10);
@@ -414,7 +414,7 @@ describe('display box carousel', () => {
       await renderHomePage();
     });
 
-    it('BOX-21-1 BOX-22-1 BOX-23-1 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
+    it('display-box:BOX-21-1 display-box:BOX-22-1 display-box:BOX-23-1 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
       const cardElement = card(DESIGN).element();
       const next = () => nextArrow(DESIGN).element() as HTMLButtonElement;
       const previous = () =>
