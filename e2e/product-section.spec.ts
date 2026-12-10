@@ -1,4 +1,5 @@
 // Spec: design/specs/product-section.md
+// Spec: design/specs/common/display-box.md
 //
 // The product section's journeys, on the home page. Everything else is held
 // by the component and unit tests (test/README.md › Which layer).
@@ -95,14 +96,14 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
 }) => {
   await openV1Page(page);
 
-  await test.step('product-section:J5-1 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
+  await test.step('display-box:BOX-14 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
     for (const name of CARD_NAMES) {
       await expect(position(page, name)).toHaveText('1 / 3');
     }
   });
 
-  await test.step('product-section:J5-2 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
+  await test.step('display-box:A4 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
     await nextArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
     await nextArrow(page, DESIGN).click();
@@ -116,19 +117,19 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
     expect(right).toBeLessThan(0.5);
   });
 
-  await test.step('product-section:J5-3 click that peek on the left: the Design card shows 2 / 3', async () => {
+  await test.step('display-box:A4 click that peek on the left: the Design card shows 2 / 3', async () => {
     await previousArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
   });
 
   if (isPhone(page)) {
-    await test.step('product-section:J6-1 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('display-box:A6 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await swipeLeft(page, drawing(page, ENGINEERING, 1));
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
       await expect(position(page, DESIGN)).toHaveText('2 / 3');
     });
   } else {
-    await test.step('product-section:J5-4 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('display-box:A7 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await drawing(page, ENGINEERING, 1).focus();
       await page.keyboard.press('ArrowRight');
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
@@ -136,7 +137,7 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
     });
   }
 
-  await test.step('product-section:J5-5 product-section:A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('product-section:A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
     await card(page, ENGINEERING)
       .getByRole('button', {name: 'View more'})
       .click();
