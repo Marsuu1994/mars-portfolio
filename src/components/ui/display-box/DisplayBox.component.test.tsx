@@ -14,6 +14,7 @@ import {
 import {
   HOME_BOXES,
   PRODUCT_BOXES,
+  PROJECT_BOXES,
   WORK_BOXES,
   bannerBox,
   banners,
@@ -29,8 +30,8 @@ import {
   mostMotionsDuring,
   wait,
 } from '../../../../test/component/productSection';
-import {BoxText} from './BoxText';
 import {ComingSoonBanner} from './ComingSoonBanner';
+import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 import {DisplayBox} from './DisplayBox';
 
 /** A product section card and a Work box: the box shows the same in both sections */
@@ -133,7 +134,33 @@ describe('display box', () => {
       }
     });
 
-    it('BOX-2 R1 a box looks the same when pointed at or pressed, and its seal strip, picture, title and description lead nowhere', async () => {
+    it('BOX-13 a box with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', async () => {
+      const oneCaseBoxes = [...PROJECT_BOXES, ...WORK_BOXES];
+      expect(oneCaseBoxes).toHaveLength(7);
+      for (const {label} of oneCaseBoxes) {
+        const [strip, picture] = boxParts(label);
+        const shown = Array.from(
+          picture.querySelectorAll('svg[role="img"]'),
+        ).filter(svg => svg.getClientRects().length > 0);
+        expect(shown, label).toHaveLength(1);
+        const [drawing] = shown;
+        const drawingBox = boxOf(drawing);
+        const pictureBox = boxOf(picture);
+        expect(Math.abs(drawingBox.left - pictureBox.left)).toBeLessThan(1);
+        expect(Math.abs(drawingBox.width - pictureBox.width)).toBeLessThan(1);
+        expect(picture.scrollWidth).toBeLessThanOrEqual(picture.clientWidth);
+        for (const arrow of [PREVIOUS_CASE_LABEL, NEXT_CASE_LABEL]) {
+          expect(
+            displayBox(label)
+              .getByRole('button', {name: arrow, includeHidden: true})
+              .elements(),
+          ).toHaveLength(0);
+        }
+        expect(strip.textContent).not.toMatch(/\d+ \/ \d+/);
+      }
+    });
+
+    it('BOX-20 R5 a box looks the same when pointed at or pressed, and its seal strip, picture, title and description lead nowhere', async () => {
       for (const label of ONE_OF_EACH) {
         const element = displayBox(label).element();
         const look = () => {
@@ -261,28 +288,30 @@ describe('display box', () => {
     const WITH_PAGE = 'With a page';
     const WITHOUT_PAGE = 'Without a page';
     const SHORT = 'Short';
+    /** A case with a short description, and no page of its own */
+    const ONE_CASE = {
+      key: 'case',
+      drawing: <svg />,
+      title: 'A title',
+      description: 'A short one',
+    };
 
     const renderBoxes = () =>
       render(
         <ComingSoonBanner>
-          <DisplayBox name={WITH_PAGE} label={WITH_PAGE} picture={<svg />}>
-            <BoxText
-              title="A title"
-              // Many times what two lines hold, whatever the font and the width
-              description={'A long description. '.repeat(200)}
-              href={PAGE_ADDRESS}
-            />
-          </DisplayBox>
           <DisplayBox
-            name={WITHOUT_PAGE}
-            label={WITHOUT_PAGE}
-            picture={<svg />}
-          >
-            <BoxText title="A title" description="A short one" />
-          </DisplayBox>
-          <DisplayBox name={SHORT} label={SHORT} picture={<svg />}>
-            <BoxText title="A title" description="A short one" />
-          </DisplayBox>
+            name={WITH_PAGE}
+            cases={[
+              {
+                ...ONE_CASE,
+                // Many times what two lines hold, whatever the font and the width
+                description: 'A long description. '.repeat(200),
+                href: PAGE_ADDRESS,
+              },
+            ]}
+          />
+          <DisplayBox name={WITHOUT_PAGE} cases={[ONE_CASE]} />
+          <DisplayBox name={SHORT} cases={[ONE_CASE]} />
         </ComingSoonBanner>,
       );
 

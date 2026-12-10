@@ -1,4 +1,4 @@
-// Spec: design/specs/product-section.md
+// Spec: design/specs/common/display-box.md
 import {describe, expect, it} from 'vitest';
 import {caseAfterStep, caseAtScroll, positionLabel} from './carouselPosition';
 
@@ -9,7 +9,7 @@ import {caseAfterStep, caseAtScroll, positionLabel} from './carouselPosition';
 const AREA = {caseStep: 280, maxScroll: 540, caseCount: 3};
 
 describe('carousel position', () => {
-  it('A3 the case shown follows where the drawing area has scrolled to: the drawing that starts nearest, and the last one at the end', () => {
+  it('A6 the case shown follows where the drawing area has scrolled to: the drawing that starts nearest, and the last one at the end', () => {
     expect(caseAtScroll({...AREA, scrollLeft: 0})).toBe(0);
     expect(caseAtScroll({...AREA, scrollLeft: 139})).toBe(0);
     expect(caseAtScroll({...AREA, scrollLeft: 141})).toBe(1);
@@ -30,7 +30,7 @@ describe('carousel position', () => {
     expect(caseAfterStep(1, -1, 3)).toBe(0);
   });
 
-  it('SEAL-2 the position reads the case number, then how many cases the card holds', () => {
+  it('BOX-15 the position reads the case number, then how many cases the box holds', () => {
     expect(positionLabel(0, 3)).toBe('1 / 3');
     expect(positionLabel(1, 3)).toBe('2 / 3');
     expect(positionLabel(2, 3)).toBe('3 / 3');

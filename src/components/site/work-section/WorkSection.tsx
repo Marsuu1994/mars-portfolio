@@ -1,10 +1,9 @@
 import {Fragment} from 'react';
-import {DrawingFigure} from '@/components/site/drawings/DrawingFigure';
-import {BoxText} from '@/components/ui/display-box/BoxText';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import type {Section} from '@/content/sections';
 import type {WorkCase, WorkCaseId} from '@/content/workSection';
 import {SectionShell} from '../sections/SectionShell';
+import {boxCasesOf} from '../sections/boxCases';
 import {SectionHeading} from '../sections/SectionHeading';
 import {boxWidthStyle, phoneBoxWidthPercent} from './constants';
 import {LevelArrow} from './LevelArrow';
@@ -34,21 +33,15 @@ export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
     </>
   );
 
-  const renderCase = (
-    {id, name, title, description, drawing, figureLabel}: WorkCase,
-    index: number,
-  ) => (
+  const renderCase = ({id, name, cases: boxCases}: WorkCase, index: number) => (
     <Fragment key={id}>
       {index > 0 && renderLevelMarks(cases[index - 1].id, id)}
       <DisplayBox
         name={name}
-        label={name}
+        cases={boxCasesOf(boxCases)}
         style={boxWidthStyle(id)}
         className="w-(--box-width) max-phone:w-(--box-width-phone)"
-        picture={<DrawingFigure drawing={drawing} label={figureLabel} />}
-      >
-        <BoxText title={title} description={description} />
-      </DisplayBox>
+      />
     </Fragment>
   );
 

@@ -1,4 +1,4 @@
-import {classNames} from '@/components/ui/classNames';
+import {classNames} from '../classNames';
 import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 
 export enum ArrowDirection {
@@ -30,8 +30,8 @@ interface CarouselArrowProps {
 }
 
 /**
- * The button to the previous or the next case of a section card: a strip at
- * one edge of the drawing area, as tall as the area and as wide as a peek,
+ * The button to the previous or the next case of a carousel: a strip at one
+ * edge of the box's picture, as tall as the area and as wide as a peek,
  * with a chevron in its middle. Where a neighbouring case's drawing peeks in,
  * the strip lies over that peek; at a middle case the one on the left lies
  * over the current case's own drawing.

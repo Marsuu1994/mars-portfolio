@@ -1,3 +1,4 @@
+import type {DisplayCase} from './displayCase';
 import {Drawing} from './drawings';
 
 /**
@@ -15,21 +16,12 @@ export enum SectionCardId {
   Future = 'future',
 }
 
-export interface ProductCase {
-  title: string;
-  /** Any length: the card cuts it at two lines */
-  description: string;
-  drawing: Drawing;
-  /** What the drawing shows, for a reader who can't see it */
-  drawingLabel: string;
-}
-
 export interface SectionCard {
   id: SectionCardId;
   /** The card's name on its seal strip */
   name: string;
   /** In the order the carousel shows them: at most three (spec R5) */
-  cases: readonly ProductCase[];
+  cases: readonly DisplayCase[];
 }
 
 export const PRODUCT_TAGLINE =
@@ -89,7 +81,7 @@ const placeholderCase = (
   description: string,
   drawing: Drawing,
   drawingLabel: string,
-): ProductCase => ({
+): DisplayCase => ({
   title: `[Mars: case ${number} title]`,
   description,
   drawing,
@@ -97,7 +89,7 @@ const placeholderCase = (
 });
 
 /** The Design card's first case, as the owner wrote it */
-const AGENTIC_WORKFLOW_CASE: ProductCase = {
+const AGENTIC_WORKFLOW_CASE: DisplayCase = {
   title: 'Autobiographical Agentic Workflow',
   description:
     'One user, two hats, builder and user, in a loop of iteration and reflection.',
