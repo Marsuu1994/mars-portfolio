@@ -129,7 +129,7 @@ const sheetColumn = () => {
 
 describe('Fireworks', () => {
   describe('with motion allowed', () => {
-    it('FW-1 the fireworks go off behind the content and never block a click', async () => {
+    it('home:FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       // A phone has no rail
@@ -155,7 +155,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("FW-7 FW-7-1 FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
+    it("home:FW-7 home:FW-7-1 home:FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       let inMargins = 0;
@@ -182,7 +182,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
+    it("home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
       if (!isPhone()) return;
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -191,7 +191,7 @@ describe('Fireworks', () => {
       await expectEachDrawnOn(contactHeading, 8000);
     }, 25000);
 
-    it('MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
+    it('home:MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(fireworksPixels());
@@ -202,7 +202,7 @@ describe('Fireworks', () => {
       expect(drawnPixels()).toBeGreaterThan(0);
     });
 
-    it('MO-10 FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
+    it('home:MO-10 home:FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       // Some fireworks have burst
@@ -231,7 +231,7 @@ describe('Fireworks', () => {
   });
 
   describe('under reduced motion', () => {
-    it('MO-9-1 FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
+    it('home:MO-9-1 home:FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -256,7 +256,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("FW-7-1 FW-7-2 MO-9-1 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
+    it("home:FW-7-1 home:FW-7-2 home:MO-9-1 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);

@@ -1,9 +1,10 @@
 import {BoxGrid} from '@/components/ui/display-box/BoxGrid';
-import type {SectionCard as SectionCardContent} from '@/content/productSection';
-import {SectionCard} from './SectionCard';
+import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
+import type {SectionCard} from '@/content/productSection';
+import {boxCasesOf} from '../sections/boxCases';
 
 interface SectionCardsProps {
-  cards: readonly SectionCardContent[];
+  cards: readonly SectionCard[];
 }
 
 /**
@@ -12,8 +13,8 @@ interface SectionCardsProps {
  */
 export const SectionCards = ({cards}: SectionCardsProps) => (
   <BoxGrid>
-    {cards.map(card => (
-      <SectionCard key={card.id} card={card} />
+    {cards.map(({id, name, cases}) => (
+      <DisplayBox key={id} name={name} cases={boxCasesOf(cases)} />
     ))}
   </BoxGrid>
 );

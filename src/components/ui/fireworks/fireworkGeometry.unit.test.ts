@@ -112,7 +112,7 @@ const framesDrawnInASecond = (hertz: number, jitter: number) => {
 };
 
 describe('fireworkGeometry', () => {
-  it('FW-7-1 on desktop, fireworks go off only in the margins on either side of the sheet, below the header and clear of the rail', () => {
+  it('home:FW-7-1 on desktop, fireworks go off only in the margins on either side of the sheet, below the header and clear of the rail', () => {
     const random = seededRandom(1);
     const zones = launchZones(DESKTOP);
     expect(zones).toHaveLength(2);
@@ -140,7 +140,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-7-2 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, anything that can be tapped) or the header, their rising trail included', () => {
+  it('home:FW-7-2 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, anything that can be tapped) or the header, their rising trail included', () => {
     const random = seededRandom(2);
     const keptOff = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
@@ -176,7 +176,7 @@ describe('fireworkGeometry', () => {
     );
   });
 
-  it('FW-3 FW-3-1 FW-3-2 no more than 22 fireworks are on screen at once on desktop, and 12 on a phone', () => {
+  it('home:FW-3 home:FW-3-1 home:FW-3-2 no more than 22 fireworks are on screen at once on desktop, and 12 on a phone', () => {
     expect(mostOnScreen(true)).toBe(22);
     expect(mostOnScreen(false)).toBe(12);
     for (const most of [22, 12]) {
@@ -203,7 +203,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-4 each firework has its own random colour, lighter in ink', () => {
+  it('home:FW-4 each firework has its own random colour, lighter in ink', () => {
     const random = seededRandom(4);
     const hues = Array.from({length: 40}, () => randomHue(random));
     expect(new Set(hues.map(({hue}) => hue)).size).toBeGreaterThan(30);
@@ -216,7 +216,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-6 two fireworks never burst on top of each other', () => {
+  it('home:FW-6 two fireworks never burst on top of each other', () => {
     const random = seededRandom(6);
     const spots = placeMany(
       400,
@@ -235,7 +235,7 @@ describe('fireworkGeometry', () => {
     );
   });
 
-  it('MO-9 each firework lasts about 1.3 seconds, from going off to gone', () => {
+  it('home:MO-9 each firework lasts about 1.3 seconds, from going off to gone', () => {
     const random = seededRandom(7);
     for (let index = 0; index < 50; index++) {
       const {life} = createFirework({x: 0, y: 0}, 9, 0, random);
@@ -244,7 +244,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('FW-7 FW-7-1 FW-7-2 on desktop the canvases cover only the margins beside the sheet, and every firework there is drawn whole on one; on a phone one canvas covers the window', () => {
+  it('home:FW-7 home:FW-7-1 home:FW-7-2 on desktop the canvases cover only the margins beside the sheet, and every firework there is drawn whole on one; on a phone one canvas covers the window', () => {
     const panes = canvasPanes(DESKTOP);
     expect(panes).toEqual([
       {left: 0, right: DESKTOP.sheetLeft},

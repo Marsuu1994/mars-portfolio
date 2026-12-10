@@ -49,7 +49,7 @@ const [PORTFOLIO, DIARY] = BOX_NAMES;
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
 
-/** The theme's colours a picture may be drawn in (SEC-4) */
+/** The theme's colours a picture may be drawn in (SEC-6) */
 const THEME_COLOURS = [
   '--ink',
   '--ink-soft',
@@ -108,7 +108,7 @@ describe('projects section', () => {
       await renderHomePage();
     });
 
-    it('SEC-1 the section shows its title line, the tagline and the projects boxes, from top to bottom', () => {
+    it('projects-section:SEC-1 the section shows its title line, the tagline and the projects boxes, from top to bottom', () => {
       const parts = [
         sectionTitle(PROJECTS_SECTION).element(),
         taglineIn(sectionOf(PROJECTS_SECTION)),
@@ -121,7 +121,7 @@ describe('projects section', () => {
       expect(firstBox.top).toBeGreaterThanOrEqual(tagline.bottom);
     });
 
-    it('SEC-2 SEC-2-1 SEC-2-2 SEC-2-3 SEC-2-4 the four boxes are Mars Portfolio, Diary to Paint, Idea Library and Lets Cook, in that order, each name on its seal strip, with nothing at the strip right end', () => {
+    it('projects-section:SEC-2 projects-section:SEC-2-1 projects-section:SEC-2-2 projects-section:SEC-2-3 projects-section:SEC-2-4 the four boxes are Mars Portfolio, Diary to Paint, Idea Library and Lets Cook, in that order, each name on its seal strip, with nothing at the strip right end', () => {
       expect(regionsIn(sectionOf(PROJECTS_SECTION))).toEqual(
         BOX_NAMES.map(boxElement),
       );
@@ -134,7 +134,7 @@ describe('projects section', () => {
       }
     });
 
-    it('SEC-3 SEC-3-1 SEC-3-2 MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
+    it('projects-section:SEC-3 projects-section:SEC-3-1 projects-section:SEC-3-2 projects-section:MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
       expectOneToARow(BOX_NAMES.map(boxElement));
       if (isPhone()) return;
       // A longer title makes the first box taller than the one beside it would be
@@ -153,7 +153,7 @@ describe('projects section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('SEC-4 each picture is its project drawing, as wide as the box, 4 wide to 3 tall, with no peek of another drawing, and it follows the theme', async () => {
+    it('projects-section:SEC-6 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing; and it follows the theme', async () => {
       const paintsIn = () => BOX_NAMES.map(name => paintOf(pictureOf(name)));
       for (const name of BOX_NAMES) {
         const picture = pictureOf(name);
@@ -161,7 +161,8 @@ describe('projects section', () => {
         expect(drawings).toHaveLength(1);
         const [drawing] = drawings;
         expect(drawing.getAttribute('aria-label')).toBe(
-          PROJECTS.find(project => project.name === name)!.pictureLabel,
+          PROJECTS.find(project => project.name === name)!.cases[0]
+            .drawingLabel,
         );
         const {width, height, left} = boxOf(drawing);
         expect(Math.abs(width - boxOf(picture).width)).toBeLessThan(1);
@@ -187,7 +188,7 @@ describe('projects section', () => {
       }
     });
 
-    it('ALL-3 ALL-3-1 with four projects, View all does not show and the title line holds only the title', () => {
+    it('projects-section:ALL-3 projects-section:ALL-3-1 with four projects, View all does not show and the title line holds only the title', () => {
       expect(viewAll()).toEqual([]);
       // Nothing in the header sits beside the title, on its line
       const title = sectionTitle(PROJECTS_SECTION).element();
@@ -204,7 +205,7 @@ describe('projects section', () => {
       expect(sectionOf(PROJECTS_SECTION).textContent).not.toContain('View all');
     });
 
-    it('SEC-5 View more on each of the four boxes shows the Coming soon banner', async () => {
+    it('projects-section:SEC-5 View more on each of the four boxes shows the Coming soon banner', async () => {
       for (const name of BOX_NAMES) {
         const addressAtRest = window.location.href;
         pressViewMore(name);
@@ -214,7 +215,7 @@ describe('projects section', () => {
       }
     });
 
-    it('MO-1 nothing in Projects moves on its own: the pictures are already there, still, as the section scrolls into view', async () => {
+    it('projects-section:MO-1 nothing in Projects moves on its own: the pictures are already there, still, as the section scrolls into view', async () => {
       const section = sectionOf(PROJECTS_SECTION);
       const motions = mostMotionsDuring(section, 1000);
       section.scrollIntoView({behavior: 'instant'});
@@ -231,7 +232,7 @@ describe('projects section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('R1 clicking the pictures does nothing: View more is the only way in', async () => {
+    it('projects-section:R1 clicking the pictures does nothing: View more is the only way in', async () => {
       const section = sectionOf(PROJECTS_SECTION);
       expect(
         Array.from(section.querySelectorAll('a, button')).map(
@@ -266,7 +267,7 @@ describe('projects section', () => {
       );
     });
 
-    it('ALL-3 ALL-3-2 R2 View all shows at the right end of the title line, and the section still shows only four boxes', () => {
+    it('projects-section:ALL-3 projects-section:ALL-3-2 projects-section:R2 View all shows at the right end of the title line, and the section still shows only four boxes', () => {
       const [link] = viewAll();
       const title = sectionTitle(PROJECTS_SECTION).element();
       const line = title.parentElement!;
@@ -282,7 +283,7 @@ describe('projects section', () => {
       expect(section.textContent).not.toContain('A fifth project');
     });
 
-    it('ALL-1 A3 View all looks like View more, and pointing at it underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
+    it('projects-section:ALL-1 projects-section:A3 View all looks like View more, and pointing at it underlines it at once, with no fade, on desktop, and changes nothing on a phone', async () => {
       const [link] = viewAll();
       const more = viewMore(PORTFOLIO);
       expect(link.textContent).toBe(VIEW_ALL);
@@ -306,7 +307,7 @@ describe('projects section', () => {
       }
     });
 
-    it('ALL-2 A2 pressing View all shows the Coming soon banner and the page stays where it is; View all and View more share the one banner, and pressing either while it shows starts its time again', async () => {
+    it('projects-section:ALL-2 projects-section:A2 pressing View all shows the Coming soon banner and the page stays where it is; View all and View more share the one banner, and pressing either while it shows starts its time again', async () => {
       const addressAtRest = window.location.href;
       const scrollAtRest = window.scrollY;
       await userEvent.click(viewAll()[0]);

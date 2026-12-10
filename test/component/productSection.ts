@@ -7,17 +7,17 @@ import {page} from 'vitest/browser';
 import {
   NEXT_CASE_LABEL,
   PREVIOUS_CASE_LABEL,
-  cardLabel,
-} from '@/components/site/product-section/constants';
+  carouselLabel,
+} from '@/components/ui/display-box/constants';
 import {isShown} from './homePage';
 
 /** A section card, by the name on its seal strip */
 export const card = (name: string) =>
-  page.getByRole('region', {name: cardLabel(name), exact: true});
+  page.getByRole('region', {name: carouselLabel(name), exact: true});
 
 /** A CSS selector for a section card, for the browser commands */
 export const cardSelector = (name: string) =>
-  `[aria-label="${cardLabel(name)}"]`;
+  `[aria-label="${carouselLabel(name)}"]`;
 
 export const nextArrow = (name: string) =>
   card(name).getByRole('button', {name: NEXT_CASE_LABEL, includeHidden: true});

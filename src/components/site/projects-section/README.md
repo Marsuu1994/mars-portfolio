@@ -4,7 +4,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/v1/page.tsx` renders `ProjectsSection` for the Projects section, and hands it its content from `src/content/projectsSection.ts`: the tagline, and the projects with their names, titles, descriptions and what each picture shows.
+`src/app/v1/page.tsx` renders `ProjectsSection` for the Projects section, and hands it its content from `src/content/projectsSection.ts`: the tagline, and the projects with their names, titles, descriptions, which drawing each shows and what it shows.
 
 Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
 
@@ -20,9 +20,7 @@ ProjectsSection                    the section: title line, tagline, the project
 │   │   └── ViewMore               ../../ui/display-box: View all, at the title line's right end, past four projects
 │   └── BoxGrid                    ../../ui/display-box: the projects, one to a row, two on a wide desktop
 │       └── DisplayBox × 4         ../../ui/display-box: the box, with the project's name on its seal strip
-│           ├── ProjectPicture     the picture: the project's sketch, 4 wide to 3 tall
-│           │   └── SketchFrame    ../../ui/sketch: the SVG, with its placeholder note
-│           │       └── one sketch     sketches/: PortfolioSketch, DiarySketch, IdeaLibrarySketch or LetsCookSketch
+│           ├── DrawingFigure      ../drawings: the picture, the project's drawing
 │           └── BoxText            ../../ui/display-box: the title, View more and the description
 ```
 
@@ -32,7 +30,7 @@ Every component here renders on the server. View more and View all are the displ
 
 - `shownProjects.ts`: which projects the section shows, at most four, and whether View all shows.
 - `constants.ts`: how many projects show, and View all's words.
-- `sketches/projectPen.tsx`: the small drawing helpers the sketches share: boxes, circles, paths, labels, an arrow, a pencil firework and a line of handwriting. They draw with the sketch pen, `../../ui/sketch/sketchStyles.ts`, which the product section's sketches use too.
+- `../drawings/`: where the section's drawings are, with every other section's (its README).
 
 ## Tests
 

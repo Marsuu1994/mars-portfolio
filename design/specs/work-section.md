@@ -6,7 +6,7 @@
 - Section - parts, from top to bottom:
   - Title: **Work**.
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
-  - Cases: three, each shown in a display box ([common/display-box.md](./common/display-box.md)), with a level arrow between two boxes on desktop and zoom lines between them on a phone.
+  - Cases: three, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case, with a level arrow between two boxes on desktop and zoom lines between them on a phone.
 - Case: one hard problem from Mars's work, at one level: an app, the systems behind it, and a platform. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text, which are placeholders until the owner writes them.
 - Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot.
 - Before and After: the two halves of the App and the Systems figures, how tangled things were before the work and what they became after it.
