@@ -51,7 +51,7 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
-A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI runs, so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
+A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
 
 ### Where the rules live
 
@@ -67,6 +67,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
+| a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
 
 ### Issues
 
@@ -120,8 +121,8 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 
 - **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.** Content (a case's text, its metadata, its figure) lives in files under `src/`, not in components; a page component takes it as props. Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
-- **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type.
-- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
+- **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type. A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
+- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme. Content names a drawing by its key, and `site/drawings/` draws it. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
 - **If the site ever needs data**, it brings back `mars-workbench`'s Layers (actions → services → DAL) through a spike first.
 
 ## Coding Conventions
@@ -168,8 +169,9 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
 - **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
 - Never commit or push to `main`; changes land through pull requests.
-- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. When a cloud session's system prompt fixes a branch name that doesn't, the session raises it with the owner before its first push.
-- **A PR does one thing, small enough to review in one sitting.** A harness change a feature needs (a new test layer, a check) is its own PR, merged before the feature's; whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
+- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
+- **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
+- **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
   2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.

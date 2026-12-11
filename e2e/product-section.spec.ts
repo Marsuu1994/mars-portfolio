@@ -1,4 +1,5 @@
 // Spec: design/specs/product-section.md
+// Spec: design/specs/common/display-box.md
 //
 // The product section's journeys, on the home page. Everything else is held
 // by the component and unit tests (test/README.md › Which layer).
@@ -6,9 +7,9 @@ import {type Locator, type Page, expect} from '@playwright/test';
 import {
   NEXT_CASE_LABEL,
   PREVIOUS_CASE_LABEL,
-  cardLabel,
+  carouselLabel,
   caseLabel,
-} from '../src/components/site/product-section/constants';
+} from '../src/components/ui/display-box/constants';
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
 import {swipeWithFinger} from '../test/fingerSwipe';
@@ -21,7 +22,7 @@ const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
 const [DESIGN, ENGINEERING] = CARD_NAMES;
 
 const card = (page: Page, name: string) =>
-  page.getByRole('region', {name: cardLabel(name), exact: true});
+  page.getByRole('region', {name: carouselLabel(name), exact: true});
 /** The position on a card's seal strip: `1 / 3` */
 const position = (page: Page, name: string) =>
   card(page, name).getByText(/^\d+ \/ \d+$/);
@@ -90,19 +91,19 @@ const swipeLeft = async (page: Page, target: Locator) => {
   await session.detach();
 };
 
-test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
+test('product-section:J5 product-section:J5-1 product-section:J5-2 product-section:J5-3 product-section:J5-4 product-section:J5-5 product-section:J6 product-section:J6-1 looking through the cases: to the last case and back by the peeks, on to the next by key or swipe, then View more', async ({
   page,
 }) => {
   await openV1Page(page);
 
-  await test.step('ST-1 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
+  await test.step('display-box:BOX-14 scroll to Mars Workbench: every card shows its first case, 1 / 3', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
     for (const name of CARD_NAMES) {
       await expect(position(page, name)).toHaveText('1 / 3');
     }
   });
 
-  await test.step('A1 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
+  await test.step('display-box:A4 click the peek on the Design card twice: it shows 3 / 3, and the second drawing peeks in on the left', async () => {
     await nextArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
     await nextArrow(page, DESIGN).click();
@@ -116,19 +117,19 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last
     expect(right).toBeLessThan(0.5);
   });
 
-  await test.step('A1 click that peek on the left: the Design card shows 2 / 3', async () => {
+  await test.step('display-box:A4 click that peek on the left: the Design card shows 2 / 3', async () => {
     await previousArrow(page, DESIGN).click();
     await expect(position(page, DESIGN)).toHaveText('2 / 3');
   });
 
   if (isPhone(page)) {
-    await test.step('A3 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('display-box:A6 swipe the Engineering card drawing area to the left: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await swipeLeft(page, drawing(page, ENGINEERING, 1));
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
       await expect(position(page, DESIGN)).toHaveText('2 / 3');
     });
   } else {
-    await test.step('A4 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
+    await test.step('display-box:A7 focus the Engineering card drawing area and press the right arrow key: it shows 2 / 3, and the Design card is still at 2 / 3', async () => {
       await drawing(page, ENGINEERING, 1).focus();
       await page.keyboard.press('ArrowRight');
       await expect(position(page, ENGINEERING)).toHaveText('2 / 3');
@@ -136,7 +137,7 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last
     });
   }
 
-  await test.step('A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('product-section:A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
     await card(page, ENGINEERING)
       .getByRole('button', {name: 'View more'})
       .click();
@@ -144,14 +145,14 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J1-5 J2 J2-1 looking through the cases: to the last
   });
 });
 
-test('J3 J3-1 J3-2 J3-3 J3-4 J3-5 J4 J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
+test('product-section:J3 product-section:J3-1 product-section:J3-2 product-section:J3-3 product-section:J3-4 product-section:J3-5 product-section:J4 product-section:J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
   page,
 }) => {
   await openV1Page(page);
   const video = demoVideo(page);
   let pausedAt = 0;
 
-  await test.step('A9 scroll to Mars Workbench until the demo video is in the window: its version plays from the start', async () => {
+  await test.step('product-section:A9 scroll to Mars Workbench until the demo video is in the window: its version plays from the start', async () => {
     await video.scrollIntoViewIfNeeded();
     await expectPlaying(video);
     const {file, stretches} = await playback(video);
@@ -159,13 +160,13 @@ test('J3 J3-1 J3-2 J3-3 J3-4 J3-5 J4 J4-1 watching the demo: it plays once in th
     expect(stretches[0][0]).toBeLessThan(0.05);
   });
 
-  await test.step('A9 scroll on down to the section cards, until less than half of it is in the window: it pauses', async () => {
+  await test.step('product-section:A9 scroll on down to the section cards, until less than half of it is in the window: it pauses', async () => {
     await card(page, ENGINEERING).scrollIntoViewIfNeeded();
     await expect.poll(async () => (await playback(video)).paused).toBe(true);
     ({time: pausedAt} = await playback(video));
   });
 
-  await test.step('A9 scroll back up to it: it goes on from where it paused', async () => {
+  await test.step('product-section:A9 scroll back up to it: it goes on from where it paused', async () => {
     await video.scrollIntoViewIfNeeded();
     await expectPlaying(video);
     const {time, stretches} = await playback(video);
@@ -173,7 +174,7 @@ test('J3 J3-1 J3-2 J3-3 J3-4 J3-5 J4 J4-1 watching the demo: it plays once in th
     expect(stretches).toHaveLength(1);
   });
 
-  await test.step('DEMO-6 let it play to the end: it stays on its last picture, and the Replay button shows', async () => {
+  await test.step('product-section:DEMO-6 let it play to the end: it stays on its last picture, and the Replay button shows', async () => {
     // Skip ahead to its last moment rather than wait out the whole video
     await video.evaluate((element: HTMLVideoElement) => {
       element.currentTime = element.duration - 0.3;
@@ -182,7 +183,7 @@ test('J3 J3-1 J3-2 J3-3 J3-4 J3-5 J4 J4-1 watching the demo: it plays once in th
     await expect(page.getByRole('button', {name: 'Replay'})).toBeVisible();
   });
 
-  await test.step('A10 click Replay: the video plays again from the start', async () => {
+  await test.step('product-section:A10 click Replay: the video plays again from the start', async () => {
     await page.getByRole('button', {name: 'Replay'}).click();
     await expect(page.getByRole('button', {name: 'Replay'})).toHaveCount(0);
     await expectPlaying(video);

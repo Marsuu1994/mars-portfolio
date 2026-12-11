@@ -1,10 +1,12 @@
+import type {DisplayCase} from './displayCase';
+import {Drawing} from './drawings';
+
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
  * video with its caption, and its four section cards, each holding the cases
  * its carousel shows (design/specs/product-section.md).
  *
- * Every case's title, description and drawing is a placeholder: the owner
- * writes each one, and decides what its drawing shows.
+ * A case not written yet shows a placeholder drawing and text.
  */
 
 export enum SectionCardId {
@@ -14,31 +16,12 @@ export enum SectionCardId {
   Future = 'future',
 }
 
-/** The drawings a case can show. All six are placeholder sketches for now. */
-export enum CaseDrawing {
-  BoardSheet = 'board-sheet',
-  McpServer = 'mcp-server',
-  BoardLoop = 'board-loop',
-  OpenPaths = 'open-paths',
-  StackedSheets = 'stacked-sheets',
-  CrossedCircle = 'crossed-circle',
-}
-
-export interface ProductCase {
-  title: string;
-  /** Any length: the card cuts it at two lines */
-  description: string;
-  drawing: CaseDrawing;
-  /** What the drawing shows, for a reader who can't see it */
-  drawingLabel: string;
-}
-
 export interface SectionCard {
   id: SectionCardId;
   /** The card's name on its seal strip */
   name: string;
-  /** In the order the carousel shows them: at most three (spec R5) */
-  cases: readonly ProductCase[];
+  /** In the order the carousel shows them: at most three (spec R6) */
+  cases: readonly DisplayCase[];
 }
 
 export const PRODUCT_TAGLINE =
@@ -96,70 +79,85 @@ const LONG_DESCRIPTION =
 const placeholderCase = (
   number: number,
   description: string,
-  drawing: CaseDrawing,
+  drawing: Drawing,
   drawingLabel: string,
-): ProductCase => ({
+): DisplayCase => ({
   title: `[Mars: case ${number} title]`,
   description,
   drawing,
   drawingLabel: `Placeholder sketch: ${drawingLabel}`,
 });
 
+/** The Design card's first case, as the owner wrote it */
+const AGENTIC_WORKFLOW_CASE: DisplayCase = {
+  title: 'Autobiographical Agentic Workflow',
+  description:
+    'One user, two hats, builder and user, in a loop of iteration and reflection.',
+  drawing: Drawing.AgenticWorkflow,
+  drawingLabel:
+    'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
+};
+
+/** The Engineering card's first case, as the owner decided it */
+const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
+  title: 'Spec-Bound Autonomy',
+  description:
+    'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.',
+  drawing: Drawing.SpecBoundAutonomy,
+  drawingLabel:
+    'I write the spec onto a stone stele, which reads BD-1, tap a card to mark it done, and BD-2, a done card flies into today’s ring. The spec goes into the harness, where Claude works. The harness sends the build to four tests at once, unit, component, integration and end to end, each behind a lock, and only when all four pass does it reach prod, the Mars Workbench app. Here the integration test fails, so the build goes back to the harness to redo.',
+};
+
 /**
- * A placeholder card's cases: a first case with a sketch of its own, then
- * two with neutral shapes, so a change of case shows. The first and the
- * third take the first description, the second the other, so a card shows
- * both a short description and one long enough to be cut.
+ * The four section cards, in the order the section shows them, each with its
+ * cases in the order its carousel shows them. A card's placeholder cases mix
+ * the short description and the long one, so every card shows both.
  */
-const placeholderCases = (
-  firstDrawing: CaseDrawing,
-  firstDrawingLabel: string,
-  [firstDescription, secondDescription]: readonly [string, string],
-): readonly ProductCase[] => [
-  placeholderCase(1, firstDescription, firstDrawing, firstDrawingLabel),
-  placeholderCase(2, secondDescription, CaseDrawing.StackedSheets, 'case 2'),
-  placeholderCase(3, firstDescription, CaseDrawing.CrossedCircle, 'case 3'),
-];
-
-const SHORT_FIRST = [SHORT_DESCRIPTION, LONG_DESCRIPTION] as const;
-const LONG_FIRST = [LONG_DESCRIPTION, SHORT_DESCRIPTION] as const;
-
-/** The four section cards, in the order the section shows them. */
 export const SECTION_CARDS: readonly SectionCard[] = [
   {
     id: SectionCardId.Design,
     name: 'Design',
-    cases: placeholderCases(
-      CaseDrawing.BoardSheet,
-      'a sheet laid over a kanban board',
-      SHORT_FIRST,
-    ),
+    cases: [
+      AGENTIC_WORKFLOW_CASE,
+      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
+    ],
   },
   {
     id: SectionCardId.Engineering,
     name: 'Engineering',
-    cases: placeholderCases(
-      CaseDrawing.McpServer,
-      'Claude and the board both talk to one MCP server',
-      LONG_FIRST,
-    ),
+    cases: [
+      SPEC_BOUND_AUTONOMY_CASE,
+      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
+    ],
   },
   {
     id: SectionCardId.Product,
     name: 'Product',
-    cases: placeholderCases(
-      CaseDrawing.BoardLoop,
-      'a loop drawn around the board',
-      SHORT_FIRST,
-    ),
+    cases: [
+      placeholderCase(
+        1,
+        SHORT_DESCRIPTION,
+        Drawing.BoardLoop,
+        'a loop drawn around the board',
+      ),
+      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
+    ],
   },
   {
     id: SectionCardId.Future,
     name: 'Future',
-    cases: placeholderCases(
-      CaseDrawing.OpenPaths,
-      'one path branching into open options',
-      LONG_FIRST,
-    ),
+    cases: [
+      placeholderCase(
+        1,
+        LONG_DESCRIPTION,
+        Drawing.OpenPaths,
+        'one path branching into open options',
+      ),
+      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
+      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
+    ],
   },
 ];

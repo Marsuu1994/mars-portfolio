@@ -14,7 +14,7 @@ const PAGE = 4000;
 const MAX_SCROLL = maxScrollOf(PAGE, WINDOW);
 
 describe('scrollPosition', () => {
-  it('RL-2 the fill is empty at the top of the page, full at the bottom, and grows in between', () => {
+  it('home:RL-2 the fill is empty at the top of the page, full at the bottom, and grows in between', () => {
     expect(scrollProgress(0, MAX_SCROLL)).toBe(0);
     expect(scrollProgress(MAX_SCROLL, MAX_SCROLL)).toBe(1);
     expect(scrollProgress(MAX_SCROLL / 4, MAX_SCROLL)).toBe(0.25);
@@ -22,7 +22,7 @@ describe('scrollPosition', () => {
     expect(scrollProgress(MAX_SCROLL + 40, MAX_SCROLL)).toBe(1);
   });
 
-  it('RL-3 a dot sits where its section starts, so the fill reaches it when the section starts at the top of the window', () => {
+  it('home:RL-3 a dot sits where its section starts, so the fill reaches it when the section starts at the top of the window', () => {
     const positions = dotPositions(TOPS, MAX_SCROLL);
     expect(positions).toEqual([0, 0.25, 0.5, 0.75, 1]);
     TOPS.forEach((top, index) =>
@@ -30,7 +30,7 @@ describe('scrollPosition', () => {
     );
   });
 
-  it('RL-6 when a section grows, the dots after it move down the rail to match', () => {
+  it('home:RL-6 when a section grows, the dots after it move down the rail to match', () => {
     const grownTops = [0, 800, 2400, 3200, 4000];
     const grownMax = maxScrollOf(4800, WINDOW);
     const positions = dotPositions(grownTops, grownMax);
@@ -40,7 +40,7 @@ describe('scrollPosition', () => {
     );
   });
 
-  it('R1 a section becomes current once it reaches the upper half of the window', () => {
+  it('home:R1 a section becomes current once it reaches the upper half of the window', () => {
     const current = (scrollY: number) =>
       currentSectionIndex({
         sectionTops: TOPS,
@@ -56,7 +56,7 @@ describe('scrollPosition', () => {
     expect(current(2400)).toBe(3);
   });
 
-  it('R1 at the bottom of the page the last section is current, even when it never reaches the upper half', () => {
+  it('home:R1 at the bottom of the page the last section is current, even when it never reaches the upper half', () => {
     const tallFirst = [0, 3000, 3300, 3500, 3700];
     const maxScroll = maxScrollOf(4000, WINDOW);
     const current = (scrollY: number) =>

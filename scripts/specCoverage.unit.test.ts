@@ -14,6 +14,8 @@ import {
 } from './specCoverage.mts';
 
 const SPEC_PATH = 'design/specs/board.md';
+/** A common spec that also has an A1 */
+const BOX_PATH = 'design/specs/common/display-box.md';
 
 const SPEC = `# Board
 
@@ -42,19 +44,23 @@ const spec = {path: SPEC_PATH, markdown: SPEC};
 const call = (method: string, title: string, quote = "'") =>
   `${method}(${quote}${title}${quote}, () => {});`;
 
-/** A test file holding the spec, with these test calls. */
-const testFile = (calls: string, path = 'src/board.test.tsx') => ({
+/** A test file holding the spec, or these specs, with these test calls. */
+const testFile = (
+  calls: string,
+  path = 'src/board.test.tsx',
+  specPaths = [SPEC_PATH],
+) => ({
   path,
-  source: `// Spec: ${SPEC_PATH}\nimport {it} from 'vitest';\n${calls}`,
+  source: `${specPaths.map(specPath => `// Spec: ${specPath}`).join('\n')}\nimport {it} from 'vitest';\n${calls}`,
 });
 
 /** Calls that hold every non-pending item above. */
 const HOLDING_EVERY_ITEM = [
-  call('it', 'COL-1 COL-2 shows two sorted columns'),
-  call('it', 'COL-3 runs Done latest first'),
-  call('it.fails', 'ST-2 recaps every kind'),
-  call('test', 'J1 a new user starts a plan'),
-  call('test.step', 'A1 start a plan'),
+  call('it', 'board:COL-1 board:COL-2 shows two sorted columns'),
+  call('it', 'board:COL-3 runs Done latest first'),
+  call('it.fails', 'board:ST-2 recaps every kind'),
+  call('test', 'board:J1 a new user starts a plan'),
+  call('test.step', 'board:A1 start a plan'),
 ].join('\n');
 
 describe('parseSpecItems', () => {
@@ -190,35 +196,69 @@ describe('parseSpecItems', () => {
 });
 
 describe('parseTestTitles', () => {
-  it('reads the IDs at the start of each title, in any quotes and across lines', () => {
+  it('reads the full IDs at the start of each title, in any quotes and across lines', () => {
     const source = [
-      call('it', 'CARD-2 R4 a Done card is dimmed', '"'),
+      call('it', 'board:CARD-2 board:R4 a Done card is dimmed', '"'),
       // A title on its own line, in backticks
-      call('it', 'MV-4 a refused move goes back', '`').replace('(', '(\n  '),
-      call('it.fails', 'ST-2 recaps every kind'),
+      call('it', 'board:MV-4 a refused move goes back', '`').replace(
+        '(',
+        '(\n  ',
+      ),
+      call('it.fails', 'board:ST-2 recaps every kind'),
       call('it', 'sorts without an ID'),
-      call('it.skip', 'COL-3 skipped, so it holds nothing'),
-      `// ${call('it', 'COL-4 commented out, so it holds nothing')}`,
-      `/* ${call('it', 'BL-8 in a block comment, so it holds nothing')} */`,
+      call('it.skip', 'board:COL-3 skipped, so it holds nothing'),
+      `// ${call('it', 'board:COL-4 commented out, so it holds nothing')}`,
+      `/* ${call('it', 'board:BL-8 in a block comment, so it holds nothing')} */`,
     ].join('\n');
     expect(parseTestTitles(source)).toEqual([
       {
-        title: 'CARD-2 R4 a Done card is dimmed',
-        ids: ['CARD-2', 'R4'],
+        title: 'board:CARD-2 board:R4 a Done card is dimmed',
+        ids: ['board:CARD-2', 'board:R4'],
+        shortIds: [],
         fails: false,
       },
-      {title: 'MV-4 a refused move goes back', ids: ['MV-4'], fails: false},
-      {title: 'ST-2 recaps every kind', ids: ['ST-2'], fails: true},
+      {
+        title: 'board:MV-4 a refused move goes back',
+        ids: ['board:MV-4'],
+        shortIds: [],
+        fails: false,
+      },
+      {
+        title: 'board:ST-2 recaps every kind',
+        ids: ['board:ST-2'],
+        shortIds: [],
+        fails: true,
+      },
     ]);
   });
 
-  it('reads sub-IDs in a title', () => {
+  it('reads sub-IDs, and a spec name with dashes', () => {
     expect(
-      parseTestTitles(call('it', 'ROLE-1 ROLE-1-1 J1-2 the role words')),
+      parseTestTitles(
+        call(
+          'it',
+          'about-section:ROLE-1 about-section:ROLE-1-1 home:J1-2 the role words',
+        ),
+      ),
     ).toEqual([
       {
-        title: 'ROLE-1 ROLE-1-1 J1-2 the role words',
-        ids: ['ROLE-1', 'ROLE-1-1', 'J1-2'],
+        title:
+          'about-section:ROLE-1 about-section:ROLE-1-1 home:J1-2 the role words',
+        ids: ['about-section:ROLE-1', 'about-section:ROLE-1-1', 'home:J1-2'],
+        shortIds: [],
+        fails: false,
+      },
+    ]);
+  });
+
+  it('reads an ID written without its spec apart, wherever it sits among the full ones', () => {
+    expect(
+      parseTestTitles(call('it', 'board:COL-1 COL-2 board:A1 mixed')),
+    ).toEqual([
+      {
+        title: 'board:COL-1 COL-2 board:A1 mixed',
+        ids: ['board:COL-1', 'board:A1'],
+        shortIds: ['COL-2'],
         fails: false,
       },
     ]);
@@ -233,19 +273,22 @@ describe('findSpecProblems', () => {
   });
 
   it('reports an item no test holds', () => {
-    const calls = HOLDING_EVERY_ITEM.replace('COL-1 COL-2', 'COL-2');
+    const calls = HOLDING_EVERY_ITEM.replace(
+      'board:COL-1 board:COL-2',
+      'board:COL-2',
+    );
     expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
-      `${SPEC_PATH}: no test holds COL-1 — name it at the start of the title of the test that checks it.`,
+      `${SPEC_PATH}: no test holds COL-1 — name its full ID, \`board:COL-1\`, at the start of the title of the test that checks it.`,
     ]);
   });
 
   it('reports an item being removed that no test holds: its test goes only with the item', () => {
     const calls = HOLDING_EVERY_ITEM.replace(
-      call('it', 'COL-3 runs Done latest first'),
+      call('it', 'board:COL-3 runs Done latest first'),
       '',
     );
     expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
-      `${SPEC_PATH}: no test holds COL-3 — name it at the start of the title of the test that checks it.`,
+      `${SPEC_PATH}: no test holds COL-3 — name its full ID, \`board:COL-3\`, at the start of the title of the test that checks it.`,
     ]);
   });
 
@@ -272,11 +315,55 @@ describe('findSpecProblems', () => {
   });
 
   it("reports a title naming an ID the spec doesn't have, or one still pending", () => {
-    const calls = `${HOLDING_EVERY_ITEM}\n${call('it', 'COL-9 BL-8 not there yet')}`;
+    const calls = `${HOLDING_EVERY_ITEM}\n${call('it', 'board:COL-9 board:BL-8 not there yet')}`;
     expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
-      `src/board.test.tsx: a title names COL-9, which ${SPEC_PATH} doesn't have.`,
-      `src/board.test.tsx: a title names BL-8, which is still pending in ${SPEC_PATH} — drop "(pending)" in the same change.`,
+      `src/board.test.tsx: a title names board:COL-9, which ${SPEC_PATH} doesn't have.`,
+      `src/board.test.tsx: a title names board:BL-8, which is still pending in ${SPEC_PATH} — drop "(pending)" in the same change.`,
     ]);
+  });
+
+  it('reports an ID a title writes without its spec, and holds nothing by it', () => {
+    const calls = HOLDING_EVERY_ITEM.replace(
+      'board:COL-1 board:COL-2',
+      'COL-1 board:COL-2',
+    );
+    expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
+      'src/board.test.tsx: a title names COL-1 without its spec — write its full ID: `board:COL-1`.',
+      `${SPEC_PATH}: no test holds COL-1 — name its full ID, \`board:COL-1\`, at the start of the title of the test that checks it.`,
+    ]);
+  });
+
+  it('reports a full ID whose spec the file does not name', () => {
+    const calls = `${HOLDING_EVERY_ITEM}\n${call('it', 'home:COL-1 elsewhere')}`;
+    expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
+      'src/board.test.tsx: a title names home:COL-1, but the file names no spec called home on a `// Spec:` line.',
+    ]);
+  });
+
+  it('holds an ID that two specs both have by its full ID, in a file that names both', () => {
+    const box = {
+      path: BOX_PATH,
+      markdown: '| ID | Action |\n| --- | --- |\n| A1 | Press the box |\n',
+    };
+    const calls = `${HOLDING_EVERY_ITEM}\n${call('test.step', 'display-box:A1 press the box')}`;
+    const file = testFile(calls, 'e2e/board.spec.ts', [SPEC_PATH, BOX_PATH]);
+    expect(findSpecProblems([spec, box], [file])).toEqual([]);
+    expect(listSpecItems(box, [spec, box], [file])).toEqual([
+      {
+        id: 'A1',
+        state: 'held',
+        heldBy: ['e2e/board.spec.ts › display-box:A1 press the box'],
+      },
+    ]);
+  });
+
+  it('reports two specs that share a name, which a full ID cannot tell apart', () => {
+    const twin = {path: 'design/specs/common/board.md', markdown: SPEC};
+    expect(
+      findSpecProblems([spec, twin], [testFile(HOLDING_EVERY_ITEM)]),
+    ).toContain(
+      `${SPEC_PATH} and design/specs/common/board.md share the name board, so a full ID (\`board:…\`) can't tell them apart — rename one.`,
+    );
   });
 
   it('reports a sub-ID more than one level down, counting from the item ID of either shape', () => {
@@ -318,24 +405,27 @@ describe('findSpecProblems', () => {
     };
     const unmarkedHolder = {
       path: 'src/other.test.ts',
-      source: call('it', 'COL-1 shows two columns'),
+      source: call('it', 'board:COL-1 shows two columns'),
     };
     expect(
       findSpecProblems([spec], [testFile(HOLDING_EVERY_ITEM), unrelated]),
     ).toEqual([]);
     // Without its Spec comment, a test holds nothing
-    const calls = HOLDING_EVERY_ITEM.replace('COL-1 COL-2', 'COL-2');
+    const calls = HOLDING_EVERY_ITEM.replace(
+      'board:COL-1 board:COL-2',
+      'board:COL-2',
+    );
     expect(findSpecProblems([spec], [testFile(calls), unmarkedHolder])).toEqual(
       [
-        `${SPEC_PATH}: no test holds COL-1 — name it at the start of the title of the test that checks it.`,
+        `${SPEC_PATH}: no test holds COL-1 — name its full ID, \`board:COL-1\`, at the start of the title of the test that checks it.`,
       ],
     );
   });
 
   it('reports an item that is no bug, held only by an it.fails', () => {
     const calls = HOLDING_EVERY_ITEM.replace(
-      "it('COL-1 COL-2",
-      "it.fails('COL-1 COL-2",
+      "it('board:COL-1 board:COL-2",
+      "it.fails('board:COL-1 board:COL-2",
     );
     expect(findSpecProblems([spec], [testFile(calls)])).toEqual([
       `${SPEC_PATH}: only an \`it.fails\` holds COL-1, which checks that it doesn't work — mark it *(bug)*, or hold it with a test that passes.`,
@@ -353,49 +443,54 @@ describe('findSpecProblems', () => {
 
 describe('listSpecItems', () => {
   it('lists every item in order, with where it stands and the tests holding it', () => {
-    const calls = `${HOLDING_EVERY_ITEM}\n${call('it', 'COL-2 keeps its order')}`;
-    expect(listSpecItems(spec, [testFile(calls)])).toEqual([
+    const calls = `${HOLDING_EVERY_ITEM}\n${call('it', 'board:COL-2 keeps its order')}`;
+    expect(listSpecItems(spec, [spec], [testFile(calls)])).toEqual([
       {
         id: 'COL-1',
         state: 'held',
-        heldBy: ['src/board.test.tsx › COL-1 COL-2 shows two sorted columns'],
+        heldBy: [
+          'src/board.test.tsx › board:COL-1 board:COL-2 shows two sorted columns',
+        ],
       },
       {
         id: 'COL-2',
         state: 'held',
         heldBy: [
-          'src/board.test.tsx › COL-1 COL-2 shows two sorted columns',
-          'src/board.test.tsx › COL-2 keeps its order',
+          'src/board.test.tsx › board:COL-1 board:COL-2 shows two sorted columns',
+          'src/board.test.tsx › board:COL-2 keeps its order',
         ],
       },
       {
         id: 'COL-3',
         state: 'removing',
-        heldBy: ['src/board.test.tsx › COL-3 runs Done latest first'],
+        heldBy: ['src/board.test.tsx › board:COL-3 runs Done latest first'],
       },
       {id: 'COL-4', state: 'pending', heldBy: []},
       {id: 'BL-8', state: 'pending', heldBy: []},
       {
         id: 'ST-2',
         state: 'bug',
-        heldBy: ['src/board.test.tsx › ST-2 recaps every kind'],
+        heldBy: ['src/board.test.tsx › board:ST-2 recaps every kind'],
       },
       {
         id: 'A1',
         state: 'held',
-        heldBy: ['src/board.test.tsx › A1 start a plan'],
+        heldBy: ['src/board.test.tsx › board:A1 start a plan'],
       },
       {
         id: 'J1',
         state: 'held',
-        heldBy: ['src/board.test.tsx › J1 a new user starts a plan'],
+        heldBy: ['src/board.test.tsx › board:J1 a new user starts a plan'],
       },
     ]);
   });
 
   it('marks an item without a marker or a test as not held', () => {
-    const calls = HOLDING_EVERY_ITEM.replace('COL-1 COL-2', 'COL-2');
-    expect(listSpecItems(spec, [testFile(calls)])[0]).toEqual({
+    const calls = HOLDING_EVERY_ITEM.replace(
+      'board:COL-1 board:COL-2',
+      'board:COL-2',
+    );
+    expect(listSpecItems(spec, [spec], [testFile(calls)])[0]).toEqual({
       id: 'COL-1',
       state: 'not held',
       heldBy: [],

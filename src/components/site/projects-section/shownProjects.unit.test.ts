@@ -11,7 +11,7 @@ const projectsOf = (count: number) =>
   }));
 
 describe('shownProjects', () => {
-  it('ALL-3 ALL-3-1 ALL-3-2 R2 shows every project and no View all up to four, and past four the first four with View all', () => {
+  it('projects-section:ALL-3 projects-section:ALL-3-1 projects-section:ALL-3-2 projects-section:R2 shows every project and no View all up to four, and past four the first four with View all', () => {
     for (const count of [0, 1, 3, 4]) {
       const projects = projectsOf(count);
       expect(shownProjects(projects)).toEqual({
