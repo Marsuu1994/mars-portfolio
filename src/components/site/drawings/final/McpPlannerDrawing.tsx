@@ -25,19 +25,21 @@ const PEN = {
   aiBubble: 'fill-card stroke-ink-soft stroke-[0.8] [stroke-linejoin:round]',
   /** A line of quiet text: the AI's answer, a one-off's note on the board */
   quietText: 'fill-none stroke-ink-faint stroke-[1.6] [stroke-linecap:round]',
-  /** The words beside a line */
-  lineWords: 'fill-ink-soft font-sans text-[8px]',
+  /** The words beside a line, in capitals */
+  lineWords:
+    'fill-ink-soft font-mono text-[7.5px] font-medium tracking-[0.06em]',
   /** The way the plan settles onto the app over MCP, in red, and its words */
   settle:
     'fill-none stroke-accent stroke-[1.2] [stroke-linecap:round] [stroke-linejoin:round]',
-  mcp: 'fill-accent-text font-mono text-[7.5px] font-medium tracking-[0.06em]',
-  settleWords: 'fill-accent-text font-sans text-[8px]',
+  settleWords:
+    'fill-accent-text font-mono text-[7.5px] font-medium tracking-[0.06em]',
   /** Planning by hand, dashed, and its words */
   manual:
     'fill-none stroke-ink-muted stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_3]',
   manualHead:
     'fill-none stroke-ink-muted stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
-  manualWords: 'fill-ink-muted font-sans text-[8px]',
+  manualWords:
+    'fill-ink-muted font-mono text-[7.5px] font-medium tracking-[0.06em]',
   /** The board's title */
   boardTitle: 'fill-ink font-sans text-[8.5px] font-medium',
   /** A day's ring: its track, and how much of the day is done */
@@ -386,7 +388,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         d="M44.1 245.1L89 172.6M89.2 179.1L89 172.6L83 175.3M43.9 238.6L44.1 245.1L50 242.4"
       />
       <text className={PEN.lineWords} x={59.5} y={211.8} textAnchor="end">
-        discuss
+        DISCUSS
       </text>
 
       {/* Settle plan: the AI client onto the app, over MCP */}
@@ -394,11 +396,11 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         className={PEN.settle}
         d="M133 172.6L176.9 243.4M170.9 240.7L176.9 243.4L177.1 236.9"
       />
-      <text className={PEN.mcp} x={162} y={206}>
+      <text className={PEN.settleWords} x={162} y={206}>
         MCP
       </text>
       <text className={PEN.settleWords} x={162} y={216}>
-        settle plan
+        SETTLE PLAN
       </text>
 
       {/* Manual: me onto the app, by hand */}
@@ -413,7 +415,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         y={BASE_Y - 5}
         textAnchor="middle"
       >
-        manual
+        MANUAL
       </text>
 
       {/* Me, and the app */}
