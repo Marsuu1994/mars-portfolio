@@ -2,7 +2,8 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {AFTER_LABEL, BEFORE_LABEL, WORK_TAGLINE} from '@/content/workSection';
+import {AFTER_LABEL, BEFORE_LABEL} from '@/components/site/drawings/constants';
+import {WORK_TAGLINE} from '@/content/workSection';
 import {
   isPhone,
   nextFrames,
@@ -131,7 +132,7 @@ describe('work section', () => {
     await renderHomePage();
   });
 
-  it('SEC-1 the section shows its title, the tagline and the three boxes, from top to bottom', () => {
+  it('work-section:SEC-1 the section shows its title, the tagline and the three boxes, from top to bottom', () => {
     const parts = [
       sectionTitle(WORK).element(),
       // Found in the section: the Projects section's placeholder reads the same
@@ -148,7 +149,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-2 SEC-2-1 SEC-2-2 SEC-2-3 the three boxes are App - Jarvis, Systems - Email V2 Migration and Platform - Chase Commerce Center, each name on its seal strip, with nothing at the strip right end', () => {
+  it('work-section:SEC-2 work-section:SEC-2-1 work-section:SEC-2-2 work-section:SEC-2-3 the three boxes are App - Jarvis, Systems - Email V2 Migration and Platform - Chase Commerce Center, each name on its seal strip, with nothing at the strip right end', () => {
     const regions = Array.from(
       sectionOf(WORK).querySelectorAll('[role="region"]'),
     );
@@ -162,7 +163,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-6 SEC-6-1 SEC-6-2 each box is wider than the one above and the last is as wide as the content: on desktop all on the left, about two thirds and four fifths above it; on a phone all centred, about seven tenths and a little under nine tenths', () => {
+  it('work-section:SEC-6 work-section:SEC-6-1 work-section:SEC-6-2 each box is wider than the one above and the last is as wide as the content: on desktop all on the left, about two thirds and four fifths above it; on a phone all centred, about seven tenths and a little under nine tenths', () => {
     const content = boxOf(contentOf());
     const [first, second, last] = BOX_NAMES.map(name =>
       boxOf(boxElement(name)),
@@ -195,7 +196,7 @@ describe('work section', () => {
     }
   });
 
-  it('SEC-7 SEC-7-1 SEC-7-2 between each two boxes, nothing but a level arrow down from the middle of the upper box on desktop, or on a phone the zoom lines from the upper box bottom corners to the lower box top corners', () => {
+  it('work-section:SEC-7 work-section:SEC-7-1 work-section:SEC-7-2 between each two boxes, nothing but a level arrow down from the middle of the upper box on desktop, or on a phone the zoom lines from the upper box bottom corners to the lower box top corners', () => {
     const between = shownBetweenBoxes();
     expect(between).toHaveLength(2);
     const red = resolveColour('var(--accent)');
@@ -260,7 +261,7 @@ describe('work section', () => {
     });
   });
 
-  it('FIG-1 each box picture is its complexity figure, as wide as the box, with no peek of another drawing', () => {
+  it('work-section:FIG-1 each box picture is its complexity figure, as wide as the box, with no peek of another drawing', () => {
     for (const name of BOX_NAMES) {
       const [, picture] = boxParts(name);
       const figure = shownFigure(name);
@@ -274,7 +275,7 @@ describe('work section', () => {
     }
   });
 
-  it('FIG-2 FIG-2-1 FIG-2-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
+  it('work-section:FIG-2 work-section:FIG-2-1 work-section:FIG-2-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
     for (const name of [APP, SYSTEMS]) {
       const figure = shownFigure(name);
       const before = boxOf(wordIn(figure, BEFORE_LABEL)!);
@@ -298,7 +299,7 @@ describe('work section', () => {
     }
   });
 
-  it('FIG-3 the Platform figure is one drawing, with no Before or After; on a phone it is narrower and taller, showing the same things', () => {
+  it('work-section:FIG-3 the Platform figure is one drawing, with no Before or After; on a phone it is narrower and taller, showing the same things', () => {
     const figure = shownFigure(PLATFORM);
     expect(wordIn(figure, BEFORE_LABEL)).toBeUndefined();
     expect(wordIn(figure, AFTER_LABEL)).toBeUndefined();
@@ -316,7 +317,7 @@ describe('work section', () => {
     expect(wordsOf(narrow)).toEqual(wordsOf(wide));
   });
 
-  it('SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {
+  it('work-section:SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {
     for (const name of BOX_NAMES) {
       pressViewMore(name);
       await expect.poll(() => banners().length).toBe(1);
@@ -324,7 +325,7 @@ describe('work section', () => {
     }
   });
 
-  it('MO-2 nothing in Work moves on its own: the level arrows, the zoom lines and the figures are already there as the section scrolls into view', async () => {
+  it('work-section:MO-2 nothing in Work moves on its own: the level arrows, the zoom lines and the figures are already there as the section scrolls into view', async () => {
     const section = sectionOf(WORK);
     const motions = mostMotionsDuring(section, 1000);
     section.scrollIntoView({behavior: 'instant'});
@@ -340,7 +341,7 @@ describe('work section', () => {
     expect(await motions).toBe(0);
   });
 
-  it('R2 clicking the level arrows, the zoom lines or the figures does nothing', async () => {
+  it('work-section:R2 clicking the level arrows, the zoom lines or the figures does nothing', async () => {
     const addressAtRest = window.location.href;
     for (const target of [...levelMarks(), ...BOX_NAMES.map(shownFigure)]) {
       target.scrollIntoView({block: 'center', behavior: 'instant'});

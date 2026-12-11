@@ -1,13 +1,12 @@
 import {BoxGrid} from '@/components/ui/display-box/BoxGrid';
-import {BoxText} from '@/components/ui/display-box/BoxText';
 import {DisplayBox} from '@/components/ui/display-box/DisplayBox';
 import {ViewMore} from '@/components/ui/display-box/ViewMore';
 import type {Project} from '@/content/projectsSection';
 import type {Section} from '@/content/sections';
+import {boxCasesOf} from '../sections/boxCases';
 import {SectionHeading} from '../sections/SectionHeading';
 import {SectionShell} from '../sections/SectionShell';
 import {VIEW_ALL_LABEL} from './constants';
-import {ProjectPicture} from './ProjectPicture';
 import {shownProjects} from './shownProjects';
 
 interface ProjectsSectionProps {
@@ -31,21 +30,8 @@ export const ProjectsSection = ({
 }: ProjectsSectionProps) => {
   const {shown, hasMore} = shownProjects(projects);
 
-  const renderProject = ({
-    id,
-    name,
-    title,
-    description,
-    pictureLabel,
-  }: Project) => (
-    <DisplayBox
-      key={name}
-      name={name}
-      label={name}
-      picture={<ProjectPicture projectId={id} label={pictureLabel} />}
-    >
-      <BoxText title={title} description={description} />
-    </DisplayBox>
+  const renderProject = ({name, cases}: Project) => (
+    <DisplayBox key={name} name={name} cases={boxCasesOf(cases)} />
   );
 
   return (

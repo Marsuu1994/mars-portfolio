@@ -176,6 +176,19 @@
   --color-video-veil-strong: rgba(20, 18, 16, 0.8);
   --color-on-video: #fff;
 
+  /*
+   * The app icons the drawings show, in their own brand colours, the same in
+   * both themes, as on a phone's home screen
+   */
+  --color-workbench-tile: #11111f;
+  --color-workbench-mark: #9483ee;
+  --color-claude-tile: #d97757;
+  --color-on-claude: #fff;
+  --color-chatgpt-tile: #000;
+  --color-on-chatgpt: #fff;
+  --color-gemini-tile: #fff;
+  --color-gemini-mark: #8e75b2;
+
   /* The seal's stamp when it is pressed */
   --animate-stamp: stamp 0.42s ease;
   /* A tooltip fades in and out, sliding 4px from the side it opens on */

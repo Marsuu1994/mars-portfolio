@@ -22,36 +22,26 @@ ProductSection                     the section: title, tagline, demo, cards
 │   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window
 │   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
 │   └── SectionCards               the four cards, in a BoxGrid (../../ui/display-box): one to a row, two on a wide desktop
-│       └── SectionCard × 4        client: one card, a carousel of its cases
-│           └── DisplayBox         ../../ui/display-box: the seal strip with the card's name, the picture, the text
-│               ├── the position   at the seal strip's right end
-│               ├── drawing area   a render function, the box's picture: the strip of drawings that scrolls sideways
-│               │   ├── CaseDrawingFigure × 3    sketches/: a case's drawing, in a SketchFrame (../../ui/sketch)
-│               │   │   └── one sketch           sketches/: the one the case's `drawing` names
-│               │   └── CarouselArrow × 2        previous and next: a strip at each edge, with a chevron
-│               └── CaseText × 3   a case's text, a BoxText (../../ui/display-box); only the current case's shows
+│       └── DisplayBox × 4         ../../ui/display-box: one card; with more than one case, a BoxCarousel
+│           └── DrawingFigure × 3  ../drawings: each case's drawing, the one its `drawing` names (../sections/boxCases.tsx)
 ```
 
-`SectionCard` and `DemoVideo` are the client components; `SectionCard` renders `CarouselArrow` and `CaseText`, and `DemoVideo` renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/v1/page.tsx` puts around the sections. Everything above `SectionCard` and `DemoVideo` is rendered on the server.
+A card's carousel, its position, peek, arrows and the fading texts, is the display box's own (`BoxCarousel`, `../../ui/display-box`), a client component. `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/v1/page.tsx` puts around the sections. Everything else is rendered on the server, the drawings included.
 
 ## State
 
-- Which case a card shows: `SectionCard` holds it, one number per card. An arrow or an arrow key scrolls the strip and sets it; after a swipe it is read back from where the strip stopped.
+- Which case a card shows: the display box's `BoxCarousel` holds it, one number per card.
 - The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window, and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
 - Whether the Coming soon banner shows: `ComingSoonBanner` (`../../ui/display-box`) holds it for the whole page, through `useTimedToast` (`../../ui/toast`).
 
 ## The other files
 
-- `carouselPosition.ts`: the carousel's arithmetic, as pure functions: which case the strip has scrolled to, which case a step leads to, and the position's text.
-- `constants.ts`: the peek's width and the labels.
 - `demo/constants.ts`: how much of the demo video has to be in the window for it to play.
-- `../../ui/sketch/sketchStyles.ts`: the pencil strokes and fills the sketches share, with the Projects section's.
-- `sketches/*Sketch.tsx`: six placeholder sketches. `CaseDrawingFigure` picks one by the case's `drawing`, so a new drawing is a new sketch, a new value of `CaseDrawing` in the content file, and a line in its map.
+- `../drawings/`: where the section's drawings are, with every other section's (its README).
 
 ## Tests
 
-- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`.
+- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there, on the four cards.
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
-- `carouselPosition.unit.test.ts`: the carousel's arithmetic.
-- `e2e/product-section.spec.ts`: the four journeys.
-- `test/component/productSection.ts`: the helpers that find and measure a card's parts; `test/component/demoVideo.ts`, the demo video's.
+- `e2e/product-section.spec.ts`: the journeys.
+- `test/component/productSection.ts`: the helpers that find and measure a card's parts, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's.

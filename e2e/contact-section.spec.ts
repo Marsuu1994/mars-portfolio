@@ -17,7 +17,7 @@ const EMAIL_ADDRESS = 'cljmars@gmail.com';
 const GITHUB_ADDRESS = 'github.com/marsuu1994';
 const GITHUB_URL = 'https://github.com/marsuu1994';
 
-test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
+test('contact-section:J1 contact-section:J1-1 contact-section:J1-2 contact-section:J1-3 contact-section:J1-4 contact-section:J2 contact-section:J2-1 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
   page,
 }) => {
   await openV1Page(page);
@@ -28,7 +28,7 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub,
   });
 
   const github = page.getByRole('link', {name: GITHUB_ADDRESS, exact: true});
-  await test.step('A3 point at the GitHub address: it is underlined on desktop, and nothing changes on a phone', async () => {
+  await test.step('contact-section:A3 point at the GitHub address: it is underlined on desktop, and nothing changes on a phone', async () => {
     await github.hover();
     await expect(github).toHaveCSS(
       'text-decoration-line',
@@ -36,7 +36,7 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub,
     );
   });
 
-  await test.step('A2 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
+  await test.step('contact-section:A2 click the GitHub address: GitHub opens in a new tab, and the page stays where it was', async () => {
     // GitHub itself is stood in for, so the journey never leaves the test
     await page.context().route(GITHUB_URL, route =>
       route.fulfill({
@@ -56,7 +56,7 @@ test('J1 J1-1 J1-2 J1-3 J1-4 J2 J2-1 reaching Mars: to Contact, point at GitHub,
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
   });
 
-  await test.step('A1 click the Email address: the browser hands a new email to Mars to the mail app', async () => {
+  await test.step('contact-section:A1 click the Email address: the browser hands a new email to Mars to the mail app', async () => {
     // The mail app is outside the browser: what reaches it is the mailto: navigation
     const handedOff = page.evaluate(
       () =>

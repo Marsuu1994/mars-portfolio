@@ -4,7 +4,7 @@
  * share.
  */
 import {page} from 'vitest/browser';
-import {cardLabel} from '@/components/site/product-section/constants';
+import {carouselLabel} from '@/components/ui/display-box/constants';
 import {SECTION_CARDS} from '@/content/productSection';
 import {PROJECTS} from '@/content/projectsSection';
 import {WORK_CASES} from '@/content/workSection';
@@ -15,7 +15,7 @@ export const displayBox = (label: string) =>
 
 /** The product section's cards, by accessible name and by the name on their seal strip */
 export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
-  label: cardLabel(name),
+  label: carouselLabel(name),
   name,
 }));
 /** The Work section's boxes: each named by its case's name */

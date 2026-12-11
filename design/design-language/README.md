@@ -1,6 +1,6 @@
 # Design Language
 
-The site's visual language: two themes over one variable contract, its type and its few motifs, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's. The skeleton is set in Geist and Geist Mono throughout, section titles included, and so is the product section's text; each later section's fonts are decided when it is designed.
+The site's visual language: two themes over one variable contract, its type, its few motifs and the shape of its drawings, and the owner's Principles that every design is judged by. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's. The skeleton is set in Geist and Geist Mono throughout, section titles included, and so is the product section's text; each later section's fonts are decided when it is designed.
 
 ## Colour
 
@@ -41,6 +41,13 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 
 - **The seal**: the page's signature, in the accent red.
 - **Complexity figures**: one per case, Before → After, drawn in the same ink as the page (React SVG components, not images, so they follow the theme and the fonts).
+
+## Drawings
+
+Every drawing and picture on the site is 4 wide to 3 tall: a section card's case drawing in the product section, a project's picture, and any new one. A drawing takes another shape only when the owner asks for it, and its spec then says which. Two have their own shape already:
+
+- Work's complexity figures: a wide drawing on desktop, and a narrower, taller one on a phone, each laid out for its width.
+- The product section's demo video: a recording, not a drawing, 16 wide to 10 tall, and 4 wide to 5 tall on a phone.
 
 ## Principles
 
