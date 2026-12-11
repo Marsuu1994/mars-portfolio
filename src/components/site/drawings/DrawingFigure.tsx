@@ -1,6 +1,5 @@
 import type {ComponentType} from 'react';
 import {Drawing} from '@/content/drawings';
-import {BoardLoopSketch} from './BoardLoopSketch';
 import {CrossedCircleSketch} from './CrossedCircleSketch';
 import {DiarySketch} from './DiarySketch';
 import type {DrawingProps} from './drawingProps';
@@ -8,6 +7,7 @@ import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
 import {CommerceCenterFigure} from './final/CommerceCenterFigure';
 import {EmailFigure} from './final/EmailFigure';
 import {JarvisFigure} from './final/JarvisFigure';
+import {McpPlannerDrawing} from './final/McpPlannerDrawing';
 import {SpecBoundAutonomyDrawing} from './final/SpecBoundAutonomyDrawing';
 import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
@@ -19,10 +19,10 @@ import {StackedSheetsSketch} from './StackedSheetsSketch';
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.AgenticWorkflow]: AgenticWorkflowDrawing,
   [Drawing.SpecBoundAutonomy]: SpecBoundAutonomyDrawing,
+  [Drawing.McpPlanner]: McpPlannerDrawing,
   [Drawing.Jarvis]: JarvisFigure,
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
-  [Drawing.BoardLoop]: BoardLoopSketch,
   [Drawing.OpenPaths]: OpenPathsSketch,
   [Drawing.StackedSheets]: StackedSheetsSketch,
   [Drawing.CrossedCircle]: CrossedCircleSketch,

@@ -108,6 +108,16 @@ const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
     'I write the spec onto a stone stele, which reads BD-1, tap a card to mark it done, and BD-2, a done card flies into today’s ring. The spec goes into the harness, where Claude works. The harness sends the build to four tests at once, unit, component, integration and end to end, each behind a lock, and only when all four pass does it reach prod, the Mars Workbench app. Here the integration test fails, so the build goes back to the harness to redo.',
 };
 
+/** The Product card's first case, as the owner decided it */
+const MCP_PLANNER_CASE: DisplayCase = {
+  title: 'MCP-Assisted Weekly Planner and Tracker',
+  description:
+    'Bring your own AI, discuss the weekly plan, and track it on the app.',
+  drawing: Drawing.McpPlanner,
+  drawingLabel:
+    'Two halves, Planning and Tracking. On the left, an even triangle: I discuss my week with my AI client, a chat window that could be Claude, ChatGPT or Gemini, and it settles the plan onto the Mars Workbench app over MCP; a dashed line from me to the app says I can still plan by hand. On the right, the app’s board with the week on it.',
+};
+
 /**
  * The four section cards, in the order the section shows them, each with its
  * cases in the order its carousel shows them. A card's placeholder cases mix
@@ -136,12 +146,7 @@ export const SECTION_CARDS: readonly SectionCard[] = [
     id: SectionCardId.Product,
     name: 'Product',
     cases: [
-      placeholderCase(
-        1,
-        SHORT_DESCRIPTION,
-        Drawing.BoardLoop,
-        'a loop drawn around the board',
-      ),
+      MCP_PLANNER_CASE,
       placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
       placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
