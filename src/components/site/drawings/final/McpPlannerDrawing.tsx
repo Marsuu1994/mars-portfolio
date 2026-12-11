@@ -13,8 +13,6 @@ const PEN = {
   /** The line down the middle that splits Planning from Tracking */
   divider:
     'fill-none stroke-ink-faint stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_4]',
-  /** The chat window and the board: the card's paper with a fine outline */
-  box: 'fill-card stroke-ink-soft stroke-[0.9]',
   /** A node's name under it: AI CLIENT, USER, APP */
   nodeName: 'fill-ink-muted font-mono text-[7px] font-medium tracking-[0.07em]',
   /** My message in the chat: a wash bubble, and its line of text */
@@ -343,7 +341,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         AI CLIENT
       </text>
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={WINDOW.left}
         y={WINDOW.top}
         width={WINDOW.width}
@@ -435,7 +433,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
 
       {/* The app's board, with the week on it */}
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={BOARD.left}
         y={BOARD.top}
         width={BOARD.width}

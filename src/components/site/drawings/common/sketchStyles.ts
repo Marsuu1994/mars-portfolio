@@ -9,6 +9,11 @@ export const SKETCH = {
   /** The finished drawings' line: thinner than the sketches', so a diagram reads light */
   fineLine:
     'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
+  /** The finished drawings' box or node: the card's paper in the fine line */
+  fineBox: 'fill-card stroke-ink-soft stroke-[0.9]',
+  /** The finished drawings' faint dotted thread, quieter than a dashed line */
+  thread:
+    'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
   /** The card's paper, laid under a label or a node so the lines stop short of it */
   paper: 'fill-card stroke-none',
   /** A quiet line, behind the firm ones */

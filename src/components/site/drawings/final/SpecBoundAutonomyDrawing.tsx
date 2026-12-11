@@ -8,8 +8,6 @@ import type {DrawingProps} from '../drawingProps';
 
 /** What this drawing adds to the sketch pen */
 const PEN = {
-  /** The stele, the harness, a gate, the join: the card's paper with a fine outline */
-  box: 'fill-card stroke-ink-soft stroke-[0.9]',
   /** The harness's inner boundary */
   boundary:
     'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_4]',
@@ -90,7 +88,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
         d={`M${FORK_X} ${rowY}L${GATE_LEFT} ${rowY}`}
       />
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={GATE_LEFT}
         y={rowY - GATE_HEIGHT / 2}
         width={GATE_WIDTH}
@@ -106,7 +104,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
         d={`M${LOCK_LEFT + 1.8} ${rowY - 2}L${LOCK_LEFT + 1.8} ${rowY - 4.5}A2.2 2.2 0 0 1 ${LOCK_LEFT + 6.2} ${rowY - 4.5}L${LOCK_LEFT + 6.2} ${rowY - 2}`}
       />
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={LOCK_LEFT}
         y={rowY - 2}
         width={8}
@@ -144,7 +142,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
 
       {/* The stele: two of the spec's items readable, the rest as rows */}
       <path
-        className={PEN.box}
+        className={SKETCH.fineBox}
         d="M22 300L22 96Q22 70 82 70Q142 70 142 96L142 300Z"
       />
       {SPEC_ITEMS.map(({id, lines, top}) => (
@@ -171,7 +169,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
         </g>
       ))}
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={16}
         y={300}
         width={132}
@@ -193,7 +191,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
         HARNESS
       </text>
       <rect
-        className={PEN.box}
+        className={SKETCH.fineBox}
         x={HARNESS_X - 34}
         y={MIDDLE_Y - 34}
         width={68}
@@ -225,7 +223,7 @@ export const SpecBoundAutonomyDrawing = ({label}: DrawingProps) => {
         className={SKETCH.fineLine}
         d={`M${JOIN_BUS_X} ${FIRST_GATE_Y}L${JOIN_BUS_X} ${LAST_GATE_Y}M${JOIN_BUS_X} ${MIDDLE_Y}L${JOIN_X - 8} ${MIDDLE_Y}`}
       />
-      <circle className={PEN.box} cx={JOIN_X} cy={MIDDLE_Y} r={8} />
+      <circle className={SKETCH.fineBox} cx={JOIN_X} cy={MIDDLE_Y} r={8} />
       <text
         className={SKETCH.ampersand}
         x={JOIN_X}

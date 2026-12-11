@@ -7,13 +7,8 @@ import type {DrawingProps} from '../drawingProps';
 
 /** What this drawing adds to the sketch pen */
 const PEN = {
-  /** A faint dashed hairline out to a small idea */
-  hairline:
-    'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
   /** A small idea's dot, filled */
   ideaDot: 'fill-ink-faint stroke-none',
-  /** A direction's node: the card's paper in a fine outline */
-  node: 'fill-card stroke-ink-soft stroke-[0.9]',
 };
 
 /** The Mars Workbench app's icon, in the canvas's middle: its top left corner */
@@ -149,7 +144,7 @@ const elderIcon = (
       className={SKETCH.fineLine}
       d="M341 270L341.8 265.4Q345.4 263.4 350 263.4Q354.6 263.4 358.2 265.4L359 270"
     />
-    <circle className={PEN.node} cx={350} cy={250.6} r={6.4} />
+    <circle className={SKETCH.fineBox} cx={350} cy={250.6} r={6.4} />
     <path
       className={SKETCH.fineLine}
       d="M343.8 248.6Q342 248.8 342.6 250.6Q341.4 251.8 343.2 253M356.2 248.6Q358 248.8 357.4 250.6Q358.6 251.8 356.8 253"
@@ -216,7 +211,7 @@ const DIRECTIONS: readonly Direction[] = [
 export const FutureDirectionsDrawing = ({label}: DrawingProps) => {
   const renderIdea = ({fromX, fromY, x, y, radius, hollow}: Idea) => (
     <g key={`${x} ${y}`}>
-      <path className={PEN.hairline} d={`M${fromX} ${fromY}L${x} ${y}`} />
+      <path className={SKETCH.thread} d={`M${fromX} ${fromY}L${x} ${y}`} />
       {hollow ? (
         <>
           <circle
@@ -253,7 +248,7 @@ export const FutureDirectionsDrawing = ({label}: DrawingProps) => {
 
   const renderNode = ({name, x, y, nameAbove, icon}: Direction) => (
     <g key={name}>
-      <circle className={PEN.node} cx={x} cy={y} r={NODE_RADIUS} />
+      <circle className={SKETCH.fineBox} cx={x} cy={y} r={NODE_RADIUS} />
       {icon}
       <text
         className={SKETCH.label}

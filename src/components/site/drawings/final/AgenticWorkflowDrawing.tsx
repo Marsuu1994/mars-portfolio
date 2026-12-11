@@ -14,9 +14,6 @@ const PEN = {
   hat: 'fill-wash stroke-ink-soft stroke-[0.9] [stroke-linejoin:round]',
   /** A hat's seams, brim and band */
   seam: 'fill-none stroke-ink-soft stroke-[0.6] [stroke-linecap:round] [stroke-linejoin:round]',
-  /** The dotted thread from each hat to me */
-  thread:
-    'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
 };
 
 /** The pain points: red dots clustered on the loop's left */
@@ -154,8 +151,8 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     </text>
 
     {/* My two hats, against the sides, each tied to me by a dotted thread */}
-    <path className={PEN.thread} d="M72 165.5L198 165.5" />
-    <path className={PEN.thread} d="M246 165.5L370 165.5" />
+    <path className={SKETCH.thread} d="M72 165.5L198 165.5" />
+    <path className={SKETCH.thread} d="M246 165.5L370 165.5" />
     {CAP_OUTLINES.map(outline => (
       <path key={outline} className={PEN.hat} d={outline} />
     ))}
