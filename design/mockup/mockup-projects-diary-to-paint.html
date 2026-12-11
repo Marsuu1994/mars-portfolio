@@ -125,11 +125,10 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .edge { fill: none; stroke: var(--hairline); stroke-width: 1; }
 .shadow { fill: var(--shadow); }
 .acc { fill: var(--accent); }
-.lab { fill: var(--ink-muted); font: 500 9.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; }
 .thread { fill: none; stroke: var(--ink-muted); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 2 3; }
 .kwt { fill: var(--ink); font-family: "Noto Serif SC", serif; font-weight: 500; }
-.ent { fill: var(--ink-muted); font: italic 400 8px "Source Serif 4", serif; }
-.kwt.latin { font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; }
+.ent { fill: var(--ink-soft); font: italic 400 11px "Source Serif 4", serif; }
+.dat { fill: var(--ink-muted); font: italic 400 10px "Source Serif 4", serif; }
 
 /* ===== the display box (src/components/ui/display-box/), a box with one case (BOX-13) ===== */
 .bframe { margin: 0; min-width: 0; }
@@ -159,21 +158,16 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="design">
 <div class="design-inner">
   <div class="intro">
-    <h2>Projects · Diary to Paint 卡片 · round 2</h2>
-    <p>用 V1 整幅立轴。日记里的关键词是中文，每个下面一行小字英文。V2、V3、V4 在决策 tab 和文件历史里。</p>
-    <p>关键词组还没定：上面切换 B 和 C。英文小字是我拟的翻译，请改成你想要的说法。</p>
+    <h2>Projects · Diary to Paint 卡片 · round 3</h2>
+    <p>V1 整幅立轴，日记顶上写日期 Oct 10 2026，留三个关键词：伸出触角向外求、抱抱你、一件件的去做。中文小一号，下面的英文大一号。DIARY 和 PAINTING 两个标签去掉了。</p>
+    <p>英文是我拟的翻译，请改成你想要的说法。之前各轮的选择在决策 tab。</p>
   </div>
   <div class="controls">
-    <div class="seg" id="setSeg"><span>关键词</span>
-      <button data-set="B" aria-pressed="true">B · 四个场景</button>
-      <button data-set="C" aria-pressed="false">C · 画上两句</button>
-    </div>
     <div class="seg" id="themeSeg"><span>主题</span>
       <button data-theme="paper" aria-pressed="true">paper</button>
       <button data-theme="ink" aria-pressed="false">ink</button>
     </div>
   </div>
-  <p class="setnote" id="setNote"></p>
   <div id="variants" style="display:grid;gap:14px"></div>
 </div>
 </main>
@@ -184,6 +178,23 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <p>每一轮的选择和取舍，最新的在最上面。</p>
 
   <section class="round">
+    <h3><span>R3 · 2026-12-11</span>三个关键词，中文小英文大，加日期，去掉标签</h3>
+    <dl>
+      <dt>选择</dt><dd>关键词用 B 组的前三个：伸出触角向外求 · 抱抱你 · 一件件的去做。日记页顶上写日期 Oct 10 2026。中文和英文的大小对调：中文小一号，英文大一号。图里的 DIARY、PAINTING 标签去掉。</dd>
+      <dt>去掉</dt><dd>关键词组 C（画上两句）和切换按钮；B 组的第四个词“检察官”。</dd>
+      <dt>怎么读的</dt><dd>“画前三句”我读成“用 B 组前三个关键词”，不是日记的前三句：日记原文只有关键词能进公开仓库。读错了告诉我。</dd>
+      <dt>怎么画</dt><dd>中文 Noto Serif SC 10px（图内尺寸），<code>--ink</code>；英文 Source Serif 4 斜体 11px，<code>--ink-soft</code>，和中文左对齐，占掉下一行涂抹线。日期 Source Serif 4 斜体 10px，<code>--ink-muted</code>，在日记页第一行。去掉标签后，日记、箭头、画整体上移 8，在图里上下居中。</dd>
+      <dt>取舍</dt><dd>英文比中文大，读起来英文是主、中文是原文，和网站全英文的正文一致；中文在手机上约 8px，偏小。日期是英文写法，和网站一致。</dd>
+      <dt>待定</dt><dd>
+        <ul>
+          <li class="ask">英文翻译是我拟的：reach outward，a hug for you，one thing at a time。请改成你想要的说法。</li>
+          <li class="ask">ink 主题下原画要不要调暗。</li>
+        </ul>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="round">
     <h3><span>R2 · 2026-12-11</span>选 V1；关键词中文，下面小字英文</h3>
     <dl>
       <dt>选择</dt><dd>V1 整幅立轴：左日记、箭头、右边整幅原画，上下两根轴。日记里的关键词用中文，每个下面一行小一号的英文翻译。</dd>
@@ -192,9 +203,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>取舍</dt><dd>英文小字在手机上约 6px，偏小；再放大就要占两行涂抹线，日记页会显得空。</dd>
       <dt>待定</dt><dd>
         <ul>
-          <li class="ask">关键词组：B（四个场景：伸出触角向外求 · 抱抱你 · 一件件的去做 · 检察官）还是 C（画上两句：伸出触角向外求 · 事情可以一件件的去做），或者你自己挑。</li>
-          <li class="ask">英文翻译是我拟的：reach outward / when I reach outward，a hug for you，one thing at a time，the inner critic。请改成你想要的说法。</li>
-          <li class="ask">R1 的另外几个问题还开着：ink 主题下原画要不要调暗；日记页的日期。</li>
+          <li>关键词组：R3 定为 B 组前三个。</li>
+          <li>英文翻译：仍待定，见 R3。</li>
+          <li>日期：R3 定为 Oct 10 2026；ink 下原画调暗仍待定。</li>
         </ul>
       </dd>
     </dl>
@@ -243,9 +254,11 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
     <li>图里什么都不动（projects-section.md MO-1），也不能点（R1）。</li>
     <li>日记页的其它字画成涂抹的波浪线，和现在的 sketch 一样（<code>drawScribble</code>）。<b>只有选中的关键词是真的文字</b>，日记的其余内容不在网页源码里。</li>
     <li>关键词按它们在日记里出现的先后各占一行，位置在行里的哪里各不相同，像写在一句话中间。</li>
-    <li>关键词用 Noto Serif SC（设计语言里的宋体）12px，<code>--ink</code>。下面一行是它的英文翻译：Source Serif 4 斜体 8px，<code>--ink-muted</code>，和中文左对齐，占掉那一行的涂抹线。其余行是涂抹线，<code>--ink-faint</code>。</li>
+    <li>日记页第一行是日期 Oct 10 2026：Source Serif 4 斜体 10px，<code>--ink-muted</code>。</li>
+    <li>三个关键词：伸出触角向外求、抱抱你、一件件的去做。关键词用 Noto Serif SC（设计语言里的宋体）10px，<code>--ink</code>。下面一行是它的英文翻译，比中文大：Source Serif 4 斜体 11px，<code>--ink-soft</code>，和中文左对齐，占掉那一行的涂抹线。其余行是涂抹线，<code>--ink-faint</code>。</li>
+    <li>图里没有文字标签；日记、箭头、画在图里上下居中。</li>
     <li>右边是整幅原画，高度略低于日记页，上下各一根轴（2px 的 <code>--ink-soft</code> 线，比画两边各宽出 7）。中间一个向右的箭头。</li>
-    <li>原画是一张图片，不跟主题变色；日记页、标签、箭头、轴跟主题走。</li>
+    <li>原画是一张图片，不跟主题变色；日记页、箭头、轴跟主题走。</li>
     <li>手机宽度下整个图按 4:3 一起缩小，没有单独的手机版布局。</li>
   </ul>
   <h3>Image</h3>
@@ -258,16 +271,18 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="outline" hidden>
 <div class="doc-inner outline">
   <h2>大纲 · Spec outline</h2>
-  <p>按选定的 V1 写；关键词组和英文翻译等你定。</p>
+  <p>按选定的 V1 和 R3 写；英文翻译等你定。</p>
   <h3>Context</h3>
   <ul>
     <li>Diary to Paint 的 picture 从 placeholder sketch 换成一张 drawing：左边 diary page，右边 Mars 用 AI 生成的原画（painting）。</li>
-    <li>Keyword：日记里留下不遮的几个中文原词，每个下面一行英文 translation；其余的字画成 scribble。</li>
+    <li>Keyword：日记里留下不遮的三个中文原词（伸出触角向外求、抱抱你、一件件的去做），每个下面一行英文 translation；其余的字画成 scribble。</li>
+    <li>Date：日记页顶上的日期 Oct 10 2026。</li>
     <li>Painting：一张照片类图片（photo），720 × 1456，不跟 theme 变色。</li>
   </ul>
   <h3>Picture</h3>
   <ul>
-    <li>Diary page 在左：box、margin line、若干行 scribble；keyword 按日记里的先后各占一行，它的 translation 占下一行，字更小、颜色更淡。</li>
+    <li>Diary page 在左：box、margin line、第一行 date，然后若干行 scribble；keyword 按日记里的先后各占一行，它的 translation 占下一行，字比 keyword 大、颜色更淡。</li>
+    <li>Picture 里没有文字标签。</li>
     <li>中间一个向右的 arrow。</li>
     <li>Painting 在右：整幅显示，一条 hairline 边，上下各一根 rod，比 painting 两边略宽。</li>
     <li>两个 theme 下 painting 一样；其它部分跟 theme 走。</li>
@@ -281,7 +296,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   </ul>
   <h3>Open</h3>
   <ul>
-    <li class="ask">关键词组；中文能否上页面；ink 下原画要不要暗化；日期。</li>
+    <li class="ask">英文翻译；ink 下原画要不要暗化。</li>
   </ul>
 </div>
 </main>
@@ -291,37 +306,30 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 const IMG = 'assets/diary-to-paint-painting.jpg';
 const IMG_W = 720, IMG_H = 1456;
 
-/* Proposed keyword sets: each keyword is the diary's own words, as written there, in the order they appear in it.
-   en: the smaller English line under it (a draft translation for Mars to edit). at: where on its line the word sits (0 left, 1 right). */
-const SETS = {
-  B: {note: 'B · 画里四个场景各一个词：伸出触角向外求 → 远方和飘带，抱抱你 → 拥抱，一件件的去做 → 溪里的石头，检察官 → 窗里的人。',
-      words: [
-        {t: '伸出触角向外求', en: 'reach outward', at: .5},
-        {t: '抱抱你', en: 'a hug for you', at: .6},
-        {t: '一件件的去做', en: 'one thing at a time', at: .1},
-        {t: '检察官', en: 'the inner critic', at: .4},
-      ]},
-  C: {note: 'C · 只留和画上两句英文对应的两句：伸出触角向外求 ↔ when I reach outward，事情可以一件件的去做 ↔ one thing at a time。',
-      words: [
-        {t: '伸出触角向外求', en: 'when I reach outward', at: .5},
-        {t: '事情可以一件件的去做', en: 'one thing at a time', at: 0},
-      ]},
-};
+/* The keywords left readable: the diary's own words, as written there, in the order they appear in it.
+   en: the English line under it (a draft translation for Mars to edit). at: where on its line the word sits (0 left, 1 right). */
+const DIARY_DATE = 'Oct 10 2026';
+const WORDS = [
+  {t: '伸出触角向外求', en: 'reach outward', at: .5},
+  {t: '抱抱你', en: 'a hug for you', at: .6},
+  {t: '一件件的去做', en: 'one thing at a time', at: .1},
+];
 
 let uid = 0;
 const isCjk = ch => /[㐀-鿿＀-￯]/.test(ch);
-const isLatin = text => !/[㐀-鿿]/.test(text);
 const textWidth = (text, size) => [...text].reduce((sum, ch) => sum + (isCjk(ch) ? size : ch === ' ' ? size * .26 : size * .46), 0);
 const scribble = (left, y, bumps) => bumps > 0 ? `<path class="q" d="M${left} ${y}q5 -4 10 0${'t10 0'.repeat(bumps - 1)}"/>` : '';
-const label = (x, y, text) => `<text class="lab" x="${x}" y="${y}">${text}</text>`;
 const arrow = (from, y, to) => `<path class="l" d="M${from} ${y}H${to}M${to - 6} ${y - 4}L${to} ${y}L${to - 6} ${y + 4}"/>`;
 
-/* A diary page: its box, its margin, its scribbled lines, and the keywords left readable. Returns the svg and where each word ends. */
-function diaryPage({x, y, w, h, words, size = 12, step = 17, rightAligned = false}) {
+/* A diary page: its box, its margin, its date, its scribbled lines, and the keywords left readable, each with its English line under it.
+   Returns the svg and where each word ends. */
+function diaryPage({x, y, w, h, words, date, size = 10, enSize = 11, step = 17}) {
   const parts = [`<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`, `<path class="q" d="M${x + 11} ${y}V${y + h}"/>`];
   const anchors = [];
-  const top = y + 24, left = x + 20, right = x + w - 10;
-  const lines = Math.floor((h - 34) / step) + 1;
+  const left = x + 20, right = x + w - 10;
+  if (date) parts.push(`<text class="dat" x="${left}" y="${y + 24}">${date}</text>`);
+  const top = y + 24 + (date ? step : 0);
+  const lines = Math.floor((h - 34 - (date ? step : 0)) / step) + 1;
   const lineOf = words.map((_, index) => Math.min(lines - 2, Math.round((index + .5) * lines / words.length - .5)));
   for (let line = 0; line < lines; line++) {
     const lineY = top + line * step;
@@ -330,14 +338,14 @@ function diaryPage({x, y, w, h, words, size = 12, step = 17, rightAligned = fals
     const lineEnd = line === lines - 1 && wordIndex < 0 ? left + (right - left) * .45 : right - ((line * 7) % 3) * 10;
     if (wordIndex < 0) { parts.push(scribble(left, lineY, Math.floor((lineEnd - left) / 10))); continue; }
     const word = words[wordIndex];
-    let fontSize = size, width = textWidth(word.t, size);
-    if (width > right - left) { fontSize = size * (right - left) / width; width = right - left; }
-    const startX = rightAligned ? right - width : left + Math.floor((right - left - width) * word.at / 10) * 10;
+    const width = textWidth(word.t, size);
+    const blockWidth = Math.min(right - left, Math.max(width, textWidth(word.en, enSize)));
+    const startX = left + Math.floor((right - left - blockWidth) * word.at / 10) * 10;
     parts.push(scribble(left, lineY, Math.floor((startX - 4 - left) / 10)));
-    parts.push(`<text class="kwt${isLatin(word.t) ? ' latin' : ''}" x="${startX.toFixed(1)}" y="${lineY + 4}" font-size="${fontSize.toFixed(1)}">${word.t}</text>`);
+    parts.push(`<text class="kwt" x="${startX.toFixed(1)}" y="${lineY + 4}" font-size="${size}">${word.t}</text>`);
     const after = Math.ceil((startX + width + 4 - left) / 10) * 10 + left;
-    if (!rightAligned) parts.push(scribble(after, lineY, Math.floor((right - after) / 10)));
-    if (word.en) parts.push(`<text class="ent" x="${startX.toFixed(1)}" y="${lineY + 14}">${word.en}</text>`);
+    parts.push(scribble(after, lineY, Math.floor((right - after) / 10)));
+    parts.push(`<text class="ent" x="${startX.toFixed(1)}" y="${lineY + 16}">${word.en}</text>`);
     anchors.push({x: startX + width, y: lineY, word});
   }
   return {svg: parts.join(''), anchors};
@@ -354,14 +362,14 @@ const frame = (inner, label) => `<svg viewBox="0 0 444 333" role="img" aria-labe
 
 const VARIANTS = [
   {id: 'V1', best: true, title: 'V1 · 整幅立轴',
-    text: '和现在的 sketch 一样：左日记，箭头，右边一幅画。画架换成上下两根轴的竖幅，整幅都在。关键词是中文，每个下面一行小字英文。',
-    cost: '代价：英文小字在手机上约 6px，偏小；画在手机上约 95px 宽。',
+    text: '和现在的 sketch 一样：左日记，箭头，右边一幅画。画架换成上下两根轴的竖幅，整幅都在。日记顶上写日期，三个关键词是中文，每个下面一行大一号的英文。图里没有文字标签。',
+    cost: '代价：中文在手机上约 8px，偏小；画在手机上约 95px 宽。',
     draw(words) {
-      const diary = diaryPage({x: 40, y: 44, w: 150, h: 262, words});
-      const painting = wholePainting(264, 46, 256);
+      const diary = diaryPage({x: 40, y: 36, w: 150, h: 262, words, date: DIARY_DATE});
+      const painting = wholePainting(264, 38, 256);
       const rodLeft = 264 - 7, rodRight = 264 + painting.w + 7;
-      return label(40, 34, 'DIARY') + diary.svg + arrow(204, 175, 240) + label(257, 32, 'PAINTING') + painting.svg +
-        `<path class="l" d="M${rodLeft} 44H${rodRight.toFixed(1)}M${rodLeft} 304H${rodRight.toFixed(1)}" style="stroke-width:2"/>`;
+      return diary.svg + arrow(204, 167, 240) + painting.svg +
+        `<path class="l" d="M${rodLeft} 36H${rodRight.toFixed(1)}M${rodLeft} 296H${rodRight.toFixed(1)}" style="stroke-width:2"/>`;
     }},
 ];
 
@@ -371,18 +379,16 @@ const box = (variant, words, theme, width) => {
   return `<figure class="bframe ${width} t-${theme}"><div class="dbox"><div class="seal"><span class="dot"></span><span>Diary to Paint</span></div><div class="pic">${frame(variant.draw(words), labelText)}</div>${caseText}</div><figcaption>${width === 'desk' ? 'desktop · 约 740 宽' : 'phone · 358 宽'} · ${theme}</figcaption></figure>`;
 };
 
-let currentSet = 'B', currentTheme = 'paper';
+let currentTheme = 'paper';
 function render() {
-  const {words, note} = SETS[currentSet];
-  document.getElementById('setNote').textContent = note;
+  const words = WORDS;
   document.getElementById('variants').innerHTML = VARIANTS.map((variant, index) =>
-    `<section class="card"><div class="rank best">已选 · round 2</div><h3>${variant.title}</h3><p>${variant.text}</p><p class="cost">${variant.cost}</p><div class="frames">${box(variant, words, currentTheme, 'desk')}${box(variant, words, currentTheme, 'phone')}</div></section>`).join('');
+    `<section class="card"><div class="rank best">已选 · round 3</div><h3>${variant.title}</h3><p>${variant.text}</p><p class="cost">${variant.cost}</p><div class="frames">${box(variant, words, currentTheme, 'desk')}${box(variant, words, currentTheme, 'phone')}</div></section>`).join('');
 }
 const wire = (segId, attr, set) => document.querySelectorAll(`#${segId} button`).forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll(`#${segId} button`).forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   set(button.dataset[attr]); render();
 }));
-wire('setSeg', 'set', value => { currentSet = value; });
 wire('themeSeg', 'theme', value => { currentTheme = value; });
 render();
 document.fonts && document.fonts.ready.then(render);
