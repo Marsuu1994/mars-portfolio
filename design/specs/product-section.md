@@ -16,7 +16,7 @@
 - Caption: a line of small text under the demo video, saying how the video was made.
 - Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
 - Drawing area: the box's picture on a section card, which shows the current case's drawing.
-- Case (display-box.md): each card holds three for now, and their titles, descriptions and drawings are placeholders until the owner writes each one.
+- Case (display-box.md): each card holds three for now. A case's title, description and drawing are the owner's to write; until a case is written, it shows a placeholder for each.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
 
