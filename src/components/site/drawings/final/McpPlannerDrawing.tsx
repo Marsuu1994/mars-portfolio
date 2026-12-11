@@ -161,6 +161,18 @@ const FIRST_CARD_TOP = 156;
 /** How many dots a habit and a project have */
 const HABIT_DAYS = 5;
 const PROJECT_STEPS = 6;
+/** A row of dots on a card: the first one's offset from the card's left, their gap and radius */
+interface DotRow {
+  offset: number;
+  gap: number;
+  radius: number;
+}
+/** A habit's dots: the first one's offset from the card's left, their gap and radius */
+const HABIT_DOT: DotRow = {offset: 7.5, gap: 5.5, radius: 1.7};
+/** A project's dots, on the line its steps sit on */
+const STEP_DOT: DotRow = {offset: 7, gap: 6, radius: 1.5};
+/** Where a card's check sits, from its left */
+const CHECK_OFFSET = 73;
 /** A one-off's note line */
 const NOTE_LENGTH = 24.3;
 
@@ -227,32 +239,27 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
     rowY: number,
     isDone: boolean,
   ) => {
-    const renderDots = (
-      count: number,
-      firstX: number,
-      gap: number,
-      radius: number,
-    ) =>
+    const renderDots = (count: number, {offset, gap, radius}: DotRow) =>
       Array.from({length: count}, (_, index) => (
         <circle
           key={index}
           className={index < dotsDone ? PEN.dotDone : PEN.dot}
-          cx={firstX + index * gap}
+          cx={left + offset + index * gap}
           cy={rowY}
           r={radius}
         />
       ));
     switch (kind) {
       case CardKind.Habit:
-        return renderDots(HABIT_DAYS, left + 7.5, 5.5, 1.7);
+        return renderDots(HABIT_DAYS, HABIT_DOT);
       case CardKind.Project:
         return (
           <>
             <path
               className={PEN.stepLine}
-              d={`M${left + 7} ${rowY}H${left + 7 + 5 * 6}`}
+              d={`M${left + STEP_DOT.offset} ${rowY}h${(PROJECT_STEPS - 1) * STEP_DOT.gap}`}
             />
-            {renderDots(PROJECT_STEPS, left + 7, 6, 1.5)}
+            {renderDots(PROJECT_STEPS, STEP_DOT)}
           </>
         );
       case CardKind.OneOff:
@@ -276,7 +283,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
     isDone: boolean,
   ) => {
     const top = FIRST_CARD_TOP + index * CARD_PITCH;
-    const checkX = left + 73;
+    const checkX = left + CHECK_OFFSET;
     const checkY = top + 14.5;
     return (
       <g key={index}>
