@@ -33,7 +33,8 @@
 })();
 </script>
 
-<!-- Mars Workbench · Product card · the first case's drawing · round 9 (2026-12-11).
+<!-- final version · decided 2026-12-11.
+     Mars Workbench · Product card · the first case's drawing · round 9 (2026-12-11).
      V3 in its display box. The case reads "MCP-Assisted Weekly Planner and Tracker" and "Bring your own AI, discuss the weekly plan, and track it on the app."
      A dashed line splits the canvas into Planning and Tracking. Left, an even triangle about x=111: the AI client as
      a small chat window (Claude, ChatGPT and Gemini at its top left) on top, the user bottom left, the app bottom
@@ -235,6 +236,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="design">
 <div class="design-inner">
   <div class="intro">
+    <h2>final version · decided 2026-12-11</h2>
     <h2>Product 卡片 · 第一个 case · Round 9 · 放进 display box</h2>
     <p>case 的 title 是 <b>MCP-Assisted Weekly Planner and Tracker</b>，description 是 “Bring your own AI, discuss the weekly plan, and track it on the app.” 图这一轮的改动：线上的字不再垫底色，直接写在线旁边；App 下面只写 APP；board 上没有红色了。</p>
   </div>
@@ -255,6 +257,14 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="decisions" hidden>
 <div class="doc-inner">
   <h2>决策 Decisions</h2>
+  <div class="round">
+    <h3><span>2026-12-11</span>定稿</h3>
+    <dl>
+      <dt>Mars 说</dt><dd>OK 定稿，开始 handoff。</dd>
+      <dt>定了</dt><dd>Round 9 的样子就是定稿：图、title MCP-Assisted Weekly Planner and Tracker（带连字符）、description “Bring your own AI, discuss the weekly plan, and track it on the app.”</dd>
+      <dt>session 定的</dt><dd>Round 9 留下的待定，Mars 看过 display box 后直接定稿，按画的定：连字符保留，description 用画的这句。宽屏（1440）没单独画：display box 的宽屏排法由 <code>design/specs/common/display-box.md</code> 管，这个 case 不改它。P3、P4 的去处不属于这张图，留在 PR 描述里。</dd>
+    </dl>
+  </div>
   <div class="round">
     <h3><span>Round 9 · 2026-12-11</span>title、description 和 display box</h3>
     <dl>
