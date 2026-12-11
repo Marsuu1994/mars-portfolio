@@ -6,11 +6,11 @@ export enum Drawing {
   // Decided drawings
   AgenticWorkflow = 'agentic-workflow',
   SpecBoundAutonomy = 'spec-bound-autonomy',
+  McpPlanner = 'mcp-planner',
   Jarvis = 'jarvis',
   Email = 'email',
   CommerceCenter = 'commerce-center',
   // Placeholder sketches, until each is drawn
-  BoardLoop = 'board-loop',
   OpenPaths = 'open-paths',
   StackedSheets = 'stacked-sheets',
   CrossedCircle = 'crossed-circle',
