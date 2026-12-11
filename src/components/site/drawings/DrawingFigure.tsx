@@ -6,12 +6,12 @@ import type {DrawingProps} from './drawingProps';
 import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
 import {CommerceCenterFigure} from './final/CommerceCenterFigure';
 import {EmailFigure} from './final/EmailFigure';
+import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
 import {JarvisFigure} from './final/JarvisFigure';
 import {McpPlannerDrawing} from './final/McpPlannerDrawing';
 import {SpecBoundAutonomyDrawing} from './final/SpecBoundAutonomyDrawing';
 import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
-import {OpenPathsSketch} from './OpenPathsSketch';
 import {PortfolioSketch} from './PortfolioSketch';
 import {StackedSheetsSketch} from './StackedSheetsSketch';
 
@@ -20,10 +20,10 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.AgenticWorkflow]: AgenticWorkflowDrawing,
   [Drawing.SpecBoundAutonomy]: SpecBoundAutonomyDrawing,
   [Drawing.McpPlanner]: McpPlannerDrawing,
+  [Drawing.FutureDirections]: FutureDirectionsDrawing,
   [Drawing.Jarvis]: JarvisFigure,
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
-  [Drawing.OpenPaths]: OpenPathsSketch,
   [Drawing.StackedSheets]: StackedSheetsSketch,
   [Drawing.CrossedCircle]: CrossedCircleSketch,
   [Drawing.Portfolio]: PortfolioSketch,

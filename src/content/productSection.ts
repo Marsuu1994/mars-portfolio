@@ -118,6 +118,16 @@ const MCP_PLANNER_CASE: DisplayCase = {
     'Two halves, Planning and Tracking. On the left, an even triangle: I discuss my week with my AI client, a chat window that could be Claude, ChatGPT or Gemini, and it settles the plan onto the Mars Workbench app over MCP; a dashed line from me to the app says I can still plan by hand. On the right, the app’s board with the week on it.',
 };
 
+/** The Future card's first case, as the owner decided it */
+const FUTURE_DIRECTIONS_CASE: DisplayCase = {
+  title: 'Where should the app go?',
+  description:
+    'Lots of small ideas and four directions I’m interested in exploring next',
+  drawing: Drawing.FutureDirections,
+  drawingLabel:
+    'The Mars Workbench app icon in the middle, with faint lines out to many small ideas and firm lines out to four directions: frictionless tracking, emotion measurement, a wearable, and an AI coach drawn as a kind elder',
+};
+
 /**
  * The four section cards, in the order the section shows them, each with its
  * cases in the order its carousel shows them. A card's placeholder cases mix
@@ -155,12 +165,7 @@ export const SECTION_CARDS: readonly SectionCard[] = [
     id: SectionCardId.Future,
     name: 'Future',
     cases: [
-      placeholderCase(
-        1,
-        LONG_DESCRIPTION,
-        Drawing.OpenPaths,
-        'one path branching into open options',
-      ),
+      FUTURE_DIRECTIONS_CASE,
       placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
       placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
     ],
