@@ -34,7 +34,7 @@ Every component here renders on the server. View more and View all are the displ
 
 ## Tests
 
-- `ProjectsSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, and at 1440 for the layout (test/README.md › Wide desktop).
+- `ProjectsSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, and at 1440 for the layout (test/README.md › Wide desktop), with the helpers that find Diary to Paint's picture's parts in `test/component/diaryPicture.ts`.
 - `shownProjects.unit.test.ts`: which projects show.
 - `e2e/projects-section.spec.ts`: the two journeys.
 - The display box's own items are held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, with its helpers in `test/component/displayBox.ts`.

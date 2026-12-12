@@ -7,7 +7,7 @@ Every drawing on the site lives here, whichever section shows it: a product case
 - `DrawingFigure.tsx`: the one map from each `Drawing` key to its component.
 - `DrawingFrame.tsx`: the SVG every drawing is drawn in. It gives the drawing its label and makes it as tall as its canvas. A drawing that needs a second layout on a phone, such as Work's figures, passes it as `phone`.
 - `SketchFrame.tsx`: a placeholder sketch's frame, a `DrawingFrame` on the 400 by 300 sketch canvas, with the placeholder note in its corner.
-- `final/`: the decided drawings, one component a file. A drawing moves in here once the owner decides it, and the placeholder it replaces is deleted.
+- `final/`: the decided drawings, one component a file. A drawing moves in here once the owner decides it, and the placeholder it replaces is deleted. A drawing that sets words in a face of its own loads it in a file beside it, as Diary to Paint's does (`diaryToPaintFonts.ts`), and one that shows a photo, such as Diary to Paint's painting, takes it from `public/` through Next's image optimizer.
 - The `*Sketch.tsx` files at the top: the placeholder sketches, until each is drawn.
 - `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen.
 - `drawingProps.ts`: the props every drawing takes.

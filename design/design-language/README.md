@@ -34,8 +34,9 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 - **Geist** (`font-sans`): what was built; body text; the skeleton's header and section titles.
 - **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names, a section card's name and position, a banner.
 - **About's role words** have a face each, for those words alone: **Monocraft**, a programming font drawn from Minecraft's lettering (SIL Open Font License 1.1), cut down to the letters of "software engineer"; **Cormorant Garamond** italic 600 for "code artist"; and **Cinzel** 500, carved Roman capitals that draw lower case as small capitals (SIL Open Font License 1.1), cut down to the letters of "perfectionist". "pragmatic" and "critical thinker" are set in Geist. The punchline above them is the first text set in Source Serif 4, which comes with its optical sizes.
-- **Where the faces live**: every face is a file in `public/fonts/`, beside its licence (each is the SIL Open Font License 1.1), loaded with `next/font/local`: the four site faces in `src/app/fonts.ts`, Monocraft, Cinzel and the seal's next to the component that uses them. Each file holds only the letters the site sets in it: Latin, or a single phrase.
-- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters.
+- **Where the faces live**: every face is a file in `public/fonts/`, beside its licence (each is the SIL Open Font License 1.1), loaded with `next/font/local`: the four site faces in `src/app/fonts.ts`, Monocraft, Cinzel, the seal's and Diary to Paint's drawing's next to the component that uses them. Each file holds only the letters the site sets in it: Latin, or a single phrase.
+- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal, the diary's keywords in Diary to Paint's picture), set in a Song face. The seal's 墨 and 纸 come from Noto Serif SC Black, cut down to those two characters; the keywords from Noto Serif SC 500, cut down to theirs.
+- **Diary to Paint's picture** sets its date and the keywords' translations in Source Serif 4 italic 400, with its optical sizes, cut down to their letters.
 
 ## Motifs
 
