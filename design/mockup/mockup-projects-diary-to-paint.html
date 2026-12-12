@@ -85,14 +85,6 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .seg > span { font: 500 12px/1 var(--mono); color: var(--muted); }
 .seg button { font: 500 12.5px/1 var(--font); color: var(--muted); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 11px; cursor: pointer; }
 .seg button[aria-pressed="true"] { color: var(--panel); background: var(--fg); border-color: var(--fg); }
-.picker { display: grid; gap: 10px; }
-.picker h3 { margin: 0; font: 600 14px/1.35 var(--font); }
-.picker .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
-.options { display: grid; gap: 6px; }
-.options button { display: flex; gap: 10px; align-items: baseline; text-align: left; font: 400 13.5px/1.45 var(--font); color: var(--fg); background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
-.options button .id { flex-shrink: 0; font: 500 11px/1.6 var(--mono); color: var(--muted); }
-.options button .len { flex-shrink: 0; margin-left: auto; font: 400 11px/1.6 var(--mono); color: var(--muted); }
-.options button[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
 .card { display: grid; gap: 8px; align-content: start; padding: 14px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel); min-width: 0; }
 .rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
 .rank.best { color: var(--red); }
@@ -165,9 +157,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="design">
 <div class="design-inner">
   <div class="intro">
-    <h2>Projects · Diary to Paint 卡片 · round 4</h2>
-    <p>图定稿了：V1 整幅立轴，日期 Oct 10 2026，三个关键词，ink 主题下原画不调暗。</p>
-    <p>这一轮是整个 display box 的文字：下面挑一个标题、一个简介，卡片马上换上。标题和简介都是我照你的意思拟的草稿，挑中后照样可以改字。之前各轮的选择在决策 tab。</p>
+    <h2>Projects · Diary to Paint 卡片 · final version · decided 2026-12-12</h2>
+    <p>整个 display box：V1 整幅立轴的图，日期 Oct 10 2026，三个关键词，ink 主题下原画不调暗；标题 Painting what I wrote down，简介 Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.</p>
+    <p>每一轮的选择和取舍在决策 tab。</p>
   </div>
   <div class="controls">
     <div class="seg" id="themeSeg"><span>主题</span>
@@ -175,14 +167,6 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <button data-theme="ink" aria-pressed="false">ink</button>
     </div>
   </div>
-  <section class="card picker">
-    <h3>标题 · Title</h3>
-    <p class="hint">和 View more 在同一行；手机上大约 30 个字母以内放得下一行。</p>
-    <div class="options" id="titleOptions"></div>
-    <h3>简介 · Description</h3>
-    <p class="hint">最多两行，超出的部分用省略号截掉（display-box.md BOX-5）；手机上大约 95 个字母以内放得下。右边是字数。</p>
-    <div class="options" id="descOptions"></div>
-  </section>
   <div id="variants" style="display:grid;gap:14px"></div>
 </div>
 </main>
@@ -193,6 +177,15 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <p>每一轮的选择和取舍，最新的在最上面。</p>
 
   <section class="round">
+    <h3><span>R5 · 2026-12-12</span>定档：标题 T4，简介 D2</h3>
+    <dl>
+      <dt>选择</dt><dd>标题 T4 Painting what I wrote down；简介 D2 Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste. 整个 display box 定档。</dd>
+      <dt>去掉</dt><dd>标题 T1 My diary, painted · T2 Turning diary pages into paintings · T3 Words in, a painting out · T5 A diary entry, made vivid · T6 From feelings to paint；简介 D1（流程版，art style I chose）、D3 和 D4（情绪为骨，意象为肉，风格为皮）、D5（feelings set the shape）。</dd>
+      <dt>取舍</dt><dd>T4 只有 26 个字母，手机上和 View more 同一行放得下。D2 95 个字母，手机上刚好两行；再加字会被截掉。</dd>
+    </dl>
+  </section>
+
+  <section class="round">
     <h3><span>R4 · 2026-12-12</span>图定稿；标题和简介出几版</h3>
     <dl>
       <dt>选择</dt><dd>图定稿：R3 的样子，只把“一件件的去做”的英文改成 do one thing at a time。ink 主题下原画不调暗，两个主题下是同一张图。</dd>
@@ -200,7 +193,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
       <dt>取舍</dt><dd>标题和 View more 在同一行，手机上太长会挤；简介最多两行，手机上超过约 95 个字母会被截掉，每个选项右边标了字数。描述出图的那一步我写成 image model，因为原画是图像模型生成的；你想写 LLM 就改。</dd>
       <dt>待定</dt><dd>
         <ul>
-          <li class="ask">选一个标题和一个简介，或者告诉我怎么改。</li>
+          <li>标题和简介：R5 定为 T4 和 D2。</li>
         </ul>
       </dd>
     </dl>
@@ -300,7 +293,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="outline" hidden>
 <div class="doc-inner outline">
   <h2>大纲 · Spec outline</h2>
-  <p>按定稿的图（R4）写；标题和简介等你挑。</p>
+  <p>按定稿写（R5）。</p>
   <h3>Context</h3>
   <ul>
     <li>Diary to Paint 的 picture 从 placeholder sketch 换成一张 drawing：左边 diary page，右边 Mars 用 AI 生成的原画（painting）。</li>
@@ -321,11 +314,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <ul>
     <li><code>Drawing.Diary</code> 换成定稿的 drawing（移入 <code>drawings/final/</code>，删掉 <code>DiarySketch</code>）。</li>
     <li><code>drawingLabel</code>：待你定关键词后再写。</li>
-    <li>Title、description：从这一轮的选项里挑，替换 placeholder。</li>
-  </ul>
-  <h3>Open</h3>
-  <ul>
-    <li class="ask">Title 和 description 选哪一版。</li>
+    <li>Title：Painting what I wrote down。Description：Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.</li>
   </ul>
 </div>
 </main>
@@ -402,54 +391,27 @@ const VARIANTS = [
     }},
 ];
 
-/* Draft copy for the box's text, for Mars to pick from and edit. */
-const TITLES = [
-  {id: 'T1', t: 'My diary, painted'},
-  {id: 'T2', t: 'Turning diary pages into paintings'},
-  {id: 'T3', t: 'Words in, a painting out'},
-  {id: 'T4', t: 'Painting what I wrote down'},
-  {id: 'T5', t: 'A diary entry, made vivid'},
-  {id: 'T6', t: 'From feelings to paint'},
-];
-const DESCRIPTIONS = [
-  {id: 'D1', t: 'Reads a diary entry for its mix of emotions and images, then paints them in an art style I chose.'},
-  {id: 'D2', t: 'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.'},
-  {id: 'D3', t: 'Emotion is the bone, imagery the flesh, and the art style I chose is the skin.'},
-  {id: 'D4', t: 'Emotion as bone, imagery as flesh, style as skin: a diary entry, painted.'},
-  {id: 'D5', t: 'The feelings set the shape, the images fill it in, and an art style I chose finishes the surface.'},
-];
-let currentTitle = 'T1', currentDescription = 'D1';
-const caseText = () => {
-  const title = TITLES.find(option => option.id === currentTitle).t;
-  const description = DESCRIPTIONS.find(option => option.id === currentDescription).t;
-  return `<div class="txt"><div class="row"><h4>${title}</h4><span class="more">View more <span aria-hidden="true">→</span></span></div><p>${description}</p></div>`;
-};
+/* The box's text, as decided. */
+const TITLE = 'Painting what I wrote down';
+const DESCRIPTION = 'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.';
+const caseText = () => `<div class="txt"><div class="row"><h4>${TITLE}</h4><span class="more">View more <span aria-hidden="true">→</span></span></div><p>${DESCRIPTION}</p></div>`;
 const box = (variant, words, theme, width) => {
   const labelText = 'A diary page with most words scribbled out and a few left readable, beside the painting made from it';
   return `<figure class="bframe ${width} t-${theme}"><div class="dbox"><div class="seal"><span class="dot"></span><span>Diary to Paint</span></div><div class="pic">${frame(variant.draw(words), labelText)}</div>${caseText()}</div><figcaption>${width === 'desk' ? 'desktop · 约 740 宽' : 'phone · 358 宽'} · ${theme}</figcaption></figure>`;
 };
 
 let currentTheme = 'paper';
-const optionList = (options, current) => options.map(({id, t}) =>
-  `<button data-id="${id}" aria-pressed="${id === current}"><span class="id">${id}</span><span>${t}</span><span class="len">${t.length}</span></button>`).join('');
 function render() {
   const words = WORDS;
-  document.getElementById('titleOptions').innerHTML = optionList(TITLES, currentTitle);
-  document.getElementById('descOptions').innerHTML = optionList(DESCRIPTIONS, currentDescription);
   document.getElementById('variants').innerHTML = VARIANTS.map((variant, index) =>
-    `<section class="card"><div class="rank best">图已定稿 · round 4</div><h3>${variant.title}</h3><p>${variant.text}</p><p class="cost">${variant.cost}</p><div class="frames">${box(variant, words, currentTheme, 'desk')}${box(variant, words, currentTheme, 'phone')}</div></section>`).join('');
+    `<section class="card"><div class="rank best">final version · decided 2026-12-12</div><h3>${variant.title}</h3><p>${variant.text}</p><p class="cost">${variant.cost}</p><div class="frames">${box(variant, words, currentTheme, 'desk')}${box(variant, words, currentTheme, 'phone')}</div></section>`).join('');
 }
 const wire = (segId, attr, set) => document.querySelectorAll(`#${segId} button`).forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll(`#${segId} button`).forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   set(button.dataset[attr]); render();
 }));
 wire('themeSeg', 'theme', value => { currentTheme = value; });
-const pick = (listId, set) => document.getElementById(listId).addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (button) { set(button.dataset.id); render(); }
-});
-pick('titleOptions', id => { currentTitle = id; });
-pick('descOptions', id => { currentDescription = id; });
+
 render();
 document.fonts && document.fonts.ready.then(render);
 
