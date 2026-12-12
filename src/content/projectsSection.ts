@@ -50,7 +50,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'Diary to Paint',
     cases: [
       {
-        title: 'Painting what I wrote down',
+        title: TITLE_PLACEHOLDER,
         description:
           'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.',
         drawing: Drawing.DiaryToPaint,

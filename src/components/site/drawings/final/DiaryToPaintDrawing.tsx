@@ -27,10 +27,10 @@ const PEN = {
   /** A keyword's translation: larger than the keyword, and paler */
   translation: classNames(
     diaryItalicFont.className,
-    'fill-ink-soft text-[11px] italic',
+    'fill-ink-soft text-[9px] italic',
   ),
   /** The painting's hairline edge */
-  edge: 'fill-none stroke-hairline stroke-1',
+  edge: 'fill-none stroke-ink-faint stroke-1',
   /** A rod the painting hangs between, like a hanging scroll's */
   rod: 'fill-none stroke-ink-soft stroke-2 [stroke-linecap:round]',
 };
@@ -40,7 +40,7 @@ const PAGE = {left: 40, top: 36, width: 150, height: 262};
 const MARGIN_X = 51;
 
 /** The date, on the page's first line */
-const DATE = {text: 'Oct 10 2026', left: 60, baseline: 60};
+const DATE = {text: 'Oct 10 2026', left: 60, baseline: 86};
 
 /** A line of scribble: where it starts, its height and its length in bumps */
 interface Scribble {
@@ -87,7 +87,7 @@ const KEYWORDS: readonly Keyword[] = [
     left: 80,
     lineY: 111,
   },
-  {keyword: '抱抱你', translation: 'a hug for you', left: 90, lineY: 179},
+  {keyword: '抱抱你', translation: 'a hug for you', left: 80, lineY: 179},
   {
     keyword: '一件件的去做',
     translation: 'do one thing at a time',
@@ -149,6 +149,7 @@ export const DiaryToPaintDrawing = ({label}: DrawingProps) => {
     return (
       <>
         <image
+          className="[[data-theme=ink]_&]:brightness-75"
           href={paintingSrc}
           x={left}
           y={top}
@@ -176,9 +177,15 @@ export const DiaryToPaintDrawing = ({label}: DrawingProps) => {
   const {left, top, width, height} = PAGE;
   return (
     <DrawingFrame label={label} {...CASE_DRAWING_CANVAS}>
+      <desc>hidden</desc>
       {drawRect(left, top, width, height, SKETCH.box)}
       {drawPath(`M${MARGIN_X} ${top}V${top + height}`, SKETCH.quietLine)}
-      <text className={PEN.date} x={DATE.left} y={DATE.baseline}>
+      <text
+        className={PEN.date}
+        x={DATE.left}
+        y={DATE.baseline}
+        transform="translate(2 0)"
+      >
         {DATE.text}
       </text>
       {SCRIBBLES.map(({left: scribbleLeft, y, bumps}) => (
@@ -187,7 +194,8 @@ export const DiaryToPaintDrawing = ({label}: DrawingProps) => {
         </g>
       ))}
       {KEYWORDS.map(renderKeyword)}
-      {drawRightArrow(ARROW.fromX, ARROW.y, ARROW.toX)}
+      {drawPath(`M${ARROW.fromX} ${ARROW.y}H${ARROW.toX}`)}
+      {drawPath(`M${ARROW.fromX + 6} ${ARROW.y - 4}L${ARROW.fromX} ${ARROW.y}L${ARROW.fromX + 6} ${ARROW.y + 4}`)}
       {renderPainting()}
     </DrawingFrame>
   );
