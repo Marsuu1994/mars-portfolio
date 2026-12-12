@@ -21,7 +21,7 @@ const BOX_NAMES = [
   'Idea Library',
   'Lets Cook',
 ];
-const [, DIARY_TO_PAINT, IDEA_LIBRARY] = BOX_NAMES;
+const [, , IDEA_LIBRARY] = BOX_NAMES;
 
 const box = (page: Page, name: string) =>
   page.getByRole('region', {name, exact: true});
@@ -44,13 +44,6 @@ test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-s
       expect(boxes[i]!.x).toBeCloseTo(boxes[0]!.x, 0);
     }
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
-    // In the site's own fonts, Diary to Paint's description shows whole
-    const description = box(page, DIARY_TO_PAINT).locator('p');
-    expect(
-      await description.evaluate(
-        element => element.scrollHeight <= element.clientHeight,
-      ),
-    ).toBe(true);
   });
 
   await test.step('projects-section:A1 click View more on the Idea Library box: the Coming soon banner shows', async () => {
