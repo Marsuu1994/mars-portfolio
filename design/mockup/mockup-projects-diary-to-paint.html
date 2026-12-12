@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup · Projects · Diary to Paint</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+
+<!-- Projects · Diary to Paint box · round 2 (2026-12-11): V1 picked; keywords in Chinese, a smaller English line under each.
+     The Diary to Paint box is the second of the Projects section's boxes (design/specs/projects-section.md). Its picture
+     today is a placeholder sketch: a diary page, an arrow, and a painting on an easel. This round keeps the diary page,
+     masked as scribbled lines but with a few of the diary's own words left readable, and puts the real painting on the
+     right. Four ways to fit a 1:2 painting into the 4:3 picture, and three proposed keyword sets to switch between.
+     Privacy: only the proposed keywords are written in this file. Every other word of the diary is drawn as a scribble,
+     so the diary's text is not in the page source. -->
+<!-- Review shell: four tabs, not part of the site. 设计 holds the box; 决策 holds each round; 注释 lists what the design
+     adds; 大纲 is the spec outline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Serif+SC:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+/* ===== the review shell ===== */
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --fg: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1917; --panel: #232220; --fg: #ebe9e4; --muted: #9b968e; --hair: rgba(235, 233, 228, 0.12); --red: #e8695a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.review-bar {
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 2px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.review-bar button[aria-selected="true"] { color: var(--panel); background: var(--fg); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; overflow-y: auto; }
+.pane[hidden] { display: none !important; }
+@media (max-width: 440px) {
+  .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
+}
+
+/* ===== 设计 ===== */
+.design-inner { max-width: 1180px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; }
+@media (max-width: 700px) { .design-inner { padding-left: 12px; padding-right: 12px; } .card { padding: 12px 10px; } }
+.intro h2 { margin: 0 0 4px; font: 600 17px/1.3 var(--font); }
+.intro p { margin: 0 0 4px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; position: sticky; top: 0; z-index: 5; padding: 8px 0; background: var(--bg); }
+.seg { display: flex; align-items: center; gap: 6px; }
+.seg > span { font: 500 12px/1 var(--mono); color: var(--muted); }
+.seg button { font: 500 12.5px/1 var(--font); color: var(--muted); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { color: var(--panel); background: var(--fg); border-color: var(--fg); }
+.card { display: grid; gap: 8px; align-content: start; padding: 14px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel); min-width: 0; }
+.rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.rank.best { color: var(--red); }
+.card h3 { margin: 0; font: 600 15px/1.35 var(--font); }
+.card p { margin: 0; font-size: 13px; line-height: 1.55; }
+.card .cost { color: var(--muted); }
+.frames { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+
+/* ===== 决策, 注释, 大纲 ===== */
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+.doc-inner h2 { margin: 0; font: 600 16px/1.3 var(--font); }
+.doc-inner h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc-inner ol, .doc-inner ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc-inner p { margin: 0; color: var(--muted); }
+.doc-inner code { font: 12px/1.4 var(--mono); }
+.outline ul { margin: 4px 0 0; padding-left: 18px; list-style: circle; display: grid; gap: 4px; }
+.ask { color: var(--red); }
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--fg); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+.kw { font-family: "Noto Serif SC", "Source Serif 4", serif; }
+
+/* ===== the site's two themes (src/app/globals.css), on the drawn boxes only ===== */
+.t-paper, .t-ink { --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.t-paper { --card: #fdfcf9; --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6; --hairline: rgba(27, 26, 24, .12); --accent: #b3262a; --accent-text: #b3262a; --shadow: rgba(40, 34, 26, .16); }
+.t-ink { --card: #262523; --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e; --hairline: rgba(235, 233, 228, .12); --accent: #d8443f; --accent-text: #e8695a; --shadow: rgba(0, 0, 0, .45); }
+
+/* ===== the sketch pen (src/components/site/drawings/common/sketchStyles.ts) ===== */
+.l { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.lt { fill: none; stroke: var(--ink-soft); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.q { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-linecap: round; }
+.box { fill: var(--card); stroke: var(--ink-soft); stroke-width: 1.3; }
+.bg { fill: var(--card); stroke: none; }
+.edge { fill: none; stroke: var(--hairline); stroke-width: 1; }
+.shadow { fill: var(--shadow); }
+.acc { fill: var(--accent); }
+.thread { fill: none; stroke: var(--ink-muted); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 2 3; }
+.kwt { fill: var(--ink); font-family: "Noto Serif SC", serif; font-weight: 500; }
+.ent { fill: var(--ink-soft); font: italic 400 11px "Source Serif 4", serif; }
+.dat { fill: var(--ink-muted); font: italic 400 10px "Source Serif 4", serif; }
+
+/* ===== the display box (src/components/ui/display-box/), a box with one case (BOX-13) ===== */
+.bframe { margin: 0; min-width: 0; }
+.bframe.desk { flex: 0 1 740px; }
+.bframe.phone { flex: 0 1 358px; max-width: 358px; }
+.bframe figcaption { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.dbox { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--hairline); border-radius: 3px; background-color: var(--card); background-image: var(--paper-grain); color: var(--ink); }
+.seal { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hairline); padding: 9px 14px; font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .22em; color: var(--ink-soft); text-transform: uppercase; }
+.seal .dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--accent); }
+.pic { border-bottom: 1px solid var(--hairline); aspect-ratio: 4 / 3; }
+.pic svg { display: block; width: 100%; height: 100%; }
+.txt { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; min-width: 0; }
+.txt .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.txt h4 { margin: 0; min-width: 0; color: var(--ink); font: 600 16px/1.3 Geist, var(--font); letter-spacing: -.005em; }
+.txt .more { flex-shrink: 0; white-space: nowrap; color: var(--accent-text); font: 400 12px/1.3 Geist, var(--font); letter-spacing: .02em; }
+.txt p { margin: 0; color: var(--ink-muted); font: 400 13.5px/1.5 Geist, var(--font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body>
+<nav class="review-bar" role="tablist" aria-label="Review">
+  <button role="tab" aria-selected="true" data-pane="design">设计<span class="en"> Design</span></button>
+  <button role="tab" aria-selected="false" data-pane="decisions">决策<span class="en"> Decisions</span></button>
+  <button role="tab" aria-selected="false" data-pane="notes">注释<span class="en"> Notes</span></button>
+  <button role="tab" aria-selected="false" data-pane="outline">大纲<span class="en"> Outline</span></button>
+</nav>
+
+<main class="pane" id="design">
+<div class="design-inner">
+  <div class="intro">
+    <h2>Projects · Diary to Paint 卡片 · final version · decided 2026-12-12</h2>
+    <p>整个 display box：V1 整幅立轴的图，日期 Oct 10 2026，三个关键词，ink 主题下原画不调暗；标题 Painting what I wrote down，简介 Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.</p>
+    <p>每一轮的选择和取舍在决策 tab。</p>
+  </div>
+  <div class="controls">
+    <div class="seg" id="themeSeg"><span>主题</span>
+      <button data-theme="paper" aria-pressed="true">paper</button>
+      <button data-theme="ink" aria-pressed="false">ink</button>
+    </div>
+  </div>
+  <div id="variants" style="display:grid;gap:14px"></div>
+</div>
+</main>
+
+<main class="pane" id="decisions" hidden>
+<div class="doc-inner">
+  <h2>决策 · Decisions</h2>
+  <p>每一轮的选择和取舍，最新的在最上面。</p>
+
+  <section class="round">
+    <h3><span>R5 · 2026-12-12</span>定档：标题 T4，简介 D2</h3>
+    <dl>
+      <dt>选择</dt><dd>标题 T4 Painting what I wrote down；简介 D2 Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste. 整个 display box 定档。</dd>
+      <dt>去掉</dt><dd>标题 T1 My diary, painted · T2 Turning diary pages into paintings · T3 Words in, a painting out · T5 A diary entry, made vivid · T6 From feelings to paint；简介 D1（流程版，art style I chose）、D3 和 D4（情绪为骨，意象为肉，风格为皮）、D5（feelings set the shape）。</dd>
+      <dt>取舍</dt><dd>T4 只有 26 个字母，手机上和 View more 同一行放得下。D2 95 个字母，手机上刚好两行；再加字会被截掉。</dd>
+    </dl>
+  </section>
+
+  <section class="round">
+    <h3><span>R4 · 2026-12-12</span>图定稿；标题和简介出几版</h3>
+    <dl>
+      <dt>选择</dt><dd>图定稿：R3 的样子，只把“一件件的去做”的英文改成 do one thing at a time。ink 主题下原画不调暗，两个主题下是同一张图。</dd>
+      <dt>这一轮</dt><dd>标题和简介各出几版，放进卡片里切换着看。标题照“把日记文字变成一幅生动的画”的意思，要抓眼球。简介照你说的流程：从文字里提取情绪分布和意象，再用模型出图，把你选的艺术风格融进去；另有几版用“情绪为骨，意象为肉，风格为皮”的说法。</dd>
+      <dt>取舍</dt><dd>标题和 View more 在同一行，手机上太长会挤；简介最多两行，手机上超过约 95 个字母会被截掉，每个选项右边标了字数。描述出图的那一步我写成 image model，因为原画是图像模型生成的；你想写 LLM 就改。</dd>
+      <dt>待定</dt><dd>
+        <ul>
+          <li>标题和简介：R5 定为 T4 和 D2。</li>
+        </ul>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="round">
+    <h3><span>R3 · 2026-12-11</span>三个关键词，中文小英文大，加日期，去掉标签</h3>
+    <dl>
+      <dt>选择</dt><dd>关键词用 B 组的前三个：伸出触角向外求 · 抱抱你 · 一件件的去做。日记页顶上写日期 Oct 10 2026。中文和英文的大小对调：中文小一号，英文大一号。图里的 DIARY、PAINTING 标签去掉。</dd>
+      <dt>去掉</dt><dd>关键词组 C（画上两句）和切换按钮；B 组的第四个词“检察官”。</dd>
+      <dt>怎么读的</dt><dd>“画前三句”我读成“用 B 组前三个关键词”，不是日记的前三句：日记原文只有关键词能进公开仓库。读错了告诉我。</dd>
+      <dt>怎么画</dt><dd>中文 Noto Serif SC 10px（图内尺寸），<code>--ink</code>；英文 Source Serif 4 斜体 11px，<code>--ink-soft</code>，和中文左对齐，占掉下一行涂抹线。日期 Source Serif 4 斜体 10px，<code>--ink-muted</code>，在日记页第一行。去掉标签后，日记、箭头、画整体上移 8，在图里上下居中。</dd>
+      <dt>取舍</dt><dd>英文比中文大，读起来英文是主、中文是原文，和网站全英文的正文一致；中文在手机上约 8px，偏小。日期是英文写法，和网站一致。</dd>
+      <dt>待定</dt><dd>
+        <ul>
+          <li>英文翻译：R4 只改了 one thing at a time → do one thing at a time，其余照旧。</li>
+          <li>ink 主题下原画：R4 定为不调暗。</li>
+        </ul>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="round">
+    <h3><span>R2 · 2026-12-11</span>选 V1；关键词中文，下面小字英文</h3>
+    <dl>
+      <dt>选择</dt><dd>V1 整幅立轴：左日记、箭头、右边整幅原画，上下两根轴。日记里的关键词用中文，每个下面一行小一号的英文翻译。</dd>
+      <dt>去掉</dt><dd>V3 关键词连线、V2 裁一个窗、V4 画铺满（各自是什么见 R1）。关键词组 A 也去掉了：它的词在日记里本来就是英文，和“关键词要中文”对不上。</dd>
+      <dt>怎么画</dt><dd>英文小字占掉关键词下面那一行涂抹线的位置，所以日记页的行距和页面大小都不变。英文用 Source Serif 4 斜体 8px（图内尺寸），<code>--ink-muted</code>，和中文左对齐。</dd>
+      <dt>取舍</dt><dd>英文小字在手机上约 6px，偏小；再放大就要占两行涂抹线，日记页会显得空。</dd>
+      <dt>待定</dt><dd>
+        <ul>
+          <li>关键词组：R3 定为 B 组前三个。</li>
+          <li>英文翻译：仍待定，见 R3。</li>
+          <li>日期：R3 定为 Oct 10 2026；ink 下原画调暗仍待定。</li>
+        </ul>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="round">
+    <h3><span>R1 · 2026-12-11</span>四种放法 × 三组关键词，等你挑</h3>
+    <dl>
+      <dt>要求</dt><dd>左边日记和现在差不多，但留几个关键词不遮；右边放这幅原画。只做 Diary to Paint 这一个卡片。</dd>
+      <dt>方案</dt><dd>
+        <ol>
+          <li><b>V3 关键词连线（推荐）</b>：整幅画，每个关键词一条点线连到画里对应的场景，末端一个红点。卡片本身讲清了这个项目在做什么：日记里的一句话变成画里的一处。取舍：线多了会乱，关键词最好不超过 4 个；手机上画只有约 100px 宽。</li>
+          <li><b>V1 整幅立轴</b>：和现在的 sketch 结构一样，画架换成上下两根轴的竖幅。最安静，改动最小（Principle 1.2）。取舍：关键词和画之间没有对应，画在手机上很小。</li>
+          <li><b>V2 裁一个窗</b>：右边只露画的中段（拥抱、八角格、检察官），细节看得清。取舍：画上的两句英文和顶部、底部都被裁掉，C 组关键词就对不上了。</li>
+          <li><b>V4 画铺满，日记压角</b>：画横向裁一条铺满整个图，日记做成一张小纸条斜压在左下。第一眼最有冲击。取舍：只剩画的约三分之一，纸条盖住左边的八角格；和其它三个盒子的 sketch 风格差别最大（Principle 5.1）。</li>
+        </ol>
+      </dd>
+      <dt>关键词</dt><dd>三组都是日记里的原词，没有改写，也没有翻译。<b>A</b>：日记里本来就是英文的词（overwhelmed · judge · back to the present），网站保持全英文。<b>B</b>：画里四个场景各一个词（伸出触角向外求 · 抱抱你 · 一件件的去做 · 检察官）。<b>C</b>：只留和画上两句英文对应的两句（伸出触角向外求 ↔ when I reach outward；事情可以一件件的去做 ↔ one thing at a time）。日记里提到的其他人一律不露。</dd>
+      <dt>待定</dt><dd>
+        <ul>
+          <li class="ask">留哪组关键词，或者你自己挑几个词。</li>
+          <li class="ask">网站目前只用英文（AGENTS.md），B、C 会让中文出现在页面上。设计语言允许“有意义的地方”用中文，这里算不算由你定。</li>
+          <li class="ask">原画在 ink 主题下颜色不变（像 Workbench 的视频），米色边在深色卡片上比较亮。要不要加一层淡淡的暗化？</li>
+          <li class="ask">现在的 sketch 日记页上有个 OCT 12 日期，是占位。这一轮先去掉了；要放真实日期的话告诉我。</li>
+          <li>标题和描述还是 placeholder，等你写。</li>
+        </ul>
+      </dd>
+    </dl>
+  </section>
+
+  <h3>参考 · Research</h3>
+  <ul class="research">
+    <li><b>本站已有的结构</b>：现在的 Diary sketch 就是左日记、箭头、右画（<code>src/components/site/drawings/DiarySketch.tsx</code>）；V1 只把画换成真图。</li>
+    <li><b>本站已有的线</b>：已定稿的图用一条淡淡的点线连到节点、末端红点（<code>SKETCH.thread</code>，Future 卡片 PR #86）；V3 的连线沿用同一种笔。</li>
+    <li><b>竖幅放进横框</b>：国画立轴、手卷展示时常见三种处理：整幅缩小挂起来、只取一段局部、或者铺满后裁切。V1、V2、V4 对应这三种。</li>
+  </ul>
+</div>
+</main>
+
+<main class="pane" id="notes" hidden>
+<div class="doc-inner">
+  <h2>注释 · Notes</h2>
+  <p>设计加入的每个行为；没有列在这里的，都不属于设计。</p>
+  <h3>Picture</h3>
+  <ul>
+    <li>图里什么都不动（projects-section.md MO-1），也不能点（R1）。</li>
+    <li>日记页的其它字画成涂抹的波浪线，和现在的 sketch 一样（<code>drawScribble</code>）。<b>只有选中的关键词是真的文字</b>，日记的其余内容不在网页源码里。</li>
+    <li>关键词按它们在日记里出现的先后各占一行，位置在行里的哪里各不相同，像写在一句话中间。</li>
+    <li>日记页第一行是日期 Oct 10 2026：Source Serif 4 斜体 10px，<code>--ink-muted</code>。</li>
+    <li>三个关键词和英文：伸出触角向外求 / reach outward，抱抱你 / a hug for you，一件件的去做 / do one thing at a time。关键词用 Noto Serif SC（设计语言里的宋体）10px，<code>--ink</code>。下面一行是它的英文翻译，比中文大：Source Serif 4 斜体 11px，<code>--ink-soft</code>，和中文左对齐，占掉那一行的涂抹线。其余行是涂抹线，<code>--ink-faint</code>。</li>
+    <li>图里没有文字标签；日记、箭头、画在图里上下居中。</li>
+    <li>右边是整幅原画，高度略低于日记页，上下各一根轴（2px 的 <code>--ink-soft</code> 线，比画两边各宽出 7）。中间一个向右的箭头。</li>
+    <li>原画是一张图片，不跟主题变色，ink 主题下也不调暗；日记页、箭头、轴跟主题走。</li>
+    <li>手机宽度下整个图按 4:3 一起缩小，没有单独的手机版布局。</li>
+  </ul>
+  <h3>Image</h3>
+  <ul>
+    <li>原图 720 × 1456 JPEG，约 270 KB，这个 PR 放在 <code>design/mockup/assets/</code> 只供样稿用；实现时按 AGENTS.md 放进 <code>public/</code>（照片类）。</li>
+  </ul>
+</div>
+</main>
+
+<main class="pane" id="outline" hidden>
+<div class="doc-inner outline">
+  <h2>大纲 · Spec outline</h2>
+  <p>按定稿写（R5）。</p>
+  <h3>Context</h3>
+  <ul>
+    <li>Diary to Paint 的 picture 从 placeholder sketch 换成一张 drawing：左边 diary page，右边 Mars 用 AI 生成的原画（painting）。</li>
+    <li>Keyword：日记里留下不遮的三个中文原词，每个下面一行英文 translation：伸出触角向外求 / reach outward，抱抱你 / a hug for you，一件件的去做 / do one thing at a time。其余的字画成 scribble。</li>
+    <li>Date：日记页顶上的日期 Oct 10 2026。</li>
+    <li>Painting：一张照片类图片（photo），720 × 1456，不跟 theme 变色。</li>
+  </ul>
+  <h3>Picture</h3>
+  <ul>
+    <li>Diary page 在左：box、margin line、第一行 date，然后若干行 scribble；keyword 按日记里的先后各占一行，它的 translation 占下一行，字比 keyword 大、颜色更淡。</li>
+    <li>Picture 里没有文字标签。</li>
+    <li>中间一个向右的 arrow。</li>
+    <li>Painting 在右：整幅显示，一条 hairline 边，上下各一根 rod，比 painting 两边略宽。</li>
+    <li>两个 theme 下 painting 一样，ink 下不调暗；其它部分跟 theme 走。</li>
+    <li>Picture 不能点，不动（沿用 R1、MO-1）。</li>
+  </ul>
+  <h3>Content</h3>
+  <ul>
+    <li><code>Drawing.Diary</code> 换成定稿的 drawing（移入 <code>drawings/final/</code>，删掉 <code>DiarySketch</code>）。</li>
+    <li><code>drawingLabel</code>：待你定关键词后再写。</li>
+    <li>Title：Painting what I wrote down。Description：Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.</li>
+  </ul>
+</div>
+</main>
+
+<script>
+/* ===== the drawing ===== */
+const IMG = 'assets/diary-to-paint-painting.jpg';
+const IMG_W = 720, IMG_H = 1456;
+
+/* The keywords left readable: the diary's own words, as written there, in the order they appear in it.
+   en: the English line under it (a draft translation for Mars to edit). at: where on its line the word sits (0 left, 1 right). */
+const DIARY_DATE = 'Oct 10 2026';
+const WORDS = [
+  {t: '伸出触角向外求', en: 'reach outward', at: .5},
+  {t: '抱抱你', en: 'a hug for you', at: .6},
+  {t: '一件件的去做', en: 'do one thing at a time', at: .1},
+];
+
+let uid = 0;
+const isCjk = ch => /[㐀-鿿＀-￯]/.test(ch);
+const textWidth = (text, size) => [...text].reduce((sum, ch) => sum + (isCjk(ch) ? size : ch === ' ' ? size * .26 : size * .46), 0);
+const scribble = (left, y, bumps) => bumps > 0 ? `<path class="q" d="M${left} ${y}q5 -4 10 0${'t10 0'.repeat(bumps - 1)}"/>` : '';
+const arrow = (from, y, to) => `<path class="l" d="M${from} ${y}H${to}M${to - 6} ${y - 4}L${to} ${y}L${to - 6} ${y + 4}"/>`;
+
+/* A diary page: its box, its margin, its date, its scribbled lines, and the keywords left readable, each with its English line under it.
+   Returns the svg and where each word ends. */
+function diaryPage({x, y, w, h, words, date, size = 10, enSize = 11, step = 17}) {
+  const parts = [`<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`, `<path class="q" d="M${x + 11} ${y}V${y + h}"/>`];
+  const anchors = [];
+  const left = x + 20, right = x + w - 10;
+  if (date) parts.push(`<text class="dat" x="${left}" y="${y + 24}">${date}</text>`);
+  const top = y + 24 + (date ? step : 0);
+  const lines = Math.floor((h - 34 - (date ? step : 0)) / step) + 1;
+  const lineOf = words.map((_, index) => Math.min(lines - 2, Math.round((index + .5) * lines / words.length - .5)));
+  for (let line = 0; line < lines; line++) {
+    const lineY = top + line * step;
+    const wordIndex = lineOf.indexOf(line);
+    if (wordIndex < 0 && lineOf.includes(line - 1)) continue;
+    const lineEnd = line === lines - 1 && wordIndex < 0 ? left + (right - left) * .45 : right - ((line * 7) % 3) * 10;
+    if (wordIndex < 0) { parts.push(scribble(left, lineY, Math.floor((lineEnd - left) / 10))); continue; }
+    const word = words[wordIndex];
+    const width = textWidth(word.t, size);
+    const blockWidth = Math.min(right - left, Math.max(width, textWidth(word.en, enSize)));
+    const startX = left + Math.floor((right - left - blockWidth) * word.at / 10) * 10;
+    parts.push(scribble(left, lineY, Math.floor((startX - 4 - left) / 10)));
+    parts.push(`<text class="kwt" x="${startX.toFixed(1)}" y="${lineY + 4}" font-size="${size}">${word.t}</text>`);
+    const after = Math.ceil((startX + width + 4 - left) / 10) * 10 + left;
+    parts.push(scribble(after, lineY, Math.floor((right - after) / 10)));
+    parts.push(`<text class="ent" x="${startX.toFixed(1)}" y="${lineY + 16}">${word.en}</text>`);
+    anchors.push({x: startX + width, y: lineY, word});
+  }
+  return {svg: parts.join(''), anchors};
+}
+
+/* The whole painting, h tall, its top-left at x, y. */
+function wholePainting(x, y, h) {
+  const w = h * IMG_W / IMG_H;
+  return {w, svg: `<image href="${IMG}" x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" preserveAspectRatio="none"/><rect class="edge" x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}"/>`,
+    sceneAt: ([sceneX, sceneY]) => [x + sceneX / IMG_W * w, y + sceneY / IMG_H * h]};
+}
+
+const frame = (inner, label) => `<svg viewBox="0 0 444 333" role="img" aria-label="${label}">${inner}</svg>`;
+
+const VARIANTS = [
+  {id: 'V1', best: true, title: 'V1 · 整幅立轴',
+    text: '和现在的 sketch 一样：左日记，箭头，右边一幅画。画架换成上下两根轴的竖幅，整幅都在。日记顶上写日期，三个关键词是中文，每个下面一行大一号的英文。图里没有文字标签。',
+    cost: '代价：中文在手机上约 8px，偏小；画在手机上约 95px 宽。ink 主题下原画不调暗。',
+    draw(words) {
+      const diary = diaryPage({x: 40, y: 36, w: 150, h: 262, words, date: DIARY_DATE});
+      const painting = wholePainting(264, 38, 256);
+      const rodLeft = 264 - 7, rodRight = 264 + painting.w + 7;
+      return diary.svg + arrow(204, 167, 240) + painting.svg +
+        `<path class="l" d="M${rodLeft} 36H${rodRight.toFixed(1)}M${rodLeft} 296H${rodRight.toFixed(1)}" style="stroke-width:2"/>`;
+    }},
+];
+
+/* The box's text, as decided. */
+const TITLE = 'Painting what I wrote down';
+const DESCRIPTION = 'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.';
+const caseText = () => `<div class="txt"><div class="row"><h4>${TITLE}</h4><span class="more">View more <span aria-hidden="true">→</span></span></div><p>${DESCRIPTION}</p></div>`;
+const box = (variant, words, theme, width) => {
+  const labelText = 'A diary page with most words scribbled out and a few left readable, beside the painting made from it';
+  return `<figure class="bframe ${width} t-${theme}"><div class="dbox"><div class="seal"><span class="dot"></span><span>Diary to Paint</span></div><div class="pic">${frame(variant.draw(words), labelText)}</div>${caseText()}</div><figcaption>${width === 'desk' ? 'desktop · 约 740 宽' : 'phone · 358 宽'} · ${theme}</figcaption></figure>`;
+};
+
+let currentTheme = 'paper';
+function render() {
+  const words = WORDS;
+  document.getElementById('variants').innerHTML = VARIANTS.map((variant, index) =>
+    `<section class="card"><div class="rank best">final version · decided 2026-12-12</div><h3>${variant.title}</h3><p>${variant.text}</p><p class="cost">${variant.cost}</p><div class="frames">${box(variant, words, currentTheme, 'desk')}${box(variant, words, currentTheme, 'phone')}</div></section>`).join('');
+}
+const wire = (segId, attr, set) => document.querySelectorAll(`#${segId} button`).forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll(`#${segId} button`).forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  set(button.dataset[attr]); render();
+}));
+wire('themeSeg', 'theme', value => { currentTheme = value; });
+
+render();
+document.fonts && document.fonts.ready.then(render);
+
+/* ===== the review shell's tabs ===== */
+const tabs = document.querySelectorAll('.review-bar button');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+  document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== tab.dataset.pane; });
+}));
+</script>
+</body>
+</html>
