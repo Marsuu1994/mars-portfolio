@@ -317,7 +317,8 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <li>图里用 <code>--ink</code> / <code>--ink-soft</code> 画的 stroke 和非文字 fill 改用 <code>--line</code>，并带 <code>--line-glow</code>：共用画笔 <code>figurePen.tsx</code>（<code>PEN.line</code>、<code>PEN.box</code>、<code>PEN.shell</code>、<code>PEN.solid</code>）、<code>sketchStyles.ts</code>、<code>spec-bound-autonomy/scene.ts</code>，和各张图里自己写的类（McpPlanner、AgenticWorkflow、FutureDirections、DiaryToPaint 等）。</li>
   <li>Spec-Bound Autonomy 动画里的信号点和锁（<code>--ink</code> / <code>--ink-soft</code> 画的）也用 <code>--line</code> 并带光；变绿（pass）或变红的状态保持自己的颜色。</li>
   <li>字（<code>PEN.word</code>、<code>PEN.heading</code> 等）不变。</li>
-  <li>光用一个 Tailwind <code>@utility</code>（例如 <code>line-glow</code>）挂 <code>filter: var(--line-glow)</code>，或者每张图一个共享的 SVG <code>&lt;filter&gt;</code> 挂在一组上；按 SVG 动图性能测试 session 的结论选（逐元素 CSS 滤镜在动画里每帧重绘，手机上要实测）。</li>
+  <li>光挂在每个发光的元素上：一个 Tailwind <code>@utility</code>（例如 <code>line-glow</code>）写 <code>filter: var(--line-glow)</code>，两个主题各自在 <code>--line-glow</code> 里给出自己的两层 <code>drop-shadow</code>。不挂在整组或整张图上：那样字也会发光。</li>
+  <li>性能（SVG 动图性能测试 session 测的，Spec-Bound Autonomy 播放中，CPU 降速 4 倍，关掉烟花和 About 动画）：不发光 1078 ms/s CPU；逐元素 CSS 滤镜 +16%（手机 +15%）；逐元素 SVG <code>&lt;filter&gt;</code> +10%（手机 +11%），差别在约 10% 的测量波动内。桌面和手机都保持约 60fps，没有长帧；暂停时不耗。整张图挂一个滤镜在手机上反而掉到 57fps、出现 16 个长帧。所以用逐元素的 CSS 滤镜：和 theme 变量最合得来，代价和 SVG 滤镜差不多。</li>
   <li>字和线现在共用 <code>--ink</code> / <code>--ink-soft</code>，所以不是只改变量的值：线条的颜色类要换成新的 <code>line</code> 类，字的类不动。</li>
   <li>测试：component 测试检查一条线用的是 <code>--line</code> 并带光，一个字仍是原来的颜色。</li>
 </ul>
