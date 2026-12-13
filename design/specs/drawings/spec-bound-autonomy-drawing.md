@@ -2,7 +2,7 @@
 
 ## Context
 
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, in the product section ([product-section.md](./product-section.md)). It shows how a change goes from the spec to prod. Its parts:
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, in the product section ([product-section.md](../product-section.md)). It shows how a change goes from the spec to prod. Its parts:
   - Stele: the stone under the owner's figure that the owner writes the spec on.
   - Harness: the dashed box with Claude in it, where the build is made from the spec.
   - Gates: four boxes in a column, one for each kind of test, each checking one spec item.
