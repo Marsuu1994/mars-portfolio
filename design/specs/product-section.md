@@ -19,15 +19,16 @@
 - Case (display-box.md): each card holds three for now. A case's title, description and drawing are the owner's to write; until a case is written, it shows a placeholder for each.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case. It shows how a change goes from the spec to prod, and it is the only drawing in the section that moves. Its parts:
-  - Stele: the stone under my figure that I write the spec on. Its title is **SPEC**, and it lists four spec items, **ID-1** to **ID-4**.
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case. It shows how a change goes from the spec to prod. Its parts:
+  - Stele: the stone under the owner's figure that the owner writes the spec on.
   - Harness: the dashed box with Claude in it, where the build is made from the spec.
-  - Gates: four boxes in a column, one for each kind of test. Each gate checks one spec item, and has a lock at its right end, which is either shut or open.
+  - Gates: four boxes in a column, one for each kind of test, each checking one spec item.
+  - Lock: what each gate has, either shut or open.
   - Join: the **&** where the gates' four lines meet again.
   - PROD: the Mars Workbench app at the right end, where the build ships.
   - REDO: the red dashed line from the join back to the harness, along the bottom of the drawing.
   - Signals: small dots that run along the lines while the drawing plays. An ink one carries the spec from the stele into the harness, and red ones, each with a soft red glow, carry the build from the harness through the gates.
-- Round: one go of the build from the harness through the four gates. The drawing plays two.
+- Round: one go of the build from the harness through the four gates.
 
 ## Section
 
@@ -70,7 +71,7 @@
 
 ### Spec-Bound Autonomy drawing
 
-- *(pending)* **SBA-1** The drawing shows, from left to right: my figure with the stele below it, the harness, the four gates in a column, the join and PROD. The harness, the join and PROD sit on one level line, and the harness sits halfway between the stele and the gates. Every line in the drawing is whole, in every frame: a failure shows only by a lock and a cross (SBA-7), never by a cut line.
+- *(pending)* **SBA-1** The drawing shows, from left to right: the owner's figure with the stele below it, the harness, the four gates in a column, the join and PROD. The harness, the join and PROD sit on one level line, and the harness sits halfway between the stele and the gates. Every line in the drawing is whole, in every frame: a failure shows only by a lock and a cross (SBA-7), never by a cut line.
 - *(pending)* **SBA-2** The stele's title, **SPEC**, is the largest and boldest word in the drawing. Under it, from top to bottom:
   - *(pending)* **SBA-2-1** **ID-1**, reading "Tap a card to mark it done";
   - *(pending)* **SBA-2-2** **ID-2**, reading "A done card flies into today’s ring";
@@ -78,7 +79,7 @@
 - *(pending)* **SBA-3** Each gate names its kind of test and the spec item it checks, from top to bottom **UNIT ID-1**, **COMP ID-2**, **INT ID-3** and **E2E ID-4**, with its lock at its right end. Each gate sits in the middle of its line, between the fork from the harness and the join.
 - *(pending)* **SBA-4** **REDO** is written in bold red on the way back from the join to the harness.
 - *(pending)* **SBA-7** A gate that fails shows its lock shut and red, with a red cross beside it.
-- *(pending)* **SBA-5** Before the drawing plays (MO-7), it shows its first frame: all four locks shut, no signal, no red cross and no red lock.
+- *(pending)* **SBA-5** Before the drawing plays (MO-7), it shows its first frame: all four locks shut, no red cross and no red lock.
 - *(pending)* **SBA-6** When the system asks for reduced motion, the drawing shows the moment the first round fails, and nothing more: the locks of UNIT, COMP and E2E open, the lock of INT shut and red with its red cross (SBA-7), and no signal.
 
 ## Motion
@@ -91,9 +92,9 @@
 
 - *(pending)* **MO-7** The first time at least half of the Spec-Bound Autonomy drawing is in the window, it starts playing from its first frame (SBA-5).
 - *(pending)* **MO-8** It plays two rounds, about 14 seconds in all. All the red signals move at the same pace:
-  - *(pending)* **MO-8-1** the ink signal carries the spec from the stele into the harness, and Claude works on it for about a second;
-  - *(pending)* **MO-8-2** first round: four red signals leave the harness together, and each goes into its gate, the nearest gates first. UNIT, COMP and E2E pass: each one's lock opens as its signal leaves the gate, and the signal runs on to the join. INT fails: its lock stays shut and turns red, its red cross flashes twice and stays, and its signal stays in the gate;
-  - *(pending)* **MO-8-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the three open locks shut. The red cross and the red lock go, and Claude works on the build again;
+  - *(pending)* **MO-8-1** the ink signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
+  - *(pending)* **MO-8-2** first round: four red signals leave the harness together, and each goes into its gate, the nearest gates first, and stays out of sight in it for about a second while the gate tests it. UNIT, COMP and E2E pass: each one's lock opens as its signal leaves the gate, and the signal runs on to the join. INT fails: its lock stays shut and turns red, its red cross flashes twice and stays, and its signal stays in the gate;
+  - *(pending)* **MO-8-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the three open locks shut. The harness's dashed box runs again for about a second, and the red cross and the red lock go;
   - *(pending)* **MO-8-4** second round: four red signals go out again and all four pass, each lock opening as its signal leaves the gate. The build ships into PROD, which shows a red ring for about a second.
 - *(pending)* **MO-9** A lock changes between shut and open at once, with no motion in between.
 - *(pending)* **MO-10** The drawing plays once and doesn't loop. At its end it stays on the shipped frame: all four locks open, the build gone into PROD, no red cross and no signal on the lines. It doesn't play again while the page stays open.
