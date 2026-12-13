@@ -1,7 +1,7 @@
 /**
  * Reads the Spec-Bound Autonomy drawing as a reader sees it at one moment:
  * each gate's lock and its colour, the red cross, the signals on the lines,
- * REDO's colour, the two red rings and the harness's dashed box. The component tests call it on the
+ * REDO's colour, the join's red ring, PROD's green ring and the harness's dashed box. The component tests call it on the
  * drawing's SVG; the e2e journeys pass it to the page, so it uses nothing
  * from outside its own body.
  */
@@ -150,7 +150,7 @@ export const readDrawing = (svg: SVGSVGElement) => {
     joinRing: shownShare(lastPartOf('&')),
     joinRingRed: getComputedStyle(lastPartOf('&')).stroke === red,
     prodRing: shownShare(lastPartOf('PROD')),
-    prodRingRed: getComputedStyle(lastPartOf('PROD')).stroke === red,
+    prodRingGreen: getComputedStyle(lastPartOf('PROD')).stroke === green,
     harnessDashOffset: parseFloat(getComputedStyle(dashedBox).strokeDashoffset),
   };
 };

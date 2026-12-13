@@ -639,7 +639,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       )!.at;
       expect(roundTwo).toBeGreaterThanOrEqual(secondRunEnd);
       const {leaves: secondLeaves} = checkRound(roundTwo, []);
-      // The build ships into PROD, which shows a red ring for about a second
+      // The build ships into PROD, which shows a green ring for about a second
       const shipFrame = firstFrame(
         frames,
         frame => buildSignals(frame).some(signal => signal.x > join.right),
@@ -654,7 +654,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       const {signal: shipEnd} = ship[ship.length - 1];
       expect(shipEnd!.x).toBeGreaterThan(prod.left);
       const prodRing = stretches(frames, frame => frame.prodRing > 0);
-      expect(frames.every(({prodRingRed}) => prodRingRed)).toBe(true);
+      expect(frames.every(({prodRingGreen}) => prodRingGreen)).toBe(true);
       expect(prodRing).toHaveLength(1);
       const [[ringStart, ringEnd]] = prodRing;
       expect(Math.abs(ringStart - ship[ship.length - 1].at)).toBeLessThan(0.2);

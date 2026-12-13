@@ -25,7 +25,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (Colour), and, at 50%, the guide lines under About's perfectionist |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
-| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing |
+| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships |
 | `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction: the Work figures' arrows |
 | `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure: the Work figures' tangles and nests |
 | `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |

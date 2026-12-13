@@ -80,8 +80,10 @@ export const PEN = {
     'fill-none stroke-ink-muted stroke-[1.2] [stroke-linecap:round]',
   quietRedoLabel:
     'fill-ink-muted font-mono text-[9.5px] font-bold tracking-[0.08em]',
-  /** The ring that lights the join or PROD for a moment */
+  /** The red ring that lights the join for a moment when a gate fails */
   ring: 'fill-none stroke-accent stroke-[1.2]',
+  /** The green ring that lights PROD for a moment when the build ships */
+  shipRing: 'fill-none stroke-pass stroke-[1.2]',
   /** A signal, in the theme's ink, and the soft glow of the same colour around it */
   signal: 'fill-ink',
   signalGlow: 'fill-ink opacity-22',

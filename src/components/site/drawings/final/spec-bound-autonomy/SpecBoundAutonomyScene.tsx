@@ -387,7 +387,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       </text>
       {playing && (
         <rect
-          className={PEN.ring}
+          className={PEN.shipRing}
           x={PROD_LEFT - 3.5}
           y={MIDDLE_Y - 23.5}
           width={47}
