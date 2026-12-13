@@ -1,4 +1,5 @@
 import {ClaudeIcon} from '../../common/ClaudeIcon';
+import {GlowDot} from '../../common/GlowDot';
 import {MePersona} from '../../common/MePersona';
 import {type SceneKind, isPlaying} from '../../common/movingDrawing';
 import {SKETCH} from '../../common/sketchStyles';
@@ -13,6 +14,7 @@ import {
   CLAUDE_SIZE,
   COLUMN_X,
   FLIGHT,
+  FOUND_OUTLINE,
   INBOX,
   INBOX_BACK,
   INBOX_FRONT,
@@ -61,11 +63,9 @@ const PLANE = 'M12 0L-10 -8L-4 0L-10 8L12 0Z';
 const SHEET_CREASE = 'M8 0L-8 0';
 const PLANE_CREASE = 'M12 0L-4 0';
 /** When the sheet folds */
-const FOLD = [0, 0.95, 1.55, PLAY_LENGTH];
+const FOLD = [0, AT.fold, AT.folded, PLAY_LENGTH];
 
-/** The idea's dot, its glow and its rays */
-const IDEA_RADIUS = 3.3;
-const GLOW_RADIUS = 6.5;
+/** The idea's four rays */
 const RAYS = 'M0 -9V-13M0 9V13M-9 0H-13M9 0H13';
 
 /** How small the card is in the tray, and as a spine, than on the desk */
@@ -175,11 +175,11 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
       </g>
       <rect
         className={PEN.foundOutline}
-        x={SPINE.left - 3}
-        y={SPINE.top - 10}
-        width={SPINE.width + 6}
-        height={SPINE.height + 13}
-        rx={2}
+        x={SPINE.left - FOUND_OUTLINE.side}
+        y={SPINE.top - FOUND_OUTLINE.above}
+        width={SPINE.width + FOUND_OUTLINE.side * 2}
+        height={SPINE.height + FOUND_OUTLINE.above + FOUND_OUTLINE.below}
+        rx={FOUND_OUTLINE.radius}
         opacity={0}
       >
         <animate
@@ -223,14 +223,24 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
           type="scale"
           {...eased(
             [0, 0, 1.3, 1, 1, 0, 0],
-            [0, 0.05, 0.3, 0.45, 0.85, 1.1, PLAY_LENGTH],
+            [
+              0,
+              AT.ideaPops,
+              AT.ideaPeaks,
+              AT.ideaSettles,
+              AT.ideaShrinks,
+              AT.ideaGone,
+              PLAY_LENGTH,
+            ],
           )}
         />
-        <circle className={PEN.ideaGlow} r={GLOW_RADIUS} />
-        <circle className={PEN.idea} r={IDEA_RADIUS} />
+        <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
         <g opacity={0}>
-          <animate attributeName="opacity" {...shownBetween(0.2, 0.6, 0.15)} />
-          <path className={PEN.redLine} d={RAYS} />
+          <animate
+            attributeName="opacity"
+            {...shownBetween(AT.raysShow, AT.raysGo, 0.15)}
+          />
+          <path className={SKETCH.fineAccentLine} d={RAYS} />
         </g>
       </g>
     </g>
@@ -241,12 +251,12 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     <g opacity={0}>
       <animate
         attributeName="opacity"
-        {...shownBetween(0.8, AT.landing - 0.05, 0.15)}
+        {...shownBetween(AT.sheetShows, AT.landing - 0.05, 0.15)}
       />
       <animateMotion
         path={FLIGHT}
         rotate="auto"
-        {...easedAlong([0, 0, 1, 1], [0, 1.6, AT.landing, PLAY_LENGTH])}
+        {...easedAlong([0, 0, 1, 1], [0, AT.takeOff, AT.landing, PLAY_LENGTH])}
       />
       <path className={SKETCH.fineBox} d={SHEET}>
         <animate
@@ -550,11 +560,10 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
           rotate="0"
           {...easedAlong([0, 0, 1, 1], [0, AT.pulled, AT.home, PLAY_LENGTH])}
         />
-        <circle className={PEN.ideaGlow} r={GLOW_RADIUS} />
-        <circle className={PEN.idea} r={IDEA_RADIUS} />
+        <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
       </g>
       <circle
-        className={PEN.redLine}
+        className={SKETCH.fineAccentLine}
         cx={ME.x}
         cy={ME.y}
         r={ME.radius + 4}

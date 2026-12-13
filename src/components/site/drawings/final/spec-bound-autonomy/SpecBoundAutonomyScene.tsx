@@ -223,7 +223,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       </>,
       <>
         <path className={PEN.redo} d={REDO_PATH} />
-        <path className={PEN.redMark} d={head} />
+        <path className={SKETCH.fineAccentLine} d={head} />
       </>,
     );
   };

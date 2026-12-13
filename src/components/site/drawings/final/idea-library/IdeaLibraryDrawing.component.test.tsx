@@ -192,7 +192,12 @@ const expectLastFrame = (moment: IdeaLibraryMoment) => {
   const {left: gapLeft, right: gapRight, top: gapTop, y: gapY} = gapPlace!;
   const {x: meX, top: meTop, right: meRight, bottom: meBottom} = me!;
   // IL-4-1: the card, numbered and tagged, pulled out at a slant from the gap, which is a dashed outline
-  expect(card).toMatchObject({shown: 1, written: 1, tagShown: 1});
+  expect(card).toMatchObject({
+    shown: 1,
+    written: 1,
+    tagShown: 1,
+    tagRed: true,
+  });
   expect(tilt).toBeLessThan(-3);
   expect(tilt).toBeGreaterThan(-10);
   expect(cardBottom).toBeGreaterThan(gapTop);
@@ -389,7 +394,14 @@ describe('the Idea Library drawing', () => {
       const {place: ideaPlace} = ideaFrames[0].idea;
       expect(ideaPlace!.x).toBeCloseTo(meX, 0);
       expect(ideaPlace!.y).toBeLessThan(meTop);
-      expect(ideaFrames.some(({idea}) => idea.raysShown === 1)).toBe(true);
+      // Four short rays, reaching out across and down from the dot
+      const {
+        idea: {rayCount, raysWidth, raysHeight},
+      } = ideaFrames.find(({idea}) => idea.raysShown === 1)!;
+      expect(rayCount).toBe(4);
+      expect(raysWidth).toBeGreaterThan(20);
+      expect(raysWidth).toBeLessThan(32);
+      expect(raysHeight).toBeCloseTo(raysWidth, 0);
       expect(
         frames
           .filter(({at}) => at > 1.2 && at < 2)
@@ -442,6 +454,7 @@ describe('the Idea Library drawing', () => {
         frames,
         ({cardInTray}) => cardInTray,
       );
+
       expect(landedAt - flight[flight.length - 1].at).toBeLessThan(0.4);
       // Its size in the tray, before it rises
       const trayWidth = Math.max(
@@ -452,6 +465,17 @@ describe('the Idea Library drawing', () => {
           )
           .map(({card}) => card.width),
       );
+
+      // While it rests in the tray, before it rises, the tray's front hides its lower part
+      const resting = frames.filter(
+        ({at, cardInTray, card}) =>
+          cardInTray &&
+          at >= landedAt &&
+          at < ROUND_ONE &&
+          card.place!.y === landedCard.place!.y,
+      );
+      expect(resting.length).toBeGreaterThan(5);
+      for (const {card} of resting) expect(card.hiddenBelowTray).toBe(true);
 
       // MO-2-3: the card rises out of the tray, then settles on the desk, growing, and Claude shows beside it
       const onDesk = firstFrame(
@@ -474,6 +498,10 @@ describe('the Idea Library drawing', () => {
       expect(deskPlace!.top).toBeGreaterThan(inboxLabel.bottom);
       expect(deskPlace!.bottom).toBeLessThan(meTop);
       expect(deskWidth).toBeGreaterThan(trayWidth * 2);
+      // Out of the tray, nothing hides it
+      expect(
+        frames.find(({at}) => at === settledAt)!.card.hiddenBelowTray,
+      ).toBe(false);
       const claudeShows = firstFrame(frames, ({claude}) => claude.shown === 1);
       expect(claudeShows.at).toBeLessThanOrEqual(settledAt);
       expect(claudeShows.at).toBeGreaterThan(landedAt);
@@ -495,8 +523,9 @@ describe('the Idea Library drawing', () => {
       const written = firstFrame(frames, ({card}) => card.written === 1);
       const {
         at: taggedAt,
-        card: {place: taggedPlace},
+        card: {place: taggedPlace, tagRed},
       } = firstFrame(frames, ({card}) => card.tagShown > 0.5);
+      expect(tagRed).toBe(true);
       expect(taggedAt).toBeGreaterThanOrEqual(written.at);
       expect(distance(taggedPlace!, deskPlace!)).toBeLessThan(1);
 
@@ -508,7 +537,7 @@ describe('the Idea Library drawing', () => {
       );
       const {
         at: spineAt,
-        spine: {tagShown: spineTagShown},
+        spine: {tagShown: spineTagShown, tagRed: spineTagRed},
         card: {shown: cardShownAsSpine},
       } = firstFrame(frames, ({spine}) => spine.shown === 1);
       const moving = framesBetween(frames, leaves.at, spineAt).filter(
@@ -524,6 +553,7 @@ describe('the Idea Library drawing', () => {
       expect(Math.abs(claudeFiling.place!.x - gapX)).toBeLessThan(20);
       // The spine stays there with its red tag, and Claude fades
       expect(spineTagShown).toBe(1);
+      expect(spineTagRed).toBe(true);
       expect(cardShownAsSpine).toBe(0);
       const {at: claudeGoneAt, spine: spineAsClaudeGoes} = firstFrame(
         frames,

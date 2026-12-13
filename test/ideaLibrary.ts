@@ -117,6 +117,35 @@ export const readIdeaLibrary = (svg: SVGSVGElement) => {
     );
   });
   const spineTag = spine?.nextElementSibling ?? undefined;
+  const isRed = (element: Element | undefined) =>
+    element !== undefined && getComputedStyle(element).fill === red;
+
+  /**
+   * Whether the tray's front hides the card's lower part: the card is drawn
+   * through a mask whose tray-shaped cut-out is there, opaque, now
+   */
+  const isHiddenBelowTray = (card: Element | undefined) => {
+    const masked = card?.closest('[mask]');
+    const reference = masked?.getAttribute('mask');
+    if (!reference || !trayFront) return false;
+    const id = reference.slice(
+      reference.indexOf('#') + 1,
+      reference.lastIndexOf(')'),
+    );
+    const cutOut = Array.from(
+      svg.querySelectorAll<SVGGraphicsElement>(`[id="${id}"] path`),
+    ).find(shape => getComputedStyle(shape).fill === 'rgb(0, 0, 0)');
+    if (!cutOut) return false;
+    const {x, y, width, height} = cutOut.getBBox();
+    const front = (trayFront as SVGGraphicsElement).getBBox();
+    return (
+      Number(getComputedStyle(cutOut).opacity) > 0.99 &&
+      x === front.x &&
+      y === front.y &&
+      width === front.width &&
+      height === front.height
+    );
+  };
   const foundOutline = all<SVGRectElement>('rect').find(
     rect => isDashed(rect) && getComputedStyle(rect).stroke === red,
   );
@@ -128,7 +157,10 @@ export const readIdeaLibrary = (svg: SVGSVGElement) => {
   // Each dot is drawn over its glow, so the last red circle is the dot
   const ideaDot = redDots.findLast(circle => !inMotion(circle));
   const backDot = redDots.findLast(inMotion);
-  const rays = ideaDot?.parentElement?.querySelector('g path') ?? undefined;
+  const rays =
+    ideaDot?.parentElement?.querySelector<SVGPathElement>('g path') ??
+    undefined;
+  const rayBox = rays?.getBBox();
   // The ring round me: a red circle drawn in a line
   const ring = all<SVGCircleElement>('circle').find(
     circle =>
@@ -178,6 +210,9 @@ export const readIdeaLibrary = (svg: SVGSVGElement) => {
       height: face ? round(face.height.baseVal.value * scaleY) : 0,
       written: writtenShare(number),
       tagShown: shownShare(cardTag),
+      tagRed: isRed(cardTag),
+      // The tray's front hiding its lower part, while it is in the tray
+      hiddenBelowTray: isHiddenBelowTray(face),
     },
     cardInTray: isCardInTray(),
     tray,
@@ -186,6 +221,10 @@ export const readIdeaLibrary = (svg: SVGSVGElement) => {
       scale: ideaDot ? round(turnOf(ideaDot).scaleX * 100) / 100 : 0,
       place: placeOf(ideaDot),
       raysShown: shownShare(rays),
+      // The rays: how many strokes, and how far they reach across and down
+      rayCount: (rays?.getAttribute('d')?.match(/M/g) ?? []).length,
+      raysWidth: rayBox ? round(rayBox.width) : 0,
+      raysHeight: rayBox ? round(rayBox.height) : 0,
     },
     plane: {
       shown: shownShare(sheet),
@@ -198,6 +237,7 @@ export const readIdeaLibrary = (svg: SVGSVGElement) => {
       shown: shownShare(spine),
       place: placeOf(spine),
       tagShown: shownShare(spineTag),
+      tagRed: isRed(spineTag),
     },
     gap: {outlineShown: shownShare(gapOutline), place: placeOf(gapOutline)},
     found: {shown: shownShare(foundOutline), place: placeOf(foundOutline)},

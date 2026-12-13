@@ -1,4 +1,5 @@
 import {PEN} from './scene';
+import {GlowDot} from '../../common/GlowDot';
 import {keyTimesOf, smilTiming} from '../../common/movingDrawing';
 import {switchesAt} from './timeline';
 
@@ -25,10 +26,6 @@ interface SignalProps {
   showsFirst?: boolean;
   playLength: number;
 }
-
-/** The signal's dot, and its glow */
-const SIGNAL_RADIUS = 3.3;
-const GLOW_RADIUS = 6.5;
 
 /**
  * A small dot that runs along a line while the drawing plays (spec MO-2),
@@ -72,8 +69,7 @@ export const Signal = ({
           attributeName="opacity"
           {...switchesAt(flips, shows, playLength)}
         />
-        <circle className={PEN.signalGlow} r={GLOW_RADIUS} />
-        <circle className={PEN.signal} r={SIGNAL_RADIUS} />
+        <GlowDot dotClassName={PEN.signal} glowClassName={PEN.signalGlow} />
       </g>
     </g>
   );

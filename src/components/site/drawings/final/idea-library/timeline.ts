@@ -14,6 +14,20 @@ export const FADE_OUT = 13.4;
 
 /** When each step of a round happens */
 export const AT = {
+  /** The idea pops up, peaks, settles and is gone */
+  ideaPops: 0.05,
+  ideaPeaks: 0.3,
+  ideaSettles: 0.45,
+  ideaShrinks: 0.85,
+  ideaGone: 1.1,
+  /** Its rays show, and go */
+  raysShow: 0.2,
+  raysGo: 0.6,
+  /** The sheet shows where the idea was, folds, and flies */
+  sheetShows: 0.8,
+  fold: 0.95,
+  folded: 1.55,
+  takeOff: 1.6,
   /** The plane lands in the inbox */
   landing: 3.2,
   /** The card rises out of the tray, is out of it, and settles on the desk */

@@ -34,8 +34,6 @@ export const PEN = {
   specId: 'fill-ink font-mono text-[8.5px] font-medium tracking-[0.04em]',
   /** A spec item's behaviour, under its ID */
   specText: 'fill-ink-soft font-sans text-[9.5px]',
-  /** The red marks: the cross on a failing gate, its lock's shackle, and the head of the way back while the build goes back */
-  redMark: 'fill-none stroke-accent stroke-[1.2] [stroke-linecap:round]',
   /** A failing gate's lock body, outlined in red */
   redBox: 'fill-card stroke-accent stroke-[0.9]',
   /** A lock not yet tested: its shackle and its body, in ink */

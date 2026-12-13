@@ -70,6 +70,9 @@ export const SPINE = {
   height: 84,
 };
 
+/** The red dashed outline that lights round the spine once it is found: how far it stands off the spine */
+export const FOUND_OUTLINE = {side: 3, above: 10, below: 3, radius: 2};
+
 /** The inbox: an open tray, wider at its mouth, its top level with the bookcase's */
 export const INBOX = {
   x: COLUMN_X,

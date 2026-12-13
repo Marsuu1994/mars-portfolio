@@ -30,8 +30,9 @@ export interface Project {
 
 export const PROJECTS_TAGLINE = 'Tagline placeholder';
 
-const TITLE_PLACEHOLDER = 'Title placeholder';
-const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
+/** What a box shows until its project's title and description are written */
+export const TITLE_PLACEHOLDER = 'Title placeholder';
+export const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
 
 export const PROJECTS: readonly Project[] = [
   {

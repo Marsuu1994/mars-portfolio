@@ -3,7 +3,12 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
-import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
+import {
+  DESCRIPTION_PLACEHOLDER,
+  PROJECTS,
+  PROJECTS_TAGLINE,
+  TITLE_PLACEHOLDER,
+} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectOneToARow,
@@ -56,7 +61,7 @@ const SEAL_NAMES = [
 ];
 
 /** The placeholders a box shows until its project's text is written */
-const PLACEHOLDERS = ['Title placeholder', 'Description placeholder'];
+const PLACEHOLDERS = [TITLE_PLACEHOLDER, DESCRIPTION_PLACEHOLDER];
 
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
