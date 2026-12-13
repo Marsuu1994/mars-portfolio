@@ -5,9 +5,9 @@ import {Drawing} from './drawings';
  * The Projects section of the home page: its tagline and its projects, each
  * shown in a display box (design/specs/projects-section.md).
  *
- * The tagline, and each project's title and description, are placeholders
- * until the owner writes them; Diary to Paint's are written. Each project's
- * picture is a concept sketch until it is drawn; Diary to Paint's is drawn.
+ * The tagline is a placeholder until the owner writes it. A project's title,
+ * description and drawing are the owner's: until they are written, its box
+ * shows a placeholder title and description, and a concept sketch.
  */
 
 /** The projects there are, in the order the section shows them */
