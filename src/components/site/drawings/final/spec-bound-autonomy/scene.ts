@@ -7,9 +7,9 @@ import {playMoments} from './timeline';
 
 /** The two ways the drawing is drawn */
 export enum SceneKind {
-  /** The drawing that plays: drawn on its first frame, with its animations (spec SBA-5, MO-8) */
+  /** The drawing that plays: drawn on its first frame, with its animations (spec MO-1, MO-2) */
   Playing = 'playing',
-  /** The still frame shown under reduced motion: the moment the first round fails (spec SBA-6) */
+  /** The still frame shown under reduced motion: the moment the first round fails (spec MO-4) */
   Still = 'still',
 }
 
@@ -35,7 +35,7 @@ export interface Gate {
   failsFirstRound: boolean;
 }
 
-/** The gates, from top to bottom; INT fails the first round (spec SBA-3, MO-8-2) */
+/** The gates, from top to bottom; INT fails the first round (spec SBA-2-2, MO-2-2) */
 export const GATES: readonly Gate[] = [
   {name: 'UNIT', specId: 'ID-1', rowY: 105, failsFirstRound: false},
   {name: 'COMP', specId: 'ID-2', rowY: 161, failsFirstRound: false},

@@ -257,7 +257,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         height={HARNESS_BOTTOM - HARNESS_TOP}
         rx={3}
       />
-      {/* Its dashed box runs while Claude builds (spec MO-8-1, MO-8-3) */}
+      {/* Its dashed box runs while Claude builds (spec MO-2-1, MO-2-3) */}
       <rect
         className={PEN.boundary}
         x={HARNESS_LEFT + 6}

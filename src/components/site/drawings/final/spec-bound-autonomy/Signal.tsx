@@ -32,7 +32,7 @@ const SIGNAL_RADIUS = 3.3;
 const GLOW_RADIUS = 6.5;
 
 /**
- * A small dot that runs along a line while the drawing plays (spec MO-8),
+ * A small dot that runs along a line while the drawing plays (spec MO-2),
  * with a soft glow around it. It sits at the start of its way, and moves
  * from there, so before the drawing plays it waits where its way starts.
  */

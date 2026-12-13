@@ -31,10 +31,10 @@ const timing = smilTiming(playLength);
 
 /**
  * One gate: the kind of test it names, the spec item it checks, and its lock
- * at its right end (spec SBA-3). While the drawing plays, the lock opens as
+ * at its right end (spec SBA-2-2). While the drawing plays, the lock opens as
  * a signal leaves the gate tested, and a gate that fails keeps its lock shut
- * and red, with a red cross beside it (SBA-7, MO-8). A lock changes between
- * shut and open at once (MO-9).
+ * and red, with a red cross beside it (SBA-3, MO-2). A lock changes between
+ * shut and open at once (MO-2).
  */
 export const TestGate = ({
   gate: {name, specId, rowY, failsFirstRound},
