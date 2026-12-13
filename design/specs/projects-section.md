@@ -8,7 +8,7 @@
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
   - Projects: four, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case.
 - Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write; until a project's are written, its box shows a placeholder title and description, and a concept sketch for its picture.
-- Stage: how far a project has come, such as **design phase** or **v0**. A project whose stage the owner has named shows it on its seal strip after its name.
+- Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
 - Picture: a drawing of the project, never a screenshot.
 - Idea Library drawing: the Idea Library box's picture, which moves. What it shows and how it moves is in [idea-library-drawing.md](./idea-library-drawing.md).
 - View all: the link to the projects page.
@@ -31,7 +31,7 @@
   - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
   - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
 - **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme, apart from a painting or a photo in it, which looks the same in both themes.
-- *(pending)* **SEC-8** The Idea Library box's text is its own, no longer a placeholder: its title and description are the ones the owner wrote. On a phone the title fits on one line and the description on two, so neither is cut with an ellipsis (display-box.md BOX-5).
+- *(pending)* **SEC-8** The Idea Library box's title and description are the owner's own, not placeholders. On a phone the title fits on one line and the description on two, so neither is cut with an ellipsis (display-box.md BOX-5).
 
 ## View all
 

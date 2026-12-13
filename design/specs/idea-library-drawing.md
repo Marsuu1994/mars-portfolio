@@ -4,19 +4,19 @@
 
 - Idea Library drawing: the picture in the Idea Library box, in Projects ([projects-section.md](./projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. Its parts:
   - Mars: Mars's figure, as the site draws Mars everywhere, at the bottom left.
-  - Idea: a red dot with a soft red glow, which pops up over Mars's head.
+  - Idea: a red dot with a soft red glow.
   - Paper plane: the idea, folded from a small sheet of paper.
   - Inbox: an open tray at the top left, labelled **INBOX**, where the plane lands.
   - Desk: the place between the inbox and Mars where Claude works on the card.
   - Claude: Claude's icon, the agent that files the idea.
-  - Card: the idea once it has landed, a small card with lines standing in for its text. Claude numbers it **NO. 043** and gives it a red tag. On the shelf it narrows to a spine.
+  - Card: the idea once it has landed, a small card with lines standing in for its text. On the shelf it is a spine.
   - Bookcase: two shelves of cards on the right, labelled **IDEAS LIBRARY**, with one gap on the upper shelf, where the card is filed.
-  - Search box: the box under Mars, where Mars types **paper planes**.
+  - Search box: the box under Mars, where Mars looks for an idea.
 - Round: one go of the story, from the idea popping up to the card coming back to Mars.
 
 ## Drawing
 
-- *(pending)* **IL-1** The drawing shows, on the left, one column on one centre line, from top to bottom: the inbox, the desk, Mars and the search box. The bookcase fills the right. The bookcase's top is level with the inbox's, and its bottom with the bottom of Mars's circle. The room above the label **IDEAS LIBRARY** and below the search box is the same.
+- *(pending)* **IL-1** The drawing shows, on the left, one column on one centre line, from top to bottom: the inbox, the desk, Mars and the search box. The bookcase fills the right. The bookcase's top is level with the inbox's, and its bottom with the bottom of Mars's circle. In the last frame (IL-4), the room above the label **IDEAS LIBRARY** and below the search box is the same.
 - *(pending)* **IL-2** The drawing's words: **IDEAS LIBRARY** over the bookcase's top left corner, **INBOX** under the tray, **NO. 043** on the card once Claude has written it, and **paper planes** in the search box once Mars has typed it.
 - *(pending)* **IL-3** The drawing at the start of a round shows only Mars, the empty inbox and the bookcase, its gap on the upper shelf empty. The desk is bare, and the search box isn't there.
 - *(pending)* **IL-4** The drawing's last frame shows the card found:
@@ -36,7 +36,7 @@
   - *(pending)* **MO-2-5** the card narrows into a spine as it moves into the gap on the upper shelf, Claude going with it; the spine stays there with its red tag, and Claude fades;
   - *(pending)* **MO-2-6** the search box shows under Mars, and **paper planes** is typed into it;
   - *(pending)* **MO-2-7** Claude comes back by the spine, and a red dashed outline lights around it: it is found;
-  - *(pending)* **MO-2-8** the spine turns back into the card and is pulled out at a slant, leaving the gap as a dashed outline;
+  - *(pending)* **MO-2-8** the spine turns back into the card and is pulled out at a slant, leaving the gap as a dashed outline, and Claude fades;
   - *(pending)* **MO-2-9** a red dot runs from the card along a dashed line back to Mars, and a red ring lights around Mars for half a second.
 - *(pending)* **MO-3** After each round the drawing holds its last frame (IL-4) for two seconds, then everything that moved fades out together and the next round starts, about 14 seconds in all.
 - *(pending)* **MO-4** It plays the same on desktop and on a phone, and in both themes.
