@@ -19,6 +19,7 @@
 - Case (display-box.md): each card holds three for now. A case's title, description and drawing are the owner's to write; until a case is written, it shows a placeholder for each.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./spec-bound-autonomy-drawing.md).
 
 ## Section
 
@@ -54,6 +55,8 @@
 - **CARD-6** A card is the same height whichever case it shows:
   - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs, which can be taller than display-box.md BOX-24 alone makes it;
   - **CARD-6-2** desktop and phone: the height display-box.md BOX-24 gives it.
+
+- *(pending)* **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (spec-bound-autonomy-drawing.md MO-1); every other case's drawing stays still.
 
 ### Text
 
