@@ -151,12 +151,9 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 }
 .t-paper .frame figcaption { color: var(--muted); }
 /* The paper options repaint only what ink repaints: the firm lines and solid shapes */
-/* P2 · warm ink: the line turns a dark, faintly warm brown-black, with no glow */
-[data-paper="p2"], [data-paper="p3"] { --ln-1: #3a3020; --ln-2: #45392a; --fl-1: #3a3020; --fl-2: #45392a; }
-/* P3 · warm ink and a gold halo: P2, with a faint gold halo behind the line, like light on gold leaf */
+/* paper, picked (P3): the line a warm ink, almost black with a touch of warmth, and a fainter gold halo behind it */
+[data-paper="p3"] { --ln-1: #3a3020; --ln-2: #45392a; --fl-1: #3a3020; --fl-2: #45392a; }
 [data-paper="p3"] .glow { filter: drop-shadow(0 0 1.2px rgba(214, 178, 96, .5)) drop-shadow(0 0 3.5px rgba(214, 178, 96, .22)); }
-/* P4 · antique gold: the line itself a muted, dark gold, like old gilding, with no glow */
-[data-paper="p4"] { --ln-1: #7c6330; --ln-2: #866c36; --fl-1: #7c6330; --fl-2: #866c36; }
 </style>
 </head>
 <body data-strength="between">
@@ -169,39 +166,24 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <main class="pane" id="design"><div class="design-inner">
 <section class="intro">
-  <h2>图里白色的线条：还是白，只带一点金光 · round 4</h2>
-  <p><b>ink 定档 decided 2026-12-13</b>：线条、轮廓、实心小形状换成白金 #f5eedb，带一圈弱–中的淡金光晕；字、红、绿、indigo、app 图标都不动。</p>
-  <p><b>纸（paper）主题还没定</b>：下面先放纸主题的四个方案，再放成对看（每张图 ink 和纸并排），最后是定档的 ink。</p>
+  <h2>图里白色的线条：还是白，只带一点金光 · round 5</h2>
+  <p><b>ink 定档 decided 2026-12-13</b>：线条、轮廓、实心小形状换成白金 #f5eedb，带一圈弱–中的淡金光晕。</p>
+  <p><b>纸（paper）选了 P3 暖墨 + 金晕</b>：同一层换成暖墨 #45392a / #3a3020，背后一圈很淡的金晕。两个主题的字、红、绿、indigo、app 图标都不动。</p>
 </section>
 
 <section class="card" id="paper">
-  <span class="rank">纸（PAPER）主题 · 白底上怎么配</span>
-  <h3>白底上“光”看不见：深色底上，亮线加一圈光会显得在发光；浅色底上，同样的光晕只像是线糊了、晕开了。所以纸主题不照搬“发光”，而是找“白线带金光”在纸上的对应物。</h3>
-  <p>四个方案都只改 ink 改的那一层（firm 线条、轮廓、实心小形状），字不动：</p>
-  <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px">
-    <li><b>P1 不变</b>（第 3）：纸主题保持现在的深灰线 <code>--ink-soft</code> #3d3b37；金光只属于 ink 主题。</li>
-    <li><b>P2 暖墨</b>（第 2，保守的选择）：线换成几乎是黑、只带一点暖的墨色 #45392a / #3a3020（ink 主题“几乎是白，只带一点暖”的镜像），不发光。和 P1 放在一起几乎看不出差别，等于只在颜色值上和 ink 对称。</li>
-    <li><b>P3 暖墨 + 金晕</b>（<span style="color:var(--red)">推荐</span>）：P2 的线，背后再加一圈很淡的金晕（强度相当于 ink 的弱–中），像金箔上反的光。它是 ink 最直接的镜像：ink 是“白线 + 一点金光”，纸是“墨线 + 一点金光”，两个主题讲的是同一件事。代价：光晕在浅底上偏“晕染”，小图上线会显得稍软。</li>
-    <li><b>P4 古金</b>：线本身是暗的旧金色 #866c36（类似旧书烫金褪色后的样子），不发光（第 4）。金色太明显，回到了 round 1 你不要的那种“金”，只是更暗。</li>
-  </ul>
-  <div class="controls" id="paper-drawing-controls"><span class="label">图 DRAWING</span></div>
-  <div class="compare t-paper" id="paper-compare"></div>
-</section>
-
-<section class="card">
-  <span class="rank">成对看 · 每张图，左边是定档的 ink，右边是你选的纸主题方案</span>
-  <div class="controls" id="paper-controls">
-    <span class="label">纸 PAPER</span>
-    <button class="chip" aria-pressed="false" data-paper="p1">P1 不变</button>
-    <button class="chip" aria-pressed="false" data-paper="p2">P2 暖墨</button>
-    <button class="chip" aria-pressed="true" data-paper="p3">P3 暖墨 + 金晕（推荐）</button>
-    <button class="chip" aria-pressed="false" data-paper="p4">P4 古金</button>
-  </div>
+  <span class="rank best">成对看 · 每张图，左边 ink，右边 paper（P3）</span>
+  <p class="cost">深色底上，亮线加一圈光会显得在发光；浅色底上，同样的光晕只会显得线糊了、晕开了。所以纸主题不照搬“发光”：线是“几乎是黑、只带一点暖”的墨（ink 的“几乎是白、只带一点暖”的镜像），金晕比 ink 的更淡，像金箔上反的光。</p>
   <div class="pairs" id="pairs"></div>
 </section>
 
 <section class="card">
-  <span class="rank best">INK · 定档 · 白金 #f5eedb + 弱–中光晕 · 只改线条和轮廓</span>
+  <span class="rank">PAPER · 手机宽度 · 358 px 的卡片里</span>
+  <div class="phone-row t-paper" id="paper-phone" data-paper="p3"></div>
+</section>
+
+<section class="card">
+  <span class="rank">INK · 定档 · 四张图放在一起</span>
   <div class="set t-ink" id="set" data-option="a"></div>
 </section>
 
@@ -225,6 +207,16 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="decisions" hidden><div class="doc-inner">
 <h2>决策 Decisions</h2>
 <p>每一轮一条，最新的在最上面。</p>
+<section class="round">
+  <h3><span>Round 5 · 2026-12-13</span>纸选 P3 暖墨 + 金晕</h3>
+  <dl>
+    <dt>反馈</dt><dd>“纸用P3暖墨加金晕，这个做起来麻烦吗，还是就改个css就好”</dd>
+    <dt>选了</dt><dd>纸：P3，线换成暖墨 #45392a（<code>--ink-soft</code> 那一层）/ #3a3020（<code>--ink</code> 那一层），背后金晕 rgb(214, 178, 96)，1.2 / .5 和 3.5 / .22。</dd>
+    <dt>去掉</dt><dd>P1 不变（金光只属于 ink，两个主题不成对）、P2 暖墨（和现在几乎看不出差别）、P4 古金（金色太明显）。</dd>
+    <dt>实现</dt><dd>不改图形，只改颜色：新增两个 theme 变量和一个 utility，再把图里线条用的颜色类换掉（见大纲）。字和线现在共用 <code>--ink</code> / <code>--ink-soft</code>，所以不能只改这两个变量的值。</dd>
+    <dt class="ask">待定</dt><dd class="ask">范围（只 Product 还是全站的图）；Colour 规则要不要写例外；Spec-Bound Autonomy 的信号点要不要发光。</dd>
+  </dl>
+</section>
 <section class="round">
   <h3><span>Round 4 · 2026-12-13</span>ink 定档：线条 + 白金 + 弱–中</h3>
   <dl>
@@ -281,12 +273,11 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <li>做法是淡金色 #e6cc8a 的两层 <code>drop-shadow</code>（弱–中）：贴着线一层，半径 1.2、透明度 .55；散开一层，半径 3.5、透明度 .18。半径用图自己的坐标，跟着图缩放。</li>
   <li>没有动效：光是静止的，不呼吸、不闪。Spec-Bound Autonomy 本来的动画照常播放，变金的元素在动画里也带着光。</li>
 </ul>
-<h3>纸主题（候选，未定）</h3>
+<h3>纸主题（P3）</h3>
 <ul>
-  <li>只改 ink 方案 A 改的那一层：<code>--ink</code>、<code>--ink-soft</code> 画的线和非文字的实心形状；字不变。</li>
-  <li>P2：线 #45392a（<code>--ink-soft</code> 的位置）/ #3a3020（<code>--ink</code> 的位置），不发光。</li>
-  <li>P3：P2 的线，加金色 <code>drop-shadow</code>：1.2 / .5 和 3.5 / .22，颜色 rgb(214, 178, 96)。</li>
-  <li>P4：线 #866c36 / #7c6330，不发光。</li>
+  <li>只改 ink 改的那一层：<code>--ink</code>、<code>--ink-soft</code> 画的线和非文字的实心形状；字不变。</li>
+  <li>线：#45392a（<code>--ink-soft</code> 那一层）/ #3a3020（<code>--ink</code> 那一层）。</li>
+  <li>金晕：两层 <code>drop-shadow</code>，颜色 rgb(214, 178, 96)：1.2 / .5 和 3.5 / .22。静止，不动。</li>
 </ul>
 <h3>Mockup 的做法（不算设计的一部分）</h3>
 <ul>
@@ -297,15 +288,15 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 <main class="pane" id="outline" hidden><div class="doc-inner outline">
 <h2>Spec 大纲 Outline</h2>
-<p>写在 <code>design/design-language/themes.md</code>（新变量）和 <code>src/components/site/drawings/README.md</code>（图怎么用），再看范围决定哪些 spec 要加条目。ink 按定档写，纸按推荐的 P3 写（待定）。</p>
+<p>写在 <code>design/design-language/themes.md</code>（新变量）和 <code>src/components/site/drawings/README.md</code>（图怎么用），再看范围决定哪些 spec 要加条目。ink 按定档写，纸按选定的 P3 写。</p>
 <h3>Context</h3>
 <ul>
-  <li>ink 主题下，图的线条和轮廓画成近乎白的白金，带一圈淡金色的光；paper 主题按推荐的 P3，线条是暖墨，带一圈更淡的金晕（待定）。</li>
+  <li>ink 主题下，图的线条和轮廓画成近乎白的白金，带一圈淡金色的光；paper 主题是 P3：线条是暖墨，带一圈更淡的金晕。</li>
 </ul>
 <h3>Theme 变量</h3>
 <ul>
-  <li>新增 <code>--line</code>：图的 firm line 的颜色。ink = 白金 #f5eedb；paper = 暖墨 #45392a（P3；选 P1 则是 <code>--ink-soft</code>）。<code>--ink</code> 画的那一层是否单独一个更深 / 更亮的值（paper #3a3020），实现时定。</li>
-  <li>新增 <code>--line-glow</code>：线的光。ink = 两层淡金色 <code>drop-shadow</code>（弱–中：1.2 / .55 和 3.5 / .18，颜色 #e6cc8a）；paper = P3 的两层金晕（选 P1 / P2 则是 <code>none</code>）。三个 theme block（paper、ink、system-dark）同时加，<code>npm run check:themes</code>。</li>
+  <li>新增 <code>--line</code>：图的 firm line 的颜色。ink = 白金 #f5eedb；paper = 暖墨 #45392a。<code>--ink</code> 画的那一层是否单独一个更深 / 更亮的值（paper #3a3020），实现时定。</li>
+  <li>新增 <code>--line-glow</code>：线的光。ink = 两层淡金色 <code>drop-shadow</code>（弱–中：1.2 / .55 和 3.5 / .18，颜色 #e6cc8a）；paper = 两层金晕（rgb(214, 178, 96)：1.2 / .5 和 3.5 / .22）。三个 theme block（paper、ink、system-dark）同时加，<code>npm run check:themes</code>。</li>
   <li>themes.md 的表格加两行，量对比度：白金和暖墨各自在 sheet / card 上的对比度。</li>
 </ul>
 <h3>Drawings</h3>
@@ -313,13 +304,13 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   <li>图里用 <code>--ink</code> / <code>--ink-soft</code> 画的 stroke 和非文字 fill 改用 <code>--line</code>，并带 <code>--line-glow</code>：<code>PEN.line</code>、<code>PEN.box</code>、<code>PEN.shell</code>、<code>PEN.solid</code>、<code>sketchStyles</code> 和 product 四张图里各自写的类。</li>
   <li>字（<code>PEN.word</code>、<code>PEN.heading</code> 等）不变。</li>
   <li>光用一个 Tailwind <code>@utility</code>（例如 <code>line-glow</code>）挂 <code>filter: var(--line-glow)</code>，或者每张图一个共享的 SVG <code>&lt;filter&gt;</code>；实现时选性能好的那个。</li>
-  <li>测试：component 测试在 ink 下检查一条线的 stroke 是 <code>--line</code>、paper 下仍是 <code>--ink-soft</code>。</li>
+  <li>字和线现在共用 <code>--ink</code> / <code>--ink-soft</code>，所以不是只改变量的值：线条的颜色类要换成新的 <code>line</code> 类，字的类不动。</li>
+  <li>测试：component 测试检查一条线用的是 <code>--line</code> 并带光，一个字仍是原来的颜色。</li>
 </ul>
 <h3 class="ask">待定问题</h3>
 <ul class="ask">
   <li>范围：只 Product 的四张图，还是全站的图（Projects、Work 的 complexity figures、placeholder sketch）都换？</li>
-  <li>paper 主题：P1 / P2 / P3 / P4 选哪个。</li>
-  <li>Colour 规则写的是“主色黑白红，其他颜色只是一点点”；金色线条要不要在 design-language 里写成一条例外（像 About 的 gold 那样）？</li>
+    <li>Colour 规则写的是“主色黑白红，其他颜色只是一点点”；金色线条要不要在 design-language 里写成一条例外（像 About 的 gold 那样）？</li>
   <li>Spec-Bound Autonomy 动画里的小信号点、锁：要不要也发光，还是只给静态线条？（现在跟着颜色走：白色的锁和信号变金并发光。）</li>
   </ul>
 </div></main>
@@ -381,36 +372,15 @@ DRAWINGS.forEach(drawing => {
   requestAnimationFrame(() => { play(desktop.svg); play(small.svg); });
 });
 
-/* Paper: one drawing, every paper option */
-const PAPER_OPTIONS = [
-  {id: 'p1', name: 'P1 不变'},
-  {id: 'p2', name: 'P2 暖墨'},
-  {id: 'p3', name: 'P3 暖墨 + 金晕'},
-  {id: 'p4', name: 'P4 古金'},
-];
-const paperCompare = document.getElementById('paper-compare');
-const paperDrawingControls = document.getElementById('paper-drawing-controls');
-const showPaperCompare = index => {
-  paperCompare.replaceChildren();
-  PAPER_OPTIONS.forEach(option => {
-    const {frame, svg} = figure(DRAWINGS[index], `<b>${option.name}</b>`);
-    frame.dataset.paper = option.id;
-    paperCompare.appendChild(frame);
-    requestAnimationFrame(() => play(svg));
-  });
-  paperDrawingControls.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.index) === index)));
-};
-DRAWINGS.forEach((drawing, index) => {
-  const button = document.createElement('button');
-  button.className = 'chip';
-  button.dataset.index = index;
-  button.textContent = drawing.name;
-  button.addEventListener('click', () => showPaperCompare(index));
-  paperDrawingControls.appendChild(button);
+/* Paper, picked: the phone row */
+const paperPhone = document.getElementById('paper-phone');
+DRAWINGS.forEach(drawing => {
+  const small = figure(drawing, `${drawing.name} · phone`);
+  paperPhone.appendChild(small.frame);
+  requestAnimationFrame(() => play(small.svg));
 });
-showPaperCompare(0);
 
-/* Pairs: every drawing, ink's option A beside the paper option picked */
+/* Pairs: every drawing, ink beside paper */
 const pairs = document.getElementById('pairs');
 DRAWINGS.forEach(drawing => {
   const row = document.createElement('div');
@@ -418,17 +388,14 @@ DRAWINGS.forEach(drawing => {
   const ink = figure(drawing, `${drawing.name} · ink · 定档`);
   ink.frame.classList.add('t-ink');
   ink.frame.dataset.option = 'a';
-  const paper = figure(drawing, `${drawing.name} · paper`);
-  paper.frame.classList.add('t-paper', 'paper-pick');
+  const paper = figure(drawing, `${drawing.name} · paper · P3`);
+  paper.frame.classList.add('t-paper');
   paper.frame.dataset.paper = 'p3';
   row.append(ink.frame, paper.frame);
   pairs.appendChild(row);
   requestAnimationFrame(() => { play(ink.svg); play(paper.svg); });
 });
-document.querySelectorAll('#paper-controls button').forEach(button => button.addEventListener('click', () => {
-  document.querySelectorAll('.paper-pick').forEach(frame => { frame.dataset.paper = button.dataset.paper; });
-  document.querySelectorAll('#paper-controls button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-}));
+
 
 /* ===== the review shell ===== */
 const tabs = document.querySelectorAll('.review-bar button');
