@@ -24,7 +24,7 @@ import {
   SPEC_ARROW_END,
   SPEC_ARROW_START,
 } from './geometry';
-import {GATES, MOMENTS, PEN, SceneKind} from './scene';
+import {GATES, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
 import {type Point, Signal} from './Signal';
 import {TestGate} from './TestGate';
 import {
@@ -119,7 +119,7 @@ const lightUp = (start: number, steps: readonly number[]) => ({
  * animations, or as the still frame of the first round failing.
  */
 export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
-  const playing = kind === SceneKind.Playing;
+  const playing = isPlaying(kind);
 
   /** A gate's two signals, one a round; the failing gate's first stays in it */
   const renderGateSignals = () =>

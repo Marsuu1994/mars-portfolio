@@ -1,6 +1,6 @@
 import {SKETCH} from '../../common/sketchStyles';
 import {GATE_HEIGHT, GATE_LEFT, GATE_RIGHT} from './geometry';
-import {type Gate, MOMENTS, PEN, SceneKind} from './scene';
+import {type Gate, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
 import {crossFlips, gateRun, smilTiming, switchesAt} from './timeline';
 
 interface TestGateProps {
@@ -24,6 +24,7 @@ const {
   roundOneDeparts,
   roundTwoDeparts,
   failureClears,
+  locksShut,
   playLength,
 } = MOMENTS;
 const timing = smilTiming(playLength);
@@ -52,10 +53,11 @@ export const TestGate = ({
 
   const roundOne = gateRun(rowY, roundOneDeparts);
   const roundTwo = gateRun(rowY, roundTwoDeparts);
-  // The lock opens as each passing signal leaves, and shuts as the build goes back
+  // The lock opens as each passing signal leaves, shuts as the build goes
+  // back, and shuts with the others at the end of the loop
   const lockFlips = failsFirstRound
-    ? [roundTwo.leavesGate]
-    : [roundOne.leavesGate, redoDeparts, roundTwo.leavesGate];
+    ? [roundTwo.leavesGate, locksShut]
+    : [roundOne.leavesGate, redoDeparts, roundTwo.leavesGate, locksShut];
   const failureFlips = [roundOne.leavesGate, failureClears];
 
   const renderLockBody = (className: string) => (
@@ -115,7 +117,7 @@ export const TestGate = ({
 
   const renderCross = () => {
     if (!failsFirstRound) return null;
-    if (kind === SceneKind.Still) {
+    if (!isPlaying(kind)) {
       return <path className={PEN.redMark} d={cross} />;
     }
     // It flashes twice, then stays until the build has gone back
@@ -147,9 +149,7 @@ export const TestGate = ({
       <text className={PEN.specId} x={GATE_LEFT + SPEC_ID_INSET} y={rowY + 3.3}>
         {specId}
       </text>
-      <g>
-        {kind === SceneKind.Playing ? renderPlayingLock() : renderStillLock()}
-      </g>
+      <g>{isPlaying(kind) ? renderPlayingLock() : renderStillLock()}</g>
       {renderCross()}
     </g>
   );

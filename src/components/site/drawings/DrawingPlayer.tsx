@@ -10,12 +10,11 @@ interface DrawingPlayerProps {
 }
 
 /**
- * Plays a moving drawing once: it starts from its first frame the first time
- * half of it is in the window, pauses whenever less is, and goes on from
- * where it paused when half is back. Its animations freeze on their last
- * frame at the end, and it doesn't play again while the page stays open.
- * Under reduced motion it never starts, and the drawing shows its still
- * frame instead.
+ * Plays a moving drawing while half of it is in the window: it starts from
+ * its first frame the first time, loops for as long as it plays, pauses
+ * whenever less than half is in, and goes on from where it paused when half
+ * is back. Under reduced motion it doesn't play, and the drawing shows its
+ * still frame instead.
  */
 export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -25,7 +24,6 @@ export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
     const svg = wrapper.querySelector('svg')!;
     // Its clock stands still until it starts
     svg.pauseAnimations();
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
     let started = false;
 
     const start = () => {
@@ -43,7 +41,8 @@ export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
       entries => {
         const inView =
           entries[entries.length - 1].intersectionRatio >= PLAY_IN_VIEW_SHARE;
-        if (!inView) {
+        // Under reduced motion its still frame shows instead (asked each time, should it change)
+        if (!inView || window.matchMedia(REDUCED_MOTION_QUERY).matches) {
           svg.pauseAnimations();
           return;
         }

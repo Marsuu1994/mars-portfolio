@@ -1,9 +1,8 @@
 /**
  * When everything in the Spec-Bound Autonomy drawing moves, in seconds from
- * the moment it starts playing, and the SMIL timing each moving part takes.
- * Every animation runs over the whole play, from one start, so they stay in
- * step; each freezes on its last value, so the drawing stays on its shipped
- * frame at the end.
+ * the start of each loop, and the SMIL timing each moving part takes. Every
+ * animation runs over the whole loop, from one start, and repeats with it,
+ * so they stay in step.
  */
 import {
   FORK_X,
@@ -40,8 +39,9 @@ const FAILURE_CLEARS_AFTER = 0.6;
 const SHIP_DELAY = 0.8;
 /** PROD's ring: fading in, holding, fading out */
 const PROD_RING_STEPS = [0.2, 0.6, 0.4];
-/** After PROD's ring fades, the drawing stays on its shipped frame */
-const SHIPPED_PAUSE = 0.3;
+/** After PROD's ring fades, the four locks shut together, and a moment later the loop starts over */
+const LOCKS_SHUT_DELAY = 0.3;
+const START_OVER_DELAY = 0.4;
 
 /** The distance a signal runs from the harness to a gate on row `rowY`, and from it to the join */
 const runToGate = (rowY: number) =>
@@ -116,7 +116,8 @@ export const playMoments = (gateRows: readonly number[]) => {
     roundTwoDeparts,
     shipDeparts,
     shipArrives,
-    playLength: prodRingEnds + SHIPPED_PAUSE,
+    locksShut: prodRingEnds + LOCKS_SHUT_DELAY,
+    playLength: prodRingEnds + LOCKS_SHUT_DELAY + START_OVER_DELAY,
   };
 };
 
@@ -138,13 +139,13 @@ export const crossFlips = (failsAt: number) =>
   );
 
 /**
- * A SMIL animation's timing over the whole play: it waits until the drawing
- * starts it, and freezes on its last value at the end.
+ * A SMIL animation's timing over one loop: it waits until the drawing starts
+ * it, then repeats for as long as the drawing plays.
  */
 export const smilTiming = (playLength: number) => ({
   begin: 'indefinite',
   dur: `${playLength}s`,
-  fill: 'freeze',
+  repeatCount: 'indefinite',
 });
 
 /** Moments in seconds, as SMIL key times: shares of the play, from 0 */

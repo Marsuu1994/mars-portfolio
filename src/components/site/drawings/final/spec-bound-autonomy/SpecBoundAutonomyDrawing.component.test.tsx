@@ -1,3 +1,4 @@
+// Spec: design/specs/spec-bound-autonomy-drawing.md
 // Spec: design/specs/product-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
@@ -54,8 +55,8 @@ const FAILING = 'INT';
 
 /** Long enough for a drawing that was going to start to have started */
 const SETTLE_MS = 600;
-/** How long the film runs: past the drawing's end, about 14 seconds in (MO-8) */
-const FILM_LENGTH = 16;
+/** How long the film runs: past the end of its first loop, about 14 seconds in (MO-2) */
+const FILM_LENGTH = 17.5;
 
 /** The drawing's red, the page's accent */
 const red = () => resolveColour('var(--accent)');
@@ -120,7 +121,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await renderHomePage();
     });
 
-    it('product-section:SBA-1 product-section:SBA-2 product-section:SBA-2-1 product-section:SBA-2-2 product-section:SBA-2-3 product-section:SBA-3 product-section:SBA-4 the drawing lays out my figure over the stele, the harness halfway to the four gates, the join and PROD on the harness level; SPEC is its largest, boldest word over ID-1 to ID-4; each gate names its test and spec item with its lock at its right end, in the middle of its line; REDO is bold and red on the way back', () => {
+    it('spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-2 spec-bound-autonomy-drawing:SBA-2-1 spec-bound-autonomy-drawing:SBA-2-2 spec-bound-autonomy-drawing:SBA-2-3 spec-bound-autonomy-drawing:SBA-2-4 the drawing lays out my figure over the stele, the harness halfway to the four gates, the join and PROD on the harness level; SPEC is its largest, boldest word over ID-1 to ID-4; the gates read UNIT ID-1 to E2E ID-4 from top to bottom, each in the middle of its line with its lock at its right end; REDO is bold and red on the way back; WRITE, HARNESS, TESTS, & and PROD label their parts', () => {
       const svg = playingSvg();
       const texts = Array.from(svg.querySelectorAll('text'));
 
@@ -155,7 +156,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
         0,
       );
 
-      // SBA-2: SPEC is the largest and boldest word
+      // SBA-2-1: SPEC is the largest and boldest word
       const sizeOf = (text: Element) =>
         parseFloat(getComputedStyle(text).fontSize);
       const weightOf = (text: Element) =>
@@ -187,12 +188,12 @@ describe('the Spec-Bound Autonomy drawing', () => {
         'ID-3',
         'ID-4',
       ]);
-      // SBA-2-1, SBA-2-2: each item reads as one line of text under its ID
+      // SBA-2-1: each item reads as one line of text under its ID
       expect(words.slice(1, 3).join(' ')).toBe('Tap a card to mark it done');
       expect(words.slice(4, 6).join(' ')).toBe(
         'A done card flies into today’s ring',
       );
-      // SBA-2-3: ID-3 and ID-4 have only lines standing in for their text
+      // SBA-2-1: ID-3 and ID-4 have only lines standing in for their text
       const [id3, id4] = [onStele[6], onStele[7]].map(drawingBox);
       const linesBetween = (top: number, bottom: number) =>
         Array.from(svg.querySelectorAll('path'))
@@ -207,7 +208,11 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(linesBetween(id3.bottom, id4.top).length).toBeGreaterThan(0);
       expect(linesBetween(id4.bottom, stele.bottom).length).toBeGreaterThan(0);
 
-      // SBA-3: each gate names its test and the spec item it checks
+      // SBA-2-2: the gates from top to bottom, in that order
+      gates.slice(1).forEach((gate, gateIndex) => {
+        expect(centreYOf(gate)).toBeGreaterThan(centreYOf(gates[gateIndex]));
+      });
+      // each names its test and the spec item it checks
       const paths = Array.from(svg.querySelectorAll('path'));
       gates.forEach((gate, gateIndex) => {
         const inGate = texts
@@ -267,7 +272,31 @@ describe('the Spec-Bound Autonomy drawing', () => {
         expect(gate.left - forkX).toBeCloseTo(rejoinX - gate.right, 0);
       });
 
-      // SBA-4: REDO, bold and red, on the way back from the join to the harness
+      // SBA-2-4: the other labels, each by its part
+      const labelBox = (words: string) => drawingBox(textIn(svg, words));
+      const write = labelBox('WRITE');
+      expect(write.left).toBeGreaterThan(centreXOf(figure));
+      expect(write.top).toBeGreaterThan(figure.bottom);
+      expect(write.bottom).toBeLessThan(stele.top);
+      const overHarness = labelBox('HARNESS');
+      expect(overHarness.bottom).toBeLessThanOrEqual(harness.top);
+      expect(centreXOf(overHarness)).toBeCloseTo(centreXOf(harness), 0);
+      const overTests = labelBox('TESTS');
+      expect(overTests.bottom).toBeLessThan(gates[0].top);
+      expect(centreXOf(overTests)).toBeCloseTo(centreXOf(gates[0]), 0);
+      const ampersand = labelBox('&');
+      // On the join: its middle inside the join's circle
+      expect(
+        Math.hypot(
+          centreXOf(ampersand) - centreXOf(join),
+          centreYOf(ampersand) - centreYOf(join),
+        ),
+      ).toBeLessThan(join.width / 2);
+      const overProd = labelBox('PROD');
+      expect(overProd.bottom).toBeLessThanOrEqual(prod.top);
+      expect(centreXOf(overProd)).toBeCloseTo(centreXOf(prod), 0);
+
+      // SBA-2-3: REDO, bold and red, on the way back from the join to the harness
       const redo = textIn(svg, 'REDO');
       expect(weightOf(redo)).toBeGreaterThanOrEqual(700);
       expect(getComputedStyle(redo).fill).toBe(red());
@@ -285,8 +314,8 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(redoBox.right).toBeLessThan(way.right);
     });
 
-    it('product-section:SBA-5 product-section:MO-7 product-section:MO-11 product-section:MO-11-1 product-section:MO-11-2 product-section:MO-10 product-section:A12 before it plays the drawing shows its first frame; half in the window it starts from there; less than half in the window, or the card on another case, pauses it and it goes on when back; at its end it stays on the shipped frame, and never plays again', async () => {
-      // SBA-5: out of the window, it waits on its first frame
+    it('spec-bound-autonomy-drawing:MO-1 spec-bound-autonomy-drawing:MO-1-1 spec-bound-autonomy-drawing:MO-1-2 spec-bound-autonomy-drawing:A1 out of the window the drawing waits on its first frame, all four locks shut; half in the window it starts from there and plays over and over; less than half in the window, or the card on another case, pauses it, and it goes on from where it paused when back', async () => {
+      // MO-1: out of the window, it waits on its first frame, all four locks shut
       expect(shareInWindow()).toBeLessThan(0.5);
       await wait(SETTLE_MS);
       expect(isDrawn(playingSvg())).toBe(true);
@@ -304,7 +333,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       }
       expect(firstSignals.filter(signal => signal.red)).toHaveLength(0);
 
-      // MO-7: less than half in the window, it still waits
+      // MO-1: less than half in the window, it still waits
       await showShareOfDrawing(0.3, CutEdge.Bottom);
       await wait(SETTLE_MS);
       expect(isRunning()).toBe(false);
@@ -315,7 +344,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expectPlaying();
       expect(playTime()).toBeLessThan(1);
 
-      // MO-11-1: scrolled on until less than half is in, it pauses
+      // MO-1-1: scrolled on until less than half is in, it pauses
       await showShareOfDrawing(0.3, CutEdge.Top);
       await expectPaused();
       const pausedAt = playTime();
@@ -327,7 +356,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(playTime()).toBeGreaterThan(pausedAt);
       expect(playTime()).toBeLessThan(pausedAt + 1);
 
-      // MO-11-2: the card on its second case, it pauses; back on the first, it goes on
+      // MO-1-2: the card on its second case, it pauses; back on the first, it goes on
       await showShareOfDrawing(1, CutEdge.Bottom);
       await userEvent.click(nextArrow(ENGINEERING));
       await expectPosition(ENGINEERING, '2 / 3');
@@ -340,36 +369,25 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expectPlaying();
       expect(playTime()).toBeGreaterThan(pausedOnSecond);
 
-      // MO-10: on to its end, it stays on the shipped frame
-      playingSvg().setCurrentTime(FILM_LENGTH);
-      await wait(SETTLE_MS);
-      const shipped = momentNow();
-      const {locks, signals, joinRing, prodRing} = shipped;
-      for (const name of GATE_NAMES) {
-        expect(locks[name]).toMatchObject({
-          open: true,
-          red: false,
-          crossShown: false,
-        });
-      }
-      expect(signals).toHaveLength(0);
-      expect(joinRing).toBe(0);
-      expect(prodRing).toBe(0);
-      // It doesn't loop, nor play again when scrolled out and back
-      await wait(SETTLE_MS);
-      expect(momentNow()).toEqual(shipped);
-      await showShareOfDrawing(0.2, CutEdge.Top);
-      await wait(SETTLE_MS);
-      await showShareOfDrawing(1, CutEdge.Bottom);
-      await wait(SETTLE_MS);
-      expect(momentNow()).toEqual(shipped);
+      // MO-1: over and over: well past one loop, it is still moving
+      playingSvg().setCurrentTime(FILM_LENGTH * 2);
+      await expectPlaying();
+      const later = momentNow();
+      await expect.poll(momentNow).not.toEqual(later);
     });
 
-    it('product-section:MO-8 product-section:MO-8-1 product-section:MO-8-2 product-section:MO-8-3 product-section:MO-8-4 product-section:MO-9 product-section:SBA-1 product-section:SBA-7 played through, the spec goes into the harness, the first round fails at INT and goes back along REDO, the second passes and ships into PROD, in about 14 seconds, every red signal at one pace, every lock switching at once and every line whole', async () => {
+    it('spec-bound-autonomy-drawing:MO-2 spec-bound-autonomy-drawing:MO-2-1 spec-bound-autonomy-drawing:MO-2-2 spec-bound-autonomy-drawing:MO-2-3 spec-bound-autonomy-drawing:MO-2-4 spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-3 played through, the spec goes into the harness, the first round fails at INT and goes back along REDO, the second passes and ships into PROD, the locks shut together and it starts over, about every 14 seconds, every red signal at one pace, every lock switching at once and every line whole', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
       const svg = playingSvg();
-      const frames = await filmDrawing(FILM_LENGTH);
+      const film = await filmDrawing(FILM_LENGTH);
+      // MO-2: each time round about 14 seconds: the ink signal shows again when it starts over
+      const startsOver = film.find(
+        ({at, signals}) => at > 2 && signals.some(signal => !signal.red),
+      )!.at;
+      expect(startsOver).toBeGreaterThan(12.5);
+      expect(startsOver).toBeLessThan(15.5);
+      const frames = film.filter(({at}) => at < startsOver);
 
       const harness = drawingBox(shapeBy(svg, 'HARNESS'));
       const join = drawingBox(shapeBy(svg, '&'));
@@ -379,7 +397,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       );
       const stele = steleBox(svg);
 
-      // SBA-1: every line whole in every frame; MO-9: no lock ever half shown
+      // SBA-1: every line whole in every frame; MO-2: no lock ever half shown
       for (const {linesShown, lineCount, locks} of frames) {
         expect(linesShown).toBe(lineCount);
         for (const name of GATE_NAMES) {
@@ -390,20 +408,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
         expect(lock.getAnimations({subtree: true})).toHaveLength(0);
       }
 
-      // MO-8: about 14 seconds in all, then nothing changes
-      const looks = frames.map(frame =>
-        JSON.stringify({...frame, at: undefined}),
-      );
-      const lastChange =
-        frames[
-          looks.findLastIndex(
-            (look, index) => index > 0 && look !== looks[index - 1],
-          )
-        ].at;
-      expect(lastChange).toBeGreaterThan(12.5);
-      expect(lastChange).toBeLessThan(15.5);
-
-      // MO-8-1: the ink signal carries the spec from the stele into the harness
+      // MO-2-1: the ink signal carries the spec from the stele into the harness
       const inkFrames = frames.filter(frame =>
         frame.signals.some(signal => !signal.red),
       );
@@ -512,7 +517,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
         return {entries, leaves};
       };
 
-      // MO-8-2: the first round, once the harness has run
+      // MO-2-2: the first round, once the harness has run
       const roundOne = firstFrame(
         frames,
         frame => redSignals(frame).length > 0,
@@ -534,7 +539,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       )) {
         expect(lockWord(frame, FAILING)).not.toBe('open');
       }
-      // SBA-7: shut and red, with a red cross beside it, which flashes twice and stays
+      // SBA-3: shut and red, with a red cross beside it, which flashes twice and stays
       const crossShows = stretches(
         frames,
         frame => frame.locks[FAILING].crossShown,
@@ -556,8 +561,9 @@ describe('the Spec-Bound Autonomy drawing', () => {
       const failing = frames.find(({at}) => at === crossShows[2][0])!;
       expect(failing.locks[FAILING]).toMatchObject({open: false, red: true});
 
-      // MO-8-3: the join shows a red ring, after the passing signals reach it
+      // MO-2-3: the join shows a red ring, after the passing signals reach it
       const ringLit = firstFrame(frames, frame => frame.joinRing > 0.5)!.at;
+      expect(frames.every(({joinRingRed}) => joinRingRed)).toBe(true);
       expect(ringLit).toBeGreaterThan(Math.max(...Object.values(firstLeaves)));
       expect(ringLit).toBeLessThan(secondRunStart);
       // a red signal goes back along REDO into the harness
@@ -595,7 +601,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(redUntil).toBeGreaterThan(secondRunStart);
       expect(redUntil).toBeLessThan(secondRunEnd);
 
-      // MO-8-4: the second round, all four pass
+      // MO-2-4: the second round, all four pass
       const roundTwo = firstFrame(
         frames,
         frame => redSignals(frame).length === 4,
@@ -618,13 +624,34 @@ describe('the Spec-Bound Autonomy drawing', () => {
       const {signal: shipEnd} = ship[ship.length - 1];
       expect(shipEnd!.x).toBeGreaterThan(prod.left);
       const prodRing = stretches(frames, frame => frame.prodRing > 0);
+      expect(frames.every(({prodRingRed}) => prodRingRed)).toBe(true);
       expect(prodRing).toHaveLength(1);
       const [[ringStart, ringEnd]] = prodRing;
       expect(Math.abs(ringStart - ship[ship.length - 1].at)).toBeLessThan(0.2);
       expect(ringEnd - ringStart).toBeGreaterThan(0.8);
       expect(ringEnd - ringStart).toBeLessThan(1.6);
 
-      // MO-8: every red signal moves at the same pace, outside the gates that hold it while they test
+      // Then the four locks shut together, and it starts over
+      const lastOpen = frames.findLastIndex(frame =>
+        GATE_NAMES.every(name => lockWord(frame, name) === 'open'),
+      );
+      expect(frames[lastOpen].at).toBeGreaterThan(ringEnd);
+      expect(
+        GATE_NAMES.every(
+          name => lockWord(frames[lastOpen + 1], name) === 'shut',
+        ),
+      ).toBe(true);
+      const restart = firstFrame(
+        film,
+        frame => redSignals(frame).length > 0,
+        startsOver,
+      )!.at;
+      // The first round leaves as long after the start as it did the first time
+      expect(Math.abs(restart - startsOver - roundOne)).toBeLessThanOrEqual(
+        FILM_STEP * 1.5,
+      );
+
+      // MO-2: every red signal moves at the same pace, outside the gates that hold it while they test
       const paces: number[] = [];
       const indexes = new Set(
         frames.flatMap(frame => redSignals(frame).map(({index}) => index)),
@@ -658,7 +685,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       }
     });
 
-    it('product-section:MO-12 changing the theme while the drawing plays doesn’t stop it or start it over, and it plays the same in both themes', async () => {
+    it('spec-bound-autonomy-drawing:MO-3 changing the theme while the drawing plays doesn’t stop it or start it over, and it plays the same in both themes', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
       const svg = playingSvg();
@@ -684,7 +711,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(inInk).toEqual(inPaper);
     });
 
-    it('product-section:MO-14 no other drawing in the section moves', async () => {
+    it('product-section:CARD-7 no other drawing in the section moves', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
       const section = sectionOf(WORKBENCH);
@@ -703,7 +730,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await renderHomePage();
     });
 
-    it('product-section:SBA-6 product-section:SBA-7 product-section:MO-13 the drawing shows the moment the first round fails, still: UNIT, COMP and E2E open, INT shut and red with a red cross beside it, no signal; in the window, it doesn’t play', async () => {
+    it('spec-bound-autonomy-drawing:MO-4 spec-bound-autonomy-drawing:SBA-3 under reduced motion the drawing shows the moment the first round fails, still: UNIT, COMP and E2E open, INT shut and red with a red cross beside it, no signal; in the window, it doesn’t move', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await wait(SETTLE_MS);
       expect(isDrawn(stillSvg())).toBe(true);
@@ -735,7 +762,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(crossBox.left).toBeGreaterThanOrEqual(gate.right);
       expect(crossBox.left - gate.right).toBeLessThan(10);
       expect(centreYOf(crossBox)).toBeCloseTo(centreYOf(gate), 0);
-      // MO-13: it never plays, and the still frame stays
+      // MO-4: it never moves, and the still frame stays
       expect(isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       await wait(SETTLE_MS);

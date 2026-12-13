@@ -107,7 +107,9 @@ export const readDrawing = (svg: SVGSVGElement) => {
     ),
     signals,
     joinRing: shownShare(lastPartOf('&')),
+    joinRingRed: getComputedStyle(lastPartOf('&')).stroke === red,
     prodRing: shownShare(lastPartOf('PROD')),
+    prodRingRed: getComputedStyle(lastPartOf('PROD')).stroke === red,
     harnessDashOffset: parseFloat(getComputedStyle(dashedBox).strokeDashoffset),
   };
 };

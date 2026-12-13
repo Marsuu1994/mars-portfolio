@@ -13,6 +13,20 @@ export enum SceneKind {
   Still = 'still',
 }
 
+/** Whether a kind of drawing moves: only the playing one carries animations and signals */
+export const isPlaying = (kind: SceneKind) => {
+  switch (kind) {
+    case SceneKind.Playing:
+      return true;
+    case SceneKind.Still:
+      return false;
+    default: {
+      const unhandled: never = kind;
+      throw new Error(`Unknown scene kind: ${String(unhandled)}`);
+    }
+  }
+};
+
 /** A gate: the kind of test it names, the spec item it checks, its row, and whether it fails the first round */
 export interface Gate {
   name: string;

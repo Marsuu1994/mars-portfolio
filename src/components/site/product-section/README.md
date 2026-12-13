@@ -33,7 +33,7 @@ A card's carousel, its position, peek, arrows and the fading texts, is the displ
 
 - Which case a card shows: the display box's `BoxCarousel` holds it, one number per card.
 - The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window, and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
-- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is, and `DrawingPlayer` whether it has started.
+- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started.
 - Whether the Coming soon banner shows: `ComingSoonBanner` (`../../ui/display-box`) holds it for the whole page, through `useTimedToast` (`../../ui/toast`).
 
 ## The other files
@@ -45,6 +45,6 @@ A card's carousel, its position, peek, arrows and the fading texts, is the displ
 
 - `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there, on the four cards.
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
-- `../drawings/final/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items and its motion, on both screens.
+- `../drawings/final/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens; `e2e/spec-bound-autonomy-drawing.spec.ts`, its journeys.
 - `e2e/product-section.spec.ts`: the journeys.
 - `test/component/productSection.ts`: the helpers that find and measure a card's parts, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's; `test/component/specBoundAutonomy.ts`, the Spec-Bound Autonomy drawing's, with `test/specBoundAutonomy.ts`, which reads the drawing at one moment for both layers.
