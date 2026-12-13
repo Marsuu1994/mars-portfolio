@@ -33,7 +33,7 @@
 })();
 </script>
 
-<!-- Projects · Idea Library box · its picture, animated · round 3.
+<!-- Projects · Idea Library box · its picture, animated · round 4.
      The story: an idea pops up over my head, folds into a paper plane, flies into the inbox,
      Claude takes it out, numbers and tags it and shelves it on the bookcase, and when I search
      for it, it is pulled out and comes back to me. One round, two seconds on its last frame, again. -->
@@ -159,7 +159,7 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <section class="intro">
   <h2>Idea Library 的图 · 动效：念头折成纸飞机，先飞进 inbox，Claude 从 inbox 取出、编号、贴标签、放上书架，我一问它就被抽出来</h2>
   <p>Round 2：owner 选了 A 的书架，加一个 inbox。一轮 11.4 秒，停在最后一帧 2 秒，淡出，重播（一个循环 13.8 秒，时间见注释）。左边是桌面宽度的纸（paper）主题，右边是手机宽度的墨（ink）主题。</p>
-  <p>左下角是我（<code>MePersona</code>），左上是 <code>INBOX</code> 托盘，右边是 <code>IDEAS LIBRARY</code> 书架，和左边一列一样高；Claude 的小方块（<code>ClaudeIcon</code>）在 inbox 旁边出现，带着卡片走到书架上它的位置。</p>
+  <p>左边一列从上到下是 <code>INBOX</code> 托盘、Claude 整理卡片的地方、我（<code>MePersona</code>）和搜索框；右边是 <code>IDEAS LIBRARY</code> 书架，和左边一列一样高，上下留白一样；Claude 的小方块（<code>ClaudeIcon</code>）在 inbox 和我中间整理卡片，再带着它走到书架上它的位置。</p>
   <div class="controls">
     <button class="toggle" id="rm-toggle" aria-pressed="false">减少动态 Reduced motion：看停住的那一帧</button>
   </div>
@@ -181,6 +181,14 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <main class="pane" id="decisions" hidden><div class="doc-inner">
 <h2>决策 Decisions</h2>
 <p>每一轮一条，最新的在最上面。</p>
+<section class="round">
+  <h3><span>Round 4 · 2026-12-13</span>上下留白一样，Claude 在 inbox 和我中间整理</h3>
+  <dl>
+    <dt>owner</dt><dd>“图片上面空间太多了，你做成上下 padding 一样，agent 整理是在人和 inbox 的中间。”</dd>
+    <dt>改了</dt><dd>整张图往上收：顶上的字和底下的搜索框离图边都是 24。书架变高（顶对齐托盘、底对齐我的圆圈），书也跟着变高。左边一列放在同一条中线上：托盘、桌面、我、搜索框。卡片从托盘里升出来，落到托盘和我中间，Claude 在那里写编号、贴标签，再带着它去书架。</dd>
+    <dt>待定</dt><dd>同 round 2。</dd>
+  </dl>
+</section>
 <section class="round">
   <h3><span>Round 3 · 2026-12-13</span>标签改成 IDEAS LIBRARY，书架和左边一样高</h3>
   <dl>
@@ -217,11 +225,10 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 <tr><th>动作</th><th>时间</th></tr>
 <tr><td>念头：我头顶冒出红点，带淡红光晕，弹一下，四条短线散开</td><td>0–1.1 s</td></tr>
 <tr><td>一张小纸出现在红点的位置，折成纸飞机（纸的两个角折向机头）</td><td>0.8–1.6 s</td></tr>
-<tr><td>纸飞机沿弧线绕上去，机头跟着弧线转，从上面落进 <code>INBOX</code> 托盘</td><td>1.6–3.2 s</td></tr>
+<tr><td>纸飞机沿弧线绕上去，机头跟着弧线转，从上面落进左上的 <code>INBOX</code> 托盘</td><td>1.6–3.2 s</td></tr>
 <tr><td>飞机消失，托盘里露出一张卡片的上沿（卡片的下半截在托盘前板后面）</td><td>3.2–3.5 s</td></tr>
-<tr><td>Claude 在托盘右边出现</td><td>3.9–4.1 s</td></tr>
-<tr><td>Claude 把卡片从托盘里取出来，卡片边升边变大，停在托盘上方</td><td>4.2–4.8 s</td></tr>
-<tr><td>Claude 写上编号 <code>NO. 043</code>（从左往右显出），再贴上红色小标签</td><td>4.9–5.5 s；5.5 s</td></tr>
+<tr><td>卡片从托盘里升出来（4.2–4.45 s），再落到 inbox 和我中间的“桌面”上，边走边变大（4.45–4.9 s）；Claude 在桌面右边出现</td><td>4.2–4.9 s；4.3–4.5 s</td></tr>
+<tr><td>Claude 写上编号 <code>NO. 043</code>（从左往右显出），再贴上红色小标签</td><td>5.0–5.6 s；5.6 s</td></tr>
 <tr><td>卡片边走边收窄成书脊，插进上层书架的空位，Claude 跟着过去</td><td>5.8–7.0 s</td></tr>
 <tr><td>书脊带着红标签留在书架上；Claude 淡出</td><td>7.0 s；7.2–7.5 s</td></tr>
 <tr><td>我下面出现搜索框，打出 <code>paper planes</code></td><td>7.8–8.8 s</td></tr>
@@ -233,12 +240,14 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </table>
 <h3>排版</h3>
 <ul>
-  <li>左边一列从上到下是 inbox 托盘和我；右边的书架顶和托盘顶对齐，底和我的圆圈底对齐。书架的标签 <code>IDEAS LIBRARY</code> 在书架左上角，和书架左边对齐。</li>
+  <li>上下留白一样：顶上 <code>IDEAS LIBRARY</code> 的字顶离图的上边 24，底下搜索框离图的下边 24。</li>
+  <li>左边一列在同一条中线上（x 72），从上到下：inbox 托盘、Claude 整理卡片的“桌面”、我、搜索框。</li>
+  <li>右边的书架顶和托盘顶对齐，底和我的圆圈底对齐；两层书架各 122 高，书和书脊跟着变高。书架的标签 <code>IDEAS LIBRARY</code> 在书架左上角，和书架左边对齐。</li>
 </ul>
 <h3>Inbox</h3>
 <ul>
   <li>左上一个开口的托盘：前板是梯形（上宽下窄），后沿一条淡线，下面写 <code>INBOX</code>。托盘一直在，播放前后都是空的。</li>
-  <li>卡片在托盘里时是取出后大小的 45%，只露出上沿一截。</li>
+  <li>卡片在托盘里时是取出后大小的 45%，只露出上沿一截；它先往上升出托盘，才往下落到桌面，所以不会从托盘前板里穿过去。</li>
 </ul>
 <h3>何时播</h3>
 <ul>
@@ -269,12 +278,12 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </ul>
 <h3>Drawing · still（最后一帧，也是减少动态时的图）</h3>
 <ul class="outline">
-  <li>我在左下，搜索框在我下面写着 <code>paper planes</code>；空的 <code>INBOX</code> 托盘在左上；右边是两层书架，左上角写 <code>IDEAS LIBRARY</code>；书架顶和托盘顶对齐，书架底和我的圆圈底对齐。</li>
+  <li>我在左下，搜索框在我下面写着 <code>paper planes</code>；空的 <code>INBOX</code> 托盘在左上；右边是两层书架，左上角写 <code>IDEAS LIBRARY</code>；书架顶和托盘顶对齐，书架底和我的圆圈底对齐；上下留白一样。</li>
   <li>上层书架的空位是虚线框，<code>NO. 043</code> 卡片带红标签从那里斜着抽出来，一条淡虚线从卡片连到我。</li>
 </ul>
 <h3>Drawing · animation</h3>
 <ul class="outline">
-  <li>一轮按注释里的时间线：纸折成飞机 → 沿弧线落进 inbox → Claude 取出、写编号、贴红标签 → 收窄成书脊插进空位 → 搜索 → 书脊变回卡片斜着抽出 → 红点回到我。</li>
+  <li>一轮按注释里的时间线：纸折成飞机 → 沿弧线落进 inbox → 卡片升出托盘、落到 inbox 和我中间，Claude 在那里写编号、贴红标签 → 收窄成书脊插进空位 → 搜索 → 书脊变回卡片斜着抽出 → 红点回到我。</li>
   <li>两个主题、两个宽度动得一样。</li>
 </ul>
 <h3>When it plays</h3>
@@ -325,8 +334,12 @@ const PLANE = 'M12 0L-10 -8L-4 0L-10 8L12 0Z';
 const SHEET_CREASE = 'M8 0L-8 0';
 const PLANE_CREASE = 'M12 0L-4 0';
 
-const ME = {x: 66, y: 258, r: 26};
-const SPARK = {x: 66, y: 210};
+/* The left column: the inbox at the top, Claude's desk in the middle, me and my search at the bottom, all on one centre line */
+const COLUMN_X = 72;
+/* The same room above the drawing's top and below its bottom */
+const PADDING = 24;
+const ME = {x: COLUMN_X, y: 258, r: 26};
+const SPARK = {x: COLUMN_X, y: 210};
 
 /* Me, as MePersona draws me */
 const me = ({x, y, r}) => {
@@ -371,19 +384,21 @@ const claude = (x, y, size = 20) =>
 /* The search box under me, typing its query */
 const QUERY = 'paper planes';
 const query = (uid, from) => `<g opacity="0">${show(from)}
-    <clipPath id="${uid}-type"><rect x="40" y="290" height="20" width="0">${animate('width', [0, 0, 70, 70], [0, from + 0.2, from + 1.0, T])}</rect></clipPath>
-    <rect class="fb" x="18" y="290" width="104" height="20" rx="10"/>
-    <circle class="fl" cx="31" cy="299" r="3.6"/><path class="fl" d="M33.6 301.6L36 304"/>
-    <text class="stx" x="41" y="303.5" clip-path="url(#${uid}-type)">${QUERY}</text>
+    <clipPath id="${uid}-type"><rect x="${COLUMN_X - 30}" y="289" height="20" width="0">${animate('width', [0, 0, 70, 70], [0, from + 0.2, from + 1.0, T])}</rect></clipPath>
+    <rect class="fb" x="${COLUMN_X - 52}" y="${333 - PADDING - 20}" width="104" height="20" rx="10"/>
+    <circle class="fl" cx="${COLUMN_X - 39}" cy="298" r="3.6"/><path class="fl" d="M${COLUMN_X - 36.4} 300.6L${COLUMN_X - 34} 303"/>
+    <text class="stx" x="${COLUMN_X - 29}" y="302.5" clip-path="url(#${uid}-type)">${QUERY}</text>
   </g>`;
 
 /* ===== the bookcase and its inbox ===== */
 /* The bookcase lines up with the left column: its top with the inbox's, its bottom with my circle's */
-const CASE = {left: 176, right: 416, top: 100, middle: 192, bottom: 284};
+const CASE = {left: 176, right: 416, top: PADDING + 16, middle: 162, bottom: ME.y + ME.r};
 const SHELF_LEFT = CASE.left + 6, GAP = 3;
+/* A book's height, and the filed spine's, on shelves 122 tall */
+const SPINE_HEIGHT = 84;
 const SHELVES = [
-  {bottom: CASE.middle, widths: [14, 12, 16, 12, 10, 14, 12, 16, 14, 11, 15, 12, 14, 10], heights: [58, 66, 52, 70, 62, 56, 68, 60], gap: 8},
-  {bottom: CASE.bottom, widths: [12, 16, 10, 14, 13, 15, 11, 16, 12, 14, 10, 13, 16, 12], heights: [64, 54, 70, 60, 66, 52, 62]},
+  {bottom: CASE.middle, widths: [14, 12, 16, 12, 10, 14, 12, 16, 14, 11, 15, 12, 14, 10], heights: [75, 86, 68, 91, 81, 73, 88, 78], gap: 8},
+  {bottom: CASE.bottom, widths: [12, 16, 10, 14, 13, 15, 11, 16, 12, 14, 10, 13, 16, 12], heights: [83, 70, 91, 78, 86, 68, 81]},
 ];
 const cardLeft = (widths, index) => SHELF_LEFT + widths.slice(0, index).reduce((sum, width) => sum + width, 0) + index * GAP;
 const shelfCards = ({bottom, widths, heights, gap}) => widths.map((width, index) => {
@@ -392,20 +407,24 @@ const shelfCards = ({bottom, widths, heights, gap}) => widths.map((width, index)
   return `<rect class="${index % 3 === 1 ? 'ws' : 'qb'}" x="${cardLeft(widths, index)}" y="${bottom - height}" width="${width}" height="${height}"/>`;
 }).join('');
 
-/* The inbox: an open tray, wider at its mouth */
-const INBOX = {x: 90, top: 100, bottom: 122, mouth: 40, base: 32};
-const inboxBack = () => `<path class="ql" d="M${INBOX.x - INBOX.mouth + 4} ${INBOX.top - 3}H${INBOX.x + INBOX.mouth - 4}"/>`;
-const inboxFront = () => `<path class="fb" d="M${INBOX.x - INBOX.mouth} ${INBOX.top}L${INBOX.x - INBOX.base} ${INBOX.bottom}H${INBOX.x + INBOX.base}L${INBOX.x + INBOX.mouth} ${INBOX.top}Z"/>
+/* The inbox: an open tray, wider at its mouth, its top level with the bookcase's */
+const INBOX = {x: COLUMN_X, top: CASE.top, bottom: CASE.top + 22, mouth: 40, base: 32};
+const inboxFrontPath = `M${INBOX.x - INBOX.mouth} ${INBOX.top}L${INBOX.x - INBOX.base} ${INBOX.bottom}H${INBOX.x + INBOX.base}L${INBOX.x + INBOX.mouth} ${INBOX.top}Z`;
+const inbox = () => `<path class="ql" d="M${INBOX.x - INBOX.mouth + 4} ${INBOX.top - 3}H${INBOX.x + INBOX.mouth - 4}"/>
+  <path class="fb" d="${inboxFrontPath}"/>
   <text class="lab" x="${INBOX.x}" y="${INBOX.bottom + 16}" text-anchor="middle">INBOX</text>`;
 
 /* When each step happens, in seconds */
-const AT = {landing: 3.2, claude: 3.9, lift: 4.2, lifted: 4.8, write: 4.9, tag: 5.5, file: 5.8, filed: 7.0, query: 7.8, found: 8.8, pull: 9.2, pulled: 10.2, home: 11.0};
+const AT = {landing: 3.2, claude: 4.3, lift: 4.2, out: 4.45, lifted: 4.9, write: 5.0, tag: 5.6, file: 5.8, filed: 7.0, query: 7.8, found: 8.8, pull: 9.2, pulled: 10.2, home: 11.0};
 
 const bookcase = uid => {
-  const spineX = cardLeft(SHELVES[0].widths, 8), spine = {x: spineX + 7, y: CASE.middle - 32};
-  const inTray = {x: INBOX.x, y: 104}, lifted = {x: 100, y: 52}, pulled = {x: 296, y: CASE.middle - 60};
-  const tile = {x: 154, y: 32}, tileAtSpine = {x: spine.x + 4, y: spine.y - 58};
-  const back = `M${pulled.x - 48} ${pulled.y + 14}C190 ${pulled.y + 40} 120 200 88 238`;
+  const spineX = cardLeft(SHELVES[0].widths, 8), spineTop = CASE.middle - SPINE_HEIGHT;
+  const spine = {x: spineX + 7, y: CASE.middle - SPINE_HEIGHT / 2}, spineScale = `0.14 ${SPINE_HEIGHT / 64}`;
+  /* The card: in the tray, just out of it, on Claude's desk between the inbox and me, pulled out of the shelf */
+  const inTray = {x: INBOX.x, y: INBOX.top + 4}, out = {x: INBOX.x, y: INBOX.top - 14};
+  const desk = {x: COLUMN_X, y: Math.round((INBOX.bottom + 16 + ME.y - ME.r) / 2)}, pulled = {x: 296, y: CASE.middle - 66};
+  const tile = {x: desk.x + 56, y: desk.y - 20}, tileAtSpine = {x: spine.x + 4, y: spineTop - 26};
+  const back = `M${pulled.x - 48} ${pulled.y + 14}C190 ${pulled.y + 60} 130 200 ${ME.x + 22} ${ME.y - 20}`;
   return `
   ${me(ME)}
   <text class="lab" x="${CASE.left}" y="${CASE.top - 8}">IDEAS LIBRARY</text>
@@ -413,22 +432,28 @@ const bookcase = uid => {
   <path class="fl" d="M${CASE.left} ${CASE.middle}H${CASE.right}M${CASE.left} ${CASE.bottom}H${CASE.right}"/>
   ${SHELVES.map(shelfCards).join('')}
   <!-- the gap the idea is filed into, dashed once it is pulled out again -->
-  <rect class="dsh" x="${spineX}" y="${spine.y - 32}" width="14" height="64" opacity="0">${show(AT.pull + 0.05)}</rect>
+  <rect class="dsh" x="${spineX}" y="${spineTop}" width="14" height="${SPINE_HEIGHT}" opacity="0">${show(AT.pull + 0.05)}</rect>
   <!-- the filed idea: a spine with its red tag -->
   <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0], [0, AT.filed, AT.filed + 0.1, AT.pull, AT.pull + 0.05, T])}
-    <rect class="fb" x="${spineX}" y="${spine.y - 32}" width="14" height="64"/>
-    <rect class="acc" x="${spineX + 3}" y="${spine.y - 38}" width="8" height="6"/>
+    <rect class="fb" x="${spineX}" y="${spineTop}" width="14" height="${SPINE_HEIGHT}"/>
+    <rect class="acc" x="${spineX + 3}" y="${spineTop - 6}" width="8" height="6"/>
   </g>
-  <rect class="accd" x="${spineX - 3}" y="${spine.y - 42}" width="20" height="77" rx="2" opacity="0">${show(AT.found, AT.pull, 0.15)}</rect>
+  <rect class="accd" x="${spineX - 3}" y="${spineTop - 10}" width="20" height="${SPINE_HEIGHT + 13}" rx="2" opacity="0">${show(AT.found, AT.pull, 0.15)}</rect>
   <path class="thr" d="${back}" opacity="0">${show(AT.pulled + 0.1)}</path>
-  ${inboxBack()}
+  ${inbox()}
   ${spark()}
-  ${plane(`M${SPARK.x} ${SPARK.y}C120 208 150 140 132 92S100 62 ${INBOX.x} ${INBOX.top - 6}`, AT.landing)}
-  <!-- the idea as a card: lands in the inbox, is taken out, numbered and tagged, files as a spine, comes back tilted -->
+  ${plane(`M${SPARK.x} ${SPARK.y}C130 206 150 120 128 64S84 ${INBOX.top - 22} ${INBOX.x} ${INBOX.top - 6}`, AT.landing)}
+  <!-- While the card is in the tray, the tray's front hides its lower part; once it is out, nothing does -->
+  <mask id="${uid}-tray" maskUnits="userSpaceOnUse" x="0" y="0" width="444" height="333">
+    <rect width="444" height="333" fill="#fff"/>
+    <path d="${inboxFrontPath}" fill="#000">${animate('opacity', [1, 1, 0, 0], [0, AT.out, AT.out + 0.01, T])}</path>
+  </mask>
+  <!-- the idea as a card: lands in the inbox, is taken out to Claude's desk, numbered and tagged, files as a spine, comes back tilted -->
+  <g mask="url(#${uid}-tray)">
   <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, AT.landing, AT.landing + 0.15, AT.filed, AT.filed + 0.1, AT.pull, AT.pull + 0.1, END, END + 0.3, T])}
-    ${transform('translate', [`${inTray.x} ${inTray.y}`, `${inTray.x} ${inTray.y}`, `${lifted.x} ${lifted.y}`, `${lifted.x} ${lifted.y}`, `${spine.x} ${spine.y}`, `${spine.x} ${spine.y}`, `${pulled.x} ${pulled.y}`, `${pulled.x} ${pulled.y}`], [0, AT.lift, AT.lifted, AT.file, AT.filed, AT.pull, AT.pulled, T])}
+    ${transform('translate', [`${inTray.x} ${inTray.y}`, `${inTray.x} ${inTray.y}`, `${out.x} ${out.y}`, `${desk.x} ${desk.y}`, `${desk.x} ${desk.y}`, `${spine.x} ${spine.y}`, `${spine.x} ${spine.y}`, `${pulled.x} ${pulled.y}`, `${pulled.x} ${pulled.y}`], [0, AT.lift, AT.out, AT.lifted, AT.file, AT.filed, AT.pull, AT.pulled, T])}
     <g>${transform('rotate', [0, 0, -6, -6], [0, AT.pull, AT.pulled, T])}
-    <g>${transform('scale', ['0.2', '0.2', '0.45', '0.45', '1', '1', '0.14 1', '0.14 1', '1', '1'], [0, AT.landing, AT.landing + 0.3, AT.lift, AT.lifted, AT.file, AT.filed, AT.pull, AT.pulled, T])}
+    <g>${transform('scale', ['0.2', '0.2', '0.45', '0.45', '0.5', '1', '1', spineScale, spineScale, '1', '1'], [0, AT.landing, AT.landing + 0.3, AT.lift, AT.out, AT.lifted, AT.file, AT.filed, AT.pull, AT.pulled, T])}
       <clipPath id="${uid}-write"><rect x="-40" y="-26" height="16" width="0">${animate('width', [0, 0, 60, 60], [0, AT.write, AT.tag, T])}</rect></clipPath>
       <rect class="fb" x="-50" y="-32" width="100" height="64"/>
       <rect class="acc" x="26" y="-38" width="14" height="6" opacity="0">${animate('opacity', [0, 0, 1, 1], [0, AT.tag, AT.tag + 0.15, T])}</rect>
@@ -436,7 +461,7 @@ const bookcase = uid => {
       <path class="ql" d="M-38 0H38M-38 12H28M-38 24H6"/>
     </g></g>
   </g>
-  ${inboxFront()}
+  </g>
   <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, AT.claude, AT.claude + 0.2, AT.filed + 0.2, AT.filed + 0.5, AT.found - 0.2, AT.found, AT.found + 0.8, AT.found + 1.1, T])}
     ${transform('translate', ['0 0', '0 0', `${tileAtSpine.x - tile.x} ${tileAtSpine.y - tile.y}`, `${tileAtSpine.x - tile.x} ${tileAtSpine.y - tile.y}`], [0, AT.file, AT.filed, T])}
     ${claude(tile.x, tile.y)}
@@ -454,7 +479,7 @@ const svgFor = (theme, uid) =>
 
 document.getElementById('variants').innerHTML = `
   <section class="card" data-variant="${VARIANT.id}">
-    <span class="rank best">ROUND 3 · 书架 + INBOX，和左边对齐</span>
+    <span class="rank best">ROUND 4 · 上下留白一样，Claude 在中间整理</span>
     <h3>书架 + inbox：飞机先落进托盘，Claude 取出来处理，再放上书架</h3>
     <p>一轮 11.4 秒，停在最后一帧 2 秒，淡出，重播。</p>
     <div class="controls">
