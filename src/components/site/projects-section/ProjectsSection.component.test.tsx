@@ -3,12 +3,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
-import {
-  DESCRIPTION_PLACEHOLDER,
-  PROJECTS,
-  PROJECTS_TAGLINE,
-  TITLE_PLACEHOLDER,
-} from '@/content/projectsSection';
+import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectOneToARow,
@@ -50,7 +45,10 @@ const BOX_NAMES = [
   'Idea Library',
   'Lets Cook',
 ];
-const [PORTFOLIO, DIARY, IDEA_LIBRARY] = BOX_NAMES;
+const [PORTFOLIO, DIARY, IDEA_LIBRARY, LETS_COOK] = BOX_NAMES;
+
+/** The boxes whose title and description must fit a phone uncut (SEC-8) */
+const OWNER_TEXT_BOXES = [PORTFOLIO, IDEA_LIBRARY, LETS_COOK];
 
 /** What each box's seal strip reads, in the same order: a stage after its name (SEC-2) */
 const SEAL_NAMES = [
@@ -59,9 +57,6 @@ const SEAL_NAMES = [
   'Idea Library - design phase',
   'Lets Cook',
 ];
-
-/** The placeholders a box shows until its project's text is written */
-const PLACEHOLDERS = [TITLE_PLACEHOLDER, DESCRIPTION_PLACEHOLDER];
 
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
@@ -221,28 +216,29 @@ describe('projects section', () => {
       });
     });
 
-    it('projects-section:SEC-8 the Idea Library box shows the owner title and description, not placeholders; on a phone the title fits on one line and the description on two, neither cut with an ellipsis', () => {
-      const [{title, description}] = PROJECTS.find(
-        ({name}) => name === IDEA_LIBRARY,
-      )!.cases;
-      const titleLine = boxTitle(IDEA_LIBRARY).element() as HTMLElement;
-      const descriptionLines = boxDescription(IDEA_LIBRARY);
-      expect(titleLine.textContent).toBe(title);
-      expect(descriptionLines.textContent).toBe(description);
-      for (const placeholder of PLACEHOLDERS) {
-        expect([title, description]).not.toContain(placeholder);
-      }
+    it('projects-section:SEC-8 the Mars Portfolio, Idea Library and Lets Cook boxes show the owner title and description; on a phone each title fits on one line and each description on two, none cut with an ellipsis', () => {
       const linesOf = (element: HTMLElement) =>
         boxOf(element).height /
         parseFloat(getComputedStyle(element).lineHeight);
-      // Nothing cut: all of each shows
-      expect(titleLine.scrollWidth).toBeLessThanOrEqual(titleLine.clientWidth);
-      expect(descriptionLines.scrollHeight).toBeLessThanOrEqual(
-        descriptionLines.clientHeight,
-      );
-      if (!isPhone()) return;
-      expect(linesOf(titleLine)).toBeCloseTo(1, 1);
-      expect(linesOf(descriptionLines)).toBeCloseTo(2, 1);
+      for (const boxName of OWNER_TEXT_BOXES) {
+        const [{title, description}] = PROJECTS.find(
+          ({name}) => name === boxName,
+        )!.cases;
+        const titleLine = boxTitle(boxName).element() as HTMLElement;
+        const descriptionLines = boxDescription(boxName);
+        expect(titleLine.textContent).toBe(title);
+        expect(descriptionLines.textContent).toBe(description);
+        // Nothing cut: all of each shows
+        expect(titleLine.scrollWidth).toBeLessThanOrEqual(
+          titleLine.clientWidth,
+        );
+        expect(descriptionLines.scrollHeight).toBeLessThanOrEqual(
+          descriptionLines.clientHeight,
+        );
+        if (!isPhone()) continue;
+        expect(linesOf(titleLine)).toBeCloseTo(1, 1);
+        expect(linesOf(descriptionLines)).toBeCloseTo(2, 1);
+      }
     });
 
     it('projects-section:SEC-3 projects-section:SEC-3-1 projects-section:SEC-3-2 projects-section:MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
