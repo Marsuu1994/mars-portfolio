@@ -1,6 +1,6 @@
 import {SKETCH} from '../../common/sketchStyles';
 
-/** What the Idea Library drawing adds to the sketch pen (`SKETCH`) */
+/** What the Ideas Library drawing adds to the sketch pen (`SKETCH`) */
 export const PEN = {
   /** The idea and the dot that comes back: red, with a soft red glow */
   idea: 'fill-accent',

@@ -9,10 +9,10 @@ import {EmailFigure} from './final/EmailFigure';
 import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
 import {IdeaLibraryDrawing} from './final/idea-library/IdeaLibraryDrawing';
 import {JarvisFigure} from './final/JarvisFigure';
+import {LetsCookDrawing} from './final/LetsCookDrawing';
 import {McpPlannerDrawing} from './final/McpPlannerDrawing';
+import {PortfolioDrawing} from './final/PortfolioDrawing';
 import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAutonomyDrawing';
-import {LetsCookSketch} from './LetsCookSketch';
-import {PortfolioSketch} from './PortfolioSketch';
 import {StackedSheetsSketch} from './StackedSheetsSketch';
 
 /** The component that draws each drawing */
@@ -28,8 +28,8 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.IdeaLibrary]: IdeaLibraryDrawing,
   [Drawing.StackedSheets]: StackedSheetsSketch,
   [Drawing.CrossedCircle]: CrossedCircleSketch,
-  [Drawing.Portfolio]: PortfolioSketch,
-  [Drawing.LetsCook]: LetsCookSketch,
+  [Drawing.Portfolio]: PortfolioDrawing,
+  [Drawing.LetsCook]: LetsCookDrawing,
 };
 
 interface DrawingFigureProps extends DrawingProps {

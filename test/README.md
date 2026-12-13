@@ -17,7 +17,7 @@ Shared helpers live here in `test/`:
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `specBoundAutonomy.ts`: reads the Spec-Bound Autonomy drawing at one moment, its locks, signals and rings, which the component tests and the e2e journeys both use;
-- `ideaLibrary.ts`: reads the Idea Library drawing at one moment, where each moving part is and how much of it shows, which the component tests and the e2e journeys both use;
+- `ideaLibrary.ts`: reads the Ideas Library drawing at one moment, where each moving part is and how much of it shows, which the component tests and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands

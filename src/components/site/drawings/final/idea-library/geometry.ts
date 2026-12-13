@@ -1,5 +1,5 @@
 /**
- * Where the Idea Library drawing's parts sit on the case drawing canvas,
+ * Where the Ideas Library drawing's parts sit on the case drawing canvas,
  * 444 by 333: the left column of the inbox, the desk, me and my search box,
  * on one centre line, and the bookcase on the right, its top level with the
  * inbox's and its bottom with my circle's (spec IL-1).

@@ -1,13 +1,14 @@
-import {SketchFrame} from './SketchFrame';
-import type {DrawingProps} from './drawingProps';
-import {SKETCH} from './common/sketchStyles';
+import {SKETCH_CANVAS} from '../constants';
+import {DrawingFrame} from '../DrawingFrame';
+import type {DrawingProps} from '../drawingProps';
+import {SKETCH} from '../common/sketchStyles';
 import {
   drawBurst,
   drawCircle,
   drawLabel,
   drawPath,
   drawRect,
-} from './common/projectPen';
+} from '../common/projectPen';
 
 /** The rail's dots, top to bottom: the ones passed, then the current one */
 const PASSED_DOTS_Y = [104, 131.5];
@@ -16,9 +17,9 @@ const COMING_DOTS_Y = [186.5, 214];
 /** The window's three buttons, left to right */
 const WINDOW_BUTTONS_X = [56, 66, 76];
 
-/** Concept sketch: this site, a sheet on a desk, with its header, a display box and the rail. */
-export const PortfolioSketch = ({label}: DrawingProps) => (
-  <SketchFrame label={label}>
+/** This site: a sheet on a desk, with its header, a display box and the rail. */
+export const PortfolioDrawing = ({label}: DrawingProps) => (
+  <DrawingFrame label={label} {...SKETCH_CANVAS}>
     {/* The browser window, and the desk inside it */}
     {drawRect(44, 40, 312, 222, SKETCH.quietBox, 6)}
     {drawPath('M44 58H356', SKETCH.quietLine)}
@@ -60,5 +61,5 @@ export const PortfolioSketch = ({label}: DrawingProps) => (
     {drawBurst(332, 84, 8, SKETCH.umberSpark)}
     {drawBurst(334, 236, 11, SKETCH.indigoSpark)}
     {drawLabel(56, 36, 'THIS SITE')}
-  </SketchFrame>
+  </DrawingFrame>
 );

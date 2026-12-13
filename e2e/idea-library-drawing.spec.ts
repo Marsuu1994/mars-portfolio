@@ -1,15 +1,15 @@
 // Spec: design/specs/drawings/idea-library-drawing.md
 //
-// The Idea Library drawing's journeys, on the home page. Everything else is
+// The Ideas Library drawing's journeys, on the home page. Everything else is
 // held by the component tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readIdeaLibrary} from '../test/ideaLibrary';
 import {openV1Page, test} from '../test/v1Page';
 
 /** The box whose picture the drawing is */
-const IDEA_LIBRARY = 'Idea Library';
+const IDEA_LIBRARY = 'Ideas Library';
 
-/** The SVG that plays, in the Idea Library box */
+/** The SVG that plays, in the Ideas Library box */
 const playingSvg = (page: Page) =>
   page
     .getByRole('region', {name: IDEA_LIBRARY, exact: true})
@@ -44,7 +44,7 @@ test('idea-library-drawing:J1 idea-library-drawing:J1-1 idea-library-drawing:J1-
   const svg = playingSvg(page);
   let pausedAt = 0;
 
-  await test.step('idea-library-drawing:A1 scroll to Projects until the Idea Library box picture is in the window: it plays a round, from the plane flying to the card found, and holds its last frame', async () => {
+  await test.step('idea-library-drawing:A1 scroll to Projects until the Ideas Library box picture is in the window: it plays a round, from the plane flying to the card found, and holds its last frame', async () => {
     await svg.scrollIntoViewIfNeeded();
     await expect.poll(async () => (await playback(svg)).running).toBe(true);
     await expect

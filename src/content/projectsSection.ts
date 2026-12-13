@@ -6,8 +6,7 @@ import {Drawing} from './drawings';
  * shown in a display box (design/specs/projects-section.md).
  *
  * The tagline is a placeholder until the owner writes it. A project's title,
- * description and drawing are the owner's: until they are written, its box
- * shows a placeholder title and description, and a concept sketch.
+ * description and drawing are the owner's.
  */
 
 /** The projects there are, in the order the section shows them */
@@ -30,18 +29,15 @@ export interface Project {
 
 export const PROJECTS_TAGLINE = 'Tagline placeholder';
 
-/** What a box shows until its project's title and description are written */
-export const TITLE_PLACEHOLDER = 'Title placeholder';
-export const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
-
 export const PROJECTS: readonly Project[] = [
   {
     id: ProjectId.Portfolio,
     name: 'Mars Portfolio',
     cases: [
       {
-        title: TITLE_PLACEHOLDER,
-        description: DESCRIPTION_PLACEHOLDER,
+        title: 'A museum of my own work',
+        description:
+          'A digital museum of Mars and his work, where the curator, the artist and the exhibit are one person.',
         drawing: Drawing.Portfolio,
         drawingLabel:
           'This site: a sheet on a desk, with its header, a display box and the rail',
@@ -65,7 +61,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: ProjectId.IdeaLibrary,
-    name: 'Idea Library',
+    name: 'Ideas Library',
     stage: 'design phase',
     cases: [
       {
@@ -81,10 +77,12 @@ export const PROJECTS: readonly Project[] = [
   {
     id: ProjectId.LetsCook,
     name: 'Lets Cook',
+    stage: 'design phase',
     cases: [
       {
-        title: TITLE_PLACEHOLDER,
-        description: DESCRIPTION_PLACEHOLDER,
+        title: 'Cooking up a life together',
+        description:
+          'A private list of dishes, films and plans for us two, and the place my wife writes her first code.',
         drawing: Drawing.LetsCook,
         drawingLabel:
           'A mini program where two people keep a private list of dishes, films and things to do',

@@ -13,9 +13,9 @@ export enum Drawing {
   CommerceCenter = 'commerce-center',
   DiaryToPaint = 'diary-to-paint',
   IdeaLibrary = 'idea-library',
+  Portfolio = 'portfolio',
+  LetsCook = 'lets-cook',
   // Placeholder sketches, until each is drawn
   StackedSheets = 'stacked-sheets',
   CrossedCircle = 'crossed-circle',
-  Portfolio = 'portfolio',
-  LetsCook = 'lets-cook',
 }

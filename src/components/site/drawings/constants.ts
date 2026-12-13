@@ -1,4 +1,4 @@
-/** The canvas every placeholder sketch is drawn on, 4 wide to 3 tall */
+/** The canvas every placeholder sketch is drawn on, and the decided drawings that began as one: 4 wide to 3 tall */
 export const SKETCH_CANVAS = {width: 400, height: 300} as const;
 
 /** The canvas every decided case drawing shares, so their labels and icons show at the same size */

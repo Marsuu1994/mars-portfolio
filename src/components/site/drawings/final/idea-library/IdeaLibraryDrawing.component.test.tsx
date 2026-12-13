@@ -233,7 +233,7 @@ const expectLastFrame = (moment: IdeaLibraryMoment) => {
   expect(ring.shown).toBe(0);
 };
 
-describe('the Idea Library drawing', () => {
+describe('the Ideas Library drawing', () => {
   describe('with motion allowed', () => {
     beforeEach(async () => {
       await renderHomePage();
