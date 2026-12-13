@@ -28,8 +28,8 @@ Every component here renders on the server. View more and View all are the displ
 
 ## The other files
 
-- `shownProjects.ts`: which projects the section shows, at most four, and whether View all shows.
-- `constants.ts`: how many projects show, and View all's words.
+- `shownProjects.ts`: which projects the section shows, at most four, and whether View all shows; and what a project's seal strip reads, its name and then its stage when the owner names one.
+- `constants.ts`: how many projects show, View all's words, and what stands between a name and its stage.
 - `../drawings/`: where the section's drawings are, with every other section's (its README).
 
 ## Tests

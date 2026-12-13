@@ -1,7 +1,12 @@
 import {SKETCH} from '../../common/sketchStyles';
 import {GATE_HEIGHT, GATE_LEFT, GATE_RIGHT} from './geometry';
-import {type Gate, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
-import {crossFlips, gateRun, smilTiming, switchesAt} from './timeline';
+import {
+  type SceneKind,
+  isPlaying,
+  smilTiming,
+} from '../../common/movingDrawing';
+import {type Gate, MOMENTS, PEN} from './scene';
+import {crossFlips, gateRun, switchesAt} from './timeline';
 
 interface TestGateProps {
   gate: Gate;

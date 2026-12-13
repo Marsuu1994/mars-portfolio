@@ -1,31 +1,8 @@
 /**
- * What the Spec-Bound Autonomy drawing's parts share: which of its two
- * frames is drawn, its gates, the moments of its play, and the pen it adds
+ * What the Spec-Bound Autonomy drawing's parts share: its gates, the moments of its play, and the pen it adds
  * to the sketch pen.
  */
 import {playMoments} from './timeline';
-
-/** The two ways the drawing is drawn */
-export enum SceneKind {
-  /** The drawing that plays: drawn on its first frame, with its animations (spec MO-1, MO-2) */
-  Playing = 'playing',
-  /** The still frame shown under reduced motion: the moment the first round fails (spec MO-4) */
-  Still = 'still',
-}
-
-/** Whether a kind of drawing moves: only the playing one carries animations and signals */
-export const isPlaying = (kind: SceneKind) => {
-  switch (kind) {
-    case SceneKind.Playing:
-      return true;
-    case SceneKind.Still:
-      return false;
-    default: {
-      const unhandled: never = kind;
-      throw new Error(`Unknown scene kind: ${String(unhandled)}`);
-    }
-  }
-};
 
 /** A gate: the kind of test it names, the spec item it checks, its row, and whether it fails the first round */
 export interface Gate {

@@ -1,5 +1,6 @@
 import {PEN} from './scene';
-import {keyTimesOf, smilTiming, switchesAt} from './timeline';
+import {keyTimesOf, smilTiming} from '../../common/movingDrawing';
+import {switchesAt} from './timeline';
 
 /** A point on the drawing's canvas */
 export interface Point {

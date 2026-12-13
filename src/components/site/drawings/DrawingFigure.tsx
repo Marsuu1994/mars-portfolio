@@ -7,10 +7,10 @@ import {CommerceCenterFigure} from './final/CommerceCenterFigure';
 import {DiaryToPaintDrawing} from './final/DiaryToPaintDrawing';
 import {EmailFigure} from './final/EmailFigure';
 import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
+import {IdeaLibraryDrawing} from './final/idea-library/IdeaLibraryDrawing';
 import {JarvisFigure} from './final/JarvisFigure';
 import {McpPlannerDrawing} from './final/McpPlannerDrawing';
 import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAutonomyDrawing';
-import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
 import {PortfolioSketch} from './PortfolioSketch';
 import {StackedSheetsSketch} from './StackedSheetsSketch';
@@ -25,10 +25,10 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
   [Drawing.DiaryToPaint]: DiaryToPaintDrawing,
+  [Drawing.IdeaLibrary]: IdeaLibraryDrawing,
   [Drawing.StackedSheets]: StackedSheetsSketch,
   [Drawing.CrossedCircle]: CrossedCircleSketch,
   [Drawing.Portfolio]: PortfolioSketch,
-  [Drawing.IdeaLibrary]: IdeaLibrarySketch,
   [Drawing.LetsCook]: LetsCookSketch,
 };
 
