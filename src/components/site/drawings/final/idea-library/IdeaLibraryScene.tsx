@@ -102,7 +102,7 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
   });
 
 /**
- * The Idea Library drawing's picture (spec IL-1): an idea pops up over my
+ * The Ideas Library drawing's picture (spec IL-1): an idea pops up over my
  * head, folds into a paper plane and flies into the inbox; Claude takes the
  * card out onto the desk, numbers it, tags it and files it on the bookcase;
  * when I search for it, it is pulled out and comes back to me. Drawn either

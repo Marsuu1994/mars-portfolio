@@ -61,7 +61,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: ProjectId.IdeaLibrary,
-    name: 'Idea Library',
+    name: 'Ideas Library',
     stage: 'design phase',
     cases: [
       {
@@ -77,6 +77,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: ProjectId.LetsCook,
     name: 'Lets Cook',
+    stage: 'design phase',
     cases: [
       {
         title: 'Cooking up a life together',

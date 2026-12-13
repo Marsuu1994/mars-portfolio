@@ -18,7 +18,7 @@ const [, , PROJECTS] = SECTIONS;
 const BOX_NAMES = [
   'Mars Portfolio',
   'Diary to Paint',
-  'Idea Library',
+  'Ideas Library',
   'Lets Cook',
 ];
 const [, , IDEA_LIBRARY] = BOX_NAMES;
@@ -46,7 +46,7 @@ test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-s
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
   });
 
-  await test.step('projects-section:A1 click View more on the Idea Library box: the Coming soon banner shows', async () => {
+  await test.step('projects-section:A1 click View more on the Ideas Library box: the Coming soon banner shows', async () => {
     await box(page, IDEA_LIBRARY)
       .getByRole('button', {name: 'View more'})
       .click();
