@@ -1,4 +1,4 @@
-// Spec: design/specs/spec-bound-autonomy-drawing.md
+// Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 // Spec: design/specs/product-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';

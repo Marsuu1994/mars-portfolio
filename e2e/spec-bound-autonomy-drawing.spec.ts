@@ -1,4 +1,4 @@
-// Spec: design/specs/spec-bound-autonomy-drawing.md
+// Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 //
 // The Spec-Bound Autonomy drawing's journeys, on the home page. Everything
 // else is held by the component tests (test/README.md › Which layer).

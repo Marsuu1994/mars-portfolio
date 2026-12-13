@@ -10,7 +10,7 @@
 - Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write; until a project's are written, its box shows a placeholder title and description, and a concept sketch for its picture.
 - Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
 - Picture: a drawing of the project, never a screenshot.
-- Idea Library drawing: the Idea Library box's picture, which moves. What it shows and how it moves is in [idea-library-drawing.md](./idea-library-drawing.md).
+- Idea Library drawing: the Idea Library box's picture, which moves. What it shows and how it moves is in [idea-library-drawing.md](./drawings/idea-library-drawing.md).
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
 - Project page: a project's own page, which View more leads to. It isn't designed yet.
