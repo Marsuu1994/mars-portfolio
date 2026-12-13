@@ -21,6 +21,11 @@ interface DrawingFrameProps extends DrawingProps, Canvas {
    * layout can't serve both: the phone shows it instead
    */
   phone?: PhoneLayout;
+  /**
+   * The drawing's still frame, for a drawing that moves: shown in its place
+   * when the system asks for reduced motion
+   */
+  still?: ReactNode;
 }
 
 /** Every class a drawing's SVG has: as wide as its place, and as tall as its canvas makes it */
@@ -30,7 +35,8 @@ const SVG_CLASS_NAME = 'block h-auto w-full';
  * The SVG every drawing is drawn in, the one place that sets what a drawing
  * is to a reader: an image with its label. A drawing's height comes from its
  * canvas alone. A drawing with a phone layout draws both, and the width
- * shows one.
+ * shows one; a drawing with a still frame draws both too, and reduced motion
+ * shows the still one.
  */
 export const DrawingFrame = ({
   label,
@@ -38,6 +44,7 @@ export const DrawingFrame = ({
   height,
   children,
   phone,
+  still,
 }: DrawingFrameProps) => {
   const renderSvg = (
     {width: canvasWidth, height: canvasHeight}: Canvas,
@@ -54,6 +61,22 @@ export const DrawingFrame = ({
     </svg>
   );
 
+  if (still) {
+    return (
+      <>
+        {renderSvg(
+          {width, height},
+          children,
+          classNames(SVG_CLASS_NAME, 'motion-reduce:hidden'),
+        )}
+        {renderSvg(
+          {width, height},
+          still,
+          classNames(SVG_CLASS_NAME, 'hidden motion-reduce:block'),
+        )}
+      </>
+    );
+  }
   if (!phone) return renderSvg({width, height}, children, SVG_CLASS_NAME);
   return (
     <>

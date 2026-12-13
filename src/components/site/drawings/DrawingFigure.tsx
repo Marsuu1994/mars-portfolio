@@ -9,7 +9,7 @@ import {EmailFigure} from './final/EmailFigure';
 import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
 import {JarvisFigure} from './final/JarvisFigure';
 import {McpPlannerDrawing} from './final/McpPlannerDrawing';
-import {SpecBoundAutonomyDrawing} from './final/SpecBoundAutonomyDrawing';
+import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAutonomyDrawing';
 import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
 import {PortfolioSketch} from './PortfolioSketch';

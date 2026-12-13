@@ -56,7 +56,7 @@
   - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs, which can be taller than display-box.md BOX-24 alone makes it;
   - **CARD-6-2** desktop and phone: the height display-box.md BOX-24 gives it.
 
-- *(pending)* **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (spec-bound-autonomy-drawing.md MO-1); every other case's drawing stays still.
+- **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (spec-bound-autonomy-drawing.md MO-1); every other case's drawing stays still.
 
 ### Text
 

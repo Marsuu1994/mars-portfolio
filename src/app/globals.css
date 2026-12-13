@@ -28,6 +28,7 @@
   --on-accent: #fbf8f2;
   /* red text, such as View more: the red itself in paper */
   --accent-text: #b3262a;
+  --pass: #23803d;
   /* two tints, for touches in later figures */
   --indigo: #3d5a6c;
   --umber: #8a5a3c;
@@ -61,6 +62,7 @@
     --accent: #d8443f;
     --on-accent: #160f0e;
     --accent-text: #e8695a;
+    --pass: #69db7c;
     --indigo: #9dbccd;
     --umber: #d1a283;
     --gold-dark: #c49a3c;
@@ -92,6 +94,7 @@
   --accent: #d8443f;
   --on-accent: #160f0e;
   --accent-text: #e8695a;
+  --pass: #69db7c;
   --indigo: #9dbccd;
   --umber: #d1a283;
   --gold-dark: #c49a3c;
@@ -138,6 +141,7 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-text: var(--accent-text);
+  --color-pass: var(--pass);
   --color-indigo: var(--indigo);
   --color-umber: var(--umber);
   --font-sans:

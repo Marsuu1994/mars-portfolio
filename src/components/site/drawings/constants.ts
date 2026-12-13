@@ -9,6 +9,13 @@ export const BEFORE_LABEL = 'BEFORE';
 export const AFTER_LABEL = 'AFTER';
 
 /**
+ * How much of a moving drawing has to be in the window for it to play: it
+ * starts, and goes on after a pause, once this share is in, and pauses when
+ * less is
+ */
+export const PLAY_IN_VIEW_SHARE = 0.5;
+
+/**
  * The painting in Diary to Paint's picture: a photo in `public/`, its size in
  * pixels, and the widest it shows, in CSS pixels, so the image optimizer
  * sends no more than a 2x screen needs

@@ -1,0 +1,474 @@
+import type {ReactNode} from 'react';
+import {ClaudeIcon} from '../../common/ClaudeIcon';
+import {MePersona} from '../../common/MePersona';
+import {SKETCH} from '../../common/sketchStyles';
+import {WorkbenchIcon} from '../../common/WorkbenchIcon';
+import {
+  FORK_X,
+  GATE_LEFT,
+  GATE_RIGHT,
+  HARNESS_BOTTOM,
+  HARNESS_LEFT,
+  HARNESS_RIGHT,
+  HARNESS_TOP,
+  HARNESS_X,
+  JOIN_BUS_X,
+  JOIN_RADIUS,
+  JOIN_X,
+  MIDDLE_Y,
+  PROD_LEFT,
+  PROD_X,
+  REDO_PATH,
+  REDO_TIP_Y,
+  REDO_Y,
+  SHIP_START,
+  SPEC_ARROW_END,
+  SPEC_ARROW_START,
+} from './geometry';
+import {GATES, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
+import {type Point, Signal} from './Signal';
+import {TestGate} from './TestGate';
+import {
+  JOIN_RING,
+  PROD_RING,
+  gateRun,
+  keyTimesOf,
+  ringMoments,
+  smilTiming,
+  switchesAt,
+} from './timeline';
+
+interface SpecBoundAutonomySceneProps {
+  kind: SceneKind;
+}
+
+/** The two spec items readable on the stele, each an ID and its behaviour */
+const READABLE_ITEMS = [
+  {id: 'ID-1', lines: ['Tap a card to', 'mark it done']},
+  {id: 'ID-2', lines: ['A done card flies', 'into today’s ring']},
+];
+/** The two spec items shown only by lines, each line's right end */
+const LINED_ITEMS = [
+  {id: 'ID-3', lineEnds: [96, 76]},
+  {id: 'ID-4', lineEnds: [88, 68]},
+];
+/** The stele's rows: where the first ID sits, and how far apart the IDs are */
+const STELE_TEXT_LEFT = 24;
+const FIRST_ID_Y = 118.4;
+const ID_STEP = 46;
+/** Under an ID, where its first text line sits, and its first stand-in line */
+const TEXT_LINE_DROP = 13;
+const STAND_IN_DROP = 10;
+const LINE_STEP = 11.5;
+
+const {
+  harnessRuns,
+  inkArrives,
+  joinRingLights,
+  redoArrives,
+  redoDeparts,
+  roundOneDeparts,
+  roundTwoDeparts,
+  shipArrives,
+  shipDeparts,
+  playLength,
+} = MOMENTS;
+const timing = smilTiming(playLength);
+/** Where REDO's label sits, on the way back */
+const REDO_LABEL_PLACE = {x: 269, y: 324.5, textAnchor: 'middle'} as const;
+
+/** The points a signal turns at on its way through the gate on row `rowY` */
+const gateWay = (rowY: number): Point[] => [
+  {x: HARNESS_RIGHT, y: MIDDLE_Y},
+  {x: FORK_X, y: MIDDLE_Y},
+  {x: FORK_X, y: rowY},
+  {x: GATE_LEFT, y: rowY},
+  {x: GATE_RIGHT, y: rowY},
+  {x: JOIN_BUS_X, y: rowY},
+  {x: JOIN_BUS_X, y: MIDDLE_Y},
+  {x: JOIN_X, y: MIDDLE_Y},
+];
+const REDO_WAY: Point[] = [
+  {x: JOIN_X, y: MIDDLE_Y + JOIN_RADIUS},
+  {x: JOIN_X, y: REDO_Y},
+  {x: HARNESS_X, y: REDO_Y},
+  {x: HARNESS_X, y: REDO_TIP_Y},
+];
+const SHIP_WAY: Point[] = [
+  {x: SHIP_START, y: MIDDLE_Y},
+  {x: PROD_X - 10, y: MIDDLE_Y},
+];
+const SPEC_WAY: Point[] = [
+  {x: SPEC_ARROW_START, y: MIDDLE_Y},
+  {x: SPEC_ARROW_END, y: MIDDLE_Y},
+];
+
+/** A light's opacity over the play: dark, then fading in, holding and fading out from `start` */
+const lightUp = (start: number, steps: readonly number[]) => ({
+  calcMode: 'linear',
+  values: '0;0;1;1;0;0',
+  keyTimes: keyTimesOf(
+    [0, ...ringMoments(start, steps), playLength],
+    playLength,
+  ),
+});
+
+/**
+ * The Spec-Bound Autonomy drawing's picture (spec SBA-1): I write the spec
+ * onto a stele; it goes into the harness, where Claude builds from it; the
+ * build forks to four test gates in a column, each checking one spec item,
+ * and they meet again at the join, so the build ships to prod, the Mars
+ * Workbench app, only when every gate passes. One failing sends the build
+ * back along REDO. Drawn either playing, on its first frame with its
+ * animations, or as the still frame of the first round failing.
+ */
+export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
+  const playing = isPlaying(kind);
+
+  /** A gate's two signals, one a round; the failing gate's first stays in it */
+  const renderGateSignals = () =>
+    GATES.flatMap(({name, rowY, failsFirstRound}) =>
+      [roundOneDeparts, roundTwoDeparts].map(departs => {
+        const {
+          entersGate,
+          leavesGate,
+          reachesJoin,
+          length,
+          gateStart,
+          gateEnd,
+        } = gateRun(rowY, departs);
+        const stops = failsFirstRound && departs === roundOneDeparts;
+        const wayPoints = [
+          {at: departs, share: 0},
+          {at: entersGate, share: gateStart / length},
+          {at: leavesGate, share: gateEnd / length},
+          ...(stops ? [] : [{at: reachesJoin, share: 1}]),
+        ];
+        return (
+          <Signal
+            key={`${name}-${departs}`}
+            way={gateWay(rowY)}
+            wayPoints={wayPoints}
+            flips={[departs, stops ? leavesGate : reachesJoin]}
+            playLength={playLength}
+          />
+        );
+      }),
+    );
+
+  const renderSignals = () => (
+    <>
+      <Signal
+        way={SPEC_WAY}
+        wayPoints={[{at: inkArrives, share: 1}]}
+        flips={[inkArrives]}
+        showsFirst
+        playLength={playLength}
+      />
+      {renderGateSignals()}
+      <Signal
+        way={REDO_WAY}
+        wayPoints={[
+          {at: redoDeparts, share: 0},
+          {at: redoArrives, share: 1},
+        ]}
+        flips={[redoDeparts, redoArrives]}
+        playLength={playLength}
+      />
+      <Signal
+        way={SHIP_WAY}
+        wayPoints={[
+          {at: shipDeparts, share: 0},
+          {at: shipArrives, share: 1},
+        ]}
+        flips={[shipDeparts, shipArrives]}
+        playLength={playLength}
+      />
+    </>
+  );
+
+  /**
+   * REDO in its two states (spec SBA-4): grey at rest, and red from the
+   * join's red ring until the signal is back in the harness. While the
+   * drawing plays the red one lies over the grey one and shows only then;
+   * the still frame, the moment the build goes back, shows the red one.
+   */
+  const renderRedoState = (quiet: ReactNode, active: ReactNode) =>
+    playing ? (
+      <>
+        {quiet}
+        <g opacity={0}>
+          <animate
+            {...timing}
+            attributeName="opacity"
+            {...switchesAt([joinRingLights, redoArrives], 0, playLength)}
+          />
+          {active}
+        </g>
+      </>
+    ) : (
+      active
+    );
+
+  const renderWayBack = () => {
+    const head = `M${HARNESS_X + 3.5} ${REDO_TIP_Y + 4.5}L${HARNESS_X} ${REDO_TIP_Y}L${HARNESS_X - 3.5} ${REDO_TIP_Y + 4.5}`;
+    return renderRedoState(
+      <>
+        <path className={PEN.quietRedo} d={REDO_PATH} />
+        <path className={PEN.quietRedoHead} d={head} />
+      </>,
+      <>
+        <path className={PEN.redo} d={REDO_PATH} />
+        <path className={PEN.redMark} d={head} />
+      </>,
+    );
+  };
+
+  const renderStele = () => (
+    <>
+      <path
+        className={SKETCH.fineBox}
+        d="M12 300L12 96Q12 70 62 70Q112 70 112 96L112 300Z"
+      />
+      <text className={PEN.specTitle} x={62} y={96.4} textAnchor="middle">
+        SPEC
+      </text>
+      {READABLE_ITEMS.map(({id, lines}, index) => {
+        const idY = FIRST_ID_Y + index * ID_STEP;
+        return (
+          <g key={id}>
+            <text className={PEN.specId} x={STELE_TEXT_LEFT} y={idY}>
+              {id}
+            </text>
+            {lines.map((line, lineIndex) => (
+              <text
+                key={line}
+                className={PEN.specText}
+                x={STELE_TEXT_LEFT}
+                y={idY + TEXT_LINE_DROP + lineIndex * LINE_STEP}
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+      {LINED_ITEMS.map(({id, lineEnds}, index) => {
+        const idY = FIRST_ID_Y + (READABLE_ITEMS.length + index) * ID_STEP;
+        return (
+          <g key={id}>
+            <text className={PEN.specId} x={STELE_TEXT_LEFT} y={idY}>
+              {id}
+            </text>
+            {lineEnds.map((end, lineIndex) => {
+              const lineY = idY + STAND_IN_DROP + lineIndex * LINE_STEP;
+              return (
+                <path
+                  key={end}
+                  className={SKETCH.quietLine}
+                  d={`M${STELE_TEXT_LEFT} ${lineY}L${end} ${lineY}`}
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+      <rect
+        className={SKETCH.fineBox}
+        x={6}
+        y={300}
+        width={112}
+        height={8}
+        rx={1.5}
+      />
+    </>
+  );
+
+  const renderHarness = () => (
+    <g>
+      <text className={SKETCH.label} x={HARNESS_X} y={150} textAnchor="middle">
+        HARNESS
+      </text>
+      <rect
+        className={SKETCH.fineBox}
+        x={HARNESS_LEFT}
+        y={HARNESS_TOP}
+        width={HARNESS_RIGHT - HARNESS_LEFT}
+        height={HARNESS_BOTTOM - HARNESS_TOP}
+        rx={3}
+      />
+      {/* Its dashed box runs while Claude builds (spec MO-2-1, MO-2-3) */}
+      <rect
+        className={PEN.boundary}
+        x={HARNESS_LEFT + 6}
+        y={HARNESS_TOP + 6}
+        width={48}
+        height={48}
+        rx={2}
+      >
+        {playing && (
+          <animate
+            {...timing}
+            attributeName="stroke-dashoffset"
+            calcMode="linear"
+            values="0;0;-21;-21;-42;-42"
+            keyTimes={keyTimesOf(
+              [
+                0,
+                harnessRuns,
+                roundOneDeparts,
+                redoArrives,
+                roundTwoDeparts,
+                playLength,
+              ],
+              playLength,
+            )}
+          />
+        )}
+      </rect>
+      <ClaudeIcon left={HARNESS_LEFT + 10} top={HARNESS_TOP + 10} />
+    </g>
+  );
+
+  /** Each gate's line, whole in every frame: in from the fork, out to the join */
+  const renderGateLines = () =>
+    GATES.map(({name, rowY}) => (
+      <g key={name}>
+        <path
+          className={SKETCH.fineLine}
+          d={`M${HARNESS_RIGHT} ${MIDDLE_Y}L${FORK_X} ${MIDDLE_Y}L${FORK_X} ${rowY}L${GATE_LEFT} ${rowY}`}
+        />
+        <path
+          className={SKETCH.fineLine}
+          d={`M${GATE_RIGHT} ${rowY}L${JOIN_BUS_X} ${rowY}L${JOIN_BUS_X} ${MIDDLE_Y}L${JOIN_X - JOIN_RADIUS} ${MIDDLE_Y}`}
+        />
+      </g>
+    ));
+
+  const renderJoin = () => (
+    <g>
+      <circle
+        className={SKETCH.fineBox}
+        cx={JOIN_X}
+        cy={MIDDLE_Y}
+        r={JOIN_RADIUS}
+      />
+      <text
+        className={SKETCH.ampersand}
+        x={JOIN_X}
+        y={MIDDLE_Y + 4.5}
+        textAnchor="middle"
+      >
+        &amp;
+      </text>
+      {playing && (
+        <circle
+          className={PEN.ring}
+          cx={JOIN_X}
+          cy={MIDDLE_Y}
+          r={10.5}
+          opacity={0}
+        >
+          <animate
+            {...timing}
+            attributeName="opacity"
+            {...lightUp(joinRingLights, JOIN_RING)}
+          />
+        </circle>
+      )}
+    </g>
+  );
+
+  const renderProd = () => (
+    <g>
+      <WorkbenchIcon left={PROD_LEFT} top={MIDDLE_Y - 20} />
+      <text className={SKETCH.label} x={PROD_X} y={160} textAnchor="middle">
+        PROD
+      </text>
+      {playing && (
+        <rect
+          className={PEN.shipRing}
+          x={PROD_LEFT - 3.5}
+          y={MIDDLE_Y - 23.5}
+          width={47}
+          height={47}
+          rx={11.5}
+          opacity={0}
+        >
+          <animate
+            {...timing}
+            attributeName="opacity"
+            {...lightUp(shipArrives, PROD_RING)}
+          />
+        </rect>
+      )}
+    </g>
+  );
+
+  return (
+    <>
+      {/* Me, writing the spec */}
+      <MePersona centreX={62} centreY={28} radius={14} />
+      <path className={SKETCH.fineLine} d="M62 44L62 66" />
+      <path className={SKETCH.fineLine} d="M58.5 61.5L62 66L65.5 61.5" />
+      <text className={SKETCH.label} x={70} y={58}>
+        WRITE
+      </text>
+      {renderStele()}
+
+      {/* The spec into the harness */}
+      <path
+        className={SKETCH.fineLine}
+        d={`M${SPEC_ARROW_START} ${MIDDLE_Y}L${SPEC_ARROW_END} ${MIDDLE_Y}`}
+      />
+      <path
+        className={SKETCH.fineLine}
+        d={`M${SPEC_ARROW_END - 4.5} ${MIDDLE_Y + 3.5}L${SPEC_ARROW_END} ${MIDDLE_Y}L${SPEC_ARROW_END - 4.5} ${MIDDLE_Y - 3.5}`}
+      />
+      {renderHarness()}
+
+      {/* The fork to the gates, and the join */}
+      <text className={SKETCH.label} x={284} y={80} textAnchor="middle">
+        TESTS
+      </text>
+      {renderGateLines()}
+      <path
+        className={SKETCH.fineLine}
+        d={`M${SHIP_START} ${MIDDLE_Y}L388 ${MIDDLE_Y}`}
+      />
+      <path
+        className={SKETCH.fineLine}
+        d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
+      />
+
+      {/* The way back, from the join to the harness (spec SBA-4) */}
+      {renderWayBack()}
+
+      {/* The signals run under the gates, the join and the app, so they go in and out of them */}
+      {playing && renderSignals()}
+      {GATES.map(gate => (
+        <TestGate key={gate.name} gate={gate} kind={kind} />
+      ))}
+      {renderJoin()}
+      {renderProd()}
+
+      {/* REDO, on the way back */}
+      <rect
+        className={SKETCH.paper}
+        x={250}
+        y={314}
+        width={38}
+        height={14}
+        rx={3}
+      />
+      {renderRedoState(
+        <text className={PEN.quietRedoLabel} {...REDO_LABEL_PLACE}>
+          REDO
+        </text>,
+        <text className={PEN.redoLabel} {...REDO_LABEL_PLACE}>
+          REDO
+        </text>,
+      )}
+    </>
+  );
+};
