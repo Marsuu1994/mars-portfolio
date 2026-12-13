@@ -1,6 +1,7 @@
 /**
- * Helpers for the product section's component tests: find a section card's
+ * Helpers for the display box carousel's component tests: find a carousel's
  * parts the way a reader does, and measure what the reader sees of them.
+ * The product section's tests use the timing helpers too.
  */
 import {expect} from 'vitest';
 import {page} from 'vitest/browser';

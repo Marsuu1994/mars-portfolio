@@ -1,7 +1,8 @@
 import type {ComponentType} from 'react';
 import {Drawing} from '@/content/drawings';
-import {CrossedCircleSketch} from './CrossedCircleSketch';
 import type {DrawingProps} from './drawingProps';
+import {SpecToPreviewDrawing} from './article/SpecToPreviewDrawing';
+import {ThreeKindsOfWorkDrawing} from './article/ThreeKindsOfWorkDrawing';
 import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
 import {CommerceCenterFigure} from './final/CommerceCenterFigure';
 import {DiaryToPaintDrawing} from './final/DiaryToPaintDrawing';
@@ -13,7 +14,6 @@ import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAut
 import {IdeaLibrarySketch} from './IdeaLibrarySketch';
 import {LetsCookSketch} from './LetsCookSketch';
 import {PortfolioSketch} from './PortfolioSketch';
-import {StackedSheetsSketch} from './StackedSheetsSketch';
 
 /** The component that draws each drawing */
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
@@ -25,8 +25,8 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
   [Drawing.DiaryToPaint]: DiaryToPaintDrawing,
-  [Drawing.StackedSheets]: StackedSheetsSketch,
-  [Drawing.CrossedCircle]: CrossedCircleSketch,
+  [Drawing.SpecToPreview]: SpecToPreviewDrawing,
+  [Drawing.ThreeKindsOfWork]: ThreeKindsOfWorkDrawing,
   [Drawing.Portfolio]: PortfolioSketch,
   [Drawing.IdeaLibrary]: IdeaLibrarySketch,
   [Drawing.LetsCook]: LetsCookSketch,

@@ -6,14 +6,14 @@
 import {expect} from 'vitest';
 import {type DrawingMoment, readDrawing} from '../specBoundAutonomy';
 import {CutEdge} from './demoVideo';
+import {boxParts} from './displayBox';
 import {nextFrames, scrollToInstantly} from './homePage';
-import {drawings} from './productSection';
 
-/** The card whose first case the drawing is */
-export const ENGINEERING = 'Engineering';
+/** The card whose case the drawing is: it holds one case, so it is named by its name alone */
+const ENGINEERING = 'Engineering';
 
-/** The Engineering card's first case: the drawing's place in its carousel */
-export const drawingCase = () => drawings(ENGINEERING)[0];
+/** The Engineering card's picture, which the drawing fills */
+export const drawingCase = () => boxParts(ENGINEERING)[1];
 
 /** The drawing's two SVGs: the one that plays, and the still frame reduced motion shows */
 const svgs = () =>

@@ -1,6 +1,6 @@
 # Drawings
 
-Every drawing on the site lives here, whichever section shows it: a product case's drawing, a project's picture and a Work case's complexity figure. A section's content names a drawing by its key in `Drawing` (`src/content/drawings.ts`), and the section shows it with `DrawingFigure`, which finds the component that draws it. What a drawing's shape is, 4 wide to 3 tall unless the owner asks for another, is `design/design-language/README.md` › Drawings.
+Every drawing on the site lives here, whichever section or page shows it: a product case's drawing, a project's picture, a Work case's complexity figure and a figure in a case's article. A section's content names a drawing by its key in `Drawing` (`src/content/drawings.ts`), and the section shows it with `DrawingFigure`, which finds the component that draws it. What a drawing's shape is, 4 wide to 3 tall unless the owner asks for another, is `design/design-language/README.md` › Drawings.
 
 ## Where things are
 
@@ -10,6 +10,7 @@ Every drawing on the site lives here, whichever section shows it: a product case
 - `SketchFrame.tsx`: a placeholder sketch's frame, a `DrawingFrame` on the 400 by 300 sketch canvas, with the placeholder note in its corner.
 - `final/`: the decided drawings, one component a file. A drawing moves in here once the owner decides it, and the placeholder it replaces is deleted. A drawing with parts of its own gets a folder: `spec-bound-autonomy/` holds the Spec-Bound Autonomy drawing, its gates and signals, where its parts sit (`geometry.ts`), and when each one moves (`timeline.ts`).
 - The `*Sketch.tsx` files at the top: the placeholder sketches, until each is drawn.
+- `article/`: the drawings a product case's article shows in its body (`design/specs/product-case-page.md`), drawn on the case drawings' canvas.
 - `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen.
 - `drawingProps.ts`: the props every drawing takes.
 - `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.

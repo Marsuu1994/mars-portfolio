@@ -1,13 +1,11 @@
 // Spec: design/specs/common/display-box.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
-import {SECTION_CARDS} from '@/content/productSection';
 import {
   expectMotion,
   isPhone,
   motionsOn,
   nextFrames,
-  renderHomePage,
   resolveColour,
 } from '../../../../test/component/homePage';
 import {
@@ -33,9 +31,13 @@ import {
   shownShare,
   trackStripScroll,
 } from '../../../../test/component/productSection';
+import {
+  CAROUSEL_BOXES,
+  renderCarouselBoxes,
+} from '../../../../test/component/carouselBoxes';
 
-/** The boxes with more than one case: the product section's cards, by name */
-const CARD_NAMES = SECTION_CARDS.map(({name}) => name);
+/** The boxes with more than one case, by name */
+const CARD_NAMES = CAROUSEL_BOXES.map(({name}) => name);
 const [DESIGN, ENGINEERING] = CARD_NAMES;
 
 /** The peek's share of the picture's width, as the spec writes it (BOX-16) */
@@ -86,13 +88,13 @@ const expectStrip = (arrow: Element, area: Element, edge: 'left' | 'right') => {
 };
 
 /**
- * A box with more than one case, as the home page shows one: each of the
- * product section's section cards holds three.
+ * A box with more than one case: no section holds one today, so the tests
+ * render boxes of three cases each (test/component/carouselBoxes.tsx).
  */
 describe('display box carousel', () => {
   describe('with motion allowed', () => {
     beforeEach(async () => {
-      await renderHomePage();
+      await renderCarouselBoxes();
     });
 
     it('display-box:BOX-14 display-box:BOX-14-1 display-box:BOX-16 every box with more than one case opens at its first case: its whole drawing shows, the next one peeks in on the right at about a fifteenth of the width, and nothing is on the left', () => {
@@ -205,7 +207,7 @@ describe('display box carousel', () => {
     });
 
     it('display-box:BOX-24 a box with more than one case is the same height whichever case it shows: the height that its case with the tallest text needs', async () => {
-      // Design's second case has the long placeholder description, and its third the short one
+      // Design's second case has the long description, and its third the short one
       const cardElement = card(DESIGN).element();
       const heightAtFirst = heightOf(cardElement);
 
@@ -229,11 +231,11 @@ describe('display box carousel', () => {
     });
 
     it('display-box:BOX-12 the text is the current case: its title and its description change with the case', async () => {
-      const [firstCase, secondCase, thirdCase] = SECTION_CARDS[0].cases;
+      const [firstCase, secondCase, thirdCase] = CAROUSEL_BOXES[0].cases;
       const expectTextOf = ({
         title,
         description,
-      }: (typeof SECTION_CARDS)[number]['cases'][number]) => {
+      }: (typeof CAROUSEL_BOXES)[number]['cases'][number]) => {
         expect(caseTitle(DESIGN).element().textContent).toBe(title);
         expect(caseDescription(DESIGN).textContent).toBe(description);
       };
@@ -411,7 +413,7 @@ describe('display box carousel', () => {
   describe('under reduced motion', () => {
     beforeEach(async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
-      await renderHomePage();
+      await renderCarouselBoxes();
     });
 
     it('display-box:BOX-21-1 display-box:BOX-22-1 display-box:BOX-23-1 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
