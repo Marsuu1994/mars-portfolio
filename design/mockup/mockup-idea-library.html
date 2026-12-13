@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup · Projects · Idea Library 的图 · 动效</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+
+<!-- Projects · Idea Library box · its picture, animated · round 1.
+     The story: an idea pops up over my head, folds into a paper plane, flies to the library,
+     Claude files it, and later I ask for it and it comes back to me. Four ways to draw the library. -->
+<!-- Review shell: four tabs, not part of the site. 设计 holds the options; 决策 holds each round;
+     注释 lists every motion the design adds; 大纲 is the spec outline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&display=swap">
+<style>
+/* ===== the review shell ===== */
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --fg: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, 0.12); --red: #b3262a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1917; --panel: #232220; --fg: #ebe9e4; --muted: #9b968e; --hair: rgba(235, 233, 228, 0.12); --red: #e8695a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.review-bar {
+  position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 2px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .35);
+}
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.review-bar button[aria-selected="true"] { color: var(--panel); background: var(--fg); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; overflow-y: auto; }
+.pane[hidden] { display: none !important; }
+@media (max-width: 440px) {
+  .review-bar button .en { display: none; }
+  .review-bar button { padding: 9px 9px; }
+}
+
+/* ===== 设计 ===== */
+.design-inner { max-width: 1180px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; }
+@media (max-width: 700px) { .design-inner { padding-left: 12px; padding-right: 12px; } .card { padding: 12px 10px; } }
+.intro h2 { margin: 0 0 4px; font: 600 17px/1.3 var(--font); }
+.intro p { margin: 0 0 4px; color: var(--muted); }
+.card { display: grid; gap: 8px; align-content: start; padding: 14px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel); min-width: 0; }
+.rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.rank.best { color: var(--red); }
+.card h3 { margin: 0; font: 600 15px/1.35 var(--font); }
+.card p { margin: 0; font-size: 13px; line-height: 1.55; }
+.card .cost { color: var(--muted); }
+.frames { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.frame { margin: 0; flex: 0 1 444px; min-width: 0; }
+.frame.phone { flex-basis: 358px; max-width: 358px; }
+.frame svg { display: block; width: 100%; height: auto; border-radius: 6px; background-color: var(--card); background-image: var(--paper-grain); border: 1px solid var(--hairline); }
+.frame figcaption { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls button, .toggle { font: 500 12px/1 var(--font); color: var(--fg); background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.toggle[aria-pressed="true"] { color: var(--panel); background: var(--fg); }
+.research { display: grid; gap: 6px; }
+.research ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.research a { color: inherit; }
+
+/* ===== 决策, 注释, 大纲 ===== */
+.doc-inner { max-width: 760px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+.doc-inner h2 { margin: 0; font: 600 16px/1.3 var(--font); }
+.doc-inner h3 { margin: 14px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc-inner ol, .doc-inner ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc-inner p { margin: 0; color: var(--muted); }
+.doc-inner code, .card code { font: 12px/1.4 var(--mono); }
+.outline ul { margin: 4px 0 0; padding-left: 18px; list-style: circle; display: grid; gap: 4px; }
+.ask { color: var(--red); }
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--fg); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round h3 span { font: 400 12px/1 var(--mono); color: var(--muted); margin-right: 8px; }
+.round dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th, .table td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--hair); }
+.table th { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+
+/* ===== the site's two themes (src/app/globals.css), on the drawn figures only ===== */
+.t-paper, .t-ink { --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.t-paper { --card: #fdfcf9; --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6; --hairline: rgba(27, 26, 24, .12); --accent: #b3262a; }
+.t-ink { --card: #262523; --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e; --hairline: rgba(235, 233, 228, .12); --accent: #d8443f; }
+
+/* ===== the sketch pen (src/components/site/drawings/common/sketchStyles.ts) ===== */
+.fl { fill: none; stroke: var(--ink-soft); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.fb { fill: var(--card); stroke: var(--ink-soft); stroke-width: .9; stroke-linejoin: round; }
+.qb { fill: var(--card); stroke: var(--ink-faint); stroke-width: 1; }
+.ws { fill: var(--wash); stroke: none; }
+.pp { fill: var(--card); stroke: none; }
+.ql { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-linecap: round; }
+.thr { fill: none; stroke: var(--ink-faint); stroke-width: .8; stroke-linecap: round; stroke-dasharray: 2 3; }
+.dsh { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.so { fill: var(--ink); stroke: none; }
+.sk { fill: var(--ink-soft); stroke: none; }
+.fk { fill: var(--ink-faint); stroke: none; }
+.lab { fill: var(--ink-muted); font: 500 9.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; }
+.labs { fill: var(--ink-muted); font: 500 7.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; }
+.labk { fill: var(--ink); font: 500 9.5px "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; }
+.labr { fill: var(--accent); }
+.stx { fill: var(--ink-soft); font: 400 10px Geist, "Helvetica Neue", Arial, sans-serif; }
+/* The one red: the idea in flight, a tag, a seal, the answer coming back */
+.sig { fill: var(--accent); }
+.sigh { fill: var(--accent); opacity: .22; }
+.acc { fill: var(--accent); stroke: none; }
+.accl { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; }
+.accd { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 2; }
+.onacc { fill: none; stroke: var(--card); stroke-width: 1; stroke-linecap: round; }
+/* Claude's tile keeps its own colours in both themes (src/app/globals.css) */
+.cltile { fill: #d97757; } .clmark { fill: #fff; }
+</style>
+</head>
+<body>
+<nav class="review-bar" role="tablist" aria-label="Review">
+  <button role="tab" aria-selected="true" data-pane="design">设计<span class="en"> Design</span></button>
+  <button role="tab" aria-selected="false" data-pane="decisions">决策<span class="en"> Decisions</span></button>
+  <button role="tab" aria-selected="false" data-pane="notes">注释<span class="en"> Notes</span></button>
+  <button role="tab" aria-selected="false" data-pane="outline">大纲<span class="en"> Outline</span></button>
+</nav>
+
+<main class="pane" id="design"><div class="design-inner">
+<section class="intro">
+  <h2>Idea Library 的图 · 动效：一个念头折成纸飞机，飞进图书馆，Claude 归档，我一问它就回来</h2>
+  <p>四个版本，同一个故事、同一条 12 秒时间线（时间见注释），只是“图书馆”画法不同。每个版本左边是桌面宽度的纸（paper）主题，右边是手机宽度的墨（ink）主题。样稿里循环播，方便看；站点上怎么播见注释 › 何时播。</p>
+  <p>共用的部分：左下角的我（<code>MePersona</code>），头顶冒出一个红点（念头），红点变成一张纸、折成纸飞机飞出去；Claude 的小方块（<code>ClaudeIcon</code>）出现、归档；我下面出现一个搜索框打出 <code>paper planes</code>，那个念头回到我这里。图停在最后一帧时就是“问到了”的样子。</p>
+  <div class="controls">
+    <button class="toggle" id="rm-toggle" aria-pressed="false">减少动态 Reduced motion：看停住的那一帧</button>
+  </div>
+</section>
+
+<section class="card research">
+  <span class="rank">RESEARCH · 别人怎么画“发出去 → 收好 → 找回来”</span>
+  <ul>
+    <li><b>纸飞机 = 发送</b>：Apple Mail 和 Telegram 的发送按钮都是纸飞机，大家一看就懂“送出去了”；所以飞机只需要飞，不用写字解释。来源：Apple Mail（macOS / iOS 的 Send 按钮），<a href="https://telegram.org">telegram.org</a>。</li>
+    <li><b>动效要有落点</b>：Apple HIG 说动效应该告诉人“东西去了哪儿”，短而明确，不为动而动；对应 Principles 3.4（feedback lands somewhere）。所以每一步都画清楚落在哪：书架的空位、抽屉、星团、格子。来源：<a href="https://developer.apple.com/design/human-interface-guidelines/motion">HIG › Motion</a>。</li>
+    <li><b>“整理”画成连线</b>：Obsidian 的 Graph view、Apple Freeform 的连线都用“点 + 线”表示想法之间的关系；所以 C 把 agent 的整理画成给新星连线，而不只是放进格子。来源：<a href="https://help.obsidian.md/Plugins/Graph+view">Obsidian › Graph view</a>。</li>
+    <li><b>“找回来”是一张卡被抽出来</b>：图书馆的卡片目录（card catalogue）和现在的占位图都用“抽出来的一张卡”表示“找到了”；所以 A、B 的最后一帧保留了占位图那张斜着的卡。来源：现在的 <code>IdeaLibrarySketch.tsx</code>。</li>
+  </ul>
+</section>
+
+<div id="variants"></div>
+</div></main>
+
+<main class="pane" id="decisions" hidden><div class="doc-inner">
+<h2>决策 Decisions</h2>
+<p>每一轮一条，最新的在最上面。</p>
+<section class="round">
+  <h3><span>Round 1 · 2026-12-13</span>四个版本：书架、星图、卡片柜、博古架</h3>
+  <dl>
+    <dt>要求</dt><dd>owner：“我脑子里冒出一个想法，变成纸飞机，飞到 library，然后 agent 帮我整理，然后我再查询，动起来，可以做得艺术一点，多出几版。”</dd>
+    <dt>画了</dt><dd>同一条时间线的四个图书馆：A 书架（从现在的占位图长出来）、C 星图（整理 = 连线）、B 卡片柜（抽屉开合）、D 博古架（盖印、卷成卷轴）。</dd>
+    <dt>推荐</dt><dd>C 星图：元素最少（1.1），“整理”在图上看得见（连线，而不是只放进格子），墨主题下最好看，最“艺术”。A 是最稳的一个：改得最少（1.2），最后一帧就是现在的占位图。</dd>
+    <dt>待定</dt><dd>见大纲最后的问题：站点上播一次还是循环；agent 画 Claude 还是不画品牌；红色用多少；搜索框里的字。</dd>
+  </dl>
+</section>
+</div></main>
+
+<main class="pane" id="notes" hidden><div class="doc-inner">
+<h2>注释 Notes</h2>
+<p>只有这里列出的动效算设计；样稿代码里多出来的别的东西不算。四个版本共用一条 12 秒的时间线，只是第 3–6 秒“整理”的画法不同。</p>
+<h3>时间线（12 秒，四个版本共用）</h3>
+<table class="table">
+<tr><th>动作</th><th>时间</th></tr>
+<tr><td>念头：我头顶冒出红点，带淡红光晕，弹一下，四条短线散开</td><td>0–1.1 s</td></tr>
+<tr><td>一张小纸出现在红点的位置，折成纸飞机（纸的两个角折向机头）</td><td>0.8–1.6 s</td></tr>
+<tr><td>纸飞机沿弧线飞向图书馆，机头跟着弧线转</td><td>1.6–3.4 s</td></tr>
+<tr><td>落地：飞机消失，变成这个版本的“念头”（A 卡片、B 索引卡、C 新星、D 一张纸）</td><td>3.4–3.8 s</td></tr>
+<tr><td>Claude 出现在它旁边，整理（各版本见下）</td><td>3.8–6.8 s</td></tr>
+<tr><td>我下面出现搜索框，打出 <code>paper planes</code></td><td>7.3–8.4 s</td></tr>
+<tr><td>找到：它被拿出来（各版本见下）</td><td>8.6–9.8 s</td></tr>
+<tr><td>红点从它沿虚线回到我；我外面亮一圈红</td><td>9.8–10.7 s；10.7–11.3 s</td></tr>
+<tr><td>样稿里：所有会动的东西淡出，从头开始（站点不循环，见“何时播”）</td><td>11.6–12 s</td></tr>
+</table>
+<h3>A 书架 · 整理和找回</h3>
+<ul>
+  <li>卡片落地时是空白的大卡，上面有三行笔迹（念头）；Claude 写上编号 <code>NO. 043</code>（从左往右显出），再贴上红色小标签。</li>
+  <li>卡片边走边收窄成一本书的书脊，插进上层书架的空位（5.0–6.2 s），Claude 跟着过去，然后淡出。</li>
+  <li>找回：书脊边上亮红色虚线框（Claude 找到了），书脊变回卡片，斜着抽出来，空位留下虚线框——停住时就是现在占位图的样子。</li>
+</ul>
+<h3>C 星图 · 整理和找回</h3>
+<ul>
+  <li>三个星团 <code>AI</code>、<code>CRAFT</code>、<code>LIFE</code>，星星之间是淡线；周围散着几颗更淡的星。</li>
+  <li>飞机落地变成一颗红色新星；Claude 从它往 <code>CRAFT</code> 的两颗星、<code>LIFE</code> 的一颗星依次画线（4.2–5.4 s），<code>CRAFT</code> 闪红一下，新星变回墨色——归档了。</li>
+  <li>找回：一个放大镜从搜索框飞到新星，新星和连着的三颗星、三条线变红。</li>
+</ul>
+<h3>B 卡片柜 · 整理和找回</h3>
+<ul>
+  <li>十二个抽屉，按字母排的标签（<code>AI</code> 到 <code>WORK</code>）；柜顶有一条投信口。飞机飞进投信口。</li>
+  <li>一张索引卡从投信口升起来，Claude 贴上红标签，<code>PLAY</code> 抽屉拉开，卡片落进去，抽屉关上，<code>PLAY</code> 的标签牌上多一个红点。</li>
+  <li>找回：<code>PLAY</code> 抽屉再拉开，卡片升出来、斜一点，停在那里。</li>
+</ul>
+<h3>D 博古架 · 整理和找回</h3>
+<ul>
+  <li>高低错落的格子，放着卷轴和书；左边中间一格有空位。</li>
+  <li>飞机落地展开成一张纸；Claude 在右下角盖一个红印（从大到小按下去）；纸卷起来成一卷，转平，放进空格。</li>
+  <li>找回：卷轴飞到我旁边重新展开，红印在角上；空格留下虚线。这一版不用回来的红点，纸自己回来。</li>
+</ul>
+<h3>何时播（提议，待 owner 定）</h3>
+<ul>
+  <li>和 Engineering 的动效图一样：图第一次进入视口时从 0 s 开始，播一遍，停在 11.5 s 那一帧（找到了、红线连到我），不循环；途中离开视口暂停，回来接着播。</li>
+  <li>进入视口之前停在 0 s：只有我和图书馆，没有红点。</li>
+  <li>只有 Idea Library 这张图动；Projects 现在的 MO-1（“Projects 里没有东西自己动”）要改。</li>
+</ul>
+<h3>减少动态 Reduced motion</h3>
+<ul>
+  <li>系统要求减少动态时，不播，直接显示停住的那一帧（上面“减少动态”按钮就是这一帧）。站点上用两张 SVG 切换，和 Engineering 的做法一样，因为 SMIL 不听 CSS 的 <code>prefers-reduced-motion</code>。</li>
+</ul>
+<h3>技术和可行性</h3>
+<ul>
+  <li><b>SMIL</b>：和 Engineering 一样，所有动画共用一个 12 秒时长、同时开始；位置是 <code>animateMotion</code> / <code>animateTransform</code>，显隐是 <code>opacity</code>，飞机折纸是 <code>&lt;animate attributeName="d"&gt;</code>（纸和飞机都是五个点的路径，点一一对应，所以能平滑变形）。Chrome、Safari（含 iOS）、Firefox 都支持，Server Component 里就能画。</li>
+  <li><b>何时播</b>：复用 Engineering 那个小 client component（IntersectionObserver + <code>pauseAnimations()</code> / <code>setCurrentTime()</code>）。</li>
+  <li><b>手机性能</b>：同时动的元素不超过十个，没有滤镜和模糊。</li>
+  <li><b>无障碍</b>：图的 <code>aria-label</code> 讲完整个故事；没有闪烁。</li>
+</ul>
+</div></main>
+
+<main class="pane" id="outline" hidden><div class="doc-inner outline">
+<h2>大纲 Spec outline</h2>
+<p>还没定档；owner 选定一个版本后，这里只留那一版，<code>write-spec</code> 按这里写进 <code>design/specs/projects-section.md</code>。</p>
+<h3>Context</h3>
+<ul class="outline">
+  <li>Idea Library 的图换成定档的动效图（4:3，<code>CASE_DRAWING_CANVAS</code> 444 × 333），替掉 <code>IdeaLibrarySketch</code>。</li>
+  <li>它讲一个故事：念头 → 纸飞机 → 图书馆 → Claude 归档 → 我问 → 它回来。</li>
+</ul>
+<h3>Drawing · still（停住的那一帧，也是减少动态时的图）</h3>
+<ul class="outline">
+  <li>我在左下，搜索框在我下面写着 <code>paper planes</code>；图书馆在右边（选定版本的画法）；找回来的那个念头带着红色（标签、红星或印），一条淡虚线连到我。</li>
+</ul>
+<h3>Drawing · animation</h3>
+<ul class="outline">
+  <li>12 秒一遍，按注释里的时间线；纸飞机由纸折成，沿弧线飞，机头跟着转。</li>
+  <li>两个主题、两个宽度动得一样。</li>
+</ul>
+<h3>When it plays</h3>
+<ul class="outline">
+  <li>第一次进入视口开始，播一遍停在最后一帧，不循环；离开视口暂停。</li>
+  <li>Projects 只有这一张图动：MO-1 改成“只有 Idea Library 的图会动”。</li>
+  <li>减少动态：不播，显示静态图。</li>
+</ul>
+<h3>问题 Open questions</h3>
+<ul class="outline">
+  <li class="ask">选哪个版本？可以混，比如 A 的书架 + C 的连线。</li>
+  <li class="ask">站点上播一次停住（像 Engineering），还是一直循环？</li>
+  <li class="ask">agent 画成 Claude 的图标，还是一个不带品牌的小手 / 光标？Idea Library 实际用的是哪个模型？</li>
+  <li class="ask">红色用多少：#65 里记着“图里不放红，红是给能按的东西和印章的”，但 Engineering 的动效图用了红点。这张图的红点、红标签、红印要不要留？</li>
+  <li class="ask">搜索框里的字：<code>paper planes</code> 只是占位，你想写什么？</li>
+  <li class="ask">D 用了红印：印章是页面的签名（design-language › Motifs），图里再用一次会不会抢？</li>
+</ul>
+</div></main>
+
+<script>
+/* ===== the drawings: one function per variant, drawn twice (paper desktop, ink phone) ===== */
+const T = 12;
+const EASE = '0.45 0 0.2 1';
+const key = seconds => +(seconds / T).toFixed(4);
+const timing = times =>
+  `keyTimes="${times.map(key).join(';')}" calcMode="spline" keySplines="${Array(times.length - 1).fill(EASE).join(';')}" dur="${T}s" repeatCount="indefinite"`;
+const animate = (attribute, values, times) =>
+  `<animate attributeName="${attribute}" values="${values.join(';')}" ${timing(times)}/>`;
+const transform = (type, values, times) =>
+  `<animateTransform attributeName="transform" type="${type}" values="${values.join(';')}" ${timing(times)}/>`;
+const motion = (path, points, times, rotate = 'auto') =>
+  `<animateMotion path="${path}" keyPoints="${points.join(';')}" rotate="${rotate}" ${timing(times)}/>`;
+/* Visible from `from` to `to`; anything still visible at the end fades for the loop */
+const show = (from, to = 11.6, fade = 0.2) => {
+  const end = Math.min(to + fade, T);
+  const values = from <= 0 ? [1, 1, 0, 0] : [0, 0, 1, 1, 0, 0];
+  const times = from <= 0 ? [0, to, end, T] : [0, from, from + fade, to, end, T];
+  if (end >= T) { values.splice(-1, 1); times.splice(-1, 1); times[times.length - 1] = T; }
+  return animate('opacity', values, times);
+};
+/* Draws a line from its start: give the path pathLength="1" */
+const drawIn = (from, to) => animate('stroke-dashoffset', [1, 1, 0, 0], [0, from, to, T]);
+
+/* The paper plane: a sheet of five points that folds into a plane of five points */
+const SHEET = 'M8 -8L-8 -8L-8 0L-8 8L8 8Z';
+const PLANE = 'M12 0L-10 -8L-4 0L-10 8L12 0Z';
+const SHEET_CREASE = 'M8 0L-8 0';
+const PLANE_CREASE = 'M12 0L-4 0';
+
+const ME = {x: 66, y: 258, r: 26};
+const SPARK = {x: 66, y: 210};
+
+/* Me, as MePersona draws me */
+const me = ({x, y, r}) => {
+  const headY = y - r * 7 / 22, headR = r * 5.8 / 22, half = r * 10 / 22;
+  const bottom = y + r * 13 / 22, top = y + r * 1.8 / 22;
+  return `<circle class="pp" cx="${x}" cy="${y}" r="${r}"/><circle class="ql" cx="${x}" cy="${y}" r="${r}"/>
+    <circle class="so" cx="${x}" cy="${headY}" r="${headR}"/>
+    <path class="fl" d="M${x - half} ${bottom}Q${x - half} ${top} ${x} ${top}Q${x + half} ${top} ${x + half} ${bottom}"/>`;
+};
+/* The ring that lights around me when the idea comes back */
+const meRing = (from, to) =>
+  `<circle class="accl" cx="${ME.x}" cy="${ME.y}" r="${ME.r + 4}" opacity="0">${show(from, to, 0.15)}</circle>`;
+
+/* The idea: a red dot over my head that pops, with four short rays */
+const spark = () => `<g transform="translate(${SPARK.x} ${SPARK.y})"><g>
+    ${transform('scale', [0, 0, 1.3, 1, 1, 0, 0], [0, 0.05, 0.3, 0.45, 0.85, 1.1, T])}
+    <circle class="sigh" r="6.5"/><circle class="sig" r="3.3"/>
+    <g opacity="0">${show(0.2, 0.6, 0.15)}
+      <path class="accl" d="M0 -9V-13M0 9V13M-9 0H-13M9 0H13"/>
+    </g>
+  </g></g>`;
+
+/* The sheet that folds into a plane and flies along `path`, from the spark to the library */
+const plane = path => `<g opacity="0">${show(0.8, 3.35, 0.15)}
+    ${motion(path, [0, 0, 1, 1], [0, 1.6, 3.4, T])}
+    <path class="fb" d="${SHEET}">${animate('d', [SHEET, SHEET, PLANE, PLANE], [0, 0.95, 1.55, T])}</path>
+    <path class="fl" d="${SHEET_CREASE}">${animate('d', [SHEET_CREASE, SHEET_CREASE, PLANE_CREASE, PLANE_CREASE], [0, 0.95, 1.55, T])}</path>
+  </g>`;
+
+/* A red dot with its halo travelling `path` */
+const signal = (path, from, to) => `<g opacity="0">${show(from, to, 0.1)}
+    ${motion(path, [0, 0, 1, 1], [0, from, to, T], '0')}
+    <circle class="sigh" r="6.5"/><circle class="sig" r="3.3"/>
+  </g>`;
+
+/* Claude's tile, as ClaudeIcon draws it */
+const CLAUDE_MARK = 'm4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z';
+const claude = (x, y, size = 20) =>
+  `<rect class="cltile" x="${x}" y="${y}" width="${size}" height="${size}" rx="${size * 0.24}"/>
+   <path class="clmark" transform="translate(${x + size * 0.18} ${y + size * 0.18}) scale(${size * 0.64 / 24})" d="${CLAUDE_MARK}"/>`;
+
+/* The search box under me, typing its query */
+const QUERY = 'paper planes';
+const query = uid => `<g opacity="0">${show(7.3)}
+    <clipPath id="${uid}-type"><rect x="40" y="290" height="20" width="0">${animate('width', [0, 0, 70, 70], [0, 7.6, 8.4, T])}</rect></clipPath>
+    <rect class="fb" x="18" y="290" width="104" height="20" rx="10"/>
+    <circle class="fl" cx="31" cy="299" r="3.6"/><path class="fl" d="M33.6 301.6L36 304"/>
+    <text class="stx" x="41" y="303.5" clip-path="url(#${uid}-type)">${QUERY}</text>
+  </g>`;
+
+/* ===== A · the bookcase: the placeholder sketch, brought to life ===== */
+const SHELF_LEFT = 182, GAP = 3;
+const SHELVES = [
+  {bottom: 160, widths: [14, 12, 16, 12, 10, 14, 12, 16, 14, 11, 15, 12, 14, 10], heights: [58, 66, 52, 70, 62, 56, 68, 60], gap: 8},
+  {bottom: 256, widths: [12, 16, 10, 14, 13, 15, 11, 16, 12, 14, 10, 13, 16, 12], heights: [64, 54, 70, 60, 66, 52, 62]},
+];
+const cardLeft = (widths, index) => SHELF_LEFT + widths.slice(0, index).reduce((sum, width) => sum + width, 0) + index * GAP;
+const shelfCards = ({bottom, widths, heights, gap}) => widths.map((width, index) => {
+  if (index === gap) return '';
+  const height = heights[index % heights.length];
+  return `<rect class="${index % 3 === 1 ? 'ws' : 'qb'}" x="${cardLeft(widths, index)}" y="${bottom - height}" width="${width}" height="${height}"/>`;
+}).join('');
+
+const variantA = uid => {
+  const spineX = cardLeft(SHELVES[0].widths, 8), spine = {x: spineX + 7, y: 128};
+  const land = {x: 280, y: 46}, pulled = {x: 296, y: 100};
+  const back = `M${pulled.x - 48} ${pulled.y + 14}C190 140 120 178 88 236`;
+  return `
+  ${me(ME)}
+  <text class="lab" x="416" y="56" text-anchor="end">IDEAS</text>
+  <path class="ql" d="M176 64H416M176 64V256M416 64V256"/>
+  <path class="fl" d="M176 160H416M176 256H416"/>
+  ${SHELVES.map(shelfCards).join('')}
+  <!-- the gap the idea is filed into, dashed once it is pulled out again -->
+  <rect class="dsh" x="${spineX}" y="96" width="14" height="64" opacity="0">${show(8.85)}</rect>
+  <!-- the filed idea: a spine with its red tag -->
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0], [0, 6.2, 6.3, 8.8, 8.85, T])}
+    <rect class="fb" x="${spineX}" y="96" width="14" height="64"/>
+    <rect class="acc" x="${spineX + 3}" y="90" width="8" height="6"/>
+  </g>
+  <rect class="accd" x="${spineX - 3}" y="86" width="20" height="77" rx="2" opacity="0">${show(8.2, 8.8, 0.15)}</rect>
+  <path class="thr" d="${back}" opacity="0">${show(9.9)}</path>
+  ${spark()}
+  ${plane(`M${SPARK.x} ${SPARK.y}C112 ${SPARK.y} 118 120 168 84S252 32 ${land.x} ${land.y}`)}
+  <!-- the idea as a card: lands blank but for its three lines, is numbered and tagged, files as a spine, comes back tilted -->
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 3.4, 3.55, 6.2, 6.3, 8.8, 8.9, 11.6, 11.85, T])}
+    ${transform('translate', [`${land.x} ${land.y}`, `${land.x} ${land.y}`, `${spine.x} ${spine.y}`, `${spine.x} ${spine.y}`, `${pulled.x} ${pulled.y}`, `${pulled.x} ${pulled.y}`], [0, 5.0, 6.2, 8.8, 9.8, T])}
+    <g>${transform('rotate', [0, 0, -6, -6], [0, 8.8, 9.8, T])}
+    <g>${transform('scale', ['0.2', '0.2', '1', '1', '0.14 1', '0.14 1', '1', '1'], [0, 3.4, 3.8, 5.0, 6.2, 8.8, 9.8, T])}
+      <clipPath id="${uid}-write"><rect x="-40" y="-26" height="16" width="0">${animate('width', [0, 0, 60, 60], [0, 4.0, 4.6, T])}</rect></clipPath>
+      <rect class="fb" x="-50" y="-32" width="100" height="64"/>
+      <rect class="acc" x="26" y="-38" width="14" height="6" opacity="0">${animate('opacity', [0, 0, 1, 1], [0, 4.6, 4.75, T])}</rect>
+      <text class="lab" x="-38" y="-14" clip-path="url(#${uid}-write)">NO. 043</text>
+      <path class="ql" d="M-38 0H38M-38 12H28M-38 24H6"/>
+    </g></g>
+  </g>
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 3.8, 4.0, 6.5, 6.8, 8.0, 8.2, 9.0, 9.3, T])}
+    ${transform('translate', ['0 0', '0 0', `${spine.x + 14 - 344} ${spine.y - 48 - 34}`, `${spine.x + 14 - 344} ${spine.y - 48 - 34}`], [0, 5.0, 6.2, T])}
+    ${claude(334, 24)}
+  </g>
+  ${query(uid)}
+  ${signal(back, 9.8, 10.7)}
+  ${meRing(10.7, 11.3)}`;
+};
+
+/* ===== C · the constellation: filing is linking ===== */
+const CLUSTERS = [
+  {name: 'AI', label: [212, 50], stars: [[222, 72], [246, 60], [274, 76], [236, 102], [268, 110], [252, 128]], links: [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4], [4, 5]]},
+  {name: 'CRAFT', label: [352, 108], stars: [[334, 130], [362, 120], [390, 142], [348, 162], [382, 174]], links: [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4]]},
+  {name: 'LIFE', label: [222, 204], stars: [[232, 228], [258, 216], [290, 234], [244, 260], [280, 266]], links: [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4]]},
+];
+const DUST = [[188, 40], [300, 30], [410, 60], [196, 150], [306, 150], [420, 230], [330, 290], [200, 300], [394, 300], [150, 120], [320, 60], [410, 110]];
+const variantC = uid => {
+  const star = {x: 326, y: 204};
+  const [craft, life] = [CLUSTERS[1], CLUSTERS[2]];
+  const targets = [craft.stars[3], craft.stars[4], life.stars[2]];
+  const back = `M${star.x - 6} ${star.y + 4}C250 250 140 230 92 250`;
+  const lens = `M70 296C120 300 220 280 ${star.x} ${star.y}`;
+  return `
+  ${me(ME)}
+  ${DUST.map(([x, y]) => `<circle class="fk" cx="${x}" cy="${y}" r="1"/>`).join('')}
+  ${CLUSTERS.map(({name, label, stars, links}) => `
+    ${links.map(([from, to]) => `<path class="ql" d="M${stars[from][0]} ${stars[from][1]}L${stars[to][0]} ${stars[to][1]}"/>`).join('')}
+    ${stars.map(([x, y], index) => `<circle class="sk" cx="${x}" cy="${y}" r="${index % 2 ? 2 : 2.6}"/>`).join('')}
+    <text class="lab" x="${label[0]}" y="${label[1]}">${name}</text>`).join('')}
+  <text class="lab labr" x="${craft.label[0]}" y="${craft.label[1]}" opacity="0">${show(5.4, 6.0, 0.15)}CRAFT</text>
+  <!-- Claude links the new star to its neighbours, one line after another -->
+  ${targets.map(([x, y], index) => `
+    <path class="fl" pathLength="1" stroke-dasharray="1" d="M${star.x} ${star.y}L${x} ${y}">${drawIn(4.2 + index * 0.4, 4.6 + index * 0.4)}</path>
+    <path class="accl" d="M${star.x} ${star.y}L${x} ${y}" opacity="0">${show(9.4 + index * 0.1)}</path>
+    <circle class="sig" cx="${x}" cy="${y}" r="2.6" opacity="0">${show(9.4 + index * 0.1)}</circle>`).join('')}
+  <path class="thr" d="${back}" opacity="0">${show(9.9)}</path>
+  ${spark()}
+  ${plane(`M${SPARK.x} ${SPARK.y}C110 ${SPARK.y} 130 150 190 168S290 214 ${star.x} ${star.y}`)}
+  <!-- the new star: red when it lands, ink once filed, red again when found -->
+  <g transform="translate(${star.x} ${star.y})"><g>
+    ${transform('scale', [0, 0, 1.4, 1, 1, 0, 0], [0, 3.35, 3.6, 3.8, 11.6, 11.85, T])}
+    <circle class="sigh" r="6.5" opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1], [0, 3.35, 3.5, 6.0, 6.3, 9.3, 9.5, T])}</circle>
+    <circle class="sk" r="3"/>
+    <circle class="sig" r="3.3" opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1], [0, 3.35, 3.5, 6.0, 6.3, 9.3, 9.5, T])}</circle>
+  </g></g>
+  <g opacity="0">${show(3.8, 6.6, 0.25)}${claude(star.x + 10, star.y + 6)}</g>
+  <!-- the lens that looks for the idea -->
+  <g opacity="0">${show(8.5, 9.6, 0.2)}
+    ${motion(lens, [0, 0, 1, 1], [0, 8.5, 9.4, T], '0')}
+    <circle class="fl" r="10"/><path class="fl" d="M7 7L13 13"/>
+  </g>
+  ${query(uid)}
+  ${signal(back, 9.8, 10.7)}
+  ${meRing(10.7, 11.3)}`;
+};
+
+/* ===== B · the card catalogue: twelve drawers, a slot on top ===== */
+const DRAWERS = ['AI', 'ART', 'BUILD', 'COOK', 'DIARY', 'FILM', 'LIFE', 'MUSIC', 'PLAY', 'READ', 'TRAVEL', 'WORK'];
+const CAB = {left: 188, top: 76, width: 75, height: 56};
+const drawerAt = index => ({x: CAB.left + (index % 3) * CAB.width, y: CAB.top + Math.floor(index / 3) * CAB.height});
+const drawerFront = (index, extra = '') => {
+  const {x, y} = drawerAt(index);
+  return `<g>${extra}
+    <rect class="fb" x="${x + 4}" y="${y + 4}" width="${CAB.width - 8}" height="${CAB.height - 8}" rx="1.5"/>
+    <rect class="qb" x="${x + CAB.width / 2 - 18}" y="${y + 14}" width="36" height="13"/>
+    <text class="labs" x="${x + CAB.width / 2}" y="${y + 23.5}" text-anchor="middle">${DRAWERS[index]}</text>
+    <circle class="fl" cx="${x + CAB.width / 2}" cy="${y + 38}" r="3"/>
+  </g>`;
+};
+const variantB = uid => {
+  const play = DRAWERS.indexOf('PLAY'), {x: px, y: py} = drawerAt(play);
+  const slot = {x: 300, y: 70};
+  const above = {x: px + CAB.width / 2, y: py - 8}, inside = {x: px + CAB.width / 2, y: py + 16};
+  const raised = {x: px + CAB.width / 2 - 4, y: py - 22};
+  const back = `M${raised.x - 22} ${raised.y + 8}C200 150 130 200 90 240`;
+  const open = transform('translate', ['0 0', '0 0', '0 16', '0 16', '0 0', '0 0', '0 16', '0 16', '0 0', '0 0'], [0, 4.4, 4.8, 5.8, 6.2, 8.6, 9.0, 11.6, 11.85, T]);
+  return `
+  ${me(ME)}
+  <rect class="fb" x="${CAB.left - 4}" y="${CAB.top - 12}" width="${CAB.width * 3 + 8}" height="12"/>
+  <rect class="so" x="${slot.x - 16}" y="${slot.y - 1.5}" width="32" height="3" rx="1.5"/>
+  <path class="ql" d="M${CAB.left} ${CAB.top}V${CAB.top + CAB.height * 4}H${CAB.left + CAB.width * 3}V${CAB.top}"/>
+  <path class="fl" d="M${CAB.left - 4} ${CAB.top + CAB.height * 4}H${CAB.left + CAB.width * 3 + 4}"/>
+  ${DRAWERS.map((name, index) => index === play ? '' : drawerFront(index)).join('')}
+  <!-- PLAY's inside: the tops of its cards, seen when the drawer is out -->
+  <rect class="ws" x="${px + 4}" y="${py + 4}" width="${CAB.width - 8}" height="20"/>
+  <path class="ql" d="${[12, 20, 26, 34, 42, 50, 58].map(dx => `M${px + 4 + dx} ${py + 8}V${py + 24}`).join('')}"/>
+  ${spark()}
+  ${plane(`M${SPARK.x} ${SPARK.y}C110 ${SPARK.y} 130 90 200 52S290 40 ${slot.x} ${slot.y - 4}`)}
+  <!-- the index card: rises out of the slot, is tagged, drops into PLAY, comes back up -->
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 3.5, 3.6, 6.2, 6.25, 9.0, 9.05, 11.6, 11.85, T])}
+    ${transform('translate', [`${slot.x} ${slot.y}`, `${slot.x} ${slot.y}`, `${slot.x} ${slot.y - 26}`, `${slot.x} ${slot.y - 26}`, `${above.x} ${above.y}`, `${inside.x} ${inside.y}`, `${inside.x} ${inside.y}`, `${raised.x} ${raised.y}`, `${raised.x} ${raised.y}`], [0, 3.5, 3.9, 4.6, 5.4, 5.8, 9.0, 9.6, T])}
+    <g>${transform('rotate', [0, 0, -7, -7], [0, 9.0, 9.6, T])}
+      <rect class="fb" x="-20" y="-13" width="40" height="26"/>
+      <path class="ql" d="M-14 -3H14M-14 3H10M-14 9H2"/>
+      <rect class="acc" x="8" y="-17" width="9" height="4" opacity="0">${animate('opacity', [0, 0, 1, 1], [0, 4.2, 4.35, T])}</rect>
+    </g>
+  </g>
+  ${drawerFront(play, `${open}<circle class="sig" cx="${px + CAB.width / 2 + 22}" cy="${py + 20.5}" r="2.4" opacity="0">${show(6.3)}</circle>`)}
+  <g opacity="0">${show(3.7, 6.5, 0.25)}
+    ${transform('translate', ['0 0', '0 0', `${above.x - 300} ${above.y - 44}`, `${above.x - 300} ${above.y - 44}`], [0, 4.6, 5.4, T])}
+    ${claude(322, 30)}
+  </g>
+  <path class="thr" d="${back}" opacity="0">${show(9.9)}</path>
+  ${query(uid)}
+  ${signal(back, 9.8, 10.7)}
+  ${meRing(10.7, 11.3)}`;
+};
+
+/* ===== D · the curio shelf: a sealed sheet rolled into a scroll ===== */
+const CELLS = [
+  [196, 36, 90, 80, 'scrolls'], [286, 36, 130, 52, 'stack'], [196, 116, 90, 62, 'target'],
+  [286, 88, 60, 90, 'books'], [346, 88, 70, 52, 'scrolls'], [346, 140, 70, 100, 'stack'],
+  [196, 178, 60, 122, 'jar'], [256, 178, 90, 62, 'scrolls'], [256, 240, 160, 60, 'books'],
+];
+const scroll = (cx, cy, length, className = 'fb') =>
+  `<rect class="${className}" x="${cx - length / 2}" y="${cy - 5}" width="${length}" height="10" rx="5"/><path class="fl" d="M${cx - length / 2 + 6} ${cy - 5}V${cy + 5}"/>`;
+const cellContents = ([x, y, w, h, kind]) => {
+  const bottom = y + h, mid = x + w / 2;
+  switch (kind) {
+    case 'scrolls': return scroll(mid, bottom - 8, w - 30) + scroll(mid + 4, bottom - 19, w - 38);
+    case 'stack': return [0, 1, 2, 3].map(index => `<rect class="${index % 2 ? 'ws' : 'qb'}" x="${mid - 24 + (index % 2) * 4}" y="${bottom - 8 - index * 7}" width="${48 - index * 4}" height="7"/>`).join('');
+    case 'books': return [10, 12, 9, 14, 11, 10, 13].slice(0, Math.floor(w / 18)).map((width, index) => `<rect class="${index % 3 === 1 ? 'ws' : 'qb'}" x="${x + 8 + index * 16}" y="${bottom - 34 - (index % 3) * 6}" width="${width}" height="${34 + (index % 3) * 6}"/>`).join('');
+    case 'jar': return `<path class="fl" d="M${mid - 14} ${bottom - 40}Q${mid - 20} ${bottom - 4} ${mid} ${bottom - 2}Q${mid + 20} ${bottom - 4} ${mid + 14} ${bottom - 40}Z"/>` + [-6, 0, 6].map(dx => `<rect class="qb" x="${mid + dx - 3}" y="${bottom - 84 + Math.abs(dx) * 2}" width="6" height="50" rx="3"/>`).join('');
+    case 'target': return scroll(mid, bottom - 8, w - 30);
+    default: return '';
+  }
+};
+const variantD = uid => {
+  const land = {x: 300, y: 150}, filed = {x: 241, y: 156}, home = {x: 150, y: 208};
+  const object = `
+    ${transform('translate', [`${land.x} ${land.y}`, `${land.x} ${land.y}`, `${filed.x} ${filed.y}`, `${filed.x} ${filed.y}`, `${home.x} ${home.y}`, `${home.x} ${home.y}`], [0, 5.4, 6.4, 8.8, 9.6, T])}`;
+  return `
+  ${me(ME)}
+  ${CELLS.map(([x, y, w, h]) => `<rect class="fl" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')}
+  <path class="fl" d="M192 300H420" style="stroke-width:1.6"/>
+  ${CELLS.map(cellContents).join('')}
+  <rect class="dsh" x="${filed.x - 28}" y="${filed.y - 5}" width="56" height="10" rx="5" opacity="0">${show(8.9)}</rect>
+  ${spark()}
+  ${plane(`M${SPARK.x} ${SPARK.y}C110 ${SPARK.y} 140 120 200 116S280 140 ${land.x} ${land.y}`)}
+  <!-- the sheet: unfolds, is sealed, rolls up -->
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [0, 3.4, 3.55, 5.3, 5.4, 9.3, 9.35, 11.6, 11.85, T])}
+    ${object}
+    <g>${transform('scale', ['0.2', '0.2', '1', '1', '0.1 1', '0.1 1', '1', '1'], [0, 3.4, 3.8, 4.8, 5.4, 9.3, 10.0, T])}
+      <rect class="fb" x="-38" y="-26" width="76" height="52"/>
+      <path class="ql" d="M-28 -14H28M-28 -4H20M-28 6H4"/>
+      <g transform="translate(26 14)"><g opacity="0">
+        ${animate('opacity', [0, 0, 1, 1], [0, 4.2, 4.25, T])}
+        ${transform('scale', ['1.8', '1.8', '1', '1'], [0, 4.2, 4.4, T])}
+        <rect class="acc" x="-6" y="-6" width="12" height="12" rx="1"/>
+        <path class="onacc" d="M-3 -3H3M0 -3V3M-3 3H3"/>
+      </g></g>
+    </g>
+  </g>
+  <!-- the scroll it rolls into: stands, turns to lie flat, is filed, comes back -->
+  <g opacity="0">${animate('opacity', [0, 0, 1, 1, 0, 0], [0, 5.3, 5.4, 9.3, 9.35, T])}
+    ${object}
+    <g>${transform('rotate', [0, 0, 90, 90, 0, 0], [0, 5.4, 6.4, 8.8, 9.3, T])}
+      <rect class="fb" x="-5" y="-28" width="10" height="56" rx="5"/>
+      <rect class="acc" x="-3" y="10" width="6" height="6"/>
+    </g>
+  </g>
+  <rect class="accd" x="${filed.x - 32}" y="${filed.y - 9}" width="64" height="18" rx="9" opacity="0">${show(8.2, 8.8, 0.15)}</rect>
+  <g opacity="0">${show(3.8, 6.6, 0.25)}${claude(land.x + 42, land.y - 34)}</g>
+  ${query(uid)}
+  ${meRing(9.8, 10.4)}`;
+};
+
+const VARIANTS = [
+  {id: 'c', rank: '1 · 推荐', best: true, title: 'C · 星图：整理就是连线', draw: variantC,
+    pros: '元素最少：点和线（1.1）。“agent 整理”在图上看得见——新星被连到它的邻居，还连到另一个星团，这正是 Idea Library 和普通收藏夹的区别。墨主题下像夜空，最“艺术”。',
+    cost: '“图书馆”不那么字面，要靠星团的名字和搜索框读出来；红色用得最多（找到时四颗星、三条线一起红）。',
+    label: 'An idea pops up over my head, folds into a paper plane and flies into a sky of ideas grouped as AI, CRAFT and LIFE; Claude links the new star to its neighbours, and when I search paper planes it lights up and comes back to me'},
+  {id: 'a', rank: '2', title: 'A · 书架：现在的占位图活过来', draw: variantA,
+    pros: '改得最少（1.2）：书架、空位、斜着抽出来的 NO. 043 卡都是现在占位图里的，最后一帧几乎就是它。卡片“收窄成书脊插进去”这一下很好看，一眼就懂“归档”。',
+    cost: '“整理”只看到编号和贴标签，看不出 agent 比我自己放有什么不同；书架上四十本书，元素多。',
+    label: 'An idea pops up over my head, folds into a paper plane and lands at a bookcase of ideas; Claude numbers it NO. 043, tags it and shelves it, and when I search paper planes the card is pulled out and comes back to me'},
+  {id: 'b', rank: '3', title: 'B · 卡片柜：投信口和抽屉', draw: variantB,
+    pros: '最有“图书馆”的味道：老式卡片目录、按字母的标签牌、投信口——飞机“投递”进去很自然。抽屉开合是很有手感的动作（3.1）。',
+    cost: '十二个标签牌在手机宽度只有 6 px 左右，读不清；归档又是“放进抽屉”，和 A 一样看不出整理。',
+    label: 'An idea pops up over my head, folds into a paper plane and flies into the slot of a card catalogue; Claude tags the card and files it in the PLAY drawer, and when I search paper planes the drawer opens and the card comes back to me'},
+  {id: 'd', rank: '4', title: 'D · 博古架：盖印、卷成卷轴', draw: variantD,
+    pros: '最东方、最有手作感：错落的格子、卷轴、红印，和页面的印章、浅绛呼应。“盖印”就是归类，“卷起来”就是收好，结尾纸重新在我身边展开。',
+    cost: '元素最多（格子、卷轴、书、罐子），动作也最多（展开、盖印、卷、转、放、飞回、再展开）；印章是页面的签名，图里再用一次可能抢戏。',
+    label: 'An idea pops up over my head, folds into a paper plane and lands at a curio shelf; Claude seals the sheet, rolls it into a scroll and files it, and when I search paper planes the scroll flies back and unrolls beside me'},
+];
+
+const svgFor = (variant, theme, uid) =>
+  `<svg class="${theme}" viewBox="0 0 444 333" role="img" aria-label="${variant.label}">${variant.draw(uid)}</svg>`;
+
+document.getElementById('variants').innerHTML = VARIANTS.map(variant => `
+  <section class="card" data-variant="${variant.id}">
+    <span class="rank${variant.best ? ' best' : ''}">${variant.rank}</span>
+    <h3>${variant.title}</h3>
+    <p>${variant.pros}</p>
+    <p class="cost">代价：${variant.cost}</p>
+    <div class="controls">
+      <button data-pause="${variant.id}" aria-pressed="false">暂停 Pause</button>
+      <button data-restart="${variant.id}">从头 Restart</button>
+    </div>
+    <div class="frames">
+      <figure class="frame">${svgFor(variant, 't-paper', variant.id + 'p')}<figcaption>desktop · paper</figcaption></figure>
+      <figure class="frame phone">${svgFor(variant, 't-ink', variant.id + 'i')}<figcaption>phone · ink</figcaption></figure>
+    </div>
+  </section>`).join('');
+
+/* ===== the review shell ===== */
+const tabs = document.querySelectorAll('.review-bar button');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(other => other.setAttribute('aria-selected', String(other === tab)));
+  document.querySelectorAll('.pane').forEach(pane => { pane.hidden = pane.id !== tab.dataset.pane; });
+}));
+const svgsOf = id => document.querySelectorAll(`[data-variant="${id}"] svg`);
+const allSvgs = () => document.querySelectorAll('#variants svg');
+document.querySelectorAll('[data-pause]').forEach(button => button.addEventListener('click', () => {
+  const paused = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(paused));
+  button.textContent = paused ? '继续 Play' : '暂停 Pause';
+  svgsOf(button.dataset.pause).forEach(svg => paused ? svg.pauseAnimations() : svg.unpauseAnimations());
+}));
+document.querySelectorAll('[data-restart]').forEach(button => button.addEventListener('click', () => {
+  svgsOf(button.dataset.restart).forEach(svg => svg.setCurrentTime(0));
+}));
+/* Reduced motion: every drawing stops on its last frame, the still the site would show */
+const STILL_AT = 11.5;
+const setReduced = on => {
+  rm.setAttribute('aria-pressed', String(on));
+  allSvgs().forEach(svg => {
+    if (on) { svg.setCurrentTime(STILL_AT); svg.pauseAnimations(); } else { svg.setCurrentTime(0); svg.unpauseAnimations(); }
+  });
+};
+const rm = document.getElementById('rm-toggle');
+rm.addEventListener('click', () => setReduced(rm.getAttribute('aria-pressed') !== 'true'));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => setReduced(true), 50);
+</script>
+</body>
+</html>
