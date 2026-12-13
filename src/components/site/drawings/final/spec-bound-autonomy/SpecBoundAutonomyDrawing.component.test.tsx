@@ -5,6 +5,9 @@ import {commands, userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
 import {CutEdge} from '../../../../../../test/component/demoVideo';
 import {
+  comeBackToWindow,
+  leaveWindow,
+  nextFrames,
   pageIsInk,
   renderHomePage,
   resolveColour,
@@ -27,8 +30,10 @@ import {
   expectPaused,
   expectPlaying,
   filmDrawing,
+  holdAt,
   isDrawn,
   isRunning,
+  letPlay,
   momentNow,
   playTime,
   playingSvg,
@@ -313,7 +318,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await wait(SETTLE_MS);
       expect(isDrawn(playingSvg())).toBe(true);
       expect(isDrawn(stillSvg())).toBe(false);
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       const first = momentNow();
       const {
@@ -336,7 +341,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       // MO-1: less than half in the window, it still waits
       await showShareOfDrawing(0.3, CutEdge.Bottom);
       await wait(SETTLE_MS);
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       expect(momentNow()).toEqual(first);
       // Half in the window, it plays from its first frame
@@ -374,6 +379,37 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expectPlaying();
       const later = momentNow();
       await expect.poll(momentNow).not.toEqual(later);
+    });
+
+    it('spec-bound-autonomy-drawing:MO-5 while the reader is in another window or app the drawing pauses, and when they come back it goes on from where it paused', async () => {
+      await showShareOfDrawing(1, CutEdge.Bottom);
+      await expectPlaying();
+      await leaveWindow();
+      await expectPaused();
+      const pausedAt = playTime();
+      await wait(SETTLE_MS);
+      expect(playTime()).toBe(pausedAt);
+      await comeBackToWindow();
+      await expectPlaying();
+      expect(playTime()).toBeGreaterThan(pausedAt);
+      expect(playTime()).toBeLessThan(pausedAt + 1);
+    });
+
+    it('the drawing moves on 30 times a second, every other frame of the screen, and its clock keeps time', async () => {
+      await showShareOfDrawing(1, CutEdge.Bottom);
+      await expectPlaying();
+      const times = new Set<number>();
+      const from = playTime();
+      const started = performance.now();
+      while (performance.now() - started < 1000) {
+        times.add(playTime());
+        await nextFrames(1);
+      }
+      const elapsed = (performance.now() - started) / 1000;
+      expect(times.size).toBeGreaterThanOrEqual(26);
+      expect(times.size).toBeLessThanOrEqual(32);
+      expect(playTime() - from).toBeGreaterThan(elapsed - 0.15);
+      expect(playTime() - from).toBeLessThan(elapsed + 0.15);
     });
 
     it('spec-bound-autonomy-drawing:MO-2 spec-bound-autonomy-drawing:MO-2-1 spec-bound-autonomy-drawing:MO-2-2 spec-bound-autonomy-drawing:MO-2-3 spec-bound-autonomy-drawing:MO-2-4 spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-3 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-3-2 spec-bound-autonomy-drawing:SBA-3-3 spec-bound-autonomy-drawing:SBA-4 played through, the spec goes into the harness, the first round fails at INT and goes back along REDO, the second passes and ships into PROD, the locks go back to not yet tested together and it starts over, about every 14 seconds, every signal of the build at one pace, every lock switching at once and every line whole', async () => {
@@ -726,11 +762,9 @@ describe('the Spec-Bound Autonomy drawing', () => {
       const svg = playingSvg();
       // The same moment, in both themes
       const momentAt = async (at: number) => {
-        svg.pauseAnimations();
-        svg.setCurrentTime(at);
-        await wait(50);
+        await holdAt(at);
         const {signals, ...look} = momentNow();
-        svg.unpauseAnimations();
+        await letPlay();
         return {look, signals: signals.map(({index, x, y}) => ({index, x, y}))};
       };
       const inPaper = await momentAt(3.4);
@@ -741,7 +775,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expect.poll(pageIsInk).toBe(true);
       await expectPlaying();
       expect(playTime()).toBeGreaterThan(before);
-      expect(isRunning()).toBe(true);
+      expect(await isRunning()).toBe(true);
       const inInk = await momentAt(3.4);
       expect(inInk).toEqual(inPaper);
     });
@@ -799,7 +833,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(crossBox.left - gate.right).toBeLessThan(10);
       expect(centreYOf(crossBox)).toBeCloseTo(centreYOf(gate), 0);
       // MO-4: it never moves, and the still frame stays
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       await wait(SETTLE_MS);
       expect(playTime()).toBe(0);

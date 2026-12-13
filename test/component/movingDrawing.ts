@@ -6,10 +6,17 @@
  */
 import {expect} from 'vitest';
 import {CutEdge} from './demoVideo';
-import {nextFrames, scrollToInstantly} from './homePage';
+import {
+  comeBackToWindow,
+  leaveWindow,
+  nextFrames,
+  scrollToInstantly,
+} from './homePage';
 
 /** The gap between a film's frames, in seconds */
 export const FILM_STEP = 0.05;
+/** Long enough for a playing drawing's clock to move on several times */
+const CLOCK_CHECK_MS = 200;
 
 /** Whether an SVG is drawn on the page */
 export const isDrawn = (svg: SVGSVGElement) => svg.getClientRects().length > 0;
@@ -39,15 +46,32 @@ export const movingDrawing = <Moment extends object>(
     Array.from(place().querySelectorAll('svg')) as SVGSVGElement[];
   const playingSvg = () => svgs()[0];
   const stillSvg = () => svgs()[1];
-  /** Where the drawing is in its play, in seconds, and whether its clock runs */
+  /** Where the drawing is in its play, in seconds */
   const playTime = () => playingSvg().getCurrentTime();
-  const isRunning = () => !playingSvg().animationsPaused();
+  /** Whether the drawing's clock moves on, over a moment */
+  const isRunning = async () => {
+    const from = playTime();
+    await new Promise(resolve => setTimeout(resolve, CLOCK_CHECK_MS));
+    return playTime() !== from;
+  };
+  /**
+   * Stop the drawing where it is, as it stops when the reader goes to
+   * another window, and set its clock to `at` seconds.
+   */
+  const holdAt = async (at: number) => {
+    await leaveWindow();
+    playingSvg().setCurrentTime(at);
+    await nextFrames(2);
+  };
 
   return {
     playingSvg,
     stillSvg,
     playTime,
     isRunning,
+    holdAt,
+    /** Let a held drawing play on from where its clock stands. */
+    letPlay: comeBackToWindow,
     /** The drawing as the reader sees it now, in the SVG that shows */
     momentNow: () => read(isDrawn(playingSvg()) ? playingSvg() : stillSvg()),
 
@@ -88,9 +112,7 @@ export const movingDrawing = <Moment extends object>(
     /** Wait until the drawing plays on from where it is. */
     expectPlaying: async () => {
       const from = playTime();
-      await expect
-        .poll(() => isRunning() && playTime() > from, {timeout: 3000})
-        .toBe(true);
+      await expect.poll(() => playTime() > from, {timeout: 3000}).toBe(true);
     },
 
     /** Wait until the drawing's clock stands still. */
@@ -102,7 +124,7 @@ export const movingDrawing = <Moment extends object>(
      */
     filmDrawing: async (until: number, from = 0) => {
       const svg = playingSvg();
-      svg.pauseAnimations();
+      await leaveWindow();
       const frames: FilmFrameOf<Moment>[] = [];
       for (let step = 0; from + step * FILM_STEP <= until + 1e-9; step++) {
         const at = Math.round((from + step * FILM_STEP) * 100) / 100;

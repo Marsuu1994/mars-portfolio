@@ -16,12 +16,15 @@ import {
   sheetColour,
 } from '../../../../test/component/aboutSection';
 import {
+  comeBackToWindow,
   header,
   isPhone,
+  leaveWindow,
   nextFrames,
   pageIsInk,
   renderHomePage,
   resolveColour,
+  scrollToInstantly,
   seal,
   sectionTitle,
 } from '../../../../test/component/homePage';
@@ -134,6 +137,19 @@ const washOffsets = () =>
     .backgroundPositionX.split(',')
     .map(offset => parseFloat(offset));
 
+/** The rainbow's flow and the grey wash's drifts */
+const roleWordMotions = () =>
+  [roleWord(RAVER), roleWord(WASHED)].flatMap(word => word.getAnimations());
+/** Whether the rainbow and the grey wash all move, or all stand */
+const roleWordsMove = () =>
+  roleWordMotions().every(motion => motion.playState === 'running');
+const roleWordsStand = () =>
+  roleWordMotions().every(motion => motion.playState === 'paused');
+/** Where the rainbow and the grey wash are now */
+const roleWordLooks = () => JSON.stringify([rainbowOffset(), washOffsets()]);
+/** Where the rainbow's flow is in its play, in milliseconds */
+const flowTime = () => Number(roleWord(RAVER).getAnimations()[0].currentTime);
+
 /** The colours a gradient is drawn in, leaving out where it fades to nothing */
 const solidColours = (element: Element) =>
   gradientColours(element).filter(
@@ -181,6 +197,8 @@ describe('About section', () => {
   describe('with motion allowed', () => {
     beforeEach(async () => {
       await renderHomePage();
+      // The role words start moving once the page has seen they are in the window
+      await expect.poll(roleWordsMove).toBe(true);
     });
 
     it('about-section:LAY-1 About shows the name, the punchline and the role words, top to bottom, each centred, with no section title', () => {
@@ -585,6 +603,37 @@ describe('About section', () => {
         expect(othersMoving()).toEqual([]);
       }
       expect(perfectionistLook()).toBe(before);
+    });
+
+    it('about-section:MO-7 about-section:MO-7-1 about-section:MO-7-2 scrolled out of the window, or with the reader in another window or app, the rainbow and the grey wash stand where they are, and go on from there once they can be seen again', async () => {
+      // MO-7-1: the role words scrolled out of the window
+      const {bottom} = roleList().getBoundingClientRect();
+      await scrollToInstantly(window.scrollY + bottom + 10);
+      await expect.poll(roleWordsStand).toBe(true);
+      const scrolledAway = roleWordLooks();
+      const stoodAt = flowTime();
+      await wait(400);
+      expect(roleWordLooks()).toBe(scrolledAway);
+      await scrollToInstantly(0);
+      await expect.poll(roleWordsMove).toBe(true);
+      await wait(200);
+      expect(roleWordLooks()).not.toBe(scrolledAway);
+      expect(flowTime()).toBeGreaterThan(stoodAt);
+      expect(flowTime()).toBeLessThan(stoodAt + 1000);
+
+      // MO-7-2: the reader in another window or app
+      await leaveWindow();
+      await expect.poll(roleWordsStand).toBe(true);
+      const leftFor = roleWordLooks();
+      const leftAt = flowTime();
+      await wait(400);
+      expect(roleWordLooks()).toBe(leftFor);
+      await comeBackToWindow();
+      await expect.poll(roleWordsMove).toBe(true);
+      await wait(200);
+      expect(roleWordLooks()).not.toBe(leftFor);
+      expect(flowTime()).toBeGreaterThan(leftAt);
+      expect(flowTime()).toBeLessThan(leftAt + 1000);
     });
 
     it("about-section:MO-6 when the theme switches, About's colours change with the page, the grey wash takes the new theme's greys, and the rainbow and the grey wash both keep moving", async () => {

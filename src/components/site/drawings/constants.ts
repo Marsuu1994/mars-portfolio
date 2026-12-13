@@ -16,6 +16,15 @@ export const AFTER_LABEL = 'AFTER';
 export const PLAY_IN_VIEW_SHARE = 0.5;
 
 /**
+ * How many frames a second a moving drawing draws, however fast the screen
+ * refreshes: half a 60 Hz screen's, which halves what playing it costs
+ */
+const DRAWING_FRAMES_PER_SECOND = 30;
+export const DRAWING_FRAME_MS = 1000 / DRAWING_FRAMES_PER_SECOND;
+/** The most a moving drawing's clock moves on in one frame, so a stalled page doesn't jump it ahead */
+export const LONGEST_DRAWING_STEP_MS = 250;
+
+/**
  * The painting in Diary to Paint's picture: a photo in `public/`, its size in
  * pixels, and the widest it shows, in CSS pixels, so the image optimizer
  * sends no more than a 2x screen needs

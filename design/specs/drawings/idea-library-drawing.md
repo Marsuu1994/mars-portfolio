@@ -28,6 +28,7 @@
 ## Motion
 
 - **MO-1** The drawing plays while at least half of it is in the window, over and over, starting from the start of a round (IL-3) the first time; until then it shows that start. When less than half of it is in the window, it pauses, and when half is back it goes on from where it paused. Changing the theme while it plays doesn't stop it or start it over.
+- **MO-6** While the reader is in another window or app, the drawing pauses, and when they come back it goes on from where it paused.
 - **MO-2** A round lasts about 11 seconds, and plays, in order:
   - **MO-2-1** the idea pops up over Mars's head, with four short rays; a small sheet of paper shows where it was and folds into a paper plane;
   - **MO-2-2** the plane flies up along a curve, its nose following the curve, and lands in the inbox, where it turns into the top edge of a card showing above the tray's front;

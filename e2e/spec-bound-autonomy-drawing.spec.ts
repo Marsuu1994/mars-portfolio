@@ -8,6 +8,7 @@ import {
   caseLabel,
 } from '../src/components/ui/display-box/constants';
 import {readDrawing} from '../test/specBoundAutonomy';
+import {playback} from '../test/drawingPlayback';
 import {openV1Page, test} from '../test/v1Page';
 
 /** The card whose first case the drawing is */
@@ -20,13 +21,6 @@ const drawingCase = (page: Page) =>
     .getByRole('group', {name: caseLabel(ENGINEERING, 1, 3), exact: true});
 /** The SVG that plays */
 const playingSvg = (page: Page) => drawingCase(page).locator('svg').first();
-
-/** How the drawing is playing: where it is, and whether its clock runs */
-const playback = (svg: Locator) =>
-  svg.evaluate((element: SVGSVGElement) => ({
-    time: element.getCurrentTime(),
-    running: !element.animationsPaused(),
-  }));
 
 /** Where each gate's test stands, by its lock: untested, passed or failed */
 const lockWords = async (svg: Locator) => {

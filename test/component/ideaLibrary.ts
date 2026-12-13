@@ -19,6 +19,8 @@ export const {
   momentNow,
   playTime,
   isRunning,
+  holdAt,
+  letPlay,
   showShareOfDrawing,
   shareInWindow,
   expectPlaying,

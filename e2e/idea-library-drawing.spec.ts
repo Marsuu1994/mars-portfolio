@@ -4,6 +4,7 @@
 // held by the component tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readIdeaLibrary} from '../test/ideaLibrary';
+import {playback} from '../test/drawingPlayback';
 import {openV1Page, test} from '../test/v1Page';
 
 /** The box whose picture the drawing is */
@@ -15,13 +16,6 @@ const playingSvg = (page: Page) =>
     .getByRole('region', {name: IDEA_LIBRARY, exact: true})
     .locator('svg')
     .first();
-
-/** How the drawing is playing: where it is, and whether its clock runs */
-const playback = (svg: Locator) =>
-  svg.evaluate((element: SVGSVGElement) => ({
-    time: element.getCurrentTime(),
-    running: !element.animationsPaused(),
-  }));
 
 /** The steps of a round the drawing shows now: the plane in flight, the card filed as a spine, and the card found and pulled out */
 const stepsShown = async (svg: Locator) => {
