@@ -7,8 +7,8 @@
   - Title line: the title, **Projects**, with View all at its right end once there are more than four projects.
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
   - Projects: four, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case.
-- Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text, which are placeholders until the owner writes them.
-- Picture: a drawing of the project. For now each one is a concept sketch, never a screenshot.
+- Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write; until a project's are written, its box shows a placeholder title and description, and a concept sketch for its picture.
+- Picture: a drawing of the project, never a screenshot.
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
 - Project page: a project's own page, which View more leads to. It isn't designed yet.
@@ -26,7 +26,8 @@
 - **SEC-3** How the boxes sit, in the order of SEC-2:
   - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
   - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
-- **SEC-6** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme.
+- *(removing)* **SEC-6** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme. Replaced by SEC-7.
+- *(pending)* **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme, apart from a painting or a photo in it, which looks the same in both themes.
 
 ## View all
 
