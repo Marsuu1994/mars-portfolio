@@ -316,7 +316,7 @@ body.rm .frame .anim { display: none; } body.rm .frame .still { display: block; 
 <h3>信号</h3>
 <ul>
   <li>所有信号点都是白（<code>--ink</code>），半径 3.3，外面一圈半径 6.5 的同色淡光晕（22% 不透明）；spec 的点和 build 的点一样。</li>
-  <li>所有白点同一速度；gate、<code>&amp;</code>、app 画在白点上面，所以白点看起来是进门、出门。</li>
+  <li>build 的白点同一速度；gate、<code>&amp;</code>、app 画在白点上面，所以白点看起来是进门、出门。</li>
 </ul>
 <h3>REDO</h3>
 <ul>
@@ -345,7 +345,7 @@ body.rm .frame .anim { display: none; } body.rm .frame .still { display: block; 
 </div></main>
 <main class="pane" id="outline" hidden><div class="doc-inner outline">
 <h2>大纲 Spec outline</h2>
-<p>定档版本，<code>write-spec</code> 按这里一条一条写成 spec 条目。排版还是 H5 的横排，静态图里改的是 gate（加宽、带条目、锁的状态、居中）、harness 到测试的距离、碑上的四条 ID 和加粗的 SPEC、红色加粗的 REDO，spec 里 drawing 那一条要一起改。</p>
+<p>定档版本，<code>write-spec</code> 按这里一条一条写成 spec 条目。排版还是 H5 的横排，静态图里改的是 gate（加宽、带条目、锁的状态、居中）、harness 到测试的距离、碑上的四条 ID 和加粗的 SPEC、加粗的 REDO（平时灰，打回重做时红）、三种颜色的锁，spec 里 drawing 那一条要一起改。</p>
 <h3>Drawing · still</h3>
 <ul class="outline">
   <li>H5 的横排：我在左上，碑在我下面，顶上加粗写 SPEC，下面 ID-1、ID-2（有内容）和 ID-3、ID-4（只有占位线）；SPEC 20 px 特粗；harness 在碑和 gate 正中间，右边是四个 gate 一列（88 × 28），各在线段正中，写层级和条目：UNIT ID-1、COMP ID-2、INT ID-3、E2E ID-4；<code>&amp;</code> 和 PROD 在最右，harness、<code>&amp;</code>、PROD 在同一条水平线上；REDO 从 <code>&amp;</code> 沿底边回 harness，REDO 字加粗；REDO 平时是灰的（inactive）。</li>
