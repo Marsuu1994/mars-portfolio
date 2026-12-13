@@ -11,9 +11,9 @@ import type {DrawingProps} from '../drawingProps';
  */
 const PEN = {
   /** A hat, filled with the wash and outlined with the edges' line */
-  hat: 'fill-wash stroke-ink-soft stroke-[0.9] [stroke-linejoin:round]',
+  hat: 'fill-wash stroke-line stroke-[0.9] [stroke-linejoin:round] line-glow',
   /** A hat's seams, brim and band */
-  seam: 'fill-none stroke-ink-soft stroke-[0.6] [stroke-linecap:round] [stroke-linejoin:round]',
+  seam: 'fill-none stroke-line stroke-[0.6] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
 };
 
 /** The pain points: red dots clustered on the loop's left */

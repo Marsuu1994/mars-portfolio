@@ -16,6 +16,10 @@ Every drawing on the site lives here, whichever section shows it: a product case
 
 A drawing's words are part of the drawing, and stay in its file.
 
+## Lines
+
+Every firm line in a drawing, an outline or a small solid shape that would otherwise be in the page's ink, is drawn in the line colour and carries the gold halo (`design/specs/common/drawing-lines.md`). The pens in `common/` (`figurePen.tsx`, `sketchStyles.ts`) and a drawing's own pen draw such a shape with `stroke-line` or `fill-line` (`-line-strong` where it would have been `--ink` rather than `--ink-soft`), and add `line-glow`, the utility in `globals.css` that puts the halo on that one shape. The halo always goes on the shape itself, never on a group or the whole SVG: a halo on a group would light the words in it too, and costs more to draw while the drawing moves. Words keep `--ink` and `--ink-soft`, and quiet lines and notes keep `--ink-muted` and `--ink-faint`, all without the halo. A new firm line takes the same two classes, as the pens' entries do. The colours and the halo's values are `design/design-language/themes.md` › Drawing lines.
+
 ## Before you draw
 
 1. Look in `common/` for what you can use: a pen, a logo, a persona.

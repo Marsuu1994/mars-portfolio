@@ -1,16 +1,17 @@
 /**
- * The pen a placeholder sketch is drawn with: the ink of the page, flat
+ * The pen a placeholder sketch is drawn with: the ink of the page, its firm
+ * lines in the line colour with the gold halo (drawings README › Lines), flat
  * washes, the one red accent, and indigo and umber as small touches. Each
  * entry styles one kind of SVG shape.
  */
 export const SKETCH = {
   /** A firm line */
-  line: 'fill-none stroke-ink-soft stroke-[1.3] [stroke-linecap:round] [stroke-linejoin:round]',
+  line: 'fill-none stroke-line stroke-[1.3] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
   /** The finished drawings' line: thinner than the sketches', so a diagram reads light */
   fineLine:
-    'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
+    'fill-none stroke-line stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
   /** The finished drawings' box or node: the card's paper in the fine line */
-  fineBox: 'fill-card stroke-ink-soft stroke-[0.9]',
+  fineBox: 'fill-card stroke-line stroke-[0.9] line-glow',
   /** The finished drawings' faint dotted thread, quieter than a dashed line */
   thread:
     'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
@@ -21,13 +22,13 @@ export const SKETCH = {
   /** Added to a line or an outline to dash it */
   dashed: '[stroke-dasharray:3_4]',
   /** A box on the card's paper, with a firm outline */
-  box: 'fill-card stroke-ink-soft stroke-[1.3]',
+  box: 'fill-card stroke-line stroke-[1.3] line-glow',
   /** A box on the card's paper, with a quiet outline */
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   wash: 'fill-wash stroke-none',
-  solid: 'fill-ink stroke-none',
+  solid: 'fill-line-strong stroke-none line-glow',
   /** A solid shape in the softer ink */
-  softSolid: 'fill-ink-soft stroke-none',
+  softSolid: 'fill-line stroke-none line-glow',
   indigo: 'fill-indigo stroke-none',
   umber: 'fill-umber stroke-none',
   /** A pencil firework's rays, in indigo or in umber */

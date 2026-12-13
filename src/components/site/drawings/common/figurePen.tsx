@@ -3,7 +3,9 @@ import type {ReactNode} from 'react';
 /**
  * The pen the complexity figures are drawn with: the theme's variables,
  * Geist and Geist Mono. Indigo marks a direction, umber the messy side, and
- * everything else is ink. Each entry styles one kind of SVG shape or word.
+ * everything else is ink: the words in the page's ink, the firm lines in the
+ * line colour with the gold halo (drawings README › Lines). Each entry styles
+ * one kind of SVG shape or word.
  */
 export const PEN = {
   /** A label in the figure */
@@ -23,22 +25,22 @@ export const PEN = {
   /** A word on a solid block */
   onSolid: 'font-sans text-[10.5px] font-medium fill-card',
   /** A box on the card's paper, with a firm outline */
-  box: 'fill-card stroke-ink-soft stroke-1',
+  box: 'fill-card stroke-line stroke-1 line-glow',
   /** A box on the card's paper, with a quiet outline */
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   /** A box with a quiet dashed outline: not done yet */
   dashedBox: 'fill-card stroke-ink-faint stroke-1 [stroke-dasharray:3_3]',
-  solid: 'fill-ink-soft stroke-none',
+  solid: 'fill-line stroke-none line-glow',
   /** One of the nested layers on the messy side */
   nest: 'fill-none stroke-umber stroke-1 opacity-80',
-  line: 'fill-none stroke-ink-soft stroke-[1.1]',
+  line: 'fill-none stroke-line stroke-[1.1] line-glow',
   /** A tangled line on the messy side */
   mess: 'fill-none stroke-umber stroke-[1.1]',
   /** An arrow's stroke: the way things go */
   way: 'fill-none stroke-indigo stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round]',
   wayDotted:
     'fill-none stroke-indigo stroke-[1.3] [stroke-dasharray:2_4] [stroke-linecap:round]',
-  shell: 'fill-none stroke-ink-soft stroke-[1.6]',
+  shell: 'fill-none stroke-line stroke-[1.6] line-glow',
   /** A small service square */
   service: 'fill-wash stroke-ink-faint stroke-1',
 };

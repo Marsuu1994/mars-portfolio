@@ -36,7 +36,11 @@ export const readDrawing = (svg: SVGSVGElement) => {
   };
   const red = colourOf('--accent');
   const green = colourOf('--pass');
-  const ink = colourOf('--ink');
+  // The drawing's ordinary colour: a firm line's, which a lock not yet tested and a signal are drawn in (drawing-lines GOLD-6)
+  const line = colourOf('--line-strong');
+  /** Whether an element carries the gold halo of a firm line */
+  const glows = (element: Element) =>
+    getComputedStyle(element).filter !== 'none';
   /** The one of several parts that shows on top: the last shown */
   const topShown = (parts: readonly Element[]) =>
     parts.filter(isShown).slice(-1)[0];
@@ -63,17 +67,17 @@ export const readDrawing = (svg: SVGSVGElement) => {
       return foot.y < body.y - 0.5;
     });
     const open = opened.length > 0 && opened.every(Boolean);
-    const {stroke} = getComputedStyle(topShown(allShackles));
+    const shackle = topShown(allShackles);
+    const {stroke} = getComputedStyle(shackle);
     // The body the reader sees: its outline is the lock's colour too
-    const {stroke: bodyStroke} = getComputedStyle(
-      topShown(Array.from(lock.querySelectorAll('rect'))),
-    );
+    const shownBody = topShown(Array.from(lock.querySelectorAll('rect')));
+    const {stroke: bodyStroke} = getComputedStyle(shownBody);
     const state = (() => {
       // The shackle and the body have to agree on the colour
       if (bodyStroke !== stroke) return 'other';
       if (open && stroke === green) return 'passed';
       if (!open && stroke === red) return 'failed';
-      if (!open && stroke === ink) return 'untested';
+      if (!open && stroke === line) return 'untested';
       return 'other';
     })();
     return {
@@ -83,6 +87,8 @@ export const readDrawing = (svg: SVGSVGElement) => {
       green: stroke === green,
       // Not yet tested, passed or failed, by its shackle and the colour of its shackle and body (spec SBA-3)
       state,
+      // Whether the shackle and the body the reader sees each carry the gold halo
+      halo: [glows(shackle), glows(shownBody)],
       // A shackle neither shown nor hidden: one fading between the two
       halfShown: allShackles.some(shackle => {
         const share = shownShare(shackle);
@@ -110,7 +116,9 @@ export const readDrawing = (svg: SVGSVGElement) => {
             signal.parentElement as unknown as SVGGElement
           ).transform.baseVal.consolidate()!.matrix.e >=
           textOf('HARNESS').parentElement!.querySelector('rect')!.getBBox().x,
-        inInk: getComputedStyle(dot).fill === ink,
+        inLine: getComputedStyle(dot).fill === line,
+        // Whether the dot and its soft glow disc carry the gold halo
+        glows: Array.from(signal.querySelectorAll('circle')).every(glows),
         // What the reader sees at its centre: the dot, or a part drawn over it
         inSight: (() => {
           const hit = document.elementFromPoint(

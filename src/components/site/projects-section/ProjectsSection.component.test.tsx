@@ -65,6 +65,8 @@ const THEME_COLOURS = [
   '--ink-soft',
   '--ink-muted',
   '--ink-faint',
+  '--line',
+  '--line-strong',
   '--card',
   '--wash',
   '--accent',
