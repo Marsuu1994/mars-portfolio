@@ -10,6 +10,7 @@ Every page and every theme follows these rules:
 - Black and white are the background and the text, each the other's contrast.
 - Red is the accent.
 - Every other colour is only a small touch.
+- The lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold ([themes.md](./themes.md) › Drawing lines).
 - Details may be refined, such as the role words in About, but the body stays simple and keeps visual consistency.
 
 What "black and white" means:
@@ -40,7 +41,7 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 ## Motifs
 
 - **The seal**: the page's signature, in the accent red.
-- **Complexity figures**: one per case, Before → After, drawn in the same ink as the page (React SVG components, not images, so they follow the theme and the fonts).
+- **Complexity figures**: one per case, Before → After, drawn in the page's palette, their lines with the drawings' gold halo (React SVG components, not images, so they follow the theme and the fonts).
 
 ## Drawings
 
