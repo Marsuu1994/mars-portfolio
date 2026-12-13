@@ -64,7 +64,13 @@ export const readDrawing = (svg: SVGSVGElement) => {
     });
     const open = opened.length > 0 && opened.every(Boolean);
     const {stroke} = getComputedStyle(topShown(allShackles));
+    // The body the reader sees: its outline is the lock's colour too
+    const {stroke: bodyStroke} = getComputedStyle(
+      topShown(Array.from(lock.querySelectorAll('rect'))),
+    );
     const state = (() => {
+      // The shackle and the body have to agree on the colour
+      if (bodyStroke !== stroke) return 'other';
       if (open && stroke === green) return 'passed';
       if (!open && stroke === red) return 'failed';
       if (!open && stroke === ink) return 'untested';
@@ -75,7 +81,7 @@ export const readDrawing = (svg: SVGSVGElement) => {
       open,
       red: stroke === red,
       green: stroke === green,
-      // Not yet tested, passed or failed, by its shackle and its colour (spec SBA-3)
+      // Not yet tested, passed or failed, by its shackle and the colour of its shackle and body (spec SBA-3)
       state,
       // A shackle neither shown nor hidden: one fading between the two
       halfShown: allShackles.some(shackle => {

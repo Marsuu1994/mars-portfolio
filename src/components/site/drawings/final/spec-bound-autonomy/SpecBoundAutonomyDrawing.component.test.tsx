@@ -107,7 +107,7 @@ const trackOf = (
       signal: signals.find(signal => signal.index === index),
     }));
 
-/** The red signals in a frame */
+/** The build's signals in a frame: every signal but the spec's */
 const buildSignals = ({signals}: FilmFrame) =>
   signals.filter(signal => signal.build);
 
@@ -117,7 +117,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await renderHomePage();
     });
 
-    it('spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-2 spec-bound-autonomy-drawing:SBA-2-1 spec-bound-autonomy-drawing:SBA-2-2 spec-bound-autonomy-drawing:SBA-2-3 spec-bound-autonomy-drawing:SBA-2-4 the drawing lays out my figure over the stele, the harness halfway to the four gates, the join and PROD on the harness level; SPEC is its largest, boldest word over ID-1 to ID-4; the gates read UNIT ID-1 to E2E ID-4 from top to bottom, each in the middle of its line with its lock at its right end; REDO is bold and red on the way back; WRITE, HARNESS, TESTS, & and PROD label their parts', () => {
+    it('spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-2 spec-bound-autonomy-drawing:SBA-2-1 spec-bound-autonomy-drawing:SBA-2-2 spec-bound-autonomy-drawing:SBA-2-3 spec-bound-autonomy-drawing:SBA-2-4 the drawing lays out my figure over the stele, the harness halfway to the four gates, the join and PROD on the harness level; SPEC is its largest, boldest word over ID-1 to ID-4; the gates read UNIT ID-1 to E2E ID-4 from top to bottom, each in the middle of its line with its lock at its right end; REDO is bold on the way back; WRITE, HARNESS, TESTS, & and PROD label their parts', () => {
       const svg = playingSvg();
       const texts = Array.from(svg.querySelectorAll('text'));
 
@@ -308,7 +308,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
     });
 
     it('spec-bound-autonomy-drawing:MO-1 spec-bound-autonomy-drawing:MO-1-1 spec-bound-autonomy-drawing:MO-1-2 spec-bound-autonomy-drawing:A1 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-4 out of the window the drawing waits on its first frame, all four locks not yet tested and REDO grey; half in the window it starts from there and plays over and over; less than half in the window, or the card on another case, pauses it, and it goes on from where it paused when back', async () => {
-      // MO-1: out of the window, it waits on its first frame, all four locks shut
+      // MO-1: out of the window, it waits on its first frame
       expect(shareInWindow()).toBeLessThan(0.5);
       await wait(SETTLE_MS);
       expect(isDrawn(playingSvg())).toBe(true);
@@ -376,12 +376,12 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expect.poll(momentNow).not.toEqual(later);
     });
 
-    it('spec-bound-autonomy-drawing:MO-2 spec-bound-autonomy-drawing:MO-2-1 spec-bound-autonomy-drawing:MO-2-2 spec-bound-autonomy-drawing:MO-2-3 spec-bound-autonomy-drawing:MO-2-4 spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-3 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-3-2 spec-bound-autonomy-drawing:SBA-3-3 spec-bound-autonomy-drawing:SBA-4 played through, the spec goes into the harness, the first round fails at INT and goes back along REDO, the second passes and ships into PROD, the locks shut together and it starts over, about every 14 seconds, every red signal at one pace, every lock switching at once and every line whole', async () => {
+    it('spec-bound-autonomy-drawing:MO-2 spec-bound-autonomy-drawing:MO-2-1 spec-bound-autonomy-drawing:MO-2-2 spec-bound-autonomy-drawing:MO-2-3 spec-bound-autonomy-drawing:MO-2-4 spec-bound-autonomy-drawing:SBA-1 spec-bound-autonomy-drawing:SBA-3 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-3-2 spec-bound-autonomy-drawing:SBA-3-3 spec-bound-autonomy-drawing:SBA-4 played through, the spec goes into the harness, the first round fails at INT and goes back along REDO, the second passes and ships into PROD, the locks go back to not yet tested together and it starts over, about every 14 seconds, every signal of the build at one pace, every lock switching at once and every line whole', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
       const svg = playingSvg();
       const film = await filmDrawing(FILM_LENGTH);
-      // MO-2: each time round about 14 seconds: the ink signal shows again when it starts over
+      // MO-2: each time round about 14 seconds: the spec's signal shows again when it starts over
       const startsOver = film.find(
         ({at, signals}) => at > 2 && signals.some(signal => !signal.build),
       )!.at;
@@ -408,7 +408,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
         expect(lock.getAnimations({subtree: true})).toHaveLength(0);
       }
 
-      // MO-2-1: the ink signal carries the spec from the stele into the harness
+      // MO-2-1: a signal carries the spec from the stele into the harness
       const inkFrames = frames.filter(frame =>
         frame.signals.some(signal => !signal.build),
       );
@@ -438,7 +438,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       );
 
       /**
-       * One round, from `departs`: four red signals leave the harness
+       * One round, from `departs`: four signals leave the harness
        * together, each goes into its gate, the nearest first, and is out of
        * sight there for about a second; a passing gate's lock opens as its
        * signal leaves, and the signal runs on to the join.
@@ -568,7 +568,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(frames.every(({joinRingRed}) => joinRingRed)).toBe(true);
       expect(ringLit).toBeGreaterThan(Math.max(...Object.values(firstLeaves)));
       expect(ringLit).toBeLessThan(secondRunStart);
-      // a red signal goes back along REDO into the harness
+      // a signal goes back along REDO into the harness
       const backFrame = firstFrame(
         frames,
         frame =>
@@ -661,7 +661,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(ringEnd - ringStart).toBeGreaterThan(0.8);
       expect(ringEnd - ringStart).toBeLessThan(1.6);
 
-      // Then the four locks shut together, and it starts over
+      // Then the four locks go back to not yet tested together, and it starts over
       const lastOpen = frames.findLastIndex(frame =>
         GATE_NAMES.every(name => lockWord(frame, name) === 'passed'),
       );

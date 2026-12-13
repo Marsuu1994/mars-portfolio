@@ -16,9 +16,9 @@ import {
   SHIP_PATH_LENGTH,
 } from './geometry';
 
-/** How fast every red signal runs along a line, in drawing units a second */
+/** How fast every signal of the build runs along a line, in drawing units a second */
 const SIGNAL_PACE = 157;
-/** How long the ink signal takes to carry the spec into the harness */
+/** How long the spec's signal takes to carry the spec into the harness */
 const INK_RUN = 1;
 /** How long the harness's dashed box runs, each time Claude builds */
 const HARNESS_RUN = 1;
@@ -31,13 +31,13 @@ const CROSS_FLASH_COUNT = 5;
 const JOIN_RING_DELAY = 0.7;
 /** The join's ring: fading in, holding, fading out */
 const JOIN_RING_STEPS = [0.12, 0.43, 0.15];
-/** After the join's ring lights, the build goes back and the open locks shut */
+/** After the join's ring lights, a signal carries the build back along REDO */
 const REDO_DELAY = 0.4;
 /** After the last signal of the second round reaches the join, the build ships */
 const SHIP_DELAY = 0.8;
 /** PROD's ring: fading in, holding, fading out */
 const PROD_RING_STEPS = [0.2, 0.6, 0.4];
-/** After PROD's ring fades, the four locks shut together, and a moment later the loop starts over */
+/** After PROD's ring fades, the four locks go back to not yet tested together, and a moment later the loop starts over */
 const LOCKS_SHUT_DELAY = 0.3;
 const START_OVER_DELAY = 0.4;
 
