@@ -33,8 +33,6 @@ const JOIN_RING_DELAY = 0.7;
 const JOIN_RING_STEPS = [0.12, 0.43, 0.15];
 /** After the join's ring lights, the build goes back and the open locks shut */
 const REDO_DELAY = 0.4;
-/** Into the harness's second run, the red cross and the red lock go */
-const FAILURE_CLEARS_AFTER = 0.6;
 /** After the last signal of the second round reaches the join, the build ships */
 const SHIP_DELAY = 0.8;
 /** PROD's ring: fading in, holding, fading out */
@@ -112,7 +110,6 @@ export const playMoments = (gateRows: readonly number[]) => {
     joinRingLights,
     redoDeparts,
     redoArrives,
-    failureClears: redoArrives + FAILURE_CLEARS_AFTER,
     roundTwoDeparts,
     shipDeparts,
     shipArrives,

@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {ClaudeIcon} from '../../common/ClaudeIcon';
 import {MePersona} from '../../common/MePersona';
 import {SKETCH} from '../../common/sketchStyles';
@@ -34,6 +35,7 @@ import {
   keyTimesOf,
   ringMoments,
   smilTiming,
+  switchesAt,
 } from './timeline';
 
 interface SpecBoundAutonomySceneProps {
@@ -72,6 +74,8 @@ const {
   playLength,
 } = MOMENTS;
 const timing = smilTiming(playLength);
+/** Where REDO's label sits, on the way back */
+const REDO_LABEL_PLACE = {x: 269, y: 324.5, textAnchor: 'middle'} as const;
 
 /** The points a signal turns at on its way through the gate on row `rowY` */
 const gateWay = (rowY: number): Point[] => [
@@ -159,7 +163,6 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         wayPoints={[{at: inkArrives, share: 1}]}
         flips={[inkArrives]}
         showsFirst
-        ink
         playLength={playLength}
       />
       {renderGateSignals()}
@@ -183,6 +186,43 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       />
     </>
   );
+
+  /**
+   * REDO in its two states (spec SBA-4): grey at rest, and red from the
+   * join's red ring until the signal is back in the harness. While the
+   * drawing plays the red one lies over the grey one and shows only then;
+   * the still frame, the moment the build goes back, shows the red one.
+   */
+  const renderRedoState = (quiet: ReactNode, active: ReactNode) =>
+    playing ? (
+      <>
+        {quiet}
+        <g opacity={0}>
+          <animate
+            {...timing}
+            attributeName="opacity"
+            {...switchesAt([joinRingLights, redoArrives], 0, playLength)}
+          />
+          {active}
+        </g>
+      </>
+    ) : (
+      active
+    );
+
+  const renderWayBack = () => {
+    const head = `M${HARNESS_X + 3.5} ${REDO_TIP_Y + 4.5}L${HARNESS_X} ${REDO_TIP_Y}L${HARNESS_X - 3.5} ${REDO_TIP_Y + 4.5}`;
+    return renderRedoState(
+      <>
+        <path className={PEN.quietRedo} d={REDO_PATH} />
+        <path className={PEN.quietRedoHead} d={head} />
+      </>,
+      <>
+        <path className={PEN.redo} d={REDO_PATH} />
+        <path className={PEN.redMark} d={head} />
+      </>,
+    );
+  };
 
   const renderStele = () => (
     <>
@@ -401,12 +441,8 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
       />
 
-      {/* The way back, from the join to the harness */}
-      <path className={PEN.redo} d={REDO_PATH} />
-      <path
-        className={PEN.redMark}
-        d={`M${HARNESS_X + 3.5} ${REDO_TIP_Y + 4.5}L${HARNESS_X} ${REDO_TIP_Y}L${HARNESS_X - 3.5} ${REDO_TIP_Y + 4.5}`}
-      />
+      {/* The way back, from the join to the harness (spec SBA-4) */}
+      {renderWayBack()}
 
       {/* The signals run under the gates, the join and the app, so they go in and out of them */}
       {playing && renderSignals()}
@@ -425,9 +461,14 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         height={14}
         rx={3}
       />
-      <text className={PEN.redoLabel} x={269} y={324.5} textAnchor="middle">
-        REDO
-      </text>
+      {renderRedoState(
+        <text className={PEN.quietRedoLabel} {...REDO_LABEL_PLACE}>
+          REDO
+        </text>,
+        <text className={PEN.redoLabel} {...REDO_LABEL_PLACE}>
+          REDO
+        </text>,
+      )}
     </>
   );
 };

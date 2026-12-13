@@ -57,20 +57,32 @@ export const PEN = {
   specId: 'fill-ink font-mono text-[8.5px] font-medium tracking-[0.04em]',
   /** A spec item's behaviour, under its ID */
   specText: 'fill-ink-soft font-sans text-[9.5px]',
-  /** The red marks: the cross on a failing gate, its red lock's shackle, and the head of the way back */
+  /** The red marks: the cross on a failing gate, its lock's shackle, and the head of the way back while the build goes back */
   redMark: 'fill-none stroke-accent stroke-[1.2] [stroke-linecap:round]',
   /** A failing gate's lock body, outlined in red */
   redBox: 'fill-card stroke-accent stroke-[0.9]',
-  /** The way back to the harness, dashed */
+  /** A lock not yet tested: its shackle and its body, in ink */
+  untestedShackle:
+    'fill-none stroke-ink stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
+  untestedBox: 'fill-card stroke-ink stroke-[0.9]',
+  /** A lock that passed: its open shackle and its body, in green */
+  passedShackle:
+    'fill-none stroke-pass stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
+  passedBox: 'fill-card stroke-pass stroke-[0.9]',
+  /** The way back to the harness, dashed: red while the build goes back */
   redo: 'fill-none stroke-accent stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:2_3]',
   /** REDO, in bold red */
   redoLabel: 'fill-accent font-mono text-[9.5px] font-bold tracking-[0.08em]',
+  /** The way back at rest, its arrow's head and REDO, in grey */
+  quietRedo:
+    'fill-none stroke-ink-muted stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:2_3]',
+  quietRedoHead:
+    'fill-none stroke-ink-muted stroke-[1.2] [stroke-linecap:round]',
+  quietRedoLabel:
+    'fill-ink-muted font-mono text-[9.5px] font-bold tracking-[0.08em]',
   /** The ring that lights the join or PROD for a moment */
   ring: 'fill-none stroke-accent stroke-[1.2]',
-  /** A red signal, and the soft red glow around it */
-  signal: 'fill-accent',
-  signalGlow: 'fill-accent opacity-22',
-  /** The ink signal that carries the spec, and its glow */
-  inkSignal: 'fill-ink-soft',
-  inkSignalGlow: 'fill-ink-soft opacity-20',
+  /** A signal, in the theme's ink, and the soft glow of the same colour around it */
+  signal: 'fill-ink',
+  signalGlow: 'fill-ink opacity-22',
 };

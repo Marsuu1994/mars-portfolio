@@ -19,14 +19,60 @@ const LOCK_HEIGHT = 7.5;
 const CROSS_INSET = 4;
 const CROSS_HALF = 3;
 
-const {
-  redoDeparts,
-  roundOneDeparts,
-  roundTwoDeparts,
-  failureClears,
-  locksShut,
-  playLength,
-} = MOMENTS;
+/** Where a gate's test stands, as its lock shows it (spec SBA-3) */
+enum LockState {
+  /** Not yet tested: shut, in ink */
+  Untested = 'untested',
+  /** Passed: open, in green */
+  Passed = 'passed',
+  /** Failed: shut, in red, with the red cross beside the gate */
+  Failed = 'failed',
+}
+const LOCK_STATES = Object.values(LockState);
+
+/** How a lock looks in each state: whether its shackle is open, and its pen */
+const LOCK_LOOK: Record<
+  LockState,
+  {open: boolean; shackleClassName: string; boxClassName: string}
+> = {
+  [LockState.Untested]: {
+    open: false,
+    shackleClassName: PEN.untestedShackle,
+    boxClassName: PEN.untestedBox,
+  },
+  [LockState.Passed]: {
+    open: true,
+    shackleClassName: PEN.passedShackle,
+    boxClassName: PEN.passedBox,
+  },
+  [LockState.Failed]: {
+    open: false,
+    shackleClassName: PEN.redMark,
+    boxClassName: PEN.redBox,
+  },
+};
+
+/** A moment the lock's state changes, and the state it changes to */
+interface LockChange {
+  at: number;
+  state: LockState;
+}
+
+/** The moments a state starts or stops showing, over a loop that starts not yet tested */
+const flipsOf = (schedule: readonly LockChange[], state: LockState) => {
+  const flips: number[] = [];
+  let showing = state === LockState.Untested;
+  for (const {at, state: next} of schedule) {
+    if ((next === state) !== showing) {
+      flips.push(at);
+      showing = !showing;
+    }
+  }
+  return flips;
+};
+
+const {redoArrives, roundOneDeparts, roundTwoDeparts, locksShut, playLength} =
+  MOMENTS;
 const timing = smilTiming(playLength);
 
 /**
@@ -53,75 +99,69 @@ export const TestGate = ({
 
   const roundOne = gateRun(rowY, roundOneDeparts);
   const roundTwo = gateRun(rowY, roundTwoDeparts);
-  // The lock opens as each passing signal leaves, shuts as the build goes
-  // back, and shuts with the others at the end of the loop
-  const lockFlips = failsFirstRound
-    ? [roundTwo.leavesGate, locksShut]
-    : [roundOne.leavesGate, redoDeparts, roundTwo.leavesGate, locksShut];
-  const failureFlips = [roundOne.leavesGate, failureClears];
+  // Where the lock's test stands through a loop: tested in the first round,
+  // back to not yet tested when the redo starts, passed in the second round,
+  // and not yet tested again as the loop ends
+  const schedule: readonly LockChange[] = [
+    {
+      at: roundOne.leavesGate,
+      state: failsFirstRound ? LockState.Failed : LockState.Passed,
+    },
+    {at: redoArrives, state: LockState.Untested},
+    {at: roundTwo.leavesGate, state: LockState.Passed},
+    {at: locksShut, state: LockState.Untested},
+  ];
+  // The state the still frame shows: the first round's result
+  const [{state: stillState}] = schedule;
 
-  const renderLockBody = (className: string) => (
-    <rect
-      className={className}
-      x={lockLeft}
-      y={lockTop}
-      width={LOCK_WIDTH}
-      height={LOCK_HEIGHT}
-      rx={1.2}
-    />
-  );
-
-  const renderPlayingLock = () => (
-    <>
-      <path className={SKETCH.fineLine} d={shutShackle} opacity={1}>
-        <animate
-          {...timing}
-          attributeName="opacity"
-          {...switchesAt(lockFlips, 1, playLength)}
-        />
-      </path>
-      <path className={SKETCH.fineLine} d={openShackle} opacity={0}>
-        <animate
-          {...timing}
-          attributeName="opacity"
-          {...switchesAt(lockFlips, 0, playLength)}
-        />
-      </path>
-      {renderLockBody(SKETCH.fineBox)}
-      {failsFirstRound && (
-        <g opacity={0}>
-          <animate
-            {...timing}
-            attributeName="opacity"
-            {...switchesAt(failureFlips, 0, playLength)}
-          />
-          <path className={PEN.redMark} d={shutShackle} />
-          {renderLockBody(PEN.redBox)}
-        </g>
-      )}
-    </>
-  );
-
-  const renderStillLock = () =>
-    failsFirstRound ? (
+  const renderLock = (state: LockState) => {
+    const {open, shackleClassName, boxClassName} = LOCK_LOOK[state];
+    return (
       <>
-        <path className={PEN.redMark} d={shutShackle} />
-        {renderLockBody(PEN.redBox)}
-      </>
-    ) : (
-      <>
-        <path className={SKETCH.fineLine} d={openShackle} />
-        {renderLockBody(SKETCH.fineBox)}
+        <path
+          className={shackleClassName}
+          d={open ? openShackle : shutShackle}
+        />
+        <rect
+          className={boxClassName}
+          x={lockLeft}
+          y={lockTop}
+          width={LOCK_WIDTH}
+          height={LOCK_HEIGHT}
+          rx={1.2}
+        />
       </>
     );
+  };
+
+  /** Each state the lock takes in a loop, shown only while it holds; it switches at once (spec MO-2) */
+  const renderPlayingLock = () =>
+    LOCK_STATES.filter(
+      state =>
+        state === LockState.Untested ||
+        schedule.some(change => change.state === state),
+    ).map(state => (
+      <g key={state} opacity={state === LockState.Untested ? 1 : 0}>
+        <animate
+          {...timing}
+          attributeName="opacity"
+          {...switchesAt(
+            flipsOf(schedule, state),
+            state === LockState.Untested ? 1 : 0,
+            playLength,
+          )}
+        />
+        {renderLock(state)}
+      </g>
+    ));
 
   const renderCross = () => {
     if (!failsFirstRound) return null;
     if (!isPlaying(kind)) {
       return <path className={PEN.redMark} d={cross} />;
     }
-    // It flashes twice, then stays until the build has gone back
-    const flips = [...crossFlips(roundOne.leavesGate), failureClears];
+    // It flashes twice, then stays until the redo starts
+    const flips = [...crossFlips(roundOne.leavesGate), redoArrives];
     return (
       <path className={PEN.redMark} d={cross} opacity={0}>
         <animate
@@ -149,7 +189,7 @@ export const TestGate = ({
       <text className={PEN.specId} x={GATE_LEFT + SPEC_ID_INSET} y={rowY + 3.3}>
         {specId}
       </text>
-      <g>{isPlaying(kind) ? renderPlayingLock() : renderStillLock()}</g>
+      <g>{isPlaying(kind) ? renderPlayingLock() : renderLock(stillState)}</g>
       {renderCross()}
     </g>
   );

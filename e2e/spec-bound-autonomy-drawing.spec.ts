@@ -28,14 +28,11 @@ const playback = (svg: Locator) =>
     running: !element.animationsPaused(),
   }));
 
-/** Each gate's lock, as one word: shut, open, or shut and red */
+/** Where each gate's test stands, by its lock: untested, passed or failed */
 const lockWords = async (svg: Locator) => {
   const {locks} = await svg.evaluate(readDrawing);
   return Object.fromEntries(
-    Object.entries(locks).map(([name, {open, red}]) => [
-      name,
-      red ? 'red' : open ? 'open' : 'shut',
-    ]),
+    Object.entries(locks).map(([name, {state}]) => [name, state]),
   );
 };
 
@@ -51,10 +48,10 @@ test('spec-bound-autonomy-drawing:J1 spec-bound-autonomy-drawing:J1-1 spec-bound
     await expect.poll(async () => (await playback(svg)).running).toBe(true);
     await expect
       .poll(() => lockWords(svg), {timeout: 8000})
-      .toEqual({UNIT: 'open', COMP: 'open', INT: 'red', E2E: 'open'});
+      .toEqual({UNIT: 'passed', COMP: 'passed', INT: 'failed', E2E: 'passed'});
     await expect
       .poll(() => lockWords(svg), {timeout: 12000})
-      .toEqual({UNIT: 'open', COMP: 'open', INT: 'open', E2E: 'open'});
+      .toEqual({UNIT: 'passed', COMP: 'passed', INT: 'passed', E2E: 'passed'});
   });
 
   await test.step('spec-bound-autonomy-drawing:A1 scroll away, back to the top of the page: it pauses', async () => {

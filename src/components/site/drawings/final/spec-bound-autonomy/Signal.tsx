@@ -22,8 +22,6 @@ interface SignalProps {
   flips: readonly number[];
   /** Whether it shows before the drawing plays, at the start of its way */
   showsFirst?: boolean;
-  /** The ink signal that carries the spec, rather than a red one */
-  ink?: boolean;
   playLength: number;
 }
 
@@ -41,7 +39,6 @@ export const Signal = ({
   wayPoints,
   flips,
   showsFirst = false,
-  ink = false,
   playLength,
 }: SignalProps) => {
   const [{x: startX, y: startY}] = way;
@@ -74,14 +71,8 @@ export const Signal = ({
           attributeName="opacity"
           {...switchesAt(flips, shows, playLength)}
         />
-        <circle
-          className={ink ? PEN.inkSignalGlow : PEN.signalGlow}
-          r={GLOW_RADIUS}
-        />
-        <circle
-          className={ink ? PEN.inkSignal : PEN.signal}
-          r={SIGNAL_RADIUS}
-        />
+        <circle className={PEN.signalGlow} r={GLOW_RADIUS} />
+        <circle className={PEN.signal} r={SIGNAL_RADIUS} />
       </g>
     </g>
   );

@@ -1,7 +1,7 @@
 /**
  * Reads the Spec-Bound Autonomy drawing as a reader sees it at one moment:
- * each gate's lock, the red cross, the signals on the lines, the two red
- * rings and the harness's dashed box. The component tests call it on the
+ * each gate's lock and its colour, the red cross, the signals on the lines,
+ * REDO's colour, the two red rings and the harness's dashed box. The component tests call it on the
  * drawing's SVG; the e2e journeys pass it to the page, so it uses nothing
  * from outside its own body.
  */
@@ -22,8 +22,24 @@ export const readDrawing = (svg: SVGSVGElement) => {
   const texts = Array.from(svg.querySelectorAll('text'));
   const textOf = (words: string) =>
     texts.find(text => text.textContent === words)!;
-  // The drawing's red, as REDO is written in
-  const red = getComputedStyle(textOf('REDO')).fill;
+  /** A theme colour as the browser draws it, read off a stroke set to it */
+  const colourOf = (variable: string) => {
+    const probe = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'path',
+    );
+    probe.style.stroke = `var(${variable})`;
+    svg.appendChild(probe);
+    const {stroke} = getComputedStyle(probe);
+    probe.remove();
+    return stroke;
+  };
+  const red = colourOf('--accent');
+  const green = colourOf('--pass');
+  const ink = colourOf('--ink');
+  /** The one of several parts that shows on top: the last shown */
+  const topShown = (parts: readonly Element[]) =>
+    parts.filter(isShown).slice(-1)[0];
   /** A point on the screen, in the drawing's own units */
   const toDrawing = (clientX: number, clientY: number) => {
     const point = new DOMPoint(clientX, clientY).matrixTransform(
@@ -46,10 +62,21 @@ export const readDrawing = (svg: SVGSVGElement) => {
       );
       return foot.y < body.y - 0.5;
     });
+    const open = opened.length > 0 && opened.every(Boolean);
+    const {stroke} = getComputedStyle(topShown(allShackles));
+    const state = (() => {
+      if (open && stroke === green) return 'passed';
+      if (!open && stroke === red) return 'failed';
+      if (!open && stroke === ink) return 'untested';
+      return 'other';
+    })();
     return {
       shackles: shackles.length,
-      open: opened.length > 0 && opened.every(Boolean),
-      red: shackles.some(shackle => getComputedStyle(shackle).stroke === red),
+      open,
+      red: stroke === red,
+      green: stroke === green,
+      // Not yet tested, passed or failed, by its shackle and its colour (spec SBA-3)
+      state,
       // A shackle neither shown nor hidden: one fading between the two
       halfShown: allShackles.some(shackle => {
         const share = shownShare(shackle);
@@ -71,7 +98,13 @@ export const readDrawing = (svg: SVGSVGElement) => {
         // Which signal it is, the same in every moment
         index,
         ...toDrawing(left + width / 2, top + height / 2),
-        red: getComputedStyle(dot).fill === red,
+        // A signal of the build, rather than the spec's: it starts at the harness or past it
+        build:
+          (
+            signal.parentElement as unknown as SVGGElement
+          ).transform.baseVal.consolidate()!.matrix.e >=
+          textOf('HARNESS').parentElement!.querySelector('rect')!.getBBox().x,
+        inInk: getComputedStyle(dot).fill === ink,
         // What the reader sees at its centre: the dot, or a part drawn over it
         inSight: (() => {
           const hit = document.elementFromPoint(
@@ -88,16 +121,22 @@ export const readDrawing = (svg: SVGSVGElement) => {
   const harness = textOf('HARNESS').parentElement!;
   const [, dashedBox] = Array.from(harness.querySelectorAll(':scope > rect'));
 
-  // The drawing's lines: every path that isn't a lock, a cross or a signal
+  // The drawing's lines: every path that isn't a lock, a cross, a signal or
+  // a colour laid over a line for a while
   const lines = Array.from(svg.querySelectorAll('path')).filter(
     path =>
-      !Array.from(svg.querySelectorAll('animateMotion')).some(motion =>
-        motion.parentElement!.contains(path),
-      ) &&
+      !path.closest('g:has(> animate), g:has(> animateMotion)') &&
       !['UNIT', 'COMP', 'INT', 'E2E'].some(name =>
         textOf(name).parentElement!.contains(path),
       ),
   );
+  // REDO's line, and its label: grey at rest, red while the build goes back
+  const redoLines = Array.from(svg.querySelectorAll('path')).filter(
+    path =>
+      getComputedStyle(path).strokeDasharray !== 'none' &&
+      !path.closest('g:has(> animateMotion)'),
+  );
+  const redoLabels = texts.filter(text => text.textContent === 'REDO');
 
   return {
     linesShown: lines.filter(path => shownShare(path) > 0.99).length,
@@ -106,6 +145,8 @@ export const readDrawing = (svg: SVGSVGElement) => {
       ['UNIT', 'COMP', 'INT', 'E2E'].map(name => [name, lockOf(name)]),
     ),
     signals,
+    redoLineRed: getComputedStyle(topShown(redoLines)).stroke === red,
+    redoLabelRed: getComputedStyle(topShown(redoLabels)).fill === red,
     joinRing: shownShare(lastPartOf('&')),
     joinRingRed: getComputedStyle(lastPartOf('&')).stroke === red,
     prodRing: shownShare(lastPartOf('PROD')),
