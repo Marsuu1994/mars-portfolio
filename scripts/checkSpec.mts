@@ -9,8 +9,8 @@
  *
  * `npm run check:spec -- --list home` prints home.md's items, each with where
  * it stands and the tests holding it; `--list common/display-box` does the
- * same for a spec in design/specs/common. In CI, every spec's list goes into the
- * job summary.
+ * same for a spec in design/specs/common, and `--list drawings/<name>` for a
+ * drawing's. In CI, every spec's list goes into the job summary.
  */
 import {appendFileSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';

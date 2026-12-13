@@ -2,7 +2,7 @@
 
 ## Context
 
-- Idea Library drawing: the picture in the Idea Library box, in Projects ([projects-section.md](./projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. Its parts:
+- Idea Library drawing: the picture in the Idea Library box, in Projects ([projects-section.md](../projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. Its parts:
   - Mars: Mars's figure, as the site draws Mars everywhere, at the bottom left.
   - Idea: a red dot with a soft red glow.
   - Paper plane: the idea, folded from a small sheet of paper.

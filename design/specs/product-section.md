@@ -19,7 +19,7 @@
 - Case (display-box.md): each card holds three for now. A case's title, description and drawing are the owner's to write; until a case is written, it shows a placeholder for each.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./spec-bound-autonomy-drawing.md).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
 
