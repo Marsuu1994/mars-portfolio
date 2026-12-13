@@ -19,7 +19,8 @@
 - *(pending)* **SBA-2** The drawing's words:
   - *(pending)* **SBA-2-1** the stele: its title **SPEC**, the largest and boldest word in the drawing; under it **ID-1**, reading "Tap a card to mark it done", **ID-2**, reading "A done card flies into today’s ring", and **ID-3** and **ID-4**, each with only lines standing in for its text;
   - *(pending)* **SBA-2-2** the gates, from top to bottom: **UNIT ID-1**, **COMP ID-2**, **INT ID-3** and **E2E ID-4**, each in the middle of its line with its lock at its right end;
-  - *(pending)* **SBA-2-3** **REDO**, in bold red, on the way back from the join to the harness.
+  - *(pending)* **SBA-2-3** **REDO**, in bold red, on the way back from the join to the harness;
+  - *(pending)* **SBA-2-4** the other labels: **WRITE** by the owner's arrow to the stele, **HARNESS** over the harness, **TESTS** over the gates, **&** on the join and **PROD** over the app.
 - *(pending)* **SBA-3** A gate that fails shows its lock shut and red, with a red cross beside it.
 
 ## Motion
@@ -30,7 +31,7 @@
 - *(pending)* **MO-2** Each time round it plays two rounds, about 14 seconds in all. The red signals all move at the same pace, and a lock changes between shut and open at once, with no motion in between:
   - *(pending)* **MO-2-1** the ink signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
   - *(pending)* **MO-2-2** first round: four red signals leave the harness together, and each goes into its gate, the nearest first, out of sight for about a second while it is tested. UNIT, COMP and E2E pass: each lock opens as its signal leaves, and the signal runs on to the join. INT fails (SBA-3): its cross flashes twice and stays, and its signal stays in the gate;
-  - *(pending)* **MO-2-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the open locks shut. The harness's dashed box runs again for about a second, and the red cross and the red lock go;
+  - *(pending)* **MO-2-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the open locks shut. The harness's dashed box runs again for about a second, the red cross goes, and INT's lock turns from red back to an ordinary shut lock;
   - *(pending)* **MO-2-4** second round: all four pass, each lock opening as its signal leaves, and the build ships into PROD, which shows a red ring for about a second. Then the four locks shut together and it starts over.
 - *(pending)* **MO-3** It plays the same on desktop and on a phone, and in both themes. Changing the theme while it plays doesn't stop it or start it over.
 - *(pending)* **MO-4** When the system asks for reduced motion, the drawing doesn't move. It shows the moment the first round fails: the locks of UNIT, COMP and E2E open, the lock of INT shut and red with its red cross (SBA-3), and no signal.
