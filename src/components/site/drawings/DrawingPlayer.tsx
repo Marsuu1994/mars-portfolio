@@ -30,7 +30,7 @@ export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
       started = true;
       svg.setCurrentTime(0);
       for (const animation of svg.querySelectorAll<SVGAnimationElement>(
-        'animate, animateMotion',
+        'animate, animateMotion, animateTransform',
       )) {
         animation.beginElement();
       }

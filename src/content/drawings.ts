@@ -12,10 +12,10 @@ export enum Drawing {
   Email = 'email',
   CommerceCenter = 'commerce-center',
   DiaryToPaint = 'diary-to-paint',
+  IdeaLibrary = 'idea-library',
   // Placeholder sketches, until each is drawn
   StackedSheets = 'stacked-sheets',
   CrossedCircle = 'crossed-circle',
   Portfolio = 'portfolio',
-  IdeaLibrary = 'idea-library',
   LetsCook = 'lets-cook',
 }

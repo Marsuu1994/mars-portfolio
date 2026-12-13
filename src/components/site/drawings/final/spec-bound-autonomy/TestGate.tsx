@@ -1,7 +1,12 @@
 import {SKETCH} from '../../common/sketchStyles';
 import {GATE_HEIGHT, GATE_LEFT, GATE_RIGHT} from './geometry';
-import {type Gate, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
-import {crossFlips, gateRun, smilTiming, switchesAt} from './timeline';
+import {
+  type SceneKind,
+  isPlaying,
+  smilTiming,
+} from '../../common/movingDrawing';
+import {type Gate, MOMENTS, PEN} from './scene';
+import {crossFlips, gateRun, switchesAt} from './timeline';
 
 interface TestGateProps {
   gate: Gate;
@@ -47,7 +52,7 @@ const LOCK_LOOK: Record<
   },
   [LockState.Failed]: {
     open: false,
-    shackleClassName: PEN.redMark,
+    shackleClassName: SKETCH.fineAccentLine,
     boxClassName: PEN.redBox,
   },
 };
@@ -158,12 +163,12 @@ export const TestGate = ({
   const renderCross = () => {
     if (!failsFirstRound) return null;
     if (!isPlaying(kind)) {
-      return <path className={PEN.redMark} d={cross} />;
+      return <path className={SKETCH.fineAccentLine} d={cross} />;
     }
     // It flashes twice, then stays until the redo starts
     const flips = [...crossFlips(roundOne.leavesGate), redoArrives];
     return (
-      <path className={PEN.redMark} d={cross} opacity={0}>
+      <path className={SKETCH.fineAccentLine} d={cross} opacity={0}>
         <animate
           {...timing}
           attributeName="opacity"

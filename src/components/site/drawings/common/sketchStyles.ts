@@ -35,6 +35,8 @@ export const SKETCH = {
   umberSpark: 'fill-none stroke-umber stroke-[1.1] [stroke-linecap:round]',
   accent: 'fill-accent stroke-none',
   accentLine: 'fill-none stroke-accent stroke-[1.6] [stroke-linecap:round]',
+  /** The finished drawings' red line: a cross, a ray, a ring that lights */
+  fineAccentLine: 'fill-none stroke-accent stroke-[1.2] [stroke-linecap:round]',
   /** A word inside the sketch */
   word: 'fill-ink-soft font-sans text-[12px]',
   /** A small label, set in mono */

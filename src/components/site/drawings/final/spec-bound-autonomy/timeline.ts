@@ -4,6 +4,7 @@
  * animation runs over the whole loop, from one start, and repeats with it,
  * so they stay in step.
  */
+import {keyTimesOf} from '../../common/movingDrawing';
 import {
   FORK_X,
   GATE_LEFT,
@@ -134,20 +135,6 @@ export const crossFlips = (failsAt: number) =>
     {length: CROSS_FLASH_COUNT},
     (_, flip) => failsAt + flip * CROSS_FLASH,
   );
-
-/**
- * A SMIL animation's timing over one loop: it waits until the drawing starts
- * it, then repeats for as long as the drawing plays.
- */
-export const smilTiming = (playLength: number) => ({
-  begin: 'indefinite',
-  dur: `${playLength}s`,
-  repeatCount: 'indefinite',
-});
-
-/** Moments in seconds, as SMIL key times: shares of the play, from 0 */
-export const keyTimesOf = (moments: readonly number[], playLength: number) =>
-  moments.map(moment => (moment / playLength).toFixed(4)).join(';');
 
 /**
  * A value that switches between two at `flips`, starting on `first`: SMIL

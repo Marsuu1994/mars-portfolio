@@ -7,6 +7,8 @@ import {BoxText} from './BoxText';
 interface DisplayBoxProps {
   /** The box's name, on its seal strip */
   name: string;
+  /** The box's accessible name, when it is shorter than the seal strip's: its name alone, by default */
+  label?: string;
   /** What the box tells about, in the order it shows them: one case or more */
   cases: readonly BoxCase[];
   className?: string;
@@ -22,6 +24,7 @@ interface DisplayBoxProps {
  */
 export const DisplayBox = ({
   name,
+  label = name,
   cases,
   className,
   style,
@@ -39,7 +42,7 @@ export const DisplayBox = ({
   return (
     <BoxFrame
       name={name}
-      label={name}
+      label={label}
       picture={drawing}
       className={className}
       style={style}

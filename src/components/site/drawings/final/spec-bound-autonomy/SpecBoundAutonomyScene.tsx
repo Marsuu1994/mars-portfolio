@@ -25,16 +25,20 @@ import {
   SPEC_ARROW_END,
   SPEC_ARROW_START,
 } from './geometry';
-import {GATES, MOMENTS, PEN, type SceneKind, isPlaying} from './scene';
+import {
+  type SceneKind,
+  isPlaying,
+  keyTimesOf,
+  smilTiming,
+} from '../../common/movingDrawing';
+import {GATES, MOMENTS, PEN} from './scene';
 import {type Point, Signal} from './Signal';
 import {TestGate} from './TestGate';
 import {
   JOIN_RING,
   PROD_RING,
   gateRun,
-  keyTimesOf,
   ringMoments,
-  smilTiming,
   switchesAt,
 } from './timeline';
 
@@ -219,7 +223,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       </>,
       <>
         <path className={PEN.redo} d={REDO_PATH} />
-        <path className={PEN.redMark} d={head} />
+        <path className={SKETCH.fineAccentLine} d={head} />
       </>,
     );
   };

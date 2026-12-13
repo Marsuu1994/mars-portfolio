@@ -20,16 +20,19 @@ export enum ProjectId {
 
 export interface Project {
   id: ProjectId;
-  /** The project's name on its box's seal strip */
+  /** The project's name: its box's name, and the start of its seal strip */
   name: string;
+  /** How far the project has come, such as v0, when the owner names it: on the seal strip after the name */
+  stage?: string;
   /** What the box tells about: one case for now */
   cases: readonly DisplayCase[];
 }
 
 export const PROJECTS_TAGLINE = 'Tagline placeholder';
 
-const TITLE_PLACEHOLDER = 'Title placeholder';
-const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
+/** What a box shows until its project's title and description are written */
+export const TITLE_PLACEHOLDER = 'Title placeholder';
+export const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -48,6 +51,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: ProjectId.DiaryToPaint,
     name: 'Diary to Paint',
+    stage: 'v0',
     cases: [
       {
         title: 'Painting what I wrote down',
@@ -62,12 +66,15 @@ export const PROJECTS: readonly Project[] = [
   {
     id: ProjectId.IdeaLibrary,
     name: 'Idea Library',
+    stage: 'design phase',
     cases: [
       {
-        title: TITLE_PLACEHOLDER,
-        description: DESCRIPTION_PLACEHOLDER,
+        title: 'Catching ideas before they fly',
+        description:
+          'I send each passing idea off like a paper plane. An agent sorts them, until the shelves look like me.',
         drawing: Drawing.IdeaLibrary,
-        drawingLabel: 'A shelf of ideas, one card pulled out',
+        drawingLabel:
+          'An idea pops up over my head, folds into a paper plane and flies into the inbox; Claude takes it out, numbers it NO. 043, tags it and shelves it on a bookcase of ideas, and when I search paper planes the card is pulled out and comes back to me',
       },
     ],
   },
