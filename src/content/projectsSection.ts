@@ -6,8 +6,7 @@ import {Drawing} from './drawings';
  * shown in a display box (design/specs/projects-section.md).
  *
  * The tagline is a placeholder until the owner writes it. A project's title,
- * description and drawing are the owner's; Mars Portfolio and Lets Cook keep a
- * concept sketch for their picture.
+ * description and drawing are the owner's.
  */
 
 /** The projects there are, in the order the section shows them */

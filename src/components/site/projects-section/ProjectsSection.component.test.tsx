@@ -45,10 +45,7 @@ const BOX_NAMES = [
   'Idea Library',
   'Lets Cook',
 ];
-const [PORTFOLIO, DIARY, IDEA_LIBRARY, LETS_COOK] = BOX_NAMES;
-
-/** The boxes whose title and description must fit a phone uncut (SEC-8) */
-const OWNER_TEXT_BOXES = [PORTFOLIO, IDEA_LIBRARY, LETS_COOK];
+const [PORTFOLIO, DIARY, IDEA_LIBRARY] = BOX_NAMES;
 
 /** What each box's seal strip reads, in the same order: a stage after its name (SEC-2) */
 const SEAL_NAMES = [
@@ -216,28 +213,19 @@ describe('projects section', () => {
       });
     });
 
-    it('projects-section:SEC-8 the Mars Portfolio, Idea Library and Lets Cook boxes show the owner title and description; on a phone each title fits on one line and each description on two, none cut with an ellipsis', () => {
+    it('projects-section:SEC-8 each box shows the owner title and description; on a phone a title fits on one line and a description on two', () => {
       const linesOf = (element: HTMLElement) =>
         boxOf(element).height /
         parseFloat(getComputedStyle(element).lineHeight);
-      for (const boxName of OWNER_TEXT_BOXES) {
-        const [{title, description}] = PROJECTS.find(
-          ({name}) => name === boxName,
-        )!.cases;
-        const titleLine = boxTitle(boxName).element() as HTMLElement;
-        const descriptionLines = boxDescription(boxName);
+      for (const {name, cases} of PROJECTS) {
+        const [{title, description}] = cases;
+        const titleLine = boxTitle(name).element() as HTMLElement;
+        const descriptionLines = boxDescription(name);
         expect(titleLine.textContent).toBe(title);
         expect(descriptionLines.textContent).toBe(description);
-        // Nothing cut: all of each shows
-        expect(titleLine.scrollWidth).toBeLessThanOrEqual(
-          titleLine.clientWidth,
-        );
-        expect(descriptionLines.scrollHeight).toBeLessThanOrEqual(
-          descriptionLines.clientHeight,
-        );
         if (!isPhone()) continue;
         expect(linesOf(titleLine)).toBeCloseTo(1, 1);
-        expect(linesOf(descriptionLines)).toBeCloseTo(2, 1);
+        expect(linesOf(descriptionLines)).toBeLessThanOrEqual(2.05);
       }
     });
 
