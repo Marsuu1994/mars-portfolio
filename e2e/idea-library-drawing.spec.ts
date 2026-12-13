@@ -1,4 +1,4 @@
-// Spec: design/specs/idea-library-drawing.md
+// Spec: design/specs/drawings/idea-library-drawing.md
 //
 // The Idea Library drawing's journeys, on the home page. Everything else is
 // held by the component tests (test/README.md › Which layer).

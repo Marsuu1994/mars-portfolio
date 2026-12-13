@@ -1,4 +1,4 @@
-// Spec: design/specs/idea-library-drawing.md
+// Spec: design/specs/drawings/idea-library-drawing.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands} from 'vitest/browser';
 import type {IdeaLibraryMoment} from '../../../../../../test/ideaLibrary';
