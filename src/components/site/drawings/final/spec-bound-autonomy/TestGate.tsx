@@ -26,7 +26,7 @@ const CROSS_HALF = 3;
 
 /** Where a gate's test stands, as its lock shows it (spec SBA-3) */
 enum LockState {
-  /** Not yet tested: shut, in ink */
+  /** Not yet tested: shut, a firm line with the gold halo */
   Untested = 'untested',
   /** Passed: open, in green */
   Passed = 'passed',
