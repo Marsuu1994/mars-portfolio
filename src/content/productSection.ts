@@ -105,7 +105,7 @@ const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
     'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.',
   drawing: Drawing.SpecBoundAutonomy,
   drawingLabel:
-    'I write the spec onto a stone stele, which reads BD-1, tap a card to mark it done, and BD-2, a done card flies into today’s ring. The spec goes into the harness, where Claude works. The harness sends the build to four tests at once, unit, component, integration and end to end, each behind a lock, and only when all four pass does it reach prod, the Mars Workbench app. Here the integration test fails, so the build goes back to the harness to redo.',
+    'I write the spec onto a stone stele: ID-1, tap a card to mark it done; ID-2, a done card flies into today’s ring; then ID-3 and ID-4. The spec goes into the harness, where Claude builds from it. The harness sends the build to four test gates at once, each checking one spec item behind a lock: unit ID-1, component ID-2, integration ID-3 and end to end ID-4. A lock opens only when its test passes. The first time, the integration test fails: its lock stays shut, and the build goes back to the harness to redo. The second time all four pass, and the build ships to prod, the Mars Workbench app.',
 };
 
 /** The Product card's first case, as the owner decided it */

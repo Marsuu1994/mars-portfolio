@@ -13,6 +13,7 @@ import {
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
 import {swipeWithFinger} from '../test/fingerSwipe';
+import {readDrawing} from '../test/specBoundAutonomy';
 import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
 const [, WORKBENCH] = SECTIONS;
@@ -188,5 +189,78 @@ test('product-section:J3 product-section:J3-1 product-section:J3-2 product-secti
     await expect(page.getByRole('button', {name: 'Replay'})).toHaveCount(0);
     await expectPlaying(video);
     expect((await playback(video)).time).toBeLessThan(2);
+  });
+});
+
+/** The Engineering card's first drawing: the SVG that plays */
+const engineeringDrawing = (page: Page) =>
+  drawing(page, ENGINEERING, 1).locator('svg').first();
+/** How the drawing is playing: where it is, and whether its clock runs */
+const drawingPlayback = (svg: Locator) =>
+  svg.evaluate((element: SVGSVGElement) => ({
+    time: element.getCurrentTime(),
+    running: !element.animationsPaused(),
+  }));
+/** Each gate's lock, as one word: shut, open, or shut and red */
+const lockWords = async (svg: Locator) => {
+  const {locks} = await svg.evaluate(readDrawing);
+  return Object.fromEntries(
+    Object.entries(locks).map(([name, {open, red}]) => [
+      name,
+      red ? 'red' : open ? 'open' : 'shut',
+    ]),
+  );
+};
+
+test('product-section:J7 product-section:J7-1 product-section:J7-2 product-section:J7-3 product-section:J7-4 product-section:J8 watching the Engineering drawing: it plays from its first frame in the window, fails at INT, pauses when scrolled away, goes on when back, and stays on the shipped frame', async ({
+  page,
+}) => {
+  await openV1Page(page);
+  const svg = engineeringDrawing(page);
+  let pausedAt = 0;
+
+  await test.step('product-section:A12 scroll to Mars Workbench until the Engineering drawing is in the window: it plays from its first frame, all four locks shut, and in the first round INT turns red while the other three open', async () => {
+    await drawing(page, ENGINEERING, 1).scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => (await drawingPlayback(svg)).running)
+      .toBe(true);
+    expect((await drawingPlayback(svg)).time).toBeLessThan(1.5);
+    expect(await lockWords(svg)).toEqual({
+      UNIT: 'shut',
+      COMP: 'shut',
+      INT: 'shut',
+      E2E: 'shut',
+    });
+    await expect
+      .poll(() => lockWords(svg), {timeout: 8000})
+      .toEqual({UNIT: 'open', COMP: 'open', INT: 'red', E2E: 'open'});
+  });
+
+  await test.step('product-section:A12 scroll back up until less than half of it is in the window: it pauses', async () => {
+    await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+    await expect
+      .poll(async () => (await drawingPlayback(svg)).running)
+      .toBe(false);
+    ({time: pausedAt} = await drawingPlayback(svg));
+  });
+
+  await test.step('product-section:A12 scroll down to it again: it goes on from where it paused', async () => {
+    await drawing(page, ENGINEERING, 1).scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => (await drawingPlayback(svg)).running)
+      .toBe(true);
+    const {time} = await drawingPlayback(svg);
+    expect(time).toBeGreaterThanOrEqual(pausedAt);
+    expect(time).toBeLessThan(pausedAt + 2);
+  });
+
+  await test.step('product-section:MO-10 let it play to the end: it stays on the shipped frame, all four locks open', async () => {
+    // Skip ahead past its end rather than wait out the whole play
+    await svg.evaluate((element: SVGSVGElement) => element.setCurrentTime(20));
+    await expect
+      .poll(() => lockWords(svg))
+      .toEqual({UNIT: 'open', COMP: 'open', INT: 'open', E2E: 'open'});
+    expect((await svg.evaluate(readDrawing)).signals).toHaveLength(0);
   });
 });

@@ -7,3 +7,10 @@ export const CASE_DRAWING_CANVAS = {width: 444, height: 333} as const;
 /** The labels over the two halves of a Before-and-After figure */
 export const BEFORE_LABEL = 'BEFORE';
 export const AFTER_LABEL = 'AFTER';
+
+/**
+ * How much of a moving drawing has to be in the window for it to play: it
+ * starts, and goes on after a pause, once this share is in, and pauses when
+ * less is
+ */
+export const PLAY_IN_VIEW_SHARE = 0.5;

@@ -71,16 +71,16 @@
 
 ### Spec-Bound Autonomy drawing
 
-- *(pending)* **SBA-1** The drawing shows, from left to right: the owner's figure with the stele below it, the harness, the four gates in a column, the join and PROD. The harness, the join and PROD sit on one level line, and the harness sits halfway between the stele and the gates. Every line in the drawing is whole, in every frame: a failure shows only by a lock and a cross (SBA-7), never by a cut line.
-- *(pending)* **SBA-2** The stele's title, **SPEC**, is the largest and boldest word in the drawing. Under it, from top to bottom:
-  - *(pending)* **SBA-2-1** **ID-1**, reading "Tap a card to mark it done";
-  - *(pending)* **SBA-2-2** **ID-2**, reading "A done card flies into today’s ring";
-  - *(pending)* **SBA-2-3** **ID-3** and **ID-4**, each with only lines standing in for its text.
-- *(pending)* **SBA-3** Each gate names its kind of test and the spec item it checks, from top to bottom **UNIT ID-1**, **COMP ID-2**, **INT ID-3** and **E2E ID-4**, with its lock at its right end. Each gate sits in the middle of its line, between the fork from the harness and the join.
-- *(pending)* **SBA-4** **REDO** is written in bold red on the way back from the join to the harness.
-- *(pending)* **SBA-7** A gate that fails shows its lock shut and red, with a red cross beside it.
-- *(pending)* **SBA-5** Before the drawing plays (MO-7), it shows its first frame: all four locks shut, no red cross and no red lock.
-- *(pending)* **SBA-6** When the system asks for reduced motion, the drawing shows the moment the first round fails, and nothing more: the locks of UNIT, COMP and E2E open, the lock of INT shut and red with its red cross (SBA-7), and no signal.
+- **SBA-1** The drawing shows, from left to right: the owner's figure with the stele below it, the harness, the four gates in a column, the join and PROD. The harness, the join and PROD sit on one level line, and the harness sits halfway between the stele and the gates. Every line in the drawing is whole, in every frame: a failure shows only by a lock and a cross (SBA-7), never by a cut line.
+- **SBA-2** The stele's title, **SPEC**, is the largest and boldest word in the drawing. Under it, from top to bottom:
+  - **SBA-2-1** **ID-1**, reading "Tap a card to mark it done";
+  - **SBA-2-2** **ID-2**, reading "A done card flies into today’s ring";
+  - **SBA-2-3** **ID-3** and **ID-4**, each with only lines standing in for its text.
+- **SBA-3** Each gate names its kind of test and the spec item it checks, from top to bottom **UNIT ID-1**, **COMP ID-2**, **INT ID-3** and **E2E ID-4**, with its lock at its right end. Each gate sits in the middle of its line, between the fork from the harness and the join.
+- **SBA-4** **REDO** is written in bold red on the way back from the join to the harness.
+- **SBA-7** A gate that fails shows its lock shut and red, with a red cross beside it.
+- **SBA-5** Before the drawing plays (MO-7), it shows its first frame: all four locks shut, no red cross and no red lock.
+- **SBA-6** When the system asks for reduced motion, the drawing shows the moment the first round fails, and nothing more: the locks of UNIT, COMP and E2E open, the lock of INT shut and red with its red cross (SBA-7), and no signal.
 
 ## Motion
 
@@ -90,20 +90,20 @@
 
 ### Spec-Bound Autonomy drawing
 
-- *(pending)* **MO-7** The first time at least half of the Spec-Bound Autonomy drawing is in the window, it starts playing from its first frame (SBA-5).
-- *(pending)* **MO-8** It plays two rounds, about 14 seconds in all. All the red signals move at the same pace:
-  - *(pending)* **MO-8-1** the ink signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
-  - *(pending)* **MO-8-2** first round: four red signals leave the harness together, and each goes into its gate, the nearest gates first, and stays out of sight in it for about a second while the gate tests it. UNIT, COMP and E2E pass: each one's lock opens as its signal leaves the gate, and the signal runs on to the join. INT fails: its lock stays shut and turns red, its red cross flashes twice and stays, and its signal stays in the gate;
-  - *(pending)* **MO-8-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the three open locks shut. The harness's dashed box runs again for about a second, and the red cross and the red lock go;
-  - *(pending)* **MO-8-4** second round: four red signals go out again and all four pass, each lock opening as its signal leaves the gate. The build ships into PROD, which shows a red ring for about a second.
-- *(pending)* **MO-9** A lock changes between shut and open at once, with no motion in between.
-- *(pending)* **MO-10** The drawing plays once and doesn't loop. At its end it stays on the shipped frame: all four locks open, the build gone into PROD, no red cross and no signal on the lines. It doesn't play again while the page stays open.
-- *(pending)* **MO-11** While the drawing plays, it pauses when less than half of it is in the window, and goes on from where it paused when half of it is back. It is out of the window when:
-  - *(pending)* **MO-11-1** the page is scrolled until less than half of it shows;
-  - *(pending)* **MO-11-2** the Engineering card shows another of its cases (display-box.md A4).
-- *(pending)* **MO-12** The drawing plays the same on desktop and on a phone, and in both themes. Changing the theme while it plays doesn't stop it or start it over.
-- *(pending)* **MO-13** When the system asks for reduced motion, the drawing doesn't play, and shows its still frame (SBA-6) the whole time.
-- *(pending)* **MO-14** No other drawing in the section moves: the drawings of the Design, Product and Future cards, and of the Engineering card's other cases, stay still.
+- **MO-7** The first time at least half of the Spec-Bound Autonomy drawing is in the window, it starts playing from its first frame (SBA-5).
+- **MO-8** It plays two rounds, about 14 seconds in all. All the red signals move at the same pace:
+  - **MO-8-1** the ink signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
+  - **MO-8-2** first round: four red signals leave the harness together, and each goes into its gate, the nearest gates first, and stays out of sight in it for about a second while the gate tests it. UNIT, COMP and E2E pass: each one's lock opens as its signal leaves the gate, and the signal runs on to the join. INT fails: its lock stays shut and turns red, its red cross flashes twice and stays, and its signal stays in the gate;
+  - **MO-8-3** the join shows a red ring, a red signal goes back along REDO into the harness, and the three open locks shut. The harness's dashed box runs again for about a second, and the red cross and the red lock go;
+  - **MO-8-4** second round: four red signals go out again and all four pass, each lock opening as its signal leaves the gate. The build ships into PROD, which shows a red ring for about a second.
+- **MO-9** A lock changes between shut and open at once, with no motion in between.
+- **MO-10** The drawing plays once and doesn't loop. At its end it stays on the shipped frame: all four locks open, the build gone into PROD, no red cross and no signal on the lines. It doesn't play again while the page stays open.
+- **MO-11** While the drawing plays, it pauses when less than half of it is in the window, and goes on from where it paused when half of it is back. It is out of the window when:
+  - **MO-11-1** the page is scrolled until less than half of it shows;
+  - **MO-11-2** the Engineering card shows another of its cases (display-box.md A4).
+- **MO-12** The drawing plays the same on desktop and on a phone, and in both themes. Changing the theme while it plays doesn't stop it or start it over.
+- **MO-13** When the system asks for reduced motion, the drawing doesn't play, and shows its still frame (SBA-6) the whole time.
+- **MO-14** No other drawing in the section moves: the drawings of the Design, Product and Future cards, and of the Engineering card's other cases, stay still.
 
 ## Actions
 
@@ -113,7 +113,7 @@
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
-| *(pending)* A12 | Watch the Engineering drawing play | scroll the Engineering card's first drawing into the window | the first time half of it is in the window, it plays its two rounds once and stops on the shipped frame (MO-7, MO-10). Scrolling it out pauses it, and scrolling it back goes on (MO-11) |
+| A12 | Watch the Engineering drawing play | scroll the Engineering card's first drawing into the window | the first time half of it is in the window, it plays its two rounds once and stops on the shipped frame (MO-7, MO-10). Scrolling it out pauses it, and scrolling it back goes on (MO-11) |
 
 ## Rules
 
@@ -137,9 +137,9 @@
   - **J3-5** click Replay (A10): the video plays again from the start
 - **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
   - **J4-1** the mobile version plays instead of the desktop one (DEMO-1)
-- *(pending)* **J7 Watching the Engineering drawing - desktop**:
-  - *(pending)* **J7-1** open the home page and scroll to Mars Workbench, until the Engineering card's drawing is in the window (A12): it plays from its first frame, all four locks shut (SBA-5), and in the first round INT's lock stays shut and red while the other three open (MO-8-2)
-  - *(pending)* **J7-2** scroll back up until less than half of the drawing is in the window: it pauses (MO-11-1)
-  - *(pending)* **J7-3** scroll down to it again: it goes on from where it paused
-  - *(pending)* **J7-4** let it play to the end: it stays on the shipped frame, all four locks open (MO-10)
-- *(pending)* **J8 Watching the Engineering drawing - mobile**: J7 on a phone, with the same steps.
+- **J7 Watching the Engineering drawing - desktop**:
+  - **J7-1** open the home page and scroll to Mars Workbench, until the Engineering card's drawing is in the window (A12): it plays from its first frame, all four locks shut (SBA-5), and in the first round INT's lock stays shut and red while the other three open (MO-8-2)
+  - **J7-2** scroll back up until less than half of the drawing is in the window: it pauses (MO-11-1)
+  - **J7-3** scroll down to it again: it goes on from where it paused
+  - **J7-4** let it play to the end: it stays on the shipped frame, all four locks open (MO-10)
+- **J8 Watching the Engineering drawing - mobile**: J7 on a phone, with the same steps.
