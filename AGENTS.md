@@ -122,7 +122,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 - **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.** Content (a case's text, its metadata, its figure) lives in files under `src/`, not in components; a page component takes it as props. Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
 - **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type. A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
-- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme. Content names a drawing by its key, and `site/drawings/` draws it. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
+- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme; a photo or a painting a drawing shows comes from `public/` and looks the same in both themes. Content names a drawing by its key, and `site/drawings/` draws it. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
 - **If the site ever needs data**, it brings back `mars-workbench`'s Layers (actions → services → DAL) through a spike first.
 
 ## Coding Conventions

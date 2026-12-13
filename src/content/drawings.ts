@@ -11,11 +11,11 @@ export enum Drawing {
   Jarvis = 'jarvis',
   Email = 'email',
   CommerceCenter = 'commerce-center',
+  DiaryToPaint = 'diary-to-paint',
   // Placeholder sketches, until each is drawn
   StackedSheets = 'stacked-sheets',
   CrossedCircle = 'crossed-circle',
   Portfolio = 'portfolio',
-  Diary = 'diary',
   IdeaLibrary = 'idea-library',
   LetsCook = 'lets-cook',
 }

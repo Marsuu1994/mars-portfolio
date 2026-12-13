@@ -49,8 +49,9 @@ const [PORTFOLIO, DIARY] = BOX_NAMES;
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
 
-/** The theme's colours a picture may be drawn in (SEC-6) */
+/** The theme's colours a picture may be drawn in (SEC-7) */
 const THEME_COLOURS = [
+  '--hairline',
   '--ink',
   '--ink-soft',
   '--ink-muted',
@@ -90,6 +91,70 @@ const paintOf = (picture: Element) =>
       return [fill, stroke];
     })
     .filter(colour => colour !== 'none' && !colour.startsWith('url'));
+
+/** What a painting or a photo left as it is looks like: no filter, fully opaque, blended normally */
+const UNTOUCHED = {filter: 'none', opacity: '1', mixBlendMode: 'normal'};
+
+/** A painting or a photo, with the picture it is drawn in */
+interface ImageInPicture {
+  picture: Element;
+  image: Element;
+}
+
+/** The paintings and photos in the boxes' pictures */
+const imagesIn = (pictures: readonly Element[]): ImageInPicture[] =>
+  pictures.flatMap(picture =>
+    Array.from(picture.querySelectorAll('image, img')).map(image => ({
+      picture,
+      image,
+    })),
+  );
+
+/**
+ * How a painting or a photo shows: its address, its place, and how it and
+ * everything around it, up to its picture, is filtered, faded or blended
+ */
+const imageLook = ({picture, image}: ImageInPicture) => {
+  const chain: Element[] = [];
+  for (
+    let element: Element | null = image;
+    element && element !== picture.parentElement;
+    element = element.parentElement
+  ) {
+    chain.push(element);
+  }
+  const {left, top, width, height} = boxOf(image);
+  return {
+    address: image.getAttribute('href') ?? image.getAttribute('src'),
+    box: [left, top, width, height].map(Math.round),
+    looks: chain.map(element => {
+      const {filter, opacity, mixBlendMode} = getComputedStyle(element);
+      return {filter, opacity, mixBlendMode};
+    }),
+  };
+};
+
+/** The filled shapes drawn after an image that lie over it: none leaves it as it is */
+const shapesOver = ({picture, image}: ImageInPicture) => {
+  const imageBox = boxOf(image);
+  const shapes = Array.from(
+    picture.querySelectorAll(
+      'rect, circle, ellipse, line, polyline, polygon, path, text, image, img',
+    ),
+  );
+  return shapes
+    .slice(shapes.indexOf(image) + 1)
+    .filter(shape => {
+      const {left, right, top, bottom} = boxOf(shape);
+      const overlaps =
+        left < imageBox.right - 1 &&
+        right > imageBox.left + 1 &&
+        top < imageBox.bottom - 1 &&
+        bottom > imageBox.top + 1;
+      return overlaps && getComputedStyle(shape).fill !== 'none';
+    })
+    .map(shape => shape.outerHTML);
+};
 
 /**
  * Lengthens a box's title past one line, so the box is taller than it would
@@ -153,7 +218,7 @@ describe('projects section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('projects-section:SEC-6 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing; and it follows the theme', async () => {
+    it('projects-section:SEC-7 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing; it follows the theme, apart from a painting or a photo in it, which looks the same in both themes', async () => {
       const paintsIn = () => BOX_NAMES.map(name => paintOf(pictureOf(name)));
       for (const name of BOX_NAMES) {
         const picture = pictureOf(name);
@@ -170,6 +235,17 @@ describe('projects section', () => {
         expect(Math.abs(width / height - 4 / 3)).toBeLessThan(0.01);
         expect(picture.scrollWidth).toBeLessThanOrEqual(picture.clientWidth);
       }
+      // A painting or a photo, such as Diary to Paint's painting, is drawn in no theme colour
+      const imagesInPictures = imagesIn(BOX_NAMES.map(pictureOf));
+      expect(imagesInPictures.length).toBeGreaterThan(0);
+      const paperImages = imagesInPictures.map(imageLook);
+      for (const {looks} of paperImages) {
+        expect(looks).toEqual(looks.map(() => UNTOUCHED));
+      }
+      for (const imageInPicture of imagesInPictures) {
+        expect(shapesOver(imageInPicture)).toEqual([]);
+      }
+
       const allowedIn = () =>
         new Set(THEME_COLOURS.map(name => resolveColour(`var(${name})`)));
       const paperPaints = paintsIn();
@@ -185,6 +261,11 @@ describe('projects section', () => {
       for (const [index, paints] of inkPaints.entries()) {
         for (const colour of paints) expect(inkColours).toContain(colour);
         expect(paints).not.toEqual(paperPaints[index]);
+      }
+      // Each painting or photo: the same, in the same place, neither darkened nor tinted
+      expect(imagesInPictures.map(imageLook)).toEqual(paperImages);
+      for (const imageInPicture of imagesInPictures) {
+        expect(shapesOver(imageInPicture)).toEqual([]);
       }
     });
 

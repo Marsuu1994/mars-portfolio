@@ -26,8 +26,7 @@
 - **SEC-3** How the boxes sit, in the order of SEC-2:
   - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
   - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
-- *(removing)* **SEC-6** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme. Replaced by SEC-7.
-- *(pending)* **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme, apart from a painting or a photo in it, which looks the same in both themes.
+- **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme, apart from a painting or a photo in it, which looks the same in both themes.
 
 ## View all
 

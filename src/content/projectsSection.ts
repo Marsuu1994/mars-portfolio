@@ -5,8 +5,9 @@ import {Drawing} from './drawings';
  * The Projects section of the home page: its tagline and its projects, each
  * shown in a display box (design/specs/projects-section.md).
  *
- * The tagline, and each project's title and description, are placeholders
- * until the owner writes them. Each project's picture is a concept sketch.
+ * The tagline is a placeholder until the owner writes it. A project's title,
+ * description and drawing are the owner's: until they are written, its box
+ * shows a placeholder title and description, and a concept sketch.
  */
 
 /** The projects there are, in the order the section shows them */
@@ -49,10 +50,12 @@ export const PROJECTS: readonly Project[] = [
     name: 'Diary to Paint',
     cases: [
       {
-        title: TITLE_PLACEHOLDER,
-        description: DESCRIPTION_PLACEHOLDER,
-        drawing: Drawing.Diary,
-        drawingLabel: 'A diary page turned into a painting on an easel',
+        title: 'Painting what I wrote down',
+        description:
+          'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.',
+        drawing: Drawing.DiaryToPaint,
+        drawingLabel:
+          'A diary page from Oct 10 2026, scribbled over but for three phrases, reach outward, a hug for you and do one thing at a time, with an arrow to the painting made from it, hung like a scroll',
       },
     ],
   },
