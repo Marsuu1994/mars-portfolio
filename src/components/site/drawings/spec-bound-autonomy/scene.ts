@@ -1,6 +1,6 @@
 /**
  * What the Spec-Bound Autonomy drawing's parts share: its gates, the moments of its play, and the pen it adds
- * to the sketch pen.
+ * to the drawing pen.
  */
 import {playMoments} from './timeline';
 
@@ -23,7 +23,7 @@ export const GATES: readonly Gate[] = [
 /** The moments of the play, and its length */
 export const MOMENTS = playMoments(GATES.map(({rowY}) => rowY));
 
-/** What this drawing adds to the sketch pen */
+/** What this drawing adds to the drawing pen */
 export const PEN = {
   /** The harness's inner boundary, dashed */
   boundary:

@@ -1,5 +1,5 @@
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 import {
   HeadDirection,
   PEN,
@@ -11,7 +11,7 @@ import {
   drawText,
   FIGURE_CANVAS,
   PHONE_FIGURE_WIDTH,
-} from '../common/figurePen';
+} from './common/figurePen';
 
 /** Chase Commerce Center: one shell that loads each part at runtime per merchant entitlement */
 const COMMERCE_CENTER_FIGURE = {

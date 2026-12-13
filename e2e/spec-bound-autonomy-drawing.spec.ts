@@ -3,21 +3,17 @@
 // The Spec-Bound Autonomy drawing's journeys, on the home page. Everything
 // else is held by the component tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
-import {
-  carouselLabel,
-  caseLabel,
-} from '../src/components/ui/display-box/constants';
 import {readDrawing} from '../test/specBoundAutonomy';
 import {openV1Page, test} from '../test/v1Page';
 
-/** The card whose first case the drawing is */
+/** The card whose case the drawing is */
 const ENGINEERING = 'Engineering';
 
-/** The Engineering card's first case, the drawing's place */
+/** The Engineering card's picture: the drawing's place */
 const drawingCase = (page: Page) =>
   page
-    .getByRole('region', {name: carouselLabel(ENGINEERING), exact: true})
-    .getByRole('group', {name: caseLabel(ENGINEERING, 1, 3), exact: true});
+    .getByRole('region', {name: ENGINEERING, exact: true})
+    .locator('> :nth-child(2)');
 /** The SVG that plays */
 const playingSvg = (page: Page) => drawingCase(page).locator('svg').first();
 

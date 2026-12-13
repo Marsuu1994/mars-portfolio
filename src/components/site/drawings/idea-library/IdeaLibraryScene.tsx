@@ -1,9 +1,9 @@
-import {ClaudeIcon} from '../../common/ClaudeIcon';
-import {GlowDot} from '../../common/GlowDot';
-import {MePersona} from '../../common/MePersona';
-import {type SceneKind, isPlaying} from '../../common/movingDrawing';
-import {SKETCH} from '../../common/sketchStyles';
-import {CASE_DRAWING_CANVAS} from '../../constants';
+import {ClaudeIcon} from '../common/ClaudeIcon';
+import {GlowDot} from '../common/GlowDot';
+import {MePersona} from '../common/MePersona';
+import {type SceneKind, isPlaying} from '../common/movingDrawing';
+import {DRAWING_PEN} from '../common/drawingPen';
+import {CASE_DRAWING_CANVAS} from '../constants';
 import {
   CARD,
   CARD_PLACES,
@@ -92,7 +92,7 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
     return (
       <rect
         key={index}
-        className={index % 3 === 1 ? SKETCH.wash : SKETCH.quietBox}
+        className={index % 3 === 1 ? DRAWING_PEN.wash : DRAWING_PEN.quietBox}
         x={bookLeft(widths, index)}
         y={bottom - height}
         width={width}
@@ -114,15 +114,15 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
 
   const renderBookcase = () => (
     <>
-      <text className={SKETCH.label} x={CASE.left} y={CASE_LABEL_Y}>
+      <text className={DRAWING_PEN.label} x={CASE.left} y={CASE_LABEL_Y}>
         {LIBRARY_LABEL}
       </text>
       <path
-        className={SKETCH.quietLine}
+        className={DRAWING_PEN.quietLine}
         d={`M${CASE.left} ${CASE.top}H${CASE.right}M${CASE.left} ${CASE.top}V${CASE.bottom}M${CASE.right} ${CASE.top}V${CASE.bottom}`}
       />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${CASE.left} ${CASE.middle}H${CASE.right}M${CASE.left} ${CASE.bottom}H${CASE.right}`}
       />
       {SHELVES.map(shelf => (
@@ -159,14 +159,14 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
           )}
         />
         <rect
-          className={SKETCH.fineBox}
+          className={DRAWING_PEN.fineBox}
           x={SPINE.left}
           y={SPINE.top}
           width={SPINE.width}
           height={SPINE.height}
         />
         <rect
-          className={SKETCH.accent}
+          className={DRAWING_PEN.accent}
           x={SPINE.left + SPINE_TAG.inset}
           y={SPINE.top - SPINE_TAG.height}
           width={SPINE_TAG.width}
@@ -201,10 +201,10 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
 
   const renderInbox = () => (
     <>
-      <path className={SKETCH.quietLine} d={INBOX_BACK} />
-      <path className={SKETCH.fineBox} d={INBOX_FRONT} />
+      <path className={DRAWING_PEN.quietLine} d={INBOX_BACK} />
+      <path className={DRAWING_PEN.fineBox} d={INBOX_FRONT} />
       <text
-        className={SKETCH.label}
+        className={DRAWING_PEN.label}
         x={INBOX.x}
         y={INBOX_LABEL_Y}
         textAnchor="middle"
@@ -240,7 +240,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
             attributeName="opacity"
             {...shownBetween(AT.raysShow, AT.raysGo, 0.15)}
           />
-          <path className={SKETCH.fineAccentLine} d={RAYS} />
+          <path className={DRAWING_PEN.fineAccentLine} d={RAYS} />
         </g>
       </g>
     </g>
@@ -258,13 +258,13 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         rotate="auto"
         {...easedAlong([0, 0, 1, 1], [0, AT.takeOff, AT.landing, PLAY_LENGTH])}
       />
-      <path className={SKETCH.fineBox} d={SHEET}>
+      <path className={DRAWING_PEN.fineBox} d={SHEET}>
         <animate
           attributeName="d"
           {...eased([SHEET, SHEET, PLANE, PLANE], FOLD)}
         />
       </path>
-      <path className={SKETCH.fineLine} d={SHEET_CREASE}>
+      <path className={DRAWING_PEN.fineLine} d={SHEET_CREASE}>
         <animate
           attributeName="d"
           {...eased(
@@ -290,13 +290,17 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         </clipPath>
       )}
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={-CARD.width / 2}
         y={-CARD.height / 2}
         width={CARD.width}
         height={CARD.height}
       />
-      <rect className={SKETCH.accent} {...CARD_TAG} opacity={playing ? 0 : 1}>
+      <rect
+        className={DRAWING_PEN.accent}
+        {...CARD_TAG}
+        opacity={playing ? 0 : 1}
+      >
         {playing && (
           <animate
             attributeName="opacity"
@@ -305,14 +309,17 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         )}
       </rect>
       <text
-        className={SKETCH.label}
+        className={DRAWING_PEN.label}
         x={-38}
         y={-14}
         clipPath={playing ? `url(#${WRITE_CLIP_ID})` : undefined}
       >
         {CARD_NUMBER}
       </text>
-      <path className={SKETCH.quietLine} d="M-38 0H38M-38 12H28M-38 24H6" />
+      <path
+        className={DRAWING_PEN.quietLine}
+        d="M-38 0H38M-38 12H28M-38 24H6"
+      />
     </>
   );
 
@@ -519,7 +526,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         </>
       )}
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={SEARCH.left}
         y={SEARCH.top}
         width={SEARCH.width}
@@ -527,13 +534,13 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         rx={SEARCH.height / 2}
       />
       <circle
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         cx={SEARCH.left + 13}
         cy={SEARCH.top + 9}
         r={3.6}
       />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${SEARCH.left + 15.6} ${SEARCH.top + 11.6}L${SEARCH.left + 18} ${SEARCH.top + 14}`}
       />
       <text
@@ -563,7 +570,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
       </g>
       <circle
-        className={SKETCH.fineAccentLine}
+        className={DRAWING_PEN.fineAccentLine}
         cx={ME.x}
         cy={ME.y}
         r={ME.radius + 4}

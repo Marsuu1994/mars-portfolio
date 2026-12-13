@@ -1,17 +1,17 @@
 /**
- * The pen a placeholder sketch is drawn with: the ink of the page, flat
+ * The pen the drawings are drawn with: the ink of the page, flat
  * washes, the one red accent, and indigo and umber as small touches. Each
  * entry styles one kind of SVG shape.
  */
-export const SKETCH = {
+export const DRAWING_PEN = {
   /** A firm line */
   line: 'fill-none stroke-ink-soft stroke-[1.3] [stroke-linecap:round] [stroke-linejoin:round]',
-  /** The finished drawings' line: thinner than the sketches', so a diagram reads light */
+  /** A fine line: thinner than the firm one, so a diagram reads light */
   fineLine:
     'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
-  /** The finished drawings' box or node: the card's paper in the fine line */
+  /** A box or a node: the card's paper in the fine line */
   fineBox: 'fill-card stroke-ink-soft stroke-[0.9]',
-  /** The finished drawings' faint dotted thread, quieter than a dashed line */
+  /** A faint dotted thread, quieter than a dashed line */
   thread:
     'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
   /** The card's paper, laid under a label or a node so the lines stop short of it */
@@ -35,16 +35,14 @@ export const SKETCH = {
   umberSpark: 'fill-none stroke-umber stroke-[1.1] [stroke-linecap:round]',
   accent: 'fill-accent stroke-none',
   accentLine: 'fill-none stroke-accent stroke-[1.6] [stroke-linecap:round]',
-  /** The finished drawings' red line: a cross, a ray, a ring that lights */
+  /** A fine red line: a cross, a ray, a ring that lights */
   fineAccentLine: 'fill-none stroke-accent stroke-[1.2] [stroke-linecap:round]',
-  /** A word inside the sketch */
+  /** A word inside the drawing */
   word: 'fill-ink-soft font-sans text-[12px]',
   /** A small label, set in mono */
   label: 'fill-ink-muted font-mono text-[9.5px] font-medium tracking-[0.08em]',
   /** An & set between two labels, or as a node of its own */
   ampersand: 'fill-ink font-mono text-[13px] font-medium',
-  /** The note in the corner that says the sketch is a placeholder */
-  note: 'fill-ink-faint font-mono text-[9px] tracking-[0.06em]',
   /** The question mark on an open path */
   question: 'fill-accent font-serif text-[22px] italic',
 };

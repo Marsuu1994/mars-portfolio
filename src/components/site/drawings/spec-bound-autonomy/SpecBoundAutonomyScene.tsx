@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react';
-import {ClaudeIcon} from '../../common/ClaudeIcon';
-import {MePersona} from '../../common/MePersona';
-import {SKETCH} from '../../common/sketchStyles';
-import {WorkbenchIcon} from '../../common/WorkbenchIcon';
+import {ClaudeIcon} from '../common/ClaudeIcon';
+import {MePersona} from '../common/MePersona';
+import {DRAWING_PEN} from '../common/drawingPen';
+import {WorkbenchIcon} from '../common/WorkbenchIcon';
 import {
   FORK_X,
   GATE_LEFT,
@@ -30,7 +30,7 @@ import {
   isPlaying,
   keyTimesOf,
   smilTiming,
-} from '../../common/movingDrawing';
+} from '../common/movingDrawing';
 import {GATES, MOMENTS, PEN} from './scene';
 import {type Point, Signal} from './Signal';
 import {TestGate} from './TestGate';
@@ -223,7 +223,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       </>,
       <>
         <path className={PEN.redo} d={REDO_PATH} />
-        <path className={SKETCH.fineAccentLine} d={head} />
+        <path className={DRAWING_PEN.fineAccentLine} d={head} />
       </>,
     );
   };
@@ -231,7 +231,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   const renderStele = () => (
     <>
       <path
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         d="M12 300L12 96Q12 70 62 70Q112 70 112 96L112 300Z"
       />
       <text className={PEN.specTitle} x={62} y={96.4} textAnchor="middle">
@@ -269,7 +269,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
               return (
                 <path
                   key={end}
-                  className={SKETCH.quietLine}
+                  className={DRAWING_PEN.quietLine}
                   d={`M${STELE_TEXT_LEFT} ${lineY}L${end} ${lineY}`}
                 />
               );
@@ -278,7 +278,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         );
       })}
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={6}
         y={300}
         width={112}
@@ -290,11 +290,16 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
 
   const renderHarness = () => (
     <g>
-      <text className={SKETCH.label} x={HARNESS_X} y={150} textAnchor="middle">
+      <text
+        className={DRAWING_PEN.label}
+        x={HARNESS_X}
+        y={150}
+        textAnchor="middle"
+      >
         HARNESS
       </text>
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={HARNESS_LEFT}
         y={HARNESS_TOP}
         width={HARNESS_RIGHT - HARNESS_LEFT}
@@ -339,11 +344,11 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     GATES.map(({name, rowY}) => (
       <g key={name}>
         <path
-          className={SKETCH.fineLine}
+          className={DRAWING_PEN.fineLine}
           d={`M${HARNESS_RIGHT} ${MIDDLE_Y}L${FORK_X} ${MIDDLE_Y}L${FORK_X} ${rowY}L${GATE_LEFT} ${rowY}`}
         />
         <path
-          className={SKETCH.fineLine}
+          className={DRAWING_PEN.fineLine}
           d={`M${GATE_RIGHT} ${rowY}L${JOIN_BUS_X} ${rowY}L${JOIN_BUS_X} ${MIDDLE_Y}L${JOIN_X - JOIN_RADIUS} ${MIDDLE_Y}`}
         />
       </g>
@@ -352,13 +357,13 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   const renderJoin = () => (
     <g>
       <circle
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         cx={JOIN_X}
         cy={MIDDLE_Y}
         r={JOIN_RADIUS}
       />
       <text
-        className={SKETCH.ampersand}
+        className={DRAWING_PEN.ampersand}
         x={JOIN_X}
         y={MIDDLE_Y + 4.5}
         textAnchor="middle"
@@ -386,7 +391,12 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   const renderProd = () => (
     <g>
       <WorkbenchIcon left={PROD_LEFT} top={MIDDLE_Y - 20} />
-      <text className={SKETCH.label} x={PROD_X} y={160} textAnchor="middle">
+      <text
+        className={DRAWING_PEN.label}
+        x={PROD_X}
+        y={160}
+        textAnchor="middle"
+      >
         PROD
       </text>
       {playing && (
@@ -413,35 +423,35 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     <>
       {/* Me, writing the spec */}
       <MePersona centreX={62} centreY={28} radius={14} />
-      <path className={SKETCH.fineLine} d="M62 44L62 66" />
-      <path className={SKETCH.fineLine} d="M58.5 61.5L62 66L65.5 61.5" />
-      <text className={SKETCH.label} x={70} y={58}>
+      <path className={DRAWING_PEN.fineLine} d="M62 44L62 66" />
+      <path className={DRAWING_PEN.fineLine} d="M58.5 61.5L62 66L65.5 61.5" />
+      <text className={DRAWING_PEN.label} x={70} y={58}>
         WRITE
       </text>
       {renderStele()}
 
       {/* The spec into the harness */}
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${SPEC_ARROW_START} ${MIDDLE_Y}L${SPEC_ARROW_END} ${MIDDLE_Y}`}
       />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${SPEC_ARROW_END - 4.5} ${MIDDLE_Y + 3.5}L${SPEC_ARROW_END} ${MIDDLE_Y}L${SPEC_ARROW_END - 4.5} ${MIDDLE_Y - 3.5}`}
       />
       {renderHarness()}
 
       {/* The fork to the gates, and the join */}
-      <text className={SKETCH.label} x={284} y={80} textAnchor="middle">
+      <text className={DRAWING_PEN.label} x={284} y={80} textAnchor="middle">
         TESTS
       </text>
       {renderGateLines()}
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${SHIP_START} ${MIDDLE_Y}L388 ${MIDDLE_Y}`}
       />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
       />
 
@@ -458,7 +468,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
 
       {/* REDO, on the way back */}
       <rect
-        className={SKETCH.paper}
+        className={DRAWING_PEN.paper}
         x={250}
         y={314}
         width={38}
