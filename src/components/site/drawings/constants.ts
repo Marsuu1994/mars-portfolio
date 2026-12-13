@@ -14,3 +14,15 @@ export const AFTER_LABEL = 'AFTER';
  * less is
  */
 export const PLAY_IN_VIEW_SHARE = 0.5;
+
+/**
+ * The painting in Diary to Paint's picture: a photo in `public/`, its size in
+ * pixels, and the widest it shows, in CSS pixels, so the image optimizer
+ * sends no more than a 2x screen needs
+ */
+export const DIARY_PAINTING = {
+  src: '/diary-to-paint-painting.jpg',
+  width: 720,
+  height: 1456,
+  shownWidth: 256,
+} as const;
