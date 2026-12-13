@@ -1,10 +1,10 @@
 import type {ComponentType} from 'react';
 import {Drawing} from '@/content/drawings';
 import {CrossedCircleSketch} from './CrossedCircleSketch';
-import {DiarySketch} from './DiarySketch';
 import type {DrawingProps} from './drawingProps';
 import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
 import {CommerceCenterFigure} from './final/CommerceCenterFigure';
+import {DiaryToPaintDrawing} from './final/DiaryToPaintDrawing';
 import {EmailFigure} from './final/EmailFigure';
 import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
 import {JarvisFigure} from './final/JarvisFigure';
@@ -24,10 +24,10 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.Jarvis]: JarvisFigure,
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
+  [Drawing.DiaryToPaint]: DiaryToPaintDrawing,
   [Drawing.StackedSheets]: StackedSheetsSketch,
   [Drawing.CrossedCircle]: CrossedCircleSketch,
   [Drawing.Portfolio]: PortfolioSketch,
-  [Drawing.Diary]: DiarySketch,
   [Drawing.IdeaLibrary]: IdeaLibrarySketch,
   [Drawing.LetsCook]: LetsCookSketch,
 };
