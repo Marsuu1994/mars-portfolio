@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mockup · Drawings · ink 主题下的发光淡金线条</title>
+<title>Mockup · Drawings · ink 主题下带金光的白线</title>
 <script data-mockup-latest>
 /* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
    A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
@@ -135,11 +135,12 @@ button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   --fl-1: var(--ink); --fl-2: var(--ink-soft); --fl-3: var(--ink-muted); --fl-4: var(--ink-faint);
   --tx-1: var(--ink); --tx-2: var(--ink-soft); --tx-3: var(--ink-muted); --tx-4: var(--ink-faint);
 }
-/* The gold every option draws in, and its glow: set by the tone and strength controls on <body> */
-body { --tone: #f1d993; --tone-rgb: 241, 217, 147; }
-body[data-strength="soft"]   { --glow: drop-shadow(0 0 1px rgba(var(--tone-rgb), .55)); }
-body[data-strength="medium"] { --glow: drop-shadow(0 0 1.2px rgba(var(--tone-rgb), .75)) drop-shadow(0 0 4px rgba(var(--tone-rgb), .35)); }
-body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb), .9)) drop-shadow(0 0 8px rgba(var(--tone-rgb), .5)); }
+/* The line is almost white (--tone); the gold is only in its halo (--halo-rgb). Both are set by the tone
+   control, and the halo's strength by the strength control, on <body> */
+body { --tone: #f5eedb; --halo-rgb: 230, 204, 138; }
+body[data-strength="soft"]   { --glow: drop-shadow(0 0 1.2px rgba(var(--halo-rgb), .5)); }
+body[data-strength="medium"] { --glow: drop-shadow(0 0 1.2px rgba(var(--halo-rgb), .6)) drop-shadow(0 0 5px rgba(var(--halo-rgb), .3)); }
+body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--halo-rgb), .75)) drop-shadow(0 0 9px rgba(var(--halo-rgb), .45)); }
 /* A · outlines only: every firm line and solid shape goes gold and glows; words stay as they are */
 [data-option="a"], [data-option="b"], [data-option="c"] {
   --ln-1: var(--tone); --ln-2: var(--tone); --fl-1: var(--tone); --fl-2: var(--tone);
@@ -165,7 +166,7 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 
 <main class="pane" id="design"><div class="design-inner">
 <section class="intro">
-  <h2>墨（ink）主题下，图里白色的线条改成发光的淡金色 · round 1</h2>
+  <h2>墨（ink）主题下，图里白色的线条：还是白，只带一点金光 · round 2</h2>
   <p>打样用 Product 区的四张 case 图，直接从网站 <code>/v1</code> 的 ink 主题里拷出来，形状一笔没动，只换颜色。图里“白色”的有两层：<code>--ink</code> 和 <code>--ink-soft</code>，是线条、轮廓、实心的小形状（箭头、人像）和一部分字；更暗的 <code>--ink-muted</code>、<code>--ink-faint</code> 是标签和安静的虚线。三个方案的区别就是金色走到哪一层。</p>
   <p>下面两个控件同时作用于所有方案：<b>金色</b>换色调，<b>发光</b>换强弱，方便你直接试。</p>
 </section>
@@ -173,9 +174,9 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 <section class="card">
   <div class="controls" id="tone-controls">
     <span class="label">金色 TONE</span>
-    <button class="chip" aria-pressed="true" data-tone="#f1d993"><span class="swatch" style="background:#f1d993"></span>淡金 #f1d993（= <code>--gold-light</code>）</button>
-    <button class="chip" aria-pressed="false" data-tone="#ecdcb0"><span class="swatch" style="background:#ecdcb0"></span>香槟 #ecdcb0</button>
-    <button class="chip" aria-pressed="false" data-tone="#e3c374"><span class="swatch" style="background:#e3c374"></span>暖金 #e3c374</button>
+    <button class="chip" aria-pressed="false" data-tone="#f7f3ea" data-halo="#e8d29a"><span class="swatch" style="background:#f7f3ea;box-shadow:0 0 5px #e8d29a"></span>暖白 #f7f3ea</button>
+    <button class="chip" aria-pressed="true" data-tone="#f5eedb" data-halo="#e6cc8a"><span class="swatch" style="background:#f5eedb;box-shadow:0 0 5px #e6cc8a"></span>月白金 #f5eedb</button>
+    <button class="chip" aria-pressed="false" data-tone="#f1e7cc" data-halo="#e2c47c"><span class="swatch" style="background:#f1e7cc;box-shadow:0 0 5px #e2c47c"></span>浅香槟白 #f1e7cc</button>
   </div>
   <div class="controls" id="strength-controls">
     <span class="label">发光 GLOW</span>
@@ -192,22 +193,22 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 </section>
 
 <section class="card" data-card="a">
-  <span class="rank best">方案 A · 推荐 · 只有线条和轮廓变金</span>
-  <h3>线条、轮廓、实心小形状（箭头头、人像）变淡金并发光；字不变</h3>
+  <span class="rank best">方案 A · 推荐 · 只有线条和轮廓带金光</span>
+  <h3>线条、轮廓、实心小形状（箭头头、人像）换成近乎白的暖白，带一圈淡淡的金光；字不变</h3>
   <p>正好是“白色的轮廓”这一层：<code>--ink</code> / <code>--ink-soft</code> 画的 stroke 和非文字的 fill。标签、标题的字保持原来的白和灰，红色、绿色、indigo、app 图标都不动。</p>
-  <p class="cost">代价：同一张图里白字和金线并存，字比线“冷”一点；Spec-Bound Autonomy 的石碑字是白的、碑框是金的。</p>
+  <p class="cost">代价：线带光、字不带，字看起来比线“平”一点。</p>
 </section>
 <section class="card" data-card="b">
   <span class="rank">方案 B · 线条 + 亮的字</span>
-  <h3>A 再加上 <code>--ink</code> / <code>--ink-soft</code> 的字也变金，字不发光</h3>
-  <p>一张图里只剩“金”和“灰”两种中性色，更统一；灰色的 mono 标签（<code>--ink-muted</code>）不动。</p>
-  <p class="cost">代价：金色从“一点触感”变成图的主色，离 Colour 规则（主色黑白红，其他颜色只是一点点）更远；石碑上的正文全是金字，小字号的金比白字略难读。</p>
+  <h3>A 再加上 <code>--ink</code> / <code>--ink-soft</code> 的字也换成同一个暖白，字不发光</h3>
+  <p>线和亮的字是同一个暖白，更统一；灰色的 mono 标签（<code>--ink-muted</code>）不动。</p>
+  <p class="cost">代价：暖白的字和原来的白字差别很小，几乎看不出来；和 A 比，多改了字却没多带来什么。</p>
 </section>
 <section class="card" data-card="c">
-  <span class="rank">方案 C · 整张图单色金</span>
-  <h3>所有浅色层都换成金：亮的一层是淡金并发光，标签和安静的线用更暗的金（金混进卡纸色）</h3>
-  <p>像深色纸上的烫金版画，整张图一个色系，层次靠明暗。</p>
-  <p class="cost">代价：改动最大；灰色标签变暗金后和金线贴得更近，层次比原图弱；和 Colour 规则冲突最明显。</p>
+  <span class="rank">方案 C · 整张图同一个暖白</span>
+  <h3>所有浅色层都换成同一个暖白：亮的一层带金光，标签和安静的线是更暗的暖白（混进卡纸色）</h3>
+  <p>整张图一个暖色系，层次靠明暗。</p>
+  <p class="cost">代价：改动最大；灰色标签变成暗的暖白后偏黄，和原来中性的灰比更“旧”；层次比原图弱。</p>
 </section>
 
 <section class="card">
@@ -217,7 +218,7 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
     <button class="chip" aria-pressed="false" data-option="before">Before 现在</button>
     <button class="chip" aria-pressed="true" data-option="a">A 线条</button>
     <button class="chip" aria-pressed="false" data-option="b">B 线条 + 字</button>
-    <button class="chip" aria-pressed="false" data-option="c">C 全金</button>
+    <button class="chip" aria-pressed="false" data-option="c">C 全暖白</button>
   </div>
   <div class="set t-ink" id="set" data-option="a"></div>
 </section>
@@ -231,11 +232,11 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 <section class="card research">
   <span class="rank">RESEARCH · 深色底上的发光线条怎么做得不俗</span>
   <ul>
-    <li><b>暗色模式里颜色要降饱和、提亮</b>：Apple HIG 的 Dark Mode 建议深色背景上用更柔和、亮一点的颜色，而不是把浅色模式的颜色直接搬过来；所以金色取的是很浅的淡金，不是饱和的黄。来源：<a href="https://developer.apple.com/design/human-interface-guidelines/dark-mode">HIG › Dark Mode</a>。</li>
+    <li><b>暗色模式里颜色要降饱和、提亮</b>：Apple HIG 的 Dark Mode 建议深色背景上用更柔和、亮一点的颜色，而不是把浅色模式的颜色直接搬过来；所以线本身几乎是白的，只带一点暖。来源：<a href="https://developer.apple.com/design/human-interface-guidelines/dark-mode">HIG › Dark Mode</a>。</li>
     <li><b>Material 的暗色主题也一样</b>：深色表面上的强调色用更浅、更低饱和的色调（200 色阶左右），避免“振动”刺眼。来源：<a href="https://m2.material.io/design/color/dark-theme.html">Material Design › Dark theme</a>。</li>
     <li><b>光晕 = 很小的模糊 + 一圈更淡的大模糊</b>：霓虹和“发光线”效果通常叠两层阴影，一层贴着线、一层散开；只用一层大模糊会糊。所以“中”“强”都是两层 <code>drop-shadow</code>。</li>
     <li><b>烫金印刷</b>：深色纸上的烫金只用在轮廓和少数元素上，满版烫金会显得廉价；这是方案 A 排第一的原因之一，也对应 Principles 1.1、1.2（只改必要的，改动最小）。</li>
-    <li><b>站内已有的金</b>：About 的 code artist 已经用 <code>--gold-dark</code> / <code>--gold</code> / <code>--gold-light</code> 这组金（ink 下 #c49a3c → #f1d993），默认色调直接用 <code>--gold-light</code>，和 About 的金是同一种。</li>
+    <li><b>线是白的，金在光里</b>：月光、烛光下的白纸看起来是“暖白”，金色来自周围的光晕而不是物体本身；所以 round 2 把颜色拆成两份：线用近乎白的暖白（饱和度很低），金只放在 <code>drop-shadow</code> 的光晕里。光晕的金接近 About 的 <code>--gold-light</code>（#f1d993），但更淡、更透。</li>
   </ul>
 </section>
 </div></main>
@@ -244,12 +245,22 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 <h2>决策 Decisions</h2>
 <p>每一轮一条，最新的在最上面。</p>
 <section class="round">
+  <h3><span>Round 2 · 2026-12-13</span>不要艳的金：线还是白，只带一点金光</h3>
+  <dl>
+    <dt>反馈</dt><dd>“不是这种很艳俗的金，是那种近乎于白的那种金，就是白，但是带一点点金光那种。”</dd>
+    <dt>改了</dt><dd>颜色拆成两份：线本身换成近乎白的暖白，金色只在光晕里。三个色调都换成暖白档：暖白 #f7f3ea、月白金 #f5eedb（默认）、浅香槟白 #f1e7cc，各自配一个淡金光晕；光晕也调淡了一点。</dd>
+    <dt>去掉</dt><dd>round 1 的三个金色调：淡金 #f1d993（= <code>--gold-light</code>）、香槟 #ecdcb0、暖金 #e3c374，线本身就是金色，太艳。</dd>
+    <dt>没变</dt><dd>三个方案 A / B / C 的分层不变，仍推荐 A。</dd>
+    <dt class="ask">待定</dt><dd class="ask">选哪个暖白、哪档光；其他问题见大纲。</dd>
+  </dl>
+</section>
+<section class="round">
   <h3><span>Round 1 · 2026-12-13</span>第一版：三个方案，拿 Product 四张图打样</h3>
   <dl>
     <dt>要求</dt><dd>先看墨（ink）主题：图里白色的线条 / 轮廓改成发光的淡金色，用 Product 的四张图打样。</dd>
     <dt>画了</dt><dd>A 只有线条和轮廓变金（推荐）；B 线条 + 亮的字；C 整张图单色金。金色有三个色调可切（淡金 = <code>--gold-light</code>、香槟、暖金），发光有弱 / 中 / 强。</dd>
     <dt>没动</dt><dd>红色（accent）、绿色（pass）、indigo、umber、app 图标、卡纸和 wash 的平涂；纸（paper）主题这一轮完全不动。</dd>
-    <dt>推荐</dt><dd>A + 淡金 + 中：正好是“白色的轮廓”那一层，改动最小（Principles 1.2）；金色仍然是线条上的一点触感，离 Colour 规则最近。</dd>
+    <dt>推荐</dt><dd>A + 淡金 + 中（round 2 换成暖白）：正好是“白色的轮廓”那一层，改动最小（Principles 1.2）；金色仍然是线条上的一点触感，离 Colour 规则最近。</dd>
     <dt class="ask">待定</dt><dd class="ask">见大纲最后的“待定问题”：范围（只 Product 还是全站的图）、paper 主题怎么办、Spec-Bound Autonomy 动起来时的信号要不要也发光。</dd>
   </dl>
 </section>
@@ -260,13 +271,13 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 <p>这个设计加的东西，只有这里列出的算数；mockup 代码里顺带做的别的事不算。</p>
 <h3>颜色</h3>
 <ul>
-  <li>只在 ink 主题生效。图里 <code>--ink</code>、<code>--ink-soft</code> 画的线（stroke）和实心形状（非文字的 fill）换成一个金色；方案 B、C 还换字，方案 C 还换 <code>--ink-muted</code>、<code>--ink-faint</code>（金按 62% / 34% 混进 <code>--card</code>）。</li>
+  <li>只在 ink 主题生效。图里 <code>--ink</code>、<code>--ink-soft</code> 画的线（stroke）和实心形状（非文字的 fill）换成一个近乎白的暖白（金只在光晕里）；方案 B、C 还换字，方案 C 还换 <code>--ink-muted</code>、<code>--ink-faint</code>（暖白按 62% / 34% 混进 <code>--card</code>）。</li>
   <li>红、绿、indigo、umber、两个 app 图标、<code>--card</code> / <code>--wash</code> 的平涂都不变。</li>
 </ul>
 <h3>发光</h3>
 <ul>
   <li>发光的是变金的线和实心形状，字不发光（B、C 里的金字也不发光）。</li>
-  <li>做法是金色的 <code>drop-shadow</code>：弱 = 1 层（半径 1、透明度 .55）；中 = 2 层（1.2 / .75 和 4 / .35）；强 = 2 层（1.6 / .9 和 8 / .5）。半径用图自己的坐标，跟着图缩放。</li>
+  <li>做法是淡金色的 <code>drop-shadow</code>，光晕的颜色跟着色调走（#e8d29a / #e6cc8a / #e2c47c）：弱 = 1 层（半径 1.2、透明度 .5）；中 = 2 层（1.2 / .6 和 5 / .3）；强 = 2 层（1.6 / .75 和 9 / .45）。半径用图自己的坐标，跟着图缩放。</li>
   <li>没有动效：光是静止的，不呼吸、不闪。Spec-Bound Autonomy 本来的动画照常播放，变金的元素在动画里也带着光。</li>
 </ul>
 <h3>Mockup 的做法（不算设计的一部分）</h3>
@@ -281,13 +292,13 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
 <p>写在 <code>design/design-language/themes.md</code>（新变量）和 <code>src/components/site/drawings/README.md</code>（图怎么用），再看范围决定哪些 spec 要加条目。按推荐的 A 写。</p>
 <h3>Context</h3>
 <ul>
-  <li>ink 主题下，图的线条和轮廓画成发光的淡金色；paper 主题不变（待定）。</li>
+  <li>ink 主题下，图的线条和轮廓画成近乎白的暖白，带一圈淡金色的光；paper 主题不变（待定）。</li>
 </ul>
 <h3>Theme 变量</h3>
 <ul>
-  <li>新增 <code>--line</code>：图的 firm line 的颜色。paper = <code>--ink-soft</code>；ink = 淡金（默认 <code>--gold-light</code> #f1d993）。</li>
-  <li>新增 <code>--line-glow</code>：线的光。paper = <code>none</code>；ink = 两层金色 <code>drop-shadow</code>（强度按定下的档位）。三个 theme block（paper、ink、system-dark）同时加，<code>npm run check:themes</code>。</li>
-  <li>themes.md 的表格加两行，量对比度：淡金在 sheet / card 上的对比度。</li>
+  <li>新增 <code>--line</code>：图的 firm line 的颜色。paper = <code>--ink-soft</code>；ink = 暖白（按定下的色调，默认月白金 #f5eedb）。</li>
+  <li>新增 <code>--line-glow</code>：线的光。paper = <code>none</code>；ink = 两层淡金色 <code>drop-shadow</code>（光晕的颜色和强度按定下的档位）。三个 theme block（paper、ink、system-dark）同时加，<code>npm run check:themes</code>。</li>
+  <li>themes.md 的表格加两行，量对比度：暖白在 sheet / card 上的对比度。</li>
 </ul>
 <h3>Drawings</h3>
 <ul>
@@ -302,7 +313,7 @@ body[data-strength="strong"] { --glow: drop-shadow(0 0 1.6px rgba(var(--tone-rgb
   <li>paper 主题：保持现在的深灰线，还是也要一个对应的处理（比如深金、无光）？</li>
   <li>Colour 规则写的是“主色黑白红，其他颜色只是一点点”；金色线条要不要在 design-language 里写成一条例外（像 About 的 gold 那样）？</li>
   <li>Spec-Bound Autonomy 动画里的小信号点、锁：要不要也发光，还是只给静态线条？（现在跟着颜色走：白色的锁和信号变金并发光。）</li>
-  <li>色调和强度：淡金 / 香槟 / 暖金，弱 / 中 / 强，定哪个。</li>
+  <li>色调和强度：暖白 / 月白金 / 浅香槟白，弱 / 中 / 强，定哪个。</li>
 </ul>
 </div></main>
 
@@ -356,7 +367,7 @@ const OPTIONS = [
   {id: 'before', name: 'Before 现在'},
   {id: 'a', name: 'A 线条（推荐）'},
   {id: 'b', name: 'B 线条 + 字'},
-  {id: 'c', name: 'C 全金'},
+  {id: 'c', name: 'C 全暖白'},
 ];
 
 /* Side by side */
@@ -403,7 +414,7 @@ document.querySelectorAll('#option-controls button').forEach(button => button.ad
 const hexToRgb = hex => [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16)).join(', ');
 document.querySelectorAll('#tone-controls button').forEach(button => button.addEventListener('click', () => {
   document.body.style.setProperty('--tone', button.dataset.tone);
-  document.body.style.setProperty('--tone-rgb', hexToRgb(button.dataset.tone));
+  document.body.style.setProperty('--halo-rgb', hexToRgb(button.dataset.halo));
   document.querySelectorAll('#tone-controls button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
 }));
 document.querySelectorAll('#strength-controls button').forEach(button => button.addEventListener('click', () => {
