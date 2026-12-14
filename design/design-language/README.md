@@ -246,19 +246,19 @@ phone width (#115 R2).
 
 Motion is small and short.
 
-What moves on its own:
+### What moves on its own
 
 - The fireworks in the background.
 - Elsewhere, only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver, or the grey wash drifting through its critical thinker.
 - The paper never moves.
 
-When it moves:
+### When it moves
 
 - What moves on its own moves only while it is in the window and the reader is in the page's window.
 - Scrolled away, or with the reader in another window or app, it pauses where it is, and goes on from there when it is back.
 - A drawing that moves draws 30 frames a second, half a common screen's, which halves what it costs the page.
 
-Transitions:
+### Transitions
 
 - Every transition uses the `ease` curve.
 - A transition lasts longer the more of the page it changes:
@@ -267,6 +267,10 @@ Transitions:
   - 0.4 to 0.45 s for the seal's stamp, and for the whole page fading to the other theme.
 - A transition changes opacity or transform, and a colour or a size only where that is the change itself.
 
-Reduced motion: `prefers-reduced-motion` turns every transition and animation off.
+### Reduced motion
 
-Where the rest lives: a motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
+`prefers-reduced-motion` turns every transition and animation off.
+
+### Where the rest lives
+
+A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
