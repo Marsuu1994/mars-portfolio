@@ -1,6 +1,6 @@
-import {AFTER_LABEL, BEFORE_LABEL} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+import {AFTER_LABEL, BEFORE_LABEL} from './constants';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 import {
   HeadDirection,
   PEN,
@@ -16,7 +16,7 @@ import {
   FIGURE_CANVAS,
   PHONE_FIGURE_WIDTH,
   type Caption,
-} from '../common/figurePen';
+} from './common/figurePen';
 
 /** Jarvis: ten-plus nested layers, migrated from the leaves up into a flat tree */
 const JARVIS_FIGURE = {

@@ -1,11 +1,11 @@
 /**
- * When everything in the Idea Library drawing moves, in seconds from the
+ * When everything in the Ideas Library drawing moves, in seconds from the
  * start of each loop, and the SMIL timing each moving part takes (spec
  * MO-2, MO-3). A round lasts 11.4 seconds; the drawing holds its last frame
  * for two, then everything that moved fades out together and the loop
  * starts again.
  */
-import {keyTimesOf, smilTiming} from '../../common/movingDrawing';
+import {keyTimesOf, smilTiming} from '../common/movingDrawing';
 
 /** One loop: a round, its last frame held, and the fade */
 export const PLAY_LENGTH = 13.8;

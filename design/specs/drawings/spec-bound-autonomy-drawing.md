@@ -2,7 +2,7 @@
 
 ## Context
 
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, in the product section ([product-section.md](../product-section.md)). It shows how a change goes from the spec to prod. Its parts:
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, in the product section ([product-section.md](../product-section.md)). It shows how a change goes from the spec to prod. Its parts:
   - Stele: the stone under the owner's figure that the owner writes the spec on.
   - Harness: the dashed box with Claude in it, where the build is made from the spec.
   - Gates: four boxes in a column, one for each kind of test, each checking one spec item.
@@ -29,9 +29,8 @@
 
 ## Motion
 
-- **MO-1** The drawing plays while at least half of it is in the window, over and over, starting from its beginning the first time: all four locks not yet tested (SBA-3-1) and REDO grey (SBA-4). When less than half of it is in the window, it pauses, and when half is back it goes on from where it paused. It is out of the window when:
-  - **MO-1-1** the page is scrolled until less than half of it shows;
-  - **MO-1-2** the Engineering card shows another of its cases (display-box.md A4).
+- **MO-1** The drawing plays while at least half of it is in the window, over and over, starting from its beginning the first time: all four locks not yet tested (SBA-3-1) and REDO grey (SBA-4). When less than half of it is in the window, it pauses, and when half is back it goes on from where it paused:
+  - **MO-1-1** such as when the page is scrolled until less than half of it shows.
 - **MO-5** While the reader is in another window or app, the drawing pauses, and when they come back it goes on from where it paused.
 - **MO-2** Each time round it plays two rounds, about 14 seconds in all. The signals that carry the build all move at the same pace, and a lock and REDO change from one state to the next at once, with no motion in between:
   - **MO-2-1** a signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
@@ -45,7 +44,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Watch the drawing | scroll the Engineering card's first drawing into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1) |
+| A1 | Watch the drawing | scroll the Engineering card's drawing into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1) |
 
 ## Journeys
 

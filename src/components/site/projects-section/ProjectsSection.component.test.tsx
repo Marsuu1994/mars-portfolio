@@ -3,12 +3,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
-import {
-  DESCRIPTION_PLACEHOLDER,
-  PROJECTS,
-  PROJECTS_TAGLINE,
-  TITLE_PLACEHOLDER,
-} from '@/content/projectsSection';
+import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectOneToARow,
@@ -47,7 +42,7 @@ const [, , PROJECTS_SECTION] = SECTIONS;
 const BOX_NAMES = [
   'Mars Portfolio',
   'Diary to Paint',
-  'Idea Library',
+  'Ideas Library',
   'Lets Cook',
 ];
 const [PORTFOLIO, DIARY, IDEA_LIBRARY] = BOX_NAMES;
@@ -56,12 +51,9 @@ const [PORTFOLIO, DIARY, IDEA_LIBRARY] = BOX_NAMES;
 const SEAL_NAMES = [
   'Mars Portfolio',
   'Diary to Paint - v0',
-  'Idea Library - design phase',
-  'Lets Cook',
+  'Ideas Library - design phase',
+  'Lets Cook - design phase',
 ];
-
-/** The placeholders a box shows until its project's text is written */
-const PLACEHOLDERS = [TITLE_PLACEHOLDER, DESCRIPTION_PLACEHOLDER];
 
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
@@ -79,7 +71,7 @@ const THEME_COLOURS = [
   '--indigo',
   '--umber',
 ];
-/** An app icon keeps its own colours in both themes, as Claude's in the Idea Library drawing does */
+/** An app icon keeps its own colours in both themes, as Claude's in the Ideas Library drawing does */
 const APP_ICON_COLOURS = ['--color-claude-tile', '--color-on-claude'];
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
@@ -206,7 +198,7 @@ describe('projects section', () => {
       expect(firstBox.top).toBeGreaterThanOrEqual(tagline.bottom);
     });
 
-    it('projects-section:SEC-2 projects-section:SEC-2-1 projects-section:SEC-2-4 projects-section:SEC-2-5 projects-section:SEC-2-6 the four boxes are Mars Portfolio, Diary to Paint - v0, Idea Library - design phase and Lets Cook, in that order, each name on its seal strip, a stage written after a space, a hyphen and a space in the name own style, with nothing at the strip right end', () => {
+    it('projects-section:SEC-2 projects-section:SEC-2-1 projects-section:SEC-2-4 projects-section:SEC-2-5 projects-section:SEC-2-6 the four boxes are Mars Portfolio, Diary to Paint - v0, Ideas Library - design phase and Lets Cook - design phase, in that order, each name on its seal strip, a stage written after a space, a hyphen and a space in the name own style, with nothing at the strip right end', () => {
       expect(regionsIn(sectionOf(PROJECTS_SECTION))).toEqual(
         BOX_NAMES.map(boxElement),
       );
@@ -221,28 +213,20 @@ describe('projects section', () => {
       });
     });
 
-    it('projects-section:SEC-8 the Idea Library box shows the owner title and description, not placeholders; on a phone the title fits on one line and the description on two, neither cut with an ellipsis', () => {
-      const [{title, description}] = PROJECTS.find(
-        ({name}) => name === IDEA_LIBRARY,
-      )!.cases;
-      const titleLine = boxTitle(IDEA_LIBRARY).element() as HTMLElement;
-      const descriptionLines = boxDescription(IDEA_LIBRARY);
-      expect(titleLine.textContent).toBe(title);
-      expect(descriptionLines.textContent).toBe(description);
-      for (const placeholder of PLACEHOLDERS) {
-        expect([title, description]).not.toContain(placeholder);
-      }
+    it('projects-section:SEC-8 each box shows the owner title and description; on a phone a title fits on one line and a description on two', () => {
       const linesOf = (element: HTMLElement) =>
         boxOf(element).height /
         parseFloat(getComputedStyle(element).lineHeight);
-      // Nothing cut: all of each shows
-      expect(titleLine.scrollWidth).toBeLessThanOrEqual(titleLine.clientWidth);
-      expect(descriptionLines.scrollHeight).toBeLessThanOrEqual(
-        descriptionLines.clientHeight,
-      );
-      if (!isPhone()) return;
-      expect(linesOf(titleLine)).toBeCloseTo(1, 1);
-      expect(linesOf(descriptionLines)).toBeCloseTo(2, 1);
+      for (const {name, cases} of PROJECTS) {
+        const [{title, description}] = cases;
+        const titleLine = boxTitle(name).element() as HTMLElement;
+        const descriptionLines = boxDescription(name);
+        expect(titleLine.textContent).toBe(title);
+        expect(descriptionLines.textContent).toBe(description);
+        if (!isPhone()) continue;
+        expect(linesOf(titleLine)).toBeCloseTo(1, 1);
+        expect(linesOf(descriptionLines)).toBeLessThanOrEqual(2.05);
+      }
     });
 
     it('projects-section:SEC-3 projects-section:SEC-3-1 projects-section:SEC-3-2 projects-section:MO-2 the boxes sit one to a row on desktop and on a phone; on a wide desktop two to a row, the two in a row the same height; crossing 1440 changes it at once, with no motion', async () => {
@@ -349,7 +333,7 @@ describe('projects section', () => {
       }
     });
 
-    it('projects-section:MO-3 the Idea Library drawing is the only picture in Projects that moves on its own: the other three are already there, still, as the section scrolls into view', async () => {
+    it('projects-section:MO-3 the Ideas Library drawing is the only picture in Projects that moves on its own: the other three are already there, still, as the section scrolls into view', async () => {
       const section = sectionOf(PROJECTS_SECTION);
       const motions = mostMotionsDuring(section, 1000);
       section.scrollIntoView({behavior: 'instant'});
@@ -366,7 +350,7 @@ describe('projects section', () => {
         ]);
       }
       expect(await motions).toBe(0);
-      // Of every picture, only the Idea Library drawing has a motion of its own
+      // Of every picture, only the Ideas Library drawing has a motion of its own
       const moving = Array.from(section.querySelectorAll('svg')).filter(
         svg =>
           svg.querySelector('animate, animateMotion, animateTransform, set') !==

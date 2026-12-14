@@ -1,8 +1,8 @@
-# Idea Library drawing (/v1#projects)
+# Ideas Library drawing (/v1#projects)
 
 ## Context
 
-- Idea Library drawing: the picture in the Idea Library box, in Projects ([projects-section.md](../projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. Its parts:
+- Ideas Library drawing: the picture in the Ideas Library box, in Projects ([projects-section.md](../projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. Its parts:
   - Mars: Mars's figure, as the site draws Mars everywhere, at the bottom left.
   - Idea: a red dot with a soft red glow.
   - Paper plane: the idea, folded from a small sheet of paper.
@@ -47,11 +47,11 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Watch the drawing | scroll the Idea Library box's picture into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1) |
+| A1 | Watch the drawing | scroll the Ideas Library box's picture into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1) |
 
 ## Journeys
 
 - **J1 Watching the drawing - desktop**:
-  - **J1-1** scroll to Projects until the Idea Library box's picture is in the window (A1): it plays a round, from the idea popping up to the card coming back to Mars (MO-2), and holds its last frame (MO-3)
+  - **J1-1** scroll to Projects until the Ideas Library box's picture is in the window (A1): it plays a round, from the idea popping up to the card coming back to Mars (MO-2), and holds its last frame (MO-3)
   - **J1-2** scroll away and back: it pauses, then goes on from where it paused (MO-1)
 - **J2 Watching the drawing - mobile**: J1 on a phone, with the same steps.

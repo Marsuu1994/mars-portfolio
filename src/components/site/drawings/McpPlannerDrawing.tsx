@@ -1,14 +1,14 @@
-import {ChatGptIcon} from '../common/ChatGptIcon';
-import {ClaudeIcon} from '../common/ClaudeIcon';
-import {GeminiIcon} from '../common/GeminiIcon';
-import {MePersona} from '../common/MePersona';
-import {SKETCH} from '../common/sketchStyles';
-import {WorkbenchIcon} from '../common/WorkbenchIcon';
-import {CASE_DRAWING_CANVAS} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+import {ChatGptIcon} from './common/ChatGptIcon';
+import {ClaudeIcon} from './common/ClaudeIcon';
+import {GeminiIcon} from './common/GeminiIcon';
+import {MePersona} from './common/MePersona';
+import {DRAWING_PEN} from './common/drawingPen';
+import {WorkbenchIcon} from './common/WorkbenchIcon';
+import {CASE_DRAWING_CANVAS} from './constants';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 
-/** What this drawing adds to the sketch pen */
+/** What this drawing adds to the drawing pen */
 const PEN = {
   /** The line down the middle that splits Planning from Tracking */
   divider:
@@ -320,7 +320,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
       {/* The two halves */}
       <path className={PEN.divider} d={`M${DIVIDER_X} 26V310`} />
       <text
-        className={SKETCH.label}
+        className={DRAWING_PEN.label}
         x={PLANNING_X}
         y={HALF_TITLE_Y}
         textAnchor="middle"
@@ -328,7 +328,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         PLANNING
       </text>
       <text
-        className={SKETCH.label}
+        className={DRAWING_PEN.label}
         x={TRACKING_X}
         y={HALF_TITLE_Y}
         textAnchor="middle"
@@ -341,7 +341,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         AI CLIENT
       </text>
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={WINDOW.left}
         y={WINDOW.top}
         width={WINDOW.width}
@@ -349,7 +349,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         rx={6}
       />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${WINDOW.left} ${TITLE_BAR_Y}H${WINDOW.left + WINDOW.width}`}
       />
       <ClaudeIcon
@@ -382,7 +382,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
 
       {/* Discuss: me and the AI client, both ways */}
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d="M44.1 245.1L89 172.6M89.2 179.1L89 172.6L83 175.3M43.9 238.6L44.1 245.1L50 242.4"
       />
       <text className={PEN.lineWords} x={59.5} y={211.8} textAnchor="end">
@@ -433,7 +433,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
 
       {/* The app's board, with the week on it */}
       <rect
-        className={SKETCH.fineBox}
+        className={DRAWING_PEN.fineBox}
         x={BOARD.left}
         y={BOARD.top}
         width={BOARD.width}

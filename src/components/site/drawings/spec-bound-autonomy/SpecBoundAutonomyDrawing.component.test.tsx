@@ -1,9 +1,9 @@
 // Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 // Spec: design/specs/product-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
-import {commands, userEvent} from 'vitest/browser';
+import {commands} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {CutEdge} from '../../../../../../test/component/demoVideo';
+import {CutEdge} from '../../../../../test/component/demoVideo';
 import {
   comeBackToWindow,
   leaveWindow,
@@ -13,15 +13,9 @@ import {
   resolveColour,
   seal,
   sectionOf,
-} from '../../../../../../test/component/homePage';
+} from '../../../../../test/component/homePage';
+import {wait} from '../../../../../test/component/productSection';
 import {
-  expectPosition,
-  nextArrow,
-  previousArrow,
-  wait,
-} from '../../../../../../test/component/productSection';
-import {
-  ENGINEERING,
   FILM_STEP,
   type FilmFrame,
   centreXOf,
@@ -43,7 +37,7 @@ import {
   steleBox,
   stillSvg,
   textIn,
-} from '../../../../../../test/component/specBoundAutonomy';
+} from '../../../../../test/component/specBoundAutonomy';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -312,7 +306,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(redoBox.right).toBeLessThan(way.right);
     });
 
-    it('spec-bound-autonomy-drawing:MO-1 spec-bound-autonomy-drawing:MO-1-1 spec-bound-autonomy-drawing:MO-1-2 spec-bound-autonomy-drawing:A1 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-4 out of the window the drawing waits on its first frame, all four locks not yet tested and REDO grey; half in the window it starts from there and plays over and over; less than half in the window, or the card on another case, pauses it, and it goes on from where it paused when back', async () => {
+    it('spec-bound-autonomy-drawing:MO-1 spec-bound-autonomy-drawing:MO-1-1 spec-bound-autonomy-drawing:A1 spec-bound-autonomy-drawing:SBA-3-1 spec-bound-autonomy-drawing:SBA-4 out of the window the drawing waits on its first frame, all four locks not yet tested and REDO grey; half in the window it starts from there and plays over and over; less than half in the window pauses it, and it goes on from where it paused when back', async () => {
       // MO-1: out of the window, it waits on its first frame
       expect(shareInWindow()).toBeLessThan(0.5);
       await wait(SETTLE_MS);
@@ -360,19 +354,6 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await expectPlaying();
       expect(playTime()).toBeGreaterThan(pausedAt);
       expect(playTime()).toBeLessThan(pausedAt + 1);
-
-      // MO-1-2: the card on its second case, it pauses; back on the first, it goes on
-      await showShareOfDrawing(1, CutEdge.Bottom);
-      await userEvent.click(nextArrow(ENGINEERING));
-      await expectPosition(ENGINEERING, '2 / 3');
-      await expectPaused();
-      const pausedOnSecond = playTime();
-      await wait(SETTLE_MS);
-      expect(playTime()).toBe(pausedOnSecond);
-      await userEvent.click(previousArrow(ENGINEERING));
-      await expectPosition(ENGINEERING, '1 / 3');
-      await expectPlaying();
-      expect(playTime()).toBeGreaterThan(pausedOnSecond);
 
       // MO-1: over and over: well past one loop, it is still moving
       playingSvg().setCurrentTime(FILM_LENGTH * 2);

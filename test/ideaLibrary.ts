@@ -1,5 +1,5 @@
 /**
- * Reads the Idea Library drawing as a reader sees it at one moment: where
+ * Reads the Ideas Library drawing as a reader sees it at one moment: where
  * each part that moves is, how big, how much of it shows, and the parts that
  * stay. Parts are found by what they look like: the card by its number, the
  * spine and the gap by their place on the shelf, the red parts by their red,

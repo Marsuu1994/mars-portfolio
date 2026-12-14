@@ -3,7 +3,6 @@
  * key maps to the component that draws it (`src/components/site/drawings/`).
  */
 export enum Drawing {
-  // Decided drawings
   AgenticWorkflow = 'agentic-workflow',
   SpecBoundAutonomy = 'spec-bound-autonomy',
   McpPlanner = 'mcp-planner',
@@ -13,9 +12,6 @@ export enum Drawing {
   CommerceCenter = 'commerce-center',
   DiaryToPaint = 'diary-to-paint',
   IdeaLibrary = 'idea-library',
-  // Placeholder sketches, until each is drawn
-  StackedSheets = 'stacked-sheets',
-  CrossedCircle = 'crossed-circle',
   Portfolio = 'portfolio',
   LetsCook = 'lets-cook',
 }

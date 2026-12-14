@@ -1,8 +1,8 @@
-import {ArrowHeadDirection, SKETCH, arrowHeadPath} from './sketchStyles';
+import {ArrowHeadDirection, DRAWING_PEN, arrowHeadPath} from './drawingPen';
 
 /**
- * The small drawing helpers the projects' sketches share, each drawing one
- * kind of shape with the sketch pen (`SKETCH`).
+ * The small drawing helpers the projects' drawings share, each drawing one
+ * kind of shape with the drawing pen (`DRAWING_PEN`).
  */
 
 /** A rectangle with softly rounded corners, turned by `rotation` degrees about its middle when given. */
@@ -37,13 +37,13 @@ export const drawCircle = (
   className: string,
 ) => <circle className={className} cx={centreX} cy={centreY} r={radius} />;
 
-export const drawPath = (pathData: string, className = SKETCH.line) => (
+export const drawPath = (pathData: string, className = DRAWING_PEN.line) => (
   <path className={className} d={pathData} />
 );
 
 /** A small mono label, from `left`, on a baseline `top` down. */
 export const drawLabel = (left: number, top: number, content: string) => (
-  <text className={SKETCH.label} x={left} y={top}>
+  <text className={DRAWING_PEN.label} x={left} y={top}>
     {content}
   </text>
 );
@@ -82,5 +82,5 @@ export const drawBurst = (
 export const drawScribble = (left: number, rowY: number, bumps: number) =>
   drawPath(
     `M${left} ${rowY}q5 -4 10 0${'t10 0'.repeat(bumps - 1)}`,
-    SKETCH.quietLine,
+    DRAWING_PEN.quietLine,
   );

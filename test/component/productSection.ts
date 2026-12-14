@@ -1,6 +1,7 @@
 /**
- * Helpers for the product section's component tests: find a section card's
- * parts the way a reader does, and measure what the reader sees of them.
+ * Helpers for the tests of a section card with more than one case
+ * (`carouselCards.tsx`): find its parts the way a reader does, and measure
+ * what the reader sees of them.
  */
 import {expect} from 'vitest';
 import {page} from 'vitest/browser';

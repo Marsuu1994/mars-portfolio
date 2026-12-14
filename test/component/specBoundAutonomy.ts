@@ -13,17 +13,17 @@ import {
   isDrawn,
   movingDrawing,
 } from './movingDrawing';
-import {drawings} from './productSection';
+import {boxParts} from './displayBox';
 
 export {FILM_STEP, centreXOf, centreYOf, drawingBox, isDrawn};
 
-/** The card whose first case the drawing is */
+/** The card whose case the drawing is */
 export const ENGINEERING = 'Engineering';
 
-/** The Engineering card's first case: the drawing's place in its carousel */
-export const drawingCase = () => drawings(ENGINEERING)[0];
+/** The Engineering card's picture: the drawing's place */
+export const drawingPlace = () => boxParts(ENGINEERING)[1];
 
-const playback = movingDrawing(drawingCase, readDrawing);
+const playback = movingDrawing(drawingPlace, readDrawing);
 export const {
   playingSvg,
   stillSvg,

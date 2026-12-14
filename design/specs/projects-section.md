@@ -7,10 +7,10 @@
   - Title line: the title, **Projects**, with View all at its right end once there are more than four projects.
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
   - Projects: four, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case.
-- Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write; until a project's are written, its box shows a placeholder title and description, and a concept sketch for its picture.
+- Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write.
 - Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
 - Picture: a drawing of the project, never a screenshot.
-- Idea Library drawing: the Idea Library box's picture, which moves. What it shows and how it moves is in [idea-library-drawing.md](./drawings/idea-library-drawing.md).
+- Ideas Library drawing: the Ideas Library box's picture, which moves. What it shows and how it moves is in [idea-library-drawing.md](./drawings/idea-library-drawing.md).
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
 - Project page: a project's own page, which View more leads to. It isn't designed yet.
@@ -21,15 +21,15 @@
 - **SEC-2** The four boxes, in this order, each with its project's name on its seal strip (display-box.md BOX-3):
   - **SEC-2-1** **Mars Portfolio**;
   - **SEC-2-5** **Diary to Paint - v0**: its name, then a space, a hyphen, a space and its stage, all in the name's own style;
-  - **SEC-2-6** **Idea Library - design phase**, written the same way as SEC-2-5;
-  - **SEC-2-4** **Lets Cook**.
+  - **SEC-2-6** **Ideas Library - design phase**, written the same way as SEC-2-5;
+  - **SEC-2-4** **Lets Cook - design phase**, written the same way as SEC-2-5.
 
   Nothing shows at the right end of a seal strip.
 - **SEC-3** How the boxes sit, in the order of SEC-2:
   - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
   - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
 - **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (display-box.md BOX-13). Each drawing follows the theme, apart from a painting or a photo in it, which looks the same in both themes.
-- **SEC-8** The Idea Library box's title and description are the owner's own, not placeholders. On a phone the title fits on one line and the description on two, so neither is cut with an ellipsis (display-box.md BOX-5).
+- **SEC-8** Each box's title and description are the owner's own. On a phone a title fits on one line and a description on two; a longer description is cut there with an ellipsis (display-box.md BOX-5).
 
 ## View all
 
@@ -45,7 +45,7 @@
 
 ## Motion
 
-- **MO-3** The Idea Library drawing is the only picture in Projects that moves on its own (idea-library-drawing.md MO-1); the other three pictures are already there, still, as the section scrolls into view. The Coming soon banner's motion is display-box.md BOX-11.
+- **MO-3** The Ideas Library drawing is the only picture in Projects that moves on its own (idea-library-drawing.md MO-1); the other three pictures are already there, still, as the section scrolls into view. The Coming soon banner's motion is display-box.md BOX-11.
 - **MO-2** When the window's width crosses 1440 px, such as a browser window dragged narrower, the boxes change between two and one to a row (SEC-3) at once, with no motion.
 
 ## Actions
@@ -65,5 +65,5 @@
 
 - **J1 Looking at the projects - desktop**, with the four projects of SEC-2:
   - **J1-1** open the home page and scroll to Projects: four boxes, one to a row (SEC-3), and the title line holds only the title (ALL-3)
-  - **J1-2** click View more on the Idea Library box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-2** click View more on the Ideas Library box (A1): the Coming soon banner shows (SEC-5)
 - **J2 Looking at the projects - mobile**: J1 on a phone, with the same steps.
