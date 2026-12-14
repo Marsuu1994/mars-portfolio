@@ -603,7 +603,7 @@ describe('About section', () => {
       expect(perfectionistLook()).toBe(before);
     });
 
-    it('about-section:MO-7 about-section:MO-7-1 about-section:MO-7-2 scrolled out of the window, or with the reader in another window or app, the rainbow and the grey wash stand where they are, and go on from there once they can be seen again', async () => {
+    it('about-section:MO-7 about-section:MO-7-1 about-section:MO-7-2 scrolled out of the window, or with the reader in another window or app, the rainbow and the grey wash stand where they are, and go on from there once each is over', async () => {
       // MO-7-1: the role words scrolled out of the window
       const {bottom} = roleList().getBoundingClientRect();
       await scrollToInstantly(window.scrollY + bottom + 10);
