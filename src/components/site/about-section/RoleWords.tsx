@@ -40,7 +40,8 @@ interface RoleWordsProps {
  */
 export const RoleWords = ({words}: RoleWordsProps) => {
   const listRef = useRef<HTMLUListElement>(null);
-  const moving = useInWindowAndFocused(listRef, ROLE_WORDS_IN_VIEW_SHARE);
+  // They move from the moment the page opens (spec MO-1, MO-4), before the page knows where they are
+  const moving = useInWindowAndFocused(listRef, ROLE_WORDS_IN_VIEW_SHARE, true);
 
   /** A part of a role word, in its own lettering */
   const renderPart = ({text, lettering}: RolePart, index: number) => (

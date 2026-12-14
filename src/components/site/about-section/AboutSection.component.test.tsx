@@ -197,8 +197,6 @@ describe('About section', () => {
   describe('with motion allowed', () => {
     beforeEach(async () => {
       await renderHomePage();
-      // The role words start moving once the page has seen they are in the window
-      await expect.poll(roleWordsMove).toBe(true);
     });
 
     it('about-section:LAY-1 About shows the name, the punchline and the role words, top to bottom, each centred, with no section title', () => {

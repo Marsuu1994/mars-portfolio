@@ -22,13 +22,13 @@ AboutSection                       the section: three fifths of the window, its 
 │                                  pragmatic perfectionist is two, pragmatic and perfectionist, a space between
 ```
 
-Every component here is rendered on the server: nothing in About responds to the reader, and the rainbow through raver and the grey wash through critical thinker move by CSS alone.
+Every component here but `RoleWords` is rendered on the server: nothing in About responds to the reader, and the rainbow through raver and the grey wash through critical thinker move by CSS alone. `RoleWords` is a client component only to stop them while the role words are out of the window or the reader is in another window or app (`useInWindowAndFocused`, `../../ui`); they move from the moment the page opens, before it runs.
 
 ## The other files
 
 - `monocraftFont.ts`: loads Monocraft, the pixel face of software engineer, from `public/fonts/monocraft-subset.woff2`: Monocraft cut down to the letters of "software engineer". Its licence, the SIL Open Font License 1.1, is `public/fonts/Monocraft-OFL.txt`.
 - `cinzelFont.ts`: loads Cinzel 500, the carved capitals of perfectionist, from `public/fonts/cinzel-500-subset.woff2`: Cinzel at weight 500, cut down to the letters of "perfectionist". Its licence, the SIL Open Font License 1.1, is `public/fonts/Cinzel-OFL.txt`.
-- `constants.ts`: the role words' list label.
+- `constants.ts`: the role words' list label, and how much of the list has to be in the window for its rainbow and grey wash to move.
 - Elsewhere: Cormorant Garamond, code artist's face, and Source Serif 4, the punchline's, are loaded in `src/app/fonts.ts`. The gold, the rainbow, `text-gold`, `text-rainbow`, the rainbow's flow, `guide-lines` (perfectionist's guide lines), `grey-wash` and its drift are in `src/app/globals.css`, and the colours are measured in `design/design-language/themes.md`.
 
 ## Tests

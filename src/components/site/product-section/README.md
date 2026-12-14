@@ -19,7 +19,7 @@ ProductSection                     the section: title, tagline, demo, cards
 │   │   └── SectionTitle           ../sections: the title
 │   ├── Demo                       demo/: the demo video, with its caption under it
 │   │   └── DemoVideo              demo/, client: the frame, the poster under it, and the version this width plays
-│   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window
+│   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window and the window has focus
 │   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
 │   └── SectionCards               the four cards, in a BoxGrid (../../ui/display-box): one to a row, two on a wide desktop
 │       └── DisplayBox × 4         ../../ui/display-box: one card; with more than one case, a BoxCarousel
@@ -32,8 +32,8 @@ A card's carousel, its position, peek, arrows and the fading texts, is the displ
 ## State
 
 - Which case a card shows: the display box's `BoxCarousel` holds it, one number per card.
-- The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window, and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
-- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started.
+- The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window while the window has focus (`useInWindowAndFocused`, `../../ui`), and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
+- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started and whether it plays now.
 - Whether the Coming soon banner shows: `ComingSoonBanner` (`../../ui/display-box`) holds it for the whole page, through `useTimedToast` (`../../ui/toast`).
 
 ## The other files

@@ -3,6 +3,11 @@
  * scroll it in and out of the window, read how it is playing, film it one
  * moment at a time, and measure its parts in its own units. Each drawing's
  * own helpers build on `movingDrawing`, given the element the drawing sits in.
+ *
+ * A drawing's SMIL clock always reads as paused: `DrawingPlayer` holds it and
+ * moves it on itself. So a drawing plays when its clock moves on, and a test
+ * holds its clock the way a reader does, by taking the focus away from the
+ * page's window, then sets it where it wants.
  */
 import {expect} from 'vitest';
 import {CutEdge} from './demoVideo';

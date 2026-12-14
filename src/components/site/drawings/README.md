@@ -6,13 +6,13 @@ Every drawing on the site lives here, whichever section shows it: a product case
 
 - `DrawingFigure.tsx`: the one map from each `Drawing` key to its component.
 - `DrawingFrame.tsx`: the SVG every drawing is drawn in. It gives the drawing its label and makes it as tall as its canvas. A drawing that needs a second layout on a phone, such as Work's figures, passes it as `phone`; a drawing that moves passes its still frame as `still`, which shows in its place under reduced motion.
-- `DrawingPlayer.tsx`: the client component around a drawing that moves. The drawing's SMIL animations (`animate`, `animateMotion`, `animateTransform`) wait to be started, and their clock stays held; the player moves the clock on itself, 30 frames a second, looping, while half of the drawing is in the window and the window has focus, stops it whenever either isn't so, and keeps it still under reduced motion. A test holds the clock the same way the reader does, by taking the focus away (`test/component/movingDrawing.ts`).
+- `DrawingPlayer.tsx`: the client component around a drawing that moves, which plays the drawing's SMIL animations (`animate`, `animateMotion`, `animateTransform`). When a drawing plays and pauses is in its spec, in `design/specs/drawings/`; how fast it draws, in the design language's Motion.
 - `SketchFrame.tsx`: a placeholder sketch's frame, a `DrawingFrame` on the 400 by 300 sketch canvas, with the placeholder note in its corner.
 - `final/`: the decided drawings, one component a file. A drawing moves in here once the owner decides it, and the placeholder it replaces is deleted. A drawing with parts of its own, such as a drawing that moves, gets a folder named for it, holding the drawing, its parts, where they sit (`geometry.ts`) and, when it moves, when each part moves (`timeline.ts`).
 - The `*Sketch.tsx` files at the top: the placeholder sketches, until each is drawn.
 - `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen. `movingDrawing.ts` holds what every drawing that moves shares: its playing and still kinds, and the SMIL timing of its animations.
 - `drawingProps.ts`: the props every drawing takes.
-- `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
+- `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, how many frames a second it draws, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
 
 A drawing's words are part of the drawing, and stay in its file.
 

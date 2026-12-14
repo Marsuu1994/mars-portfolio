@@ -6,15 +6,18 @@ import {type RefObject, useEffect, useState} from 'react';
  * reader has scrolled it away or is in another window or app. With a share of
  * 0, any part of it in the window counts.
  *
- * It starts out of the window, until the browser first reports where the
- * element is, and focused, without asking: in a frame, such as a preview's,
- * the page reads as unfocused until it is clicked.
+ * Until the browser first reports where the element is, it counts as out of
+ * the window, or as in it when `startsInWindow` says so: what moves from the
+ * moment the page opens, by CSS alone, keeps moving while the page loads. It
+ * starts focused, without asking: in a frame, such as a preview's, the page
+ * reads as unfocused until it is clicked.
  */
 export const useInWindowAndFocused = (
   ref: RefObject<Element | null>,
   share: number,
+  startsInWindow = false,
 ) => {
-  const [inWindow, setInWindow] = useState(false);
+  const [inWindow, setInWindow] = useState(startsInWindow);
   const [focused, setFocused] = useState(true);
 
   useEffect(() => {

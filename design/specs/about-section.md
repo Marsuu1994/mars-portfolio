@@ -53,11 +53,11 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 ## Motion
 
-- **MO-1** The rainbow flows through **raver** from left to right, from the moment the page opens and without stopping while it can be seen (MO-7), at an even pace: one whole rainbow passes about every 2.6 seconds. It flows the same on desktop and on a phone, and the word never changes size or place while it flows.
+- **MO-1** The rainbow flows through **raver** from left to right, from the moment the page opens and without stopping, except as MO-7 says, at an even pace: one whole rainbow passes about every 2.6 seconds. It flows the same on desktop and on a phone, and the word never changes size or place while it flows.
   - **MO-1-1** Reduced motion: the rainbow stands still.
-- **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping while it can be seen (MO-7): each patch takes between about 6 and 12 seconds to go along the word, and as long to come back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
+- **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens and without stopping, except as MO-7 says: each patch takes between about 6 and 12 seconds to go along the word, and as long to come back, at a pace of its own, so together they never fall into step and the wash keeps changing. It drifts the same on desktop and on a phone, and the word never changes size or place while it drifts.
   - **MO-4-1** Reduced motion: the grey wash stands still where it starts.
-- **MO-7** The rainbow and the grey wash stand where they are, and go on from there once they can be seen again:
+- **MO-7** The rainbow and the grey wash stand where they are, and go on from there when the reader is back:
   - **MO-7-1** while the role words are scrolled out of the window;
   - **MO-7-2** while the reader is in another window or app.
 - **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
