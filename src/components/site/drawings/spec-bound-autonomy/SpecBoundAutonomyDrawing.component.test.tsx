@@ -662,9 +662,9 @@ describe('the Spec-Bound Autonomy drawing', () => {
         FILM_STEP * 1.5,
       );
 
-      // Every signal is in the theme's ink, the spec's and the build's
+      // Every signal is in the drawing's ordinary colour, the spec's and the build's
       for (const {signals} of frames) {
-        expect(signals.every(({inInk}) => inInk)).toBe(true);
+        expect(signals.every(({inLine}) => inLine)).toBe(true);
       }
 
       // MO-2: every signal of the build moves at the same pace, outside the gates that hold it while they test

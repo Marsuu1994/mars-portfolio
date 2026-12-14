@@ -8,21 +8,21 @@
 
 ## States
 
-- *(pending)* **GOLD-2** How the firm lines look depends on the theme:
-  - *(pending)* **GOLD-2-1** ink: the firm lines are white gold, almost white with only a touch of warmth, and their halo is pale gold, so the lines seem to glow softly against the dark paper;
-  - *(pending)* **GOLD-2-2** paper: the firm lines are a warm ink, almost black with only a touch of warmth, and their halo is a fainter gold, like light caught on gold leaf, so the lines stay crisp rather than blurred.
+- **GOLD-2** How the firm lines look depends on the theme:
+  - **GOLD-2-1** ink: the firm lines are white gold, almost white with only a touch of warmth, and their halo is pale gold, so the lines seem to glow softly against the dark paper;
+  - **GOLD-2-2** paper: the firm lines are a warm ink, almost black with only a touch of warmth, and their halo is a fainter gold, like light caught on gold leaf, so the lines stay crisp rather than blurred.
 
 ## Lines
 
-- *(pending)* **GOLD-1** In every drawing on the site, every firm line carries a gold halo, in both themes (GOLD-2).
-- *(pending)* **GOLD-3** Everything else in a drawing looks as it does today, with no halo: its words, its quiet grey lines and notes, its red, green, indigo and umber, its app icons, and the flat paper and wash that fill its boxes.
-- *(pending)* **GOLD-4** The halo is still: it doesn't breathe, flicker or move on its own.
-- *(pending)* **GOLD-5** The halo is drawn at the drawing's own scale: on a phone, where a drawing shows smaller, its halo is smaller with it, so the halo sits the same beside its line at either width.
+- **GOLD-1** In every drawing on the site, every firm line carries a gold halo, in both themes (GOLD-2).
+- **GOLD-3** Everything else in a drawing looks as it does today, with no halo: its words, its quiet grey lines and notes, its red, green, indigo and umber, its app icons, and the flat paper and wash that fill its boxes.
+- **GOLD-4** The halo is still: it doesn't breathe, flicker or move on its own.
+- **GOLD-5** The halo is drawn at the drawing's own scale: on a phone, where a drawing shows smaller, its halo is smaller with it, so the halo sits the same beside its line at either width.
 
 ### Spec-Bound Autonomy
 
-- *(pending)* **GOLD-6** In the Spec-Bound Autonomy drawing, the signals and the locks are firm lines too: they carry the gold halo, and a signal keeps it while it runs along its line ([spec-bound-autonomy-drawing.md](../drawings/spec-bound-autonomy-drawing.md) MO-2). The halo goes with each of them; nothing else in the drawing moves for it.
-- *(pending)* **GOLD-7** A lock that has opened and turned green, or stayed shut and turned red (spec-bound-autonomy-drawing.md SBA-3), keeps its own colour and has no gold halo. It takes the gold back when it goes back to not yet tested.
+- **GOLD-6** In the Spec-Bound Autonomy drawing, the signals and the locks are firm lines too: they carry the gold halo, and a signal keeps it while it runs along its line ([spec-bound-autonomy-drawing.md](../drawings/spec-bound-autonomy-drawing.md) MO-2). The halo goes with each of them; nothing else in the drawing moves for it.
+- **GOLD-7** A lock that has opened and turned green, or stayed shut and turned red (spec-bound-autonomy-drawing.md SBA-3), keeps its own colour and has no gold halo. It takes the gold back when it goes back to not yet tested.
 
 ## Actions
 

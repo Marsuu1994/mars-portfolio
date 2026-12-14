@@ -20,7 +20,8 @@ const PEN = {
   myText:
     'fill-none stroke-ink-muted stroke-[1.6] [stroke-linecap:round] opacity-60',
   /** The AI's answer in the chat: an outlined bubble */
-  aiBubble: 'fill-card stroke-ink-soft stroke-[0.8] [stroke-linejoin:round]',
+  aiBubble:
+    'fill-card stroke-line stroke-[0.8] [stroke-linejoin:round] line-glow',
   /** A line of quiet text: the AI's answer, a one-off's note on the board */
   quietText: 'fill-none stroke-ink-faint stroke-[1.6] [stroke-linecap:round]',
   /** The words beside a line, in capitals */
@@ -42,7 +43,8 @@ const PEN = {
   boardTitle: 'fill-ink font-sans text-[8.5px] font-medium',
   /** A day's ring: its track, and how much of the day is done */
   ringTrack: 'fill-none stroke-wash stroke-[2.2]',
-  ringDone: 'fill-none stroke-ink-soft stroke-[2.2] [stroke-linecap:round]',
+  ringDone:
+    'fill-none stroke-line stroke-[2.2] [stroke-linecap:round] line-glow',
   /** A day's letter under its ring, and today's */
   day: 'fill-ink-faint font-mono text-[5.5px] font-medium',
   today: 'fill-ink font-mono text-[5.5px] font-semibold',
@@ -52,11 +54,12 @@ const PEN = {
   todoCard: 'fill-card stroke-ink-faint stroke-[0.8]',
   doneCard: 'fill-wash stroke-none opacity-70',
   /** A card's title, and a done card's */
-  todoTitle: 'fill-none stroke-ink-soft stroke-[1.8] [stroke-linecap:round]',
+  todoTitle:
+    'fill-none stroke-line stroke-[1.8] [stroke-linecap:round] line-glow',
   doneTitle: 'fill-none stroke-ink-faint stroke-[1.8] [stroke-linecap:round]',
   /** A dot of a habit's week or a project's steps, empty and done */
   dot: 'fill-none stroke-ink-faint stroke-[0.7]',
-  dotDone: 'fill-ink-soft stroke-none',
+  dotDone: 'fill-line stroke-none line-glow',
   /** The line a project's steps sit on */
   stepLine: 'fill-none stroke-ink-faint stroke-[0.7]',
   /** A card's check: empty, or filled with its tick */

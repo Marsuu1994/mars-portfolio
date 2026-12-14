@@ -32,7 +32,7 @@ const PEN = {
   /** The painting's hairline edge */
   edge: 'fill-none stroke-hairline stroke-1',
   /** A rod the painting hangs between, like a hanging scroll's */
-  rod: 'fill-none stroke-ink-soft stroke-2 [stroke-linecap:round]',
+  rod: 'fill-none stroke-line stroke-2 [stroke-linecap:round] line-glow',
 };
 
 /** The diary page: its box, and the margin line down its left side */
