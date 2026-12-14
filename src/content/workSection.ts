@@ -39,7 +39,7 @@ export const WORK_CASES: readonly WorkCase[] = [
       {
         title: 'Legacy, revived',
         description:
-          'Untangled a legacy hot potato into something easy to work with.',
+          'Untangled a haunted graveyard into something easy to work with, through an incremental migration framework.',
         drawing: Drawing.Jarvis,
         drawingLabel:
           'Before: ten-plus nested layers. After: a flat tree migrated from the leaves up',
