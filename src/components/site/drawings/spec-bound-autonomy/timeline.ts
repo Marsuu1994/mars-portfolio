@@ -4,7 +4,7 @@
  * animation runs over the whole loop, from one start, and repeats with it,
  * so they stay in step.
  */
-import {keyTimesOf} from '../../common/movingDrawing';
+import {keyTimesOf} from '../common/movingDrawing';
 import {
   FORK_X,
   GATE_LEFT,
