@@ -5,9 +5,9 @@ import {Drawing} from './drawings';
  * The Work section of the home page: its tagline and its three cases
  * (design/specs/work-section.md).
  *
- * The tagline, and each case's title and description, are placeholders until
- * the owner writes them. The case names are real; the words drawn in each
- * figure live with the figure.
+ * Each case's title and description are placeholders until the owner writes
+ * them. The case names are real; the words drawn in each figure live with the
+ * figure.
  */
 
 /** The three cases, in the order the section shows them: an app, its systems, a platform */
@@ -25,7 +25,8 @@ export interface WorkCase {
   cases: readonly DisplayCase[];
 }
 
-export const WORK_TAGLINE = 'Tagline placeholder';
+export const WORK_TAGLINE =
+  'Selected highlights from my previous work, from one app to the platform';
 
 const TITLE_PLACEHOLDER = 'Title placeholder';
 const DESCRIPTION_PLACEHOLDER = 'Description placeholder';
