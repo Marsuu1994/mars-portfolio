@@ -31,6 +31,7 @@
 
 - **MO-1** The drawing plays while at least half of it is in the window, over and over, starting from its beginning the first time: all four locks not yet tested (SBA-3-1) and REDO grey (SBA-4). When less than half of it is in the window, it pauses, and when half is back it goes on from where it paused:
   - **MO-1-1** such as when the page is scrolled until less than half of it shows.
+- **MO-5** While the reader is in another window or app, the drawing pauses, and when they come back it goes on from where it paused.
 - **MO-2** Each time round it plays two rounds, about 14 seconds in all. The signals that carry the build all move at the same pace, and a lock and REDO change from one state to the next at once, with no motion in between:
   - **MO-2-1** a signal carries the spec from the stele into the harness, and the harness's dashed box runs for about a second;
   - **MO-2-2** first round: four signals leave the harness together, and each goes into its gate, the nearest first, out of sight for about a second while it is tested. UNIT, COMP and E2E pass: each lock opens and turns green as its signal leaves (SBA-3-2), and the signal runs on to the join. INT fails: its lock stays shut and turns red, its cross flashes twice and stays (SBA-3-3), and its signal stays in the gate;

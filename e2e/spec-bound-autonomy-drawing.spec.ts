@@ -4,6 +4,7 @@
 // else is held by the component tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readDrawing} from '../test/specBoundAutonomy';
+import {playback} from '../test/drawingPlayback';
 import {openV1Page, test} from '../test/v1Page';
 
 /** The card whose case the drawing is */
@@ -16,13 +17,6 @@ const drawingCase = (page: Page) =>
     .locator('> :nth-child(2)');
 /** The SVG that plays */
 const playingSvg = (page: Page) => drawingCase(page).locator('svg').first();
-
-/** How the drawing is playing: where it is, and whether its clock runs */
-const playback = (svg: Locator) =>
-  svg.evaluate((element: SVGSVGElement) => ({
-    time: element.getCurrentTime(),
-    running: !element.animationsPaused(),
-  }));
 
 /** Where each gate's test stands, by its lock: untested, passed or failed */
 const lockWords = async (svg: Locator) => {

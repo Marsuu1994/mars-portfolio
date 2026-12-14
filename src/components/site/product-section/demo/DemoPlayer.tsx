@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {classNames} from '@/components/ui/classNames';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
+import {useInWindowAndFocused} from '@/components/ui/useInWindowAndFocused';
 import type {DemoVideoFiles} from '@/content/productSection';
 import {DemoButton, DemoButtonKind} from './DemoButton';
 import {IN_VIEW_SHARE} from './constants';
@@ -9,7 +10,7 @@ import {IN_VIEW_SHARE} from './constants';
 enum Phase {
   /** It hasn't started: the poster under it shows (spec DEMO-3) */
   Waiting = 'waiting',
-  /** It has started: it plays while half of it is in the window (spec DEMO-5) */
+  /** It has started: it plays while half of it is in the window and the window has focus (spec DEMO-5) */
   Started = 'started',
   /** It has played to its end, and stays on its last picture (spec DEMO-6) */
   Ended = 'ended',
@@ -35,35 +36,22 @@ interface DemoPlayerProps {
 
 /**
  * One version of the demo video, over its poster: it starts the first time
- * half of it is in the window, pauses when less is, plays once, and shows
- * the Replay button at its end. Under reduced motion it waits for the Play
- * button. Rendered only in the browser, once the version is known.
+ * half of it is in the window, pauses when less is or the reader is in
+ * another window or app, plays once, and shows the Replay button at its end.
+ * Under reduced motion it waits for the Play button. Rendered only in the
+ * browser, once the version is known.
  */
 export const DemoPlayer = ({files: {video, label}}: DemoPlayerProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState(Phase.Waiting);
-  const [halfInWindow, setHalfInWindow] = useState(false);
+  const halfInWindowAndFocused = useInWindowAndFocused(videoRef, IN_VIEW_SHARE);
   // Under reduced motion it doesn't start by itself (spec DEMO-7)
   const [waitsForPress, setWaitsForPress] = useState(
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
   );
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      // The latest entry, should several crossings come in one callback
-      entries =>
-        setHalfInWindow(
-          entries[entries.length - 1].intersectionRatio >= IN_VIEW_SHARE,
-        ),
-      // The page's own window, even when the page sits in a frame
-      {root: document, threshold: IN_VIEW_SHARE},
-    );
-    observer.observe(videoRef.current!);
-    return () => observer.disconnect();
-  }, []);
-
   const shouldPlay =
-    halfInWindow &&
+    halfInWindowAndFocused &&
     !waitsForPress &&
     (phase === Phase.Waiting || phase === Phase.Started);
 

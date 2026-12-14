@@ -37,6 +37,7 @@
 - **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
 - **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
   - **DEMO-5-1** Reduced motion: the same, once the Play button has been pressed (A11).
+- **DEMO-11** While the demo video plays, it pauses while the reader is in another window or app. When they come back, it goes on from where it paused.
 - **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
 - **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.

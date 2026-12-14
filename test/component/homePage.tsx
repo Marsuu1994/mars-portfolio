@@ -93,6 +93,18 @@ export const nextFrames = (count = 2) =>
     step(count);
   });
 
+/** The reader goes to another window or app: the page's window loses focus. */
+export const leaveWindow = async () => {
+  window.dispatchEvent(new Event('blur'));
+  await nextFrames(2);
+};
+
+/** The reader comes back from another window or app: the page's window has focus again. */
+export const comeBackToWindow = async () => {
+  window.dispatchEvent(new Event('focus'));
+  await nextFrames(2);
+};
+
 /** How a header link looks */
 export const linkLook = (link: Element) => {
   const {content, backgroundColor, height} = getComputedStyle(link, '::after');

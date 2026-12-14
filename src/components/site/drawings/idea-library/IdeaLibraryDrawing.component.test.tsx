@@ -4,7 +4,8 @@ import {commands} from 'vitest/browser';
 import type {IdeaLibraryMoment} from '../../../../../test/ideaLibrary';
 import {CutEdge} from '../../../../../test/component/demoVideo';
 import {
-  nextFrames,
+  comeBackToWindow,
+  leaveWindow,
   pageIsInk,
   renderHomePage,
   seal,
@@ -14,7 +15,9 @@ import {
   expectPaused,
   expectPlaying,
   filmDrawing,
+  holdAt,
   isRunning,
+  letPlay,
   momentNow,
   playTime,
   playingSvg,
@@ -65,10 +68,7 @@ const bookcaseFrame = () =>
 
 /** The drawing at `at` seconds into its play, its clock held there */
 const momentAt = async (at: number) => {
-  const svg = playingSvg();
-  svg.pauseAnimations();
-  svg.setCurrentTime(at);
-  await nextFrames(2);
+  await holdAt(at);
   return momentNow();
 };
 
@@ -326,7 +326,7 @@ describe('the Ideas Library drawing', () => {
       await wait(SETTLE_MS);
       expect(isDrawn(playingSvg())).toBe(true);
       expect(isDrawn(stillSvg())).toBe(false);
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       const first = momentNow();
       expectStartOfRound(first);
@@ -334,7 +334,7 @@ describe('the Ideas Library drawing', () => {
       // Less than half in the window, it still waits
       await showShareOfDrawing(0.3, CutEdge.Bottom);
       await wait(SETTLE_MS);
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       expect(momentNow()).toEqual(first);
       // Half in the window, it plays from the start of a round
@@ -359,6 +359,20 @@ describe('the Ideas Library drawing', () => {
       await expectPlaying();
       const later = momentNow();
       await expect.poll(momentNow).not.toEqual(later);
+    });
+
+    it('idea-library-drawing:MO-6 while the reader is in another window or app the drawing pauses, and when they come back it goes on from where it paused', async () => {
+      await showShareOfDrawing(1, CutEdge.Bottom);
+      await expectPlaying();
+      await leaveWindow();
+      await expectPaused();
+      const pausedAt = playTime();
+      await wait(SETTLE_MS);
+      expect(playTime()).toBe(pausedAt);
+      await comeBackToWindow();
+      await expectPlaying();
+      expect(playTime()).toBeGreaterThan(pausedAt);
+      expect(playTime()).toBeLessThan(pausedAt + 1);
     });
 
     it('idea-library-drawing:MO-2 idea-library-drawing:MO-2-1 idea-library-drawing:MO-2-2 idea-library-drawing:MO-2-3 idea-library-drawing:MO-2-4 idea-library-drawing:MO-2-5 idea-library-drawing:MO-2-6 idea-library-drawing:MO-2-7 idea-library-drawing:MO-2-8 idea-library-drawing:MO-2-9 idea-library-drawing:MO-3 idea-library-drawing:IL-4 idea-library-drawing:IL-4-1 idea-library-drawing:IL-4-2 idea-library-drawing:IL-4-3 idea-library-drawing:IL-4-4 played through, a round of about 11 seconds: the idea pops up and folds into a plane, which flies into the inbox; the card is taken onto the desk, numbered and tagged by Claude, filed as a spine; the search is typed, the spine found and pulled out, and a red dot comes back to me; the last frame holds two seconds, everything fades together, and it starts over, about 14 seconds in all', async () => {
@@ -701,7 +715,7 @@ describe('the Ideas Library drawing', () => {
         for (const at of [1, 2.5, 4.6, 6.4, 9, HOLDING]) {
           moments.push(await momentAt(at));
         }
-        svg.unpauseAnimations();
+        await letPlay();
         return moments;
       };
       const inPaper = await momentsAt();
@@ -713,7 +727,7 @@ describe('the Ideas Library drawing', () => {
       await expectPlaying();
       expect(playTime()).toBeGreaterThan(before);
       expect(playTime()).toBeLessThan(before + 3);
-      expect(isRunning()).toBe(true);
+      expect(await isRunning()).toBe(true);
       expect(await momentsAt()).toEqual(inPaper);
     });
   });
@@ -731,7 +745,7 @@ describe('the Ideas Library drawing', () => {
       expect(isDrawn(playingSvg())).toBe(false);
       const still = momentNow();
       expectLastFrame(still);
-      expect(isRunning()).toBe(false);
+      expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
       await wait(SETTLE_MS);
       expect(playTime()).toBe(0);
