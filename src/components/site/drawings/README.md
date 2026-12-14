@@ -16,7 +16,27 @@ A drawing's words are part of the drawing, and stay in its file.
 
 ## Lines
 
-Every firm line in a drawing, an outline or a small solid shape that would otherwise be in the page's ink, is drawn in the line colour and carries the gold halo (`design/specs/common/drawing-lines.md`). The pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen draw such a shape with `stroke-line` or `fill-line` (`-line-strong` where it would have been `--ink` rather than `--ink-soft`), and add `line-glow`, the utility in `globals.css` that puts the halo on that one shape. The halo always goes on the shape itself, never on a group or the whole SVG: a halo on a group would light the words in it too, and costs more to draw while the drawing moves. Words keep `--ink` and `--ink-soft`, and quiet lines and notes keep `--ink-muted` and `--ink-faint`, all without the halo. A new firm line takes the same two classes, as the pens' entries do. The colours and the halo's values are `design/design-language/themes.md` › Drawing lines.
+Every firm line in a drawing carries the gold halo (`design/specs/common/drawing-lines.md`). The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines.
+
+### What is a firm line
+
+- A firm line: a line, an outline or a small solid shape that would otherwise be in the page's ink.
+- Not a firm line, and never with the halo:
+  - words, which keep `--ink` and `--ink-soft`;
+  - quiet lines and notes, which keep `--ink-muted` and `--ink-faint`;
+  - anything in the drawing's other colours: red, green, indigo, umber, an app icon, the paper and the wash.
+
+### How a pen draws one
+
+- Colour: `stroke-line` or `fill-line`; `stroke-line-strong` or `fill-line-strong` where the shape would have been `--ink` rather than `--ink-soft`.
+- Halo: `line-glow`, the utility in `globals.css` that puts the halo on that one shape.
+- Where: the shared pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen. A new firm line takes the same two classes, as the pens' entries do.
+
+### Where the halo goes
+
+- On the shape itself, never on a group or the whole SVG:
+  - a halo on a group would light the words in it too;
+  - it costs more to draw while the drawing moves.
 
 ## Before you draw
 
