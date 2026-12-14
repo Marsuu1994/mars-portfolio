@@ -2,7 +2,7 @@
 
 ## Context
 
-- Drawing: a concept illustration that a display box shows as one of its cases ([display-box.md](./display-box.md)). Every drawing on the site follows this spec, whichever section shows it: the product section's case drawings and placeholder sketches ([product-section.md](../product-section.md)), the Projects section's pictures ([projects-section.md](../projects-section.md)), and the Work section's complexity figures ([work-section.md](../work-section.md)). A drawing that moves has a spec of its own as well, such as Spec-Bound Autonomy ([drawings/spec-bound-autonomy-drawing.md](../drawings/spec-bound-autonomy-drawing.md)); this spec says how its lines look, and its own spec says how it moves.
+- Drawing: a concept illustration that a display box shows as one of its cases ([display-box.md](./display-box.md)). Every drawing on the site follows this spec, whichever section shows it: the product section's case drawings ([product-section.md](../product-section.md)), the Projects section's pictures ([projects-section.md](../projects-section.md)), and the Work section's complexity figures ([work-section.md](../work-section.md)). A drawing that moves has a spec of its own as well, such as Spec-Bound Autonomy ([drawings/spec-bound-autonomy-drawing.md](../drawings/spec-bound-autonomy-drawing.md)); this spec says how its lines look, and its own spec says how it moves.
 - Firm line: a line, an outline or a small solid shape in a drawing that is drawn in the page's own ink: dark on the paper theme, light on the ink theme. A word is never a firm line, and neither is anything in the drawing's other colours (GOLD-3).
 - Gold halo: a faint gold light around a firm line, hugging it closely, with a fainter and wider light around that.
 

@@ -1,19 +1,17 @@
 import type {ComponentType} from 'react';
 import {Drawing} from '@/content/drawings';
-import {CrossedCircleSketch} from './CrossedCircleSketch';
 import type {DrawingProps} from './drawingProps';
-import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
-import {CommerceCenterFigure} from './final/CommerceCenterFigure';
-import {DiaryToPaintDrawing} from './final/DiaryToPaintDrawing';
-import {EmailFigure} from './final/EmailFigure';
-import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
-import {IdeaLibraryDrawing} from './final/idea-library/IdeaLibraryDrawing';
-import {JarvisFigure} from './final/JarvisFigure';
-import {LetsCookDrawing} from './final/LetsCookDrawing';
-import {McpPlannerDrawing} from './final/McpPlannerDrawing';
-import {PortfolioDrawing} from './final/PortfolioDrawing';
-import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAutonomyDrawing';
-import {StackedSheetsSketch} from './StackedSheetsSketch';
+import {AgenticWorkflowDrawing} from './AgenticWorkflowDrawing';
+import {CommerceCenterFigure} from './CommerceCenterFigure';
+import {DiaryToPaintDrawing} from './DiaryToPaintDrawing';
+import {EmailFigure} from './EmailFigure';
+import {FutureDirectionsDrawing} from './FutureDirectionsDrawing';
+import {IdeaLibraryDrawing} from './idea-library/IdeaLibraryDrawing';
+import {JarvisFigure} from './JarvisFigure';
+import {LetsCookDrawing} from './LetsCookDrawing';
+import {McpPlannerDrawing} from './McpPlannerDrawing';
+import {PortfolioDrawing} from './PortfolioDrawing';
+import {SpecBoundAutonomyDrawing} from './spec-bound-autonomy/SpecBoundAutonomyDrawing';
 
 /** The component that draws each drawing */
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
@@ -26,8 +24,6 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.CommerceCenter]: CommerceCenterFigure,
   [Drawing.DiaryToPaint]: DiaryToPaintDrawing,
   [Drawing.IdeaLibrary]: IdeaLibraryDrawing,
-  [Drawing.StackedSheets]: StackedSheetsSketch,
-  [Drawing.CrossedCircle]: CrossedCircleSketch,
   [Drawing.Portfolio]: PortfolioDrawing,
   [Drawing.LetsCook]: LetsCookDrawing,
 };

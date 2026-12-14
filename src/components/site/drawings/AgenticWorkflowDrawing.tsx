@@ -1,13 +1,13 @@
-import {ClaudeIcon} from '../common/ClaudeIcon';
-import {MePersona} from '../common/MePersona';
-import {SKETCH} from '../common/sketchStyles';
-import {WorkbenchIcon} from '../common/WorkbenchIcon';
-import {CASE_DRAWING_CANVAS} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+import {ClaudeIcon} from './common/ClaudeIcon';
+import {MePersona} from './common/MePersona';
+import {DRAWING_PEN} from './common/drawingPen';
+import {WorkbenchIcon} from './common/WorkbenchIcon';
+import {CASE_DRAWING_CANVAS} from './constants';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 
 /**
- * What this drawing adds to the sketch pen: the hats and the dotted threads.
+ * What this drawing adds to the drawing pen: the hats and the dotted threads.
  */
 const PEN = {
   /** A hat, filled with the wash and outlined with the edges' line */
@@ -66,101 +66,115 @@ const HARD_HAT_SEAMS = [
 export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
   <DrawingFrame label={label} {...CASE_DRAWING_CANVAS}>
     {/* The user half of the triangle, washed, and the divider between the halves */}
-    <path className={SKETCH.wash} d="M222 34.5L126 34.5L222 167.5Z" />
+    <path className={DRAWING_PEN.wash} d="M222 34.5L126 34.5L222 167.5Z" />
     <path
-      className={`${SKETCH.quietLine} ${SKETCH.dashed}`}
+      className={`${DRAWING_PEN.quietLine} ${DRAWING_PEN.dashed}`}
       d="M222 25.5L222 309.5"
     />
 
     {/* The app to me: daily use */}
-    <path className={SKETCH.fineLine} d="M142.4 57.2L206.8 146.4" />
-    <path className={SKETCH.fineLine} d="M201.3 144L206.8 146.4L206.2 140.4" />
-    <text className={SKETCH.label} x={162} y={133.5} textAnchor="end">
+    <path className={DRAWING_PEN.fineLine} d="M142.4 57.2L206.8 146.4" />
+    <path
+      className={DRAWING_PEN.fineLine}
+      d="M201.3 144L206.8 146.4L206.2 140.4"
+    />
+    <text className={DRAWING_PEN.label} x={162} y={133.5} textAnchor="end">
       DAILY USE
     </text>
 
     {/* Claude to the app: a new iteration */}
-    <path className={SKETCH.fineLine} d="M294 34.5L150 34.5" />
-    <path className={SKETCH.fineLine} d="M155.2 31.5L150 34.5L155.2 37.5" />
+    <path className={DRAWING_PEN.fineLine} d="M294 34.5L150 34.5" />
+    <path
+      className={DRAWING_PEN.fineLine}
+      d="M155.2 31.5L150 34.5L155.2 37.5"
+    />
     <rect
-      className={SKETCH.paper}
+      className={DRAWING_PEN.paper}
       x={175.8}
       y={6.5}
       width={92.5}
       height={14}
       rx={3}
     />
-    <text className={SKETCH.label} x={222} y={16.5} textAnchor="middle">
+    <text className={DRAWING_PEN.label} x={222} y={16.5} textAnchor="middle">
       NEW ITERATION
     </text>
 
     {/* Below me, the loop back to me: reflect & observe */}
     <path
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       d="M197.3 212.6A66 43 0 1 0 246.7 212.6"
     />
-    <path className={SKETCH.fineLine} d="M252.6 211.2L246.7 212.6L250.9 217" />
+    <path
+      className={DRAWING_PEN.fineLine}
+      d="M252.6 211.2L246.7 212.6L250.9 217"
+    />
     <rect
-      className={SKETCH.paper}
+      className={DRAWING_PEN.paper}
       x={211.5}
       y={196.5}
       width={21}
       height={14}
       rx={3}
     />
-    <text className={SKETCH.label} x={222} y={206.5} textAnchor="middle">
+    <text className={DRAWING_PEN.label} x={222} y={206.5} textAnchor="middle">
       ME
     </text>
-    <text className={SKETCH.label} x={212} y={325.5} textAnchor="end">
+    <text className={DRAWING_PEN.label} x={212} y={325.5} textAnchor="end">
       REFLECT
     </text>
-    <text className={SKETCH.ampersand} x={222} y={326.5} textAnchor="middle">
+    <text
+      className={DRAWING_PEN.ampersand}
+      x={222}
+      y={326.5}
+      textAnchor="middle"
+    >
       &amp;
     </text>
-    <text className={SKETCH.label} x={232} y={325.5}>
+    <text className={DRAWING_PEN.label} x={232} y={325.5}>
       OBSERVE
     </text>
 
     {/* On the loop: pain points on the user side, a new idea on the builder side */}
-    <circle className={SKETCH.paper} cx={156} cy={252.5} r={13} />
+    <circle className={DRAWING_PEN.paper} cx={156} cy={252.5} r={13} />
     {PAIN_POINTS.map(({x, y, radius}) => (
       <circle
         key={`${x} ${y}`}
-        className={SKETCH.accent}
+        className={DRAWING_PEN.accent}
         cx={x}
         cy={y}
         r={radius}
       />
     ))}
-    <text className={SKETCH.label} x={136} y={256.5} textAnchor="end">
+    <text className={DRAWING_PEN.label} x={136} y={256.5} textAnchor="end">
       PAIN POINTS
     </text>
-    <circle className={SKETCH.paper} cx={288} cy={252.5} r={13} />
+    <circle className={DRAWING_PEN.paper} cx={288} cy={252.5} r={13} />
     {NEW_IDEA_SPARKS.map(spark => (
-      <path key={spark} className={SKETCH.indigo} d={spark} />
+      <path key={spark} className={DRAWING_PEN.indigo} d={spark} />
     ))}
-    <text className={SKETCH.label} x={308} y={256.5}>
+    <text className={DRAWING_PEN.label} x={308} y={256.5}>
       NEW IDEA
     </text>
 
     {/* Me to Claude: instruct */}
-    <path className={SKETCH.fineLine} d="M237.2 146.4L301 58" />
-    <path className={SKETCH.fineLine} d="M300.4 64L301 58L295.6 60.5" />
-    <text className={SKETCH.label} x={282} y={133.5}>
+    <path className={DRAWING_PEN.fineLine} d="M237.2 146.4L301 58" />
+    <path className={DRAWING_PEN.fineLine} d="M300.4 64L301 58L295.6 60.5" />
+    <text className={DRAWING_PEN.label} x={282} y={133.5}>
       INSTRUCT
     </text>
 
     {/* My two hats, against the sides, each tied to me by a dotted thread */}
-    <path className={SKETCH.thread} d="M72 165.5L198 165.5" />
-    <path className={SKETCH.thread} d="M246 165.5L370 165.5" />
+    <path className={DRAWING_PEN.thread} d="M72 165.5L198 165.5" />
+    <path className={DRAWING_PEN.thread} d="M246 165.5L370 165.5" />
     {CAP_OUTLINES.map(outline => (
       <path key={outline} className={PEN.hat} d={outline} />
     ))}
     {CAP_SEAMS.map(seam => (
       <path key={seam} className={PEN.seam} d={seam} />
     ))}
-    <circle className={SKETCH.softSolid} cx={40.2} cy={147.2} r={2} />
-    <text className={SKETCH.label} x={46} y={188.5} textAnchor="middle">
+    <circle className={DRAWING_PEN.softSolid} cx={40.2} cy={147.2} r={2} />
+    <text className={DRAWING_PEN.label} x={46} y={188.5} textAnchor="middle">
       USER HAT
     </text>
     {HARD_HAT_OUTLINES.map(outline => (
@@ -169,7 +183,7 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     {HARD_HAT_SEAMS.map(seam => (
       <path key={seam} className={PEN.seam} d={seam} />
     ))}
-    <text className={SKETCH.label} x={398} y={188.5} textAnchor="middle">
+    <text className={DRAWING_PEN.label} x={398} y={188.5} textAnchor="middle">
       BUILDER HAT
     </text>
 
@@ -178,11 +192,11 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
 
     {/* The two app icons, the app on the user side and Claude on the builder side */}
     <WorkbenchIcon left={106} top={14.5} />
-    <text className={SKETCH.label} x={96} y={38.5} textAnchor="end">
+    <text className={DRAWING_PEN.label} x={96} y={38.5} textAnchor="end">
       APP
     </text>
     <ClaudeIcon left={298} top={14.5} />
-    <text className={SKETCH.label} x={348} y={38.5}>
+    <text className={DRAWING_PEN.label} x={348} y={38.5}>
       CLAUDE
     </text>
   </DrawingFrame>

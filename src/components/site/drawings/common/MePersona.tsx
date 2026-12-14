@@ -1,4 +1,4 @@
-import {SKETCH} from './sketchStyles';
+import {DRAWING_PEN} from './drawingPen';
 
 interface MePersonaProps {
   centreX: number;
@@ -23,16 +23,26 @@ export const MePersona = ({centreX, centreY, radius}: MePersonaProps) => {
   const right = centreX + shoulderHalfWidth;
   return (
     <>
-      <circle className={SKETCH.paper} cx={centreX} cy={centreY} r={radius} />
       <circle
-        className={SKETCH.quietLine}
+        className={DRAWING_PEN.paper}
         cx={centreX}
         cy={centreY}
         r={radius}
       />
-      <circle className={SKETCH.solid} cx={centreX} cy={headY} r={headRadius} />
+      <circle
+        className={DRAWING_PEN.quietLine}
+        cx={centreX}
+        cy={centreY}
+        r={radius}
+      />
+      <circle
+        className={DRAWING_PEN.solid}
+        cx={centreX}
+        cy={headY}
+        r={headRadius}
+      />
       <path
-        className={SKETCH.fineLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${left} ${shoulderBottom}Q${left} ${shoulderTop} ${centreX} ${shoulderTop}Q${right} ${shoulderTop} ${right} ${shoulderBottom}`}
       />
     </>

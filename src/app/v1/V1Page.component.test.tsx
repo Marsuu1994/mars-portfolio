@@ -60,8 +60,8 @@ const DOT_NAMES = [
   '05 Contact',
 ];
 
-/** A section card of the product section */
-const SECTION_CARD_SELECTOR = '[aria-roledescription="carousel"]';
+/** A section card of the product section: a display box */
+const SECTION_CARD_SELECTOR = '[role="region"]';
 
 const scrollsSmoothly = (samples: number[], target: number) =>
   samples.some(
@@ -414,7 +414,7 @@ describe('home page', () => {
       expectInPlace(aboutBlock, ABOUT, true);
       aboutBlock.remove();
       // What the product section holds: its demo video and its cards span
-      // it, and every button on a card, its peek too, keeps inside
+      // it, and every button on a card keeps inside
       const workbench = sectionOf(WORKBENCH);
       const cards = workbench.querySelectorAll(SECTION_CARD_SELECTOR);
       expect(cards).toHaveLength(4);

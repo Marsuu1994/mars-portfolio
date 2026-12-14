@@ -5,14 +5,14 @@ import {
   drawRect,
   drawRightArrow,
   drawScribble,
-} from '../common/projectPen';
-import {SKETCH} from '../common/sketchStyles';
-import {CASE_DRAWING_CANVAS, DIARY_PAINTING} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+} from './common/projectPen';
+import {DRAWING_PEN} from './common/drawingPen';
+import {CASE_DRAWING_CANVAS, DIARY_PAINTING} from './constants';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 import {diaryItalicFont, keywordFont} from './diaryToPaintFonts';
 
-/** What this drawing adds to the sketch pen */
+/** What this drawing adds to the drawing pen */
 const PEN = {
   /** The date on the diary's first line: a quiet italic */
   date: classNames(
@@ -176,8 +176,8 @@ export const DiaryToPaintDrawing = ({label}: DrawingProps) => {
   const {left, top, width, height} = PAGE;
   return (
     <DrawingFrame label={label} {...CASE_DRAWING_CANVAS}>
-      {drawRect(left, top, width, height, SKETCH.box)}
-      {drawPath(`M${MARGIN_X} ${top}V${top + height}`, SKETCH.quietLine)}
+      {drawRect(left, top, width, height, DRAWING_PEN.box)}
+      {drawPath(`M${MARGIN_X} ${top}V${top + height}`, DRAWING_PEN.quietLine)}
       <text className={PEN.date} x={DATE.left} y={DATE.baseline}>
         {DATE.text}
       </text>

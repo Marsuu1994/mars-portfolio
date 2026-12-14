@@ -18,7 +18,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--ink` | `#1b1a18` | 16.7 / 14.2 | `#ebe9e4` | 13.1 / 14.5 | titles, the current link |
 | `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring, a patch of the grey wash through About's critical thinker |
-| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, a placeholder sketch's note, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
+| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
 | `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (Drawing lines) |
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
 | `--line-glow` | two gold drop shadows, `rgba(214, 178, 96, 0.5)` at 1.2 and `rgba(214, 178, 96, 0.22)` at 3.5 | — | two pale gold drop shadows, `rgba(230, 204, 138, 0.55)` at 1.2 and `rgba(230, 204, 138, 0.18)` at 3.5 | — | the gold halo around a drawing's firm lines; a `filter` value, never a colour |

@@ -6,8 +6,9 @@ import {Drawing} from '@/content/drawings';
 import {nextFrames, resolveColour} from '../../../../test/component/homePage';
 import {movingDrawing} from '../../../../test/component/movingDrawing';
 import {readDrawing} from '../../../../test/specBoundAutonomy';
+import {COMPACT_DRAWING_CANVAS} from './constants';
 import {DrawingFigure} from './DrawingFigure';
-import {MOMENTS} from './final/spec-bound-autonomy/scene';
+import {MOMENTS} from './spec-bound-autonomy/scene';
 
 const DRAWINGS = Object.values(Drawing);
 
@@ -98,19 +99,30 @@ const readDrawings = () =>
 /** Long enough for a halo that breathed or flickered to have changed */
 const WATCH_MS = 700;
 
-/** Two widths a drawing is shown at, the second twice the first, both narrower than a phone */
-const NARROW_WIDTH = 180;
-const WIDE_WIDTH = 360;
+/**
+ * The two widths the halo is measured at, the second twice the first: wide
+ * enough that the halo spans several of the screen's pixels, the drawing
+ * cut down to the part around its rail so it fits a phone
+ */
+const NARROW_WIDTH = 400;
+const WIDE_WIDTH = 2 * NARROW_WIDTH;
+/**
+ * Each drawing shows through a window narrower than a phone, over its rail:
+ * the rail sits this far in from the window's left edge
+ */
+const CLIP = {width: 200, railInset: 40};
 
 /**
- * Where the halo is measured in the crossed circle sketch, in its own units:
- * a column through the top of its firm circle, clear of its cross, from
- * just outside the circle's outline to well past its halo
+ * Where the halo is measured in the Portfolio drawing, in its own units: a
+ * row across its rail's firm line, between two of its dots and clear of
+ * everything else, from just outside the line to well past its halo, and a
+ * point further along the row where only the desk's wash shows
  */
-const CIRCLE = {centreX: 200, centreY: 150, radius: 58, outline: 1.3};
-const COLUMN_X = 185;
-const HALO_FROM = 1;
+const RAIL = {x: 304, outline: 1.3};
+const ROW_Y = 118;
+const HALO_FROM = 1.5;
 const HALO_TO = 14;
+const WASH_X = 326;
 
 /** The firm lines of every drawing, with the halo each carries now */
 const halosNow = () =>
@@ -136,22 +148,27 @@ const pixelsOf = async (element: HTMLElement) => {
   };
 };
 
-/** The crossed circle sketch on the card's paper, `width` pixels wide */
-const renderCircleAt = (width: number) => (
-  <div
-    data-width={width}
-    style={{width, padding: 16, background: 'var(--card)'}}
-  >
-    <DrawingFigure drawing={Drawing.CrossedCircle} label="crossed circle" />
+/** The Portfolio drawing, `width` pixels wide */
+const renderPortfolioAt = (width: number) => (
+  <div data-width={width} style={{width: CLIP.width, overflow: 'hidden'}}>
+    <div
+      style={{
+        width,
+        marginLeft:
+          CLIP.railInset - (RAIL.x * width) / COMPACT_DRAWING_CANVAS.width,
+      }}
+    >
+      <DrawingFigure drawing={Drawing.Portfolio} label="portfolio" />
+    </div>
   </div>
 );
 
 /**
- * How much halo shows above the crossed circle sketch's firm circle, where
- * it is shown `width` pixels wide: how far each pixel of the column is from
- * the paper's colour, summed, in CSS pixels
+ * How much halo shows beside the Portfolio drawing's rail, where it is shown
+ * `width` pixels wide: how far each pixel of the row is from the wash's
+ * colour, summed, in CSS pixels
  */
-const haloAboveCircle = async (width: number) => {
+const haloBesideRail = async (width: number) => {
   const holder = document.querySelector<HTMLElement>(
     `[data-width="${width}"]`,
   )!;
@@ -160,35 +177,29 @@ const haloAboveCircle = async (width: number) => {
   const holderBox = holder.getBoundingClientRect();
   const svgBox = svg.getBoundingClientRect();
   const unit = svgBox.width / svg.viewBox.baseVal.width;
-  // The top of the circle's outline, in the column
-  const halfChord = Math.sqrt(
-    CIRCLE.radius ** 2 - (COLUMN_X - CIRCLE.centreX) ** 2,
-  );
-  const outlineTop = CIRCLE.centreY - halfChord - CIRCLE.outline / 2;
-  const toPixelY = (drawingY: number) =>
-    Math.round((svgBox.top - holderBox.top + drawingY * unit) * scale);
-  const pixelX = Math.round(
-    (svgBox.left - holderBox.left + COLUMN_X * unit) * scale,
+  const toPixelX = (drawingX: number) =>
+    Math.round((svgBox.left - holderBox.left + drawingX * unit) * scale);
+  const pixelY = Math.round(
+    (svgBox.top - holderBox.top + ROW_Y * unit) * scale,
   );
   const {data, width: rowLength} = pixels;
-  const colourAt = (column: number, row: number) =>
+  const colourAt = (column: number) =>
     Array.from(
       data.slice(
-        (row * rowLength + column) * 4,
-        (row * rowLength + column) * 4 + 3,
+        (pixelY * rowLength + column) * 4,
+        (pixelY * rowLength + column) * 4 + 3,
       ),
     );
-  // The paper, in the holder's top left corner
-  const paper = colourAt(2, 2);
+  const wash = colourAt(toPixelX(WASH_X));
+  const lineRight = RAIL.x + RAIL.outline / 2;
   let halo = 0;
   for (
-    let row = toPixelY(outlineTop - HALO_TO);
-    row <= toPixelY(outlineTop - HALO_FROM);
-    row++
+    let column = toPixelX(lineRight + HALO_FROM);
+    column <= toPixelX(lineRight + HALO_TO);
+    column++
   ) {
-    const colour = colourAt(pixelX, row);
-    halo += colour.reduce(
-      (sum, channel, index) => sum + Math.abs(channel - paper[index]),
+    halo += colourAt(column).reduce(
+      (sum, channel, index) => sum + Math.abs(channel - wash[index]),
       0,
     );
   }
@@ -281,13 +292,13 @@ describe('Drawing lines', () => {
     document.documentElement.dataset.theme = 'ink';
     await render(
       <>
-        {renderCircleAt(NARROW_WIDTH)}
-        {renderCircleAt(WIDE_WIDTH)}
+        {renderPortfolioAt(NARROW_WIDTH)}
+        {renderPortfolioAt(WIDE_WIDTH)}
       </>,
     );
     await nextFrames();
-    const narrow = await haloAboveCircle(NARROW_WIDTH);
-    const wide = await haloAboveCircle(WIDE_WIDTH);
+    const narrow = await haloBesideRail(NARROW_WIDTH);
+    const wide = await haloBesideRail(WIDE_WIDTH);
     expect(narrow).toBeGreaterThan(0);
     expect(wide / narrow).toBeGreaterThan(1.6);
     expect(wide / narrow).toBeLessThan(2.4);

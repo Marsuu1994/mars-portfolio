@@ -15,11 +15,10 @@
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.
 - Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
-- Drawing area: the box's picture on a section card, which shows the current case's drawing.
-- Case (display-box.md): each card holds three for now. A case's title, description and drawing are the owner's to write; until a case is written, it shows a placeholder for each.
+- Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
 
@@ -83,14 +82,10 @@
 
 ## Journeys
 
-- **J5 Looking through the cases - desktop**, with three cases in every card:
-  - **J5-1** open the home page and scroll to Mars Workbench: every card shows its first case, **1 / 3** (display-box.md BOX-14)
-  - **J5-2** click the peek on the Design card twice (display-box.md A4): it shows its third case, **3 / 3**, and the second case's drawing peeks in on the left (display-box.md BOX-14-3)
-  - **J5-3** click that peek on the left (display-box.md A4): the Design card shows its second case, **2 / 3** (display-box.md BOX-14-2)
-  - **J5-4** put keyboard focus on the Engineering card's drawing area and press the right arrow key (display-box.md A7): the Engineering card shows **2 / 3**, and the Design card is still at **2 / 3** (display-box.md R4)
-  - **J5-5** click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
-- **J6 Looking through the cases - mobile**: J5 on a phone, with the same steps, except:
-  - **J6-1** press the right arrow key: on a phone, swipe the Engineering card's drawing area to the left instead (display-box.md A6)
+- **J5 Looking at the cases - desktop**:
+  - **J5-1** open the home page and scroll to Mars Workbench: every card shows its one case, its whole drawing with no peek, arrow or position (R6)
+  - **J5-2** click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
+- **J6 Looking at the cases - mobile**: J5 on a phone, with the same steps.
 - **J3 Watching the demo - desktop**:
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
   - **J3-2** scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
