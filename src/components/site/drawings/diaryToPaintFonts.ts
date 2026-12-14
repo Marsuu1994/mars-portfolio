@@ -13,7 +13,7 @@ import localFont from 'next/font/local';
  * `public/fonts/Noto-Serif-SC-OFL.txt`.
  */
 export const keywordFont = localFont({
-  src: '../../../../../public/fonts/diary-keyword-glyphs.woff2',
+  src: '../../../../public/fonts/diary-keyword-glyphs.woff2',
   weight: '500',
   // The subset has only these characters: show nothing rather than another face
   display: 'block',
@@ -27,7 +27,7 @@ export const keywordFont = localFont({
  * the SIL Open Font License 1.1, is `public/fonts/Source-Serif-4-OFL.txt`.
  */
 export const diaryItalicFont = localFont({
-  src: '../../../../../public/fonts/source-serif-4-italic-subset.woff2',
+  src: '../../../../public/fonts/source-serif-4-italic-subset.woff2',
   weight: '400',
   style: 'italic',
   // The subset has only these letters: show nothing rather than another face

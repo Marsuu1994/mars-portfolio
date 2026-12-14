@@ -1,4 +1,4 @@
-/** What every drawing takes, decided or a placeholder */
+/** What every drawing takes */
 export interface DrawingProps {
   /**
    * The drawing's accessible name, its case's label: a screen reader reads it

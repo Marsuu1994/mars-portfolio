@@ -1,8 +1,8 @@
-import {CASE_DRAWING_CANVAS} from '../../constants';
-import {DrawingFrame} from '../../DrawingFrame';
-import {DrawingPlayer} from '../../DrawingPlayer';
-import type {DrawingProps} from '../../drawingProps';
-import {SceneKind} from '../../common/movingDrawing';
+import {CASE_DRAWING_CANVAS} from '../constants';
+import {DrawingFrame} from '../DrawingFrame';
+import {DrawingPlayer} from '../DrawingPlayer';
+import type {DrawingProps} from '../drawingProps';
+import {SceneKind} from '../common/movingDrawing';
 import {SpecBoundAutonomyScene} from './SpecBoundAutonomyScene';
 
 /**

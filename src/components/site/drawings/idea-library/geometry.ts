@@ -4,7 +4,7 @@
  * on one centre line, and the bookcase on the right, its top level with the
  * inbox's and its bottom with my circle's (spec IL-1).
  */
-import {CASE_DRAWING_CANVAS} from '../../constants';
+import {CASE_DRAWING_CANVAS} from '../constants';
 
 /** The left column's centre line */
 export const COLUMN_X = 72;

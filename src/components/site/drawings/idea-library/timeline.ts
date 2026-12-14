@@ -5,7 +5,7 @@
  * for two, then everything that moved fades out together and the loop
  * starts again.
  */
-import {keyTimesOf, smilTiming} from '../../common/movingDrawing';
+import {keyTimesOf, smilTiming} from '../common/movingDrawing';
 
 /** One loop: a round, its last frame held, and the fade */
 export const PLAY_LENGTH = 13.8;

@@ -1,14 +1,14 @@
 // Spec: design/specs/drawings/idea-library-drawing.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands} from 'vitest/browser';
-import type {IdeaLibraryMoment} from '../../../../../../test/ideaLibrary';
-import {CutEdge} from '../../../../../../test/component/demoVideo';
+import type {IdeaLibraryMoment} from '../../../../../test/ideaLibrary';
+import {CutEdge} from '../../../../../test/component/demoVideo';
 import {
   nextFrames,
   pageIsInk,
   renderHomePage,
   seal,
-} from '../../../../../../test/component/homePage';
+} from '../../../../../test/component/homePage';
 import {
   type IdeaLibraryFrame,
   expectPaused,
@@ -21,13 +21,13 @@ import {
   shareInWindow,
   showShareOfDrawing,
   stillSvg,
-} from '../../../../../../test/component/ideaLibrary';
+} from '../../../../../test/component/ideaLibrary';
 import {
   FILM_STEP,
   drawingBox,
   isDrawn,
-} from '../../../../../../test/component/movingDrawing';
-import {wait} from '../../../../../../test/component/productSection';
+} from '../../../../../test/component/movingDrawing';
+import {wait} from '../../../../../test/component/productSection';
 
 /** The drawing's words, as the spec writes them (IL-2) */
 const LIBRARY = 'IDEAS LIBRARY';

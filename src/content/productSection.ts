@@ -3,10 +3,8 @@ import {Drawing} from './drawings';
 
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
- * video with its caption, and its four section cards, each holding the cases
- * its carousel shows (design/specs/product-section.md).
- *
- * A case not written yet shows a placeholder drawing and text.
+ * video with its caption, and its four section cards, each holding its cases
+ * (design/specs/product-section.md).
  */
 
 export enum SectionCardId {
@@ -70,25 +68,7 @@ export const PRODUCT_DEMO: ProductDemo = {
     '*Product demo with real data, the Claude chat is translated into English and trimmed for speed',
 };
 
-const SHORT_DESCRIPTION = '[Mars: one-line description of this case]';
-/** Long enough to be cut: it shows that every case keeps the card's height. */
-const LONG_DESCRIPTION =
-  '[Mars: a longer description of this case, to show the limit. Past two lines it is cut with an ellipsis, so every case keeps the same card height]';
-
-/** A placeholder case: its number in the card, and the stand-ins it shows. */
-const placeholderCase = (
-  number: number,
-  description: string,
-  drawing: Drawing,
-  drawingLabel: string,
-): DisplayCase => ({
-  title: `[Mars: case ${number} title]`,
-  description,
-  drawing,
-  drawingLabel: `Placeholder sketch: ${drawingLabel}`,
-});
-
-/** The Design card's first case, as the owner wrote it */
+/** The Design card's case, as the owner wrote it */
 const AGENTIC_WORKFLOW_CASE: DisplayCase = {
   title: 'Autobiographical Agentic Workflow',
   description:
@@ -98,7 +78,7 @@ const AGENTIC_WORKFLOW_CASE: DisplayCase = {
     'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
 };
 
-/** The Engineering card's first case, as the owner decided it */
+/** The Engineering card's case, as the owner decided it */
 const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
   title: 'Spec-Bound Autonomy',
   description:
@@ -108,7 +88,7 @@ const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
     'I write the spec onto a stone stele: ID-1, tap a card to mark it done; ID-2, a done card flies into today’s ring; then ID-3 and ID-4. The spec goes into the harness, where Claude builds from it. The harness sends the build to four test gates at once, each checking one spec item behind a lock: unit ID-1, component ID-2, integration ID-3 and end to end ID-4. A lock opens only when its test passes. The first time, the integration test fails: its lock stays shut, and the build goes back to the harness to redo. The second time all four pass, and the build ships to prod, the Mars Workbench app.',
 };
 
-/** The Product card's first case, as the owner decided it */
+/** The Product card's case, as the owner decided it */
 const MCP_PLANNER_CASE: DisplayCase = {
   title: 'MCP-Assisted Weekly Planner and Tracker',
   description:
@@ -118,7 +98,7 @@ const MCP_PLANNER_CASE: DisplayCase = {
     'Two halves, Planning and Tracking. On the left, an even triangle: I discuss my week with my AI client, a chat window that could be Claude, ChatGPT or Gemini, and it settles the plan onto the Mars Workbench app over MCP; a dashed line from me to the app says I can still plan by hand. On the right, the app’s board with the week on it.',
 };
 
-/** The Future card's first case, as the owner decided it */
+/** The Future card's case, as the owner decided it */
 const FUTURE_DIRECTIONS_CASE: DisplayCase = {
   title: 'Where should the app go?',
   description:
@@ -128,46 +108,14 @@ const FUTURE_DIRECTIONS_CASE: DisplayCase = {
     'The Mars Workbench app icon in the middle, with faint lines out to many small ideas and firm lines out to four directions: frictionless tracking, emotion measurement, a wearable, and an AI coach drawn as a kind elder',
 };
 
-/**
- * The four section cards, in the order the section shows them, each with its
- * cases in the order its carousel shows them. A card's placeholder cases mix
- * the short description and the long one, so every card shows both.
- */
+/** The four section cards, in the order the section shows them, each with its one case */
 export const SECTION_CARDS: readonly SectionCard[] = [
-  {
-    id: SectionCardId.Design,
-    name: 'Design',
-    cases: [
-      AGENTIC_WORKFLOW_CASE,
-      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
-      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
-    ],
-  },
+  {id: SectionCardId.Design, name: 'Design', cases: [AGENTIC_WORKFLOW_CASE]},
   {
     id: SectionCardId.Engineering,
     name: 'Engineering',
-    cases: [
-      SPEC_BOUND_AUTONOMY_CASE,
-      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
-      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
-    ],
+    cases: [SPEC_BOUND_AUTONOMY_CASE],
   },
-  {
-    id: SectionCardId.Product,
-    name: 'Product',
-    cases: [
-      MCP_PLANNER_CASE,
-      placeholderCase(2, LONG_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
-      placeholderCase(3, SHORT_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
-    ],
-  },
-  {
-    id: SectionCardId.Future,
-    name: 'Future',
-    cases: [
-      FUTURE_DIRECTIONS_CASE,
-      placeholderCase(2, SHORT_DESCRIPTION, Drawing.StackedSheets, 'case 2'),
-      placeholderCase(3, LONG_DESCRIPTION, Drawing.CrossedCircle, 'case 3'),
-    ],
-  },
+  {id: SectionCardId.Product, name: 'Product', cases: [MCP_PLANNER_CASE]},
+  {id: SectionCardId.Future, name: 'Future', cases: [FUTURE_DIRECTIONS_CASE]},
 ];

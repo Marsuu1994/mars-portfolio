@@ -1,11 +1,11 @@
 import type {ReactNode} from 'react';
-import {SKETCH} from '../common/sketchStyles';
-import {WorkbenchIcon} from '../common/WorkbenchIcon';
-import {CASE_DRAWING_CANVAS} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
-import type {DrawingProps} from '../drawingProps';
+import {DRAWING_PEN} from './common/drawingPen';
+import {WorkbenchIcon} from './common/WorkbenchIcon';
+import {CASE_DRAWING_CANVAS} from './constants';
+import {DrawingFrame} from './DrawingFrame';
+import type {DrawingProps} from './drawingProps';
 
-/** What this drawing adds to the sketch pen */
+/** What this drawing adds to the drawing pen */
 const PEN = {
   /** A small idea's dot, filled */
   ideaDot: 'fill-ink-faint stroke-none',
@@ -81,24 +81,24 @@ const TRACKING_POINTS = [
 ] as const;
 const trackingIcon = (
   <>
-    <path className={SKETCH.fineLine} d="M85 80L90 75L95 78L102 70" />
+    <path className={DRAWING_PEN.fineLine} d="M85 80L90 75L95 78L102 70" />
     {TRACKING_POINTS.map(([pointX, pointY]) => (
       <circle
         key={`${pointX} ${pointY}`}
-        className={SKETCH.softSolid}
+        className={DRAWING_PEN.softSolid}
         cx={pointX}
         cy={pointY}
         r={1.5}
       />
     ))}
-    <path className={SKETCH.quietLine} d="M84 84L104 84" />
+    <path className={DRAWING_PEN.quietLine} d="M84 84L104 84" />
   </>
 );
 
 /** Emotion measurement: a heartbeat */
 const emotionIcon = (
   <path
-    className={SKETCH.fineLine}
+    className={DRAWING_PEN.fineLine}
     d="M340 76L345 76L347 70L350 82L353 73L355 76L360 76"
   />
 );
@@ -107,7 +107,7 @@ const emotionIcon = (
 const wearableIcon = (
   <>
     <rect
-      className={SKETCH.wash}
+      className={DRAWING_PEN.wash}
       x={88}
       y={249}
       width={12}
@@ -115,7 +115,7 @@ const wearableIcon = (
       rx={3}
     />
     <rect
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       x={88}
       y={249}
       width={12}
@@ -123,7 +123,7 @@ const wearableIcon = (
       rx={3}
     />
     <path
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       d="M90.5 249L91 244M97.5 249L97 244M90.5 263L91 268M97.5 263L97 268M94 253L94 256L96.5 257.5"
     />
   </>
@@ -141,22 +141,22 @@ const BEARD =
 const elderIcon = (
   <>
     <path
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       d="M341 270L341.8 265.4Q345.4 263.4 350 263.4Q354.6 263.4 358.2 265.4L359 270"
     />
-    <circle className={SKETCH.fineBox} cx={350} cy={250.6} r={6.4} />
+    <circle className={DRAWING_PEN.fineBox} cx={350} cy={250.6} r={6.4} />
     <path
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       d="M343.8 248.6Q342 248.8 342.6 250.6Q341.4 251.8 343.2 253M356.2 248.6Q358 248.8 357.4 250.6Q358.6 251.8 356.8 253"
     />
-    <circle className={SKETCH.softSolid} cx={347.7} cy={250} r={0.75} />
-    <circle className={SKETCH.softSolid} cx={352.3} cy={250} r={0.75} />
-    <path className={SKETCH.wash} d={BEARD} />
+    <circle className={DRAWING_PEN.softSolid} cx={347.7} cy={250} r={0.75} />
+    <circle className={DRAWING_PEN.softSolid} cx={352.3} cy={250} r={0.75} />
+    <path className={DRAWING_PEN.wash} d={BEARD} />
     <path
-      className={SKETCH.fineLine}
+      className={DRAWING_PEN.fineLine}
       d="M344.2 252.8Q343 255.6 344.8 257.4Q344.6 260.4 347.6 261Q350 263.4 352.4 261Q355.4 260.4 355.2 257.4Q357 255.6 355.8 252.8"
     />
-    <path className={SKETCH.fineLine} d="M348 254.4Q350 255.6 352 254.4" />
+    <path className={DRAWING_PEN.fineLine} d="M348 254.4Q350 255.6 352 254.4" />
   </>
 );
 
@@ -211,16 +211,16 @@ const DIRECTIONS: readonly Direction[] = [
 export const FutureDirectionsDrawing = ({label}: DrawingProps) => {
   const renderIdea = ({fromX, fromY, x, y, radius, hollow}: Idea) => (
     <g key={`${x} ${y}`}>
-      <path className={SKETCH.thread} d={`M${fromX} ${fromY}L${x} ${y}`} />
+      <path className={DRAWING_PEN.thread} d={`M${fromX} ${fromY}L${x} ${y}`} />
       {hollow ? (
         <>
           <circle
-            className={SKETCH.paper}
+            className={DRAWING_PEN.paper}
             cx={x}
             cy={y}
             r={radius + HOLLOW_GAP}
           />
-          <circle className={SKETCH.quietLine} cx={x} cy={y} r={radius} />
+          <circle className={DRAWING_PEN.quietLine} cx={x} cy={y} r={radius} />
         </>
       ) : (
         <circle className={PEN.ideaDot} cx={x} cy={y} r={radius} />
@@ -233,11 +233,11 @@ export const FutureDirectionsDrawing = ({label}: DrawingProps) => {
     return (
       <g key={name}>
         <path
-          className={SKETCH.fineLine}
+          className={DRAWING_PEN.fineLine}
           d={`M${lineFrom.join(' ')}L${endX} ${endY}`}
         />
         <circle
-          className={SKETCH.accent}
+          className={DRAWING_PEN.accent}
           cx={endX}
           cy={endY}
           r={END_DOT_RADIUS}
@@ -248,10 +248,10 @@ export const FutureDirectionsDrawing = ({label}: DrawingProps) => {
 
   const renderNode = ({name, x, y, nameAbove, icon}: Direction) => (
     <g key={name}>
-      <circle className={SKETCH.fineBox} cx={x} cy={y} r={NODE_RADIUS} />
+      <circle className={DRAWING_PEN.fineBox} cx={x} cy={y} r={NODE_RADIUS} />
       {icon}
       <text
-        className={SKETCH.label}
+        className={DRAWING_PEN.label}
         x={x}
         y={nameAbove ? y - NAME_ABOVE : y + NAME_BELOW}
         textAnchor="middle"

@@ -1,5 +1,5 @@
-/** The canvas every placeholder sketch is drawn on, and the decided drawings that began as one: 4 wide to 3 tall */
-export const SKETCH_CANVAS = {width: 400, height: 300} as const;
+/** The canvas the Mars Portfolio and Lets Cook drawings are drawn on, 4 wide to 3 tall: smaller than the case drawings' */
+export const COMPACT_DRAWING_CANVAS = {width: 400, height: 300} as const;
 
 /** The canvas every decided case drawing shares, so their labels and icons show at the same size */
 export const CASE_DRAWING_CANVAS = {width: 444, height: 333} as const;
