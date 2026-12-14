@@ -5,7 +5,7 @@
 - Projects section: the third section of the home page, titled **Projects**. Its link in the header reads **Projects**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
 - Section - parts, from top to bottom:
   - Title line: the title, **Projects**, with View all at its right end once there are more than four projects.
-  - Tagline: one line under the title. It is a placeholder until the owner writes it.
+  - Tagline: **The rest of the collection**, one line under the title.
   - Projects: four, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case.
 - Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write.
 - Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
