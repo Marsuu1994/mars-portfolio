@@ -55,6 +55,7 @@ Each item's layer is decided before it is built. When none of the three fits an 
 - **See it fail**: a bug fix starts with a test that fails, in the lowest layer that reproduces it, and a test for behaviour not built yet fails before the code lands. A test for behaviour that already exists is checked by breaking the code once: the test must turn red, then the code goes back.
 - **Await every promise a test starts**: a `userEvent` action, `expect.poll` or `expect.element` that isn't awaited never runs, and the assertion after it passes whatever the code does. `npm run lint` catches one left floating.
 - **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
+- **Never wait for what should already be there**: an item that holds from the moment the page opens (a motion that runs, a state shown first) is asserted straight after the render. A wait for it, in the test or a shared `beforeEach`, passes however late it comes. What the page shows before its script runs is the first state of each client component, which only a real page load shows (› Which layer).
 
 ## Unit
 
