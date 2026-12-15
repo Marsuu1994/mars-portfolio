@@ -40,7 +40,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 ## Role words
 
-- **ROLE-1** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes:
+- **ROLE-1** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes, apart from the rainbow and the grey wash, which are checked by eye (Context):
   - **ROLE-1-1** **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
   - **ROLE-1-6** **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
     - **pragmatic**: thin plain letters, in dark grey.

@@ -111,7 +111,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
   - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
   - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
-- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them.
+- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them. The same skill runs whenever any other task changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
