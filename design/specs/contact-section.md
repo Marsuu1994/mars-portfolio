@@ -1,4 +1,4 @@
-# Contact section (/v1#contact)
+# Contact section (/#contact)
 
 ## Context
 

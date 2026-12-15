@@ -6,7 +6,7 @@
 import {expect} from 'vitest';
 import {page} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
-import V1Page from '@/app/v1/page';
+import HomePage from '@/app/page';
 import {
   BRAND_LABEL,
   HEADER_NAV_LABEL,
@@ -16,7 +16,7 @@ import {railDotLabel} from '@/components/site/page-shell/sectionNames';
 import {type Section} from '@/content/sections';
 import {isPhoneWidth} from '../widths';
 
-export const renderHomePage = () => render(<V1Page />);
+export const renderHomePage = () => render(<HomePage />);
 
 export const isPhone = () => isPhoneWidth(window.innerWidth);
 

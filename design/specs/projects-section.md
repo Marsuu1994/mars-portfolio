@@ -1,4 +1,4 @@
-# Projects section (/v1#projects)
+# Projects section (/#projects)
 
 ## Context
 

@@ -3,7 +3,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
 import {PRODUCT_TAGLINE} from '@/content/productSection';
-import {demoFrame} from '../../../test/component/demoVideo';
+import {demoFrame} from '../../test/component/demoVideo';
 import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 import {CONTACT_TAGLINE} from '@/content/contactSection';
 import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
@@ -46,7 +46,7 @@ import {
   sectionTitle,
   tooltip,
   transitionsOnPage,
-} from '../../../test/component/homePage';
+} from '../../test/component/homePage';
 
 const [ABOUT, WORKBENCH, PROJECTS, WORK, CONTACT] = SECTIONS;
 const LAST_INDEX = SECTIONS.length - 1;

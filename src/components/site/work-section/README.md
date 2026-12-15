@@ -4,9 +4,9 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/v1/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the tagline, and the three cases with their names, titles, descriptions, which figure each shows and what it shows. The figures and the words drawn in them are in `../drawings/`.
+`src/app/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the tagline, and the three cases with their names, titles, descriptions, which figure each shows and what it shows. The figures and the words drawn in them are in `../drawings/`.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 
@@ -25,7 +25,7 @@ WorkSection                        the section: title, tagline, the three cases
 │       └── ZoomLines × 2          phone: the two red dashed lines from a box's bottom corners to the next box's top corners
 ```
 
-Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/v1/page.tsx` puts around the sections.
+Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections.
 
 ## The other files
 
