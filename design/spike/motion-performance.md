@@ -235,7 +235,10 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
   - **代价**：
     - 两张图的动画层都要重写：会动的部分从 SVG 搬出来，按画布坐标叠在图上（用占 wrapper 的百分比，或 container query 单位）。
     - `DrawingPlayer` 改成控制 WAAPI 动画，不再用 rAF loop。
-    - 测试的读法跟着改：从读 SVG 里的属性，改成读每个元素的位置和透明度。
+    - 测试：两张图的测试分两类。
+      - 行为：在窗口里才播、滚走或切到别的窗口就停、回来接着播、循环、reduced motion 下静止、换主题不重播。只要把读时钟的 helper（`test/component/movingDrawing.ts`、`test/drawingPlayback.ts`）从读 SVG 的时钟改成读 WAAPI 动画的 `currentTime`，这些测试本身不用改。
+      - 画面：每个时刻每个部件在哪、多透明（`readDrawing`、`readIdeaLibrary` 逐帧拍下来比）。这一类占了两张图测试的大部分，全部要重写，是 D6 最大的工作量。如果 owner 决定画面改为在 preview 上看过即可、不再用测试守，这部分就是删掉，而不是重写（见 Open questions）。
+      - 性能：新加一个测试，守住每个会动的部分只用 `transform` 和 `opacity` 的 WAAPI 动画、图里不再有 SMIL、播放器不跑 rAF loop。这是能稳定在 CI 上跑的替代指标；直接量主线程毫秒数在 CI 上会抖，不推荐。
     - 上面三处画面变化要 owner 看过。
     - 颜色、主题、文字、halo 都不受影响，仍然是 React 组件和 CSS 变量。
 - **D7 dotLottie（或 Rive）。** 动画写成 Lottie 格式的 JSON，由 ThorVG（编译成 WASM 的矢量渲染器）画在 canvas 上；`DotLottieWorker` 可以把整个渲染放进 Web Worker，主线程完全不参与。
@@ -294,9 +297,10 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 1. **Drawing 的帧率**：必须 60 fps（D1、D8 已否决）。D2 直接 60，还是 D3 自适应（默认 60、慢的设备跟不上时退到 30）？
 2. **D4 外层隔离**一起做吗？它不改变外观。
 3. **D6 要不要做**，接在 D3 + D4 之后？要做的话，三处画面变化你能接受吗？手写字和搜索字改成一个词一个词淡入；纸折飞机改成淡入淡出加缩放；虚线框的流动保留在主线程，或者换一种表现。
-4. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
-5. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
-6. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
+4. **Drawing 的画面还要不要用测试守？** 现在两张图的 spec 逐条写了画面（每个时刻什么在哪），每条都有测试。改成：spec 只留行为和性能，画面由你在 preview 上看过即可。这是改规则（`design/specs/README.md` 要求每个 item 都有测试守），做的话单独开一个 `harness` issue，或者放进 D6 的 spec 那一步。
+5. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
+6. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
+7. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
 
 ## Sources
 
