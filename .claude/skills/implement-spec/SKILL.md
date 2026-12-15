@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: Building a page's *(pending)* spec items — a test for each at the layer its logic lives in, the code, the markers dropped, then reviewed by the implement-spec-reviewer agent before the push. Use when the owner asks to implement or build a design whose spec has pending or removing items (实现、按 spec 做). Not for writing the spec (write-spec), not for designing (ui-design), and not for a change whose spec has no pending items.
+description: Building a page's *(pending)* spec items — a test for each at the layer its logic lives in, the code, the markers dropped, then reviewed by the implement-spec-reviewer agent before the push. Use when the owner asks to implement or build a design whose spec has pending or removing items (实现、按 spec 做). Not for writing the spec (write-spec), not for designing (ui-design), and not for a change the owner decided in words, with no pending items (change-spec).
 ---
 
 > Adapted from `mars-workbench`@`368bed5`; the site has no Design Console and no data layer.
