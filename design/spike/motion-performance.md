@@ -28,7 +28,68 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 - 主要指标是**主线程每秒忙多少毫秒**（CDP 的 `TaskDuration`）。这台机器在降速 4 倍时页面大多还能保持 60 fps，所以掉帧数只作参考。第二批另外量了整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内。
 - 每个方案都先做成原型：在页面里改 DOM，或者给代码加一个只在测量时生效的开关。这些都没有进这个 PR。拆层的原型和原图逐像素比对过，画面一致。
 
-<!-- RESULTS -->
+## 测量结果
+
+数字都是 CPU 降速 4 倍下主线程每秒忙多少毫秒（ms/s），越低越好。同一个场景在不同批次之间会差 ±50 到 ±150，所以每张表只在本批之内比较。
+
+### Drawing：在 SVG 层面改，能不能把 60 fps 的开销省回来
+
+第一批，fireworks 关掉：
+
+| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| --- | --- | --- | --- | --- |
+| 30 fps（现状） | 285 | 364 | 435 | 340 |
+| 60 fps，原样 | 433 | 574 | 625 | 514 |
+| 60 fps，去掉 halo（只用来诊断） | 377 | 469 | 609 | 522 |
+| 60 fps，拆成静态层和动态层 | 462 | 450 | 613 | 527 |
+| 60 fps，halo 换成垫在下面的宽描边 | 486 | 424 | 566 | 556 |
+| 60 fps，拆层 + 宽描边 halo | 379 | 476 | 561 | 533 |
+
+第二批，fireworks 关掉；括号里是整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内，页面什么都不动时大约 870：
+
+| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| --- | --- | --- | --- | --- |
+| 30 fps（现状） | 275（1101） | 352（1077） | 356（1329） | 319（1073） |
+| 60 fps，原样 | 427（1280） | 620（1238） | 780（1703） | 540（1247） |
+| 60 fps，opacity 动画改成 WAAPI | 526（1225） | 541（1138） | 681（1474） | 585（1192） |
+| 60 fps，拆层 + WAAPI | 392（1168） | 450（1111） | 528（1406） | 602（1179） |
+
+WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL 时就接不了。SBA 25 个里接了 14 个，IL 13 个里接了 9 个。
+
+**结论：60 fps 比 30 fps 多出 150–400 ms/s，上面这些改法都没有稳定省回来。** 有的场景省一点，有的反而更贵，差别大多落在噪声里。
+
+### Drawing：时间花在哪
+
+用 Chromium 的 trace 看主线程每一项的 self time，场景是桌面、60 fps、ms/s：
+
+| 场景 | `PaintArtifactCompositor::Update` | `Paint` | `Layerize` |
+| --- | --- | --- | --- |
+| SBA 30 fps | 74 | 66 | 23 |
+| SBA 60 fps | 135 | 108 | 43 |
+| SBA 60 fps，opacity 永远不到 0 或 1 | 122 | 90 | 37 |
+| SBA 60 fps，去掉所有 opacity 动画 | 116 | 87 | 36 |
+| SBA 60 fps，只留一个移动的点 | — | 88 | 30 |
+| IL 60 fps | 204 | 132 | 43 |
+| IL 60 fps，只留一个移动的点 | 95 | 123 | — |
+| IL 60 fps，外层加 `contain: strict` 和 `will-change: transform` | 94 | 131 | — |
+
+（— 是低于前几名、没列出来的项。）
+
+时间几乎全花在**每画一帧都要走一遍的 paint 和图层更新**上，不在 SMIL 求值，也不在 halo 上。只留一个点在动，一帧的开销也差不多。也就是说，只要 drawing 在主线程上每秒多画 30 帧，这笔固定成本就多付 30 次。halo 的模糊在 raster 线程上，只体现在整个浏览器的 CPU 里，不占主线程。
+
+<!-- ISOLATE -->
+
+### Fireworks
+
+滚到 Contact，没有会动的 drawing：
+
+| 场景 | 桌面 | 手机 |
+| --- | --- | --- |
+| 没有 fireworks | 22 | 20 |
+| fireworks（现状） | 207–220 | 565–638 |
+| fireworks，烟花炸开后缓存成 sprite | 194 | 421 |
+
+手机上的 trace：`Commit` 336、`Canvas2DResourceProvider::ProduceCanvasResource` 122，fireworks 自己的 JS 只有 39。开销主要是**每帧把整张全屏 canvas（780×1688 像素）交给 compositor**，而不是画烟花。桌面的两张 canvas 窄（各 213 px 宽、DPR 1），所以便宜得多。这台机器没有 GPU，canvas 走软件渲染，这一项多半被放大了：真机上 canvas 通常由 GPU 加速，交接很便宜。sprite 缓存省了 10–25%。
 
 ## 主流方案调研
 
@@ -76,6 +137,25 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
   - 在 production build 里测一下 Turbopack 打出来的 worker。[S10][S11]
 - **WebGL**（instanced quad 画线，用 shader 按时间算位置）可以让 CPU 每帧几乎不做事，但铅笔的抖动线要在 GLSL 里重写，工作量最大。另外，Chrome 正在去掉没有 GPU 时的 SwiftShader 后备，CI 里的 headless Chromium 可能拿不到 WebGL context。[S12][S13]
 - **现成的包**（tsParticles、fireworks-js、Proton、canvas-confetti）画的都是通用的「火箭加光点」，没有一个能画出铅笔烟花，而且除了 canvas-confetti 的 `useWorker`，都在主线程上画。不推荐。
+
+## Drawing 的选项
+
+- **D1 保持 30 fps（现状）。** 最省，动得快的部分会一顿一顿。
+- **D2 直接回到 60 fps。** 降速 4 倍时多 150–400 ms/s 主线程，换算到不降速的 CPU 大约每帧多 0.6–1.5 ms，在 16.7 ms 一帧的预算里。慢的手机上可能掉帧，而且开销是两张图各自都有，fireworks 也在同时花钱。改动只有 `constants.ts` 里的一个数字，加上 design language 的那一条和测 30 fps 的那个测试。
+- **D3 自适应帧率：默认 60 fps，跟不上时退到 30 fps。** `DrawingPlayer` 已经在每一帧问 `planFrame` 要不要画。在这里多记一下最近一秒有多少帧没赶上（间隔超过约 25 ms），超过阈值就把帧长换成 33 ms，过一段时间再试 60。快的设备上看到的是 60 fps，慢的设备不会比现在差。要加一个 unit test 测切换逻辑，再加一个 component test 测快的时候是 60、慢的时候是 30。
+- **D4 外层隔离：`DrawingPlayer` 的 wrapper 加 `contain: strict` 和 `will-change: transform`。** 能减少每帧的图层更新，见上面的隔离表。改动很小，可以和 D2 或 D3 一起做。`contain: strict` 要求 wrapper 有明确的尺寸，用 `aspect-ratio` 跟着画布比例就行。
+- **D5 SVG 层面的改法：拆层、换 halo 画法、opacity 改 WAAPI。** 实测没有稳定的收益，不推荐。halo 还按现在的画法画。
+- **D6 全部改成 compositor 能接手的动画。** 会动的部分拆成单独的元素，只用 `transform` 和 `opacity` 的 WAAPI 动画，沿路径走的点用 `offset-path`。理论上主线程每帧几乎不做事，但 `d` 变形和 `stroke-dashoffset` 做不到，Safari 也不帮 SVG 子元素做 compositing，等于重写两张图的动画层，测试也要跟着改读法。收益不确定，不推荐现在做。
+- **D7 Rive 或 dotLottie。** 只有 dotLottie 的 worker 模式真正离开主线程。代价是每张图在它们的工具里重做、多 500–650 KB 的 WASM、图里的字不再是 DOM 文字、要另接主题，而且要改 AGENTS.md 里「图是 React SVG 组件」这条。不推荐。
+- **D8 视频或 GIF。** 跟不了两个主题，文字放大会糊；GIF 连 60 fps 都做不到。不推荐。
+
+## Fireworks 的选项
+
+- **F1 先在真机上量。** 用 Chrome 的 remote debugging 连手机、Safari 的 Web Inspector 连 iPhone，量一次。headless 没有 GPU，手机上 canvas 交接那一项很可能被放大了好几倍，真机上 fireworks 可能本来就不贵。
+- **F2 降低 canvas 的分辨率。** 开销和像素数成正比：手机上的 DPR 上限从 2 降到 1.5，像素少 44%；降到 1，少 75%。线会软一点，铅笔线本来就是软的，但要你看过才算数。改动是 `MAX_PIXEL_RATIO` 一个数字，可以只对手机降。
+- **F3 烟花炸开后缓存成 sprite。** 原型省 10–25%。缓存后，淡出时 firm 和 echo 两遍线的叠加方式跟现在略有不同，要你看过外观。
+- **F4 整个搬进 Web Worker（OffscreenCanvas）。** 画烟花和把 canvas 交给 compositor 都离开主线程，主线程每帧几乎不做事，滚动和点击不再和 fireworks 抢时间。主线程要把避开的元素位置、主题、窗口大小、DPR 和 focus 发给 worker。中等工作量，不加依赖。现有测试读的是 canvas 的像素，要改成和 worker 对话的读法。
+- **F5 WebGL 或现成的粒子包。** 工作量最大，或者画不出铅笔烟花。不推荐。
 
 ## 推荐
 
