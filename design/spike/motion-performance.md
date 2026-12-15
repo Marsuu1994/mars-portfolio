@@ -129,6 +129,18 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 四个场景都稳定省了 14–24%，大约抵掉 30 → 60 fps 增量的 35–65%。隔离之后的 60 fps 仍然比 30 fps 贵 60–130 ms/s，换算到不降速的 CPU，大约每帧多 0.3–0.6 ms。
 
+### Drawing 和 fireworks 一起跑
+
+第一批，drawing 在窗口里，fireworks 也开着，这是读者真正看到的情况。每格是主线程 ms/s、页面实际每秒画了几帧（fps）、每秒有几帧没赶上（超过 25 ms 才画出来）：
+
+| 场景 | Spec-Bound Autonomy 桌面 | Spec-Bound Autonomy 手机 | Idea Library 桌面 | Idea Library 手机 |
+| --- | --- | --- | --- | --- |
+| drawing 30 fps，没有 fireworks | 285 · 60 · 0 | 364 · 60 · 0 | 435 · 60 · 0 | 340 · 60 · 0 |
+| drawing 30 fps + fireworks | 403 · 60 · 0 | 855 · 59 · 1.1 | 590 · 57 · 3.4 | 973 · 41 · 16 |
+| drawing 60 fps + fireworks | 573 · 60 · 0 | 960 · 56 · 4.1 | 794 · 55 · 5.4 | 989 · 53 · 7.5 |
+
+drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只在和 fireworks 叠在一起时出现，最重的是手机上的 Idea Library，主线程接近满载（1000 就是满）。两者的开销基本是相加的。
+
 ### Fireworks
 
 滚到 Contact，没有会动的 drawing：
@@ -190,14 +202,14 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 ## Drawing 的选项
 
-- **D1 保持 30 fps（现状）。** 最省，动得快的部分会一顿一顿。
+- **D1 保持 30 fps（现状）。** 最省，动得快的部分会一顿一顿。Owner 已否决：drawing 必须 60 fps。
 - **D2 直接回到 60 fps。** 降速 4 倍时多 150–400 ms/s 主线程，换算到不降速的 CPU 大约每帧多 0.6–1.5 ms，在 16.7 ms 一帧的预算里。慢的手机上可能掉帧，而且开销是两张图各自都有，fireworks 也在同时花钱。改动只有 `constants.ts` 里的一个数字，加上 design language 的那一条和测 30 fps 的那个测试。
 - **D3 自适应帧率：默认 60 fps，跟不上时退到 30 fps。** `DrawingPlayer` 已经在每一帧问 `planFrame` 要不要画。在这里多记一下最近一秒有多少帧没赶上（间隔超过约 25 ms），超过阈值就把帧长换成 33 ms，过一段时间再试 60。快的设备上看到的是 60 fps，慢的设备不会比现在差。要加一个 unit test 测切换逻辑，再加一个 component test 测快的时候是 60、慢的时候是 30。
 - **D4 外层隔离：`DrawingPlayer` 的 wrapper 加 `contain: strict` 和 `will-change: transform`。** 能减少每帧的图层更新，见上面的隔离表。改动很小，可以和 D2 或 D3 一起做。`contain: strict` 要求 wrapper 有明确的尺寸，用 `aspect-ratio` 跟着画布比例就行。
 - **D5 SVG 层面的改法：拆层、换 halo 画法、opacity 改 WAAPI。** 实测没有稳定的收益，不推荐。halo 还按现在的画法画。
 - **D6 全部改成 compositor 能接手的动画。** 会动的部分拆成单独的元素，只用 `transform` 和 `opacity` 的 WAAPI 动画，沿路径走的点用 `offset-path`。理论上主线程每帧几乎不做事，但 `d` 变形和 `stroke-dashoffset` 做不到，Safari 也不帮 SVG 子元素做 compositing，等于重写两张图的动画层，测试也要跟着改读法。收益不确定，不推荐现在做。
 - **D7 Rive 或 dotLottie。** 只有 dotLottie 的 worker 模式真正离开主线程。代价是每张图在它们的工具里重做、多 500–650 KB 的 WASM、图里的字不再是 DOM 文字、要另接主题，而且要改 AGENTS.md 里「图是 React SVG 组件」这条。不推荐。
-- **D8 视频或 GIF。** 跟不了两个主题，文字放大会糊；GIF 连 60 fps 都做不到。不推荐。
+- **D8 视频或 GIF。** 跟不了两个主题，文字放大会糊；GIF 连 60 fps 都做不到。Owner 已否决。
 
 ## Fireworks 的选项
 
@@ -230,7 +242,7 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 ## Open questions
 
-1. **Drawing 的帧率**：D3 自适应（默认 60、跟不上退到 30，推荐）、D2 直接 60，还是 D1 保持 30？
+1. **Drawing 的帧率**：必须 60 fps（D1、D8 已否决）。D2 直接 60，还是 D3 自适应（默认 60、慢的设备跟不上时退到 30）？
 2. **D4 外层隔离**一起做吗？它不改变外观。
 3. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
 4. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
