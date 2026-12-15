@@ -8,8 +8,10 @@ import {
   type ProductDemo,
 } from '@/content/productSection';
 import {
+  comeBackToWindow,
   expectMotion,
   isPhone,
+  leaveWindow,
   motionsOn,
   nextFrames,
   renderHomePage,
@@ -182,6 +184,21 @@ describe('the demo video', () => {
       await expectPlaying();
       await playToEnd();
       await expect.element(demoButton('Replay')).toBeVisible();
+    });
+
+    it('product-section:DEMO-11 while the reader is in another window or app the demo video pauses, and when they come back it goes on from where it paused', async () => {
+      const video = demoVideo();
+      await showShareOfDemo(1, CutEdge.Bottom);
+      await expectPlaying();
+      await leaveWindow();
+      await expectPaused();
+      const pausedAt = video.currentTime;
+      await wait(SETTLE_MS);
+      expect(video.currentTime).toBe(pausedAt);
+      await comeBackToWindow();
+      await expectPlaying();
+      expect(video.currentTime).toBeGreaterThan(pausedAt);
+      expect(playedInOneStretchFromStart()).toBe(true);
     });
 
     it('product-section:DEMO-9 changing the theme leaves the demo video as it is: it keeps playing, and looks the same in both themes', async () => {

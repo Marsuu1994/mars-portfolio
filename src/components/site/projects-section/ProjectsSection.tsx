@@ -7,7 +7,7 @@ import {boxCasesOf} from '../sections/boxCases';
 import {SectionHeading} from '../sections/SectionHeading';
 import {SectionShell} from '../sections/SectionShell';
 import {VIEW_ALL_LABEL} from './constants';
-import {shownProjects} from './shownProjects';
+import {sealNameOf, shownProjects} from './shownProjects';
 
 interface ProjectsSectionProps {
   section: Section;
@@ -30,9 +30,17 @@ export const ProjectsSection = ({
 }: ProjectsSectionProps) => {
   const {shown, hasMore} = shownProjects(projects);
 
-  const renderProject = ({name, cases}: Project) => (
-    <DisplayBox key={name} name={name} cases={boxCasesOf(cases)} />
-  );
+  const renderProject = (project: Project) => {
+    const {name, cases} = project;
+    return (
+      <DisplayBox
+        key={name}
+        name={sealNameOf(project)}
+        label={name}
+        cases={boxCasesOf(cases)}
+      />
+    );
+  };
 
   return (
     <SectionShell

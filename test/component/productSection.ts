@@ -1,7 +1,7 @@
 /**
- * Helpers for the display box carousel's component tests: find a carousel's
- * parts the way a reader does, and measure what the reader sees of them.
- * The product section's tests use the timing helpers too.
+ * Helpers for the tests of a section card with more than one case
+ * (`carouselCards.tsx`): find its parts the way a reader does, and measure
+ * what the reader sees of them.
  */
 import {expect} from 'vitest';
 import {page} from 'vitest/browser';

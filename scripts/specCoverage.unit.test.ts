@@ -555,7 +555,7 @@ describe('findDocsWithoutIds', () => {
 });
 
 describe('pickSpecDocNames', () => {
-  it('picks the specs at the top and in common/, and no README in any folder', () => {
+  it('picks the specs at the top, in common/ and in drawings/, and no README in any folder', () => {
     expect(
       pickSpecDocNames([
         'README.md',
@@ -563,9 +563,15 @@ describe('pickSpecDocNames', () => {
         'common',
         'common/README.md',
         'common/display-box.md',
+        'drawings/spec-bound-autonomy-drawing.md',
         'home.md',
         'notes.txt',
       ]),
-    ).toEqual(['common/display-box.md', 'home.md', 'product-section.md']);
+    ).toEqual([
+      'common/display-box.md',
+      'drawings/spec-bound-autonomy-drawing.md',
+      'home.md',
+      'product-section.md',
+    ]);
   });
 });

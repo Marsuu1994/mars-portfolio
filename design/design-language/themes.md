@@ -16,9 +16,12 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--desk-veil` | `#ece8df` at 74% | — | `#1a1917` at 74% | — | the header's see-through bar |
 | `--sheet-shadow` | `rgba(40, 34, 26, 0.08)` | — | `rgba(0, 0, 0, 0.3)` | — | the soft shadow under the sheet |
 | `--ink` | `#1b1a18` | 16.7 / 14.2 | `#ebe9e4` | 13.1 / 14.5 | titles, the current link |
-| `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's lines and words |
+| `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring, a patch of the grey wash through About's critical thinker |
-| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, a placeholder sketch's note, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
+| `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
+| `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (Drawing lines) |
+| `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
+| `--line-glow` | two gold drop shadows, `rgba(214, 178, 96, 0.5)` at 1.2 and `rgba(214, 178, 96, 0.22)` at 3.5 | — | two pale gold drop shadows, `rgba(230, 204, 138, 0.55)` at 1.2 and `rgba(230, 204, 138, 0.18)` at 3.5 | — | the gold halo around a drawing's firm lines; a `filter` value, never a colour |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
@@ -45,6 +48,10 @@ The gold and the rainbow are About's two touches of colour, on its role words on
 The fireworks' colours don't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
 
 Nor do the Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words, declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`) rather than in each theme.
+
+## Drawing lines
+
+A drawing's firm lines, outlines and solid shapes that aren't words are `--line` (or `--line-strong`, where the drawing drew them in `--ink`), and each carries `--line-glow` through one utility in `globals.css` that sets `filter: var(--line-glow)`. Its words keep `--ink` and `--ink-soft`, so they neither change nor glow, and its quiet lines keep `--ink-muted` and `--ink-faint`. The halo goes on each firm line, never on a group or the whole drawing, which would make the words glow too. In ink the line is white gold and the gold is only in its halo; in paper it is a warm ink with a fainter gold halo, since the same light on pale paper would only blur the line. The shadows' radii are in the drawing's own units, so the halo scales with the drawing. On a card, `--line` is 13.2:1 in ink, and 10.9:1 in paper; `--line-strong` 12.6:1 in paper. What the reader sees is `design/specs/common/drawing-lines.md`.
 
 ## Contrast method & bars
 

@@ -12,11 +12,13 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), and each page's helpers for finding and measuring its parts;
+- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which plays, pauses and films any drawing that moves;
 - `v1Page.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
+- `drawingPlayback.ts`: how a drawing that moves is playing in an e2e journey, where its clock stands and whether it moves on;
 - `specBoundAutonomy.ts`: reads the Spec-Bound Autonomy drawing at one moment, its locks, signals and rings, which the component tests and the e2e journeys both use;
+- `ideaLibrary.ts`: reads the Ideas Library drawing at one moment, where each moving part is and how much of it shows, which the component tests and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands

@@ -3,11 +3,26 @@
 // The product section's journeys, on the home page. Everything else is held
 // by the component and unit tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
-import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
-import {isPhone, openV1Page, test} from '../test/v1Page';
+import {
+  NEXT_CASE_LABEL,
+  PREVIOUS_CASE_LABEL,
+} from '../src/components/ui/display-box/constants';
+import {
+  DemoVersion,
+  PRODUCT_DEMO,
+  ProductCaseSlug,
+  productCasePath,
+} from '../src/content/productSection';
+import {SECTIONS} from '../src/content/sections';
+import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
 
-/** The Engineering card, by the name on its seal strip: it holds one case, so it is named by that alone */
-const ENGINEERING = 'Engineering';
+const [, WORKBENCH] = SECTIONS;
+
+/** The cards' names, in order, as the spec writes them (SEC-5) */
+const CARD_NAMES = ['Design', 'Engineering', 'Product', 'Future'];
+const [, ENGINEERING] = CARD_NAMES;
+
+/** A card, which holds one case: a box named by its card's name */
 const card = (page: Page, name: string) =>
   page.getByRole('region', {name, exact: true});
 
@@ -40,6 +55,38 @@ const expectPlaying = async (video: Locator) => {
     })
     .toBe(true);
 };
+
+test('product-section:J5 product-section:J5-1 product-section:J5-2 product-section:J6 looking at the cases: every card shows its one case, then View more', async ({
+  page,
+}) => {
+  await openV1Page(page);
+
+  await test.step('product-section:R6 scroll to Mars Workbench: every card shows its one case, with no arrow and no position', async () => {
+    await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
+    for (const name of CARD_NAMES) {
+      await expect(card(page, name)).toBeVisible();
+      for (const arrow of [PREVIOUS_CASE_LABEL, NEXT_CASE_LABEL]) {
+        await expect(
+          card(page, name).getByRole('button', {name: arrow}),
+        ).toHaveCount(0);
+      }
+      await expect(card(page, name).getByText(/^\d+ \/ \d+$/)).toHaveCount(0);
+    }
+  });
+
+  await test.step('product-section:A8 click View more on the Engineering card: the Spec-Bound Autonomy page opens at its top', async () => {
+    await card(page, ENGINEERING)
+      .getByRole('link', {name: 'View more'})
+      .click();
+    await expect(page).toHaveURL(
+      productCasePath(ProductCaseSlug.SpecBoundAutonomy),
+    );
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(
+      'Spec-Bound Autonomy',
+    );
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+});
 
 test('product-section:J3 product-section:J3-1 product-section:J3-2 product-section:J3-3 product-section:J3-4 product-section:J3-5 product-section:J4 product-section:J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
   page,

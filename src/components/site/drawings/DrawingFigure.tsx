@@ -1,19 +1,19 @@
 import type {ComponentType} from 'react';
 import {Drawing} from '@/content/drawings';
 import type {DrawingProps} from './drawingProps';
-import {SpecToPreviewDrawing} from './article/SpecToPreviewDrawing';
-import {ThreeKindsOfWorkDrawing} from './article/ThreeKindsOfWorkDrawing';
-import {AgenticWorkflowDrawing} from './final/AgenticWorkflowDrawing';
-import {CommerceCenterFigure} from './final/CommerceCenterFigure';
-import {DiaryToPaintDrawing} from './final/DiaryToPaintDrawing';
-import {EmailFigure} from './final/EmailFigure';
-import {FutureDirectionsDrawing} from './final/FutureDirectionsDrawing';
-import {JarvisFigure} from './final/JarvisFigure';
-import {McpPlannerDrawing} from './final/McpPlannerDrawing';
-import {SpecBoundAutonomyDrawing} from './final/spec-bound-autonomy/SpecBoundAutonomyDrawing';
-import {IdeaLibrarySketch} from './IdeaLibrarySketch';
-import {LetsCookSketch} from './LetsCookSketch';
-import {PortfolioSketch} from './PortfolioSketch';
+import {AgenticWorkflowDrawing} from './AgenticWorkflowDrawing';
+import {CommerceCenterFigure} from './CommerceCenterFigure';
+import {DiaryToPaintDrawing} from './DiaryToPaintDrawing';
+import {EmailFigure} from './EmailFigure';
+import {FutureDirectionsDrawing} from './FutureDirectionsDrawing';
+import {IdeaLibraryDrawing} from './idea-library/IdeaLibraryDrawing';
+import {JarvisFigure} from './JarvisFigure';
+import {LetsCookDrawing} from './LetsCookDrawing';
+import {McpPlannerDrawing} from './McpPlannerDrawing';
+import {PortfolioDrawing} from './PortfolioDrawing';
+import {SpecBoundAutonomyDrawing} from './spec-bound-autonomy/SpecBoundAutonomyDrawing';
+import {SpecToPreviewDrawing} from './SpecToPreviewDrawing';
+import {ThreeKindsOfWorkDrawing} from './ThreeKindsOfWorkDrawing';
 
 /** The component that draws each drawing */
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
@@ -25,11 +25,11 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.Email]: EmailFigure,
   [Drawing.CommerceCenter]: CommerceCenterFigure,
   [Drawing.DiaryToPaint]: DiaryToPaintDrawing,
+  [Drawing.IdeaLibrary]: IdeaLibraryDrawing,
+  [Drawing.Portfolio]: PortfolioDrawing,
+  [Drawing.LetsCook]: LetsCookDrawing,
   [Drawing.SpecToPreview]: SpecToPreviewDrawing,
   [Drawing.ThreeKindsOfWork]: ThreeKindsOfWorkDrawing,
-  [Drawing.Portfolio]: PortfolioSketch,
-  [Drawing.IdeaLibrary]: IdeaLibrarySketch,
-  [Drawing.LetsCook]: LetsCookSketch,
 };
 
 interface DrawingFigureProps extends DrawingProps {

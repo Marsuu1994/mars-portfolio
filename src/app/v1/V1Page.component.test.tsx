@@ -60,7 +60,7 @@ const DOT_NAMES = [
   '05 Contact',
 ];
 
-/** A section card of the product section */
+/** A section card of the product section: a display box */
 const SECTION_CARD_SELECTOR = '[role="region"]';
 
 const scrollsSmoothly = (samples: number[], target: number) =>

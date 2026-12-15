@@ -5,6 +5,7 @@
  */
 import {page} from 'vitest/browser';
 import {SECTION_CARDS} from '@/content/productSection';
+import {sealNameOf} from '@/components/site/projects-section/shownProjects';
 import {PROJECTS} from '@/content/projectsSection';
 import {WORK_CASES} from '@/content/workSection';
 
@@ -12,7 +13,7 @@ import {WORK_CASES} from '@/content/workSection';
 export const displayBox = (label: string) =>
   page.getByRole('region', {name: label, exact: true});
 
-/** The product section's cards: each holds one case, so each is named by its card's name */
+/** The product section's cards: each named by its card's name */
 export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
   label: name,
   name,
@@ -20,8 +21,11 @@ export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
 /** The Work section's boxes: each named by its case's name */
 export const WORK_BOXES = WORK_CASES.map(({name}) => ({label: name, name}));
 
-/** The Projects section's boxes: each named by its project's name */
-export const PROJECT_BOXES = PROJECTS.map(({name}) => ({label: name, name}));
+/** The Projects section's boxes: each named by its project's name, its seal strip reading its stage too */
+export const PROJECT_BOXES = PROJECTS.map(project => ({
+  label: project.name,
+  name: sealNameOf(project),
+}));
 /** Every display box on the home page */
 export const HOME_BOXES = [...PRODUCT_BOXES, ...PROJECT_BOXES, ...WORK_BOXES];
 

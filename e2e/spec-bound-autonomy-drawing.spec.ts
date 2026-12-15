@@ -1,27 +1,22 @@
-// Spec: design/specs/spec-bound-autonomy-drawing.md
+// Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 //
 // The Spec-Bound Autonomy drawing's journeys, on the home page. Everything
 // else is held by the component tests (test/README.md › Which layer).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readDrawing} from '../test/specBoundAutonomy';
+import {playback} from '../test/drawingPlayback';
 import {openV1Page, test} from '../test/v1Page';
 
-/** The card whose case the drawing is: it holds one case, so it is named by its name alone */
+/** The card whose case the drawing is */
 const ENGINEERING = 'Engineering';
 
-/** The SVG that plays: the first of the Engineering card's drawing's two, before the still frame */
-const playingSvg = (page: Page) =>
+/** The Engineering card's picture: the drawing's place */
+const drawingCase = (page: Page) =>
   page
     .getByRole('region', {name: ENGINEERING, exact: true})
-    .locator('svg[role="img"]')
-    .first();
-
-/** How the drawing is playing: where it is, and whether its clock runs */
-const playback = (svg: Locator) =>
-  svg.evaluate((element: SVGSVGElement) => ({
-    time: element.getCurrentTime(),
-    running: !element.animationsPaused(),
-  }));
+    .locator('> :nth-child(2)');
+/** The SVG that plays */
+const playingSvg = (page: Page) => drawingCase(page).locator('svg').first();
 
 /** Where each gate's test stands, by its lock: untested, passed or failed */
 const lockWords = async (svg: Locator) => {
@@ -39,7 +34,7 @@ test('spec-bound-autonomy-drawing:J1 spec-bound-autonomy-drawing:J1-1 spec-bound
   let pausedAt = 0;
 
   await test.step('spec-bound-autonomy-drawing:A1 scroll to Mars Workbench until the Engineering drawing is in the window: it plays, INT fails in the first round, and the build ships in the second', async () => {
-    await playingSvg(page).scrollIntoViewIfNeeded();
+    await drawingCase(page).scrollIntoViewIfNeeded();
     await expect.poll(async () => (await playback(svg)).running).toBe(true);
     await expect
       .poll(() => lockWords(svg), {timeout: 8000})
@@ -56,7 +51,7 @@ test('spec-bound-autonomy-drawing:J1 spec-bound-autonomy-drawing:J1-1 spec-bound
   });
 
   await test.step('spec-bound-autonomy-drawing:A1 scroll back to it: it goes on from where it paused', async () => {
-    await playingSvg(page).scrollIntoViewIfNeeded();
+    await drawingCase(page).scrollIntoViewIfNeeded();
     await expect.poll(async () => (await playback(svg)).running).toBe(true);
     const {time} = await playback(svg);
     expect(time).toBeGreaterThanOrEqual(pausedAt);

@@ -32,7 +32,7 @@ Everything is rendered on the server but the fireworks, the seal, and the Spec-B
 - `constants.ts`: the page's words a test reads too, how fast a reader reads, and the widest a picture shows.
 - `readingMinutes.ts`: how many minutes an article's body takes to read, for the byline.
 - `inlineRuns.ts`: splits a line of an article's text into its plain, code and bold runs.
-- `../drawings/article/`: the drawings the articles show in their bodies.
+- `../drawings/SpecToPreviewDrawing.tsx` and `../drawings/ThreeKindsOfWorkDrawing.tsx`: the two drawings only the articles show.
 
 ## Tests
 

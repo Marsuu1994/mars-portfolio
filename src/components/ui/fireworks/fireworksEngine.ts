@@ -8,6 +8,7 @@ import {
   FRAME_MS,
   MAX_PIXEL_RATIO,
 } from './constants';
+import {planFrame} from '../frameRate';
 import {REDUCED_MOTION_QUERY} from '../motion';
 import {DESKTOP_QUERY} from '../screens';
 import {drawFirework} from './drawFirework';
@@ -22,7 +23,6 @@ import {
   isOnScreen,
   launchZones,
   mostOnScreen,
-  planFrame,
   planLaunches,
   stillFireworkCount,
   widthOf,
@@ -155,7 +155,7 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       starting = false;
     }
     const now = timestamp - clockOffset;
-    const {due, lastFrame: beat} = planFrame(now, lastFrame);
+    const {due, lastFrame: beat} = planFrame(now, lastFrame, FRAME_MS);
     lastFrame = beat;
     if (!due) return;
     live = live.filter(({born, life}) => now - born < life);

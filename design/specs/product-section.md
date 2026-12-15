@@ -15,11 +15,10 @@
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.
 - Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
-- Drawing area: the box's picture on a section card, which shows the current case's drawing.
-- Case (display-box.md): each card holds one for now, the owner's: its title, description and drawing.
+- Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's page ([display-box.md](./common/display-box.md)).
 - Case page: a case's own page, an article about it. What it shows is in its own spec, [product-case-page.md](./product-case-page.md).
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's first case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./spec-bound-autonomy-drawing.md).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
 
@@ -38,6 +37,7 @@
 - **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
 - **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
   - **DEMO-5-1** Reduced motion: the same, once the Play button has been pressed (A11).
+- **DEMO-11** While the demo video plays, it pauses while the reader is in another window or app. When they come back, it goes on from where it paused.
 - **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
 - **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
@@ -52,9 +52,9 @@
 
 ## Section card
 
-- **CARD-6** A card is as tall as its case needs:
-  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the taller of the two needs;
-  - **CARD-6-2** desktop and phone: the height its own case needs.
+- **CARD-6** A card is the same height whichever case it shows:
+  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs, which can be taller than display-box.md BOX-24 alone makes it;
+  - **CARD-6-2** desktop and phone: the height display-box.md BOX-24 gives it.
 
 - **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (spec-bound-autonomy-drawing.md MO-1); every other case's drawing stays still.
 
@@ -83,6 +83,10 @@
 
 ## Journeys
 
+- **J5 Looking at the cases - desktop**:
+  - **J5-1** open the home page and scroll to Mars Workbench: every card shows its one case, its whole drawing with no peek, arrow or position (R6)
+  - **J5-2** click View more on the Engineering card (A8): the Spec-Bound Autonomy page opens at its top (TXT-6)
+- **J6 Looking at the cases - mobile**: J5 on a phone, with the same steps.
 - **J3 Watching the demo - desktop**:
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
   - **J3-2** scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)

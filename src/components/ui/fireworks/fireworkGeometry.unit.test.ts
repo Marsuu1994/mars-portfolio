@@ -11,7 +11,6 @@ import {
   fireworkColour,
   launchZones,
   mostOnScreen,
-  planFrame,
   planLaunches,
   randomHue,
 } from './fireworkGeometry';
@@ -92,23 +91,6 @@ const placeMany = (
     if (spot) spots.push(spot);
   }
   return spots;
-};
-
-/**
- * How many frames the fireworks draw in a second on a screen refreshing
- * `hertz` times a second, each frame up to `jitter` milliseconds early or late.
- */
-const framesDrawnInASecond = (hertz: number, jitter: number) => {
-  const random = seededRandom(hertz);
-  let lastFrame = Number.NEGATIVE_INFINITY;
-  let drawn = 0;
-  for (let index = 0; index < hertz; index++) {
-    const now = (index * 1000) / hertz + (random() * 2 - 1) * jitter;
-    const {due, lastFrame: beat} = planFrame(now, lastFrame);
-    lastFrame = beat;
-    if (due) drawn++;
-  }
-  return drawn;
 };
 
 describe('fireworkGeometry', () => {
@@ -266,23 +248,5 @@ describe('fireworkGeometry', () => {
     }
     expect(canvasPanes(PHONE)).toEqual([{left: 0, right: PHONE.viewportWidth}]);
     expect(panes.length).toBeLessThanOrEqual(CANVAS_COUNT);
-  });
-
-  it('draws at most 60 frames a second however fast the screen refreshes, and every frame of a 60 Hz screen', () => {
-    expect(framesDrawnInASecond(60, 0.5)).toBe(60);
-    expect(framesDrawnInASecond(120, 0.5)).toBe(60);
-    for (const hertz of [75, 90, 144, 165]) {
-      expect(framesDrawnInASecond(hertz, 0.5)).toBeGreaterThanOrEqual(59);
-      expect(framesDrawnInASecond(hertz, 0.5)).toBeLessThanOrEqual(61);
-    }
-  });
-
-  it('after a pause, draws the next frame at once and keeps to 60 a second from there, without catching up', () => {
-    const {lastFrame} = planFrame(1000, 1000 - 1000 / 60);
-    const {due, lastFrame: beat} = planFrame(5000, lastFrame);
-    expect(due).toBe(true);
-    // A 120 Hz screen's next frame comes too soon
-    expect(planFrame(5000 + 1000 / 120, beat).due).toBe(false);
-    expect(planFrame(5000 + 2000 / 120, beat).due).toBe(true);
   });
 });

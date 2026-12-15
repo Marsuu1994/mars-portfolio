@@ -4,10 +4,8 @@ import {HOME_PATH, SectionId} from './sections';
 
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
- * video with its caption, and its four section cards, each holding the cases
- * its carousel shows (design/specs/product-section.md).
- *
- * Each card holds one case for now, and each case has a page of its own, its
+ * video with its caption, and its four section cards, each holding its cases
+ * (design/specs/product-section.md). Each case has a page of its own, its
  * article (design/specs/product-case-page.md), whose body is in
  * `productArticles.ts`.
  */
@@ -17,6 +15,14 @@ export enum SectionCardId {
   Engineering = 'engineering',
   Product = 'product',
   Future = 'future',
+}
+
+export interface SectionCard {
+  id: SectionCardId;
+  /** The card's name on its seal strip */
+  name: string;
+  /** In the order the carousel shows them: at most three (spec R6) */
+  cases: readonly DisplayCase[];
 }
 
 /** Each product case's page, by the last part of its address */
@@ -33,11 +39,8 @@ export interface ProductCase extends DisplayCase {
   href: string;
 }
 
-export interface SectionCard {
-  id: SectionCardId;
-  /** The card's name on its seal strip */
-  name: string;
-  /** In the order the carousel shows them: at most three (spec R6) */
+/** A section card whose cases each have their page */
+interface ProductCard extends SectionCard {
   cases: readonly ProductCase[];
 }
 
@@ -100,7 +103,7 @@ export const PRODUCT_DEMO: ProductDemo = {
     '*Product demo with real data, the Claude chat is translated into English and trimmed for speed',
 };
 
-/** The Design card's first case, as the owner wrote it */
+/** The Design card's case, as the owner wrote it */
 const AGENTIC_WORKFLOW_CASE = productCase(ProductCaseSlug.AgenticWorkflow, {
   title: 'Autobiographical Agentic Workflow',
   description:
@@ -110,7 +113,7 @@ const AGENTIC_WORKFLOW_CASE = productCase(ProductCaseSlug.AgenticWorkflow, {
     'A triangle of me, the Mars Workbench app and Claude, split into a user half and a builder half. With my user hat I use the app daily; with my builder hat I instruct Claude, and Claude ships a new iteration of the app. Below me, a loop of reflecting and observing turns pain points and new ideas into the next instruction.',
 });
 
-/** The Engineering card's first case, as the owner decided it */
+/** The Engineering card's case, as the owner decided it */
 const SPEC_BOUND_AUTONOMY_CASE = productCase(
   ProductCaseSlug.SpecBoundAutonomy,
   {
@@ -123,7 +126,7 @@ const SPEC_BOUND_AUTONOMY_CASE = productCase(
   },
 );
 
-/** The Product card's first case, as the owner decided it */
+/** The Product card's case, as the owner decided it */
 const MCP_PLANNER_CASE = productCase(ProductCaseSlug.McpPlanner, {
   title: 'MCP-Assisted Weekly Planner and Tracker',
   description:
@@ -133,7 +136,7 @@ const MCP_PLANNER_CASE = productCase(ProductCaseSlug.McpPlanner, {
     'Two halves, Planning and Tracking. On the left, an even triangle: I discuss my week with my AI client, a chat window that could be Claude, ChatGPT or Gemini, and it settles the plan onto the Mars Workbench app over MCP; a dashed line from me to the app says I can still plan by hand. On the right, the app’s board with the week on it.',
 });
 
-/** The Future card's first case, as the owner decided it */
+/** The Future card's case, as the owner decided it */
 const FUTURE_DIRECTIONS_CASE = productCase(ProductCaseSlug.FutureDirections, {
   title: 'Where should the app go?',
   description:
@@ -143,8 +146,8 @@ const FUTURE_DIRECTIONS_CASE = productCase(ProductCaseSlug.FutureDirections, {
     'The Mars Workbench app icon in the middle, with faint lines out to many small ideas and firm lines out to four directions: frictionless tracking, emotion measurement, a wearable, and an AI coach drawn as a kind elder',
 });
 
-/** The four section cards, in the order the section shows them. */
-export const SECTION_CARDS: readonly SectionCard[] = [
+/** The four section cards, in the order the section shows them, each with its one case */
+export const SECTION_CARDS: readonly ProductCard[] = [
   {id: SectionCardId.Design, name: 'Design', cases: [AGENTIC_WORKFLOW_CASE]},
   {
     id: SectionCardId.Engineering,

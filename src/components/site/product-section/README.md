@@ -19,20 +19,20 @@ ProductSection                     the section: title, tagline, demo, cards
 │   │   └── SectionTitle           ../sections: the title
 │   ├── Demo                       demo/: the demo video, with its caption under it
 │   │   └── DemoVideo              demo/, client: the frame, the poster under it, and the version this width plays
-│   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window
+│   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window and the window has focus
 │   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
 │   └── SectionCards               the four cards, in a BoxGrid (../../ui/display-box): one to a row, two on a wide desktop
-│       └── DisplayBox × 4         ../../ui/display-box: one card, with its one case and View more leading to the case's page
-│           └── DrawingFigure      ../drawings: the case's drawing, the one its `drawing` names (../sections/boxCases.tsx)
+│       └── DisplayBox × 4         ../../ui/display-box: one card; with more than one case, a BoxCarousel
+│           └── DrawingFigure      ../drawings: each case's drawing, the one its `drawing` names (../sections/boxCases.tsx)
 │               └── DrawingPlayer  ../drawings, client: around the Engineering card's drawing, the one that moves
 ```
 
-`DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser. View more is the display box's own client component: on every card it is a link to the case's page. Everything else is rendered on the server, the drawings included: the Spec-Bound Autonomy drawing's animations are drawn there too, waiting, and only `DrawingPlayer` around it runs in the browser, to start and pause them.
+Each card holds one case for now; a card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component. `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser. View more is the display box's own client component: on every card it is a link to the case's page. Everything else is rendered on the server, the drawings included: the Spec-Bound Autonomy drawing's animations are drawn there too, waiting, and only `DrawingPlayer` around it runs in the browser, to start and pause them.
 
 ## State
 
-- The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window, and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
-- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started.
+- The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window while the window has focus (`useInWindowAndFocused`, `../../ui`), and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
+- The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started and whether it plays now.
 
 ## The other files
 
@@ -41,8 +41,8 @@ ProductSection                     the section: title, tagline, demo, cards
 
 ## Tests
 
-- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`.
+- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there. A card with more than one case, CARD-6's and the carousel's, is tested on `test/component/carouselCards.tsx`: the four cards, each given two test cases.
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
-- `../drawings/final/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens; `e2e/spec-bound-autonomy-drawing.spec.ts`, its journeys.
+- `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens; `e2e/spec-bound-autonomy-drawing.spec.ts`, its journeys.
 - `e2e/product-section.spec.ts`: the journeys.
-- `test/component/productSection.ts`: the helpers that find and measure a carousel's parts, which the carousel's tests use; `test/component/demoVideo.ts`, the demo video's; `test/component/specBoundAutonomy.ts`, the Spec-Bound Autonomy drawing's, with `test/specBoundAutonomy.ts`, which reads the drawing at one moment for both layers.
+- `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's; `test/component/specBoundAutonomy.ts`, the Spec-Bound Autonomy drawing's, with `test/specBoundAutonomy.ts`, which reads the drawing at one moment for both layers.

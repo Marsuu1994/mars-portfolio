@@ -20,6 +20,11 @@
   --ink-muted: #6b665e;
   --ink-faint: #a9a49b;
   --wash: #e3dfd6;
+  /* the drawings' firm lines, a warm ink, and their faint gold halo (themes.md › Drawing lines) */
+  --line: #45392a;
+  --line-strong: #3a3020;
+  --line-glow: drop-shadow(0 0 1.2px rgba(214, 178, 96, 0.5))
+    drop-shadow(0 0 3.5px rgba(214, 178, 96, 0.22));
   /* lines, and the tint of a strip that is pointed at */
   --hairline: rgba(27, 26, 24, 0.12);
   --tint: rgba(27, 26, 24, 0.07);
@@ -57,6 +62,10 @@
     --ink-muted: #9b968e;
     --ink-faint: #5f5c57;
     --wash: #33312e;
+    --line: #f5eedb;
+    --line-strong: #f5eedb;
+    --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
+      drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
     --hairline: rgba(235, 233, 228, 0.12);
     --tint: rgba(235, 233, 228, 0.09);
     --accent: #d8443f;
@@ -89,6 +98,11 @@
   --ink-muted: #9b968e;
   --ink-faint: #5f5c57;
   --wash: #33312e;
+  /* the drawings' firm lines, white gold, and their pale gold halo */
+  --line: #f5eedb;
+  --line-strong: #f5eedb;
+  --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
+    drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
   --hairline: rgba(235, 233, 228, 0.12);
   --tint: rgba(235, 233, 228, 0.09);
   --accent: #d8443f;
@@ -136,6 +150,8 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
   --color-wash: var(--wash);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-hairline: var(--hairline);
   --color-tint: var(--tint);
   --color-accent: var(--accent);
@@ -461,6 +477,17 @@
   @variant max-phone {
     padding-top: 82px;
   }
+}
+
+/*
+ * The gold halo around a drawing's firm line: put on each line, outline or
+ * solid shape itself, never on a group or the whole drawing, which would
+ * make its words glow too. The shadows' radii are in the drawing's own
+ * units, so the halo grows and shrinks with the drawing
+ * (design/design-language/themes.md › Drawing lines).
+ */
+@utility line-glow {
+  filter: var(--line-glow);
 }
 
 /* The fine grain of both papers */

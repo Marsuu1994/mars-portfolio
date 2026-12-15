@@ -1,11 +1,14 @@
-import {Fragment} from 'react';
+'use client';
+
+import {Fragment, useRef} from 'react';
 import {classNames} from '@/components/ui/classNames';
+import {useInWindowAndFocused} from '@/components/ui/useInWindowAndFocused';
 import {
   RoleLettering,
   type RolePart,
   type RoleWord,
 } from '@/content/aboutSection';
-import {ROLE_WORDS_LABEL} from './constants';
+import {ROLE_WORDS_IN_VIEW_SHARE, ROLE_WORDS_LABEL} from './constants';
 
 /** Each lettering's face, size and colour (spec ROLE-1; the mockup's notes) */
 const LETTERING_CLASSES: Record<RoleLettering, string> = {
@@ -32,8 +35,14 @@ interface RoleWordsProps {
  * The role words: one line with a thin upright line between each two on
  * desktop, one to a line on a phone. A word set in a few letterings, such as
  * pragmatic perfectionist, has its parts side by side, a space between them.
+ * The rainbow and the grey wash move only while the words are in the window
+ * and the window has focus (spec MO-7).
  */
 export const RoleWords = ({words}: RoleWordsProps) => {
+  const listRef = useRef<HTMLUListElement>(null);
+  // They move from the moment the page opens (spec MO-1, MO-4), before the page knows where they are
+  const moving = useInWindowAndFocused(listRef, ROLE_WORDS_IN_VIEW_SHARE, true);
+
   /** A part of a role word, in its own lettering */
   const renderPart = ({text, lettering}: RolePart, index: number) => (
     <Fragment key={text}>
@@ -44,9 +53,12 @@ export const RoleWords = ({words}: RoleWordsProps) => {
 
   return (
     <ul
+      ref={listRef}
       aria-label={ROLE_WORDS_LABEL}
       className={classNames(
         'm-0 list-none p-0 text-[15px] text-ink-soft',
+        // Out of the window or unfocused, the rainbow and the grey wash stand where they are
+        moving ? '' : '[&_*]:[animation-play-state:paused]',
         // Desktop: one centred line; phone: one centred word to a line
         'flex flex-wrap items-baseline justify-center',
         'max-phone:flex-col max-phone:items-center max-phone:gap-[7px]',
