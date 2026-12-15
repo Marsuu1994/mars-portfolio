@@ -131,7 +131,7 @@ const QUERY_WINDOW = {
 };
 const HOME_RING_BOX = around(ME, ME.radius + 8);
 
-/** Books standing side by side on a shelf: every third one washed, its gap left empty */
+/** Books standing side by side on a shelf, in firm lines: every third one washed, its gap left empty */
 const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
   widths.map((width, index) => {
     if (index === gap) return null;
@@ -139,7 +139,7 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
     return (
       <rect
         key={index}
-        className={index % 3 === 1 ? DRAWING_PEN.wash : DRAWING_PEN.quietBox}
+        className={index % 3 === 1 ? DRAWING_PEN.washBox : DRAWING_PEN.fineBox}
         x={bookLeft(widths, index)}
         y={bottom - height}
         width={width}
@@ -162,17 +162,18 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
       <text className={DRAWING_PEN.label} x={CASE.left} y={CASE_LABEL_Y}>
         {LIBRARY_LABEL}
       </text>
+      {SHELVES.map(shelf => (
+        <g key={shelf.bottom}>{renderShelf(shelf)}</g>
+      ))}
+      {/* The case and its shelves over the books, so their halo shows where the books stand */}
       <path
-        className={DRAWING_PEN.quietLine}
+        className={DRAWING_PEN.fineLine}
         d={`M${CASE.left} ${CASE.top}H${CASE.right}M${CASE.left} ${CASE.top}V${CASE.bottom}M${CASE.right} ${CASE.top}V${CASE.bottom}`}
       />
       <path
         className={DRAWING_PEN.fineLine}
         d={`M${CASE.left} ${CASE.middle}H${CASE.right}M${CASE.left} ${CASE.bottom}H${CASE.right}`}
       />
-      {SHELVES.map(shelf => (
-        <g key={shelf.bottom}>{renderShelf(shelf)}</g>
-      ))}
     </>
   );
 
