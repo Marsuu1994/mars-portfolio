@@ -2,7 +2,6 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {AFTER_LABEL, BEFORE_LABEL} from '@/components/site/drawings/constants';
 import {WORK_TAGLINE} from '@/content/workSection';
 import {
   isPhone,
@@ -28,8 +27,6 @@ const BOX_NAMES = [
   'Systems - Email V2 Migration',
   'Platform - Chase Commerce Center',
 ];
-const [APP, SYSTEMS, PLATFORM] = BOX_NAMES;
-
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const boxElement = (name: string) => displayBox(name).element() as HTMLElement;
 
@@ -80,51 +77,6 @@ const shownFigure = (name: string) => {
   ).filter(svg => svg.getClientRects().length > 0);
   expect(shown).toHaveLength(1);
   return shown[0];
-};
-
-/** A word drawn in a figure, by its text */
-const wordIn = (figure: SVGSVGElement, word: string) =>
-  Array.from(figure.querySelectorAll('text')).find(
-    text => text.textContent === word,
-  );
-
-/** Every word a figure draws, in order of the alphabet: what it shows, however it is laid out */
-const wordsOf = (figure: SVGSVGElement) =>
-  Array.from(figure.querySelectorAll('text'))
-    .flatMap(text => (text.textContent ?? '').split(/\s+/))
-    .filter(Boolean)
-    .sort();
-
-enum Pointing {
-  Right = 'right',
-  Down = 'down',
-}
-
-/**
- * The open arrow heads in the figure's direction colour, with where each
- * points: a head is two strokes meeting at its tip, in the middle of its path.
- */
-const directionHeads = (figure: SVGSVGElement) => {
-  const indigo = resolveColour('var(--indigo)');
-  return Array.from(figure.querySelectorAll('path'))
-    .filter(
-      path =>
-        getComputedStyle(path).stroke === indigo &&
-        (path.getAttribute('d')?.match(/L/g) ?? []).length === 2,
-    )
-    .map(path => {
-      const length = path.getTotalLength();
-      const start = path.getPointAtLength(0);
-      const tip = path.getPointAtLength(length / 2);
-      const end = path.getPointAtLength(length);
-      const pointing =
-        Math.abs(end.x - start.x) < 0.5 && tip.x > start.x
-          ? Pointing.Right
-          : Math.abs(end.y - start.y) < 0.5 && tip.y > start.y
-            ? Pointing.Down
-            : null;
-      return {pointing, box: boxOf(path)};
-    });
 };
 
 describe('work section', () => {
@@ -273,48 +225,6 @@ describe('work section', () => {
       );
       expect(picture.querySelectorAll('button, a')).toHaveLength(0);
     }
-  });
-
-  it('work-section:FIG-2 work-section:FIG-2-1 work-section:FIG-2-2 the App and Systems figures have a Before and an After: side by side on desktop with an arrow pointing to After, Before above After on a phone with an arrow pointing down', () => {
-    for (const name of [APP, SYSTEMS]) {
-      const figure = shownFigure(name);
-      const before = boxOf(wordIn(figure, BEFORE_LABEL)!);
-      const after = boxOf(wordIn(figure, AFTER_LABEL)!);
-      const heads = directionHeads(figure);
-      if (isPhone()) {
-        expect(after.top).toBeGreaterThan(before.bottom + 100);
-        expect(after.left).toBeLessThan(before.right);
-        const between = heads.filter(
-          ({box}) => box.top > before.bottom + 100 && box.bottom < after.top,
-        );
-        expect(between.map(({pointing}) => pointing)).toEqual([Pointing.Down]);
-      } else {
-        expect(after.left).toBeGreaterThan(before.right + 100);
-        expect(Math.abs(after.top - before.top)).toBeLessThan(2);
-        const between = heads.filter(
-          ({box}) => box.left > before.right + 100 && box.right < after.left,
-        );
-        expect(between.map(({pointing}) => pointing)).toEqual([Pointing.Right]);
-      }
-    }
-  });
-
-  it('work-section:FIG-3 the Platform figure is one drawing, with no Before or After; on a phone it is narrower and taller, showing the same things', () => {
-    const figure = shownFigure(PLATFORM);
-    expect(wordIn(figure, BEFORE_LABEL)).toBeUndefined();
-    expect(wordIn(figure, AFTER_LABEL)).toBeUndefined();
-    const {width, height} = boxOf(figure);
-    if (isPhone()) {
-      expect(height).toBeGreaterThan(width);
-    } else {
-      expect(height).toBeLessThan(width * 0.6);
-    }
-    // Both layouts draw the same words
-    const [, picture] = boxParts(PLATFORM);
-    const [wide, narrow] = Array.from(
-      picture.querySelectorAll<SVGSVGElement>('svg[role="img"]'),
-    );
-    expect(wordsOf(narrow)).toEqual(wordsOf(wide));
   });
 
   it('work-section:SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {

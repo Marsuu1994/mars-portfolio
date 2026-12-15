@@ -12,7 +12,7 @@ export interface Gate {
   failsFirstRound: boolean;
 }
 
-/** The gates, from top to bottom; INT fails the first round (spec SBA-2-2, MO-2-2) */
+/** The gates, from top to bottom; INT fails the first round */
 export const GATES: readonly Gate[] = [
   {name: 'UNIT', specId: 'ID-1', rowY: 105, failsFirstRound: false},
   {name: 'COMP', specId: 'ID-2', rowY: 161, failsFirstRound: false},

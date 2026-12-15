@@ -43,7 +43,7 @@ interface IdeaLibrarySceneProps {
   kind: SceneKind;
 }
 
-/** The drawing's words (spec IL-2) */
+/** The drawing's words */
 const LIBRARY_LABEL = 'IDEAS LIBRARY';
 const INBOX_LABEL = 'INBOX';
 const CARD_NUMBER = 'NO. 043';
@@ -102,12 +102,12 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
   });
 
 /**
- * The Ideas Library drawing's picture (spec IL-1): an idea pops up over my
+ * The Ideas Library drawing's picture: an idea pops up over my
  * head, folds into a paper plane and flies into the inbox; Claude takes the
  * card out onto the desk, numbers it, tags it and files it on the bookcase;
  * when I search for it, it is pulled out and comes back to me. Drawn either
- * playing, on the start of a round with its animations (spec IL-3), or as
- * the round's last frame, still (spec IL-4).
+ * playing, on the start of a round with its animations, or as
+ * the round's last frame, still.
  */
 export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
   const playing = isPlaying(kind);
@@ -131,7 +131,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </>
   );
 
-  /** The gap's dashed outline, once the card is pulled out of it (spec IL-4-1, MO-2-8) */
+  /** The gap's dashed outline, once the card is pulled out of it */
   const renderGapOutline = () => (
     <rect
       className={PEN.gapOutline}
@@ -147,7 +147,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </rect>
   );
 
-  /** The filed spine, with its red tag, and the red outline that lights when it is found (spec MO-2-5, MO-2-7) */
+  /** The filed spine, with its red tag, and the red outline that lights when it is found */
   const renderSpine = () => (
     <>
       <g opacity={0}>
@@ -190,7 +190,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </>
   );
 
-  /** The faint dashed line from the pulled-out card back to me (spec IL-4-2) */
+  /** The faint dashed line from the pulled-out card back to me */
   const renderWayBack = () => (
     <path className={PEN.wayBack} d={WAY_BACK} opacity={playing ? 0 : 1}>
       {playing && (
@@ -214,7 +214,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </>
   );
 
-  /** The idea over my head: a red dot that pops up with four short rays (spec MO-2-1) */
+  /** The idea over my head: a red dot that pops up with four short rays */
   const renderIdea = () => (
     <g transform={`translate(${translateTo(SPARK)})`}>
       <g transform="scale(0)">
@@ -246,7 +246,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </g>
   );
 
-  /** The sheet that folds into a paper plane and flies into the inbox (spec MO-2-1, MO-2-2) */
+  /** The sheet that folds into a paper plane and flies into the inbox */
   const renderPlane = () => (
     <g opacity={0}>
       <animate
@@ -324,7 +324,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
   );
 
   /**
-   * The idea as a card (spec MO-2-2 to MO-2-8): it lands in the inbox, is
+   * The idea as a card: it lands in the inbox, is
    * taken out onto the desk, numbered and tagged, files as a spine and
    * comes back out at a slant. While it is in the tray, the tray's front
    * hides its lower part.
@@ -444,7 +444,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </>
   );
 
-  /** The card pulled out of the gap at a slant, as the last frame shows it (spec IL-4-1) */
+  /** The card pulled out of the gap at a slant, as the last frame shows it */
   const renderPulledCard = () => (
     <g
       transform={`translate(${translateTo(CARD_PLACES.pulled)}) rotate(${PULLED_TILT})`}
@@ -453,7 +453,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </g>
   );
 
-  /** Claude, by the desk while it writes on the card, then by the spine (spec MO-2-3 to MO-2-8) */
+  /** Claude, by the desk while it writes on the card, then by the spine */
   const renderClaude = () => (
     <g opacity={0}>
       <animate
@@ -501,7 +501,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </g>
   );
 
-  /** The search box under me, with paper planes typed into it (spec IL-4-3, MO-2-6) */
+  /** The search box under me, with paper planes typed into it */
   const renderSearch = () => (
     <g opacity={playing ? 0 : 1}>
       {playing && (
@@ -554,7 +554,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </g>
   );
 
-  /** The red dot that runs from the card back to me, and the red ring that lights around me (spec MO-2-9) */
+  /** The red dot that runs from the card back to me, and the red ring that lights around me */
   const renderComingBack = () => (
     <>
       <g opacity={0}>
