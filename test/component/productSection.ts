@@ -10,7 +10,7 @@ import {
   PREVIOUS_CASE_LABEL,
   carouselLabel,
 } from '@/components/ui/display-box/constants';
-import {isCssMotion, isShown} from './homePage';
+import {isDrawingsOwnMotion, isShown} from './homePage';
 
 /** A section card, by the name on its seal strip */
 export const card = (name: string) =>
@@ -158,7 +158,7 @@ export const mostMotionsDuring = (
         root instanceof Document
           ? root.getAnimations()
           : root.getAnimations({subtree: true})
-      ).filter(isCssMotion);
+      ).filter(animation => !isDrawingsOwnMotion(animation));
       most = Math.max(most, playing.length);
       if (performance.now() - start < durationMs) {
         requestAnimationFrame(sample);

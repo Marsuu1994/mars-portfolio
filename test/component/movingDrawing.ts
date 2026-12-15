@@ -10,12 +10,15 @@
  */
 import {expect} from 'vitest';
 import {CutEdge} from './demoVideo';
-import {isCssMotion, nextFrames, scrollToInstantly} from './homePage';
+import {isDrawingsOwnMotion, nextFrames, scrollToInstantly} from './homePage';
 
 /** Long enough for a playing drawing's clock to move on several times */
 const CLOCK_CHECK_MS = 200;
 /** Long enough for a drawing that was going to start to have started */
 export const SETTLE_MS = 600;
+
+/** The files a moving drawing's frame loop would run from: the drawings' own, and the hook its player plays by */
+const FRAME_LOOP_SOURCES = ['/site/drawings/', '/ui/useInWindowAndFocused'];
 
 /** Whether an element is drawn on the page */
 export const isDrawn = (element: Element) =>
@@ -33,9 +36,7 @@ export const movingDrawing = (place: () => Element) => {
   const stillSvg = () => images()[1];
   /** The playing drawing's motions: the ones its player starts, not a colour's transition as the theme changes */
   const animations = () =>
-    playingDrawing()
-      .getAnimations({subtree: true})
-      .filter(animation => !isCssMotion(animation));
+    playingDrawing().getAnimations({subtree: true}).filter(isDrawingsOwnMotion);
   /** Where the drawing is in its play, in seconds */
   const playTime = () => {
     const [first] = animations();
@@ -60,28 +61,32 @@ export const movingDrawing = (place: () => Element) => {
    * own frame loop would.
    */
   const howItMoves = async () => {
-    const motions = animations().map(animation => {
-      const effect = animation.effect as KeyframeEffect;
-      const properties = new Set(
-        effect
-          .getKeyframes()
-          .flatMap(keyframe =>
-            Object.keys(keyframe).filter(
-              key =>
-                !['offset', 'computedOffset', 'easing', 'composite'].includes(
-                  key,
-                ),
+    // Every motion in the drawing but a colour's transition, a CSS animation included
+    const motions = playingDrawing()
+      .getAnimations({subtree: true})
+      .filter(animation => !(animation instanceof CSSTransition))
+      .map(animation => {
+        const effect = animation.effect as KeyframeEffect;
+        const properties = new Set(
+          effect
+            .getKeyframes()
+            .flatMap(keyframe =>
+              Object.keys(keyframe).filter(
+                key =>
+                  !['offset', 'computedOffset', 'easing', 'composite'].includes(
+                    key,
+                  ),
+              ),
             ),
-          ),
-      );
-      return {
-        onHtmlElement:
-          effect.target instanceof HTMLElement &&
-          !(effect.target instanceof SVGElement),
-        properties: [...properties].sort(),
-        playState: animation.playState,
-      };
-    });
+        );
+        return {
+          onHtmlElement:
+            effect.target instanceof HTMLElement &&
+            !(effect.target instanceof SVGElement),
+          properties: [...properties].sort(),
+          playState: animation.playState,
+        };
+      });
     const frameRequests: string[] = [];
     const requestFrame = window.requestAnimationFrame;
     window.requestAnimationFrame = callback => {
@@ -97,7 +102,8 @@ export const movingDrawing = (place: () => Element) => {
       motions,
       smil: smilIn(playingDrawing()).length,
       playerFrameRequests: frameRequests.filter(stack =>
-        stack.includes('DrawingPlayer'),
+        // Asked for by the player, the drawings or the hook that tells the player when to play
+        FRAME_LOOP_SOURCES.some(source => stack.includes(source)),
       ).length,
     };
   };

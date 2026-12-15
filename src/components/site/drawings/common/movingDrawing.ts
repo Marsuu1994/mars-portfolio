@@ -79,8 +79,9 @@ export type Motion =
       steps: readonly MotionStep<Placement>[];
     };
 
-/** The curve every eased move of the drawings takes */
-export const DRAWING_EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
+/** The curve every eased move of the drawings takes: its two control points */
+const DRAWING_EASE_POINTS = [0.45, 0, 0.2, 1] as const;
+export const DRAWING_EASE = `cubic-bezier(${DRAWING_EASE_POINTS.join(', ')})`;
 /** A move at an even pace */
 export const LINEAR = 'linear';
 /** A change at once, when the next step is reached */
@@ -267,19 +268,20 @@ const CURVE_STEPS = 24;
 
 /** The drawings' ease (`DRAWING_EASE`) at a share of a move's time: how far the move has got */
 export const drawingEaseAt = (time: number) => {
-  // cubic-bezier(0.45, 0, 0.2, 1): find where the curve's x is `time`, by halving
+  const [firstX, firstY, secondX, secondY] = DRAWING_EASE_POINTS;
   const curve = (progress: number, first: number, second: number) =>
     3 * (1 - progress) * (1 - progress) * progress * first +
     3 * (1 - progress) * progress * progress * second +
     progress * progress * progress;
+  // Find where the curve's x is `time`, by halving
   let low = 0;
   let high = 1;
   for (let round = 0; round < 30; round += 1) {
     const middle = (low + high) / 2;
-    if (curve(middle, 0.45, 0.2) < time) low = middle;
+    if (curve(middle, firstX, secondX) < time) low = middle;
     else high = middle;
   }
-  return curve((low + high) / 2, 0, 1);
+  return curve((low + high) / 2, firstY, secondY);
 };
 
 /**
