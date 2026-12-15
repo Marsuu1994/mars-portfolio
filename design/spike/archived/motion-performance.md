@@ -1,6 +1,6 @@
 # Spike: 动图回到 60 fps，以及 drawing 和 fireworks 的性能方案
 
-**Status: decided** · 2026-12-15（owner 在 PR #126 第 3–6 轮回答，`reviews/pr-126.md`）· Issue #129（drawing 交给 compositor）、#127（fireworks 进 Web Worker）、#128（展示类对象只测行为和性能）· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
+**Status: decided** · 2026-12-15（owner 在 PR #126 第 3–6 轮回答，`reviews/pr-126.md`）· Issue #129（drawing 交给 compositor）、#127（fireworks 进 Web Worker）、#128（展示类对象只测行为和性能）· 已实现：#131（#128）、#132（#127）、#130 和 #133（#129），实现后的测量见「实施之后」· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
 
 > 语言约定：叙述用中文；代码标识、浏览器机制和库名保留英文，第一次出现的都在下面的「术语」里解释。
 
@@ -65,6 +65,51 @@ Owner 在 session 里对最后四个问题的选择：过渡期「不做过渡�
 | 4 | **D6 先出 mockup**（#129）：手写字和搜索字的出现、纸折飞机、harness 虚线框的流动，这三处在任何浏览器里都不能交给 compositor，要换一种画法，由 owner 在 mockup 上决定。然后写 spec、实现。 |
 | 5 | **Fireworks 走 F4：整个搬进 Web Worker**（#127）。F1（先在真机上量）和 F2（降低手机 canvas 的分辨率）作为 #127 的待定问题；F3、F5 不做。 |
 | 6 | **展示类对象只测行为和性能，不测内容**（#128，`harness`）：所有图（静止的和会动的）、demo 视频，以及页面上的动效（背景 fireworks、About 的彩虹和灰雾）。行为指什么时候播、停、接着播，循环，reduced motion，换主题，读者操作时它做什么；性能用 CI 上能稳定跑的检查守，比如动画只用 compositor 能接手的属性、帧率，不直接量主线程的毫秒数。内容（部件、位置、颜色、文字、像素、每一帧）不再有 spec item 和测试，由 owner 在 preview 上看。这一条在 #129 实现之前落地。 |
+
+## 实施之后
+
+三件事都合并之后（2026-12-15，main 在 `6c95e65`），用同一套方法把「改之前」（spike 合并时的 main，`042674d`：drawing 用 SMIL 每秒推 30 帧，fireworks 画在主线程上）和「改之后」各自 build 出来，在同一批里对比。CPU 降速 4 倍，每个场景 3 次取中位数，每次 8 秒。
+
+### 主线程和整个浏览器的 CPU
+
+主线程 ms/s，括号里是整个浏览器的 CPU。页面什么都不动、也没有 fireworks 时，两个版本的主线程都是 1，整个浏览器都是 850 左右。
+
+| 场景 | 改之前 | 改之后 |
+| --- | --- | --- |
+| Spec-Bound Autonomy 桌面，只有 drawing | 368（1162） | **2**（925） |
+| Spec-Bound Autonomy 手机，只有 drawing | 444（1100） | **3**（915） |
+| Idea Library 桌面，只有 drawing | 559（1445） | **9**（959） |
+| Idea Library 手机，只有 drawing | 494（1154） | **8**（925） |
+| Spec-Bound Autonomy 桌面，drawing + fireworks | 622（1632） | **34**（1451） |
+| Spec-Bound Autonomy 手机，drawing + fireworks | 979（1405） | **264**（1296） |
+| Idea Library 桌面，drawing + fireworks | 669（1827） | **41**（1474） |
+| Idea Library 手机，drawing + fireworks | 989（1410） | **258**（1324） |
+
+- **Drawing 几乎不再占主线程**：从 368–559 降到 2–9，而且现在跟着屏幕的刷新率播（这里是 60 fps），之前是 30 fps。trace 里两张图的动画没有一个报「不能交给 compositor」。
+- **Fireworks 的主线程开销从 255–726 降到 5–10**（滚到 Contact、没有 drawing 的场景）。它们的 CPU 并没有消失，只是挪到了 worker 线程上，整个浏览器的 CPU 只少了一点。在有多个核的真机上，这正是想要的：主线程空出来给滚动、点击和页面本身。
+- **整个浏览器的 CPU 也降了**：只有 drawing 时，从比空闲多 250–600 降到多 65–110。
+
+### 帧率和掉帧
+
+drawing 和 fireworks 一起跑时，页面每秒实际画几帧、每秒有几帧没赶上（超过 25 ms）。这组用页面里的 rAF 计数量，见下面的测量说明：
+
+| 场景 | 改之前 | 改之后 |
+| --- | --- | --- |
+| Spec-Bound Autonomy 桌面 | 60 fps · 0.1 | 60 fps · 0 |
+| Spec-Bound Autonomy 手机 | 45 fps · 15 | **60 fps · 0** |
+| Idea Library 桌面 | 57 fps · 3.4 | 60 fps · 0 |
+| Idea Library 手机 | 41 fps · 18 | **60 fps · 0** |
+
+最初让人觉得卡的两件事都没了：drawing 自己从每秒 30 帧变成跟屏幕一样快；手机上 drawing 和 fireworks 叠在一起时的掉帧也没有了。
+
+### 还剩的一处：手机上 fireworks 量位置
+
+手机上 drawing 和 fireworks 一起跑时，主线程还有 258–264 ms/s，桌面只有 34–41。trace 显示这是 fireworks 那边的主线程代码（`fireworksHost.ts` 的 `readLayout`）：worker 每放一朵烟花前，都请主线程把要避开的元素（所有链接和按钮）的位置重新量一遍。量位置会强制浏览器先算样式和布局；这时几十个 compositor 动画正在跑，每次强制计算样式都要连它们的当前值一起算，所以变贵。桌面不用避开元素，就没有这笔开销。它已经比改之前低了约四分之三，也没有造成掉帧；要再省，可以把这些位置缓存起来，只在窗口大小或页面布局变化时重量，而不是每朵烟花都量一次。
+
+### 测量说明
+
+- 第一轮测量在页面里跑了一个 rAF loop 来数帧。改之后，这个 loop 自己会每帧把主线程叫醒，连带浏览器在主线程上更新一遍动画的样式，主线程数字因此虚高 110–150 ms/s（改之前播放器本来就有自己的 rAF loop，不受影响）。所以主线程和 CPU 的表来自第二轮，不数帧；帧率和掉帧的表来自第一轮。
+- 测量用的脚本和只在测量时生效的开关只在 session 里跑，没有进仓库。
 
 ## Trigger · 起因
 
