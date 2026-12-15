@@ -16,8 +16,13 @@
 **动画和渲染**
 
 - **fps**（frames per second）：每秒画多少帧。60 fps 是常见屏幕的刷新率，看起来顺；30 fps 是每两次刷新才画一次。
-- **SMIL**：写在 SVG 里的动画标签（`<animate>`、`<animateTransform>`、`<animateMotion>`），两张 moving drawing 都用它。
-- **WAAPI**（Web Animations API）：用 JS 的 `element.animate()` 做的动画，和 CSS 动画是同一套机制。
+- **SMIL**（Synchronized Multimedia Integration Language）：SVG 自带的动画写法，动画直接写成 SVG 里的标签，挂在要动的形状下面，不需要 JS：
+  - `<animate>` 改一个属性，比如 `opacity` 从 0 到 1；
+  - `<animateTransform>` 做移动、旋转、缩放；
+  - `<animateMotion>` 让一个形状沿着一条路径走。
+
+  两张 moving drawing 的动画全用 SMIL 写。整张 SVG 有一个共用的时钟，可以整体暂停（`pauseAnimations()`），或跳到某一秒（`setCurrentTime()`），`DrawingPlayer` 就是靠这两个方法控制播放。SMIL 的每个值都在主线程上算，算完要重新 paint，浏览器不能把它交给 compositor。
+- **WAAPI**（Web Animations API）：浏览器内置的、用 JS 写动画的接口，不需要装库。写法是 `element.animate(关键帧, {duration, iterations})`，和 CSS 的 `@keyframes` 动画底层是同一套机制。它可以暂停（`pause()`）、跳到某一刻（`currentTime`），也可以查询（`getAnimations()`）。和 SMIL 的关键区别是：只改 `opacity` 或 `transform` 的 WAAPI 动画，浏览器可以整个交给 compositor 跑，主线程每帧不用做事。但同一个元素上只要还有 SMIL，就交不出去。
 - **rAF**（`requestAnimationFrame`）：浏览器每次刷新屏幕前调用一次的回调，用来驱动逐帧的动画。
 - **主线程**：浏览器里跑页面 JS、算样式、排版和 paint 的那条线程。它忙的时候，滚动、点击和动画都会卡。
 - **Paint**：主线程把页面要画什么记成一串绘制命令。
