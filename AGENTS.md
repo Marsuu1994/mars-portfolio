@@ -97,8 +97,10 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
 
 - `ui-verifier`: the browser check (UI Workflow).
-- `write-spec-reviewer`: a spec change written from a design, by the `write-spec` skill, or from the owner's words, by the `change-spec` skill.
-- `implement-spec-reviewer`: a change that builds spec items, by the `implement-spec` or `change-spec` skill, before the push.
+- `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
+- `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+
+A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
 ## UI Workflow
 
