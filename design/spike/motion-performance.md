@@ -2,7 +2,42 @@
 
 **Status: awaiting owner review** · 2026-12-15 · Issue: 待开（owner 同意后开 `design` issue 并链接到这里）· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
 
-> 语言约定：叙述用中文；代码标识、浏览器机制和库名保留英文（SMIL、WAAPI、compositor、paint、raster、halo、`DrawingPlayer`、`line-glow`、OffscreenCanvas、Rive、dotLottie）。**Moving drawing** 指会动的两张图：Spec-Bound Autonomy（下称 SBA）和 Idea Library（下称 IL）。
+> 语言约定：叙述用中文；代码标识、浏览器机制和库名保留英文，第一次出现的都在下面的「术语」里解释。
+
+## 术语
+
+**这份 spike 说的东西**
+
+- **Moving drawing**：站上会动的两张图，Mars Workbench 的 Engineering 卡里的 **Spec-Bound Autonomy**，和 Projects 里的 **Idea Library**。下面的表格直接用这两个名字。
+- **Fireworks**：页面背景里的铅笔烟花。
+- **Halo**：drawing 里每条实线外面那圈金色的光，用 CSS 的 `filter: drop-shadow()` 画两层模糊阴影（代码里是 `line-glow`）。
+- **`DrawingPlayer`**：包在 moving drawing 外面、负责播放和暂停它的组件。
+
+**动画和渲染**
+
+- **fps**（frames per second）：每秒画多少帧。60 fps 是常见屏幕的刷新率，看起来顺；30 fps 是每两次刷新才画一次。
+- **SMIL**：写在 SVG 里的动画标签（`<animate>`、`<animateTransform>`、`<animateMotion>`），两张 moving drawing 都用它。
+- **WAAPI**（Web Animations API）：用 JS 的 `element.animate()` 做的动画，和 CSS 动画是同一套机制。
+- **rAF**（`requestAnimationFrame`）：浏览器每次刷新屏幕前调用一次的回调，用来驱动逐帧的动画。
+- **主线程**：浏览器里跑页面 JS、算样式、排版和 paint 的那条线程。它忙的时候，滚动、点击和动画都会卡。
+- **Paint**：主线程把页面要画什么记成一串绘制命令。
+- **图层（layer）和图层更新**：浏览器把页面分成几层分别画，再叠起来。每次 paint 之后，主线程要把图层重新整理一遍再交出去；trace 里叫 `PaintArtifactCompositor::Update` 和 `Layerize`。
+- **Raster**：把绘制命令变成像素，在另外的线程上做，不占主线程。
+- **Compositor（合成线程）**：把各个图层的像素叠成最终画面的线程。只改 `transform` 或 `opacity` 的动画可以整个交给它，不经过主线程。
+- **Commit**：主线程每帧把这一帧的结果交给 compositor 的那一步。
+- **Canvas 2D、OffscreenCanvas、Web Worker**：Canvas 2D 是 fireworks 用的画布 API；Web Worker 是主线程之外的后台 JS 线程；OffscreenCanvas 让 canvas 可以在 worker 里画。
+- **Sprite**：把画好的一个形状存成一张小图，之后每帧直接贴这张图，不再一笔一笔重画。
+- **`contain: strict`、`will-change: transform`**：两个 CSS 属性，告诉浏览器这个元素里面的变化不影响外面、它要单独成一层，让浏览器少做一些全页的工作。
+
+**测量**
+
+- **CPU 降速 4 倍**：Chrome 开发者工具里的 CPU throttling，把主线程放慢 4 倍，用来模拟中端笔记本或手机。
+- **主线程 ms/s**：主线程每 1 秒里有多少毫秒在忙（Chrome 的 `TaskDuration`），1000 就是满。这是下面表格里的主要数字，越低越好。
+- **整个浏览器的 CPU**：浏览器所有进程每秒用了多少毫秒 CPU，把 raster 和 compositor 线程也算进去，可以超过 1000。表格里写在括号中。
+- **DPR**（device pixel ratio）：一个 CSS 像素对应几个屏幕像素。手机和 Mac 的屏幕通常是 2，画布的像素数是 DPR 的平方倍。
+- **Trace 和 self time**：trace 是 Chrome 记下的每一项工作的耗时，self time 是某一项自己花的时间，不算它调用的其他项。
+- **Headless Chromium**：没有窗口的 Chrome，跑在 cloud container 里；这台机器没有 GPU。
+- **批次**：同一批里的场景连着跑，可以互相比较；不同批次之间数字会漂。
 
 ## Trigger · 起因
 
@@ -16,7 +51,7 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 
 ## 现状
 
-- **Moving drawing**：每张图是一张 inline SVG，里面有 SMIL 动画。SBA 有 37 个动画、196 个元素，其中 55 个带 halo；IL 有 24 个动画、105 个元素，其中 11 个带 halo。动画大多是 `opacity`，还有 `animateTransform`、沿路径走的 `animateMotion`、一个 `stroke-dashoffset` 和两个 `d` 变形。`DrawingPlayer` 停住 SVG 自己的 clock，用 rAF loop 每秒推 30 次。每条实线都带 `line-glow`，也就是两层 `drop-shadow` 的金色 halo，加在每个形状自己身上。
+- **Moving drawing**：每张图是一张 inline SVG，里面有 SMIL 动画。Spec-Bound Autonomy 有 37 个动画、196 个元素，其中 55 个带 halo；Idea Library 有 24 个动画、105 个元素，其中 11 个带 halo。动画大多是 `opacity`，还有 `animateTransform`、沿路径走的 `animateMotion`、一个 `stroke-dashoffset` 和两个 `d` 变形。`DrawingPlayer` 停住 SVG 自己的 clock，用 rAF loop 每秒推 30 次。每条实线都带 `line-glow`，也就是两层 `drop-shadow` 的金色 halo，加在每个形状自己身上。
 - **Fireworks**：两张 `position: fixed` 的 canvas，Canvas 2D 画在主线程上，最多 60 fps，每帧清空重画所有烟花。桌面上最多 22 朵，手机上最多 12 朵。每朵大约 10 条抖动的线，加一遍淡的 echo 和 5–7 个火星。
 
 ## 怎么测的
@@ -36,7 +71,7 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 
 第一批，fireworks 关掉：
 
-| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| 变体 | Spec-Bound Autonomy 桌面 | Spec-Bound Autonomy 手机 | Idea Library 桌面 | Idea Library 手机 |
 | --- | --- | --- | --- | --- |
 | 30 fps（现状） | 285 | 364 | 435 | 340 |
 | 60 fps，原样 | 433 | 574 | 625 | 514 |
@@ -47,14 +82,14 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 
 第二批，fireworks 关掉；括号里是整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内，页面什么都不动时大约 870：
 
-| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| 变体 | Spec-Bound Autonomy 桌面 | Spec-Bound Autonomy 手机 | Idea Library 桌面 | Idea Library 手机 |
 | --- | --- | --- | --- | --- |
 | 30 fps（现状） | 275（1101） | 352（1077） | 356（1329） | 319（1073） |
 | 60 fps，原样 | 427（1280） | 620（1238） | 780（1703） | 540（1247） |
 | 60 fps，opacity 动画改成 WAAPI | 526（1225） | 541（1138） | 681（1474） | 585（1192） |
 | 60 fps，拆层 + WAAPI | 392（1168） | 450（1111） | 528（1406） | 602（1179） |
 
-WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL 时就接不了。SBA 25 个里接了 14 个，IL 13 个里接了 9 个。
+WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL 时就接不了。Spec-Bound Autonomy 25 个里接了 14 个，Idea Library 13 个里接了 9 个。
 
 **结论：60 fps 比 30 fps 多出 150–400 ms/s，上面这些改法都没有稳定省回来。** 有的场景省一点，有的反而更贵，差别大多落在噪声里。
 
@@ -64,14 +99,14 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 | 场景 | `PaintArtifactCompositor::Update` | `Paint` | `Layerize` |
 | --- | --- | --- | --- |
-| SBA 30 fps | 74 | 66 | 23 |
-| SBA 60 fps | 135 | 108 | 43 |
-| SBA 60 fps，opacity 永远不到 0 或 1 | 122 | 90 | 37 |
-| SBA 60 fps，去掉所有 opacity 动画 | 116 | 87 | 36 |
-| SBA 60 fps，只留一个移动的点 | — | 88 | 30 |
-| IL 60 fps | 204 | 132 | 43 |
-| IL 60 fps，只留一个移动的点 | 95 | 123 | — |
-| IL 60 fps，外层加 `contain: strict` 和 `will-change: transform` | 94 | 131 | — |
+| Spec-Bound Autonomy 30 fps | 74 | 66 | 23 |
+| Spec-Bound Autonomy 60 fps | 135 | 108 | 43 |
+| Spec-Bound Autonomy 60 fps，opacity 永远不到 0 或 1 | 122 | 90 | 37 |
+| Spec-Bound Autonomy 60 fps，去掉所有 opacity 动画 | 116 | 87 | 36 |
+| Spec-Bound Autonomy 60 fps，只留一个移动的点 | — | 88 | 30 |
+| Idea Library 60 fps | 204 | 132 | 43 |
+| Idea Library 60 fps，只留一个移动的点 | 95 | 123 | — |
+| Idea Library 60 fps，外层加 `contain: strict` 和 `will-change: transform` | 94 | 131 | — |
 
 （— 是低于前几名、没列出来的项。）
 
@@ -81,7 +116,7 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 第三批，fireworks 关掉；括号里是整个浏览器的 CPU。隔离指 `DrawingPlayer` 的 wrapper 加上 `contain: strict`、`will-change: transform` 和明确的尺寸：
 
-| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| 变体 | Spec-Bound Autonomy 桌面 | Spec-Bound Autonomy 手机 | Idea Library 桌面 | Idea Library 手机 |
 | --- | --- | --- | --- | --- |
 | 30 fps（现状） | 234（1071） | 252（1014） | 321（1290） | 330（1067） |
 | 60 fps，原样 | 367（1223） | 416（1125） | 555（1603） | 516（1217） |
@@ -181,7 +216,7 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
   - `DrawingPlayer` 用它在 60 和 30 之间切换，wrapper 加隔离和 `aspect-ratio`；
   - `constants.ts` 把 30 fps 换成「目标 60 fps，跟不上时 30 fps」和阈值；
   - design language › Motion 的那条改写；
-  - SBA 测 30 fps 的 component test 改成测 60 fps，再加一个跟不上时退到 30 的测试；
+  - Spec-Bound Autonomy 测 30 fps 的 component test 改成测 60 fps，再加一个跟不上时退到 30 的测试；
   - e2e 不用改。
 - **D2**：同上，但不要自适应的部分。
 - **F1**：不改代码。owner 用手机连上电脑，在 Chrome 的 remote debugging 或 Safari 的 Web Inspector 里录 10 秒 Performance，看 fireworks 的 rAF 和 Commit 各占多少。也可以由 session 写一个一键录制的脚本，owner 在自己电脑上跑。
