@@ -1,0 +1,97 @@
+# Spike: 动图回到 60 fps，以及 drawing 和 fireworks 的性能方案
+
+**Status: awaiting owner review** · 2026-12-15 · Issue: 待开（owner 同意后开 `design` issue 并链接到这里）· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
+
+> 语言约定：叙述用中文；代码标识、浏览器机制和库名保留英文（SMIL、WAAPI、compositor、paint、raster、halo、`DrawingPlayer`、`line-glow`、OffscreenCanvas、Rive、dotLottie）。**Moving drawing** 指会动的两张图：Spec-Bound Autonomy（下称 SBA）和 Idea Library（下称 IL）。
+
+## Trigger · 起因
+
+PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近饱和，两张 SMIL drawing 又让它更重。于是 `DrawingPlayer` 把 drawing 的 SMIL clock 停住，用一个 `requestAnimationFrame` loop 每秒推 30 次（`svg.setCurrentTime`），主线程的开销大约减半。代价是动得快的部分（信号点、飞机、卡片）看得出一顿一顿。
+
+这份 spike 回答三件事：
+
+1. 不改画法，能不能让 drawing 回到 60 fps，而主线程开销不比现在的 30 fps 高太多？
+2. 有没有主流的库或渲染方式（Rive、Lottie、WebGL、视频、GIF）更适合这种图？
+3. 背景的 fireworks 有没有同样的空间？
+
+## 现状
+
+- **Moving drawing**：每张图是一张 inline SVG，里面有 SMIL 动画。SBA 有 37 个动画、196 个元素，其中 55 个带 halo；IL 有 24 个动画、105 个元素，其中 11 个带 halo。动画大多是 `opacity`，还有 `animateTransform`、沿路径走的 `animateMotion`、一个 `stroke-dashoffset` 和两个 `d` 变形。`DrawingPlayer` 停住 SVG 自己的 clock，用 rAF loop 每秒推 30 次。每条实线都带 `line-glow`，也就是两层 `drop-shadow` 的金色 halo，加在每个形状自己身上。
+- **Fireworks**：两张 `position: fixed` 的 canvas，Canvas 2D 画在主线程上，最多 60 fps，每帧清空重画所有烟花。桌面上最多 22 朵，手机上最多 12 朵。每朵大约 10 条抖动的线，加一遍淡的 echo 和 5–7 个火星。
+
+<!-- MEASUREMENTS -->
+
+## 主流方案调研
+
+两个 subagent 在 2026-12-15 做了网上调研，链接都在 Sources。下面只列和这个站相关的结论。
+
+### 浏览器怎么画会动的 SVG
+
+- **SMIL 只在主线程上跑。** Blink 在主线程上采样每个 SMIL 值，每个值都要重新算 style 和 paint。同一个元素上只要有 SMIL，CSS 或 WAAPI 动画也不能交给 compositor。Chrome 的工程师 2014 年就说过，SMIL 不会比 JS 的 rAF loop 快。[S1][S2]
+- **SVG 里面的子元素：CSS 或 WAAPI 的 `opacity`、`transform` 动画，各家情况不同。**
+  - Chromium：从 M89 起可以交给 compositor，但有条件：`<use>` 和嵌套的 `<svg>` 不行；transform 动画要求有效 zoom 是 1，而有报告说 Windows 125%、150% 缩放的屏幕也算 zoom 不是 1。[S3][S4]
+  - Firefox：opacity 可以，SVG 上的 transform 还是一个没关的 bug。[S5]
+  - Safari：不行。WebKit 把整张 inline SVG 当成一个 layer 来画；能把 SVG 元素拆成 layer 的新引擎（LBSE）到 2026 年还默认关着。[S6]
+- **一张 inline `<svg>` 是一个 paint layer。** 每一帧，主线程都要把这张 SVG 的 paint 重走一遍，没变的部分从缓存里拿；raster 只重画变了的区域，但区域里的一切都要重画，带 halo 的线也在内。拆成两张叠起来的 `<svg>` 之后，静止的那张不再重画。这一点是从 Blink 的 paint 架构推出来的，没有找到专门讲 SVG 的文档，所以下面实测了。
+- **`filter: drop-shadow()`** 只要它下面或旁边有东西变了，就得重新 raster，模糊半径越大越贵。没有找到它和 SVG `<filter>` 谁便宜的可靠对比。
+
+### 库和渲染方式
+
+| 方案 | 怎么画 | 离开主线程吗 | 体积 | 跟主题变色 | 暂停、跳到某一刻 | 对这个站的代价 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 现在：inline SVG + SMIL | SVG paint | 不 | 0 | CSS 变量，天然支持 | `pauseAnimations`、`setCurrentTime` | — |
+| inline SVG + CSS / WAAPI | SVG；opacity、transform 可交给 compositor | Chromium 部分可以，Safari 不行 | 0 | CSS 变量 | `getAnimations()`、`currentTime` | 改写动画层，测试改读法 |
+| GSAP（2025 年起全部免费）、Motion | JS 写 style 和属性 | 不；Motion 的 WAAPI 加速只对 HTML 元素可靠 | 约 3–27 KB | CSS 变量 | 有 | paint 开销和现在一样，只是换了写法 |
+| Rive（`@rive-app/webgl2`） | WASM + WebGL2 | 渲染在 GPU，逻辑仍在主线程 | 约 650 KB（brotli） | view model 里的颜色 | 有 | 在 Rive 编辑器里重画每张图；免费版导出带 splash，去掉要付费 |
+| dotLottie（`@lottiefiles/dotlottie-web`） | ThorVG WASM 画在 canvas 上 | `DotLottieWorker` 可以整个放进 worker | 约 500 KB | theme、slot | 有 | 要用 After Effects 或 LottieFiles 重做；文字和线不再是 DOM |
+| 预渲染视频（AV1/HEVC，带 alpha） | 硬件解码 | 是 | 每个主题 0.5–1 MB | 不行，每个主题一份文件 | 有 | 文字栅格化，放大会糊；Safari 的 alpha 要 HEVC，只能在 Mac 上编码 |
+| GIF | 浏览器解码 | 大部分是 | 几 MB | 不行 | 没有 API | 见下 |
+
+**GIF 不适合。** 一帧最多 256 色，透明只有全透和不透两档，halo 会出毛边。帧间隔以 1/100 秒为单位：60 fps 写不进去，≤10ms 的间隔浏览器还会当成 100ms，最快 50 fps，而 20ms 一帧对不上 60 Hz 屏幕，会抖。同样的动画，GIF 3.7 MB，WebM 只要 341 KB。[S7][S8]
+
+**Rive 和 dotLottie** 是做「插画动起来」的主流工具，Duolingo 的角色用 Rive，Chrome 首页用 Lottie。它们快，是因为画在 canvas 或 GPU 上，dotLottie 还能放进 worker。代价是：
+
+- 每张图要在它们的编辑器里重做；
+- 多 500–650 KB 的 WASM；
+- 图里的字不再是 DOM 文字；
+- 跟主题变色要另外接。
+
+这个站的图是 React 组件、用主题变量画的（AGENTS.md › Page structure），换成它们等于换掉整个画图的方式。
+
+### Fireworks（Canvas 2D）
+
+- **把每朵烟花缓存成 bitmap（sprite）。** 烟花炸开之后形状就不变了，之后只是变淡。所以可以在它完全张开的那一刻，把它画进一张 `OffscreenCanvas`，之后每帧只 `drawImage` 一次，代替几十条 `lineTo`。MDN 的 canvas 优化指南把这条放在第一位，下面也实测了。[S9]
+- **把现在的 Canvas 2D 代码整个搬进 Web Worker**（`transferControlToOffscreen`）。主线程每帧的开销几乎变成 0。2D context 在 worker 里从 Safari 16.4、Chrome 69、Firefox 105 起都支持。要做的事：
+  - 主线程把要避开的元素的位置、主题颜色、DPR、窗口大小和 focus 状态发给 worker；
+  - React StrictMode 会 mount 两次，而一个 canvas 只能 transfer 一次，要防一下；
+  - 在 production build 里测一下 Turbopack 打出来的 worker。[S10][S11]
+- **WebGL**（instanced quad 画线，用 shader 按时间算位置）可以让 CPU 每帧几乎不做事，但铅笔的抖动线要在 GLSL 里重写，工作量最大。另外，Chrome 正在去掉没有 GPU 时的 SwiftShader 后备，CI 里的 headless Chromium 可能拿不到 WebGL context。[S12][S13]
+- **现成的包**（tsParticles、fireworks-js、Proton、canvas-confetti）画的都是通用的「火箭加光点」，没有一个能画出铅笔烟花，而且除了 canvas-confetti 的 `useWorker`，都在主线程上画。不推荐。
+
+## 推荐
+
+<!-- RECOMMENDATION -->
+
+## Open questions
+
+<!-- QUESTIONS -->
+
+## Sources
+
+- [S1] Chromium SVG animation and SMIL, read from the source (third party): https://github.com/gridaco/nothing/blob/main/docs/wg/research/chromium/svg/animation-and-smil.md
+- [S2] www-svg, 2014-06, on Blink's SMIL: https://lists.w3.org/Archives/Public/www-svg/2014Jun/0041.html
+- [S3] Chrome, hardware-accelerated SVG animations (M89): https://developer.chrome.com/blog/hardware-accelerated-animations
+- [S4] A 2026 report of Chromium's SVG compositing limits: https://github.com/rullerzhou-afk/clawd-on-desk/pull/1303
+- [S5] Mozilla bug 779599: https://bugzilla.mozilla.org/show_bug.cgi?id=779599
+- [S6] Status of LBSE in WebKit: https://wpewebkit.org/blog/status-of-lbse-in-webkit.html
+- [S7] web.dev, replace GIFs with videos: https://web.dev/articles/replace-gifs-with-videos
+- [S8] Jake Archibald, video with transparency (2024): https://jakearchibald.com/2024/video-with-transparency/
+- [S9] MDN, optimizing canvas: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
+- [S10] web.dev, OffscreenCanvas: https://web.dev/articles/offscreen-canvas
+- [S11] Next.js 16.2, Turbopack workers: https://nextjs.org/blog/next-16-2-turbopack
+- [S12] regl-gpu-lines, instanced line rendering: https://github.com/rreusser/regl-gpu-lines/
+- [S13] Chromium, SwiftShader fallback removal: https://chromium.googlesource.com/chromium/src/+/da170c2267b2201954efe1c8fa5d2d89ab09f7bf/docs/gpu/swiftshader.md
+- [S14] Motion, web animation performance tier list (2025): https://motion.dev/magazine/web-animation-performance-tier-list
+- [S15] Rive runtime sizes: https://rive.app/docs/runtimes/runtime-sizes.md
+- [S16] dotLottie web: https://github.com/LottieFiles/dotlottie-web
+- [S17] GSAP becomes free: https://webflow.com/blog/gsap-becomes-free
