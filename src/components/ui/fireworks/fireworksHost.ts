@@ -1,12 +1,9 @@
 import {Theme, readTheme, subscribeToTheme} from '../theme/currentTheme';
-import {
-  FIREWORKS_AVOID_SELECTOR,
-  FIREWORKS_SHEET_SELECTOR,
-  MAX_PIXEL_RATIO,
-} from './constants';
+import {FIREWORKS_SHEET_SELECTOR, MAX_PIXEL_RATIO} from './constants';
 import {REDUCED_MOTION_QUERY} from '../motion';
 import {DESKTOP_QUERY} from '../screens';
-import {avoidArea, canvasPanes} from './fireworkGeometry';
+import {canvasPanes} from './fireworkGeometry';
+import {watchFireworksLayout} from './fireworksLayout';
 import {
   type FireworksLayout,
   type FireworksViewport,
@@ -64,21 +61,6 @@ const readViewport = (): FireworksViewport => {
   };
 };
 
-const readLayout = (): FireworksLayout => {
-  const {scrollY} = window;
-  const isDesktop = window.matchMedia(DESKTOP_QUERY).matches;
-  return {
-    scrollY,
-    pageHeight: document.documentElement.scrollHeight,
-    avoid: isDesktop
-      ? []
-      : Array.from(document.querySelectorAll(FIREWORKS_AVOID_SELECTOR))
-          .map(element => element.getBoundingClientRect())
-          .filter(rect => rect.width > 0)
-          .map(rect => avoidArea(rect, scrollY)),
-  };
-};
-
 const isInk = () => readTheme() === Theme.Ink;
 
 /** Place each canvas over the pane of the window it covers. */
@@ -97,6 +79,7 @@ const placeCanvases = (
 const startSession = (
   canvases: HTMLCanvasElement[],
   viewport: FireworksViewport,
+  layout: FireworksLayout,
 ): Session => {
   const worker = new Worker(new URL('./fireworks.worker.ts', import.meta.url), {
     type: 'module',
@@ -111,7 +94,7 @@ const startSession = (
       still: window.matchMedia(REDUCED_MOTION_QUERY).matches,
       isInk: isInk(),
       viewport,
-      layout: readLayout(),
+      layout,
     },
     offscreen,
   );
@@ -137,29 +120,34 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
   }
   const viewport = readViewport();
   placeCanvases(canvases, viewport);
+  const layout = watchFireworksLayout();
   const kept = sessions.get(canvases[0]);
   if (kept) clearTimeout(kept.ending);
-  const session = kept ?? startSession(canvases, viewport);
+  const session = kept ?? startSession(canvases, viewport, layout.read());
   current = session;
   const {worker, snapshots} = session;
 
   const resize = () => {
     const next = readViewport();
     placeCanvases(canvases, next);
+    layout.forget();
     post(session, {
       type: ToFireworksWorker.Resize,
       viewport: next,
-      layout: readLayout(),
+      layout: layout.read(),
     });
   };
-  const scroll = () =>
-    post(session, {type: ToFireworksWorker.Scroll, scrollY: window.scrollY});
+  const scroll = () => {
+    const {scrollY} = window;
+    layout.scrolled(scrollY);
+    post(session, {type: ToFireworksWorker.Scroll, scrollY});
+  };
   const play = () => post(session, {type: ToFireworksWorker.Play});
   const stand = () => post(session, {type: ToFireworksWorker.Stand});
   const answer = ({data}: MessageEvent<FromFireworksWorkerMessage>) => {
     switch (data.type) {
       case FromFireworksWorker.NeedLayout:
-        post(session, {type: ToFireworksWorker.Layout, layout: readLayout()});
+        post(session, {type: ToFireworksWorker.Layout, layout: layout.read()});
         return;
       case FromFireworksWorker.Snapshot:
         snapshots.get(data.id)?.(data.frames);
@@ -187,6 +175,7 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
   window.addEventListener('blur', stand);
 
   return () => {
+    layout.stop();
     unsubscribe();
     worker.removeEventListener('message', answer);
     window.removeEventListener('resize', resize);
