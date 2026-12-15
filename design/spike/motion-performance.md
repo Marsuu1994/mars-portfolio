@@ -1,6 +1,6 @@
 # Spike: 动图回到 60 fps，以及 drawing 和 fireworks 的性能方案
 
-**Status: awaiting owner review** · 2026-12-15 · Issue: 待开（owner 同意后开 `design` issue 并链接到这里）· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
+**Status: decided** · 2026-12-15（owner 在 PR #126 第 3–6 轮回答，`reviews/pr-126.md`）· Issue #129（drawing 交给 compositor）、#127（fireworks 进 Web Worker）、#128（展示类对象只测行为和性能）· 起因：PR #119 把两张 moving drawing 降到 30 fps 之后，owner 觉得有点卡，想在保持 60 fps 顺滑的前提下找别的优化手段，并 research 主流方案（package、WebGL 等），fireworks 一起看。
 
 > 语言约定：叙述用中文；代码标识、浏览器机制和库名保留英文，第一次出现的都在下面的「术语」里解释。
 
@@ -43,6 +43,28 @@
 - **Trace 和 self time**：trace 是 Chrome 记下的每一项工作的耗时，self time 是某一项自己花的时间，不算它调用的其他项。
 - **Headless Chromium**：没有窗口的 Chrome，跑在 cloud container 里；这台机器没有 GPU。
 - **批次**：同一批里的场景连着跑，可以互相比较；不同批次之间数字会漂。
+
+## Decision
+
+Owner 在 PR #126 里的话：
+
+> draweing可以先否决d1，d8，必须要做成60fps。我还在想现在我感觉卡是不是烟花 + svg动图俩加在一起搞的，是不是可以烟花用webwork来，剩下的就是svg的东西了？
+
+> 这个测试值得吗？其实我觉得没什么必要每个细节都测试，尤其是image，我看一遍没什么问题就好了，主要是performance，还有那种比如unfocus就停下这种？
+
+> 没问题那就定档用compositor做，然后烟花web worker这个你开个issue。然后我想干脆趁这个机会统一一下我的drawing和demo这种能动的不能动的展示的object，全部不需要对内容进行测试，只测试行为和performance。
+> spike可以定档了。
+
+Owner 在 session 里对最后四个问题的选择：过渡期「不做过渡」；规则范围「所有图、demo 和动效」；规则改动「单独开 harness issue」；D6 的 issue「现在开」。
+
+| # | 决定 |
+| --- | --- |
+| 1 | **Drawing 必须 60 fps。** D1（保持 30 fps）和 D8（视频或 GIF）否决。 |
+| 2 | **Drawing 走 D6：会动的部分交给 compositor。** 每个会动的部分离开图的 SVG，变成叠在图上的 HTML 元素，里面包一张只画它自己的小 SVG，只用 WAAPI 动 `transform` 和 `opacity`；静止的部分、颜色、主题、文字和 halo 不变；`DrawingPlayer` 直接控制这些动画，不再跑 rAF loop。D7（dotLottie）不做。 |
+| 3 | **不做过渡。** D6 做完之前，两张图保持 30 fps；D2、D3、D4 和 D5 都不做。 |
+| 4 | **D6 先出 mockup**（#129）：手写字和搜索字的出现、纸折飞机、harness 虚线框的流动，这三处在任何浏览器里都不能交给 compositor，要换一种画法，由 owner 在 mockup 上决定。然后写 spec、实现。 |
+| 5 | **Fireworks 走 F4：整个搬进 Web Worker**（#127）。F1（先在真机上量）和 F2（降低手机 canvas 的分辨率）作为 #127 的待定问题；F3、F5 不做。 |
+| 6 | **展示类对象只测行为和性能，不测内容**（#128，`harness`）：所有图（静止的和会动的）、demo 视频，以及页面上的动效（背景 fireworks、About 的彩虹和灰雾）。行为指什么时候播、停、接着播，循环，reduced motion，换主题，读者操作时它做什么；性能用 CI 上能稳定跑的检查守，比如动画只用 compositor 能接手的属性、帧率，不直接量主线程的毫秒数。内容（部件、位置、颜色、文字、像素、每一帧）不再有 spec item 和测试，由 owner 在 preview 上看。这一条在 #129 实现之前落地。 |
 
 ## Trigger · 起因
 
@@ -294,13 +316,7 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 
 ## Open questions
 
-1. **Drawing 的帧率**：必须 60 fps（D1、D8 已否决）。D2 直接 60，还是 D3 自适应（默认 60、慢的设备跟不上时退到 30）？
-2. **D4 外层隔离**一起做吗？它不改变外观。
-3. **D6 要不要做**，接在 D3 + D4 之后？要做的话，三处画面变化你能接受吗？手写字和搜索字改成一个词一个词淡入；纸折飞机改成淡入淡出加缩放；虚线框的流动保留在主线程，或者换一种表现。
-4. **Drawing 的画面还要不要用测试守？** 现在两张图的 spec 逐条写了画面（每个时刻什么在哪），每条都有测试。改成：spec 只留行为和性能，画面由你在 preview 上看过即可。这是改规则（`design/specs/README.md` 要求每个 item 都有测试守），做的话单独开一个 `harness` issue，或者放进 D6 的 spec 那一步。
-5. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
-6. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
-7. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
+全部已回答，见 Decision：帧率（决定 1）、外层隔离和过渡（决定 3）、D6 与三处画面变化（决定 2、4）、测试范围（决定 6）、fireworks 的真机测量和分辨率（决定 5，转给 #127）、issue（#127、#128、#129）。
 
 ## Sources
 
