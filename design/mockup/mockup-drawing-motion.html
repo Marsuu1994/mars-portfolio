@@ -260,32 +260,31 @@ svg{overflow:visible;display:block}
   <div class="doc">
   <div class="kicker">spec 大纲 · outline</div>
   <h1>spec 大纲</h1>
-  <p class="muted">按定下的画法（1A、2B、3B）写。按 #128 的规则，图的内容（部件、位置、每一帧）不再有 spec item 和测试，只写行为和性能；下面只列这次会变的条目。</p>
+  <p class="muted">按定下的画法（1A、2B、3B）写。#128 定了图只写行为和性能（<code>design/specs/README.md</code> › Displayed objects）：三处的画法是图的内容，不进 spec，由 owner 在 Vercel preview 上看；spec 只多一条性能条目。</p>
 
   <h2>Context</h2>
   <ul>
-    <li>两张 moving drawing 的会动部分是叠在图上的 HTML 元素，只用 WAAPI 动 <code>transform</code> 和 <code>opacity</code>，跟着屏幕的刷新率播（不再是 30 fps）。</li>
+    <li>不变：两张图的 Context 已经只说它讲什么、spec 只管怎么播。</li>
   </ul>
 
-  <h2>idea-library-drawing.md</h2>
+  <h2>spec-bound-autonomy-drawing.md · Motion</h2>
   <ul>
-    <li><b>MO-2-1</b>（改）：纸沿折痕合上，再从同一条折痕张开成纸飞机（2B）。</li>
-    <li><b>MO-2-4</b>（不变）：Claude 在卡片上从左到右写 NO. 043，再贴红 tag（1A，看起来和现在一样）。</li>
-    <li><b>MO-2-6</b>（不变）：搜索框出现，paper planes 从左到右打进去（1A）。</li>
+    <li><b>MO-6</b>（新）：图动得顺，跟着屏幕的刷新率：普通屏幕每秒 60 帧，更快的屏幕更多；页面在忙别的事（比如 fireworks）时也一样顺。测试：图在播放时，每个动画都是 HTML 元素上只动 <code>transform</code> / <code>opacity</code> 的 WAAPI 动画，图里没有 SMIL，播放器没有 rAF loop。</li>
+    <li>MO-1 到 MO-5（不变）：什么时候播、停、接着播，循环约 14 s，换主题不重播，reduced motion 下不动。测试改成读 WAAPI 动画的时钟。</li>
   </ul>
 
-  <h2>spec-bound-autonomy-drawing.md</h2>
+  <h2>idea-library-drawing.md · Motion</h2>
   <ul>
-    <li><b>MO-2-1 / MO-2-3</b>（不变）：harness 的虚线框走大约 1 s（3B，看起来和现在一样）。</li>
+    <li><b>MO-7</b>（新）：和上面的 MO-6 同一句。</li>
+    <li>MO-1、MO-3、MO-5、MO-6（不变），测试同上。</li>
   </ul>
 
-  <h2>性能（#128 的条目，两张图共用）</h2>
+  <h2>不进 spec 的（内容，owner 在 preview 上看）</h2>
   <ul>
-    <li>播放时，图里每个动画都是 HTML 元素上只动 <code>transform</code> / <code>opacity</code> 的 WAAPI 动画；图的 SVG 里没有 SMIL。</li>
-    <li>播放器没有 rAF loop：开始、暂停、继续只调动画的 <code>play()</code> / <code>pause()</code>。</li>
-      </ul>
+    <li>写 NO. 043 和打 paper planes 的遮罩横移揭开（1A），纸合拢再展开成飞机（2B），harness 虚线分四边平移（3B）。</li>
+  </ul>
 
-  <h2>design-language/README.md › Motion</h2>
+  <h2>design-language/README.md › Motion（实现时改）</h2>
   <ul>
     <li>「A drawing that moves draws 30 frames a second」改成：会动的图只动 compositor 能接手的属性，跟着屏幕的刷新率播。</li>
   </ul>
