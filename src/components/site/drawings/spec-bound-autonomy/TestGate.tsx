@@ -81,7 +81,7 @@ const timing = smilTiming(playLength);
  * at its right end. While the drawing plays, the lock opens as
  * a signal leaves the gate tested, and a gate that fails keeps its lock shut
  * and red, with a red cross beside it. A lock changes between
- * shut and open at once (MO-2).
+ * shut and open at once.
  */
 export const TestGate = ({
   gate: {name, specId, rowY, failsFirstRound},

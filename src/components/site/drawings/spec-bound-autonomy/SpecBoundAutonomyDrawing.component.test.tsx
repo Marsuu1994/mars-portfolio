@@ -163,6 +163,12 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await wait(SETTLE_MS);
       expect(isDrawn(stillSvg())).toBe(true);
       expect(isDrawn(playingSvg())).toBe(false);
+      // The still frame carries no animation of its own, SMIL or CSS
+      expect(
+        stillSvg().querySelectorAll(
+          'animate, animateMotion, animateTransform, set',
+        ),
+      ).toHaveLength(0);
       expect(stillSvg().getAnimations({subtree: true})).toHaveLength(0);
       expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
