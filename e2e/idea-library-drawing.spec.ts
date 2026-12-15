@@ -2,8 +2,7 @@
 //
 // The Ideas Library drawing's journeys, on the home page. Everything else is
 // held by the component tests (test/README.md › Which layer).
-import {type Locator, type Page, expect} from '@playwright/test';
-import {readIdeaLibrary} from '../test/ideaLibrary';
+import {type Page, expect} from '@playwright/test';
 import {playback} from '../test/drawingPlayback';
 import {openHomePage, test} from '../test/homePage';
 
@@ -17,39 +16,16 @@ const playingSvg = (page: Page) =>
     .locator('svg')
     .first();
 
-/** The steps of a round the drawing shows now: the plane in flight, the card filed as a spine, and the card found and pulled out */
-const stepsShown = async (svg: Locator) => {
-  const {
-    plane,
-    spine,
-    card: {shown, tilt},
-  } = await svg.evaluate(readIdeaLibrary);
-  return {
-    flying: plane.shown === 1,
-    filed: spine.shown === 1,
-    found: shown === 1 && tilt < -5,
-  };
-};
-
-test('idea-library-drawing:J1 idea-library-drawing:J1-1 idea-library-drawing:J1-2 idea-library-drawing:J2 watching the drawing: in the window it plays a round, from the plane to the card found, and holds its last frame; scrolled away it pauses, and back it goes on', async ({
+test('idea-library-drawing:J1 idea-library-drawing:J1-1 idea-library-drawing:J1-2 idea-library-drawing:J2 watching the drawing: in the window it plays; scrolled away it pauses, and back it goes on', async ({
   page,
 }) => {
   await openHomePage(page);
   const svg = playingSvg(page);
   let pausedAt = 0;
 
-  await test.step('idea-library-drawing:A1 scroll to Projects until the Ideas Library box picture is in the window: it plays a round, from the plane flying to the card found, and holds its last frame', async () => {
+  await test.step('idea-library-drawing:A1 scroll to Projects until the Ideas Library box picture is in the window: it plays', async () => {
     await svg.scrollIntoViewIfNeeded();
     await expect.poll(async () => (await playback(svg)).running).toBe(true);
-    await expect
-      .poll(async () => (await stepsShown(svg)).flying, {timeout: 4000})
-      .toBe(true);
-    await expect
-      .poll(async () => (await stepsShown(svg)).filed, {timeout: 8000})
-      .toBe(true);
-    await expect
-      .poll(() => stepsShown(svg), {timeout: 8000})
-      .toEqual({flying: false, filed: false, found: true});
   });
 
   await test.step('idea-library-drawing:A1 scroll away, back to the top of the page: it pauses', async () => {

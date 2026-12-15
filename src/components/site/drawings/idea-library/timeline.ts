@@ -1,7 +1,7 @@
 /**
  * When everything in the Ideas Library drawing moves, in seconds from the
  * start of each loop, and the SMIL timing each moving part takes (spec
- * MO-2, MO-3). A round lasts 11.4 seconds; the drawing holds its last frame
+ * MO-3). A round lasts 11.4 seconds; the drawing holds its last frame
  * for two, then everything that moved fades out together and the loop
  * starts again.
  */

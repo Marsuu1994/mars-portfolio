@@ -51,7 +51,29 @@ Nor do the Play and Replay buttons over the Mars Workbench demo video: a video l
 
 ## Drawing lines
 
-A drawing's firm lines, outlines and solid shapes that aren't words are `--line` (or `--line-strong`, where the drawing drew them in `--ink`), and each carries `--line-glow` through one utility in `globals.css` that sets `filter: var(--line-glow)`. Its words keep `--ink` and `--ink-soft`, so they neither change nor glow, and its quiet lines keep `--ink-muted` and `--ink-faint`. The halo goes on each firm line, never on a group or the whole drawing, which would make the words glow too. In ink the line is white gold and the gold is only in its halo; in paper it is a warm ink with a fainter gold halo, since the same light on pale paper would only blur the line. The shadows' radii are in the drawing's own units, so the halo scales with the drawing. On a card, `--line` is 13.2:1 in ink, and 10.9:1 in paper; `--line-strong` 12.6:1 in paper. What the reader sees is `design/specs/common/drawing-lines.md`.
+A firm line is a line, an outline or a solid shape in a drawing that isn't a word.
+
+### Colours
+
+- Firm lines: `--line`, or `--line-strong` where the drawing drew them in `--ink`.
+- Words: `--ink` and `--ink-soft`, so they neither change nor glow.
+- Quiet lines: `--ink-muted` and `--ink-faint`.
+
+### The halo
+
+- What carries it: each firm line, through one utility in `globals.css` that sets `filter: var(--line-glow)`.
+- Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
+- How it scales: the shadows' radii are in the drawing's own units, so the halo grows and shrinks with the drawing.
+
+### In each theme
+
+- Ink: the line is white gold, and the gold is only in its halo.
+- Paper: the line is a warm ink with a fainter gold halo, since the same light on pale paper would only blur the line.
+
+### Contrast on a card
+
+- `--line`: 13.2:1 in ink, 10.9:1 in paper.
+- `--line-strong`: 12.6:1 in paper.
 
 ## Contrast method & bars
 

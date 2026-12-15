@@ -16,7 +16,7 @@ A drawing's words are part of the drawing, and stay in its file.
 
 ## Lines
 
-Every firm line in a drawing carries the gold halo (`design/specs/common/drawing-lines.md`). The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines.
+Every firm line in a drawing carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines. How the lines look is checked by eye on the preview, not by a spec item or a test (`design/specs/README.md` › Displayed objects).
 
 ### What is a firm line
 

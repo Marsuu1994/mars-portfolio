@@ -118,7 +118,7 @@ const lightUp = (start: number, steps: readonly number[]) => ({
 });
 
 /**
- * The Spec-Bound Autonomy drawing's picture (spec SBA-1): I write the spec
+ * The Spec-Bound Autonomy drawing's picture: I write the spec
  * onto a stele; it goes into the harness, where Claude builds from it; the
  * build forks to four test gates in a column, each checking one spec item,
  * and they meet again at the join, so the build ships to prod, the Mars
@@ -192,7 +192,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   );
 
   /**
-   * REDO in its two states (spec SBA-4): grey at rest, and red from the
+   * REDO in its two states: grey at rest, and red from the
    * join's red ring until the signal is back in the harness. While the
    * drawing plays the red one lies over the grey one and shows only then;
    * the still frame, the moment the build goes back, shows the red one.
@@ -306,7 +306,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         height={HARNESS_BOTTOM - HARNESS_TOP}
         rx={3}
       />
-      {/* Its dashed box runs while Claude builds (spec MO-2-1, MO-2-3) */}
+      {/* Its dashed box runs while Claude builds */}
       <rect
         className={PEN.boundary}
         x={HARNESS_LEFT + 6}
@@ -455,7 +455,7 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
       />
 
-      {/* The way back, from the join to the harness (spec SBA-4) */}
+      {/* The way back, from the join to the harness */}
       {renderWayBack()}
 
       {/* The signals run under the gates, the join and the app, so they go in and out of them */}

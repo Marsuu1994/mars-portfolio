@@ -20,7 +20,7 @@ const LOCK_HEIGHT = 7.5;
 const CROSS_INSET = 4;
 const CROSS_HALF = 3;
 
-/** Where a gate's test stands, as its lock shows it (spec SBA-3) */
+/** Where a gate's test stands, as its lock shows it */
 enum LockState {
   /** Not yet tested: shut, a firm line with the gold halo */
   Untested = 'untested',
@@ -78,10 +78,10 @@ const timing = smilTiming(playLength);
 
 /**
  * One gate: the kind of test it names, the spec item it checks, and its lock
- * at its right end (spec SBA-2-2). While the drawing plays, the lock opens as
+ * at its right end. While the drawing plays, the lock opens as
  * a signal leaves the gate tested, and a gate that fails keeps its lock shut
- * and red, with a red cross beside it (SBA-3, MO-2). A lock changes between
- * shut and open at once (MO-2).
+ * and red, with a red cross beside it. A lock changes between
+ * shut and open at once.
  */
 export const TestGate = ({
   gate: {name, specId, rowY, failsFirstRound},
@@ -135,7 +135,7 @@ export const TestGate = ({
     );
   };
 
-  /** Each state the lock takes in a loop, shown only while it holds; it switches at once (spec MO-2) */
+  /** Each state the lock takes in a loop, shown only while it holds; it switches at once */
   const renderPlayingLock = () =>
     LOCK_STATES.filter(
       state =>
