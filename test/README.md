@@ -59,8 +59,8 @@ Each item's layer is decided before it is built. When none of the three fits an 
 
 A displayed object (`design/specs/README.md` › Displayed objects: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
 
-- **Behaviour**: whether it plays, read off its clock or its running animations (a drawing's `getCurrentTime()`, a video's `paused` and `currentTime`, `getAnimations()`, or whether a canvas's pixels change at all), never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it.
-- **Performance**: a check CI holds steadily on any machine, such as how many times a second a drawing moves on, or that a moving drawing's animations are compositor-only (`transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread). Never a measure of main-thread milliseconds, which swings from run to run.
+- **Behaviour**: whether it plays, read off its clock or its running animations (a moving drawing's Web Animations and their `currentTime`, a video's `paused` and `currentTime`, `getAnimations()`, or whether a canvas's pixels change at all), never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it.
+- **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only (`transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread). Never a measure of main-thread milliseconds, which swings from run to run.
 - **Never its content**: no test reads its parts or where they sit within it, its colours, its words, its pixels (a firework's shape, colour or size), or films it frame by frame, and no helper exists to read them. Where on the page a motion goes off, and how many of it show, is behaviour, and a test may read the canvas's pixels for it. The owner checks those by eye on the Vercel preview.
 
 ## Unit

@@ -164,12 +164,21 @@ export const expectCurrent = async (index: number) => {
     .toEqual(dotLooks().map((_, dotIndex) => dotIndex === index));
 };
 
+/** Whether a motion is a CSS transition or animation, rather than a moving drawing's, which its player starts */
+export const isCssMotion = (animation: Animation) =>
+  animation instanceof CSSTransition || animation instanceof CSSAnimation;
+
 /** The CSS transitions and animations playing on an element, with their lengths in ms */
 export const motionsOn = (element: Element) =>
   element.getAnimations().map(motionOf);
 
-/** The motions playing anywhere on the page */
-export const motionsOnPage = () => document.getAnimations().map(motionOf);
+/** The CSS transitions and animations playing anywhere on the page */
+export const motionsOnPage = () =>
+  document
+    .getAnimations()
+    // A moving drawing's own motions, which a script starts, are held by its own tests
+    .filter(isCssMotion)
+    .map(motionOf);
 
 /** The transitions playing anywhere on the page: what fades from one look to another */
 export const transitionsOnPage = () =>

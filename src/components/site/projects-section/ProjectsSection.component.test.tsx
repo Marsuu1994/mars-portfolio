@@ -5,6 +5,7 @@ import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
+import {smilIn} from '../../../../test/component/movingDrawing';
 import {
   expectOneToARow,
   expectTwoToARow,
@@ -161,8 +162,8 @@ describe('projects section', () => {
         const picture = pictureOf(name);
         // The drawing that shows: a drawing that moves also holds its still frame, shown only under reduced motion
         const drawings = Array.from(
-          picture.querySelectorAll('svg[role="img"]'),
-        ).filter(svg => svg.getClientRects().length > 0);
+          picture.querySelectorAll('[role="img"]'),
+        ).filter(drawing => drawing.getClientRects().length > 0);
         expect(drawings).toHaveLength(1);
         const [drawing] = drawings;
         expect(drawing.getAttribute('aria-label')).toBe(
@@ -209,7 +210,8 @@ describe('projects section', () => {
       const motions = mostMotionsDuring(section, 1000);
       section.scrollIntoView({behavior: 'instant'});
       await nextFrames(1);
-      const drawingOf = (name: string) => pictureOf(name).querySelector('svg')!;
+      const drawingOf = (name: string) =>
+        pictureOf(name).querySelector('[role="img"]')!;
       for (const name of BOX_NAMES.filter(other => other !== IDEA_LIBRARY)) {
         const {opacity, transform, visibility} = getComputedStyle(
           drawingOf(name),
@@ -222,18 +224,24 @@ describe('projects section', () => {
       }
       expect(await motions).toBe(0);
       // Of every picture, only the Ideas Library drawing has a motion of its own
-      const moving = Array.from(section.querySelectorAll('svg')).filter(
-        svg =>
-          svg.querySelector('animate, animateMotion, animateTransform, set') !==
-            null || svg.getAnimations({subtree: true}).length > 0,
+      const moving = Array.from(
+        section.querySelectorAll('[role="img"]'),
+      ).filter(
+        drawing =>
+          smilIn(drawing).length > 0 ||
+          drawing.getAnimations({subtree: true}).length > 0,
       );
       expect(moving).toEqual([drawingOf(IDEA_LIBRARY)]);
       // and it is moving
-      const ideaLibrary = drawingOf(IDEA_LIBRARY) as unknown as SVGSVGElement;
+      const ideaLibrary = drawingOf(IDEA_LIBRARY);
       ideaLibrary.scrollIntoView({block: 'center', behavior: 'instant'});
       await expect
-        .poll(() => ideaLibrary.getCurrentTime(), {timeout: 3000})
-        .toBeGreaterThan(0.2);
+        .poll(
+          () =>
+            Number(ideaLibrary.getAnimations({subtree: true})[0].currentTime),
+          {timeout: 3000},
+        )
+        .toBeGreaterThan(200);
     });
 
     it('projects-section:R1 clicking the pictures does nothing: View more is the only way in', async () => {
@@ -245,7 +253,7 @@ describe('projects section', () => {
       ).toEqual(BOX_NAMES.map(() => 'View more →'));
       const addressAtRest = window.location.href;
       for (const name of BOX_NAMES) {
-        const drawing = pictureOf(name).querySelector('svg')!;
+        const drawing = pictureOf(name).querySelector('[role="img"]')!;
         drawing.scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
         const scrollAtRest = window.scrollY;

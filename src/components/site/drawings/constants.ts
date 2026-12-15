@@ -4,6 +4,9 @@ export const COMPACT_DRAWING_CANVAS = {width: 400, height: 300} as const;
 /** The canvas every decided case drawing shares, so their labels and icons show at the same size */
 export const CASE_DRAWING_CANVAS = {width: 444, height: 333} as const;
 
+/** The case drawing canvas as a box, for the parts laid over it */
+export const CASE_DRAWING_BOX = {x: 0, y: 0, ...CASE_DRAWING_CANVAS} as const;
+
 /** The labels over the two halves of a Before-and-After figure */
 export const BEFORE_LABEL = 'BEFORE';
 export const AFTER_LABEL = 'AFTER';
@@ -15,14 +18,8 @@ export const AFTER_LABEL = 'AFTER';
  */
 export const PLAY_IN_VIEW_SHARE = 0.5;
 
-/**
- * How many frames a second a moving drawing draws, however fast the screen
- * refreshes: half a 60 Hz screen's, which halves what playing it costs
- */
-const DRAWING_FRAMES_PER_SECOND = 30;
-export const DRAWING_FRAME_MS = 1000 / DRAWING_FRAMES_PER_SECOND;
-/** The most a moving drawing's clock moves on in one frame, so a stalled page doesn't jump it ahead */
-export const LONGEST_DRAWING_STEP_MS = 250;
+/** The data attribute a moving part's motions are written in, for the player to play */
+export const MOTION_DATA_ATTRIBUTE = 'data-motion';
 
 /**
  * The painting in Diary to Paint's picture: a photo in `public/`, its size in

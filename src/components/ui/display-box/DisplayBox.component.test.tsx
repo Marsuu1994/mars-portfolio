@@ -140,8 +140,8 @@ describe('display box', () => {
       for (const {label} of oneCaseBoxes) {
         const [strip, picture] = boxParts(label);
         const shown = Array.from(
-          picture.querySelectorAll('svg[role="img"]'),
-        ).filter(svg => svg.getClientRects().length > 0);
+          picture.querySelectorAll('[role="img"]'),
+        ).filter(drawing => drawing.getClientRects().length > 0);
         expect(shown, label).toHaveLength(1);
         const [drawing] = shown;
         const drawingBox = boxOf(drawing);

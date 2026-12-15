@@ -1,54 +1,115 @@
 /**
- * Helpers for any drawing that moves (`DrawingPlayer`): find its two SVGs,
- * scroll it in and out of the window, and read how it is playing. They read
- * the drawing's clock, never what it shows (test/README.md › Displayed
- * objects). A drawing's test calls `movingDrawing` with the element the
- * drawing sits in.
+ * Helpers for any drawing that moves (`DrawingPlayer`): find the playing
+ * drawing and its still frame, scroll it in and out of the window, and read
+ * how it is playing. They read the drawing's clock, never what it shows
+ * (test/README.md › Displayed objects). A drawing's test calls
+ * `movingDrawing` with the element the drawing sits in.
  *
- * A drawing's SMIL clock always reads as paused: `DrawingPlayer` holds it and
- * moves it on itself. So a drawing plays when its clock moves on.
+ * A playing drawing's moving parts are Web Animations, all of one length
+ * and started together, so the drawing's clock is any one of theirs.
  */
 import {expect} from 'vitest';
 import {CutEdge} from './demoVideo';
-import {nextFrames, scrollToInstantly} from './homePage';
+import {isCssMotion, nextFrames, scrollToInstantly} from './homePage';
 
 /** Long enough for a playing drawing's clock to move on several times */
 const CLOCK_CHECK_MS = 200;
 /** Long enough for a drawing that was going to start to have started */
 export const SETTLE_MS = 600;
 
-/** Whether an SVG is drawn on the page */
-export const isDrawn = (svg: SVGSVGElement) => svg.getClientRects().length > 0;
+/** Whether an element is drawn on the page */
+export const isDrawn = (element: Element) =>
+  element.getClientRects().length > 0;
+
+/** The SMIL animations in an element, which a drawing that moves no longer has */
+export const smilIn = (element: Element) =>
+  element.querySelectorAll('animate, animateMotion, animateTransform, set');
 
 /** The helpers for the moving drawing in `place`, the element it sits in. */
 export const movingDrawing = (place: () => Element) => {
-  /** The drawing's two SVGs: the one that plays, and the still frame reduced motion shows */
-  const svgs = () =>
-    Array.from(place().querySelectorAll('svg')) as SVGSVGElement[];
-  const playingSvg = () => svgs()[0];
-  const stillSvg = () => svgs()[1];
+  /** The drawing's two images: the one that plays, and the still frame reduced motion shows */
+  const images = () => Array.from(place().querySelectorAll('[role="img"]'));
+  const playingDrawing = () => images()[0];
+  const stillSvg = () => images()[1];
+  /** The playing drawing's motions: the ones its player starts, not a colour's transition as the theme changes */
+  const animations = () =>
+    playingDrawing()
+      .getAnimations({subtree: true})
+      .filter(animation => !isCssMotion(animation));
   /** Where the drawing is in its play, in seconds */
-  const playTime = () => playingSvg().getCurrentTime();
+  const playTime = () => {
+    const [first] = animations();
+    return first ? Number(first.currentTime) / 1000 : 0;
+  };
+  /** Move the drawing's clock to `seconds` into its play, every motion together */
+  const setPlayTime = (seconds: number) => {
+    for (const animation of animations())
+      animation.currentTime = seconds * 1000;
+  };
   /** Whether the drawing's clock moves on, over a moment */
   const isRunning = async () => {
     const from = playTime();
     await new Promise(resolve => setTimeout(resolve, CLOCK_CHECK_MS));
     return playTime() !== from;
   };
-  /** The drawing's SMIL animations, each of which runs over one time round and repeats */
-  const animations = () =>
-    Array.from(
-      playingSvg().querySelectorAll<SVGAnimationElement>(
-        'animate, animateMotion, animateTransform, set',
-      ),
-    );
+
+  /**
+   * How the playing drawing moves, for its performance: each motion's
+   * target and the properties it changes, whether the drawing holds any SMIL,
+   * and how many times its player asked for a frame over a moment, as its
+   * own frame loop would.
+   */
+  const howItMoves = async () => {
+    const motions = animations().map(animation => {
+      const effect = animation.effect as KeyframeEffect;
+      const properties = new Set(
+        effect
+          .getKeyframes()
+          .flatMap(keyframe =>
+            Object.keys(keyframe).filter(
+              key =>
+                !['offset', 'computedOffset', 'easing', 'composite'].includes(
+                  key,
+                ),
+            ),
+          ),
+      );
+      return {
+        onHtmlElement:
+          effect.target instanceof HTMLElement &&
+          !(effect.target instanceof SVGElement),
+        properties: [...properties].sort(),
+        playState: animation.playState,
+      };
+    });
+    const frameRequests: string[] = [];
+    const requestFrame = window.requestAnimationFrame;
+    window.requestAnimationFrame = callback => {
+      frameRequests.push(new Error().stack ?? '');
+      return requestFrame.call(window, callback);
+    };
+    try {
+      await new Promise(resolve => setTimeout(resolve, SETTLE_MS));
+    } finally {
+      window.requestAnimationFrame = requestFrame;
+    }
+    return {
+      motions,
+      smil: smilIn(playingDrawing()).length,
+      playerFrameRequests: frameRequests.filter(stack =>
+        stack.includes('DrawingPlayer'),
+      ).length,
+    };
+  };
 
   return {
-    playingSvg,
+    playingDrawing,
+    howItMoves,
     stillSvg,
-    playTime,
-    isRunning,
     animations,
+    playTime,
+    setPlayTime,
+    isRunning,
 
     /**
      * Scroll the window so that `share` of the drawing is in it, the rest
