@@ -25,7 +25,7 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 
 - 桌面 1280×800，DPR 1；手机 390×844，DPR 2。
 - 量 drawing 时把 fireworks 关掉，单独看 drawing 的开销；量 fireworks 时滚到 Contact，那里看不到会动的 drawing。
-- 主要指标是**主线程每秒忙多少毫秒**（CDP 的 `TaskDuration`）。这台机器在降速 4 倍时页面大多还能保持 60 fps，所以掉帧数只作参考。第二批另外量了整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内。
+- 主要指标是**主线程每秒忙多少毫秒**（CDP 的 `TaskDuration`）。这台机器在降速 4 倍时页面大多还能保持 60 fps，所以掉帧数只作参考。第二、三批另外量了整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内。
 - 每个方案都先做成原型：在页面里改 DOM，或者给代码加一个只在测量时生效的开关。这些都没有进这个 PR。拆层的原型和原图逐像素比对过，画面一致。
 
 ## 测量结果
@@ -77,7 +77,17 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 时间几乎全花在**每画一帧都要走一遍的 paint 和图层更新**上，不在 SMIL 求值，也不在 halo 上。只留一个点在动，一帧的开销也差不多。也就是说，只要 drawing 在主线程上每秒多画 30 帧，这笔固定成本就多付 30 次。halo 的模糊在 raster 线程上，只体现在整个浏览器的 CPU 里，不占主线程。
 
-<!-- ISOLATE -->
+### Drawing：外层隔离
+
+第三批，fireworks 关掉；括号里是整个浏览器的 CPU。隔离指 `DrawingPlayer` 的 wrapper 加上 `contain: strict`、`will-change: transform` 和明确的尺寸：
+
+| 变体 | SBA 桌面 | SBA 手机 | IL 桌面 | IL 手机 |
+| --- | --- | --- | --- | --- |
+| 30 fps（现状） | 234（1071） | 252（1014） | 321（1290） | 330（1067） |
+| 60 fps，原样 | 367（1223） | 416（1125） | 555（1603） | 516（1217） |
+| 60 fps，隔离 | 313（1188） | 358（1050） | 453（1551） | 395（1095） |
+
+四个场景都稳定省了 14–24%，大约抵掉 30 → 60 fps 增量的 35–65%。隔离之后的 60 fps 仍然比 30 fps 贵 60–130 ms/s，换算到不降速的 CPU，大约每帧多 0.3–0.6 ms。
 
 ### Fireworks
 
@@ -111,10 +121,10 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 | --- | --- | --- | --- | --- | --- | --- |
 | 现在：inline SVG + SMIL | SVG paint | 不 | 0 | CSS 变量，天然支持 | `pauseAnimations`、`setCurrentTime` | — |
 | inline SVG + CSS / WAAPI | SVG；opacity、transform 可交给 compositor | Chromium 部分可以，Safari 不行 | 0 | CSS 变量 | `getAnimations()`、`currentTime` | 改写动画层，测试改读法 |
-| GSAP（2025 年起全部免费）、Motion | JS 写 style 和属性 | 不；Motion 的 WAAPI 加速只对 HTML 元素可靠 | 约 3–27 KB | CSS 变量 | 有 | paint 开销和现在一样，只是换了写法 |
-| Rive（`@rive-app/webgl2`） | WASM + WebGL2 | 渲染在 GPU，逻辑仍在主线程 | 约 650 KB（brotli） | view model 里的颜色 | 有 | 在 Rive 编辑器里重画每张图；免费版导出带 splash，去掉要付费 |
-| dotLottie（`@lottiefiles/dotlottie-web`） | ThorVG WASM 画在 canvas 上 | `DotLottieWorker` 可以整个放进 worker | 约 500 KB | theme、slot | 有 | 要用 After Effects 或 LottieFiles 重做；文字和线不再是 DOM |
-| 预渲染视频（AV1/HEVC，带 alpha） | 硬件解码 | 是 | 每个主题 0.5–1 MB | 不行，每个主题一份文件 | 有 | 文字栅格化，放大会糊；Safari 的 alpha 要 HEVC，只能在 Mac 上编码 |
+| GSAP（2025 年起全部免费）[S17]、Motion [S14] | JS 写 style 和属性 | 不；Motion 的 WAAPI 加速只对 HTML 元素可靠 | 约 3–27 KB | CSS 变量 | 有 | paint 开销和现在一样，只是换了写法 |
+| Rive（`@rive-app/webgl2`）[S15] | WASM + WebGL2 | 渲染在 GPU，逻辑仍在主线程 | 约 650 KB（brotli） | view model 里的颜色 | 有 | 在 Rive 编辑器里重画每张图；免费版导出带 splash，去掉要付费 |
+| dotLottie（`@lottiefiles/dotlottie-web`）[S16] | ThorVG WASM 画在 canvas 上 | `DotLottieWorker` 可以整个放进 worker | 约 500 KB | theme、slot | 有 | 要用 After Effects 或 LottieFiles 重做；文字和线不再是 DOM |
+| 预渲染视频（AV1/HEVC，带 alpha）[S8] | 硬件解码 | 是 | 每个主题 0.5–1 MB | 不行，每个主题一份文件 | 有 | 文字栅格化，放大会糊；Safari 的 alpha 要 HEVC，只能在 Mac 上编码 |
 | GIF | 浏览器解码 | 大部分是 | 几 MB | 不行 | 没有 API | 见下 |
 
 **GIF 不适合。** 一帧最多 256 色，透明只有全透和不透两档，halo 会出毛边。帧间隔以 1/100 秒为单位：60 fps 写不进去，≤10ms 的间隔浏览器还会当成 100ms，最快 50 fps，而 20ms 一帧对不上 60 Hz 屏幕，会抖。同样的动画，GIF 3.7 MB，WebM 只要 341 KB。[S7][S8]
@@ -159,11 +169,32 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 ## 推荐
 
-<!-- RECOMMENDATION -->
+技术上的推荐，等 owner 决定：
+
+- **Drawing：D3 + D4。** 外层隔离把 60 fps 的增量砍掉一半左右，自适应帧率保证慢的设备不比现在差，快的设备看到 60 fps。两件事都只改 `DrawingPlayer` 和 `frameRate.ts`，画法、halo 和每张图的代码都不动。
+- **Fireworks：先 F1，再按结果决定。** 如果真机上手机的 fireworks 仍然明显，先做 F2（只改一个数字），还不够再做 F4。F3 收益小，而且要改外观，排在最后。
+
+### 每个选项的实现计划
+
+- **D3 + D4**，一个 PR：
+  - `frameRate.ts` 加一个判断「最近是否跟不上」的纯函数，配 unit test；
+  - `DrawingPlayer` 用它在 60 和 30 之间切换，wrapper 加隔离和 `aspect-ratio`；
+  - `constants.ts` 把 30 fps 换成「目标 60 fps，跟不上时 30 fps」和阈值；
+  - design language › Motion 的那条改写；
+  - SBA 测 30 fps 的 component test 改成测 60 fps，再加一个跟不上时退到 30 的测试；
+  - e2e 不用改。
+- **D2**：同上，但不要自适应的部分。
+- **F1**：不改代码。owner 用手机连上电脑，在 Chrome 的 remote debugging 或 Safari 的 Web Inspector 里录 10 秒 Performance，看 fireworks 的 rAF 和 Commit 各占多少。也可以由 session 写一个一键录制的脚本，owner 在自己电脑上跑。
+- **F2**：`fireworks/constants.ts` 的 `MAX_PIXEL_RATIO` 按宽度分桌面和手机两个值，home spec 的 fireworks 条目不变，fireworks 的测试读像素时按新的 ratio 算。owner 先在 preview 上用手机看线的粗细。
+- **F4**：先开一个小 spike，定下 worker 的消息格式、StrictMode 的防护和测试怎么读 worker 画的像素，再开 PR。
 
 ## Open questions
 
-<!-- QUESTIONS -->
+1. **Drawing 的帧率**：D3 自适应（默认 60、跟不上退到 30，推荐）、D2 直接 60，还是 D1 保持 30？
+2. **D4 外层隔离**一起做吗？它不改变外观。
+3. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
+4. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
+5. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
 
 ## Sources
 
