@@ -26,8 +26,6 @@ export const DRAWING_PEN = {
   /** A box on the card's paper, with a quiet outline */
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   wash: 'fill-wash stroke-none',
-  /** A washed box with a fine firm outline */
-  washBox: 'fill-wash stroke-line stroke-[0.9] line-glow',
   solid: 'fill-line-strong stroke-none line-glow',
   /** A solid shape in the softer ink */
   softSolid: 'fill-line stroke-none line-glow',

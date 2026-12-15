@@ -131,7 +131,7 @@ const QUERY_WINDOW = {
 };
 const HOME_RING_BOX = around(ME, ME.radius + 8);
 
-/** Books standing side by side on a shelf, in firm lines: every third one washed, its gap left empty */
+/** Books standing side by side on a shelf, in quiet lines: every third one washed, its gap left empty */
 const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
   widths.map((width, index) => {
     if (index === gap) return null;
@@ -139,7 +139,7 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
     return (
       <rect
         key={index}
-        className={index % 3 === 1 ? DRAWING_PEN.washBox : DRAWING_PEN.fineBox}
+        className={index % 3 === 1 ? DRAWING_PEN.wash : DRAWING_PEN.quietBox}
         x={bookLeft(widths, index)}
         y={bottom - height}
         width={width}
