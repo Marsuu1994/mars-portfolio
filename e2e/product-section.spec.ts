@@ -7,7 +7,12 @@ import {
   NEXT_CASE_LABEL,
   PREVIOUS_CASE_LABEL,
 } from '../src/components/ui/display-box/constants';
-import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
+import {
+  DemoVersion,
+  PRODUCT_DEMO,
+  ProductCaseSlug,
+  productCasePath,
+} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
 import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
@@ -69,11 +74,17 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
     }
   });
 
-  await test.step('product-section:A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('product-section:A8 click View more on the Engineering card: the Spec-Bound Autonomy page opens at its top', async () => {
     await card(page, ENGINEERING)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL(
+      productCasePath(ProductCaseSlug.SpecBoundAutonomy),
+    );
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(
+      'Spec-Bound Autonomy',
+    );
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 });
 

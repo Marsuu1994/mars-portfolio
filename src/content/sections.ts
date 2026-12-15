@@ -1,3 +1,6 @@
+/** The home page's address: the site's root */
+export const HOME_PATH = '/';
+
 /** The home page's five sections, in the order the page shows them. */
 export enum SectionId {
   About = 'about',

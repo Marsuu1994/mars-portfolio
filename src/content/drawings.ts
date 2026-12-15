@@ -14,4 +14,7 @@ export enum Drawing {
   IdeaLibrary = 'idea-library',
   Portfolio = 'portfolio',
   LetsCook = 'lets-cook',
+  // Drawings in the product cases' articles
+  SpecToPreview = 'spec-to-preview',
+  ThreeKindsOfWork = 'three-kinds-of-work',
 }

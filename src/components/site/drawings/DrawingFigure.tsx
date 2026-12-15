@@ -12,6 +12,8 @@ import {LetsCookDrawing} from './LetsCookDrawing';
 import {McpPlannerDrawing} from './McpPlannerDrawing';
 import {PortfolioDrawing} from './PortfolioDrawing';
 import {SpecBoundAutonomyDrawing} from './spec-bound-autonomy/SpecBoundAutonomyDrawing';
+import {SpecToPreviewDrawing} from './SpecToPreviewDrawing';
+import {ThreeKindsOfWorkDrawing} from './ThreeKindsOfWorkDrawing';
 
 /** The component that draws each drawing */
 const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
@@ -26,6 +28,8 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.IdeaLibrary]: IdeaLibraryDrawing,
   [Drawing.Portfolio]: PortfolioDrawing,
   [Drawing.LetsCook]: LetsCookDrawing,
+  [Drawing.SpecToPreview]: SpecToPreviewDrawing,
+  [Drawing.ThreeKindsOfWork]: ThreeKindsOfWorkDrawing,
 };
 
 interface DrawingFigureProps extends DrawingProps {

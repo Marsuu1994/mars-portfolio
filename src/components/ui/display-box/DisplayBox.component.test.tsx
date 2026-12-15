@@ -35,9 +35,12 @@ import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 import {DisplayBox} from './DisplayBox';
 
 /** A product section card and a Work box: the box shows the same in both sections */
-const [{label: DESIGN}, {label: ENGINEERING}] = PRODUCT_BOXES;
+const [{label: DESIGN}] = PRODUCT_BOXES;
 const [{label: APP}, {label: SYSTEMS}] = WORK_BOXES;
+const [{label: PORTFOLIO}] = PROJECT_BOXES;
 const ONE_OF_EACH = [DESIGN, APP];
+/** Boxes in two sections whose things have no page of their own yet: View more shows the banner */
+const BANNER_BOXES = [APP, PORTFOLIO];
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
@@ -135,9 +138,9 @@ describe('display box', () => {
     });
 
     it('display-box:BOX-13 a box with one case shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', async () => {
-      const oneCaseBoxes = [...PROJECT_BOXES, ...WORK_BOXES];
-      expect(oneCaseBoxes).toHaveLength(7);
-      for (const {label} of oneCaseBoxes) {
+      // Every box on the home page holds one case
+      expect(HOME_BOXES).toHaveLength(11);
+      for (const {label} of HOME_BOXES) {
         const [strip, picture] = boxParts(label);
         const shown = Array.from(
           picture.querySelectorAll('svg[role="img"]'),
@@ -221,7 +224,7 @@ describe('display box', () => {
     });
 
     it('display-box:BOX-9 display-box:A2 display-box:BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
-      for (const label of ONE_OF_EACH) {
+      for (const label of BANNER_BOXES) {
         viewMore(label).scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
         const scrollAtRest = window.scrollY;
@@ -257,10 +260,10 @@ describe('display box', () => {
     });
 
     it('display-box:BOX-10 pressing View more while the banner shows, in the same section or another, keeps the one banner and starts its time again', async () => {
-      pressViewMore(DESIGN);
+      pressViewMore(APP);
       await expect.poll(() => banners().length).toBe(1);
       await wait(400);
-      pressViewMore(ENGINEERING);
+      pressViewMore(PORTFOLIO);
       await nextFrames(4);
       expect(banners()).toHaveLength(1);
       await wait(400);

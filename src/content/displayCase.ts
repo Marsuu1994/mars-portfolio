@@ -12,4 +12,6 @@ export interface DisplayCase {
   drawing: Drawing;
   /** What the drawing shows, for a reader who can't see it */
   drawingLabel: string;
+  /** The thing's own page, once it has one; until then View more shows the Coming soon banner */
+  href?: string;
 }

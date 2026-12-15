@@ -699,8 +699,10 @@ describe('About section', () => {
         await nextFrames(3);
         expect(aboutLook()).toEqual(before);
       }
-      // Keys that move the page itself, such as the space bar, are the page's, not About's
-      for (const key of ['{Tab}', '{Enter}', '{Escape}', 'a']) {
+      // Keys that move the page itself, such as the space bar, are the page's,
+      // not About's. Tab comes last: it moves the focus past About, and Enter
+      // there would follow the next link, such as a product card's View more
+      for (const key of ['{Enter}', '{Escape}', 'a', '{Tab}']) {
         await userEvent.keyboard(key);
         await nextFrames(3);
         expect(aboutSection().contains(document.activeElement)).toBe(false);
