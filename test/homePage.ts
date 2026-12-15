@@ -1,7 +1,7 @@
 /**
- * Helpers for the home page's e2e test (e2e/home.spec.ts): its fixture, where
- * the page's parts are, and what a reader sees of them, measured in the
- * browser.
+ * Helpers for the home page's e2e tests, `e2e/home.spec.ts` and each
+ * section's spec: their fixture, where the page's parts are, and what a
+ * reader sees of them, measured in the browser.
  */
 import {type Page, test as base, expect} from '@playwright/test';
 import {

@@ -27,7 +27,7 @@ Vercel imports this repository as a project with the default Next.js settings; t
 
 ## Current State
 
-V0 is done; V1 is in progress. The home page at `/` is the v1 page.
+V0 is done; V1 is in progress.
 
 | Part | Content | Status |
 | --- | --- | --- |
