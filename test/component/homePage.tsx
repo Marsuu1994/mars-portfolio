@@ -13,6 +13,7 @@ import {
   RAIL_LABEL,
 } from '@/components/site/page-shell/constants';
 import {railDotLabel} from '@/components/site/page-shell/sectionNames';
+import {readFireworksFrames} from '@/components/ui/fireworks/fireworksHost';
 import {type Section} from '@/content/sections';
 import {isPhoneWidth} from '../widths';
 
@@ -234,33 +235,37 @@ export interface Box {
 export const fireworksCanvases = () =>
   Array.from(document.querySelectorAll('canvas'));
 
-/** The canvases' pixel ratio: canvas pixels per CSS pixel */
-export const fireworksRatio = () =>
-  fireworksCanvases()[0].height / window.innerHeight;
-
 /**
- * What the fireworks have drawn across the window, at the canvases' pixel
- * ratio: every canvas copied to where it sits.
+ * What the fireworks have drawn across the window now, at the canvases' pixel
+ * ratio: each canvas's picture, read from the worker that draws it, copied to
+ * where the canvas sits. Empty before the worker has drawn.
  */
-const fireworksLayer = () => {
-  const ratio = fireworksRatio();
+const fireworksLayer = async () => {
+  const frames = await readFireworksFrames();
+  const canvases = fireworksCanvases();
+  const ratio =
+    (frames.find(frame => frame !== null)?.height ?? window.innerHeight) /
+    window.innerHeight;
   const layer = document.createElement('canvas');
   layer.width = Math.round(window.innerWidth * ratio);
   layer.height = Math.round(window.innerHeight * ratio);
   const context = layer.getContext('2d')!;
-  for (const canvas of fireworksCanvases()) {
-    if (canvas.width === 0) continue;
-    const {left} = canvas.getBoundingClientRect();
-    context.drawImage(canvas, Math.round(left * ratio), 0);
-  }
-  return {layer, context};
+  frames.forEach((frame, index) => {
+    if (!frame) return;
+    const {left} = canvases[index].getBoundingClientRect();
+    context.drawImage(frame, Math.round(left * ratio), 0);
+    frame.close();
+  });
+  return {layer, context, ratio};
 };
 
+/** The canvases' pixel ratio: canvas pixels per CSS pixel */
+export const fireworksRatio = async () => (await fireworksLayer()).ratio;
+
 /** How many of the window's pixels in `box` the fireworks have drawn on */
-export const drawnPixels = (box?: Box) => {
-  const {layer, context} = fireworksLayer();
+export const drawnPixels = async (box?: Box) => {
+  const {layer, context, ratio} = await fireworksLayer();
   const {width: layerWidth, height: layerHeight} = layer;
-  const ratio = fireworksRatio();
   const {left, top, width, height} = box ?? {
     left: 0,
     top: 0,
@@ -280,17 +285,17 @@ export const drawnPixels = (box?: Box) => {
 };
 
 /** What the fireworks have drawn across the window now, a row of pixels after another */
-export const fireworksImage = () => {
-  const {layer, context} = fireworksLayer();
+export const fireworksImage = async () => {
+  const {layer, context} = await fireworksLayer();
   return context.getImageData(0, 0, layer.width, layer.height);
 };
 
 /** The fireworks' pixels across the window now */
-export const fireworksPixels = () => fireworksImage().data;
+export const fireworksPixels = async () => (await fireworksImage()).data;
 
 /** The average lightness (0 to 1) of what the fireworks have drawn */
-export const fireworksLightness = () => {
-  const data = fireworksPixels();
+export const fireworksLightness = async () => {
+  const data = await fireworksPixels();
   let weighted = 0;
   let total = 0;
   for (let i = 0; i < data.length; i += 4) {

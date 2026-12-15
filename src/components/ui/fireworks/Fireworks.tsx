@@ -2,14 +2,16 @@
 
 import {useEffect, useRef} from 'react';
 import {CANVAS_COUNT} from './constants';
-import {startFireworks} from './fireworksEngine';
+import {startFireworks} from './fireworksHost';
 
 /**
  * Pencil fireworks in the background, behind the content: they never take a
  * click. On desktop they stay in the margins of the element marked with
  * `FIREWORKS_SHEET_PROPS`, drawn on a canvas per margin; on a phone they stay
  * off every element marked with `FIREWORKS_AVOID_PROPS` and everything that
- * can be tapped, drawn on one canvas across the window. The engine sizes and places each canvas.
+ * can be tapped, drawn on one canvas across the window. The canvases are
+ * handed to a worker that draws them, off the page's main thread
+ * (fireworksHost.ts).
  */
 export const Fireworks = () => {
   const layerRef = useRef<HTMLDivElement>(null);

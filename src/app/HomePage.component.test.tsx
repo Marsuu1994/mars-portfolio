@@ -528,12 +528,12 @@ describe('home page', () => {
 
     it('home:TH-2 home:MO-5-1 pressing the seal switches the whole page at once, and the fireworks on screen change colour with it', async () => {
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const before = fireworksLightness();
+      const before = await fireworksLightness();
       await userEvent.click(seal());
       expect(motionsOnPage()).toEqual([]);
       expect(pageIsInk()).toBe(true);
       await nextFrames();
-      expect(fireworksLightness()).toBeGreaterThan(before + 0.05);
+      expect(await fireworksLightness()).toBeGreaterThan(before + 0.05);
     });
 
     it('home:MO-6-1 home:MO-7-1 home:MO-8-1 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
