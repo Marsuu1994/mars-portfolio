@@ -19,7 +19,16 @@ PR #119 的 profiling 发现，CPU 降速 4 倍时页面的主线程已经接近
 - **Moving drawing**：每张图是一张 inline SVG，里面有 SMIL 动画。SBA 有 37 个动画、196 个元素，其中 55 个带 halo；IL 有 24 个动画、105 个元素，其中 11 个带 halo。动画大多是 `opacity`，还有 `animateTransform`、沿路径走的 `animateMotion`、一个 `stroke-dashoffset` 和两个 `d` 变形。`DrawingPlayer` 停住 SVG 自己的 clock，用 rAF loop 每秒推 30 次。每条实线都带 `line-glow`，也就是两层 `drop-shadow` 的金色 halo，加在每个形状自己身上。
 - **Fireworks**：两张 `position: fixed` 的 canvas，Canvas 2D 画在主线程上，最多 60 fps，每帧清空重画所有烟花。桌面上最多 22 朵，手机上最多 12 朵。每朵大约 10 条抖动的线，加一遍淡的 echo 和 5–7 个火星。
 
-<!-- MEASUREMENTS -->
+## 怎么测的
+
+方法和 PR #119 一样：在 cloud container 里跑 headless Chromium，用 production build 的 `/v1` 页面。每个场景跑 3 次取中位数，每次 8 秒，CPU 降速 4 倍，用来代表中端笔记本或手机。数字只适合前后对比，绝对值是这台机器的。
+
+- 桌面 1280×800，DPR 1；手机 390×844，DPR 2。
+- 量 drawing 时把 fireworks 关掉，单独看 drawing 的开销；量 fireworks 时滚到 Contact，那里看不到会动的 drawing。
+- 主要指标是**主线程每秒忙多少毫秒**（CDP 的 `TaskDuration`）。这台机器在降速 4 倍时页面大多还能保持 60 fps，所以掉帧数只作参考。第二批另外量了整个浏览器所有进程的 CPU，raster 和 compositor 线程也算在内。
+- 每个方案都先做成原型：在页面里改 DOM，或者给代码加一个只在测量时生效的开关。这些都没有进这个 PR。拆层的原型和原图逐像素比对过，画面一致。
+
+<!-- RESULTS -->
 
 ## 主流方案调研
 
