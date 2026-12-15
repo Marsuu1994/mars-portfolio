@@ -204,14 +204,26 @@ const motionOf = (animation: Animation) => ({
   duration: Number(animation.effect?.getTiming().duration ?? 0),
 });
 
-/** Wait for `motion` to play on an element: it starts on the next frames. */
+/**
+ * Wait for `motion` to play on an element: it starts on the next frames.
+ * It watches from the moment it is called, so a test can call it before the
+ * action that starts a short motion and await it after: `expect.poll` on its
+ * own reads nothing until it is awaited, and by the time a slow machine has
+ * reported a pointer's arrival, a 0.25 s transition can be over.
+ */
 export const expectMotion = (
   element: () => Element,
   motion: {name: string; duration: number},
-) =>
-  expect
-    .poll(() => motionsOn(element()), {interval: 16, timeout: 2000})
-    .toContainEqual(motion);
+): Promise<void> => {
+  const watching = Promise.resolve(
+    expect
+      .poll(() => motionsOn(element()), {interval: 16, timeout: 2000})
+      .toContainEqual(motion),
+  );
+  // The test awaits it and reports a miss; until then, a miss isn't reported twice
+  void watching.catch(() => undefined);
+  return watching;
+};
 
 /** Click a link, then record the window's scroll position every frame for `durationMs`. */
 export const clickAndTrackScroll = (link: HTMLElement, durationMs: number) =>

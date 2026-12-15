@@ -41,6 +41,7 @@ import {
   DESKTOP_SCREEN,
   PHONE_SCREEN,
 } from '../../../../../test/component/viewports';
+import {resizeWindow} from '../../../../../test/component/resizeWindow';
 import {Demo} from './Demo';
 
 /** Long enough for a video that was going to start to have started */
@@ -201,11 +202,9 @@ describe('the demo video', () => {
 
     describe('when the window changes layout', () => {
       afterEach(async () => {
-        const {
-          viewport: {width, height},
-        } = isPhone() ? DESKTOP_SCREEN : PHONE_SCREEN;
+        const {viewport} = isPhone() ? DESKTOP_SCREEN : PHONE_SCREEN;
         // Back to the screen the project started on
-        if (window.innerWidth !== width) await page.viewport(width, height);
+        if (window.innerWidth !== viewport.width) await resizeWindow(viewport);
       });
 
       it('product-section:DEMO-10 the other version takes the demo video place and starts over: its poster shows until half of it is in the window, then it plays from the beginning', async () => {
@@ -215,10 +214,8 @@ describe('the demo video', () => {
         await scrollToInstantly(0);
         await expectPaused();
         const startedOnPhone = isPhone();
-        const {
-          viewport: {width, height},
-        } = startedOnPhone ? DESKTOP_SCREEN : PHONE_SCREEN;
-        await page.viewport(width, height);
+        const {viewport} = startedOnPhone ? DESKTOP_SCREEN : PHONE_SCREEN;
+        await resizeWindow(viewport);
         await expect.poll(isPhone).toBe(!startedOnPhone);
 
         // The files of the version the new width shows
