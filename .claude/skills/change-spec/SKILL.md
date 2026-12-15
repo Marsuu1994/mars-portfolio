@@ -18,8 +18,8 @@ The owner's words are what decides the change: their messages in this session, a
 Before writing anything, list, page by page:
 
 - **Added**: the behaviour no item holds yet. Each gets a new ID (`design/specs/README.md` › Items and IDs).
-- **Edited and deleted**: the built items the change rewrites or takes away. Spec and code land together, so they are edited in place, with no marker (› Items and IDs, a change to an item that's already built).
-- **Touched**: the built items the change makes wrong or narrower, though the owner named none of them (› Items and IDs). Search the page's spec, and the spec of every page the changed components show on, for the behaviour the change reaches: a motion, a state, a part that goes.
+- **Edited and deleted**: the built items the owner's words change or take away. Spec and code land together, so they are edited in place, with no marker (› Items and IDs, a change to an item that's already built).
+- **Touched**: the built items the owner's words don't name, but the change makes wrong or narrower, such as an item saying a motion never stops when the change pauses it (› Items and IDs). They are edited too; they are listed apart because nothing asked for them, so only a search finds them and their tests are the ones left behind. Search the page's spec, and the spec of every page the changed components show on, for the behaviour the change reaches: a motion, a state, a part that goes.
 - **Not an item**: a number a reader can't notice, such as a frame rate, goes to the design language or the code (› What a spec doesn't say).
 
 With more than 30 items, ask the owner whether to split the change first (`implement-spec` › 2. Plan).
