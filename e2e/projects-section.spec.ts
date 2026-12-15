@@ -6,11 +6,11 @@ import {type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
 import {
   isPhone,
-  openV1Page,
+  openHomePage,
   resizeToWideDesktop,
   sectionTitle,
   test,
-} from '../test/v1Page';
+} from '../test/homePage';
 
 const [, , PROJECTS] = SECTIONS;
 
@@ -32,7 +32,7 @@ const boxesOf = (page: Page) =>
 test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-section:J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('scroll to Projects: four boxes, one to a row, and the title line holds only the title', async () => {
     await sectionTitle(page, PROJECTS).scrollIntoViewIfNeeded();

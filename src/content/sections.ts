@@ -1,5 +1,5 @@
-/** The home page's address: /v1 until every section is built (#7) */
-export const HOME_PATH = '/v1';
+/** The home page's address: the site's root */
+export const HOME_PATH = '/';
 
 /** The home page's five sections, in the order the page shows them. */
 export enum SectionId {

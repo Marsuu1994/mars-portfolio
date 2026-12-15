@@ -1,4 +1,3 @@
-import type {Metadata} from 'next';
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {PageChrome} from '@/components/site/page-shell/PageChrome';
 import {ProjectsSection} from '@/components/site/projects-section/ProjectsSection';
@@ -18,9 +17,6 @@ import {
 import {SECTIONS, type Section, SectionId} from '@/content/sections';
 import {AboutSection} from '@/components/site/about-section/AboutSection';
 import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
-
-/** The page lives at /v1 until every section is built (#7). */
-export const metadata: Metadata = {robots: {index: false, follow: false}};
 
 /** Each section, with its content. */
 const renderSection = (section: Section) => {
@@ -79,7 +75,7 @@ const renderSection = (section: Section) => {
   }
 };
 
-export default function V1Page() {
+export default function HomePage() {
   return (
     <>
       <Fireworks />

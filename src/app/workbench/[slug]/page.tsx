@@ -14,15 +14,14 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   PRODUCT_CASES.map(({productCase: {slug}}) => ({slug}));
 
-/** Named for its case, and, like the home page, kept out of search engines while it is at /v1 (#7). */
+/** Named for its case, and described by the case's description */
 export const generateMetadata = async ({
   params,
 }: ProductCaseRouteProps): Promise<Metadata> => {
   const casePage = productCasePageOf((await params).slug);
-  const robots = {index: false, follow: false};
-  if (!casePage) return {robots};
+  if (!casePage) return {};
   const {title, description} = casePage.entry.productCase;
-  return {title: `${title} · Mars Chu`, description, robots};
+  return {title: `${title} · Mars Chu`, description};
 };
 
 export default async function ProductCaseRoute({

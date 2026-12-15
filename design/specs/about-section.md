@@ -1,4 +1,4 @@
-# About section (/v1#about)
+# About section (/#about)
 
 ## Context
 

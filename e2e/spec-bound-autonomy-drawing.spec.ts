@@ -5,7 +5,7 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readDrawing} from '../test/specBoundAutonomy';
 import {playback} from '../test/drawingPlayback';
-import {openV1Page, test} from '../test/v1Page';
+import {openHomePage, test} from '../test/homePage';
 
 /** The card whose case the drawing is */
 const ENGINEERING = 'Engineering';
@@ -29,7 +29,7 @@ const lockWords = async (svg: Locator) => {
 test('spec-bound-autonomy-drawing:J1 spec-bound-autonomy-drawing:J1-1 spec-bound-autonomy-drawing:J1-2 spec-bound-autonomy-drawing:J2 watching the drawing: in the window it plays, INT fails in the first round and the build ships in the second; scrolled away it pauses, and back it goes on', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
   const svg = playingSvg(page);
   let pausedAt = 0;
 

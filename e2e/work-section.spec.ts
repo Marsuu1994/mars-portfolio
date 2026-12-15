@@ -8,7 +8,7 @@ import {
   AFTER_LABEL,
   BEFORE_LABEL,
 } from '../src/components/site/drawings/constants';
-import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
+import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, , , WORK] = SECTIONS;
 
@@ -30,7 +30,7 @@ const shownAppFigure = (page: Page) =>
 test('work-section:J1 work-section:J1-1 work-section:J1-2 work-section:J3 work-section:J3-1 work-section:J3-2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('scroll to Work: three boxes, each wider than the one above, on the left on desktop and centred on a phone, a level arrow or the zoom lines between each two, and the App figure Before beside or above After', async () => {
     await sectionTitle(page, WORK).scrollIntoViewIfNeeded();

@@ -4,9 +4,9 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/v1/page.tsx` renders `ProductSection` for the Mars Workbench section, and hands it its content from `src/content/productSection.ts`: the tagline, the demo (its two videos with their posters, and its caption), and the four cards, each with its one case and the address of the case's page. The case pages are `../case-page/`'s. The videos and their posters are files in `public/`, copied from a release of the private `mars-video` repository; `config.demoVideoRelease` in `package.json` names which one.
+`src/app/page.tsx` renders `ProductSection` for the Mars Workbench section, and hands it its content from `src/content/productSection.ts`: the tagline, the demo (its two videos with their posters, and its caption), and the four cards, each with its one case and the address of the case's page. The case pages are `../case-page/`'s. The videos and their posters are files in `public/`, copied from a release of the private `mars-video` repository; `config.demoVideoRelease` in `package.json` names which one.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/v1/V1Page.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 

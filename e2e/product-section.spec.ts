@@ -14,7 +14,7 @@ import {
   productCasePath,
 } from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
-import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
+import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -59,7 +59,7 @@ const expectPlaying = async (video: Locator) => {
 test('product-section:J5 product-section:J5-1 product-section:J5-2 product-section:J6 looking at the cases: every card shows its one case, then View more', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('product-section:R6 scroll to Mars Workbench: every card shows its one case, with no arrow and no position', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
@@ -91,7 +91,7 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
 test('product-section:J3 product-section:J3-1 product-section:J3-2 product-section:J3-3 product-section:J3-4 product-section:J3-5 product-section:J4 product-section:J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
   const video = demoVideo(page);
   let pausedAt = 0;
 

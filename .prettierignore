@@ -11,11 +11,9 @@ node_modules/
 package-lock.json
 
 # Markdown docs & design assets are hand-authored; Prettier is scoped to code
-# only. The mockups in design/ are self-contained HTML drawn by hand, and so is
-# the stopgap home page.
+# only. The mockups in design/ are self-contained HTML drawn by hand.
 **/*.md
 /design/
-/public/home.html
 
 # Test reports
 coverage/

@@ -1,8 +1,8 @@
-# Product case page (/v1/workbench/…)
+# Product case page (/workbench/…)
 
 ## Context
 
-- Case page: one page for each case in the product section ([product-section.md](./product-section.md)), an article about the case, as a tech blog sets one: a column of text in the middle of the page, with drawings and pictures in it. Its address is the home page's followed by `/workbench/` and the case's name: `/v1/workbench/agentic-workflow`, `/v1/workbench/spec-bound-autonomy`, `/v1/workbench/mcp-planner` and `/v1/workbench/future-directions`.
+- Case page: one page for each case in the product section ([product-section.md](./product-section.md)), an article about the case, as a tech blog sets one: a column of text in the middle of the page, with drawings and pictures in it. Its address is `/workbench/` followed by the case's name: `/workbench/agentic-workflow`, `/workbench/spec-bound-autonomy`, `/workbench/mcp-planner` and `/workbench/future-directions`.
 - Header: a bar at the top of the page with the brand, the way back to Mars Workbench, and the seal.
 - Sheet, fireworks, themes and the seal: as on the home page ([home.md](./home.md)).
 - Article - parts, from top to bottom:

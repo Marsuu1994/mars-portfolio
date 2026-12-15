@@ -13,7 +13,7 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 Shared helpers live here in `test/`:
 
 - `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which plays, pauses and films any drawing that moves;
-- `v1Page.ts`: the home page's e2e fixture and helpers;
+- `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `drawingPlayback.ts`: how a drawing that moves is playing in an e2e journey, where its clock stands and whether it moves on;
@@ -28,8 +28,8 @@ npm test               # every Vitest layer: unit in UTC and Los Angeles time, c
 npm run test:unit      # unit only
 npm run test:component # component only
 npm run test:e2e       # Playwright: every page, both widths, both themes; reuses a running npm run dev
-npx vitest run src/app/v1/V1Page.component.test.tsx --project component-phone  # one file on one screen
-npx playwright test e2e/v1.spec.ts --project=mobile  # one spec in one project
+npx vitest run src/app/HomePage.component.test.tsx --project component-phone  # one file on one screen
+npx playwright test e2e/home.spec.ts --project=mobile  # one spec in one project
 ```
 
 ## Which layer
@@ -64,14 +64,14 @@ Each item's layer is decided before it is built. When none of the three fits an 
 
 - **Two screens**: every component test runs in `component-desktop` (a 1280 × 800 window) and in `component-phone` (390 × 844, a touch screen that can't hover). A test branches on the width where the spec's item does (`isPhone()`), so it is written once.
 - **The real stylesheet**: `test/component/setup.ts` loads `globals.css` and starts each test with no theme picked, the system set to light, motion allowed, and the window at the top. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount.
-- **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the parts they keep off; `renderHomePage()` renders `/v1` as the route does.
+- **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the parts they keep off; `renderHomePage()` renders `/` as the route does.
 - **`next/font` has no build step here**: a component that loads a font gets its fallback (`test/component/nextFontLocal.ts`).
 - **Read what the reader sees**: computed styles, positions, scrolling, the transitions and animations playing (`getAnimations()`), the canvas's pixels. Read the DOM and retry with `expect.poll`.
 
 ## e2e
 
 - **Every page in four projects**: `desktop`, `mobile`, `desktop-dark`, `mobile-dark` (`playwright.config.ts`).
-- **Any console error fails a test**, and so does a page that scrolls sideways (`test/v1Page.ts`).
+- **Any console error fails a test**, and so does a page that scrolls sideways (`test/homePage.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
 - **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).
 
@@ -81,7 +81,7 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
-- **e2e**: a journey step in `desktop` or `desktop-dark` calls `resizeToWideDesktop(page)` (`test/v1Page.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
+- **e2e**: a journey step in `desktop` or `desktop-dark` calls `resizeToWideDesktop(page)` (`test/homePage.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
 
 ## Copy
 

@@ -1,4 +1,4 @@
-# Work section (/v1#work)
+# Work section (/#work)
 
 ## Context
 

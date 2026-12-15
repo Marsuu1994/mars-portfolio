@@ -1,4 +1,4 @@
-# Product section (/v1#workbench)
+# Product section (/#workbench)
 
 ## Context
 

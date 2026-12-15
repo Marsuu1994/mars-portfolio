@@ -15,7 +15,7 @@ import {
   productCasePath,
 } from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
-import {openV1Page, sectionTitle, sectionTop, test} from '../test/v1Page';
+import {openHomePage, sectionTitle, sectionTop, test} from '../test/homePage';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -42,7 +42,7 @@ const expectCasePageAtTop = async (page: Page, title: string) => {
 test('product-case-page:J1 product-case-page:J1-1 product-case-page:J1-2 product-case-page:J1-3 product-case-page:J1-4 product-case-page:J2 reading the cases: open one from its card, on to another from the end of the page, then back to Mars Workbench', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('product-section:A8 scroll to Mars Workbench and click View more on the Engineering card: the Spec-Bound Autonomy page opens at its top, with its head and its hero', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
@@ -74,7 +74,7 @@ test('product-case-page:J1 product-case-page:J1-1 product-case-page:J1-2 product
       .getByRole('banner')
       .getByRole('link', {name: BACK_TO_SECTION_LABEL})
       .click();
-    await expect(page).toHaveURL(/\/v1#workbench$/);
+    await expect(page).toHaveURL(/\/#workbench$/);
     // The section starts at the window's top, its title just below the header
     await expect
       .poll(async () => Math.abs(await sectionTop(page, WORKBENCH)))

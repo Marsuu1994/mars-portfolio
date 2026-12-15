@@ -1,4 +1,4 @@
-# Home (/v1)
+# Home (/)
 
 ## Context
 
@@ -15,7 +15,7 @@
 - Seal: the red stamp in the header that switches the theme.
 - Sheet: on desktop, the lighter paper in the middle that the sections sit on, with darker paper on either side.
 - Current section: the section you're reading (R1).
-- Address: the page is at `/v1` for now. It moves to `/` once every section is done (#7).
+- Address: the page is at `/`, the site's home.
 
 ## States
 

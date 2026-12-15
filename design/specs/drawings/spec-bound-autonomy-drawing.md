@@ -1,4 +1,4 @@
-# Spec-Bound Autonomy drawing (/v1#workbench)
+# Spec-Bound Autonomy drawing (/#workbench)
 
 ## Context
 

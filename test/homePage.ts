@@ -1,5 +1,5 @@
 /**
- * Helpers for the home page's e2e test (e2e/v1.spec.ts): its fixture, where
+ * Helpers for the home page's e2e test (e2e/home.spec.ts): its fixture, where
  * the page's parts are, and what a reader sees of them, measured in the
  * browser.
  */
@@ -13,7 +13,7 @@ import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
 import {SECTIONS, type Section} from '../src/content/sections';
 import {WIDE_DESKTOP_SCREEN, isPhoneWidth} from './widths';
 
-export const V1_PATH = '/v1';
+export const HOME_PATH = '/';
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
@@ -29,14 +29,12 @@ export const test = base.extend<{pageChecks: void}>({
       page.on('pageerror', error => errors.push(error.message));
       await use();
       expect(errors).toEqual([]);
-      if (page.url().includes(V1_PATH)) {
-        const scrollsSideways = await page.evaluate(
-          () =>
-            document.documentElement.scrollWidth >
-            document.documentElement.clientWidth,
-        );
-        expect(scrollsSideways).toBe(false);
-      }
+      const scrollsSideways = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth,
+      );
+      expect(scrollsSideways).toBe(false);
     },
     {auto: true},
   ],
@@ -48,8 +46,8 @@ export const test = base.extend<{pageChecks: void}>({
  * demo video and keeps its request open, so the network goes idle about 15
  * seconds late on desktop, and never while the video plays.
  */
-export const openV1Page = async (page: Page, hash = '') => {
-  await page.goto(`${V1_PATH}${hash}`);
+export const openHomePage = async (page: Page, hash = '') => {
+  await page.goto(`${HOME_PATH}${hash}`);
   await page.waitForLoadState('load');
   await page.evaluate(() => document.fonts.ready);
 };

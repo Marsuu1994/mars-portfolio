@@ -4,7 +4,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the page comes from
 
-`src/app/v1/workbench/[slug]/page.tsx` is the route: it builds one page for each product case ahead of time, and any other address under it is not found. It reads what the page shows with `productCasePageOf` (`src/content/productCasePage.ts`): the case and its card, from `src/content/productSection.ts`; its article, the hero's caption and the body's blocks, from `src/content/productArticles.ts`; the other cases; and where the header's links lead. An article's body is a list of blocks (`src/content/article.ts`): paragraphs, headings, figures, pictures, quotes, lists and code.
+`src/app/workbench/[slug]/page.tsx` is the route: it builds one page for each product case ahead of time, and any other address under it is not found. It reads what the page shows with `productCasePageOf` (`src/content/productCasePage.ts`): the case and its card, from `src/content/productSection.ts`; its article, the hero's caption and the body's blocks, from `src/content/productArticles.ts`; the other cases; and where the header's links lead. An article's body is a list of blocks (`src/content/article.ts`): paragraphs, headings, figures, pictures, quotes, lists and code.
 
 ## Components
 

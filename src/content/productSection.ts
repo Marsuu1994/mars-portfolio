@@ -45,7 +45,7 @@ interface ProductCard extends SectionCard {
 }
 
 /** Where every product case's page is: under the home page, named for the section */
-const PRODUCT_CASE_ROUTE = `${HOME_PATH}/${SectionId.Workbench}`;
+const PRODUCT_CASE_ROUTE = `${HOME_PATH}${SectionId.Workbench}`;
 
 /** A product case's page: its address, from its slug */
 export const productCasePath = (slug: ProductCaseSlug) =>
