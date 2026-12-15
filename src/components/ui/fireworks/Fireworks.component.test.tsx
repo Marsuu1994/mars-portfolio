@@ -45,8 +45,11 @@ const keptOffParts = () => [
 ];
 
 /** How much the fireworks have drawn on `parts`, in the window */
-const drawnOn = (parts: Element[]) =>
-  parts.reduce((total, part) => total + drawnPixels(boxOf(part)), 0);
+const drawnOn = async (parts: Element[]) => {
+  let total = 0;
+  for (const part of parts) total += await drawnPixels(boxOf(part));
+  return total;
+};
 
 /** Contact's title and tagline */
 const contactHeading = () => [
@@ -59,9 +62,9 @@ const expectEachDrawnOn = (parts: () => Element[], timeout: number) => {
   const drawnOnOnce = new Set<Element>();
   return expect
     .poll(
-      () => {
+      async () => {
         for (const part of parts()) {
-          if (drawnOn([part]) > 0) drawnOnOnce.add(part);
+          if ((await drawnOn([part])) > 0) drawnOnOnce.add(part);
         }
         return drawnOnOnce.size;
       },
@@ -75,11 +78,11 @@ const expectEachDrawnOn = (parts: () => Element[], timeout: number) => {
  * `rows` rows higher in `after`: 1 when the drawing moved up by exactly that.
  */
 const shareMovedUp = (
-  before: Uint8ClampedArray,
-  after: Uint8ClampedArray,
+  {data: before, width}: ImageData,
+  {data: after}: ImageData,
   rows: number,
 ) => {
-  const rowLength = fireworksImage().width * 4;
+  const rowLength = width * 4;
   let drawn = 0;
   let same = 0;
   for (let row = 0; row * rowLength < after.length - rows * rowLength; row++) {
@@ -161,11 +164,15 @@ describe('Fireworks', () => {
       let inMargins = 0;
       for (let frame = 0; frame < 40; frame++) {
         await nextFrames(3);
-        expect(drawnPixels(boxOf(header()))).toBe(0);
+        expect(await drawnPixels(boxOf(header()))).toBe(0);
         if (!isPhone()) {
           const sheet = sheetColumn();
-          expect(drawnPixels(sheet)).toBe(0);
-          inMargins += drawnPixels({...sheet, left: 0, width: sheet.left});
+          expect(await drawnPixels(sheet)).toBe(0);
+          inMargins += await drawnPixels({
+            ...sheet,
+            left: 0,
+            width: sheet.left,
+          });
         }
       }
       if (!isPhone()) {
@@ -177,7 +184,7 @@ describe('Fireworks', () => {
         await scrollSectionTo(section, 0);
         for (let frame = 0; frame < 40; frame++) {
           await nextFrames(3);
-          expect(drawnOn(keptOffParts())).toBe(0);
+          expect(await drawnOn(keptOffParts())).toBe(0);
         }
       }
     });
@@ -191,15 +198,15 @@ describe('Fireworks', () => {
       await expectEachDrawnOn(contactHeading, 8000);
     }, 25000);
 
-    it('home:MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
+    it('home:MO-9 fireworks keep going off, and new ones follow', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const first = Array.from(fireworksPixels());
+      const first = Array.from(await fireworksPixels());
       await wait(300);
-      expect(Array.from(fireworksPixels())).not.toEqual(first);
+      expect(Array.from(await fireworksPixels())).not.toEqual(first);
       // Still going after every firework of the first volley is gone
       await wait(2000);
-      expect(drawnPixels()).toBeGreaterThan(0);
+      expect(await drawnPixels()).toBeGreaterThan(0);
     });
 
     it('home:MO-10 home:FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
@@ -209,24 +216,30 @@ describe('Fireworks', () => {
       await wait(700);
       window.dispatchEvent(new Event('blur'));
       await nextFrames(2);
-      const stood = fireworksPixels();
+      const stood = await fireworksImage();
       await wait(600);
-      expect(pixelsChanged(stood, fireworksPixels())).toBe(0);
+      expect(pixelsChanged(stood.data, await fireworksPixels())).toBe(0);
 
       // Scrolled 100px, the standing fireworks have moved up by exactly 100px
       await scrollToInstantly(100);
-      const scrolled = fireworksPixels();
+      const scrolled = await fireworksImage();
       expect(
-        shareMovedUp(stood, scrolled, Math.round(100 * fireworksRatio())),
+        shareMovedUp(
+          stood,
+          scrolled,
+          Math.round(100 * (await fireworksRatio())),
+        ),
       ).toBeGreaterThan(0.98);
 
       // Standing longer than a firework lasts, then focused: the same fireworks carry on
       await wait(800);
       window.dispatchEvent(new Event('focus'));
       await expect
-        .poll(() => pixelsChanged(scrolled, fireworksPixels()))
+        .poll(async () => pixelsChanged(scrolled.data, await fireworksPixels()))
         .toBeGreaterThan(0);
-      expect(shareStillDrawn(scrolled, fireworksPixels())).toBeGreaterThan(0.5);
+      expect(
+        shareStillDrawn(scrolled.data, await fireworksPixels()),
+      ).toBeGreaterThan(0.5);
     });
   });
 
@@ -235,24 +248,26 @@ describe('Fireworks', () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      const first = fireworksPixels();
+      const first = await fireworksImage();
       await wait(600);
-      expect(Array.from(fireworksPixels())).toEqual(Array.from(first));
+      expect(Array.from(await fireworksPixels())).toEqual(
+        Array.from(first.data),
+      );
 
       // Scrolled 100px, the drawing has moved up by exactly 100px
       await scrollToInstantly(100);
       expect(
         shareMovedUp(
           first,
-          fireworksPixels(),
-          Math.round(100 * fireworksRatio()),
+          await fireworksImage(),
+          Math.round(100 * (await fireworksRatio())),
         ),
       ).toBeGreaterThan(0.98);
 
       // The page is covered from top to bottom
       for (const section of SECTIONS) {
         await scrollSectionTo(section, 0);
-        expect(drawnPixels()).toBeGreaterThan(0);
+        expect(await drawnPixels()).toBeGreaterThan(0);
       }
     });
 
@@ -260,13 +275,13 @@ describe('Fireworks', () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      expect(drawnPixels(boxOf(header()))).toBe(0);
+      expect(await drawnPixels(boxOf(header()))).toBe(0);
       for (const section of SECTIONS) {
         await scrollSectionTo(section, 0.2);
         if (isPhone()) {
-          expect(drawnOn(keptOffParts())).toBe(0);
+          expect(await drawnOn(keptOffParts())).toBe(0);
         } else {
-          expect(drawnPixels(sheetColumn())).toBe(0);
+          expect(await drawnPixels(sheetColumn())).toBe(0);
         }
       }
     });

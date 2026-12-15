@@ -7,7 +7,7 @@ const easeOut = (progress: number) => 1 - Math.pow(1 - progress, 3);
 
 /** Add the first `length` pixels of a stroke to the path being built. */
 const tracePart = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   {points, lengths}: Stroke,
   length: number,
 ) => {
@@ -35,7 +35,7 @@ const tracePart = (
  * of the burst costs the canvas a single `stroke()`.
  */
 const strokeAll = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   strokes: Stroke[],
   progress: number,
 ) => {
@@ -48,7 +48,7 @@ const strokeAll = (
 
 /** The burst at `progress` (0 to 1) of being drawn, scaled about its centre. */
 const drawBurst = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   firework: Firework,
   progress: number,
   scale: number,
@@ -70,7 +70,7 @@ const drawBurst = (
 
 /** A little spark climbing, trailing a pencil line. */
 const drawRise = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   {x, y, rise, riseDistance, riseDrift}: Firework,
   age: number,
   opacity: number,
@@ -92,7 +92,7 @@ const drawRise = (
 
 /** The sparks flying out of a burst, drawn as one path. */
 const drawSparks = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   {x, y, size, sparks}: Firework,
   sinceBurst: number,
   alpha: number,
@@ -119,7 +119,7 @@ const drawSparks = (
  * holds, then fades. `still` draws it whole and unmoving (reduced motion).
  */
 export const drawFirework = (
-  context: CanvasRenderingContext2D,
+  context: OffscreenCanvasRenderingContext2D,
   firework: Firework,
   age: number,
   opacity: number,
