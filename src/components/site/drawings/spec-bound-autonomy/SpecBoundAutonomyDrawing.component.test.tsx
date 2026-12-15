@@ -11,7 +11,6 @@ import {boxParts} from '../../../../../test/component/displayBox';
 import {
   comeBackToWindow,
   leaveWindow,
-  nextFrames,
   pageIsInk,
   renderHomePage,
   seal,
@@ -21,6 +20,7 @@ import {
   SETTLE_MS,
   isDrawn,
   movingDrawing,
+  smilIn,
 } from '../../../../../test/component/movingDrawing';
 import {wait} from '../../../../../test/component/productSection';
 
@@ -32,9 +32,11 @@ const ENGINEERING = 'Engineering';
 const ROUND_LENGTH = 14;
 
 const {
-  playingSvg,
+  playingDrawing,
+  howItMoves,
   stillSvg,
   playTime,
+  setPlayTime,
   isRunning,
   animations,
   showShareOfDrawing,
@@ -53,7 +55,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       // Out of the window, it waits on its beginning
       expect(shareInWindow()).toBeLessThan(0.5);
       await wait(SETTLE_MS);
-      expect(isDrawn(playingSvg())).toBe(true);
+      expect(isDrawn(playingDrawing())).toBe(true);
       expect(isDrawn(stillSvg())).toBe(false);
       expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);
@@ -95,21 +97,22 @@ describe('the Spec-Bound Autonomy drawing', () => {
       expect(playTime()).toBeLessThan(pausedAt + 1);
     });
 
-    it('the drawing moves on 30 times a second, every other frame of the screen, and its clock keeps time', async () => {
+    it('spec-bound-autonomy-drawing:MO-6 it moves at the screen’s own rate however busy the page is: while it plays, every motion is a running Web Animation of transform or opacity on an HTML element, which the compositor plays alone; it holds no SMIL, and its player runs no frame loop', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
-      const times = new Set<number>();
-      const from = playTime();
-      const started = performance.now();
-      while (performance.now() - started < 1000) {
-        times.add(playTime());
-        await nextFrames(1);
+      const {motions, smil, playerFrameRequests} = await howItMoves();
+      expect(motions.length).toBeGreaterThan(0);
+      for (const {onHtmlElement, properties, playState} of motions) {
+        expect(onHtmlElement).toBe(true);
+        expect(
+          properties.every(
+            property => property === 'transform' || property === 'opacity',
+          ),
+        ).toBe(true);
+        expect(playState).toBe('running');
       }
-      const elapsed = (performance.now() - started) / 1000;
-      expect(times.size).toBeGreaterThanOrEqual(26);
-      expect(times.size).toBeLessThanOrEqual(32);
-      expect(playTime() - from).toBeGreaterThan(elapsed - 0.15);
-      expect(playTime() - from).toBeLessThan(elapsed + 0.15);
+      expect(smil).toBe(0);
+      expect(playerFrameRequests).toBe(0);
     });
 
     it('spec-bound-autonomy-drawing:MO-2 it plays over and over: every animation runs over one time round of about 14 seconds and repeats, and well past the first time round it still moves', async () => {
@@ -118,17 +121,18 @@ describe('the Spec-Bound Autonomy drawing', () => {
       const all = animations();
       expect(all.length).toBeGreaterThan(0);
       for (const animation of all) {
-        expect(animation.getSimpleDuration()).toBeCloseTo(ROUND_LENGTH, 0);
-        expect(animation.getAttribute('repeatCount')).toBe('indefinite');
+        const {duration, iterations} = animation.effect!.getTiming();
+        expect(Number(duration) / 1000).toBeCloseTo(ROUND_LENGTH, 0);
+        expect(iterations).toBe(Infinity);
       }
-      playingSvg().setCurrentTime(ROUND_LENGTH * 2.5);
+      setPlayTime(ROUND_LENGTH * 2.5);
       await expectPlaying();
     });
 
     it('spec-bound-autonomy-drawing:MO-3 changing the theme while the drawing plays doesn’t stop it or start it over', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
-      playingSvg().setCurrentTime(2);
+      setPlayTime(2);
       await expectPlaying();
       const before = playTime();
       await seal().click();
@@ -143,12 +147,14 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
       const section = sectionOf(WORKBENCH);
-      const moving = Array.from(section.querySelectorAll('svg')).filter(
-        svg =>
-          svg.querySelector('animate, animateMotion, animateTransform, set') !==
-            null || svg.getAnimations({subtree: true}).length > 0,
+      const moving = Array.from(
+        section.querySelectorAll('[role="img"]'),
+      ).filter(
+        drawing =>
+          smilIn(drawing).length > 0 ||
+          drawing.getAnimations({subtree: true}).length > 0,
       );
-      expect(moving).toEqual([playingSvg()]);
+      expect(moving).toEqual([playingDrawing()]);
     });
   });
 
@@ -162,13 +168,9 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await wait(SETTLE_MS);
       expect(isDrawn(stillSvg())).toBe(true);
-      expect(isDrawn(playingSvg())).toBe(false);
+      expect(isDrawn(playingDrawing())).toBe(false);
       // The still frame carries no animation of its own, SMIL or CSS
-      expect(
-        stillSvg().querySelectorAll(
-          'animate, animateMotion, animateTransform, set',
-        ),
-      ).toHaveLength(0);
+      expect(smilIn(stillSvg())).toHaveLength(0);
       expect(stillSvg().getAnimations({subtree: true})).toHaveLength(0);
       expect(await isRunning()).toBe(false);
       expect(playTime()).toBe(0);

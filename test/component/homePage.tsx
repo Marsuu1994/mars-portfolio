@@ -7,6 +7,7 @@ import {expect} from 'vitest';
 import {page} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import HomePage from '@/app/page';
+import {MOTION_DATA_ATTRIBUTE} from '@/components/site/drawings/constants';
 import {
   BRAND_LABEL,
   HEADER_NAV_LABEL,
@@ -165,12 +166,26 @@ export const expectCurrent = async (index: number) => {
     .toEqual(dotLooks().map((_, dotIndex) => dotIndex === index));
 };
 
+/** Whether a motion is one of a moving drawing's own, which its player starts on a moving part */
+export const isDrawingsOwnMotion = (animation: Animation) => {
+  if (animation instanceof CSSTransition || animation instanceof CSSAnimation) {
+    return false;
+  }
+  const target = (animation.effect as KeyframeEffect | null)?.target;
+  return Boolean(target?.closest(`[${MOTION_DATA_ATTRIBUTE}]`));
+};
+
 /** The CSS transitions and animations playing on an element, with their lengths in ms */
 export const motionsOn = (element: Element) =>
   element.getAnimations().map(motionOf);
 
-/** The motions playing anywhere on the page */
-export const motionsOnPage = () => document.getAnimations().map(motionOf);
+/** The CSS transitions and animations playing anywhere on the page */
+export const motionsOnPage = () =>
+  document
+    .getAnimations()
+    // A moving drawing's own motions, which a script starts, are held by its own tests
+    .filter(animation => !isDrawingsOwnMotion(animation))
+    .map(motionOf);
 
 /** The transitions playing anywhere on the page: what fades from one look to another */
 export const transitionsOnPage = () =>

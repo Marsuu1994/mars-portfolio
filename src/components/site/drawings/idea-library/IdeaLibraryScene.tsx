@@ -1,11 +1,25 @@
 import {ClaudeIcon} from '../common/ClaudeIcon';
+import {DrawingLayer} from '../common/DrawingLayer';
 import {GlowDot} from '../common/GlowDot';
 import {MePersona} from '../common/MePersona';
-import {type SceneKind, isPlaying} from '../common/movingDrawing';
-import {DRAWING_PEN} from '../common/drawingPen';
-import {CASE_DRAWING_CANVAS} from '../constants';
+import {MovingGroup} from '../common/MovingGroup';
+import {MovingPart} from '../common/MovingPart';
+import {WipeReveal} from '../common/WipeReveal';
 import {
-  CARD,
+  type Box,
+  type Point,
+  type SceneKind,
+  curveMotion,
+  fadeMotion,
+  isPlaying,
+  moveMotion,
+  switchMotion,
+} from '../common/movingDrawing';
+import {DRAWING_PEN} from '../common/drawingPen';
+import {CASE_DRAWING_BOX, CASE_DRAWING_CANVAS} from '../constants';
+import {CardFace} from './CardFace';
+import {FoldingPlane} from './FoldingPlane';
+import {
   CARD_PLACES,
   CASE,
   CASE_LABEL_Y,
@@ -13,7 +27,6 @@ import {
   CLAUDE_AT_SPINE,
   CLAUDE_SIZE,
   COLUMN_X,
-  FLIGHT,
   FOUND_OUTLINE,
   INBOX,
   INBOX_BACK,
@@ -27,17 +40,12 @@ import {
   SPINE,
   type Shelf,
   WAY_BACK,
+  WAY_BACK_CURVE,
   bookLeft,
 } from './geometry';
 import {PEN} from './pen';
-import {
-  AT,
-  FADE_OUT,
-  PLAY_LENGTH,
-  eased,
-  easedAlong,
-  shownBetween,
-} from './timeline';
+import {PlayingCard} from './PlayingCard';
+import {AT, PLAY_LENGTH, shownBetween} from './timeline';
 
 interface IdeaLibrarySceneProps {
   kind: SceneKind;
@@ -46,34 +54,12 @@ interface IdeaLibrarySceneProps {
 /** The drawing's words */
 const LIBRARY_LABEL = 'IDEAS LIBRARY';
 const INBOX_LABEL = 'INBOX';
-const CARD_NUMBER = 'NO. 043';
 const QUERY = 'paper planes';
-
-/**
- * The masks and clips the playing drawing refers to by id. Only the playing
- * drawing has them, and the page shows it once.
- */
-const TRAY_MASK_ID = 'idea-library-tray';
-const WRITE_CLIP_ID = 'idea-library-write';
-const TYPE_CLIP_ID = 'idea-library-type';
-
-/** The sheet of paper and the plane it folds into: five points each, one to one */
-const SHEET = 'M8 -8L-8 -8L-8 0L-8 8L8 8Z';
-const PLANE = 'M12 0L-10 -8L-4 0L-10 8L12 0Z';
-const SHEET_CREASE = 'M8 0L-8 0';
-const PLANE_CREASE = 'M12 0L-4 0';
-/** When the sheet folds */
-const FOLD = [0, AT.fold, AT.folded, PLAY_LENGTH];
 
 /** The idea's four rays */
 const RAYS = 'M0 -9V-13M0 9V13M-9 0H-13M9 0H13';
 
-/** How small the card is in the tray, and as a spine, than on the desk */
-const CARD_IN_TRAY_SCALE = 0.45;
-const SPINE_SCALE = `${SPINE.width / CARD.width} ${SPINE.height / CARD.height}`;
-
-/** The card's red tag: on the card's top edge, and on the spine's */
-const CARD_TAG = {x: 26, y: -38, width: 14, height: 6};
+/** The spine's red tag, on its top edge */
 const SPINE_TAG = {inset: 3, width: 8, height: 6};
 
 /** How wide the search box's words are once typed, and where they start */
@@ -81,8 +67,69 @@ const QUERY_WIDTH = 70;
 const QUERY_LEFT = COLUMN_X - 29;
 const QUERY_BASELINE = 302.5;
 
-/** A place, as an SVG translate */
-const translateTo = ({x, y}: {x: number; y: number}) => `${x} ${y}`;
+/** Room round a moving part's shapes for their halo and their glow */
+const MARGIN = 4;
+
+/** A box `margin` bigger than `box` on every side */
+const grown = ({x, y, width, height}: Box, margin = MARGIN): Box => ({
+  x: x - margin,
+  y: y - margin,
+  width: width + margin * 2,
+  height: height + margin * 2,
+});
+/** A square box `reach` from `centre` on every side */
+const around = ({x, y}: Point, reach: number): Box => ({
+  x: x - reach,
+  y: y - reach,
+  width: reach * 2,
+  height: reach * 2,
+});
+
+/** Where the moving parts sit, in the drawing's units */
+const SPINE_BOX = {
+  x: SPINE.left,
+  y: SPINE.top,
+  width: SPINE.width,
+  height: SPINE.height,
+};
+const FOUND_BOX = {
+  x: SPINE.left - FOUND_OUTLINE.side,
+  y: SPINE.top - FOUND_OUTLINE.above,
+  width: SPINE.width + FOUND_OUTLINE.side * 2,
+  height: SPINE.height + FOUND_OUTLINE.above + FOUND_OUTLINE.below,
+};
+const [[WAY_BACK_START, , , WAY_BACK_END]] = WAY_BACK_CURVE;
+const WAY_BACK_BOX = grown({
+  x: WAY_BACK_END.x,
+  y: WAY_BACK_START.y,
+  width: WAY_BACK_START.x - WAY_BACK_END.x,
+  height: WAY_BACK_END.y - WAY_BACK_START.y,
+});
+const INBOX_BOX = grown({
+  x: INBOX.x - INBOX.mouthHalfWidth,
+  y: INBOX.top,
+  width: INBOX.mouthHalfWidth * 2,
+  height: INBOX.bottom - INBOX.top,
+});
+const IDEA_BOX = around(SPARK, 16);
+const CLAUDE_BOX = grown({
+  ...CLAUDE_AT_DESK,
+  width: CLAUDE_SIZE,
+  height: CLAUDE_SIZE,
+});
+const SEARCH_BOX = grown({
+  x: SEARCH.left,
+  y: SEARCH.top,
+  width: SEARCH.width,
+  height: SEARCH.height,
+});
+const QUERY_WINDOW = {
+  x: QUERY_LEFT - 1,
+  y: SEARCH.top,
+  width: QUERY_WIDTH,
+  height: SEARCH.height,
+};
+const HOME_RING_BOX = around(ME, ME.radius + 8);
 
 /** Books standing side by side on a shelf: every third one washed, its gap left empty */
 const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
@@ -102,16 +149,14 @@ const renderShelf = ({bottom, widths, heights, gap}: Shelf) =>
   });
 
 /**
- * The Ideas Library drawing's picture: an idea pops up over my
- * head, folds into a paper plane and flies into the inbox; Claude takes the
- * card out onto the desk, numbers it, tags it and files it on the bookcase;
- * when I search for it, it is pulled out and comes back to me. Drawn either
- * playing, on the start of a round with its animations, or as
- * the round's last frame, still.
+ * The Ideas Library drawing's picture: an idea pops up over my head, folds
+ * into a paper plane and flies into the inbox; Claude takes the card out
+ * onto the desk, numbers it, tags it and files it on the bookcase; when I
+ * search for it, it is pulled out and comes back to me. Drawn either
+ * playing, its still parts in a layer with its moving parts laid over them,
+ * or as the round's last frame, still, in one SVG.
  */
 export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
-  const playing = isPlaying(kind);
-
   const renderBookcase = () => (
     <>
       <text className={DRAWING_PEN.label} x={CASE.left} y={CASE_LABEL_Y}>
@@ -133,76 +178,18 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
 
   /** The gap's dashed outline, once the card is pulled out of it */
   const renderGapOutline = () => (
-    <rect
-      className={PEN.gapOutline}
-      x={SPINE.left}
-      y={SPINE.top}
-      width={SPINE.width}
-      height={SPINE.height}
-      opacity={playing ? 0 : 1}
-    >
-      {playing && (
-        <animate attributeName="opacity" {...shownBetween(AT.pull + 0.05)} />
-      )}
-    </rect>
-  );
-
-  /** The filed spine, with its red tag, and the red outline that lights when it is found */
-  const renderSpine = () => (
-    <>
-      <g opacity={0}>
-        <animate
-          attributeName="opacity"
-          {...eased(
-            [0, 0, 1, 1, 0, 0],
-            [0, AT.filed, AT.filed + 0.1, AT.pull, AT.pull + 0.05, PLAY_LENGTH],
-          )}
-        />
-        <rect
-          className={DRAWING_PEN.fineBox}
-          x={SPINE.left}
-          y={SPINE.top}
-          width={SPINE.width}
-          height={SPINE.height}
-        />
-        <rect
-          className={DRAWING_PEN.accent}
-          x={SPINE.left + SPINE_TAG.inset}
-          y={SPINE.top - SPINE_TAG.height}
-          width={SPINE_TAG.width}
-          height={SPINE_TAG.height}
-        />
-      </g>
-      <rect
-        className={PEN.foundOutline}
-        x={SPINE.left - FOUND_OUTLINE.side}
-        y={SPINE.top - FOUND_OUTLINE.above}
-        width={SPINE.width + FOUND_OUTLINE.side * 2}
-        height={SPINE.height + FOUND_OUTLINE.above + FOUND_OUTLINE.below}
-        rx={FOUND_OUTLINE.radius}
-        opacity={0}
-      >
-        <animate
-          attributeName="opacity"
-          {...shownBetween(AT.found, AT.pull, 0.15)}
-        />
-      </rect>
-    </>
+    <rect className={PEN.gapOutline} {...SPINE_BOX} />
   );
 
   /** The faint dashed line from the pulled-out card back to me */
-  const renderWayBack = () => (
-    <path className={PEN.wayBack} d={WAY_BACK} opacity={playing ? 0 : 1}>
-      {playing && (
-        <animate attributeName="opacity" {...shownBetween(AT.pulled + 0.1)} />
-      )}
-    </path>
-  );
+  const renderWayBack = () => <path className={PEN.wayBack} d={WAY_BACK} />;
 
-  const renderInbox = () => (
+  const renderInboxFront = () => (
+    <path className={DRAWING_PEN.fineBox} d={INBOX_FRONT} />
+  );
+  const renderInboxBack = () => (
     <>
       <path className={DRAWING_PEN.quietLine} d={INBOX_BACK} />
-      <path className={DRAWING_PEN.fineBox} d={INBOX_FRONT} />
       <text
         className={DRAWING_PEN.label}
         x={INBOX.x}
@@ -214,317 +201,9 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
     </>
   );
 
-  /** The idea over my head: a red dot that pops up with four short rays */
-  const renderIdea = () => (
-    <g transform={`translate(${translateTo(SPARK)})`}>
-      <g transform="scale(0)">
-        <animateTransform
-          attributeName="transform"
-          type="scale"
-          {...eased(
-            [0, 0, 1.3, 1, 1, 0, 0],
-            [
-              0,
-              AT.ideaPops,
-              AT.ideaPeaks,
-              AT.ideaSettles,
-              AT.ideaShrinks,
-              AT.ideaGone,
-              PLAY_LENGTH,
-            ],
-          )}
-        />
-        <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
-        <g opacity={0}>
-          <animate
-            attributeName="opacity"
-            {...shownBetween(AT.raysShow, AT.raysGo, 0.15)}
-          />
-          <path className={DRAWING_PEN.fineAccentLine} d={RAYS} />
-        </g>
-      </g>
-    </g>
-  );
-
-  /** The sheet that folds into a paper plane and flies into the inbox */
-  const renderPlane = () => (
-    <g opacity={0}>
-      <animate
-        attributeName="opacity"
-        {...shownBetween(AT.sheetShows, AT.landing - 0.05, 0.15)}
-      />
-      <animateMotion
-        path={FLIGHT}
-        rotate="auto"
-        {...easedAlong([0, 0, 1, 1], [0, AT.takeOff, AT.landing, PLAY_LENGTH])}
-      />
-      <path className={DRAWING_PEN.fineBox} d={SHEET}>
-        <animate
-          attributeName="d"
-          {...eased([SHEET, SHEET, PLANE, PLANE], FOLD)}
-        />
-      </path>
-      <path className={DRAWING_PEN.fineLine} d={SHEET_CREASE}>
-        <animate
-          attributeName="d"
-          {...eased(
-            [SHEET_CREASE, SHEET_CREASE, PLANE_CREASE, PLANE_CREASE],
-            FOLD,
-          )}
-        />
-      </path>
-    </g>
-  );
-
-  /** The card's face, about its middle: its number, its tag and lines standing in for its text */
-  const renderCardFace = () => (
+  /** The search box under me, and the words typed into it */
+  const renderSearchBox = () => (
     <>
-      {playing && (
-        <clipPath id={WRITE_CLIP_ID}>
-          <rect x={-40} y={-26} height={16} width={0}>
-            <animate
-              attributeName="width"
-              {...eased([0, 0, 60, 60], [0, AT.write, AT.tag, PLAY_LENGTH])}
-            />
-          </rect>
-        </clipPath>
-      )}
-      <rect
-        className={DRAWING_PEN.fineBox}
-        x={-CARD.width / 2}
-        y={-CARD.height / 2}
-        width={CARD.width}
-        height={CARD.height}
-      />
-      <rect
-        className={DRAWING_PEN.accent}
-        {...CARD_TAG}
-        opacity={playing ? 0 : 1}
-      >
-        {playing && (
-          <animate
-            attributeName="opacity"
-            {...eased([0, 0, 1, 1], [0, AT.tag, AT.tag + 0.15, PLAY_LENGTH])}
-          />
-        )}
-      </rect>
-      <text
-        className={DRAWING_PEN.label}
-        x={-38}
-        y={-14}
-        clipPath={playing ? `url(#${WRITE_CLIP_ID})` : undefined}
-      >
-        {CARD_NUMBER}
-      </text>
-      <path
-        className={DRAWING_PEN.quietLine}
-        d="M-38 0H38M-38 12H28M-38 24H6"
-      />
-    </>
-  );
-
-  /**
-   * The idea as a card: it lands in the inbox, is
-   * taken out onto the desk, numbered and tagged, files as a spine and
-   * comes back out at a slant. While it is in the tray, the tray's front
-   * hides its lower part.
-   */
-  const renderPlayingCard = () => (
-    <>
-      <mask
-        id={TRAY_MASK_ID}
-        maskUnits="userSpaceOnUse"
-        x={0}
-        y={0}
-        {...CASE_DRAWING_CANVAS}
-      >
-        <rect {...CASE_DRAWING_CANVAS} fill="#fff" />
-        <path d={INBOX_FRONT} fill="#000">
-          <animate
-            attributeName="opacity"
-            {...eased([1, 1, 0, 0], [0, AT.out, AT.out + 0.01, PLAY_LENGTH])}
-          />
-        </path>
-      </mask>
-      <g mask={`url(#${TRAY_MASK_ID})`}>
-        <g opacity={0}>
-          <animate
-            attributeName="opacity"
-            {...eased(
-              [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
-              [
-                0,
-                AT.landing,
-                AT.landing + 0.15,
-                AT.filed,
-                AT.filed + 0.1,
-                AT.pull,
-                AT.pull + 0.1,
-                FADE_OUT,
-                FADE_OUT + 0.3,
-                PLAY_LENGTH,
-              ],
-            )}
-          />
-          <animateTransform
-            attributeName="transform"
-            type="translate"
-            {...eased(
-              [
-                CARD_PLACES.inTray,
-                CARD_PLACES.inTray,
-                CARD_PLACES.out,
-                CARD_PLACES.desk,
-                CARD_PLACES.desk,
-                CARD_PLACES.spine,
-                CARD_PLACES.spine,
-                CARD_PLACES.pulled,
-                CARD_PLACES.pulled,
-              ].map(translateTo),
-              [
-                0,
-                AT.lift,
-                AT.out,
-                AT.onDesk,
-                AT.file,
-                AT.filed,
-                AT.pull,
-                AT.pulled,
-                PLAY_LENGTH,
-              ],
-            )}
-          />
-          <g>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              {...eased(
-                [0, 0, PULLED_TILT, PULLED_TILT],
-                [0, AT.pull, AT.pulled, PLAY_LENGTH],
-              )}
-            />
-            <g>
-              <animateTransform
-                attributeName="transform"
-                type="scale"
-                {...eased(
-                  [
-                    0.2,
-                    0.2,
-                    CARD_IN_TRAY_SCALE,
-                    CARD_IN_TRAY_SCALE,
-                    0.5,
-                    1,
-                    1,
-                    SPINE_SCALE,
-                    SPINE_SCALE,
-                    1,
-                    1,
-                  ],
-                  [
-                    0,
-                    AT.landing,
-                    AT.landing + 0.3,
-                    AT.lift,
-                    AT.out,
-                    AT.onDesk,
-                    AT.file,
-                    AT.filed,
-                    AT.pull,
-                    AT.pulled,
-                    PLAY_LENGTH,
-                  ],
-                )}
-              />
-              {renderCardFace()}
-            </g>
-          </g>
-        </g>
-      </g>
-    </>
-  );
-
-  /** The card pulled out of the gap at a slant, as the last frame shows it */
-  const renderPulledCard = () => (
-    <g
-      transform={`translate(${translateTo(CARD_PLACES.pulled)}) rotate(${PULLED_TILT})`}
-    >
-      {renderCardFace()}
-    </g>
-  );
-
-  /** Claude, by the desk while it writes on the card, then by the spine */
-  const renderClaude = () => (
-    <g opacity={0}>
-      <animate
-        attributeName="opacity"
-        {...eased(
-          [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
-          [
-            0,
-            AT.claude,
-            AT.claude + 0.2,
-            AT.filed + 0.2,
-            AT.filed + 0.5,
-            AT.found - 0.2,
-            AT.found,
-            AT.found + 0.8,
-            AT.found + 1.1,
-            PLAY_LENGTH,
-          ],
-        )}
-      />
-      <animateTransform
-        attributeName="transform"
-        type="translate"
-        {...eased(
-          [
-            '0 0',
-            '0 0',
-            translateTo({
-              x: CLAUDE_AT_SPINE.x - CLAUDE_AT_DESK.x,
-              y: CLAUDE_AT_SPINE.y - CLAUDE_AT_DESK.y,
-            }),
-            translateTo({
-              x: CLAUDE_AT_SPINE.x - CLAUDE_AT_DESK.x,
-              y: CLAUDE_AT_SPINE.y - CLAUDE_AT_DESK.y,
-            }),
-          ],
-          [0, AT.file, AT.filed, PLAY_LENGTH],
-        )}
-      />
-      <ClaudeIcon
-        left={CLAUDE_AT_DESK.x}
-        top={CLAUDE_AT_DESK.y}
-        size={CLAUDE_SIZE}
-      />
-    </g>
-  );
-
-  /** The search box under me, with paper planes typed into it */
-  const renderSearch = () => (
-    <g opacity={playing ? 0 : 1}>
-      {playing && (
-        <>
-          <animate attributeName="opacity" {...shownBetween(AT.query)} />
-          <clipPath id={TYPE_CLIP_ID}>
-            <rect
-              x={QUERY_LEFT - 1}
-              y={SEARCH.top}
-              height={SEARCH.height}
-              width={0}
-            >
-              <animate
-                attributeName="width"
-                {...eased(
-                  [0, 0, QUERY_WIDTH, QUERY_WIDTH],
-                  [0, AT.query + 0.2, AT.query + 1, PLAY_LENGTH],
-                )}
-              />
-            </rect>
-          </clipPath>
-        </>
-      )}
       <rect
         className={DRAWING_PEN.fineBox}
         x={SEARCH.left}
@@ -543,61 +222,266 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         className={DRAWING_PEN.fineLine}
         d={`M${SEARCH.left + 15.6} ${SEARCH.top + 11.6}L${SEARCH.left + 18} ${SEARCH.top + 14}`}
       />
-      <text
-        className={PEN.query}
-        x={QUERY_LEFT}
-        y={QUERY_BASELINE}
-        clipPath={playing ? `url(#${TYPE_CLIP_ID})` : undefined}
+    </>
+  );
+  const renderQuery = () => (
+    <text className={PEN.query} x={QUERY_LEFT} y={QUERY_BASELINE}>
+      {QUERY}
+    </text>
+  );
+
+  /** The round's last frame: the card pulled out at a slant, the gap outlined, the way back and the search */
+  if (!isPlaying(kind)) {
+    return (
+      <>
+        <MePersona centreX={ME.x} centreY={ME.y} radius={ME.radius} />
+        {renderBookcase()}
+        {renderGapOutline()}
+        {renderWayBack()}
+        {renderInboxBack()}
+        {renderInboxFront()}
+        <g
+          transform={`translate(${CARD_PLACES.pulled.x} ${CARD_PLACES.pulled.y}) rotate(${PULLED_TILT})`}
+        >
+          <CardFace written />
+        </g>
+        {renderSearchBox()}
+        {renderQuery()}
+      </>
+    );
+  }
+
+  /** A part that only fades in and out over the canvas */
+  const renderFading = (
+    box: Box,
+    motion: ReturnType<typeof fadeMotion>,
+    shapes: React.ReactNode,
+  ) => (
+    <MovingPart
+      box={box}
+      parent={CASE_DRAWING_BOX}
+      motions={[motion]}
+      playLength={PLAY_LENGTH}
+    >
+      {shapes}
+    </MovingPart>
+  );
+
+  /** The filed spine with its red tag, and the red outline that lights when it is found */
+  const renderSpine = () => (
+    <>
+      {renderFading(
+        grown({
+          ...SPINE_BOX,
+          y: SPINE.top - SPINE_TAG.height,
+          height: SPINE.height + SPINE_TAG.height,
+        }),
+        fadeMotion(
+          [0, 0, 1, 1, 0, 0],
+          [0, AT.filed, AT.filed + 0.1, AT.pull, AT.pull + 0.05, PLAY_LENGTH],
+        ),
+        <>
+          <rect className={DRAWING_PEN.fineBox} {...SPINE_BOX} />
+          <rect
+            className={DRAWING_PEN.accent}
+            x={SPINE.left + SPINE_TAG.inset}
+            y={SPINE.top - SPINE_TAG.height}
+            width={SPINE_TAG.width}
+            height={SPINE_TAG.height}
+          />
+        </>,
+      )}
+      {renderFading(
+        grown(FOUND_BOX),
+        shownBetween(AT.found, AT.pull, 0.15),
+        <rect
+          className={PEN.foundOutline}
+          {...FOUND_BOX}
+          rx={FOUND_OUTLINE.radius}
+        />,
+      )}
+    </>
+  );
+
+  /** The idea over my head: a red dot that pops up, with four short rays */
+  const renderIdea = () => {
+    const pops = moveMotion(
+      [0, 0, 1.3, 1, 1, 0, 0].map(scale => ({scaleX: scale, scaleY: scale})),
+      [
+        0,
+        AT.ideaPops,
+        AT.ideaPeaks,
+        AT.ideaSettles,
+        AT.ideaShrinks,
+        AT.ideaGone,
+        PLAY_LENGTH,
+      ],
+    );
+    const atSpark = `translate(${SPARK.x} ${SPARK.y})`;
+    return (
+      <>
+        <MovingPart
+          box={IDEA_BOX}
+          parent={CASE_DRAWING_BOX}
+          origin={SPARK}
+          motions={[pops]}
+          playLength={PLAY_LENGTH}
+        >
+          <g transform={atSpark}>
+            <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
+          </g>
+        </MovingPart>
+        <MovingPart
+          box={IDEA_BOX}
+          parent={CASE_DRAWING_BOX}
+          origin={SPARK}
+          motions={[pops, shownBetween(AT.raysShow, AT.raysGo, 0.15)]}
+          playLength={PLAY_LENGTH}
+        >
+          <path
+            className={DRAWING_PEN.fineAccentLine}
+            transform={atSpark}
+            d={RAYS}
+          />
+        </MovingPart>
+      </>
+    );
+  };
+
+  /** Claude, by the desk while it writes on the card, then by the spine */
+  const renderClaude = () => (
+    <MovingPart
+      box={CLAUDE_BOX}
+      parent={CASE_DRAWING_BOX}
+      motions={[
+        fadeMotion(
+          [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+          [
+            0,
+            AT.claude,
+            AT.claude + 0.2,
+            AT.filed + 0.2,
+            AT.filed + 0.5,
+            AT.found - 0.2,
+            AT.found,
+            AT.found + 0.8,
+            AT.found + 1.1,
+            PLAY_LENGTH,
+          ],
+        ),
+        moveMotion(
+          [
+            {x: 0, y: 0},
+            {x: 0, y: 0},
+            {
+              x: CLAUDE_AT_SPINE.x - CLAUDE_AT_DESK.x,
+              y: CLAUDE_AT_SPINE.y - CLAUDE_AT_DESK.y,
+            },
+            {
+              x: CLAUDE_AT_SPINE.x - CLAUDE_AT_DESK.x,
+              y: CLAUDE_AT_SPINE.y - CLAUDE_AT_DESK.y,
+            },
+          ],
+          [0, AT.file, AT.filed, PLAY_LENGTH],
+        ),
+      ]}
+      playLength={PLAY_LENGTH}
+    >
+      <ClaudeIcon
+        left={CLAUDE_AT_DESK.x}
+        top={CLAUDE_AT_DESK.y}
+        size={CLAUDE_SIZE}
+      />
+    </MovingPart>
+  );
+
+  /** The search box showing under me, with paper planes typed into it */
+  const renderSearch = () => (
+    <MovingGroup
+      box={SEARCH_BOX}
+      parent={CASE_DRAWING_BOX}
+      motions={[shownBetween(AT.query)]}
+      playLength={PLAY_LENGTH}
+    >
+      <MovingPart box={SEARCH_BOX} parent={SEARCH_BOX} playLength={PLAY_LENGTH}>
+        {renderSearchBox()}
+      </MovingPart>
+      <WipeReveal
+        box={QUERY_WINDOW}
+        parent={SEARCH_BOX}
+        from={AT.query + 0.2}
+        to={AT.query + 1}
+        playLength={PLAY_LENGTH}
       >
-        {QUERY}
-      </text>
-    </g>
+        {renderQuery()}
+      </WipeReveal>
+    </MovingGroup>
   );
 
   /** The red dot that runs from the card back to me, and the red ring that lights around me */
   const renderComingBack = () => (
     <>
-      <g opacity={0}>
-        <animate
-          attributeName="opacity"
-          {...shownBetween(AT.pulled, AT.home, 0.1)}
-        />
-        <animateMotion
-          path={WAY_BACK}
-          rotate="0"
-          {...easedAlong([0, 0, 1, 1], [0, AT.pulled, AT.home, PLAY_LENGTH])}
-        />
-        <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
-      </g>
-      <circle
-        className={DRAWING_PEN.fineAccentLine}
-        cx={ME.x}
-        cy={ME.y}
-        r={ME.radius + 4}
-        opacity={0}
+      <MovingPart
+        box={around(WAY_BACK_START, 10)}
+        parent={CASE_DRAWING_BOX}
+        motions={[
+          shownBetween(AT.pulled, AT.home, 0.1),
+          curveMotion(WAY_BACK_CURVE, AT.pulled, AT.home, PLAY_LENGTH, false),
+        ]}
+        playLength={PLAY_LENGTH}
       >
-        <animate
-          attributeName="opacity"
-          {...shownBetween(AT.home, AT.home + 0.5, 0.15)}
-        />
-      </circle>
+        <g transform={`translate(${WAY_BACK_START.x} ${WAY_BACK_START.y})`}>
+          <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
+        </g>
+      </MovingPart>
+      {renderFading(
+        HOME_RING_BOX,
+        shownBetween(AT.home, AT.home + 0.5, 0.15),
+        <circle
+          className={DRAWING_PEN.fineAccentLine}
+          cx={ME.x}
+          cy={ME.y}
+          r={ME.radius + 4}
+        />,
+      )}
     </>
   );
 
   return (
     <>
-      <MePersona centreX={ME.x} centreY={ME.y} radius={ME.radius} />
-      {renderBookcase()}
-      {renderGapOutline()}
-      {playing && renderSpine()}
-      {renderWayBack()}
-      {renderInbox()}
-      {playing && renderIdea()}
-      {playing && renderPlane()}
-      {playing ? renderPlayingCard() : renderPulledCard()}
-      {playing && renderClaude()}
+      <DrawingLayer canvas={CASE_DRAWING_CANVAS}>
+        <MePersona centreX={ME.x} centreY={ME.y} radius={ME.radius} />
+        {renderBookcase()}
+        {renderInboxBack()}
+      </DrawingLayer>
+      {renderFading(
+        grown(SPINE_BOX),
+        shownBetween(AT.pull + 0.05),
+        renderGapOutline(),
+      )}
+      {renderSpine()}
+      {renderFading(
+        WAY_BACK_BOX,
+        shownBetween(AT.pulled + 0.1),
+        renderWayBack(),
+      )}
+      {/* The tray's front: under the card once it is out of the tray, over it until then, so its lower part hides behind the front */}
+      {renderFading(
+        INBOX_BOX,
+        switchMotion([AT.out], false, PLAY_LENGTH),
+        renderInboxFront(),
+      )}
+      {renderIdea()}
+      <FoldingPlane />
+      <PlayingCard />
+      {renderFading(
+        INBOX_BOX,
+        switchMotion([AT.out], true, PLAY_LENGTH),
+        renderInboxFront(),
+      )}
+      {renderClaude()}
       {renderSearch()}
-      {playing && renderComingBack()}
+      {renderComingBack()}
     </>
   );
 };

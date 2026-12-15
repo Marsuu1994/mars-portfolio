@@ -10,7 +10,7 @@
 - **MO-6** While the reader is in another window or app, the drawing pauses, and when they come back it goes on from where it paused.
 - **MO-3** It plays over and over: each time round lasts about 14 seconds, then it starts over from its beginning.
 - **MO-5** When the system asks for reduced motion, the drawing doesn't move.
-- *(pending)* **MO-7** It moves smoothly, at the screen's own rate: 60 frames a second on a common screen, more on a faster one. It stays as smooth while the page is busy with other work, such as the fireworks.
+- **MO-7** It moves smoothly, at the screen's own rate: 60 frames a second on a common screen, more on a faster one. It stays as smooth while the page is busy with other work, such as the fireworks.
 
 ## Actions
 
