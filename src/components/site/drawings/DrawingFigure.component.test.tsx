@@ -272,7 +272,7 @@ describe('Drawing lines', () => {
     const before = halosNow();
     expect(before.length).toBeGreaterThan(0);
     await new Promise(resolve => setTimeout(resolve, WATCH_MS));
-    expect(spec.isRunning()).toBe(true);
+    expect(await spec.isRunning()).toBe(true);
     expect(halosNow()).toEqual(before);
     // No motion runs on a firm line's halo
     for (const shape of document.querySelectorAll(SHAPES)) {
