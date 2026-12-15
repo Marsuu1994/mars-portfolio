@@ -8,9 +8,11 @@ import {
   canvasPanes,
   createFirework,
   findSpot,
+  fireworkColour,
   launchZones,
   mostOnScreen,
   planLaunches,
+  randomHue,
 } from './fireworkGeometry';
 
 /** A seeded random (mulberry32), so each run places the same fireworks. */
@@ -180,6 +182,19 @@ describe('fireworkGeometry', () => {
         if (random() < 0.002) onScreen = 0;
       }
       expect(highest).toBe(most);
+    }
+  });
+
+  it('home:FW-4 each firework has its own random colour, lighter in ink', () => {
+    const random = seededRandom(4);
+    const hues = Array.from({length: 40}, () => randomHue(random));
+    expect(new Set(hues.map(({hue}) => hue)).size).toBeGreaterThan(30);
+    const lightness = (colour: string) =>
+      Number(colour.match(/(\d+)%\)$/)?.[1]);
+    for (const hue of hues) {
+      expect(lightness(fireworkColour(hue, true))).toBeGreaterThan(
+        lightness(fireworkColour(hue, false)),
+      );
     }
   });
 

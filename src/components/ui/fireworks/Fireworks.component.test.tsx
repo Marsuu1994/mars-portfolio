@@ -191,7 +191,7 @@ describe('Fireworks', () => {
       await expectEachDrawnOn(contactHeading, 8000);
     }, 25000);
 
-    it('home:MO-9 fireworks keep going off: what they draw keeps changing, and new ones follow once the first have gone', async () => {
+    it('home:MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(fireworksPixels());

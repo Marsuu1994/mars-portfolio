@@ -288,6 +288,23 @@ export const fireworksImage = () => {
 /** The fireworks' pixels across the window now */
 export const fireworksPixels = () => fireworksImage().data;
 
+/** The average lightness (0 to 1) of what the fireworks have drawn */
+export const fireworksLightness = () => {
+  const data = fireworksPixels();
+  let weighted = 0;
+  let total = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const alpha = data[i + 3];
+    if (alpha === 0) continue;
+    const [red, green, blue] = [data[i], data[i + 1], data[i + 2]];
+    weighted +=
+      ((Math.max(red, green, blue) + Math.min(red, green, blue)) / 2 / 255) *
+      alpha;
+    total += alpha;
+  }
+  return total === 0 ? Number.NaN : weighted / total;
+};
+
 /** A box's rectangle in the window */
 export const boxOf = (element: Element): Box => {
   const {left, top, width, height} = element.getBoundingClientRect();
