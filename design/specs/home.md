@@ -85,14 +85,25 @@
 ## Fireworks
 
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
+- **FW-7** Where they go off:
+  - **FW-7-1** desktop: only in the margins on either side of the sheet;
+  - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on the following, neither where a firework bursts nor along the trail it rises on:
+    - the demo: the video with its caption ([product-section.md](./product-section.md));
+    - a display box ([common/display-box.md](./common/display-box.md));
+    - anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) CT-4);
+    - the header.
+- **FW-3** The most on screen at once:
+  - **FW-3-1** desktop: 22;
+  - **FW-3-2** phone: 12.
 - **FW-5** Fireworks scroll with the page.
+- **FW-6** Two fireworks never burst on top of each other.
 
 ## Motion
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - **MO-1-1** Reduced motion: the page jumps there at once.
-- **MO-9** Fireworks keep going off for as long as the page is open, except as MO-10 says.
-  - **MO-9-1** Reduced motion: the fireworks stand still.
+- **MO-9** Each firework lasts about 1.3 seconds, then it's gone. New ones keep going off, up to the most on screen (FW-3), except as MO-10 says.
+  - **MO-9-1** Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-10** While the reader is in another window or app, the fireworks stand still, and still scroll with the page (FW-5). When the reader comes back, they carry on from where they stopped.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
   - **MO-3-1** Reduced motion: no stamp.

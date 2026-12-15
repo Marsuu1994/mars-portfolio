@@ -288,6 +288,12 @@ export const fireworksImage = () => {
 /** The fireworks' pixels across the window now */
 export const fireworksPixels = () => fireworksImage().data;
 
+/** A box's rectangle in the window */
+export const boxOf = (element: Element): Box => {
+  const {left, top, width, height} = element.getBoundingClientRect();
+  return {left, top, width, height};
+};
+
 /** Boxes sit one to a row, top to bottom, all as wide as the first. */
 export const expectOneToARow = (elements: readonly Element[]) => {
   const boxes = elements.map(element => element.getBoundingClientRect());

@@ -83,10 +83,11 @@ A displayed object is something the page shows for the reader to look at rather 
   - what it does when the system asks for reduced motion;
   - that changing the theme doesn't stop it or start it over;
   - what it does when the reader acts on it, such as a click that does nothing or a firework that never blocks one;
-  - which objects in a section move and which stay still.
+  - which objects in a section move and which stay still;
+  - for a motion that sets things off across the page, such as the fireworks: where on the page they go off and where never, how many show at once, and how long each lasts.
 - **Its performance**, where the owner decides it: how smoothly it moves, as a reader would notice it (60 frames a second), held by a check CI can run steadily (`test/README.md` › Displayed objects).
 
-What it shows gets no item and no test: its parts, where they sit, its colours, its words, its pixels, and each step or frame of its motion. The owner checks those by eye on the Vercel preview. A section's spec still says where the object sits in the section and how big it is, as it does for any other part.
+What it shows gets no item and no test: its parts and where they sit within it, its colours, its words, its pixels, and each step or frame of its motion; for the fireworks, each firework's shape, colour and size. The owner checks those by eye on the Vercel preview. A section's spec still says where the object sits in the section and how big it is, as it does for any other part.
 
 ### What a spec doesn't say
 
