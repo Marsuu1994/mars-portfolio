@@ -120,9 +120,9 @@ svg{overflow:visible;display:block}
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Issue #129 · design · round 1</div>
+  <div class="kicker">Issue #129 · design · final version · decided 2026-12-15</div>
   <h1>动图交给 compositor：三处要换画法的动作</h1>
-  <p class="lede">其余部分（信号点、卡片、飞机的飞行、淡入淡出）照原样搬到 WAAPI，看起来不变，不在这里。这三处现在用的属性（clipPath 的 <code>width</code>、path 的 <code>d</code>、<code>stroke-dashoffset</code>）在任何浏览器里都不能交给 compositor。每个选项都是真的用 WAAPI 只动 HTML 元素的 <code>transform</code> / <code>opacity</code> 做出来的，卡片下方的标签是页面运行时读 <code>getAnimations()</code> 得出的结果。红框是推荐。</p>
+  <p class="lede">其余部分（信号点、卡片、飞机的飞行、淡入淡出）照原样搬到 WAAPI，看起来不变，不在这里。这三处现在用的属性（clipPath 的 <code>width</code>、path 的 <code>d</code>、<code>stroke-dashoffset</code>）在任何浏览器里都不能交给 compositor，所以换了画法。每处并排放 Before（现在的 SMIL，作对照）和定下的画法（红框）；定下的画法只用 WAAPI 动 HTML 元素的 <code>transform</code> / <code>opacity</code>，卡片下方的标签是页面运行时读 <code>getAnimations()</code> 得出的结果。没选的选项在决策 tab 里有记录，画法在 git 历史里。</p>
 
   <div class="bar">
     <div class="pill" id="msel" role="group" aria-label="模块">
@@ -157,8 +157,8 @@ svg{overflow:visible;display:block}
   </div>
 
   <div class="module" data-m="4">
-    <h2>4 · 合起来：推荐的组合</h2>
-    <p class="lede">1A 卡片和搜索框都用遮罩横移揭开 · 2B 合拢再展开成飞机 · 3B 虚线分四边平移。放大 2 倍，三处同一个时钟。等你选定后这里换成你的组合。</p>
+    <h2>4 · 合起来</h2>
+    <p class="lede">1A 卡片和搜索框都用遮罩横移揭开 · 2B 合拢再展开成飞机 · 3B 虚线分四边平移。三处放在一起。</p>
     <div class="opts" id="m4"></div>
   </div>
 </section>
@@ -170,7 +170,18 @@ svg{overflow:visible;display:block}
   <h1>决策 Decisions</h1>
 
   <div class="round">
-  <h2 style="border:0;padding-top:0">Round 1 · 2026-12-15 · 初稿</h2>
+  <h2 style="border:0;padding-top:0">Round 2 · 2026-12-15 · 定档（local session）</h2>
+  <p><b>Owner：</b>三处都用推荐的方案，定档。</p>
+  <ul>
+    <li><b>1 写字和打字 → A 遮罩横移揭开</b>，手写和打字用同一种（open question 2）。没选：B 逐字出现（写字读起来像打字），C 逐词淡入（只有两步）。</li>
+    <li><b>2 纸折成飞机 → B 合拢再展开。</b>没选：A 交叉淡入 + 缩放（读起来是「换」不是「折」），C 翻面（像翻卡片）。</li>
+    <li><b>3 Harness 虚线框 → B 虚线分四边平移</b>，四个角是直角，不加静止的圆角弧（open question 3）。没选：A 保留在主线程（每轮 2 s 不在 compositor 上，性能检查要开例外），C 明暗呼吸（意思从「在跑」变成「在闪」）。</li>
+  </ul>
+  <p>没有待定的问题。下一步：#128 合并后写 spec、实现。</p>
+  </div>
+
+  <div class="round">
+  <h2>Round 1 · 2026-12-15 · 初稿</h2>
   <p><b>已定（spike <code>design/spike/motion-performance.md</code>，决定 2–4）：</b>每个会动的部分离开图的 SVG，变成叠在图上的 HTML 元素，包一张只画它自己的小 SVG，只用 WAAPI 动 <code>transform</code> 和 <code>opacity</code>；播放器没有 rAF loop；颜色、主题、文字、halo 不变。这一步只决定下面三处。</p>
   <table>
     <tr><th>模块</th><th>选项（按 Principles 排）</th><th>推荐和理由</th></tr>
@@ -249,7 +260,7 @@ svg{overflow:visible;display:block}
   <div class="doc">
   <div class="kicker">spec 大纲 · outline</div>
   <h1>spec 大纲</h1>
-  <p class="muted">按推荐的组合写；你选别的选项，这里跟着改。按 #128 的规则，图的内容（部件、位置、每一帧）不再有 spec item 和测试，只写行为和性能；下面只列这次会变的条目。</p>
+  <p class="muted">按定下的画法（1A、2B、3B）写。按 #128 的规则，图的内容（部件、位置、每一帧）不再有 spec item 和测试，只写行为和性能；下面只列这次会变的条目。</p>
 
   <h2>Context</h2>
   <ul>
@@ -272,8 +283,7 @@ svg{overflow:visible;display:block}
   <ul>
     <li>播放时，图里每个动画都是 HTML 元素上只动 <code>transform</code> / <code>opacity</code> 的 WAAPI 动画；图的 SVG 里没有 SMIL。</li>
     <li>播放器没有 rAF loop：开始、暂停、继续只调动画的 <code>play()</code> / <code>pause()</code>。</li>
-    <li>（若选 3A）例外：harness 虚线框的 <code>stroke-dashoffset</code>，只在它走的那 1 s 里。</li>
-  </ul>
+      </ul>
 
   <h2>design-language/README.md › Motion</h2>
   <ul>
@@ -430,19 +440,13 @@ const badge=(card,isBefore)=>{const b=el('div','badge');
 const OPTIONS={
   m1:{set:M1,parts:['card','search'],items:[
     ['before','Before · 现在','clipPath 的 width 从 0 拉开，字从左到右露出来。',[]],
-    ['A','A · 遮罩横移揭开','字在一个裁切窗里；窗从左往右移，字同时反向移，看起来和现在一样。',['看起来不变（Principle 1.2）','每段文字 2 个元素']],
-    ['B','B · 逐字出现','每个字符依次出现：写字每个 60 ms 淡入，打字每个 30 ms，像按键。',['打字更像真的在打','写字读起来像打字，不像手写','NO. 043 7 个元素，paper planes 12 个']],
-    ['C','C · 逐词淡入','每个词 0.25 s 淡入，一个接一个（issue 里写的方案）。',['最简单','只有两步，看不出“写”和“打”']]],rec:'A'},
+    ['A','A · 遮罩横移揭开','字在一个裁切窗里；窗从左往右移，字同时反向移，看起来和现在一样。',['看起来不变（Principle 1.2）','每段文字 2 个元素']]],rec:'A'},
   m2:{set:M2,parts:['fold'],items:[
     ['before','Before · 现在','纸的轮廓用 path d 变形成飞机的轮廓，0.6 s。',[]],
-    ['B','B · 合拢再展开','纸沿折痕上下两半合上（各转到 90°，0.3 s），飞机两翼从同一条折痕张开（0.3 s）。',['读起来是“折”','4 个元素，3D transform']],
-    ['A','A · 交叉淡入 + 缩放','纸缩小淡出，飞机放大淡入，两段重叠。',['最简单，2 个元素','读起来是“换成”，不是“折成”']],
-    ['C','C · 翻面','纸绕竖轴翻到侧面，飞机从另一侧翻出来。',['2 个元素','像翻卡片，不像折纸']]],rec:'B'},
+    ['B','B · 合拢再展开','纸沿折痕上下两半合上（各转到 90°，0.3 s），飞机两翼从同一条折痕张开（0.3 s）。',['读起来是“折”','4 个元素，3D transform']]],rec:'B'},
   m3:{set:M3,parts:['harness'],items:[
     ['before','Before · 现在','stroke-dashoffset 0 → −21，1 s 匀速，虚线沿框顺时针走 3 个周期。',[]],
-    ['B','B · 虚线分四边平移','每条边是一个窄窗，窗里一条长 3 个周期的虚线顺时针平移；走完正好回到原样。',['看起来不变','四个角是直角，不是 2 单位圆角','4 个元素']],
-    ['A','A · 保留在主线程','照旧动 stroke-dashoffset（改用 WAAPI），只在走的那 1 s 主线程每帧 paint。',['完全不变','每轮 2 s 不在 compositor 上，性能测试要为它开例外']],
-    ['C','C · 明暗呼吸','虚线框不走，整体在 1 s 里 1 → 0.3 → 1 两次。',['1 个元素','意思从“在跑”变成“在闪”']]],rec:'B'}
+    ['B','B · 虚线分四边平移','每条边是一个窄窗，窗里一条长 3 个周期的虚线顺时针平移；走完正好回到原样。',['看起来不变','四个角是直角，不是 2 单位圆角','4 个元素']]],rec:'B'}
 };
 
 const cards=[];
@@ -452,7 +456,7 @@ const render=()=>{
     items.forEach(([key,title,desc,points])=>{
       const card=el('article','opt'+(key===rec?' rec':''));
       const hd=el('header');hd.appendChild(el('h3','',null,title));
-      hd.appendChild(el('span','tag'+(key===rec?' red':''),null,key==='before'?'对照':key===rec?'推荐':'选项'));card.appendChild(hd);
+      hd.appendChild(el('span','tag'+(key===rec?' red':''),null,key==='before'?'对照':key===rec?'定档':'选项'));card.appendChild(hd);
       card.appendChild(el('p','',null,desc));
       if(points.length)card.appendChild(el('ul','',null,points.map(p=>`<li>${p}</li>`).join('')));
       const small=el('div','row');parts.forEach(p=>small.appendChild(cell('实际大小',stage(p,set[key][p],1))));card.appendChild(small);
