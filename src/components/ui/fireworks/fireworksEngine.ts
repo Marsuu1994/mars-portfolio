@@ -270,7 +270,7 @@ export const startFireworksEngine = ({
       waiting = [];
       for (const time of born) launch(time, false, layout);
     },
-    /* Fireworks already on screen change colour at once (spec MO-5). */
+    /* Fireworks already on screen change colour at once. */
     theme: (nextIsInk: boolean) => {
       isInk = nextIsInk;
       colours = new WeakMap();

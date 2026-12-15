@@ -77,7 +77,7 @@
 ## Theme
 
 - **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
-- **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
+- **TH-2** Pressing the seal switches the whole page to the other theme.
 - **TH-3** The seal's hint, **Switch paper and ink**:
   - **TH-3-1** desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
   - **TH-3-2** phone: no hint shows.
@@ -95,7 +95,6 @@
 - **FW-3** The most on screen at once:
   - **FW-3-1** desktop: 22;
   - **FW-3-2** phone: 12.
-- **FW-4** Each firework has its own random colour, lighter in `ink`.
 - **FW-5** Fireworks scroll with the page.
 - **FW-6** Two fireworks never burst on top of each other.
 
@@ -103,7 +102,7 @@
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - **MO-1-1** Reduced motion: the page jumps there at once.
-- **MO-9** Each firework lasts about 1.3 seconds: it rises, bursts and fades, then it's gone. New ones keep going off, up to the most on screen (FW-3).
+- **MO-9** Each firework lasts about 1.3 seconds, then it's gone. New ones keep going off, up to the most on screen (FW-3).
   - **MO-9-1** Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-10** While the reader is in another window or app, the fireworks stand still, and still scroll with the page (FW-5). When the reader comes back, they carry on from where they stopped.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
@@ -113,7 +112,7 @@
   - **MO-4-2** phone: pointing does nothing;
   - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
   - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
-- **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. Fireworks already on screen change colour at once.
+- **MO-5** Pressing the seal fades every colour on the page, the fireworks aside, to the new theme together, over about 0.45 seconds.
   - **MO-5-1** Reduced motion: the theme switches at once.
   - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
 - **MO-6** A dot's name (RL-5) and the seal's hint (TH-3) fade in over about 0.2 seconds, and fade out the same way when they go.
