@@ -15,7 +15,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Watch the drawing | scroll the Ideas Library box's picture into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1) |
+| A1 | Watch the drawing | scroll the Ideas Library box's picture into the window | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1, MO-3) |
 
 ## Journeys
 
