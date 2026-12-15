@@ -1,4 +1,4 @@
-# Ideas Library drawing (/v1#projects)
+# Ideas Library drawing (/#projects)
 
 ## Context
 

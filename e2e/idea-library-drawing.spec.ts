@@ -5,7 +5,7 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {readIdeaLibrary} from '../test/ideaLibrary';
 import {playback} from '../test/drawingPlayback';
-import {openV1Page, test} from '../test/v1Page';
+import {openHomePage, test} from '../test/homePage';
 
 /** The box whose picture the drawing is */
 const IDEA_LIBRARY = 'Ideas Library';
@@ -34,7 +34,7 @@ const stepsShown = async (svg: Locator) => {
 test('idea-library-drawing:J1 idea-library-drawing:J1-1 idea-library-drawing:J1-2 idea-library-drawing:J2 watching the drawing: in the window it plays a round, from the plane to the card found, and holds its last frame; scrolled away it pauses, and back it goes on', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
   const svg = playingSvg(page);
   let pausedAt = 0;
 

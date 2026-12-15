@@ -27,7 +27,7 @@ Vercel imports this repository as a project with the default Next.js settings; t
 
 ## Current State
 
-V0 is done; V1 is in progress. The page is at `/v1`, kept out of search engines, and moves to `/` once every section is done (#7); until then `/` serves a static stopgap, `public/home.html`.
+V0 is done; V1 is in progress.
 
 | Part | Content | Status |
 | --- | --- | --- |

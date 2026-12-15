@@ -604,10 +604,15 @@ describe('About section', () => {
     });
 
     it('about-section:MO-7 about-section:MO-7-1 about-section:MO-7-2 scrolled out of the window, or with the reader in another window or app, the rainbow and the grey wash stand where they are, and go on from there once each is over', async () => {
+      // The rainbow and the grey wash have started, and the page shows where they are
+      await expect.poll(roleWordsMove).toBe(true);
+      await nextFrames(2);
       // MO-7-1: the role words scrolled out of the window
       const {bottom} = roleList().getBoundingClientRect();
       await scrollToInstantly(window.scrollY + bottom + 10);
       await expect.poll(roleWordsStand).toBe(true);
+      // Their look is read once the page has drawn them standing
+      await nextFrames(2);
       const scrolledAway = roleWordLooks();
       const stoodAt = flowTime();
       await wait(400);
@@ -622,6 +627,7 @@ describe('About section', () => {
       // MO-7-2: the reader in another window or app
       await leaveWindow();
       await expect.poll(roleWordsStand).toBe(true);
+      await nextFrames(2);
       const leftFor = roleWordLooks();
       const leftAt = flowTime();
       await wait(400);
