@@ -129,6 +129,22 @@ WAAPI 只能接手一部分 opacity 动画：同一个元素上还有别的 SMIL
 
 四个场景都稳定省了 14–24%，大约抵掉 30 → 60 fps 增量的 35–65%。隔离之后的 60 fps 仍然比 30 fps 贵 60–130 ms/s，换算到不降速的 CPU，大约每帧多 0.3–0.6 ms。
 
+### 交给 compositor 的动画：实测
+
+第四批，Idea Library 停在第一帧不动、fireworks 关掉，往图上加 12 个带 halo 的点，用 WAAPI 来回移动、淡入淡出（`transform` + `opacity`）。主线程 ms/s，括号里是整个浏览器的 CPU：
+
+| 场景 | 桌面 | 手机 |
+| --- | --- | --- |
+| 图停住，什么都不动 | 19（862） | 22（865） |
+| 12 个点是 HTML 元素（各包一张小 SVG），播放器的 rAF loop 关掉 | 58（879） | 68（882） |
+| 同上，但播放器的 rAF loop 还在空转 | 111（972） | 148（1130） |
+| 12 个点是 SVG 里的子元素，WAAPI 动画 | 129（999） | 122（941） |
+| 对照：整张图用 SMIL 播 60 fps | 581（1632） | 585（1266） |
+
+- **HTML 元素上的 `transform` 和 `opacity` 动画真的交给了 compositor**，主线程每秒只多 40–50 ms，大约是 SMIL 60 fps 的十分之一。
+- **SVG 里的子元素交不出去**：trace 里这 12 个动画都报了「不能交给 compositor」，主线程每帧照样 paint。所以这条路的会动部分必须是 HTML 元素，不能留在 SVG 里。
+- **播放器不能再用 rAF loop 推时钟**：只要 loop 在转，主线程每帧都被叫醒去算一遍样式，开销翻倍。WAAPI 动画自己会走，播放器只需要在开始、暂停、继续时调 `play()`、`pause()`。
+
 ### Drawing 和 fireworks 一起跑
 
 第一批，drawing 在窗口里，fireworks 也开着，这是读者真正看到的情况。每格是主线程 ms/s、页面实际每秒画了几帧（fps）、每秒有几帧没赶上（超过 25 ms 才画出来）：
@@ -207,8 +223,38 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 - **D3 自适应帧率：默认 60 fps，跟不上时退到 30 fps。** `DrawingPlayer` 已经在每一帧问 `planFrame` 要不要画。在这里多记一下最近一秒有多少帧没赶上（间隔超过约 25 ms），超过阈值就把帧长换成 33 ms，过一段时间再试 60。快的设备上看到的是 60 fps，慢的设备不会比现在差。要加一个 unit test 测切换逻辑，再加一个 component test 测快的时候是 60、慢的时候是 30。
 - **D4 外层隔离：`DrawingPlayer` 的 wrapper 加 `contain: strict` 和 `will-change: transform`。** 能减少每帧的图层更新，见上面的隔离表。改动很小，可以和 D2 或 D3 一起做。`contain: strict` 要求 wrapper 有明确的尺寸，用 `aspect-ratio` 跟着画布比例就行。
 - **D5 SVG 层面的改法：拆层、换 halo 画法、opacity 改 WAAPI。** 实测没有稳定的收益，不推荐。halo 还按现在的画法画。
-- **D6 全部改成 compositor 能接手的动画。** 会动的部分拆成单独的元素，只用 `transform` 和 `opacity` 的 WAAPI 动画，沿路径走的点用 `offset-path`。理论上主线程每帧几乎不做事，但 `d` 变形和 `stroke-dashoffset` 做不到，Safari 也不帮 SVG 子元素做 compositing，等于重写两张图的动画层，测试也要跟着改读法。收益不确定，不推荐现在做。
-- **D7 Rive 或 dotLottie。** 只有 dotLottie 的 worker 模式真正离开主线程。代价是每张图在它们的工具里重做、多 500–650 KB 的 WASM、图里的字不再是 DOM 文字、要另接主题，而且要改 AGENTS.md 里「图是 React SVG 组件」这条。不推荐。
+- **D6 会动的部分交给 compositor。** 静止的部分留在原来的 SVG 里；每个会动的部分拆成一个叠在图上的 HTML 元素，里面包一张只画它自己的小 SVG，用 WAAPI 只动 `transform` 和 `opacity`。
+  - **收益**：主线程每帧几乎不做事，见上面第四批。动画跟着屏幕的刷新率走，120 Hz 的屏幕上就是 120 fps；主线程被 fireworks 或别的事占住时，动画也不卡。
+  - **浏览器**：Chrome、Edge、Firefox 都把 HTML 元素上的 `transform`、`opacity` 动画交给 compositor；Safari 从 27.3（2026-12-14）起也是。SVG 子元素各家都靠不住：Chrome 在 Retina 屏上要等到 Chrome 161（约 2027 年 1 月），Safari 还不支持，所以会动的部分要放在 HTML 元素里。[S18][S19]
+  - **每种动画怎么搬**：
+    - `opacity` 和移动、旋转、缩放：直接换成 WAAPI。
+    - 沿路径走（`animateMotion`）：Spec-Bound Autonomy 的信号点走的是折线，可以精确换成一串 `translate` 关键帧；Idea Library 的纸飞机和卡片走的是曲线，在曲线上取二三十个点，换成 `translate` 加 `rotate` 关键帧。Chrome 不帮 `offset-path` 动画做 compositing，所以不用它。[S19]
+    - 卡片上的手写字和搜索框里的字逐渐出现（clipPath 的 `width` 动画）：`clip-path` 动画只有 Chrome 153 以后能交给 compositor，Safari 不行。要改成一个词一个词淡入，看起来会不一样。
+    - Harness 虚线框的流动（`stroke-dashoffset`）：哪个浏览器都只能在主线程上画。要么保留，只在它动的那几秒花主线程；要么换一种表现，比如虚线框整体一明一暗。
+    - 纸折成飞机（两个 `d` 变形）：哪个浏览器都只能在主线程上画。要改成纸和飞机之间淡入淡出加缩放，看起来会不一样。
+  - **代价**：
+    - 两张图的动画层都要重写：会动的部分从 SVG 搬出来，按画布坐标叠在图上（用占 wrapper 的百分比，或 container query 单位）。
+    - `DrawingPlayer` 改成控制 WAAPI 动画，不再用 rAF loop。
+    - 测试的读法跟着改：从读 SVG 里的属性，改成读每个元素的位置和透明度。
+    - 上面三处画面变化要 owner 看过。
+    - 颜色、主题、文字、halo 都不受影响，仍然是 React 组件和 CSS 变量。
+- **D7 dotLottie（或 Rive）。** 动画写成 Lottie 格式的 JSON，由 ThorVG（编译成 WASM 的矢量渲染器）画在 canvas 上；`DotLottieWorker` 可以把整个渲染放进 Web Worker，主线程完全不参与。
+  - **体积**：0.83.2 版，WASM 约 493 KB（gzip 后），JS 约 31 KB。默认从 jsDelivr 的 CDN 下载 WASM，要用 `setWasmUrl` 改成从本站加载。[S16][S20]
+  - **主题**：`.lottie` 文件里可以放多套主题，运行时用 `setTheme` 或 `setColorSlot` 换颜色，不用重新加载。但没有过渡：页面切主题时有 0.45 s 的淡入淡出，canvas 会瞬间跳色，要淡入淡出就得叠两张 canvas。[S20]
+  - **文字**：能画文字，但字体要另外注册，ThorVG 只确认支持 TTF 和 OTF。本站的字体都是 WOFF2 子集，要另外准备 TTF；字形和间距能不能和现在完全一样，没有核实。[S20]
+  - **Halo**：ThorVG 1.0 支持 Drop Shadow 和 Gaussian Blur 效果，可以画。[S20]
+  - **怎么做出 Lottie 文件**：
+    - LottieFiles 的网页编辑器 Lottie Creator 能导入 SVG 和里面的 SMIL 动画，但缓动是近似的、不导入滤镜（halo 会丢）、文字要先转成轮廓。
+    - 也可以写一个脚本，从现在的 `geometry.ts` 和 `timeline.ts` 生成 Lottie JSON：折线和曲线都能直接对应，变形要求两个形状的点数相同。
+    - 不管哪种，都会有两份图：一份 Lottie 用来播，一份 React SVG 用来做 reduced motion 下的静止帧；或者连静止帧也改成 canvas。[S20]
+  - **播放**：有 `play`、`pause`、`setFrame`；默认滚出窗口就停（`freezeOnOffscreen`）。不处理 reduced motion，也不加 `aria`，都要自己接。Worker 模式下每个调用都是异步的。[S20]
+  - **代价**：
+    - 多一个 500 KB 级的依赖；
+    - 要改 AGENTS.md 里「图是 React SVG 组件」这条；
+    - 两张图都要重做成 Lottie；
+    - 主题切换的过渡、字体、无障碍都要另外补；
+    - 测试只能读 canvas 的像素或播放器的状态。
+  - **适合的情况**：图很多、很复杂，或者由设计师在工具里做。现在只有两张图，D6 用 React 和 CSS 就能做到主线程几乎不参与，D7 的代价大得多。
 - **D8 视频或 GIF。** 跟不了两个主题，文字放大会糊；GIF 连 60 fps 都做不到。Owner 已否决。
 
 ## Fireworks 的选项
@@ -223,8 +269,11 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 
 技术上的推荐，等 owner 决定：
 
-- **Drawing：D3 + D4。** 外层隔离把 60 fps 的增量砍掉一半左右，自适应帧率保证慢的设备不比现在差，快的设备看到 60 fps。两件事都只改 `DrawingPlayer` 和 `frameRate.ts`，画法、halo 和每张图的代码都不动。
-- **Fireworks：先 F1，再按结果决定。** 如果真机上手机的 fireworks 仍然明显，先做 F2（只改一个数字），还不够再做 F4。F3 收益小，而且要改外观，排在最后。
+- **Drawing 分两步。**
+  - 先做 D3 + D4，马上回到 60 fps：外层隔离把 60 fps 的增量砍掉一半左右，自适应帧率保证慢的设备不比现在差。只改 `DrawingPlayer` 和 `frameRate.ts`，画法、halo 和每张图的代码都不动。
+  - 再做 D6，把主线程每帧的开销降到原来的十分之一左右，动画也不再受 fireworks 或别的主线程工作影响。D6 要重写两张图的动画层，还有三处画面变化要 owner 看过，所以单独走一轮 design、spec、实现。
+  - D7（dotLottie）能做到的 D6 也能做到，代价却大得多，不推荐。
+- **Fireworks：F4，必要时加 F2。** Drawing 和 fireworks 叠在一起时手机会掉帧，F4 把 fireworks 整个移出主线程。F1 的真机测量可以帮着定 F2 要不要做、降到多少。F3 收益小，而且要改外观，排在最后。
 
 ### 每个选项的实现计划
 
@@ -244,9 +293,10 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 
 1. **Drawing 的帧率**：必须 60 fps（D1、D8 已否决）。D2 直接 60，还是 D3 自适应（默认 60、慢的设备跟不上时退到 30）？
 2. **D4 外层隔离**一起做吗？它不改变外观。
-3. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
-4. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
-5. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
+3. **D6 要不要做**，接在 D3 + D4 之后？要做的话，三处画面变化你能接受吗？手写字和搜索字改成一个词一个词淡入；纸折飞机改成淡入淡出加缩放；虚线框的流动保留在主线程，或者换一种表现。
+4. **Fireworks 先在真机上量吗（F1）？** 要用到你的手机和电脑；我可以写一个录制脚本让你在自己电脑上跑。还是跳过测量，直接做 F2？
+5. **F2 降低手机上 fireworks 的分辨率**：降到 DPR 1.5，还是 1？做之前我先开一个 preview，你在手机上看线。
+6. **Issue**：这份 spike 需要一个 `design` issue 来挂。要开吗？
 
 ## Sources
 
@@ -267,3 +317,6 @@ drawing 单独跑时，四个场景都稳在 60 fps、没有掉帧；掉帧只�
 - [S15] Rive runtime sizes: https://rive.app/docs/runtimes/runtime-sizes.md
 - [S16] dotLottie web: https://github.com/LottieFiles/dotlottie-web
 - [S17] GSAP becomes free: https://webflow.com/blog/gsap-becomes-free
+- [S18] Safari 27.3 release notes, threaded animations: https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes
+- [S19] Chromium `compositor_animations.cc`, what runs on the compositor and the SVG conditions: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/animation/compositor_animations.cc
+- [S20] dotLottie web docs (web worker, performance, theming) and the dotLottie 2.0 spec: https://docs.lottiefiles.com/en/runtimes/distributions/js/v0.x/advanced/web-worker.md, https://dotlottie.io/spec/2.0/, https://github.com/thorvg/thorvg/wiki/Lottie-Support
