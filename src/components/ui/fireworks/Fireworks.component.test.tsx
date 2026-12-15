@@ -1,74 +1,32 @@
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
-import {commands, page} from 'vitest/browser';
-import {CONTACT_TAGLINE} from '@/content/contactSection';
+import {commands} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
 import {
-  boxOf,
   brand,
   drawnPixels,
   fireworksCanvases,
   fireworksImage,
   fireworksPixels,
   fireworksRatio,
-  header,
   headerLinks,
   isPhone,
-  maxScroll,
   nextFrames,
   railDot,
   renderHomePage,
-  scrollSectionTo,
   scrollToInstantly,
   seal,
-  sectionOf,
-  sectionTitle,
 } from '../../../../test/component/homePage';
 import {
   aboutName,
   punchline,
   roleList,
 } from '../../../../test/component/aboutSection';
-import {demoFigure} from '../../../../test/component/demoVideo';
-import {HOME_BOXES, displayBox} from '../../../../test/component/displayBox';
 
-const [, PRODUCT, , WORK, CONTACT] = SECTIONS;
+const [, , , , CONTACT] = SECTIONS;
 
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
-
-/** What fireworks keep off on a phone, but the header: the demo, every display box, and Contact's addresses */
-const keptOffParts = () => [
-  demoFigure(),
-  ...HOME_BOXES.map(({label}) => displayBox(label).element()),
-  ...Array.from(sectionOf(CONTACT).querySelectorAll('a')),
-];
-
-/** How much the fireworks have drawn on `parts`, in the window */
-const drawnOn = (parts: Element[]) =>
-  parts.reduce((total, part) => total + drawnPixels(boxOf(part)), 0);
-
-/** Contact's title and tagline */
-const contactHeading = () => [
-  sectionTitle(CONTACT).element(),
-  page.getByText(CONTACT_TAGLINE).element(),
-];
-
-/** Wait, up to `timeout` milliseconds, until fireworks have gone off on each of `parts` at least once */
-const expectEachDrawnOn = (parts: () => Element[], timeout: number) => {
-  const drawnOnOnce = new Set<Element>();
-  return expect
-    .poll(
-      () => {
-        for (const part of parts()) {
-          if (drawnOn([part]) > 0) drawnOnOnce.add(part);
-        }
-        return drawnOnOnce.size;
-      },
-      {timeout},
-    )
-    .toBe(parts().length);
-};
 
 /**
  * The share of the pixels drawn in `before` or `after` that are drawn alike
@@ -121,12 +79,6 @@ const shareStillDrawn = (
 const wait = (milliseconds: number) =>
   new Promise(resolve => setTimeout(resolve, milliseconds));
 
-/** The sheet's column, top to bottom of the window */
-const sheetColumn = () => {
-  const {left, width} = boxOf(document.querySelector('main')!);
-  return {left, top: 0, width, height: window.innerHeight};
-};
-
 describe('Fireworks', () => {
   describe('with motion allowed', () => {
     it('home:FW-1 the fireworks go off behind the content and never block a click', async () => {
@@ -155,43 +107,7 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("home:FW-7 home:FW-7-1 home:FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      let inMargins = 0;
-      for (let frame = 0; frame < 40; frame++) {
-        await nextFrames(3);
-        expect(drawnPixels(boxOf(header()))).toBe(0);
-        if (!isPhone()) {
-          const sheet = sheetColumn();
-          expect(drawnPixels(sheet)).toBe(0);
-          inMargins += drawnPixels({...sheet, left: 0, width: sheet.left});
-        }
-      }
-      if (!isPhone()) {
-        expect(inMargins).toBeGreaterThan(0);
-        return;
-      }
-      // By the demo and Product's boxes, by Work's boxes, and by Contact's addresses
-      for (const section of [PRODUCT, WORK, CONTACT]) {
-        await scrollSectionTo(section, 0);
-        for (let frame = 0; frame < 40; frame++) {
-          await nextFrames(3);
-          expect(drawnOn(keptOffParts())).toBe(0);
-        }
-      }
-    });
-
-    it("home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
-      if (!isPhone()) return;
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      await expectEachDrawnOn(aboutParts, 12000);
-      await scrollToInstantly(maxScroll());
-      await expectEachDrawnOn(contactHeading, 8000);
-    }, 25000);
-
-    it('home:MO-9 fireworks keep going off: each rises, bursts and fades, and new ones follow', async () => {
+    it('home:MO-9 fireworks keep going off: what they draw keeps changing, and new ones follow once the first have gone', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(fireworksPixels());
@@ -231,7 +147,7 @@ describe('Fireworks', () => {
   });
 
   describe('under reduced motion', () => {
-    it('home:MO-9-1 home:FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
+    it('home:MO-9-1 home:FW-5 the fireworks stand still, and scroll with the page', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -248,27 +164,6 @@ describe('Fireworks', () => {
           Math.round(100 * fireworksRatio()),
         ),
       ).toBeGreaterThan(0.98);
-
-      // The page is covered from top to bottom
-      for (const section of SECTIONS) {
-        await scrollSectionTo(section, 0);
-        expect(drawnPixels()).toBeGreaterThan(0);
-      }
-    });
-
-    it("home:FW-7-1 home:FW-7-2 home:MO-9-1 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
-      await commands.emulateMedia({reducedMotion: 'reduce'});
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      expect(drawnPixels(boxOf(header()))).toBe(0);
-      for (const section of SECTIONS) {
-        await scrollSectionTo(section, 0.2);
-        if (isPhone()) {
-          expect(drawnOn(keptOffParts())).toBe(0);
-        } else {
-          expect(drawnPixels(sheetColumn())).toBe(0);
-        }
-      }
     });
   });
 });

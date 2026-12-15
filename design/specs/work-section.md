@@ -8,8 +8,7 @@
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
   - Cases: three, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case, with a level arrow between two boxes on desktop and zoom lines between them on a phone.
 - Case: one hard problem from Mars's work, at one level: an app, the systems behind it, and a platform. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text, which are placeholders until the owner writes them.
-- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot.
-- Before and After: the two halves of the App and the Systems figures, how tangled things were before the work and what they became after it.
+- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye ([README.md](./README.md) › Displayed objects).
 - Level arrow: on desktop, a thin red dashed arrow between two boxes, pointing to the next, bigger level.
 - Zoom lines: on a phone, two thin red dashed lines between two boxes, running from the bottom corners of the upper box out to the top corners of the wider box below, as if a camera pulled back: they show that the next level is bigger.
 - Case page: a case's own page. It isn't designed yet (#14).
@@ -33,10 +32,6 @@
 ## Complexity figure
 
 - **FIG-1** A box's picture is its case's complexity figure, as wide as the box, with no peek of another drawing.
-- **FIG-2** The App and the Systems figures each have a Before and an After:
-  - **FIG-2-1** desktop: Before on the left and After on the right, with an arrow between them pointing to After;
-  - **FIG-2-2** phone: Before above After, with an arrow between them pointing down.
-- **FIG-3** The Platform figure is a single drawing, with no Before or After. On a phone it is laid out narrower and taller, showing the same things.
 
 ## View more
 
@@ -59,8 +54,7 @@
 ## Journeys
 
 - **J1 Looking at the work - desktop**:
-  - **J1-1** open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-6, SEC-7); the App figure shows Before on the left of After (FIG-2)
+  - **J1-1** open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-6, SEC-7)
   - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
 - **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - **J3-1** the three boxes are centred, each wider than the one above, with zoom lines between each two instead of a level arrow (SEC-6, SEC-7)
-  - **J3-2** the App figure shows Before above After (FIG-2)

@@ -12,13 +12,11 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which plays, pauses and films any drawing that moves;
+- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which scrolls any drawing that moves in and out of the window and reads whether its clock moves on;
 - `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
 - `drawingPlayback.ts`: how a drawing that moves is playing in an e2e journey, where its clock stands and whether it moves on;
-- `specBoundAutonomy.ts`: reads the Spec-Bound Autonomy drawing at one moment, its locks, signals and rings, which the component tests and the e2e journeys both use;
-- `ideaLibrary.ts`: reads the Ideas Library drawing at one moment, where each moving part is and how much of it shows, which the component tests and the e2e journeys both use;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands
@@ -37,7 +35,7 @@ npx playwright test e2e/home.spec.ts --project=mobile  # one spec in one project
 A behaviour is tested in the layer its logic lives in:
 
 - a derivation in a pure helper: unit;
-- what a component or a page shows, and what it does when the reader acts on it — its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion: component;
+- what a component or a page shows, and what it does when the reader acts on it — its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion: component, with a displayed object held only as › Displayed objects says;
 - a journey: e2e.
 
 What a unit or component test can hold is held there, never by e2e alone. e2e is the high-level check, and holds only two things:
@@ -56,6 +54,14 @@ Each item's layer is decided before it is built. When none of the three fits an 
 - **Await every promise a test starts**: a `userEvent` action, `expect.poll` or `expect.element` that isn't awaited never runs, and the assertion after it passes whatever the code does. `npm run lint` catches one left floating.
 - **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
 - **Never wait for what should already be there**: an item that holds from the moment the page opens (a motion that runs, a state shown first) is asserted straight after the render. A wait for it, in the test or a shared `beforeEach`, passes however late it comes. What the page shows before its script runs is the first state of each client component, which only a real page load shows (› Which layer).
+
+## Displayed objects
+
+A displayed object (`design/specs/README.md` › Displayed objects: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
+
+- **Behaviour**: whether it plays, read off its clock or its running animations (a drawing's `getCurrentTime()`, a video's `paused` and `currentTime`, `getAnimations()`, or whether a canvas's pixels change at all), never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it.
+- **Performance**: a check CI holds steadily on any machine, such as how many times a second a drawing moves on, or that a moving drawing's animations are compositor-only (`transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread). Never a measure of main-thread milliseconds, which swings from run to run.
+- **Never its content**: no test reads its parts, where they sit, its colours, its words, its pixels, or films it frame by frame, and no helper exists to read them. The owner checks those by eye on the Vercel preview.
 
 ## Unit
 
