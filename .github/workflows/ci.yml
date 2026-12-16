@@ -105,27 +105,33 @@ jobs:
         run: npm run test:component
 
   e2e:
-    name: End-to-end tests (Playwright)
+    name: End-to-end tests (Playwright, ${{ matrix.engine }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # One job per engine, side by side, each running that engine's four
+    # projects; each builds the site for itself.
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Node and dependencies
         uses: ./.github/actions/setup
-      - name: Chromium and WebKit
+      - name: Browser
         uses: ./.github/actions/browsers
         with:
-          browsers: chromium webkit
+          browsers: ${{ matrix.engine }}
       # Builds and starts production, then runs every page at both widths and
-      # in both themes, in Chromium and in WebKit (Safari's engine).
+      # in both themes, in this job's engine.
       - name: Run end-to-end tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --project='${{ matrix.engine }}-*'
       - name: Upload the report and traces
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.engine }}
           path: |
             playwright-report/
             test-results/

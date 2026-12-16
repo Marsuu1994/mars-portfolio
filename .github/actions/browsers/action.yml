@@ -2,7 +2,7 @@
 # installs the browsers a job names, not only Chromium.
 name: Browsers
 description: >-
-  The Playwright browsers a job names and the system libraries they need: Chromium for the component job, Chromium and WebKit for the e2e job. Runs after the dependencies are installed.
+  The Playwright browsers a job names and the system libraries they need: Chromium for the component job, and each e2e job's own engine. Runs after the dependencies are installed.
 
 inputs:
   browsers:

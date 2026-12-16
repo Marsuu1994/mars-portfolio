@@ -36,8 +36,8 @@ npm run test:unit      # unit only
 npm run test:component # component only
 npm run test:e2e       # Playwright: every page, both widths, both themes, in Chromium and WebKit; reuses a running npm run dev
 npx vitest run src/app/HomePage.component.test.tsx --project component-phone  # one file on one screen
-npx playwright test e2e/home.spec.ts --project=mobile  # one spec in one project
-npx playwright test --project='webkit-*'               # every spec in WebKit only
+npx playwright test e2e/home.spec.ts --project=chromium-mobile  # one spec in one project
+npx playwright test --project='webkit-*'                        # every spec in one engine, as each CI job runs it
 ```
 
 ## Which layer
@@ -87,7 +87,7 @@ A displayed object (`design/specs/README.md` › Displayed objects: a drawing, t
 
 ## e2e
 
-- **Every page in eight projects**: `desktop`, `mobile`, `desktop-dark`, `mobile-dark` in Chromium, and the same four in WebKit, Safari's engine and the only one on an iPhone, as `webkit-desktop`, `webkit-mobile`, `webkit-desktop-dark`, `webkit-mobile-dark` (`playwright.config.ts`). Each WebKit project keeps its Chromium twin's window, with Safari's user agent, so a test branches the same way in both. A local run needs `npx playwright install webkit` once (with `--with-deps` on Linux).
+- **Every page in eight projects**: `desktop`, `mobile`, `desktop-dark` and `mobile-dark`, once in Chromium (`chromium-desktop` and so on) and once in WebKit, Safari's engine and the only one on an iPhone (`webkit-desktop` and so on) (`playwright.config.ts`). CI runs each engine's four in a job of its own, side by side. Each WebKit project keeps its Chromium twin's window, with Safari's user agent, so a test branches the same way in both. A local run needs `npx playwright install webkit` once (with `--with-deps` on Linux).
 - **A check one engine can't hold runs in the other alone**, behind `browserName` with a `Workaround (<whose>):` comment saying what goes wrong; that item stays held in Chromium and in the lower layers, and the test's title keeps naming it, since the Chromium projects prove it. Playwright's `webkit` on Linux, which CI runs, is WebKit's Linux port, not Safari: it draws, plays video and crashes in its own ways, so a WebKit-only failure is traced to its cause before it is scoped.
 - **Any console error fails a test**, and so does a page that scrolls sideways (`test/homePage.ts`).
 - **Locate by role and visible text**, the way a reader finds things.

@@ -20,10 +20,16 @@ const MOBILE = {
  */
 const CHROMIUM = {launchOptions: {executablePath: preinstalledChromiumPath}};
 const chromiumProjects = [
-  {name: 'desktop', use: {...CHROMIUM, ...DESKTOP}},
-  {name: 'mobile', use: {...CHROMIUM, ...MOBILE}},
-  {name: 'desktop-dark', use: {...CHROMIUM, ...DESKTOP, colorScheme: 'dark'}},
-  {name: 'mobile-dark', use: {...CHROMIUM, ...MOBILE, colorScheme: 'dark'}},
+  {name: 'chromium-desktop', use: {...CHROMIUM, ...DESKTOP}},
+  {name: 'chromium-mobile', use: {...CHROMIUM, ...MOBILE}},
+  {
+    name: 'chromium-desktop-dark',
+    use: {...CHROMIUM, ...DESKTOP, colorScheme: 'dark'},
+  },
+  {
+    name: 'chromium-mobile-dark',
+    use: {...CHROMIUM, ...MOBILE, colorScheme: 'dark'},
+  },
 ] as const;
 
 /**
