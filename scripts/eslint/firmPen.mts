@@ -2,9 +2,10 @@
  * The site's own ESLint rule for a drawing's firm lines (drawings README ›
  * Lines): the firm line's colour classes, `stroke-line`, `fill-line` and
  * their `-strong` forms, are written only as the first argument of
- * `firmPen(...)`. A pen entry made that way is a `FirmPen`, which only
- * `Shape` can draw, and `Shape` draws its gold halo; a firm colour written
- * anywhere else would draw a firm line with no halo.
+ * `firmPen(...)`. A pen entry made that way is a `FirmPen`, which isn't a
+ * string and so can't be given as a `className`: it is drawn with `Shape`,
+ * which draws its gold halo. A firm colour written anywhere else would draw
+ * a firm line with no halo.
  *
  * It reads every string and template in the code, a JSX attribute's
  * included, and finds the classes as whole words, with or without a variant
