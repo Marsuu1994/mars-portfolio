@@ -137,6 +137,15 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       layout: layout.read(),
     });
   };
+  /**
+   * A known trade-off: the canvases are fixed to the window, and the worker
+   * draws the fireworks again at each scroll it is told of, which reaches it
+   * a frame or more after the browser has moved the page. So the fireworks
+   * trail the page a little while it scrolls, which shows most in an
+   * iPhone's momentum scrolling. Keeping them exactly in step would mean
+   * canvases that scroll with the page itself, which isn't worth it for a
+   * background.
+   */
   const scroll = () => {
     const {scrollY} = window;
     layout.scrolled(scrollY);
