@@ -37,9 +37,9 @@ const [, PRODUCT, , WORK, CONTACT] = SECTIONS;
 /**
  * How long a test that watches the fireworks across the whole home page on
  * a phone may take: it waits for frame after frame, and each frame draws
- * the whole page, drawings and their halos included, which on CI's
- * software rendering is slow. Past Vitest's 15 s default, which the
- * keep-off test came within 2 s of.
+ * the whole page, drawings and their halos included, which is slow on CI's
+ * software rendering. That is past Vitest's 15 s default: on CI the
+ * keep-off test took 12.8 s before the drawn halos, and timed out after.
  */
 const WHOLE_PAGE_TIMEOUT_MS = 25_000;
 
@@ -209,14 +209,18 @@ describe('Fireworks', () => {
       WHOLE_PAGE_TIMEOUT_MS,
     );
 
-    it("home:FW-7-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts", async () => {
-      if (!isPhone()) return;
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      // Everything on the sheet moves down, after fireworks have gone off around where it was
-      document.querySelector('main')!.style.paddingTop = `${CONTENT_SHIFT}px`;
-      await expectNeverDrawnOnKeptOffParts();
-    });
+    it(
+      "home:FW-7-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts",
+      async () => {
+        if (!isPhone()) return;
+        await renderHomePage();
+        await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+        // Everything on the sheet moves down, after fireworks have gone off around where it was
+        document.querySelector('main')!.style.paddingTop = `${CONTENT_SHIFT}px`;
+        await expectNeverDrawnOnKeptOffParts();
+      },
+      WHOLE_PAGE_TIMEOUT_MS,
+    );
 
     it(
       "home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
