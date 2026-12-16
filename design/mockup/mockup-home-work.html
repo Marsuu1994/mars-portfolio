@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work: JPMorgan Chase and two earlier jobs</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Cinzel:wght@600&display=swap">
+<style>
+/* VOICE   the Work section as it is on main @ 72530da (work-section.md, display-box.md), drawn part by part
+   IDEA    Mars, Dec 15: add JPMorgan Chase somewhere in Work, plus two other jobs as two images side by side
+   COLOUR  themes.md paper / ink variables: warm paper, black ink, one red
+   TYPE    Geist for text, Geist Mono for the seal strips' labels, Cinzel for the seal stamp (option B) */
+:root,[data-theme=paper]{
+--desk:#ece8df;--sheet:#fbfaf6;--card:#fdfcf9;--ink:#1b1a18;--ink-soft:#3d3b37;--ink-muted:#6b665e;--ink-faint:#a9a49b;
+--hairline:rgba(27,26,24,.12);--tint:rgba(27,26,24,.06);--accent:#b3262a;--on-accent:#fdfcf9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--accent:#d8443f;--on-accent:#fdfcf9;color-scheme:dark}}
+[data-theme=ink]{
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--accent:#d8443f;--on-accent:#fdfcf9;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.6 Geist,'Helvetica Neue',Arial,sans-serif;padding-bottom:96px}
+.sheet{max-width:1180px;margin:0 auto;background:var(--sheet);min-height:100vh;padding:28px 32px 40px;box-shadow:0 0 24px rgba(40,34,26,.08)}
+@media (max-width:640px){.sheet{padding:20px 14px 32px}}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:18px;margin:32px 0 6px;font-weight:600}
+h3{font-size:15px;margin:0;font-weight:600}
+.kicker{font:500 11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{color:var(--ink-soft);margin:4px 0 0;max-width:780px}
+code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;border-radius:3px}
+/* controls */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.pill{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--hairline);border-radius:999px;background:var(--card)}
+.pill button,.btn{font:inherit;font-size:13px;color:var(--ink-soft);background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.pill button[aria-pressed=true],.pill button[aria-selected=true]{background:var(--ink);color:var(--sheet)}
+.btn{border:1px solid var(--hairline);background:var(--card)}
+/* options */
+.module{display:none}.module.on{display:block}
+.stack{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.opt{border:1px solid var(--hairline);border-radius:10px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.opt.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt>header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--hairline);color:var(--ink-muted);white-space:nowrap}
+.tag.red{color:var(--accent);border-color:var(--accent)}
+.opt>p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.opt>ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+.widths{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.widths{grid-template-columns:minmax(0,1fr)}}
+.cap{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink-muted);text-transform:uppercase;margin-bottom:4px}
+/* a frame holds the page at its real width, scaled down to fit */
+.fr{position:relative;overflow:hidden;border-radius:6px;outline:1px dashed var(--hairline);background:var(--sheet)}
+.fw{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* ============ the site's Work section, as drawn ============ */
+.sec{padding:32px 36px 40px;display:flex;flex-direction:column;gap:28px}
+.sec.ph{padding:24px 16px 32px;gap:22px}
+.s-title{margin:0;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.ph .s-title{font-size:30px}
+.s-tag{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--ink-muted)}
+.col{display:flex;flex-direction:column;align-items:flex-start}
+.ph .col{align-items:center}
+/* the display box (display-box.md) */
+.box{border:1px solid var(--hairline);border-radius:3px;background:var(--card);color:var(--ink);min-width:0}
+.seal{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--hairline);padding:9px 14px;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;overflow:hidden}
+.ph .seal{padding:8px 11px;font-size:10px;letter-spacing:.16em}
+.seal i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.seal .end{margin-left:auto;letter-spacing:.12em;color:var(--ink-muted)}
+.pic{border-bottom:1px solid var(--hairline);aspect-ratio:16/7;display:grid;place-items:center;
+  background:repeating-linear-gradient(135deg,transparent 0 9px,var(--tint) 9px 10px)}
+.pic span{font:500 10px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);background:var(--card);padding:2px 6px}
+.txt{padding:12px 14px 14px}
+.ph .txt{padding:10px 11px 12px}
+.tline{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tline b{font-size:16px;font-weight:600}
+.ph .tline b{font-size:14.5px}
+.vm{font-size:12px;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
+.txt p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-muted)}
+.lvl{display:block}
+/* employer label, option A: a heading line over the three boxes */
+.empA{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;width:100%}
+.ph .empA{flex-direction:column;gap:2px;margin-bottom:12px;align-items:flex-start}
+.empA .en{font-size:20px;font-weight:600;letter-spacing:-.005em}
+.ph .empA .en{font-size:18px}
+.meta{font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.ph .meta{font-size:10px;letter-spacing:.1em}
+/* option B: a red seal stamp in text */
+.empB{display:flex;align-items:center;gap:14px;margin-bottom:18px;width:100%}
+.ph .empB{gap:11px;margin-bottom:14px}
+.hanko{width:62px;height:62px;flex-shrink:0;background:var(--accent);color:var(--on-accent);border-radius:4px;transform:rotate(-4deg);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;font:600 9.5px/1.25 Cinzel,Georgia,serif;letter-spacing:.06em;
+  box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3.5px var(--on-accent)}
+.ph .hanko{width:52px;height:52px;font-size:8px}
+.empB .who{display:flex;flex-direction:column;gap:3px}
+.empB .who b{font-size:15px;font-weight:600}
+/* option C: a timeline down the left edge */
+.tl{position:relative;padding-left:26px;width:100%}
+.ph .tl{padding-left:18px}
+.tl::before{content:'';position:absolute;left:4px;top:8px;bottom:0;border-left:1px solid var(--ink-faint)}
+.ph .tl::before{left:3px}
+.node{position:relative;margin-bottom:14px}
+.node::before{content:'';position:absolute;left:-26px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.ph .node::before{left:-18px;width:7px;height:7px;top:3px}
+.node.grey::before{background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--ink-faint)}
+.tl.last::before{bottom:auto;height:10px}
+/* the two earlier jobs */
+.early{width:100%;margin-top:44px}
+.ph .early{margin-top:34px}
+.erl{margin-bottom:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ph .pair{gap:10px}
+.img43{aspect-ratio:4/3;display:block;width:100%;height:auto}
+.img43 .bg{fill:var(--tint)}
+.img43 .enso{fill:none;stroke:var(--ink-faint);stroke-width:9;stroke-linecap:round}
+.img43 .lbl{font:500 15px 'Geist Mono',monospace;letter-spacing:.1em;fill:var(--ink-muted);text-anchor:middle}
+.mtxt{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ph .mtxt{padding:8px 9px 10px;flex-direction:column;gap:1px}
+.mtxt b{font-size:14.5px;font-weight:600}
+.ph .mtxt b{font-size:12.5px}
+.fig{margin:0}
+.fig .frame{border:1px solid var(--hairline);border-radius:3px;overflow:hidden;background:var(--card)}
+.fig figcaption{margin-top:8px;display:flex;flex-direction:column;gap:2px}
+.fig figcaption b{font-size:15px;font-weight:600}
+.ph .fig figcaption b{font-size:13px}
+.ov{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--hairline)}
+.ov .band{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 11px;color:#fdfcf9;
+  background:linear-gradient(to top,rgba(20,18,16,.82),rgba(20,18,16,0))}
+.ph .ov .band{padding:18px 8px 7px}
+.ov .band b{display:block;font-size:15px;font-weight:600}
+.ph .ov .band b{font-size:12px}
+.ov .band span{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.1em;opacity:.85}
+.ph .ov .band span{font-size:8.5px;letter-spacing:.06em}
+
+/* docs panes */
+.pane{display:none}.pane.on{display:block}
+.doc{max-width:840px}
+.doc h2{border-top:1px solid var(--hairline);padding-top:20px}
+.doc li{margin:3px 0}
+.doc table{border-collapse:collapse;font-size:13.5px;width:100%}
+.doc th,.doc td{border-bottom:1px solid var(--hairline);text-align:left;padding:6px 8px;vertical-align:top}
+.round{border-left:3px solid var(--accent);padding-left:14px}
+/* tabs float at the bottom */
+.tabs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.16)}
+.tabs button{font-size:14px;padding:7px 14px}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<!-- ======================= DESIGN ======================= -->
+<section class="pane on" id="p-design">
+  <div class="kicker">Home · Work · design · round 1 · 2026-12-16</div>
+  <h1>Work 区：加上 JPMorgan Chase 和另外两段工作</h1>
+  <p class="lede">现有的三个盒子（Jarvis、Email V2 Migration、Chase Commerce Center）和它们之间的箭头 / zoom lines 都不动。这一轮只加两样东西：① 标出这三个 case 都是在 JPMorgan Chase 做的，画了三种；② 在下面放另外两段工作，两张 4:3 图并排，画了三种。每个选项都画桌面和手机两种宽度，红框是推荐。文字是占位：<code>【公司名】【职位】【年份】</code> 等你填；JPMC 只用文字，不放 logo。</p>
+
+  <div class="bar">
+    <div class="pill" id="msel" role="group" aria-label="模块">
+      <button data-m="1" aria-pressed="true">1 JPMC 标注</button>
+      <button data-m="2" aria-pressed="false">2 另外两段工作</button>
+      <button data-m="3" aria-pressed="false">3 合起来</button>
+    </div>
+    <button class="btn" id="theme">主题：跟随系统</button>
+  </div>
+
+  <div class="module on" data-m="1"><div class="stack" id="m1"></div></div>
+  <div class="module" data-m="2"><div class="stack" id="m2"></div></div>
+  <div class="module" data-m="3"><div class="stack" id="m3"></div></div>
+</section>
+
+<!-- ======================= NOTES ======================= -->
+<section class="pane doc" id="p-notes">
+  <h1>说明</h1>
+  <h2>范围</h2>
+  <ul>
+    <li>只动首页的 Work 区。三个 case 的盒子、宽度、桌面的 level arrow 和手机的 zoom lines 照 <code>work-section.md</code> 现在的样子，不改。</li>
+    <li>新加两样：<b>雇主标注</b>（employer label），说明这三个 case 都在 JPMorgan Chase；<b>另外两段工作</b>（earlier jobs），三个盒子下面两张 4:3 图并排。</li>
+    <li>JPMorgan Chase 只用文字写出来，不用它的 logo 或任何图形资产。</li>
+    <li>你的职位、在职年份、另外两家公司名、它们的职位和年份我都没找到（repo 和记忆里都没有），全部是占位 <code>【公司名】【职位】【年份】</code>，不猜。另外两张图也是占位（一个淡淡的圆）。</li>
+  </ul>
+  <h2>行为</h2>
+  <ul>
+    <li>都不动：没有动画，滚进来就已经在那（同 work-section.md MO-2）。</li>
+    <li>雇主标注和两张卡片都不能点，按了什么都不发生。两张卡片没有 View more（要不要有，见决策里的待定问题）。</li>
+    <li>两张卡片在桌面和手机上都并排，各占一半宽，中间留一点空；手机上它们的文字换成两行（职位一行、年份一行）。</li>
+    <li>手机上 option C 的时间线占左边 18px，三个盒子在剩下的宽度里照旧居中。</li>
+  </ul>
+  <h2>排序依据（Principles）</h2>
+  <ul>
+    <li><b>1.1 一个意思一个元素</b>：JPMC 只写一次，管住下面三个盒子；不在每个盒子的 seal strip 上重复写（那样三遍同一个意思）。</li>
+    <li><b>1.2 能用的就少改</b>：A 只在盒子上方加一行字，页面别处不变，所以排第一；C 要加一整条时间线，B 加一个新的装饰元素。</li>
+    <li><b>5 同一结构复用</b>：两张卡片用 display box 的样子（seal strip + 图 + 文字），和上面的盒子读起来是同一种东西，所以 E1 排第一。</li>
+  </ul>
+  <h2>别人怎么做</h2>
+  <ul>
+    <li>LinkedIn 把同一家公司里的几个职位合在一个公司标题下面，下面一条条列各个职位（<a href="https://www.socialmediatoday.com/news/linkedin-updates-experience-listings-on-profiles-to-better-represent-career/529479">Social Media Today</a>）。对应 A 和 C：公司名一次，下面挂三个 case。</li>
+    <li>Brittany Chiang 的作品集 Experience 区是一列，从新到旧，每条先写年份、再写职位和公司名，没有 logo 也没有图，早期工作和最近的格式一样（<a href="https://brittanychiang.com/">brittanychiang.com</a>）。对应 C 的从新到旧，也说明只用文字够用。</li>
+  </ul>
+</section>
+
+<!-- ======================= OUTLINE ======================= -->
+<section class="pane doc" id="p-outline">
+  <h1>spec 大纲（work-section.md 的改动）</h1>
+  <p>按推荐的 A + E1 写；你选别的我再改这页。</p>
+  <h2>Context（新增）</h2>
+  <ul>
+    <li><b>Employer label</b>：三个 case 上方一行，写公司名 JPMorgan Chase，后面是职位和年份。只用文字。</li>
+    <li><b>Earlier jobs</b>：三个 case 下面的两段更早的工作，每段一个小盒子：seal strip 写公司名，图是 4:3，文字写职位和年份。</li>
+  </ul>
+  <h2>Section</h2>
+  <ul>
+    <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个 case 的盒子、earlier jobs 的小标签、两段工作的盒子。</li>
+    <li><b>EMP-1</b> employer label 左边是 <b>JPMorgan Chase</b>，同一行后面是 mono 小字：职位 · 年份–年份；手机上换成两行。</li>
+    <li><b>EMP-2</b> 没有 logo，不能点。</li>
+    <li><b>ERL-1</b> 小标签 <b>Earlier</b>（措辞待定），在 Platform 盒子下面，空出比盒子之间更大的距离。</li>
+    <li><b>ERL-2</b> 两个盒子并排、同宽同高，桌面和手机都是；从左到右按时间从新到旧（待定）。</li>
+    <li><b>ERL-3</b> 每个盒子：seal strip 红点 + 公司名；图 4:3；文字左边职位、右边年份（手机上上下两行）。</li>
+    <li><b>ERL-4</b> 没有 View more；整个盒子按了什么都不发生（待定）。</li>
+  </ul>
+  <h2>Motion / Rules</h2>
+  <ul>
+    <li><b>MO-2</b>（扩大）新加的部分也都不动。</li>
+    <li><b>R3</b>（新）employer label 和两段工作的图不能点。</li>
+  </ul>
+  <h2>Journeys</h2>
+  <ul>
+    <li><b>J1-3</b>（新）滚到 Work：三个盒子上方看到 JPMorgan Chase 一行；最下面两段工作并排。</li>
+    <li><b>J3-2</b>（新）手机上同样，两段工作仍并排。</li>
+  </ul>
+</section>
+
+<!-- ======================= DECISIONS ======================= -->
+<section class="pane doc" id="p-decisions">
+  <h1>决策</h1>
+  <div class="round">
+    <h2 style="border:0;padding-top:0">Round 1 · 2026-12-16 · 首版</h2>
+    <p><b>JPMC 标注，三种：</b></p>
+    <table>
+      <tr><th></th><th>是什么</th><th>好处</th><th>代价</th></tr>
+      <tr><td><b>A 标题行</b>（推荐）</td><td>三个盒子上方一行：公司名 + 职位 · 年份</td><td>改动最小；像 LinkedIn 的公司分组，一眼读懂</td><td>比较平，没有记忆点</td></tr>
+      <tr><td>B 红印章</td><td>一个文字做的红色方印（JP MORGAN CHASE），旁边写职位和年份</td><td>最有 Zen ink 的味道，和红点呼应</td><td>多一个装饰元素；印章里字小，手机上更小；容易被看成 logo</td></tr>
+      <tr><td>C 时间线</td><td>左边一条线，红点标 JPMorgan Chase，下面灰点标更早的工作</td><td>把 JPMC 和另外两段串成一条从新到旧的经历</td><td>结构改动最大；手机上吃掉左边 18px，盒子变窄</td></tr>
+    </table>
+    <p><b>另外两段工作，三种（都是两张 4:3 并排）：</b></p>
+    <table>
+      <tr><th></th><th>是什么</th><th>好处</th><th>代价</th></tr>
+      <tr><td><b>E1 小盒子</b>（推荐）</td><td>和上面一样的 display box：seal strip 公司名、4:3 图、职位和年份</td><td>同一结构复用，和上面的盒子是一家人</td><td>比纯图片多一点框线</td></tr>
+      <tr><td>E2 图 + 图注</td><td>只有一张带细边的图，下面两行字</td><td>最轻，最像"随便两张图"</td><td>和上面的盒子长得不一样</td></tr>
+      <tr><td>E3 字压在图上</td><td>图底部一条暗色渐变，白字写公司、职位、年份</td><td>最省地方</td><td>字的对比度靠图片，手机上字很小；浅色主题里一块深色很突兀</td></tr>
+    </table>
+    <p><b>待定问题：</b></p>
+    <ol>
+      <li>另外两段工作是哪两家？各自的职位和年份？两张图放什么（公司的照片、产品截图、还是一张概念画）？</li>
+      <li>你在 JPMorgan Chase 的职位和年份怎么写？要不要提 WePay（比如 "WePay, then JPMorgan Chase"）？</li>
+      <li>两张卡片要不要 View more（以后链到各自的 case 页），还是只看不点？</li>
+      <li>小标签写什么：<b>Earlier</b>、<b>Before JPMorgan Chase</b>，还是不要标签？</li>
+      <li>两张卡片的顺序：左新右旧，还是左旧右新？</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="pill tabs" role="tablist" aria-label="Tabs">
+  <button role="tab" data-p="design" aria-selected="true">设计</button>
+  <button role="tab" data-p="notes" aria-selected="false">说明</button>
+  <button role="tab" data-p="outline" aria-selected="false">spec 大纲</button>
+  <button role="tab" data-p="decisions" aria-selected="false">决策</button>
+</nav>
+</div>
+
+<script>
+{
+/* ---------- the Work section, drawn ---------- */
+const CASES=[['App - Jarvis','Jarvis figure'],['Systems - Email V2 Migration','Email figure'],['Platform - Chase Commerce Center','Commerce Center figure']];
+const WIDTHS={desk:[66,80,100],phone:[70,87,100]};
+const box=(name,w,fig)=>`<div class="box" style="width:${w}%"><div class="seal"><i></i><span>${name}</span></div><div class="pic"><span>${fig}</span></div><div class="txt"><div class="tline"><b>Title placeholder</b><span class="vm">View more →</span></div><p>Description placeholder</p></div></div>`;
+/* desktop: a red dashed arrow down from the middle of the upper box */
+const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(${w/2}% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 30 L7 37 L11.5 30" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
+/* phone: the zoom lines from the upper box's bottom corners to the lower box's top corners */
+const zoom=(w1,w2)=>{const a=(100-w1)/2,b=(100-w2)/2;return `<svg class="lvl" width="100%" height="30" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="${a}" y1="0" x2="${b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><line x1="${100-a}" y1="0" x2="${100-b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`};
+const boxes=(phone,from=0)=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
+  for(let i=from;i<3;i++){if(i>from)out+=phone?zoom(ws[i-1],ws[i]):arrow(ws[i-1]);out+=box(CASES[i][0],ws[i],CASES[i][1])}return out};
+
+const ROLE_YEARS='【职位】 · 【年份】 – 【年份】';
+const EMP={
+  A:()=>`<div class="empA"><span class="en">JPMorgan Chase</span><span class="meta">${ROLE_YEARS}</span></div>`,
+  B:()=>`<div class="empB"><div class="hanko" aria-label="JPMorgan Chase"><span>JP</span><span>MORGAN</span><span>CHASE</span></div><div class="who"><b>JPMorgan Chase</b><span class="meta">${ROLE_YEARS}</span></div></div>`,
+  C:()=>`<div class="node"><span class="meta" style="color:var(--ink)">JPMorgan Chase</span><br><span class="meta">${ROLE_YEARS}</span></div>`
+};
+
+/* placeholder picture: an ink circle, turned a little differently on each */
+const img=rot=>`<svg class="img43" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="bg" width="400" height="300"/><circle class="enso" cx="200" cy="150" r="80" stroke-dasharray="430 73" transform="rotate(${rot} 200 150)"/><text class="lbl" x="200" y="156">【图片 4:3】</text></svg>`;
+const JOBS=[[-60],[110]];
+const EARLY={
+  E1:phone=>JOBS.map(([rot])=>`<div class="box"><div class="seal"><i></i><span>【公司名】</span></div><div style="border-bottom:1px solid var(--hairline)">${img(rot)}</div><div class="mtxt"><b>【职位】</b><span class="meta">【年份】 – 【年份】</span></div></div>`).join(''),
+  E2:phone=>JOBS.map(([rot])=>`<figure class="fig"><div class="frame">${img(rot)}</div><figcaption><b>【公司名】</b><span class="meta">【职位】 · 【年份】–【年份】</span></figcaption></figure>`).join(''),
+  E3:phone=>JOBS.map(([rot])=>`<div class="ov">${img(rot)}<div class="band"><b>【公司名】</b><span>【职位】 · 【年份】–【年份】</span></div></div>`).join('')
+};
+const earlyLabel='<div class="erl meta">Earlier</div>';
+const earlyBlock=(k,phone,tl)=>tl
+  ?`<div class="tl last early" style="margin-top:${phone?30:40}px"><div class="node grey erl"><span class="meta">Before JPMorgan Chase</span></div><div class="pair">${EARLY[k](phone)}</div></div>`
+  :`<div class="early">${earlyLabel}<div class="pair">${EARLY[k](phone)}</div></div>`;
+
+/* the whole section: emp = A|B|C or null, early = E1|E2|E3 or null, from = first case shown */
+const section=({emp,early,phone,from=0,head=true})=>{
+  const tl=emp==='C';
+  let col=tl?`<div class="tl">${EMP.C()}<div class="col">${boxes(phone,from)}</div></div>`
+            :`${emp?EMP[emp]():''}<div class="col" style="width:100%">${boxes(phone,from)}</div>`;
+  if(early)col+=earlyBlock(early,phone,tl);
+  return `<div class="sec${phone?' ph':''}">${head?'<header><h2 class="s-title">Work</h2><p class="s-tag">Tagline placeholder</p></header>':''}<div>${col}</div></div>`;
+};
+
+/* ---------- frames: each page at its real width, scaled to fit ---------- */
+const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
+const both=args=>`<div class="widths">${frame('桌面 · 760px 内容宽',760,section({...args,phone:false}))}${frame('手机 · 360px',360,section({...args,phone:true}))}</div>`;
+const card=(title,tag,rec,desc,points,args)=>`<article class="opt${rec?' rec':''}"><header><h3>${title}</h3><span class="tag${rec?' red':''}">${tag}</span></header><p>${desc}</p>${points.length?`<ul>${points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}${both(args)}</article>`;
+
+document.getElementById('m1').innerHTML=[
+  card('A · 标题行','推荐',true,'三个盒子上方加一行：公司名，后面是职位和年份。手机上换成两行。',['改动最小，页面别处不变（Principles 1.2）','JPMC 写一次，管住下面三个 case（1.1）'],{emp:'A'}),
+  card('B · 红色文字印章','选项',false,'一个用文字做的红色方印，旁边写公司名、职位和年份。',['最有 Zen ink 的味道，和盒子上的红点呼应','多一个装饰元素；印章字很小，也容易被看成 logo'],{emp:'B'}),
+  card('C · 时间线','选项',false,'左边一条细线，红点标 JPMorgan Chase；在“合起来”里，同一条线往下用灰点接另外两段工作。',['把三段工作串成一条从新到旧的经历','结构改动最大，手机上盒子变窄一点'],{emp:'C'})
+].join('');
+document.getElementById('m2').innerHTML=[
+  card('E1 · 小盒子','推荐',true,'和上面一样的 display box：seal strip 写公司名，4:3 图，下面职位和年份。只画到 Platform 盒子以下。',['同一结构复用（Principles 5），和上面的盒子是一家人'],{emp:null,early:'E1',from:2,head:false}),
+  card('E2 · 图 + 图注','选项',false,'只有一张带细边的图，下面两行字。',['最轻；但和上面的盒子长得不一样'],{emp:null,early:'E2',from:2,head:false}),
+  card('E3 · 字压在图上','选项',false,'图底部一条暗色渐变，白字写公司、职位、年份。',['最省地方；字的对比度要靠图片，手机上字很小，浅色主题里一块深色突兀'],{emp:null,early:'E3',from:2,head:false})
+].join('');
+document.getElementById('m3').innerHTML=[
+  card('A + E1','推荐',true,'推荐的组合：整个 Work 区从上到下。',[],{emp:'A',early:'E1'}),
+  card('C + E1','选项',false,'如果想要“一条经历线”：时间线从 JPMorgan Chase 一路往下接到另外两段。',[],{emp:'C',early:'E1'})
+].join('');
+
+const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
+  const s=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${s})`;fr.style.height=fw.offsetHeight*s+'px'});
+new ResizeObserver(fit).observe(document.body);
+document.fonts&&document.fonts.ready.then(fit);
+
+/* ---------- controls ---------- */
+const root=document.documentElement,themeBtn=document.getElementById('theme');
+const THEMES=[[undefined,'跟随系统'],['paper','纸 paper'],['ink','墨 ink']];let ti=0;
+themeBtn.addEventListener('click',()=>{ti=(ti+1)%3;const [t,n]=THEMES[ti];if(t)root.dataset.theme=t;else delete root.dataset.theme;themeBtn.textContent='主题：'+n});
+const mb=[...document.querySelectorAll('#msel [data-m]')];
+const setM=m=>{mb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));document.querySelectorAll('.module').forEach(x=>x.classList.toggle('on',x.dataset.m===m));fit()};
+mb.forEach(b=>b.addEventListener('click',()=>{setM(b.dataset.m);try{sessionStorage.setItem('hw-m',b.dataset.m)}catch(e){}}));
+const tb=[...document.querySelectorAll('[role=tab]')];
+const setP=p=>{tb.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));try{sessionStorage.setItem('hw-pane',p)}catch(e){};fit()};
+tb.forEach(b=>b.addEventListener('click',()=>{setP(b.dataset.p);window.scrollTo(0,0)}));
+try{const p=sessionStorage.getItem('hw-pane');if(p)setP(p);const m=sessionStorage.getItem('hw-m');if(m)setM(m)}catch(e){}
+fit();
+}
+</script>
+</body>
+</html>
