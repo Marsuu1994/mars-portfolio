@@ -2,8 +2,9 @@
  * Where the Ideas Library drawing's parts sit on the case drawing canvas,
  * 444 by 333: the left column of the inbox, the desk, me and my search box,
  * on one centre line, and the bookcase on the right, its top level with the
- * inbox's and its bottom with my circle's (spec IL-1).
+ * inbox's and its bottom with my circle's.
  */
+import {type Cubic, pathOf} from '../common/movingDrawing';
 import {CASE_DRAWING_CANVAS} from '../constants';
 
 /** The left column's centre line */
@@ -99,6 +100,15 @@ export const SEARCH = {
 /** The card's face, drawn about its middle at its full size */
 export const CARD = {width: 100, height: 64};
 
+/** The card's red tag, on its top edge, and its number, written on it, about its middle */
+export const CARD_TAG = {x: 26, y: -38, width: 14, height: 6};
+export const CARD_NUMBER = 'NO. 043';
+export const CARD_NUMBER_PLACE = {x: -38, y: -14};
+/** The window the number shows through as Claude writes it, about the card's middle */
+export const CARD_NUMBER_WINDOW = {x: -40, y: -26, width: 60, height: 16};
+/** What the card's own drawing covers, about its middle, its tag included */
+export const CARD_VIEW = {x: -52, y: -40, width: 104, height: 74};
+
 /** Where the card's middle is at each place it stops */
 export const CARD_PLACES = {
   /** In the tray, its lower part behind the tray's front */
@@ -130,6 +140,30 @@ export const CLAUDE_AT_SPINE = {
 };
 
 /** The way back from the pulled-out card to me */
-export const WAY_BACK = `M${CARD_PLACES.pulled.x - 48} ${CARD_PLACES.pulled.y + 14}C190 ${CARD_PLACES.pulled.y + 60} 130 200 ${ME.x + 22} ${ME.y - 20}`;
-/** The plane's flight, from the idea over my head up into the inbox */
-export const FLIGHT = `M${SPARK.x} ${SPARK.y}C130 206 150 120 128 64S84 ${INBOX.top - 22} ${INBOX.x} ${INBOX.top - 6}`;
+export const WAY_BACK_CURVE: readonly Cubic[] = [
+  [
+    {x: CARD_PLACES.pulled.x - 48, y: CARD_PLACES.pulled.y + 14},
+    {x: 190, y: CARD_PLACES.pulled.y + 60},
+    {x: 130, y: 200},
+    {x: ME.x + 22, y: ME.y - 20},
+  ],
+];
+export const WAY_BACK = pathOf(WAY_BACK_CURVE);
+
+/** Where the plane's flight turns, high on the right, between the idea and the inbox */
+const FLIGHT_TURN = {x: 128, y: 64};
+const FLIGHT_TURN_CONTROL = {x: 150, y: 120};
+/** The plane's flight, from the idea over my head up into the inbox: two smooth curves */
+export const FLIGHT_CURVE: readonly Cubic[] = [
+  [SPARK, {x: 130, y: 206}, FLIGHT_TURN_CONTROL, FLIGHT_TURN],
+  [
+    FLIGHT_TURN,
+    // The first curve's control, mirrored through the turn, so the flight runs on smoothly
+    {
+      x: 2 * FLIGHT_TURN.x - FLIGHT_TURN_CONTROL.x,
+      y: 2 * FLIGHT_TURN.y - FLIGHT_TURN_CONTROL.y,
+    },
+    {x: 84, y: INBOX.top - 22},
+    {x: INBOX.x, y: INBOX.top - 6},
+  ],
+];

@@ -130,8 +130,8 @@ describe('product section', () => {
       for (const name of CARD_NAMES) {
         const [strip, picture] = boxParts(name);
         const shown = Array.from(
-          picture.querySelectorAll('svg[role="img"]'),
-        ).filter(svg => svg.getClientRects().length > 0);
+          picture.querySelectorAll('[role="img"]'),
+        ).filter(drawing => drawing.getClientRects().length > 0);
         expect(shown).toHaveLength(1);
         const [drawing] = shown;
         expect(

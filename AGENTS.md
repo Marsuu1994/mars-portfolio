@@ -30,7 +30,7 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job and remind a session how a spec change is made
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
@@ -97,8 +97,10 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
 
 - `ui-verifier`: the browser check (UI Workflow).
-- `write-spec-reviewer`: a spec change written from a design, by the `write-spec` skill.
-- `implement-spec-reviewer`: a change that builds spec items, by the `implement-spec` skill, before the push.
+- `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
+- `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+
+A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
 ## UI Workflow
 
@@ -109,6 +111,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
   - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
   - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
+- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them. The same skill runs whenever any other task changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style

@@ -8,7 +8,7 @@
   - Tagline: one line under the title.
   - Demo (#10): the demo video, with its caption under it.
   - Section cards: four cards, **Design**, **Engineering**, **Product** and **Future**. They look and work the same, and differ only in what they hold.
-- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and then uses it day to day. The video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it. It comes in two versions:
+- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and then uses it day to day. The video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays ([README.md](./README.md) › Displayed objects). It comes in two versions:
   - desktop version: a laptop and a phone side by side;
   - mobile version: the phone alone.
 - Poster: the picture the demo video shows before it plays. It is the moment the plan lands on the board, on every device in the video.
@@ -18,7 +18,7 @@
 - Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's page ([display-box.md](./common/display-box.md)).
 - Case page: a case's own page, an article about it. What it shows is in its own spec, [product-case-page.md](./product-case-page.md).
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
 
@@ -41,7 +41,7 @@
 - **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
 - **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
-- **DEMO-9** Changing the theme leaves the demo video as it is: it looks the same in both themes, and it doesn't stop or start.
+- **DEMO-9** Changing the theme leaves the demo video as it is: it doesn't stop or start.
 - **DEMO-10** When the window changes between the desktop and the phone layout while the page is open, such as a tablet turned on its side, the other version takes the demo video's place (DEMO-1). It starts over as it does when the page opens: it shows its poster until it starts (DEMO-3, DEMO-4).
 
 ### Caption

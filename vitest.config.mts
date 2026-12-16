@@ -5,6 +5,7 @@ import {playwright} from '@vitest/browser-playwright';
 import {defineConfig} from 'vitest/config';
 import {mediaCommands} from './test/component/mediaCommands';
 import {pointerCommands} from './test/component/pointerCommands';
+import {screenCommands} from './test/component/screenCommands';
 import {DESKTOP_SCREEN, PHONE_SCREEN} from './test/component/viewports';
 import {preinstalledChromiumPath} from './test/preinstalledChromium';
 
@@ -48,7 +49,11 @@ export default defineConfig({
               headless: true,
               viewport,
               instances: [{browser: 'chromium' as const}],
-              commands: {...mediaCommands, ...pointerCommands},
+              commands: {
+                ...mediaCommands,
+                ...pointerCommands,
+                ...screenCommands,
+              },
             },
           },
         }),

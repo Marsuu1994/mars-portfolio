@@ -1,44 +1,57 @@
 'use client';
 
 import {type ReactNode, useEffect, useRef} from 'react';
-import {planFrame} from '@/components/ui/frameRate';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
 import {useInWindowAndFocused} from '@/components/ui/useInWindowAndFocused';
-import {
-  DRAWING_FRAME_MS,
-  LONGEST_DRAWING_STEP_MS,
-  PLAY_IN_VIEW_SHARE,
-} from './constants';
+import type {MotionData} from './common/movingBox';
+import {MOTION_DATA_ATTRIBUTE, PLAY_IN_VIEW_SHARE} from './constants';
 
 interface DrawingPlayerProps {
-  /** A drawing whose first SVG holds SMIL animations that wait to be started */
+  /** A drawing whose moving parts carry their motions as data (`MovingPart`) */
   children: ReactNode;
 }
 
-/** The SVG that plays, the first in the player */
-const playingSvgIn = (wrapper: HTMLDivElement) => wrapper.querySelector('svg')!;
-
 /**
  * Plays a moving drawing while half of it is in the window and the window
- * has focus: it starts from its first frame the first time, loops for as long
+ * has focus: it starts from its beginning the first time, loops for as long
  * as it plays, pauses when less than half is in or the reader is in another
  * window or app, and goes on from where it paused when both are back. Under
  * reduced motion it doesn't play, and the drawing shows its still frame
  * instead.
  *
- * The drawing's own clock stays held: a frame loop moves it on at 30 frames
- * a second (`DRAWING_FRAME_MS`), however fast the screen refreshes, since
- * every frame of a SMIL drawing is worked out and painted again on the
- * page's main thread.
+ * Each moving part's motions become Web Animations on `transform` and
+ * `opacity`, all of one length and started together, so they stay in step.
+ * The browser's compositor plays them at the screen's own rate; the player
+ * only starts and pauses them, and runs no frame loop of its own.
  */
 export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const startedRef = useRef(false);
+  const animationsRef = useRef<Animation[]>([]);
   const shouldPlay = useInWindowAndFocused(wrapperRef, PLAY_IN_VIEW_SHARE);
 
-  // Its clock stands still until the frame loop moves it on
+  // Every motion, held on the drawing's beginning until it plays
   useEffect(() => {
-    playingSvgIn(wrapperRef.current!).pauseAnimations();
+    const parts = wrapperRef.current!.querySelectorAll<HTMLElement>(
+      `[${MOTION_DATA_ATTRIBUTE}]`,
+    );
+    const animations = Array.from(parts).flatMap(part => {
+      const {duration, tracks} = JSON.parse(
+        part.getAttribute(MOTION_DATA_ATTRIBUTE)!,
+      ) as MotionData;
+      return tracks.map(keyframes => {
+        const animation = part.animate(keyframes, {
+          duration,
+          iterations: Infinity,
+        });
+        animation.pause();
+        return animation;
+      });
+    });
+    animationsRef.current = animations;
+    return () => {
+      for (const animation of animations) animation.cancel();
+      animationsRef.current = [];
+    };
   }, []);
 
   useEffect(() => {
@@ -46,43 +59,14 @@ export const DrawingPlayer = ({children}: DrawingPlayerProps) => {
     if (!shouldPlay || window.matchMedia(REDUCED_MOTION_QUERY).matches) {
       return;
     }
-    const svg = playingSvgIn(wrapperRef.current!);
-    if (!startedRef.current) {
-      startedRef.current = true;
-      svg.setCurrentTime(0);
-      for (const animation of svg.querySelectorAll<SVGAnimationElement>(
-        'animate, animateMotion, animateTransform',
-      )) {
-        animation.beginElement();
+    const animations = animationsRef.current;
+    for (const animation of animations) animation.play();
+    return () => {
+      // One already taken down, when the drawing leaves the page, stays down
+      for (const animation of animations) {
+        if (animation.playState !== 'idle') animation.pause();
       }
-    }
-
-    // The loop's first frame only sets the beat; the clock moves from the next
-    let drawnAt: number | null = null;
-    let lastFrame = 0;
-    let frame = 0;
-    const tick = (timestamp: number) => {
-      frame = window.requestAnimationFrame(tick);
-      if (drawnAt === null) {
-        drawnAt = timestamp;
-        lastFrame = timestamp;
-        return;
-      }
-      const {due, lastFrame: beat} = planFrame(
-        timestamp,
-        lastFrame,
-        DRAWING_FRAME_MS,
-      );
-      lastFrame = beat;
-      if (!due) return;
-      // On from wherever the clock stands, by the time since the last frame,
-      // never by more than a short step after a stall
-      const step = Math.min(timestamp - drawnAt, LONGEST_DRAWING_STEP_MS);
-      svg.setCurrentTime(svg.getCurrentTime() + step / 1000);
-      drawnAt = timestamp;
     };
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
   }, [shouldPlay]);
 
   return <div ref={wrapperRef}>{children}</div>;

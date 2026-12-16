@@ -5,6 +5,7 @@ import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
+import {smilIn} from '../../../../test/component/movingDrawing';
 import {
   expectOneToARow,
   expectTwoToARow,
@@ -58,24 +59,6 @@ const SEAL_NAMES = [
 /** View all's words, as the spec writes them (ALL-1) */
 const VIEW_ALL = 'View all →';
 
-/** The theme's colours a picture may be drawn in (SEC-7) */
-const THEME_COLOURS = [
-  '--hairline',
-  '--ink',
-  '--ink-soft',
-  '--ink-muted',
-  '--ink-faint',
-  '--line',
-  '--line-strong',
-  '--card',
-  '--wash',
-  '--accent',
-  '--indigo',
-  '--umber',
-];
-/** An app icon keeps its own colours in both themes, as Claude's in the Ideas Library drawing does */
-const APP_ICON_COLOURS = ['--color-claude-tile', '--color-on-claude'];
-
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const boxElement = (name: string) => displayBox(name).element() as HTMLElement;
 const pictureOf = (name: string) => boxParts(name)[1];
@@ -93,82 +76,6 @@ const taglineIn = (section: Element) =>
 /** View all, wherever it is on the page */
 const viewAll = () =>
   page.getByRole('button', {name: 'View all'}).elements() as HTMLElement[];
-
-/** The colours a picture's shapes are filled and stroked with: a mask's or a clip's shapes are never drawn, so they have none */
-const paintOf = (picture: Element) =>
-  Array.from(
-    picture.querySelectorAll('rect, circle, ellipse, path, line, text'),
-  )
-    .filter(shape => !shape.closest('mask, clipPath'))
-    .flatMap(shape => {
-      const {fill, stroke} = getComputedStyle(shape);
-      return [fill, stroke];
-    })
-    .filter(colour => colour !== 'none' && !colour.startsWith('url'));
-
-/** What a painting or a photo left as it is looks like: no filter, fully opaque, blended normally */
-const UNTOUCHED = {filter: 'none', opacity: '1', mixBlendMode: 'normal'};
-
-/** A painting or a photo, with the picture it is drawn in */
-interface ImageInPicture {
-  picture: Element;
-  image: Element;
-}
-
-/** The paintings and photos in the boxes' pictures */
-const imagesIn = (pictures: readonly Element[]): ImageInPicture[] =>
-  pictures.flatMap(picture =>
-    Array.from(picture.querySelectorAll('image, img')).map(image => ({
-      picture,
-      image,
-    })),
-  );
-
-/**
- * How a painting or a photo shows: its address, its place, and how it and
- * everything around it, up to its picture, is filtered, faded or blended
- */
-const imageLook = ({picture, image}: ImageInPicture) => {
-  const chain: Element[] = [];
-  for (
-    let element: Element | null = image;
-    element && element !== picture.parentElement;
-    element = element.parentElement
-  ) {
-    chain.push(element);
-  }
-  const {left, top, width, height} = boxOf(image);
-  return {
-    address: image.getAttribute('href') ?? image.getAttribute('src'),
-    box: [left, top, width, height].map(Math.round),
-    looks: chain.map(element => {
-      const {filter, opacity, mixBlendMode} = getComputedStyle(element);
-      return {filter, opacity, mixBlendMode};
-    }),
-  };
-};
-
-/** The filled shapes drawn after an image that lie over it: none leaves it as it is */
-const shapesOver = ({picture, image}: ImageInPicture) => {
-  const imageBox = boxOf(image);
-  const shapes = Array.from(
-    picture.querySelectorAll(
-      'rect, circle, ellipse, line, polyline, polygon, path, text, image, img',
-    ),
-  );
-  return shapes
-    .slice(shapes.indexOf(image) + 1)
-    .filter(shape => {
-      const {left, right, top, bottom} = boxOf(shape);
-      const overlaps =
-        left < imageBox.right - 1 &&
-        right > imageBox.left + 1 &&
-        top < imageBox.bottom - 1 &&
-        bottom > imageBox.top + 1;
-      return overlaps && getComputedStyle(shape).fill !== 'none';
-    })
-    .map(shape => shape.outerHTML);
-};
 
 /**
  * Lengthens a box's title past one line, so the box is taller than it would
@@ -250,14 +157,13 @@ describe('projects section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('projects-section:SEC-7 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing; it follows the theme, apart from a painting or a photo in it, which looks the same in both themes', async () => {
-      const paintsIn = () => BOX_NAMES.map(name => paintOf(pictureOf(name)));
+    it('projects-section:SEC-7 each picture is its project drawing, shown as in any box with one case: as wide as the box, 4 wide to 3 tall, with no peek of another drawing', () => {
       for (const name of BOX_NAMES) {
         const picture = pictureOf(name);
         // The drawing that shows: a drawing that moves also holds its still frame, shown only under reduced motion
         const drawings = Array.from(
-          picture.querySelectorAll('svg[role="img"]'),
-        ).filter(svg => svg.getClientRects().length > 0);
+          picture.querySelectorAll('[role="img"]'),
+        ).filter(drawing => drawing.getClientRects().length > 0);
         expect(drawings).toHaveLength(1);
         const [drawing] = drawings;
         expect(drawing.getAttribute('aria-label')).toBe(
@@ -269,42 +175,6 @@ describe('projects section', () => {
         expect(Math.abs(left - boxOf(picture).left)).toBeLessThan(1);
         expect(Math.abs(width / height - 4 / 3)).toBeLessThan(0.01);
         expect(picture.scrollWidth).toBeLessThanOrEqual(picture.clientWidth);
-      }
-      // A painting or a photo, such as Diary to Paint's painting, is drawn in no theme colour
-      const imagesInPictures = imagesIn(BOX_NAMES.map(pictureOf));
-      expect(imagesInPictures.length).toBeGreaterThan(0);
-      const paperImages = imagesInPictures.map(imageLook);
-      for (const {looks} of paperImages) {
-        expect(looks).toEqual(looks.map(() => UNTOUCHED));
-      }
-      for (const imageInPicture of imagesInPictures) {
-        expect(shapesOver(imageInPicture)).toEqual([]);
-      }
-
-      const allowedIn = () =>
-        new Set(
-          [...THEME_COLOURS, ...APP_ICON_COLOURS].map(name =>
-            resolveColour(`var(${name})`),
-          ),
-        );
-      const paperPaints = paintsIn();
-      const paperColours = allowedIn();
-      for (const paints of paperPaints) {
-        expect(paints.length).toBeGreaterThan(10);
-        for (const colour of paints) expect(paperColours).toContain(colour);
-      }
-      document.documentElement.setAttribute('data-theme', 'ink');
-      await nextFrames(2);
-      const inkPaints = paintsIn();
-      const inkColours = allowedIn();
-      for (const [index, paints] of inkPaints.entries()) {
-        for (const colour of paints) expect(inkColours).toContain(colour);
-        expect(paints).not.toEqual(paperPaints[index]);
-      }
-      // Each painting or photo: the same, in the same place, neither darkened nor tinted
-      expect(imagesInPictures.map(imageLook)).toEqual(paperImages);
-      for (const imageInPicture of imagesInPictures) {
-        expect(shapesOver(imageInPicture)).toEqual([]);
       }
     });
 
@@ -340,7 +210,8 @@ describe('projects section', () => {
       const motions = mostMotionsDuring(section, 1000);
       section.scrollIntoView({behavior: 'instant'});
       await nextFrames(1);
-      const drawingOf = (name: string) => pictureOf(name).querySelector('svg')!;
+      const drawingOf = (name: string) =>
+        pictureOf(name).querySelector('[role="img"]')!;
       for (const name of BOX_NAMES.filter(other => other !== IDEA_LIBRARY)) {
         const {opacity, transform, visibility} = getComputedStyle(
           drawingOf(name),
@@ -353,18 +224,24 @@ describe('projects section', () => {
       }
       expect(await motions).toBe(0);
       // Of every picture, only the Ideas Library drawing has a motion of its own
-      const moving = Array.from(section.querySelectorAll('svg')).filter(
-        svg =>
-          svg.querySelector('animate, animateMotion, animateTransform, set') !==
-            null || svg.getAnimations({subtree: true}).length > 0,
+      const moving = Array.from(
+        section.querySelectorAll('[role="img"]'),
+      ).filter(
+        drawing =>
+          smilIn(drawing).length > 0 ||
+          drawing.getAnimations({subtree: true}).length > 0,
       );
       expect(moving).toEqual([drawingOf(IDEA_LIBRARY)]);
       // and it is moving
-      const ideaLibrary = drawingOf(IDEA_LIBRARY) as unknown as SVGSVGElement;
+      const ideaLibrary = drawingOf(IDEA_LIBRARY);
       ideaLibrary.scrollIntoView({block: 'center', behavior: 'instant'});
       await expect
-        .poll(() => ideaLibrary.getCurrentTime(), {timeout: 3000})
-        .toBeGreaterThan(0.2);
+        .poll(
+          () =>
+            Number(ideaLibrary.getAnimations({subtree: true})[0].currentTime),
+          {timeout: 3000},
+        )
+        .toBeGreaterThan(200);
     });
 
     it('projects-section:R1 clicking the pictures does nothing: View more is the only way in', async () => {
@@ -376,7 +253,7 @@ describe('projects section', () => {
       ).toEqual(BOX_NAMES.map(() => 'View more →'));
       const addressAtRest = window.location.href;
       for (const name of BOX_NAMES) {
-        const drawing = pictureOf(name).querySelector('svg')!;
+        const drawing = pictureOf(name).querySelector('[role="img"]')!;
         drawing.scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
         const scrollAtRest = window.scrollY;

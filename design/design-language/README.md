@@ -257,7 +257,7 @@ Motion is small and short.
 
 - What moves on its own moves only while it is in the window and the reader is in the page's window.
 - Scrolled away, or with the reader in another window or app, it pauses where it is, and goes on from there when it is back.
-- A drawing that moves draws 30 frames a second, half a common screen's, which halves what it costs the page.
+- A drawing that moves plays at the screen's own rate. Its moving parts change only what the browser's compositor can play alone, a move, a turn, a scale or a fade, so the page's main thread does next to nothing while it plays.
 
 ### Transitions
 

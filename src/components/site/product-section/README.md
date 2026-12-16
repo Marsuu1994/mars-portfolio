@@ -45,4 +45,4 @@ Each card holds one case for now; a card with more would show them in the displa
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
 - `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens; `e2e/spec-bound-autonomy-drawing.spec.ts`, its journeys.
 - `e2e/product-section.spec.ts`: the journeys.
-- `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's; `test/component/specBoundAutonomy.ts`, the Spec-Bound Autonomy drawing's, with `test/specBoundAutonomy.ts`, which reads the drawing at one moment for both layers.
+- `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's; `test/component/movingDrawing.ts`, the Spec-Bound Autonomy drawing's, as every moving drawing's.

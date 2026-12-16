@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (Items and IDs) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
 
-One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. So does a drawing that moves, such as the Engineering card's Spec-Bound Autonomy drawing: its spec lives in `drawings/` (`drawings/spec-bound-autonomy-drawing.md`), and its section's spec names it in its Context and links its spec there. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
+One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section, and the page's spec points to it instead of holding its items. So does a drawing that moves, such as the Engineering card's Spec-Bound Autonomy drawing: its spec, which says how it plays (› Displayed objects), lives in `drawings/` (`drawings/spec-bound-autonomy-drawing.md`), and its section's spec names it in its Context and links its spec there. A spec says what the page, or the section, shows and what a reader can do on it, item by item, so a test can hold each item. Its reader has no technical background: it states product behaviour only.
 
 A part that several sections show the same way, such as the display box that the product section and the Work section both use, gets one spec of its own in `common/` (`common/display-box.md`), named for the part as a reader would call it:
 
@@ -43,6 +43,7 @@ Sections, in order:
   - *(bug)*: built but wrong, held by an `it.fails`.
 - An implementation PR is done when the items its design marked *(pending)* or *(removing)* have no marker left and `check:spec` passes.
 - A change to an item that's already built: when the spec and the code change in the same PR, edit the item and its test together. When the spec is merged first, mark the old item *(removing)*, say "replaced by" and the new ID, and give the new behaviour a new ID marked *(pending)*. It gets a new ID, rather than the old one marked as changing, so the implementation PR can't pass `check:spec` without deleting the old test and writing the new one.
+- A change edits, too, every built item whose words it makes wrong or narrower, though nothing asked for that item: one saying a motion never stops, when the change pauses it. Its test is read again against the new words, and broken once to see it fail (`test/README.md` › Every test).
 - A section kept as it stands until a redesign is marked `> As is.` and has no IDs.
 
 ### Writing items from a design
@@ -60,21 +61,40 @@ A design's items come from its decided mockup (what counts as decided: `design/R
   - Bad: "The current section is the last one whose start has passed a line 45% of the way down the window." Good: "A section becomes the current one when it reaches the upper half of the window; at the bottom of the page, the last section is current."
 - **Each layout**: when desktop and mobile differ, the item gives each one a bullet saying what it does.
 - **No accessibility yet**: until the owner sets the site's accessibility rules (Marsuu1994/mars-workbench#141), a spec says nothing about screen readers, accessible names, roles or landmarks.
-- **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the fireworks) and states:
+- **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the seal's stamp) and states:
   - what sets it off, and which element it plays on;
-  - how long it lasts, in seconds, where a reader notices it (a firework's life);
+  - how long it lasts, in seconds, where a reader notices it (the stamp's 0.4 seconds);
   - that once it has ended the layout is the same as at rest;
   - that nothing plays when the system asks for reduced motion.
+
+  The motion of a displayed object follows › Displayed objects instead.
 - **Both sides of a limit**: when the UI stops the user from changing data in some way (a Done card can't be moved back), the server refuses it too, and that refusal is an item of its own in Rules (R4 on the board, R1 on the server): a data rule lives where every write path passes (AGENTS.md › Layers). Only the owner makes an exception, never the agent; its item says the server doesn't hold the limit and which writes stay free of it. The exceptions so far: Board R6, where only the board limits pulling to a group's next task; the server doesn't check the order, so a write path outside the board, such as a future Claude tool over MCP, wouldn't be held to it.
 - **Only what was decided**: what neither the decided mockup nor the owner's words decide is a question for the owner, not an item. The mockup's options that weren't picked and its research decide nothing, and its Before is only today's state. An item that needs the owner's answer waits for it.
 - **Ordinary use first**: the items cover what a reader does in ordinary use. A case that only rare use reaches gets no item, no code and no test on the session's own judgment, however easy it is to state: the session raises it to the owner with a recommendation, and the owner decides whether it is addressed at all. Only when the owner has handed the open questions to the session does the session decide, and it then lists each such decision in the PR's description for the owner to look over. Once the owner has decided that a case isn't addressed, the item it belongs to says so in a sentence that opens with `Left open on purpose`, so that no later session or reviewer raises it again. Bad: an item saying what a press on another card does during the 0.7 s in which a completed card flies into its ring, written because a reviewer asked for it (the product's PR #132). Good: the question in the report to the owner, with what the session would do and why; then, once the owner said the case isn't worth addressing, the item naming it as left open on purpose.
 - **Only what the design changes**: built items the design doesn't touch stay as they are. A built item that is simply wrong is a fix of its own, not part of the design's change.
+
+### Displayed objects
+
+A displayed object is something the page shows for the reader to look at rather than read or use: every drawing, still or moving, the product demo video, and the motion on the page, such as the background fireworks and About's rainbow and grey wash. Its items state only:
+
+- **Its behaviour**:
+  - when it plays, pauses and goes on: in the window, out of it, and while the reader is in another window or app;
+  - that it plays over and over, and how long one time round lasts, where a reader notices it;
+  - what it does when the system asks for reduced motion;
+  - that changing the theme doesn't stop it or start it over;
+  - what it does when the reader acts on it, such as a click that does nothing or a firework that never blocks one;
+  - which objects in a section move and which stay still;
+  - for a motion that sets things off across the page, such as the fireworks: where on the page they go off and where never, how many show at once, and how long each lasts.
+- **Its performance**, where the owner decides it: how smoothly it moves, as a reader would notice it (60 frames a second), held by a check CI can run steadily (`test/README.md` › Displayed objects).
+
+What it shows gets no item and no test: its parts and where they sit within it, its colours, its words, its pixels, and each step or frame of its motion; for the fireworks, each firework's shape, colour and size. The owner checks those by eye on the Vercel preview. A section's spec still says where the object sits in the section and how big it is, as it does for any other part.
 
 ### What a spec doesn't say
 
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
 - **Copy, pixels, colours, positions** — the mockup before the design is built, the page after.
 - **How a motion looks** — its curve and how far things move: `design/design-language/README.md` › Motion and the code.
+- **What a displayed object shows** — its parts, words, colours and frames: the owner's eye on the preview (› Displayed objects).
 - **Behaviour only the mockup's code has** — it isn't part of the design (`design/README.md` › Mockups). Ask the owner instead.
 - **Anything a reader can't see on the page** — elements and their attributes, the names given to them, how a value is computed, thresholds and tuning values: the code and the component's constants. A spec states the page's behaviour at the level a reader with no coding background can follow.
 - **Site-wide conventions** — the widths a page is built and tested at, the themes, the rules for motion: `design/design-language/README.md`. A spec applies them without restating them.

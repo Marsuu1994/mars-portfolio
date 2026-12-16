@@ -5,18 +5,28 @@ Every drawing on the site lives here, whichever section shows it: a product case
 ## Where things are
 
 - `DrawingFigure.tsx`: the one map from each `Drawing` key to its component.
-- `DrawingFrame.tsx`: the SVG every drawing is drawn in. It gives the drawing its label and makes it as tall as its canvas. A drawing that needs a second layout on a phone, such as Work's figures, passes it as `phone`; a drawing that moves passes its still frame as `still`, which shows in its place under reduced motion.
-- `DrawingPlayer.tsx`: the client component around a drawing that moves, which plays the drawing's SMIL animations (`animate`, `animateMotion`, `animateTransform`). When a drawing plays and pauses is in its spec, in `design/specs/drawings/`; how fast it draws, in the design language's Motion.
+- `DrawingFrame.tsx`: the SVG every still drawing is drawn in. It gives the drawing its label and makes it as tall as its canvas. A drawing that needs a second layout on a phone, such as Work's figures, passes it as `phone`.
+- `MovingDrawingFrame.tsx`: where a drawing that moves is drawn: the playing drawing, a stack of layers as tall as its canvas, and its still frame, one SVG, shown in its place under reduced motion.
+- `DrawingPlayer.tsx`: the client component around a drawing that moves, which turns its moving parts' motions into Web Animations and starts and pauses them, with no frame loop of its own. When a drawing plays and pauses is in its spec, in `design/specs/drawings/`.
 - The drawings: one component a file, named for what it draws (`PortfolioDrawing.tsx`, `JarvisFigure.tsx`). A drawing with parts of its own, such as a drawing that moves, gets a folder named for it, holding the drawing, its parts, where they sit (`geometry.ts`) and, when it moves, when each part moves (`timeline.ts`).
-- `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen. `movingDrawing.ts` holds what every drawing that moves shares: its playing and still kinds, and the SMIL timing of its animations.
+- `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen. `movingDrawing.ts` holds what every drawing that moves shares: its playing and still kinds, and how its motions are written down. Its pieces are `DrawingLayer` (still parts), `MovingPart` and `MovingGroup` (moving parts, laid out and moved by `movingBox.ts`) and `WipeReveal` (words shown from left to right).
 - `drawingProps.ts`: the props every drawing takes.
-- `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, how many frames a second it draws, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
+- `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
 
 A drawing's words are part of the drawing, and stay in its file.
 
+## Drawings that move
+
+A drawing that moves plays on the browser's compositor, at the screen's own rate, without the page's main thread:
+
+- Its still parts are drawn in layers of SVG (`DrawingLayer`), each over the whole drawing.
+- Each moving part is an HTML element laid over them (`MovingPart`), holding a small SVG of that part alone, moved only by `transform` and `opacity`: a move, a turn, a scale, a turn in depth or a fade. Nothing in it animates SVG attributes, a path's shape, a clip or a dash.
+- Layers and parts stack in the order they are drawn, so a part can run under one layer and over another, as a signal runs under a gate.
+- Parts that move together sit in a `MovingGroup`, which moves them all and each of which can move on its own besides.
+
 ## Lines
 
-Every firm line in a drawing carries the gold halo (`design/specs/common/drawing-lines.md`). The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines.
+Every firm line in a drawing carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines. How the lines look is checked by eye on the preview, not by a spec item or a test (`design/specs/README.md` › Displayed objects).
 
 ### What is a firm line
 

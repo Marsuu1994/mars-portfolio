@@ -7,12 +7,14 @@ import {expect} from 'vitest';
 import {page} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import HomePage from '@/app/page';
+import {MOTION_DATA_ATTRIBUTE} from '@/components/site/drawings/constants';
 import {
   BRAND_LABEL,
   HEADER_NAV_LABEL,
   RAIL_LABEL,
 } from '@/components/site/page-shell/constants';
 import {railDotLabel} from '@/components/site/page-shell/sectionNames';
+import {readFireworksFrames} from '@/components/ui/fireworks/fireworksHost';
 import {type Section} from '@/content/sections';
 import {isPhoneWidth} from '../widths';
 
@@ -164,12 +166,26 @@ export const expectCurrent = async (index: number) => {
     .toEqual(dotLooks().map((_, dotIndex) => dotIndex === index));
 };
 
+/** Whether a motion is one of a moving drawing's own, which its player starts on a moving part */
+export const isDrawingsOwnMotion = (animation: Animation) => {
+  if (animation instanceof CSSTransition || animation instanceof CSSAnimation) {
+    return false;
+  }
+  const target = (animation.effect as KeyframeEffect | null)?.target;
+  return Boolean(target?.closest(`[${MOTION_DATA_ATTRIBUTE}]`));
+};
+
 /** The CSS transitions and animations playing on an element, with their lengths in ms */
 export const motionsOn = (element: Element) =>
   element.getAnimations().map(motionOf);
 
-/** The motions playing anywhere on the page */
-export const motionsOnPage = () => document.getAnimations().map(motionOf);
+/** The CSS transitions and animations playing anywhere on the page */
+export const motionsOnPage = () =>
+  document
+    .getAnimations()
+    // A moving drawing's own motions, which a script starts, are held by its own tests
+    .filter(animation => !isDrawingsOwnMotion(animation))
+    .map(motionOf);
 
 /** The transitions playing anywhere on the page: what fades from one look to another */
 export const transitionsOnPage = () =>
@@ -188,14 +204,26 @@ const motionOf = (animation: Animation) => ({
   duration: Number(animation.effect?.getTiming().duration ?? 0),
 });
 
-/** Wait for `motion` to play on an element: it starts on the next frames. */
+/**
+ * Wait for `motion` to play on an element: it starts on the next frames.
+ * It watches from the moment it is called, so a test can call it before the
+ * action that starts a short motion and await it after: `expect.poll` on its
+ * own reads nothing until it is awaited, and by the time a slow machine has
+ * reported a pointer's arrival, a 0.25 s transition can be over.
+ */
 export const expectMotion = (
   element: () => Element,
   motion: {name: string; duration: number},
-) =>
-  expect
-    .poll(() => motionsOn(element()), {interval: 16, timeout: 2000})
-    .toContainEqual(motion);
+): Promise<void> => {
+  const watching = Promise.resolve(
+    expect
+      .poll(() => motionsOn(element()), {interval: 16, timeout: 2000})
+      .toContainEqual(motion),
+  );
+  // The test awaits it and reports a miss; until then, a miss isn't reported twice
+  void watching.catch(() => undefined);
+  return watching;
+};
 
 /** Click a link, then record the window's scroll position every frame for `durationMs`. */
 export const clickAndTrackScroll = (link: HTMLElement, durationMs: number) =>
@@ -234,33 +262,37 @@ export interface Box {
 export const fireworksCanvases = () =>
   Array.from(document.querySelectorAll('canvas'));
 
-/** The canvases' pixel ratio: canvas pixels per CSS pixel */
-export const fireworksRatio = () =>
-  fireworksCanvases()[0].height / window.innerHeight;
-
 /**
- * What the fireworks have drawn across the window, at the canvases' pixel
- * ratio: every canvas copied to where it sits.
+ * What the fireworks have drawn across the window now, at the canvases' pixel
+ * ratio: each canvas's picture, read from the worker that draws it, copied to
+ * where the canvas sits. Empty before the worker has drawn.
  */
-const fireworksLayer = () => {
-  const ratio = fireworksRatio();
+const fireworksLayer = async () => {
+  const frames = await readFireworksFrames();
+  const canvases = fireworksCanvases();
+  const ratio =
+    (frames.find(frame => frame !== null)?.height ?? window.innerHeight) /
+    window.innerHeight;
   const layer = document.createElement('canvas');
   layer.width = Math.round(window.innerWidth * ratio);
   layer.height = Math.round(window.innerHeight * ratio);
   const context = layer.getContext('2d')!;
-  for (const canvas of fireworksCanvases()) {
-    if (canvas.width === 0) continue;
-    const {left} = canvas.getBoundingClientRect();
-    context.drawImage(canvas, Math.round(left * ratio), 0);
-  }
-  return {layer, context};
+  frames.forEach((frame, index) => {
+    if (!frame) return;
+    const {left} = canvases[index].getBoundingClientRect();
+    context.drawImage(frame, Math.round(left * ratio), 0);
+    frame.close();
+  });
+  return {layer, context, ratio};
 };
 
+/** The canvases' pixel ratio: canvas pixels per CSS pixel */
+export const fireworksRatio = async () => (await fireworksLayer()).ratio;
+
 /** How many of the window's pixels in `box` the fireworks have drawn on */
-export const drawnPixels = (box?: Box) => {
-  const {layer, context} = fireworksLayer();
+export const drawnPixels = async (box?: Box) => {
+  const {layer, context, ratio} = await fireworksLayer();
   const {width: layerWidth, height: layerHeight} = layer;
-  const ratio = fireworksRatio();
   const {left, top, width, height} = box ?? {
     left: 0,
     top: 0,
@@ -280,30 +312,13 @@ export const drawnPixels = (box?: Box) => {
 };
 
 /** What the fireworks have drawn across the window now, a row of pixels after another */
-export const fireworksImage = () => {
-  const {layer, context} = fireworksLayer();
+export const fireworksImage = async () => {
+  const {layer, context} = await fireworksLayer();
   return context.getImageData(0, 0, layer.width, layer.height);
 };
 
 /** The fireworks' pixels across the window now */
-export const fireworksPixels = () => fireworksImage().data;
-
-/** The average lightness (0 to 1) of what the fireworks have drawn */
-export const fireworksLightness = () => {
-  const data = fireworksPixels();
-  let weighted = 0;
-  let total = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const alpha = data[i + 3];
-    if (alpha === 0) continue;
-    const [red, green, blue] = [data[i], data[i + 1], data[i + 2]];
-    weighted +=
-      ((Math.max(red, green, blue) + Math.min(red, green, blue)) / 2 / 255) *
-      alpha;
-    total += alpha;
-  }
-  return total === 0 ? Number.NaN : weighted / total;
-};
+export const fireworksPixels = async () => (await fireworksImage()).data;
 
 /** A box's rectangle in the window */
 export const boxOf = (element: Element): Box => {

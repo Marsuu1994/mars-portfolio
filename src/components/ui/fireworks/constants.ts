@@ -95,7 +95,7 @@ export const FIREWORKS_AVOID_SELECTOR =
   '[data-fireworks-avoid], a[href], button';
 export const FIREWORKS_SHEET_SELECTOR = '[data-fireworks-sheet]';
 
-/** Each firework's colour: any hue, lighter in ink (spec FW-4) */
+/** Each firework's colour: any hue, lighter in ink */
 export const COLOUR = {
   saturation: 55,
   lightness: 47,

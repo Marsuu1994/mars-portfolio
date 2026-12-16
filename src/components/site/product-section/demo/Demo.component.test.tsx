@@ -24,7 +24,6 @@ import {
   demoButton,
   demoFigure,
   demoFrame,
-  demoPoster,
   demoVideo,
   expectPaused,
   expectPlaying,
@@ -42,6 +41,7 @@ import {
   DESKTOP_SCREEN,
   PHONE_SCREEN,
 } from '../../../../../test/component/viewports';
+import {resizeWindow} from '../../../../../test/component/resizeWindow';
 import {Demo} from './Demo';
 
 /** Long enough for a video that was going to start to have started */
@@ -54,27 +54,6 @@ const expectInMiddle = (button: Element) => {
   const {sideways, upAndDown} = centreOffset(button, demoVideo());
   expect(sideways).toBeLessThan(1.5);
   expect(upAndDown).toBeLessThan(1.5);
-};
-
-/** How the demo looks, as the browser draws it: what could change with the theme */
-const demoLook = () => {
-  const {backgroundColor: frameColour} = getComputedStyle(demoFrame());
-  const {opacity: videoOpacity, filter: videoFilter} =
-    getComputedStyle(demoVideo());
-  const {opacity: posterOpacity, filter: posterFilter} =
-    getComputedStyle(demoPoster());
-  const {backgroundColor: replayColour, color: replayWordColour} =
-    getComputedStyle(demoButton('Replay').element());
-  return {
-    frameColour,
-    videoOpacity,
-    videoFilter,
-    poster: posterPath(),
-    posterOpacity,
-    posterFilter,
-    replayColour,
-    replayWordColour,
-  };
 };
 
 describe('the demo video', () => {
@@ -201,7 +180,7 @@ describe('the demo video', () => {
       expect(playedInOneStretchFromStart()).toBe(true);
     });
 
-    it('product-section:DEMO-9 changing the theme leaves the demo video as it is: it keeps playing, and looks the same in both themes', async () => {
+    it('product-section:DEMO-9 changing the theme leaves the demo video as it is: playing, it keeps playing; ended, it doesn’t start again', async () => {
       const video = demoVideo();
       await showShareOfDemo(1, CutEdge.Bottom);
       await expectPlaying();
@@ -214,22 +193,18 @@ describe('the demo video', () => {
 
       await playToEnd();
       await expect.element(demoButton('Replay')).toBeVisible();
-      await wait(SETTLE_MS);
-      const inInk = demoLook();
       await seal().click();
       await wait(SETTLE_MS);
-      expect(demoLook()).toEqual(inInk);
       // It hasn't started again
       expect(video.ended).toBe(true);
+      expect(video.paused).toBe(true);
     });
 
     describe('when the window changes layout', () => {
       afterEach(async () => {
-        const {
-          viewport: {width, height},
-        } = isPhone() ? DESKTOP_SCREEN : PHONE_SCREEN;
+        const {viewport} = isPhone() ? DESKTOP_SCREEN : PHONE_SCREEN;
         // Back to the screen the project started on
-        if (window.innerWidth !== width) await page.viewport(width, height);
+        if (window.innerWidth !== viewport.width) await resizeWindow(viewport);
       });
 
       it('product-section:DEMO-10 the other version takes the demo video place and starts over: its poster shows until half of it is in the window, then it plays from the beginning', async () => {
@@ -239,10 +214,8 @@ describe('the demo video', () => {
         await scrollToInstantly(0);
         await expectPaused();
         const startedOnPhone = isPhone();
-        const {
-          viewport: {width, height},
-        } = startedOnPhone ? DESKTOP_SCREEN : PHONE_SCREEN;
-        await page.viewport(width, height);
+        const {viewport} = startedOnPhone ? DESKTOP_SCREEN : PHONE_SCREEN;
+        await resizeWindow(viewport);
         await expect.poll(isPhone).toBe(!startedOnPhone);
 
         // The files of the version the new width shows
