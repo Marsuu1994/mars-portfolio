@@ -447,6 +447,9 @@ const fit=()=>frames.forEach(({f,sizer,site,scale,windowed})=>{const h=site.offs
 
 const overflowOf=site=>{const ul=site.querySelector('.links'),hd=site.querySelector('.hd');if(!ul)return 0;const need=[...hd.children].reduce((s,c)=>s+c.scrollWidth,0)+(hd.children.length-1)*parseFloat(getComputedStyle(hd).columnGap)+parseFloat(getComputedStyle(hd).paddingLeft)*2;return Math.round(need-hd.clientWidth)};
 
+/* The last section title that shows whole above the fold when the page opens (about-section LAY-3) */
+const foldTitle=(site,o)=>{const [,H]=WIN[o.w];const top=site.getBoundingClientRect().top;const k=site.getBoundingClientRect().height/site.offsetHeight;
+  let last='无';site.querySelectorAll('.h2').forEach(h=>{const r=h.getBoundingClientRect();if((r.bottom-top)/k<=H)last=h.textContent});return last};
 const cell=(label,o,scale,windowed)=>{
   const c=el('div','fcell');const cap=el('div','cap',`<span>${label}</span>`);
   const big=el('button',null,'放大');cap.appendChild(big);c.appendChild(cap);
@@ -454,6 +457,7 @@ const cell=(label,o,scale,windowed)=>{
   const b=el('div','badge');c.appendChild(b);
   big.addEventListener('click',()=>openOverlay(o));
   c._badge=()=>{const site=f.querySelector('.site');const r=ratio(site);let s=`文字 : 图片 ≈ ${r===Infinity?'只有文字':'1 : '+(1/r).toFixed(1)}`;
+    if(windowed&&o.only!=='projects'){const t=foldTitle(site,o);s+=` · 首屏看得到的最后一个标题：${t}`}
     if(o.w==='p'&&o.only!=='projects'){const ov=overflowOf(site);if(ov>0){s+=` · header 溢出 ${ov}px`;b.classList.add('bad')}}
     b.textContent=s};
   return c;
