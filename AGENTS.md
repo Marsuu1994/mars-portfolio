@@ -170,7 +170,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
 ## Version Control
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
-- **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
+- **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix. When the owner says **合并** (or "merge") in the session, it merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict (else it says what blocks the merge and stops), stops watching the PR, reports the merge in one line, and archives itself; GitHub deletes the merged branch.
 - Never commit or push to `main`; changes land through pull requests.
 - **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
 - **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
