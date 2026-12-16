@@ -108,15 +108,14 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .vm{font-size:12px;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
 .txt p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-muted)}
 .lvl{display:block}
-/* the employer label: a heading line over the three boxes, with the Chase mark beside the name */
+/* the employer label: a heading line over the three boxes, with the Chase mark beside the name; centred on a phone, like the boxes */
 .empA{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;width:100%}
-.ph .empA{flex-direction:column;gap:4px;margin-bottom:12px;align-items:flex-start}
+.ph .empA{flex-direction:column;gap:4px;margin-bottom:12px;align-items:center;text-align:center}
 .nm{display:flex;align-items:center;gap:9px}
 .ph .nm{gap:8px}
 .logo{width:22px;height:22px;flex-shrink:0}
 .ph .logo{width:20px;height:20px}
 .logo.ink{fill:var(--ink)}
-.logo.brand{fill:#117aca}
 .empA .en{font-size:20px;font-weight:600;letter-spacing:-.005em}
 .ph .empA .en{font-size:18px}
 .meta{font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
@@ -135,6 +134,29 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .ph .mtxt{padding:8px 9px 10px;flex-direction:column;gap:1px}
 .mtxt b{font-size:14.5px;font-weight:600}
 .ph .mtxt b{font-size:12.5px}
+.mtxt p{flex-basis:100%;margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--ink-muted)}
+.ph .mtxt p{font-size:11.5px;margin-top:4px}
+/* a small box's seal wraps a long company name instead of cutting it */
+.pair .seal{white-space:normal;align-items:flex-start;line-height:1.35}
+.pair .seal i{margin-top:2px}
+/* the pictures: ink lines, one red thing each */
+.img43 .ln{fill:none;stroke:var(--ink-soft);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.img43 .thin{stroke-width:3}
+.img43 .faint{stroke:var(--ink-faint)}
+.img43 .dash{stroke-dasharray:8 9}
+.img43 .pap{fill:var(--card)}
+.img43 .rd{fill:var(--accent)}
+.img43 .rs{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+/* the gallery of picture options */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.gal{grid-template-columns:1fr 1fr}}
+.gal figure{margin:0;border:1px solid var(--hairline);border-radius:3px;overflow:hidden;background:var(--card)}
+.gal figcaption{padding:7px 9px;font-size:12.5px;line-height:1.4;color:var(--ink-soft);border-top:1px solid var(--hairline)}
+.gal figcaption b{font-family:'Geist Mono',monospace;font-weight:500;color:var(--ink)}
+.ttab{border-collapse:collapse;font-size:13px;width:100%}
+.ttab th,.ttab td{border-bottom:1px solid var(--hairline);text-align:left;padding:6px 8px;vertical-align:top}
+.ttab td:first-child{white-space:nowrap;font-family:'Geist Mono',monospace}
+.pick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted)}
 
 /* docs panes */
 .pane{display:none}.pane.on{display:block}
@@ -154,9 +176,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 2 · 2026-12-16</div>
-  <h1>Work 区：加上 JPMorgan Chase 和另外两段工作</h1>
-  <p class="lede">定了：JPMC 用 A 标题行，另外两段工作用 E1 小盒子。这一轮在 JPMorgan Chase 左边加上 Chase 的八角形 logo，画了两种颜色并排，桌面和手机都画了。其余文字仍是占位 <code>【公司名】【职位】【年份】</code>，等你填。没选的选项写在决策 tab 里。</p>
+  <div class="kicker">Home · Work · design · round 3 · 2026-12-16</div>
+  <h1>Work 区：两段更早的工作，图和文字各三版</h1>
+  <p class="lede">JPMorgan Chase 那行定了：黑色 logo，职位和年份照简历写，手机上居中，和下面的盒子对齐。两段更早的工作照简历是 Cerner Corporation 和 Lexury Auto Collection。每家的图画了三版，文字也有三版，三样分开选；最上面的预览可以换着看，默认是我推荐的组合。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -171,22 +193,28 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>范围</h2>
   <ul>
     <li>只动首页的 Work 区。三个 case 的盒子、宽度、桌面的 level arrow 和手机的 zoom lines 照 <code>work-section.md</code> 现在的样子，不改。</li>
-    <li>新加两样：<b>雇主标注</b>（employer label），三个盒子上方一行，说明这三个 case 都在 JPMorgan Chase；<b>另外两段工作</b>（earlier jobs），三个盒子下面两个小盒子并排。</li>
-    <li>你的职位、在职年份、另外两家公司名、它们的职位和年份都还是占位；两张图也是占位（一个淡淡的圆）。</li>
+    <li>新加两样：<b>雇主标注</b>（employer label），三个盒子上方一行，说明这三个 case 都在 JPMorgan Chase；<b>更早的两段工作</b>（earlier jobs），三个盒子下面两个小盒子并排。</li>
+    <li>公司名、职位、年份和每段的一句话都照你的简历写，只用简历里有的事实；简历里没有 WePay，所以没写。</li>
   </ul>
-  <h2>Chase logo</h2>
+  <h2>雇主标注（定了）</h2>
   <ul>
-    <li>放在 JPMorgan Chase 左边，和名字同一行、垂直居中，高度和名字的字差不多（桌面 22px，手机 20px）。</li>
-    <li>画的是 Chase 的八角形标志：四块围着中间一个方孔。在 mockup 里用四个多边形画出来；做的时候照 AGENTS.md，品牌标志用自己的 SVG 组件画，不放图片文件。</li>
-    <li>两种颜色：<b>L1 墨色</b>跟着主题走（纸主题是黑，墨主题是浅色），和页面的黑红白一致；<b>L2 Chase 蓝</b>（#117ACA）两种主题都一样，是公司自己的颜色。</li>
-    <li>事实一条：大公司的品牌规范通常规定 logo 用官方颜色、不能改形状；个人网站上用前雇主的 logo 来标明工作经历很常见，但用不用、用哪种颜色由你判断。</li>
+    <li>Chase 的八角形标志在 JPMorgan Chase 左边，同一行、垂直居中，桌面 22px、手机 20px；颜色是墨色，跟着主题走（纸主题黑，墨主题浅）。</li>
+    <li>后面是 mono 小字 <b>Lead Software Engineer · 2021 – 2025</b>。</li>
+    <li>手机上换成两行，居中：logo 和公司名一行，职位和年份一行，和下面居中的盒子对齐。</li>
+    <li>标志在 mockup 里用四个多边形画；做的时候照 AGENTS.md，品牌标志用站点自己的 SVG 组件画，不放图片文件。</li>
+  </ul>
+  <h2>更早的两段工作</h2>
+  <ul>
+    <li>左边 Cerner Corporation（Software Engineer，2021），右边 Lexury Auto Collection（Marketing Research Analyst，2020 – 2021），从新到旧，和 JPMorgan Chase 在上面一样的方向。</li>
+    <li><b>图</b>：每家三版，都是墨线画在淡底上，每张只有一样东西是红的，和页面的黑红白一致。做的时候是 <code>site/drawings/</code> 里的 SVG，跟着主题变色。</li>
+    <li><b>文字</b>：三版，两家用同一种。T2 和 T3 的一句话、做的东西，都从简历的那一条改写成一行。</li>
+    <li>公司名长（Lexury Auto Collection），手机上半宽的盒子装不下一行，seal strip 换到第二行，不截断。</li>
   </ul>
   <h2>行为</h2>
   <ul>
     <li>都不动：没有动画，滚进来就已经在那（同 work-section.md MO-2）。</li>
     <li>雇主标注、logo 和两个小盒子都不能点，按了什么都不发生。小盒子没有 View more（待定）。</li>
-    <li>两个小盒子在桌面和手机上都并排，各占一半宽；手机上它们的文字换成两行（职位一行、年份一行）。</li>
-    <li>手机上雇主标注换成两行：logo 和公司名一行，职位和年份一行。</li>
+    <li>两个小盒子在桌面和手机上都并排，各占一半宽；手机上标题和年份换成上下两行。</li>
   </ul>
   <h2>别人怎么做</h2>
   <ul>
@@ -200,18 +228,20 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h1>spec 大纲（work-section.md 的改动）</h1>
   <h2>Context（新增）</h2>
   <ul>
-    <li><b>Employer label</b>：三个 case 上方一行：Chase 的标志、公司名 JPMorgan Chase，后面是职位和年份。</li>
+    <li><b>Employer label</b>：三个 case 上方一行：Chase 的标志、公司名 JPMorgan Chase，后面是职位和年份（Lead Software Engineer · 2021 – 2025）。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
-    <li><b>Earlier jobs</b>：三个 case 下面的两段更早的工作，每段一个小盒子：seal strip 写公司名，图是 4:3，文字写职位和年份。</li>
+    <li><b>Earlier jobs</b>：三个 case 下面的两段更早的工作，Cerner Corporation 和 Lexury Auto Collection，每段一个小盒子：seal strip 写公司名，图是 4:3，文字按这一轮选的 T1 / T2 / T3。</li>
+    <li><b>Earlier job pictures</b>：每家一张墨线画，一样东西是红的，按这一轮选的图，放在 <code>site/drawings/</code>。</li>
   </ul>
   <h2>Section</h2>
   <ul>
     <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个 case 的盒子、earlier jobs 的小标签、两段工作的盒子。</li>
-    <li><b>EMP-1</b> employer label 从左到右：Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字：职位 · 年份–年份；手机上职位和年份换到第二行。</li>
-    <li><b>EMP-2</b> Chase mark 和名字一样高，垂直居中；颜色按这一轮选的 L1 / L2。</li>
+    <li><b>EMP-1</b> employer label 从左到右：Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>Lead Software Engineer · 2021 – 2025</b>。</li>
+    <li><b>EMP-2</b> Chase mark 和名字一样高，垂直居中，墨色，跟着主题。</li>
+    <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
     <li><b>ERL-1</b> 小标签 <b>Earlier</b>（措辞待定），在 Platform 盒子下面，空出比盒子之间更大的距离。</li>
-    <li><b>ERL-2</b> 两个盒子并排、同宽同高，桌面和手机都是；从左到右的顺序待定。</li>
-    <li><b>ERL-3</b> 每个盒子：seal strip 红点 + 公司名；图 4:3；文字左边职位、右边年份（手机上上下两行）。</li>
+    <li><b>ERL-2</b> 两个盒子并排、同宽同高，桌面和手机都是；左边 Cerner Corporation，右边 Lexury Auto Collection。</li>
+    <li><b>ERL-3</b> 每个盒子：seal strip 红点 + 公司名（放不下就换行）；图 4:3；文字按选的那一版（手机上标题和小字上下两行）。</li>
     <li><b>ERL-4</b> 没有 View more；整个盒子按了什么都不发生（待定）。</li>
   </ul>
   <h2>Motion / Rules</h2>
@@ -230,6 +260,19 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 3 · 2026-12-16 · Chase 定档，两段工作出图和文字</h2>
+    <ul>
+      <li><b>定了：</b>logo 用墨色（L1）；手机上雇主标注居中，和下面的盒子对齐；职位和年份照简历写 Lead Software Engineer · 2021 – 2025。去掉了 L2 Chase 蓝。</li>
+      <li><b>两段工作：</b>照简历是 Cerner Corporation（Software Engineer，2021）和 Lexury Auto Collection（Marketing Research Analyst，2020 – 2021），左新右旧。</li>
+      <li><b>这一轮的选择：</b>Cerner 的图 C1 / C2 / C3，Lexury 的图 X1 / X2 / X3，文字 T1 / T2 / T3。推荐 C1 · X2 · T2：两张图都是一排排东西里有一个红的，放在一起像一套；T2 多一句话，因为 Lexury 的职位名看不出做的是工程。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>两个小盒子要不要 View more，还是只看不点？</li>
+      <li>小标签写什么：<b>Earlier</b>、<b>Before JPMorgan Chase</b>，还是不要？手机上它现在靠左，要不要也居中？</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 2 · 2026-12-16 · 选了 A 和小盒子，加 logo</h2>
     <ul>
       <li><b>选了：</b>JPMC 标注用 A 标题行；另外两段工作用 E1 小盒子。</li>
@@ -290,26 +333,70 @@ const boxes=phone=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
 const BLADE=[[7.74,0],[16.88,0],[23.03,6.79],[7.74,6.79]];
 const turn=([x,y],quarters)=>{let px=x,py=y;for(let q=0;q<quarters;q++)[px,py]=[24-py,px];return `${px.toFixed(2)},${py.toFixed(2)}`};
 const chaseMark=tone=>`<svg class="logo ${tone}" viewBox="0 0 24 24" role="img" aria-label="Chase">${[0,1,2,3].map(q=>`<polygon points="${BLADE.map(p=>turn(p,q)).join(' ')}"/>`).join('')}</svg>`;
-const employer=tone=>`<div class="empA"><div class="nm">${chaseMark(tone)}<span class="en">JPMorgan Chase</span></div><span class="meta">【职位】 · 【年份】 – 【年份】</span></div>`;
+const employer=()=>`<div class="empA"><div class="nm">${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">Lead Software Engineer · 2021 – 2025</span></div>`;
 
-/* placeholder picture: an ink circle, turned a little differently on each */
-const img=rot=>`<svg class="img43" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="bg" width="400" height="300"/><circle class="enso" cx="200" cy="150" r="80" stroke-dasharray="430 73" transform="rotate(${rot} 200 150)"/><text class="lbl" x="200" y="156">【图片 4:3】</text></svg>`;
-const earlier=()=>`<div class="early"><div class="erl meta">Earlier</div><div class="pair">${[-60,110].map(rot=>`<div class="box"><div class="seal"><i></i><span>【公司名】</span></div><div style="border-bottom:1px solid var(--hairline)">${img(rot)}</div><div class="mtxt"><b>【职位】</b><span class="meta">【年份】 – 【年份】</span></div></div>`).join('')}</div></div>`;
+/* ---------- the two earlier jobs, newest first, from Mars's résumé ---------- */
+const JOBS={
+  cerner:{name:'Cerner Corporation',role:'Software Engineer',years:'2021',built:'Task management app',
+    line:'Built a full-stack task management app for cross-team workflows, with 95% test coverage.'},
+  lexury:{name:'Lexury Auto Collection',role:'Marketing Research Analyst',years:'2020 – 2021',built:'HR and inventory system',
+    line:'Built a full-stack HR and inventory system to digitize personnel, sales and vehicle inventory.'}
+};
+/* each picture is ink lines on the tint, with one red thing */
+const svg=body=>`<svg class="img43" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="bg" width="400" height="300"/>${body}</svg>`;
+const card43=(x,y)=>`<rect class="ln thin pap" x="${x}" y="${y}" width="80" height="42" rx="6"/><line class="ln thin faint" x1="${x+12}" y1="${y+16}" x2="${x+60}" y2="${y+16}"/><line class="ln thin faint" x1="${x+12}" y1="${y+27}" x2="${x+44}" y2="${y+27}"/>`;
+const carTop=(x,y,red)=>`<rect class="${red?'rd':'ln thin pap'}" x="${x+11}" y="${y+10}" width="34" height="60" rx="9"/>${red?'':`<line class="ln thin faint" x1="${x+16}" y1="${y+28}" x2="${x+40}" y2="${y+28}"/>`}`;
+const PICS={
+  cerner:[
+    ['C1','任务看板','三列卡片，一张红卡从中间一列挪到最后一列：做的是一个跨团队的任务管理应用。',
+      svg(`${[50,160,270].map(x=>`<line class="ln" x1="${x}" y1="58" x2="${x+80}" y2="58"/>`).join('')}${card43(50,78)}${card43(50,132)}${card43(50,186)}${card43(160,78)}${card43(160,132)}<rect class="ln thin faint dash" x="160" y="186" width="80" height="42" rx="6"/>${card43(270,78)}<rect class="rd" x="270" y="132" width="80" height="42" rx="6"/><path class="rs" d="M244 207 Q262 200 266 182"/>`)],
+    ['C2','跨团队流程','三条泳道，一条墨线穿过几个团队，终点是红点：讲 cross-team workflow tracking。',
+      svg(`${[90,150,210].map(y=>`<line class="ln thin faint" x1="36" y1="${y}" x2="364" y2="${y}"/>`).join('')}<path class="ln" d="M80 90 C120 90 120 150 160 150 S200 90 240 90 S280 210 320 210"/>${[[80,90],[160,150],[240,90]].map(([x,y])=>`<circle class="ln pap" cx="${x}" cy="${y}" r="14"/>`).join('')}<circle class="rd" cx="320" cy="210" r="16"/>`)],
+    ['C3','心跳到打钩','一条心跳线，尾巴变成红色的勾：Cerner 是医疗软件公司，做的是任务管理。',
+      svg(`<line class="ln thin faint" x1="40" y1="232" x2="360" y2="232"/><path class="ln" d="M40 165 H120 L140 120 L162 215 L184 140 L200 165 H244"/><path class="rs" d="M258 160 L290 194 L352 104"/>`)]
+  ],
+  lexury:[
+    ['X1','一辆车','侧面一辆墨线车，车灯是红的：公司是车行。',
+      svg(`<line class="ln thin faint" x1="36" y1="226" x2="364" y2="226"/><path class="ln pap" d="M62 200 L62 172 Q70 152 112 146 L150 116 Q166 104 192 104 L250 104 Q276 104 296 124 L318 144 Q344 148 344 172 L344 200 Z"/><path class="ln thin" d="M160 144 L184 118 L246 118 L272 144 Z"/><circle class="ln pap" cx="120" cy="200" r="24"/><circle class="ln pap" cx="288" cy="200" r="24"/><circle class="rd" cx="334" cy="164" r="7"/>`)],
+    ['X2','停车场俯视','俯视一排排车位，停着的车里有一辆红的：讲的是车辆库存。',
+      svg(`${[0,1,2,3,4,5].map(k=>`<line class="ln thin" x1="${60+56*k}" y1="44" x2="${60+56*k}" y2="128"/><line class="ln thin" x1="${60+56*k}" y1="172" x2="${60+56*k}" y2="256"/>`).join('')}<line class="ln thin faint dash" x1="40" y1="150" x2="360" y2="150"/>${[0,1,3,4].map(k=>carTop(60+56*k,52)).join('')}${[0,3,4].map(k=>carTop(60+56*k,180)).join('')}${carTop(172,180,true)}`)],
+    ['X3','纸变成屏幕','左边一叠纸，箭头指向右边的屏幕，屏幕上一行是红的：讲的是把人事、销售和库存搬到系统里。',
+      svg(`<rect class="ln thin pap" x="58" y="98" width="92" height="118" rx="3" transform="rotate(-7 104 157)"/><rect class="ln thin pap" x="66" y="92" width="92" height="118" rx="3"/>${[116,136,156,176].map(y=>`<line class="ln thin faint" x1="80" y1="${y}" x2="${y===176?118:144}" y2="${y}"/>`).join('')}<path class="ln" d="M176 151 H222 M210 139 L224 151 L210 163"/><rect class="ln pap" x="240" y="86" width="124" height="92" rx="7"/><line class="ln" x1="302" y1="178" x2="302" y2="204"/><line class="ln" x1="276" y1="206" x2="328" y2="206"/>${[106,124,160].map(y=>`<line class="ln thin faint" x1="256" y1="${y}" x2="348" y2="${y}"/>`).join('')}<rect class="rd" x="254" y="136" width="96" height="12" rx="3"/>`)]
+  ]
+};
+const TEXTS=[
+  ['T1','只有职位和年份','和上面 JPMorgan Chase 那行一样，最轻。',job=>({title:job.role,meta:job.years})],
+  ['T2','职位、年份，加一句做了什么','多一句话，说明这段工作做的是工程（Lexury 的职位名看不出来）。',job=>({title:job.role,meta:job.years,line:job.line})],
+  ['T3','标题写做的东西，职位放小字','标题是做出来的系统，职位和年份变成小字。',job=>({title:job.built,meta:`${job.role} · ${job.years}`})]
+];
+const pick={cerner:0,lexury:1,text:1};  /* the recommended combination: C1, X2, T2 */
 
-const section=(tone,phone)=>`<div class="sec${phone?' ph':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">Tagline placeholder</p></header><div>${employer(tone)}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
+const smallBox=(key,picIndex)=>{const job=JOBS[key];const {title,meta,line}=TEXTS[pick.text][3](job);
+  return `<div class="box"><div class="seal"><i></i><span>${job.name}</span></div><div style="border-bottom:1px solid var(--hairline)">${PICS[key][picIndex][3]}</div><div class="mtxt"><b>${title}</b><span class="meta">${meta}</span>${line?`<p>${line}</p>`:''}</div></div>`};
+const earlier=()=>`<div class="early"><div class="erl meta">Earlier</div><div class="pair">${smallBox('cerner',pick.cerner)}${smallBox('lexury',pick.lexury)}</div></div>`;
+
+const section=phone=>`<div class="sec${phone?' ph':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">Tagline placeholder</p></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
 
 /* ---------- frames: each page at its real width, scaled to fit ---------- */
 const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
-const both=tone=>`<div class="widths">${frame('桌面 · 760px 内容宽',760,section(tone,false))}${frame('手机 · 360px',360,section(tone,true))}</div>`;
-const card=(title,tag,rec,desc,tone)=>`<article class="opt${rec?' rec':''}"><header><h3>${title}</h3><span class="tag${rec?' red':''}">${tag}</span></header><p>${desc}</p>${both(tone)}</article>`;
+const both=()=>`<div class="widths">${frame('桌面 · 760px 内容宽',760,section(false))}${frame('手机 · 360px',360,section(true))}</div>`;
+const pills=(key,label,opts)=>`<div class="pick">${label}<div class="pill" data-k="${key}">${opts.map((o,i)=>`<button aria-pressed="${pick[key]===i}" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`;
+const gallery=(key,company)=>`<article class="opt"><header><h3>${company} 的图</h3><span class="tag">选一张</span></header><div class="gal">${PICS[key].map(([code,name,desc,pic],i)=>`<figure>${pic}<figcaption><b>${code}</b> ${name}${pick[key]===i?' · 推荐':''}<br>${desc}</figcaption></figure>`).join('')}</div></article>`;
+const textTable=()=>`<article class="opt"><header><h3>文字</h3><span class="tag">选一种，两家一样</span></header><table class="ttab"><tr><th></th><th>是什么</th><th>Cerner</th><th>Lexury</th></tr>${TEXTS.map(([code,name,desc,make],i)=>{const cell=key=>{const {title,meta,line}=make(JOBS[key]);return `<b>${title}</b> · ${meta}${line?`<br>${line}`:''}`};return `<tr><td>${code}${i===pick.text?'<br>推荐':''}</td><td>${name}。${desc}</td><td>${cell('cerner')}</td><td>${cell('lexury')}</td></tr>`}).join('')}</table></article>`;
 
-document.getElementById('m1').innerHTML=[
-  card('L1 · 墨色 logo','推荐',true,'logo 跟着主题：纸主题是黑，墨主题是浅色。页面仍然只有黑红白。','ink'),
-  card('L2 · Chase 蓝 logo','选项',false,'logo 用公司自己的蓝色，两种主题都一样。页面上多出一种颜色。','brand')
+const render=()=>{document.getElementById('m1').innerHTML=[
+  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：C1 · X2 · T2</span></header><div class="bar" style="margin:0">${pills('cerner','Cerner 的图',PICS.cerner)}${pills('lexury','Lexury 的图',PICS.lexury)}${pills('text','文字',TEXTS)}</div>${both()}</article>`,
+  gallery('cerner','Cerner Corporation'),gallery('lexury','Lexury Auto Collection'),textTable()
 ].join('');
+  document.querySelectorAll('.pill[data-k]').forEach(group=>group.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;
+    pick[group.dataset.k]=Number(button.dataset.i);
+    group.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+    document.querySelector('.opt.rec .widths').outerHTML=both();fit()}));
+};
 
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
   const s=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${s})`;fr.style.height=fw.offsetHeight*s+'px'});
+render();
 new ResizeObserver(fit).observe(document.body);
 document.fonts&&document.fonts.ready.then(fit);
 
