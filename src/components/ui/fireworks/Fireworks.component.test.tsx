@@ -34,6 +34,15 @@ import {HOME_BOXES, displayBox} from '../../../../test/component/displayBox';
 
 const [, PRODUCT, , WORK, CONTACT] = SECTIONS;
 
+/**
+ * How long a test that watches the fireworks across the whole home page on
+ * a phone may take: it waits for frame after frame, and each frame draws
+ * the whole page, drawings and their halos included, which on CI's
+ * software rendering is slow. Past Vitest's 15 s default, which the
+ * keep-off test came within 2 s of.
+ */
+const WHOLE_PAGE_TIMEOUT_MS = 25_000;
+
 /** About's name, punchline and role words */
 const aboutParts = () => [aboutName(), punchline(), roleList()];
 
@@ -172,29 +181,33 @@ describe('Fireworks', () => {
       expect(onTop).not.toContain('CANVAS');
     });
 
-    it("home:FW-7 home:FW-7-1 home:FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header", async () => {
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      let inMargins = 0;
-      for (let frame = 0; frame < 40; frame++) {
-        await nextFrames(3);
-        expect(await drawnPixels(boxOf(header()))).toBe(0);
-        if (!isPhone()) {
-          const sheet = sheetColumn();
-          expect(await drawnPixels(sheet)).toBe(0);
-          inMargins += await drawnPixels({
-            ...sheet,
-            left: 0,
-            width: sheet.left,
-          });
+    it(
+      "home:FW-7 home:FW-7-1 home:FW-7-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header",
+      async () => {
+        await renderHomePage();
+        await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+        let inMargins = 0;
+        for (let frame = 0; frame < 40; frame++) {
+          await nextFrames(3);
+          expect(await drawnPixels(boxOf(header()))).toBe(0);
+          if (!isPhone()) {
+            const sheet = sheetColumn();
+            expect(await drawnPixels(sheet)).toBe(0);
+            inMargins += await drawnPixels({
+              ...sheet,
+              left: 0,
+              width: sheet.left,
+            });
+          }
         }
-      }
-      if (!isPhone()) {
-        expect(inMargins).toBeGreaterThan(0);
-        return;
-      }
-      await expectNeverDrawnOnKeptOffParts();
-    });
+        if (!isPhone()) {
+          expect(inMargins).toBeGreaterThan(0);
+          return;
+        }
+        await expectNeverDrawnOnKeptOffParts();
+      },
+      WHOLE_PAGE_TIMEOUT_MS,
+    );
 
     it("home:FW-7-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts", async () => {
       if (!isPhone()) return;
@@ -205,14 +218,18 @@ describe('Fireworks', () => {
       await expectNeverDrawnOnKeptOffParts();
     });
 
-    it("home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
-      if (!isPhone()) return;
-      await renderHomePage();
-      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
-      await expectEachDrawnOn(aboutParts, 12000);
-      await scrollToInstantly(maxScroll());
-      await expectEachDrawnOn(contactHeading, 8000);
-    }, 25000);
+    it(
+      "home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
+      async () => {
+        if (!isPhone()) return;
+        await renderHomePage();
+        await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+        await expectEachDrawnOn(aboutParts, 12000);
+        await scrollToInstantly(maxScroll());
+        await expectEachDrawnOn(contactHeading, 8000);
+      },
+      WHOLE_PAGE_TIMEOUT_MS,
+    );
 
     it('home:MO-9 fireworks keep going off, and new ones follow', async () => {
       await renderHomePage();
