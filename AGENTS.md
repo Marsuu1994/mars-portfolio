@@ -164,13 +164,29 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names, every promise awaited, and destructuring; the site's own rules live in `scripts/eslint/`.
+- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored).
+- **ESLint owns correctness**; the site's own rules live in `scripts/eslint/`:
+  - no `any`;
+  - no `console.log` (`console.error` / `warn` allowed);
+  - named exports and `const` arrow components (Next.js convention files excepted);
+  - one component per file;
+  - no single-letter names;
+  - every promise awaited;
+  - destructuring (Coding Conventions › General);
+  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
 - CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite (on a branch, only the e2e specs its changes need: `test/README.md` › e2e) — run all but Playwright before pushing (Version Control).
 
 ## Version Control
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
-- **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
+- **Remote sessions** (cloud containers):
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking.
+  - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
+  - Merge: when the owner says **合并** (or "merge") in the session, the session:
+    1. merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict; otherwise it says what blocks the merge and stops;
+    2. stops watching the PR;
+    3. reports the merge in one line;
+    4. archives itself. GitHub deletes the merged branch.
 - Never commit or push to `main`; changes land through pull requests.
 - **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
 - **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.

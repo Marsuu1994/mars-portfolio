@@ -21,7 +21,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
 | `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (Drawing lines) |
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
-| `--line-glow` | two gold drop shadows, `rgba(214, 178, 96, 0.5)` at 1.2 and `rgba(214, 178, 96, 0.22)` at 3.5 | — | two pale gold drop shadows, `rgba(230, 204, 138, 0.55)` at 1.2 and `rgba(230, 204, 138, 0.18)` at 3.5 | — | the gold halo around a drawing's firm lines; a `filter` value, never a colour |
+| `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (The halo); never a line or text |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
@@ -61,9 +61,10 @@ A firm line is a line, an outline or a solid shape in a drawing that isn't a wor
 
 ### The halo
 
-- What carries it: each firm line, through one utility in `globals.css` that sets `filter: var(--line-glow)`.
+- What it looks like: the gold of `--line-halo` fading from the line's edge out, as two CSS `drop-shadow()`s blurred by 1.2 and 3.5 in the drawing's units would draw it, the first at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
+- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last, rather than a filter, which ran an iPhone out of memory (drawings README › Lines).
 - Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
-- How it scales: the shadows' radii are in the drawing's own units, so the halo grows and shrinks with the drawing.
+- How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 
 ### In each theme
 

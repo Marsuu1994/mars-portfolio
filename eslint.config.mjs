@@ -5,6 +5,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier';
 import {destructureData} from './scripts/eslint/destructureData.mts';
+import {firmPen} from './scripts/eslint/firmPen.mts';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -54,11 +55,20 @@ const eslintConfig = defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: {site: {rules: {'destructure-data': destructureData}}},
+    plugins: {
+      site: {rules: {'destructure-data': destructureData, 'firm-pen': firmPen}},
+    },
     rules: {
       'site/destructure-data': 'error',
       '@typescript-eslint/no-floating-promises': 'error',
     },
+  },
+  // A drawing's firm line colour is written only in firmPen(...), which
+  // gives the line its gold halo (src/components/site/drawings/README.md ›
+  // Lines).
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {'site/firm-pen': 'error'},
   },
   // Next.js convention files must default export, and are written as
   // function declarations.

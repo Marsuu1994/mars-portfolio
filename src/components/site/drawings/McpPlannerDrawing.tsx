@@ -7,6 +7,8 @@ import {WorkbenchIcon} from './common/WorkbenchIcon';
 import {CASE_DRAWING_CANVAS} from './constants';
 import {DrawingFrame} from './DrawingFrame';
 import type {DrawingProps} from './drawingProps';
+import {firmPen} from './common/firmLine';
+import {Shape} from './common/Shape';
 
 /** What this drawing adds to the drawing pen */
 const PEN = {
@@ -20,8 +22,7 @@ const PEN = {
   myText:
     'fill-none stroke-ink-muted stroke-[1.6] [stroke-linecap:round] opacity-60',
   /** The AI's answer in the chat: an outlined bubble */
-  aiBubble:
-    'fill-card stroke-line stroke-[0.8] [stroke-linejoin:round] line-glow',
+  aiBubble: firmPen('fill-card stroke-line', 0.8, '[stroke-linejoin:round]'),
   /** A line of quiet text: the AI's answer, a one-off's note on the board */
   quietText: 'fill-none stroke-ink-faint stroke-[1.6] [stroke-linecap:round]',
   /** The words beside a line, in capitals */
@@ -43,8 +44,7 @@ const PEN = {
   boardTitle: 'fill-ink font-sans text-[8.5px] font-medium',
   /** A day's ring: its track, and how much of the day is done */
   ringTrack: 'fill-none stroke-wash stroke-[2.2]',
-  ringDone:
-    'fill-none stroke-line stroke-[2.2] [stroke-linecap:round] line-glow',
+  ringDone: firmPen('fill-none stroke-line', 2.2, '[stroke-linecap:round]'),
   /** A day's letter under its ring, and today's */
   day: 'fill-ink-faint font-mono text-[5.5px] font-medium',
   today: 'fill-ink font-mono text-[5.5px] font-semibold',
@@ -54,12 +54,11 @@ const PEN = {
   todoCard: 'fill-card stroke-ink-faint stroke-[0.8]',
   doneCard: 'fill-wash stroke-none opacity-70',
   /** A card's title, and a done card's */
-  todoTitle:
-    'fill-none stroke-line stroke-[1.8] [stroke-linecap:round] line-glow',
+  todoTitle: firmPen('fill-none stroke-line', 1.8, '[stroke-linecap:round]'),
   doneTitle: 'fill-none stroke-ink-faint stroke-[1.8] [stroke-linecap:round]',
   /** A dot of a habit's week or a project's steps, empty and done */
   dot: 'fill-none stroke-ink-faint stroke-[0.7]',
-  dotDone: 'fill-line stroke-none line-glow',
+  dotDone: firmPen('fill-line stroke-none', 0),
   /** The line a project's steps sit on */
   stepLine: 'fill-none stroke-ink-faint stroke-[0.7]',
   /** A card's check: empty, or filled with its tick */
@@ -213,15 +212,16 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
           r={RING_RADIUS}
         />
         {done === 1 && (
-          <circle
-            className={PEN.ringDone}
+          <Shape
+            as="circle"
+            pen={PEN.ringDone}
             cx={centreX}
             cy={RING_Y}
             r={RING_RADIUS}
           />
         )}
         {done > 0 && done < 1 && (
-          <path className={PEN.ringDone} d={ringArcPath(centreX, done)} />
+          <Shape as="path" pen={PEN.ringDone} d={ringArcPath(centreX, done)} />
         )}
         <text
           className={index === TODAY ? PEN.today : PEN.day}
@@ -244,9 +244,10 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
   ) => {
     const renderDots = (count: number, {offset, gap, radius}: DotRow) =>
       Array.from({length: count}, (_, index) => (
-        <circle
+        <Shape
+          as="circle"
           key={index}
-          className={index < dotsDone ? PEN.dotDone : PEN.dot}
+          pen={index < dotsDone ? PEN.dotDone : PEN.dot}
           cx={left + offset + index * gap}
           cy={rowY}
           r={radius}
@@ -298,8 +299,9 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
           height={CARD_HEIGHT}
           rx={3}
         />
-        <path
-          className={isDone ? PEN.doneTitle : PEN.todoTitle}
+        <Shape
+          as="path"
+          pen={isDone ? PEN.doneTitle : PEN.todoTitle}
           d={`M${left + 6} ${top + 7}H${left + 6 + card.titleLength}`}
         />
         {renderCardDetail(card, left, top + 15.5, isDone)}
@@ -343,16 +345,18 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
       <text className={PEN.nodeName} x={PLANNING_X} y={97} textAnchor="middle">
         AI CLIENT
       </text>
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={WINDOW.left}
         y={WINDOW.top}
         width={WINDOW.width}
         height={WINDOW.height}
         rx={6}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${WINDOW.left} ${TITLE_BAR_Y}H${WINDOW.left + WINDOW.width}`}
       />
       <ClaudeIcon
@@ -376,16 +380,18 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
         d="M109 125H134Q138 125 138 129V134Q138 138 134 138H132L137 142L127 138H109Q105 138 105 134V129Q105 125 109 125Z"
       />
       <path className={PEN.myText} d="M110 131.5H123.1" />
-      <path
-        className={PEN.aiBubble}
+      <Shape
+        as="path"
+        pen={PEN.aiBubble}
         d="M88 144H120Q124 144 124 148V158Q124 162 120 162H95L85 166L90 162H88Q84 162 84 158V148Q84 144 88 144Z"
       />
       <path className={PEN.quietText} d="M89 150.5H119" />
       <path className={PEN.quietText} d="M89 155.5H107" />
 
       {/* Discuss: me and the AI client, both ways */}
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d="M44.1 245.1L89 172.6M89.2 179.1L89 172.6L83 175.3M43.9 238.6L44.1 245.1L50 242.4"
       />
       <text className={PEN.lineWords} x={59.5} y={211.8} textAnchor="end">
@@ -435,8 +441,9 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
       </text>
 
       {/* The app's board, with the week on it */}
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={BOARD.left}
         y={BOARD.top}
         width={BOARD.width}
