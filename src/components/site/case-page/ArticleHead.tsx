@@ -1,8 +1,8 @@
 import {AUTHOR_INITIAL, AUTHOR_NAME, readingTimeLabel} from './constants';
 
 interface ArticleHeadProps {
-  /** The card the case is on, as a kicker above the title */
-  cardName: string;
+  /** The name of the card or box the case is on, above the title */
+  kicker: string;
   title: string;
   /** The line under the title: the case's description */
   lede: string;
@@ -11,11 +11,11 @@ interface ArticleHeadProps {
 }
 
 /**
- * The top of an article: its card's name, its title, its lede, and the
+ * The top of an article: its card's or box's name, its title, its lede, and the
  * byline with who wrote it and how long it takes to read.
  */
 export const ArticleHead = ({
-  cardName,
+  kicker,
   title,
   lede,
   minutes,
@@ -23,7 +23,7 @@ export const ArticleHead = ({
   <header className="flex flex-col gap-4">
     <p className="m-0 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
       <span className="size-1.5 rounded-full bg-accent" />
-      {cardName}
+      {kicker}
     </p>
     <h1 className="m-0 font-serif text-[40px] leading-[1.15] font-semibold tracking-[-0.015em] text-ink max-phone:text-[30px]">
       {title}

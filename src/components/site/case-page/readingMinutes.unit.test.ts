@@ -1,4 +1,4 @@
-// Spec: design/specs/product-case-page.md
+// Spec: design/specs/case-page.md
 import {describe, expect, it} from 'vitest';
 import {type ArticleBlock, ArticleBlockKind} from '@/content/article';
 import {WORDS_PER_MINUTE} from './constants';
@@ -11,7 +11,7 @@ const paragraphOf = (count: number): ArticleBlock => ({
 });
 
 describe('reading time', () => {
-  it('product-case-page:ART-3 the byline counts the whole minutes the body takes to read, rounded up, at least one', () => {
+  it('case-page:ART-3 the byline counts the whole minutes the body takes to read, rounded up, at least one', () => {
     expect(readingMinutes([paragraphOf(3)])).toBe(1);
     expect(readingMinutes([paragraphOf(WORDS_PER_MINUTE)])).toBe(1);
     expect(readingMinutes([paragraphOf(WORDS_PER_MINUTE + 1)])).toBe(2);

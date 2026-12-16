@@ -17,7 +17,7 @@
 - Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
 - Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's page ([display-box.md](./common/display-box.md)).
-- Case page: a case's own page, an article about it. What it shows is in its own spec, [product-case-page.md](./product-case-page.md).
+- Case page: a case's own page, an article about it. What it shows is in its own spec, [case-page.md](./case-page.md).
 - Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
@@ -72,7 +72,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A8 | Open a case | click View more on a card (display-box.md A1) | the case's page opens at its top (TXT-6, [product-case-page.md](./product-case-page.md)) |
+| A8 | Open a case | click View more on a card (display-box.md A1) | the case's page opens at its top (TXT-6, [case-page.md](./case-page.md)) |
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |

@@ -1,12 +1,12 @@
-import type {DisplayCase} from './displayCase';
+import {type DisplayCase, type PageCase, pageCaseOf} from './displayCase';
 import {Drawing} from './drawings';
-import {HOME_PATH, SectionId} from './sections';
+import {SectionId, casePath} from './sections';
 
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
  * video with its caption, and its four section cards, each holding its cases
  * (design/specs/product-section.md). Each case has a page of its own, its
- * article (design/specs/product-case-page.md), whose body is in
+ * article (design/specs/case-page.md), whose body is in
  * `productArticles.ts`.
  */
 
@@ -34,28 +34,22 @@ export enum ProductCaseSlug {
 }
 
 /** A product case: what its card shows, and its page */
-export interface ProductCase extends DisplayCase {
-  slug: ProductCaseSlug;
-  href: string;
-}
+type ProductCase = PageCase<ProductCaseSlug>;
 
 /** A section card whose cases each have their page */
 interface ProductCard extends SectionCard {
   cases: readonly ProductCase[];
 }
 
-/** Where every product case's page is: under the home page, named for the section */
-const PRODUCT_CASE_ROUTE = `${HOME_PATH}${SectionId.Workbench}`;
-
 /** A product case's page: its address, from its slug */
 export const productCasePath = (slug: ProductCaseSlug) =>
-  `${PRODUCT_CASE_ROUTE}/${slug}`;
+  casePath(SectionId.Workbench, slug);
 
 /** A product case, with its page's address */
 const productCase = (
   slug: ProductCaseSlug,
   displayCase: DisplayCase,
-): ProductCase => ({...displayCase, slug, href: productCasePath(slug)});
+): ProductCase => pageCaseOf(SectionId.Workbench, slug, displayCase);
 
 export const PRODUCT_TAGLINE =
   'A productivity tool and gift I built for myself';

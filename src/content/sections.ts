@@ -26,3 +26,7 @@ export const SECTIONS: readonly Section[] = [
   {id: SectionId.Work, title: 'Work', navLabel: 'Work'},
   {id: SectionId.Contact, title: 'Contact', navLabel: 'Contact'},
 ];
+
+/** A case's own page: under the home page, named for its section, then the case */
+export const casePath = (section: SectionId, slug: string) =>
+  `${HOME_PATH}${section}/${slug}`;

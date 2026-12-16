@@ -2,7 +2,7 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {WORK_TAGLINE} from '@/content/workSection';
+import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
 import {
   isPhone,
   nextFrames,
@@ -15,7 +15,7 @@ import {
   banners,
   boxParts,
   displayBox,
-  pressViewMore,
+  viewMore,
 } from '../../../../test/component/displayBox';
 import {mostMotionsDuring} from '../../../../test/component/productSection';
 
@@ -227,12 +227,15 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {
-    for (const name of BOX_NAMES) {
-      pressViewMore(name);
-      await expect.poll(() => banners().length).toBe(1);
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-    }
+  it('work-section:SEC-5 View more on each of the three boxes is a link to its own case page, never the Coming soon banner', () => {
+    WORK_CASES.forEach(({name, cases: [workCase]}) => {
+      const more = viewMore(name);
+      expect(more.tagName).toBe('A');
+      expect(more.getAttribute('href')).toBe(workCase.href);
+    });
+    // Three boxes, three pages
+    const pages = WORK_CASES.map(({cases: [{href}]}) => href);
+    expect(new Set(pages).size).toBe(BOX_NAMES.length);
   });
 
   it('work-section:MO-2 nothing in Work moves on its own: the level arrows, the zoom lines and the figures are already there as the section scrolls into view', async () => {

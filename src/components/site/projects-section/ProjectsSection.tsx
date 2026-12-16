@@ -19,8 +19,8 @@ interface ProjectsSectionProps {
  * The Projects section: its title, with View all at the right end of its
  * line once there are more than four projects, its tagline, and four
  * projects, each in a display box: one to a row, and two to a row on a wide
- * desktop. No project has a page of its own yet, nor is there a projects
- * page, so View more and View all show the Coming soon banner. The folder's
+ * desktop. Each box's View more opens its project's page. There is no
+ * projects page yet, so View all shows the Coming soon banner. The folder's
  * README maps its components.
  */
 export const ProjectsSection = ({

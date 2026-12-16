@@ -1,6 +1,6 @@
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {Sheet} from '@/components/ui/page-frame/Sheet';
-import type {ProductCasePage} from '@/content/productCasePage';
+import type {CasePageContent} from '@/content/casePages';
 import {DrawingFigure} from '../drawings/DrawingFigure';
 import {ArticleBody} from './ArticleBody';
 import {ArticleFigure} from './ArticleFigure';
@@ -9,33 +9,39 @@ import {CaseHeader} from './CaseHeader';
 import {MoreCases} from './MoreCases';
 import {readingMinutes} from './readingMinutes';
 
-type CasePageProps = ProductCasePage;
+type CasePageProps = CasePageContent;
 
 /**
- * A product case's page: the header, the fireworks at the sides, and on the
- * sheet the article, its head, the case's drawing and its body, in one
- * column of text, then the other cases.
+ * A case's page, in the product section, Projects or Work: the header, the
+ * fireworks at the sides, and on the sheet the article, its head, the case's
+ * drawing and its body, in one column of text, then the section's other
+ * cases.
  */
 export const CasePage = ({
-  entry: {card, productCase},
-  article: {heroCaption, body},
+  entry: {kicker, title, lede, drawing, drawingLabel, article},
   others,
+  backLabel,
+  moreHeading,
   homeHref,
   sectionHref,
 }: CasePageProps) => {
-  const {title, description, drawing, drawingLabel} = productCase;
+  const {heroCaption, body} = article;
   return (
     <>
       <Fireworks />
-      <CaseHeader homeHref={homeHref} sectionHref={sectionHref} />
+      <CaseHeader
+        homeHref={homeHref}
+        sectionHref={sectionHref}
+        backLabel={backLabel}
+      />
       <Sheet>
         {/* Room for the header above, margins at the sides, and the text in one column */}
         <div className="section-room gutter-4 sheet:px-14">
           <article className="mx-auto flex max-w-[680px] flex-col gap-9">
             <ArticleHead
-              cardName={card.name}
+              kicker={kicker}
               title={title}
-              lede={description}
+              lede={lede}
               minutes={readingMinutes(body)}
             />
             <ArticleFigure caption={heroCaption} isDrawing>
@@ -44,7 +50,7 @@ export const CasePage = ({
             <ArticleBody blocks={body} />
           </article>
           <div className="mx-auto mt-16 max-w-[680px] sheet:max-w-none">
-            <MoreCases entries={others} />
+            <MoreCases heading={moreHeading} entries={others} />
           </div>
         </div>
       </Sheet>

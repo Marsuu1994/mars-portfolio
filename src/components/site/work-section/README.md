@@ -25,7 +25,7 @@ WorkSection                        the section: title, tagline, the three cases
 │       └── ZoomLines × 2          phone: the two red dashed lines from a box's bottom corners to the next box's top corners
 ```
 
-Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections.
+Every component here renders on the server. Each box's View more is a link to its case's page, in `../case-page`.
 
 ## The other files
 

@@ -1,17 +1,14 @@
-import {type ArticleBlock, ArticleBlockKind} from './article';
+import {
+  type ArticleBlock,
+  ArticleBlockKind,
+  type CaseArticle,
+  heading,
+  list,
+  paragraph,
+  quote,
+} from './article';
 import {Drawing} from './drawings';
 import {DemoVersion, PRODUCT_DEMO, ProductCaseSlug} from './productSection';
-
-/**
- * Each product case's article: the caption under its drawing at the top, and
- * its body (design/specs/product-case-page.md). The title, the lede and the
- * drawing are the case's own, in `productSection.ts`.
- */
-export interface ProductArticle {
-  /** The line under the case's drawing, at the top of the article */
-  heroCaption: string;
-  body: readonly ArticleBlock[];
-}
 
 /** The demo video's posters, as pictures: each the moment the plan lands on the board */
 const DESKTOP_POSTER = {
@@ -25,24 +22,6 @@ const MOBILE_POSTER = {
   height: 1350,
 };
 
-/** Short builders, so each article reads as its text */
-const paragraph = (text: string): ArticleBlock => ({
-  kind: ArticleBlockKind.Paragraph,
-  text,
-});
-const heading = (text: string): ArticleBlock => ({
-  kind: ArticleBlockKind.Heading,
-  text,
-});
-const quote = (text: string): ArticleBlock => ({
-  kind: ArticleBlockKind.Quote,
-  text,
-});
-const list = (...items: string[]): ArticleBlock => ({
-  kind: ArticleBlockKind.List,
-  items,
-});
-
 /** The Engineering article's figure: how new UI goes from a design to the preview */
 const SPEC_TO_PREVIEW_FIGURE: ArticleBlock = {
   kind: ArticleBlockKind.Figure,
@@ -53,7 +32,7 @@ const SPEC_TO_PREVIEW_FIGURE: ArticleBlock = {
     'New UI goes through three issues in order: a design, its spec and its build. The preview is where I accept it',
 };
 
-const AGENTIC_WORKFLOW: ProductArticle = {
+const AGENTIC_WORKFLOW: CaseArticle = {
   heroCaption:
     'Me, the app and Claude: the user half on the left, the builder half on the right',
   body: [
@@ -111,7 +90,7 @@ const AGENTIC_WORKFLOW: ProductArticle = {
   ],
 };
 
-const SPEC_BOUND_AUTONOMY: ProductArticle = {
+const SPEC_BOUND_AUTONOMY: CaseArticle = {
   heroCaption:
     'From the spec to prod: four test gates, a redo on the first round, and a ship on the second',
   body: [
@@ -176,7 +155,7 @@ const SPEC_BOUND_AUTONOMY: ProductArticle = {
   ],
 };
 
-const MCP_PLANNER: ProductArticle = {
+const MCP_PLANNER: CaseArticle = {
   heroCaption:
     'Planning on the left, over MCP with the AI client I already use; tracking on the right, on the app',
   body: [
@@ -237,7 +216,7 @@ const MCP_PLANNER: ProductArticle = {
   ],
 };
 
-const FUTURE_DIRECTIONS: ProductArticle = {
+const FUTURE_DIRECTIONS: CaseArticle = {
   heroCaption:
     'Many small ideas on faint lines, and four directions on firm ones',
   body: [
@@ -280,8 +259,11 @@ const FUTURE_DIRECTIONS: ProductArticle = {
   ],
 };
 
-/** Each product case's article, by its slug */
-export const PRODUCT_ARTICLES: Record<ProductCaseSlug, ProductArticle> = {
+/**
+ * Each product case's article, by its slug (design/specs/case-page.md). The
+ * title, the lede and the drawing are the case's own, in `productSection.ts`.
+ */
+export const PRODUCT_ARTICLES: Record<ProductCaseSlug, CaseArticle> = {
   [ProductCaseSlug.AgenticWorkflow]: AGENTIC_WORKFLOW,
   [ProductCaseSlug.SpecBoundAutonomy]: SPEC_BOUND_AUTONOMY,
   [ProductCaseSlug.McpPlanner]: MCP_PLANNER,
