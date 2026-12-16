@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup · Home · 想法到上线的长动图</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<!-- Home · the long animation: one idea, from showing up to a shipped feature, and who does what (Mars or Claude).
+     Round 1 · 2026-12-16 · draft, nothing decided. Example: the drawings' gold halo, as the repository's history has it
+     (design PR #113, spec PR #118, build PR #120, Dec 13–14). -->
+<!-- Review shell: four tabs, not part of the site. 设计 holds the options and the playable prototype; 决策 holds each round;
+     注释 holds the storyboard and every behaviour; 大纲 is the spec outline. Inside the drawn frames, the site's own
+     theme variables (src/app/globals.css) paint everything, so paper and ink switch as on the site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E5%AE%9A&display=swap">
+<style>
+/* ===== the review shell ===== */
+:root {
+  --bg: #ece8df; --panel: #fbfaf6; --fg: #1b1a18; --muted: #6b665e; --hair: rgba(27, 26, 24, .12); --red: #b3262a;
+  --font: "Geist", "Helvetica Neue", Arial, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --serif: "Source Serif 4", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.review-bar {
+  position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 2px; max-width: calc(100vw - 16px);
+  padding: 6px; border-radius: 999px; border: 1px solid var(--hair); background: var(--panel);
+  box-shadow: 0 10px 30px -12px rgba(40, 34, 26, .35);
+}
+.review-bar button { font: 500 13px/1 var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.review-bar button[aria-selected="true"] { color: var(--panel); background: var(--fg); }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pane { position: fixed; inset: 0; overflow-y: auto; }
+.pane[hidden] { display: none !important; }
+@media (max-width: 440px) { .review-bar button .en { display: none; } .review-bar button { padding: 9px 10px; } }
+
+/* 设计 */
+.design-inner { max-width: 1140px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; }
+@media (max-width: 700px) { .design-inner { padding-left: 10px; padding-right: 10px; } }
+.card { display: grid; gap: 10px; align-content: start; padding: 16px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel); min-width: 0; }
+@media (max-width: 700px) { .card { padding: 12px 10px; } }
+.card h2 { margin: 0; font: 600 17px/1.3 var(--font); }
+.card h3 { margin: 0; font: 600 15px/1.35 var(--font); }
+.card p { margin: 0; font-size: 13px; line-height: 1.6; }
+.muted { color: var(--muted); }
+.rank { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.rank.best { color: var(--red); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.controls .label { font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--muted); margin-right: 2px; min-width: 44px; }
+.chip { font: 500 12px/1 var(--font); color: var(--fg); background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--panel); background: var(--fg); }
+.readout { font: 12px/1.4 var(--mono); color: var(--muted); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); } }
+.option { display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--hair); border-radius: 6px; background: #fff; min-width: 0; }
+.option.best { border-color: var(--red); }
+.option ul { margin: 0; padding-left: 18px; font-size: 12.5px; display: grid; gap: 3px; }
+.research ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; }
+.research a { color: inherit; }
+
+/* the frame that holds a drawn stage: desktop on the sheet, phone at 390 */
+.sheet-frame { padding: 22px 28px 26px; background: var(--sheet); border-radius: 4px; display: grid; gap: 10px; }
+.sheet-frame.phone { width: 390px; max-width: 100%; margin: 0 auto; padding: 18px 15px 22px; border: 1px solid var(--hairline); }
+.sheet-frame .ctx { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--ink-faint); text-transform: uppercase; }
+.sheet-frame .sub { font: 600 20px/1.25 var(--font); color: var(--ink); margin: 0; }
+.sheet-frame .tag { font: 400 14px/1.5 var(--font); color: var(--ink-muted); margin: 0; }
+.draft { border-bottom: 1px dashed var(--accent); }
+.scaler { position: relative; width: 100%; overflow: hidden; }
+
+/* storyboard strip */
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.frame-card { text-align: left; display: grid; gap: 4px; padding: 10px; border: 1px solid var(--hair); border-radius: 6px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+.frame-card[aria-current="true"] { border-color: var(--red); box-shadow: 0 0 0 1px var(--red) inset; }
+.frame-card .top { display: flex; justify-content: space-between; font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.who { font: 500 10.5px/1 var(--mono); letter-spacing: .05em; padding: 3px 6px; border-radius: 999px; border: 1px solid currentColor; }
+.who.mars { color: var(--red); }
+.who.claude { color: var(--fg); }
+.frame-card b { font: 600 13px/1.3 var(--font); }
+.frame-card span.d { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* placement minis */
+.page-mini { width: 150px; margin: 0 auto; display: grid; gap: 4px; padding: 8px; background: var(--bg); border-radius: 4px; }
+.page-mini div { border: 1px solid var(--hair); border-radius: 2px; background: #fff; font: 10px/1.2 var(--mono); color: var(--muted); padding: 4px 6px; }
+.page-mini .hd { background: transparent; border-style: dashed; }
+.page-mini .hot { border: 1.5px solid var(--red); color: var(--red); background: #fff5f3; }
+.page-mini .tall { height: 42px; }
+
+/* 决策, 注释, 大纲 */
+.doc-inner { max-width: 820px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+.doc-inner h2 { margin: 0; font: 600 17px/1.3 var(--font); }
+.doc-inner h3 { margin: 16px 0 0; font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.doc-inner ol, .doc-inner ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.doc-inner p { margin: 0; }
+.doc-inner code, .card code { font: 12px/1.4 var(--mono); }
+.outline ul ul { margin-top: 4px; list-style: circle; gap: 3px; }
+.ask { color: var(--red); }
+table.sb { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.sb th, table.sb td { text-align: left; vertical-align: top; padding: 6px 6px; border-bottom: 1px solid var(--hair); }
+table.sb th { font: 500 11px/1.3 var(--mono); color: var(--muted); }
+.round { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.round h3 { margin: 0; color: var(--fg); text-transform: none; letter-spacing: 0; font: 600 15px/1.35 var(--font); }
+.round dl { margin: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; }
+.round dt { font: 500 12px/1.6 var(--mono); color: var(--muted); }
+.round dd { margin: 0; }
+
+/* ===== the site's two themes (src/app/globals.css), on the drawn frames only ===== */
+.t-paper {
+  --sheet: #fbfaf6; --card: #fdfcf9; --ink: #1b1a18; --ink-soft: #3d3b37; --ink-muted: #6b665e; --ink-faint: #a9a49b; --wash: #e3dfd6;
+  --line: #45392a; --line-strong: #3a3020;
+  --line-glow: drop-shadow(0 0 1.2px rgba(214, 178, 96, .5)) drop-shadow(0 0 3.5px rgba(214, 178, 96, .22));
+  --hairline: rgba(27, 26, 24, .12); --tint: rgba(27, 26, 24, .05); --accent: #b3262a; --accent-text: #b3262a; --on-accent: #fbf8f2;
+  --pass: #23803d; --gold: #7a5a12;
+}
+.t-ink {
+  --sheet: #232220; --card: #262523; --ink: #ebe9e4; --ink-soft: #cfccc5; --ink-muted: #9b968e; --ink-faint: #5f5c57; --wash: #33312e;
+  --line: #f5eedb; --line-strong: #f5eedb;
+  --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, .55)) drop-shadow(0 0 3.5px rgba(230, 204, 138, .18));
+  --hairline: rgba(235, 233, 228, .12); --tint: rgba(235, 233, 228, .06); --accent: #d8443f; --accent-text: #e8695a; --on-accent: #160f0e;
+  --pass: #69db7c; --gold: #d9b456;
+}
+
+/* ===== V1 · the swimlane stage =====
+   One viewport, fixed size, scaled to fit. The world inside it is one column per stage; the camera
+   slides the world so the current stage sits in the middle. The lane labels, the lane tint and the
+   caption don't move: the stationary frame of reference. */
+.vp { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--card); border: 1px solid var(--hairline); border-radius: 4px; color: var(--ink); font-family: var(--font); transform-origin: 0 0; }
+.vp.desktop { width: 960px; height: 540px; --col: 300px; --track: 48px; --mt: 58px; --lh: 200px; --ct: 268px; --cap: 476px; --s: 1; }
+.vp.phone { width: 360px; height: 480px; --col: 250px; --track: 40px; --mt: 46px; --lh: 168px; --ct: 222px; --cap: 398px; --s: .84; }
+.lane-bg { position: absolute; left: 0; right: 0; height: var(--lh); transition: background-color .4s ease; }
+.lane-bg.m { top: var(--mt); }
+.lane-bg.c { top: var(--ct); }
+.lane-bg.on { background: var(--tint); }
+.lane-rule { position: absolute; left: 0; right: 0; top: calc(var(--ct) - 5px); border-top: 1px dashed var(--hairline); }
+.lane-label { position: absolute; left: 0; z-index: 3; padding: 8px 14px 18px 12px; display: flex; align-items: center; gap: 6px; font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--ink-muted); background: linear-gradient(90deg, var(--card) 70%, transparent); transition: color .4s ease; }
+.lane-label.m { top: var(--mt); }
+.lane-label.c { top: var(--ct); }
+.lane-label.on { color: var(--ink); }
+.lane-label i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.lane-label.m i { background: var(--accent); }
+.lane-label.c i { border: 1.5px solid var(--ink); }
+.world { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--col) * 8); transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.track { position: absolute; left: 0; top: 0; height: var(--track); width: 100%; }
+.track .rail { position: absolute; top: calc(var(--track) - 12px); left: calc(var(--col) / 2); width: calc(var(--col) * 7); border-top: 1px solid var(--hairline); }
+.track .fill { position: absolute; top: calc(var(--track) - 12.5px); left: calc(var(--col) / 2); height: 2px; background: var(--accent); width: 0; transition: width 1.1s cubic-bezier(.65, 0, .35, 1); }
+.track .st { position: absolute; top: 0; width: var(--col); height: var(--track); display: grid; justify-items: center; align-content: end; gap: 6px; padding-bottom: 7px; font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--ink-faint); transition: color .4s; }
+.track .st::after { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink-faint); background: var(--card); transition: all .4s; }
+.track .st.done { color: var(--ink-soft); }
+.track .st.done::after { background: var(--accent); border-color: var(--accent); }
+.track .st.now { color: var(--ink); }
+.track .st.now::after { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+.cell { position: absolute; width: 260px; height: 150px; transform: scale(var(--s)); transform-origin: 0 0; left: calc(var(--i) * var(--col) + (var(--col) - 260px * var(--s)) / 2); }
+.cell.m { top: calc(var(--mt) + 8px); }
+.cell.c { top: calc(var(--ct) + 8px); }
+.token { position: absolute; z-index: 2; width: 132px; height: 26px; margin-left: -66px; display: flex; align-items: center; gap: 7px; padding: 0 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--ink); font: 500 11.5px/1 var(--font); color: var(--ink); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .35); transition: left 1.1s cubic-bezier(.65, 0, .35, 1), top .7s cubic-bezier(.65, 0, .35, 1); }
+.token b { font: 500 13px/1 var(--mono); color: var(--accent); width: 14px; text-align: center; }
+.caption { position: absolute; left: 0; right: 0; top: var(--cap); bottom: 0; z-index: 3; display: grid; align-content: center; justify-items: center; gap: 3px; padding: 0 18px; text-align: center; border-top: 1px solid var(--hairline); background: var(--card); }
+.caption .line { font: 400 15px/1.4 var(--font); color: var(--ink); transition: opacity .25s; }
+.caption .note { font: 400 11px/1.3 var(--mono); color: var(--ink-muted); min-height: 1em; }
+.vp.phone .caption .line { font-size: 13.5px; }
+.vp.phone .caption .note { font-size: 10px; }
+.caption .line.swap { opacity: 0; }
+.cover { position: absolute; inset: 0; z-index: 5; display: none; place-items: center; background: transparent; }
+.cover.on { display: grid; }
+.cover button { font: 500 13px/1 var(--font); color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 999px; padding: 11px 18px; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .4); }
+
+/* things that come and go with the beat */
+[data-show] { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; transition-delay: var(--d, 0s); }
+[data-show].on { opacity: 1; transform: none; }
+.vp.cut * { transition: none !important; animation: none !important; }
+
+/* what a stage draws: plain HTML in the theme's variables */
+.ln { stroke: var(--line); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.shipped .ln, .glow .ln { filter: var(--line-glow); }
+.thumb { width: 116px; height: 87px; border: 1px solid var(--hairline); border-radius: 3px; background: var(--sheet); flex: none; }
+.thumb svg { width: 100%; height: 100%; display: block; }
+.row { display: flex; gap: 12px; align-items: center; height: 100%; }
+.bubble { position: relative; padding: 9px 11px; border: 1px solid var(--accent); border-radius: 10px 10px 10px 2px; font: italic 400 14px/1.35 var(--serif); color: var(--ink); background: var(--card); }
+.bubble small { display: block; font: 500 10px/1.3 var(--mono); font-style: normal; letter-spacing: .06em; color: var(--accent-text); margin-bottom: 3px; }
+.stack { position: relative; height: 100%; }
+.stack > * { position: absolute; left: 0; right: 0; top: 0; }
+.spark { font: 500 22px/1 var(--mono); color: var(--accent); }
+.win { height: 100%; display: grid; grid-template-rows: 18px 1fr 22px; border: 1px solid var(--ink-soft); border-radius: 4px; background: var(--sheet); overflow: hidden; }
+.win .bar { display: flex; align-items: center; gap: 4px; padding: 0 7px; border-bottom: 1px solid var(--hairline); font: 9.5px/1 var(--mono); color: var(--ink-muted); }
+.win .bar i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-faint); }
+.win .bar span { margin-left: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.win .tabs { display: flex; justify-content: center; gap: 4px; align-items: center; font: 8.5px/1 var(--mono); color: var(--ink-muted); }
+.win .tabs span { padding: 3px 5px; border-radius: 999px; border: 1px solid var(--hairline); }
+.win .tabs span:first-child { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.opts { display: flex; gap: 8px; justify-content: center; align-items: center; padding: 6px; }
+.opt { width: 68px; display: grid; gap: 3px; justify-items: center; font: 9px/1 var(--mono); color: var(--ink-muted); transition: width .5s ease, opacity .5s ease; overflow: hidden; }
+.opt div { width: 64px; height: 50px; border-radius: 3px; background: #232220; display: grid; place-items: center; }
+.opt svg { width: 48px; height: 30px; }
+.opt path { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.opts.n2 .opt.c3, .opts.n1 .opt.c3, .opts.n1 .opt.c1 { width: 0; opacity: 0; }
+.opts.n1 .opt.c2 { width: 120px; }
+.opts.n1 .opt.c2 div { width: 116px; height: 64px; }
+.opts.n1 .opt.c2 svg { width: 80px; height: 44px; }
+.seal { width: 58px; height: 58px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); border-radius: 6px; font: 900 34px/1 "Noto Serif SC", "Songti SC", serif; transform: rotate(-8deg) scale(2.2); opacity: 0; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.seal.on { transform: rotate(-8deg) scale(1); opacity: 1; }
+.decided { font: 500 10.5px/1.4 var(--mono); color: var(--accent-text); }
+.doc { height: 100%; display: grid; align-content: start; gap: 5px; padding: 8px 10px; border: 1px solid var(--ink-soft); border-radius: 4px; background: var(--sheet); }
+.doc .fn { font: 9.5px/1 var(--mono); color: var(--ink-muted); margin-bottom: 2px; }
+.doc .it { font: 400 10.5px/1.3 var(--font); color: var(--ink-soft); display: flex; gap: 5px; }
+.doc .it b { font: 500 9.5px/1.4 var(--mono); color: var(--ink); flex: none; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font: 500 10px/1 var(--mono); padding: 4px 7px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--ink-muted); }
+.pill { transition: color .3s, border-color .3s; }
+.pill.ok { color: var(--pass); border-color: var(--pass); }
+.tests { height: 100%; display: grid; grid-template-columns: 1fr 64px; gap: 8px; align-items: center; }
+.tests .list { display: grid; gap: 6px; }
+.t { display: flex; gap: 7px; align-items: center; font: 10.5px/1.2 var(--mono); color: var(--ink-soft); }
+.t .mk { transition-delay: var(--d, 0s) !important; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font: 600 9px/1 var(--mono); border: 1.4px solid var(--accent); color: var(--accent); transition: all .3s; }
+.t .mk::before { content: "✕"; }
+.t.pass .mk { border-color: var(--pass); color: var(--pass); }
+.t.pass .mk::before { content: "✓"; }
+.gate path { transition: transform .5s ease; transform-origin: 44px 22px; }
+.gate.open .shackle { transform: translateY(-7px) rotate(28deg); }
+.gate .body { stroke: var(--accent); transition: stroke .3s; }
+.gate.open .body { stroke: var(--pass); }
+.gate.open .shackle, .gate.open .body { transition-delay: 2.6s; }
+.pr { height: 100%; display: grid; align-content: start; gap: 7px; padding: 9px 10px; border: 1px solid var(--ink-soft); border-radius: 4px; background: var(--sheet); }
+.pr .ttl { font: 600 12px/1.3 var(--font); color: var(--ink); }
+.pr .ttl span { font: 400 11px/1 var(--mono); color: var(--ink-muted); margin-right: 4px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px; }
+.phone-mini { width: 58px; height: 108px; border: 1.5px solid var(--ink-soft); border-radius: 11px; padding: 10px 5px; display: grid; align-content: start; gap: 5px; flex: none; background: var(--sheet); }
+.phone-mini svg { width: 100%; height: 34px; }
+.phone-mini i { display: block; height: 3px; border-radius: 2px; background: var(--wash); }
+.merge { font: 600 11.5px/1 var(--font); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--pass); color: var(--pass); background: transparent; transition: all .3s; white-space: nowrap; }
+.merge.done { background: var(--pass); color: var(--card); }
+.loop { font: 400 11px/1.4 var(--mono); color: var(--ink-muted); }
+
+/* ===== V2 · one card travelling ===== */
+.v2 { position: relative; aspect-ratio: 4 / 3; background: var(--card); border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; display: grid; grid-template-rows: 30px 1fr 36px; color: var(--ink); perspective: 800px; }
+.v2 .who2 { display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font: 500 10px/1 var(--mono); letter-spacing: .06em; color: var(--ink-muted); }
+.v2 .who2 b { padding: 4px 7px; border-radius: 999px; border: 1px solid currentColor; font-weight: 500; transition: color .3s; }
+.v2 .who2 b.mars { color: var(--accent-text); }
+.v2 .who2 b.claude { color: var(--ink); }
+.v2 .face { margin: auto; width: 62%; aspect-ratio: 3 / 2; border: 1px solid var(--ink-soft); border-radius: 6px; background: var(--sheet); display: grid; place-items: center; gap: 4px; padding: 10px; text-align: center; transition: transform .45s ease; }
+.v2 .face.flip { transform: rotateY(90deg); }
+.v2 .face .g { font: 500 26px/1 var(--mono); color: var(--accent); }
+.v2 .face .n { font: 600 13px/1.3 var(--font); }
+.v2 .face .l { font: 400 11px/1.35 var(--font); color: var(--ink-muted); }
+.v2 .dots { display: flex; justify-content: center; gap: 9px; align-items: center; }
+.v2 .dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.2px solid var(--ink-faint); transition: all .3s; }
+.v2 .dots i.done { background: var(--accent); border-color: var(--accent); }
+
+/* ===== V3 · the ink handscroll ===== */
+.v3 { position: relative; aspect-ratio: 4 / 3; background: var(--card); border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+.v3 .paper { position: absolute; left: 14px; right: 14px; top: 22%; height: 56%; overflow: hidden; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--hairline); }
+.v3 .strip { position: absolute; left: 0; top: 0; height: 100%; width: 1120px; animation: v3pan 18s linear infinite; }
+.v3 .reveal { position: absolute; inset: 0; background: var(--sheet); animation: v3reveal 18s linear infinite; }
+.v3 .roller { position: absolute; top: 18%; height: 64%; width: 12px; border-radius: 4px; background: var(--ink-soft); }
+.v3 .roller.l { left: 6px; }
+.v3 .roller.r { right: 6px; animation: none; }
+.v3 svg { height: 100%; width: 1120px; display: block; }
+.v3 .stroke { stroke: var(--line); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.v3 text { font: italic 400 12px var(--serif); fill: var(--ink-soft); }
+.v3 .cap3 { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 400 10.5px/1.3 var(--mono); color: var(--ink-muted); }
+@keyframes v3pan { 0%, 8% { transform: translateX(0); } 92%, 100% { transform: translateX(calc(-1120px + 100%)); } }
+@keyframes v3reveal { 0% { clip-path: inset(0 0 0 0); } 8% { clip-path: inset(0 0 0 30%); } 92%, 100% { clip-path: inset(0 0 0 100%); } }
+@media (prefers-reduced-motion: reduce) { .v3 .strip, .v3 .reveal { animation: none; } .v3 .reveal { display: none; } }
+</style>
+</head>
+<body>
+<nav class="review-bar" role="tablist" aria-label="Review">
+  <button role="tab" aria-selected="true" data-tab="design">设计 <span class="en">Design</span></button>
+  <button role="tab" aria-selected="false" data-tab="decisions">决策 <span class="en">Decisions</span></button>
+  <button role="tab" aria-selected="false" data-tab="notes">注释 <span class="en">Notes</span></button>
+  <button role="tab" aria-selected="false" data-tab="outline">大纲 <span class="en">Outline</span></button>
+</nav>
+
+<!-- ======================= 设计 ======================= -->
+<section class="pane" id="pane-design">
+<div class="design-inner">
+
+  <div class="card">
+    <h2>想法到上线 · 长动图 · Round 1（草稿）</h2>
+    <p>一个想法从出现到上线成 feature，Mars 和 Claude 各做了什么。例子用 repo 里真实的一次：<b>drawings 的 gold halo</b>，design PR #113（5 轮 review）→ spec PR #118 → build PR #120，12/13 第一版 mockup 到 12/14 merge 约 33 小时。动图里 Mars 的话是那几轮 review 的原话翻成英文；<span class="draft">红虚线</span>标的是占位，等你换。</p>
+    <p class="muted">推荐：<b>V1 泳道</b>，放在 <b>P1（Product 里，demo 和四张卡之间）</b>。下面先是 V1 的可播放原型，再是分镜、三个方案并排、三个位置并排、research。</p>
+  </div>
+
+  <!-- V1 prototype -->
+  <div class="card" id="proto-card">
+    <div class="rank best">V1 · 泳道 SWIMLANE · 推荐 · 可播放原型</div>
+    <div class="controls">
+      <span class="label">宽度</span>
+      <button class="chip" data-mode="desktop" aria-pressed="true">Desktop 1280</button>
+      <button class="chip" data-mode="phone" aria-pressed="false">Phone 390</button>
+      <span class="label" style="margin-left:10px">主题</span>
+      <button class="chip" data-theme="paper" aria-pressed="true">paper</button>
+      <button class="chip" data-theme="ink" aria-pressed="false">ink</button>
+      <span class="label" style="margin-left:10px">动态</span>
+      <button class="chip" data-reduce="0" aria-pressed="true">正常</button>
+      <button class="chip" data-reduce="1" aria-pressed="false">Reduced motion</button>
+    </div>
+    <div class="controls">
+      <span class="label">播放</span>
+      <button class="chip" id="b-play">❚❚ 暂停</button>
+      <button class="chip" id="b-prev">◀ 上一帧</button>
+      <button class="chip" id="b-next">下一帧 ▶</button>
+      <button class="chip" id="b-replay">⟲ 从头</button>
+      <button class="chip" data-speed="1" aria-pressed="true">1×</button>
+      <button class="chip" data-speed="2" aria-pressed="false">2×</button>
+      <span class="readout" id="readout"></span>
+    </div>
+    <p class="muted">这一行播放按钮只给你 review 用，不是网站的一部分。网站上：滚到一半进视口时自动播一次，滚出去就暂停，播完停在最后一帧，中间出现 Replay（和 demo 视频一样）。</p>
+    <div class="sheet-frame t-paper" id="proto-frame">
+      <div class="ctx">Mars Workbench · after the demo (P1)</div>
+      <p class="sub"><span class="draft">From idea to shipped</span></p>
+      <p class="tag"><span class="draft">How one idea became a feature, and who did what</span></p>
+      <div class="scaler" id="proto"></div>
+    </div>
+  </div>
+
+  <!-- storyboard -->
+  <div class="card">
+    <h3>分镜 · 17 帧 · 约 47 秒</h3>
+    <p class="muted">点一帧，上面的原型跳到那一帧。每帧：编号 · 谁在做 · 时长；详细的转场在「注释」。</p>
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- variants -->
+  <div class="card">
+    <h3>三个视觉方案并排</h3>
+    <p class="muted">同一套分镜，三种画法。按 Principles 排：一个元素一个意思（1.1）、重要的一眼看到（4.1）、同一结构复用（5.1）。</p>
+    <div class="three">
+      <div class="option best">
+        <div class="rank best">① V1 泳道 · 推荐</div>
+        <div class="t-paper" style="background:var(--sheet);padding:8px;border-radius:4px"><div class="scaler" id="v1mini"></div></div>
+        <ul>
+          <li>两条泳道 Mars / Claude，一张「想法」小卡在两条道之间传来传去：谁拿着卡，谁在做。正好回答「我和 agent 怎么合作」。</li>
+          <li>镜头沿着时间轴平移，泳道标签和字幕不动，给眼睛一个不动的参照（Apple HIG）。</li>
+          <li>代价：东西最多，手机上一次只看到一个阶段。</li>
+        </ul>
+      </div>
+      <div class="option">
+        <div class="rank">② V2 一张卡走完全程</div>
+        <div class="t-paper"><div class="v2" id="v2"></div></div>
+        <ul>
+          <li>只有一张卡，翻面换成下一个阶段（便签 → mockup → 定档 → spec → test → PR → 上线），左上角的徽章写谁在做。</li>
+          <li>最简单（1.1），4:3，能直接放进现在的 display box。</li>
+          <li>代价：看不出来回——5 轮 review 的「你一句、我改一版」只剩一个徽章在换颜色。</li>
+        </ul>
+      </div>
+      <div class="option">
+        <div class="rank">③ V3 水墨长卷展开</div>
+        <div class="t-paper"><div class="v3" id="v3"></div></div>
+        <ul>
+          <li>一幅手卷从左往右展开，八个小场景连成一条，Mars 的步骤盖红印，Claude 的步骤是墨圈。</li>
+          <li>最有氛围，最贴「纸和墨」。</li>
+          <li>代价：长卷本身在动，谁做了什么要靠小印章去分辨（4.2 用细节表状态，但太小了）；手机上很窄。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- placement -->
+  <div class="card">
+    <h3>放在首页哪里</h3>
+    <div class="three">
+      <div class="option best">
+        <div class="rank best">① P1 Product 里，demo 之后 · 推荐</div>
+        <div class="page-mini"><div class="hd">header · 5 links</div><div>About</div><div>Product · demo</div><div class="hot">↳ idea → shipped</div><div>Product · 4 cards</div><div>Projects</div><div>Work</div><div>Contact</div></div>
+        <ul><li>demo 讲「用起来什么样」，动图讲「怎么做出来的」，接着四张卡（Engineering 那张的 Spec-Bound Autonomy 就是放大的一段）。</li><li>header、rail 都不动，改动最小（1.2）。</li><li>注意：另一个 thread 在做 Product 的说明区块，两者要排一下先后。</li></ul>
+      </div>
+      <div class="option">
+        <div class="rank">② P2 单独一个 section，Product 和 Projects 之间</div>
+        <div class="page-mini"><div class="hd">header · 6 links</div><div>About</div><div>Product</div><div class="hot tall">Process · idea → shipped</div><div>Projects</div><div>Work</div><div>Contact</div></div>
+        <ul><li>最显眼；如果「人和 agent 协作」是你申请里的主线，值得一个 section。</li><li>代价：header 变 6 个链接，手机 390 宽会挤；rail 多一个点。</li></ul>
+      </div>
+      <div class="option">
+        <div class="rank">③ P3 About 里，role words 下面</div>
+        <div class="page-mini"><div class="hd">header · 5 links</div><div class="tall">About · name, punchline, roles</div><div class="hot">↳ idea → shipped</div><div>Product</div><div>Projects</div><div>Work</div><div>Contact</div></div>
+        <ul><li>第一屏就看到。</li><li>代价：About 是一屏高（LAY-2），塞进 47 秒的动图会挤掉名字和 punchline 的分量（4.1）。</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card research">
+    <h3>Research</h3>
+    <ul>
+      <li><b>泳道表达「谁做哪一步、在哪交接」</b>：swimlane diagram 把每个人/团队放在自己一条道上，用来看清角色和 handoff。V1 借的就是这个。<a href="https://www.figma.com/resource-library/what-is-a-swimlane-diagram/">Figma · What is a swimlane diagram</a></li>
+      <li><b>动要有目的，能停</b>：「Add motion purposefully」「Let people cancel motion… don't make people wait for an animation to complete」，「Make motion optional」，以及给一个不动的参照框（visionOS 一节）。所以：字幕说清每一步（动不是唯一的信息）、滚出视口就停、reduced motion 给静帧、泳道标签和字幕固定。<a href="https://developer.apple.com/design/human-interface-guidelines/motion">Apple HIG · Motion</a></li>
+      <li><b>单个过渡要短</b>：UI 过渡 100–400ms，超过 500ms 就拖。整段是讲故事所以长，但每个过渡（镜头平移 1.1s 除外）都在 0.3–0.7s。<a href="https://www.nngroup.com/articles/animation-duration/">NN/g · Executing UX animations: duration</a></li>
+    </ul>
+  </div>
+
+</div>
+</section>
+
+<!-- ======================= 决策 ======================= -->
+<section class="pane" id="pane-decisions" hidden>
+<div class="doc-inner">
+  <h2>决策 · 每轮的选择和取舍（新的在上）</h2>
+  <div class="round">
+    <h3><span>R1 · 2026-12-16</span>第一版：分镜 + 三个方案 + 三个位置</h3>
+    <dl>
+      <dt>画了</dt><dd>17 帧分镜（约 47 秒）；V1 泳道做成可播放原型（desktop/phone × paper/ink × reduced motion）；V2、V3 做成并排的小循环；P1/P2/P3 位置。</dd>
+      <dt>推荐</dt><dd>V1 + P1。V1 是唯一一眼看得出「来回」的画法；P1 不动 header 和 rail。</dd>
+      <dt>例子</dt><dd>用 gold halo（#113 → #118 → #120），因为它有完整的 5 轮 review 原话，而且上线的结果本身就能在动画里「亮起来」：最后一帧所有线条加上网站自己的 gold halo。</dd>
+      <dt>待定</dt><dd>
+        <ol>
+          <li class="ask">选哪个方案、放哪里？</li>
+          <li class="ask">例子就用 gold halo，还是换一个（About 的 role words：#77 → #79 → #82，3 轮；或 Spec-Bound Autonomy）？</li>
+          <li class="ask">第一帧「想法出现」那句你的原话是什么？现在是占位。</li>
+          <li class="ask">Mars 的话用英文翻译（网站只有英文），还是保留中文原话加英文小字？</li>
+          <li class="ask">小标题和 tagline 是占位，你来写。</li>
+          <li class="ask">47 秒要不要缩？要不要让访客点时间轴上的阶段名直接跳（Apple：let people cancel motion）？</li>
+          <li class="ask">泳道叫 Claude 还是 Agent？</li>
+        </ol>
+      </dd>
+    </dl>
+  </div>
+</div>
+</section>
+
+<!-- ======================= 注释 ======================= -->
+<section class="pane" id="pane-notes" hidden>
+<div class="doc-inner">
+  <h2>注释 · 这个设计加了什么</h2>
+  <p class="muted">只有这里列的算设计的一部分；mockup 代码碰巧做的别的事不算。</p>
+
+  <h3>分镜（V1）</h3>
+  <div style="overflow-x:auto"><table class="sb" id="sb-table"></table></div>
+
+  <h3>画面</h3>
+  <ul>
+    <li><b>Stage 舞台</b>：desktop 16:9（和 demo 视频一样宽），phone 3:4。上面一条时间轴 8 个阶段：Idea · Mockup · Review · Decided · Spec · Tests · Pull request · Shipped；中间两条泳道 Mars（红点）/ Claude（墨圈）；下面一行字幕。</li>
+    <li><b>Idea card 想法小卡</b>：一张小药丸「Gold halo」，前面一个小符号随阶段变。它在哪条泳道，就是谁拿着这件事。全程只有这一张卡在两条道之间走。</li>
+    <li><b>当前泳道</b>：拿着卡的那条道底色稍深（--tint），标签变 ink 色。</li>
+    <li><b>字幕</b>：每帧一句英文，说这一步谁做了什么；字幕下一行小字只有最后一帧有（5 review rounds · 3 pull requests · about 33 hours）。动不是唯一的信息来源：只读字幕也能看懂。</li>
+    <li><b>最后上线那一帧</b>：舞台里所有线条加上网站自己的 gold halo（--line-glow），就是这次上线的东西本身。</li>
+    <li>颜色只用主题变量：红只给 Mars 和进度；绿只给通过的 test 和 merge。</li>
+  </ul>
+
+  <h3>动效</h3>
+  <ul>
+    <li><b>开始</b>：第一次有一半进入视口时，从第 1 帧开始播。</li>
+    <li><b>暂停</b>：不到一半在视口里、或者切到别的窗口/app，就停；回来接着播。</li>
+    <li><b>只播一次</b>：播完停在第 17 帧（回到 Idea，新的火花），中间浮出 Replay；点了从头播。</li>
+    <li><b>镜头</b>：换阶段时整条世界平移，约 1.1s，ease-in-out；同一时间只有镜头和卡在动。</li>
+    <li><b>卡</b>：换泳道约 0.7s；换阶段跟着镜头 1.1s。</li>
+    <li><b>出现</b>：每帧新出现的东西淡入并上移 6px，约 0.45s，同一帧里依次错开 0.15–0.3s。</li>
+    <li><b>定档章</b>：红章从 2.2 倍缩到 1 倍落下，约 0.35s，带一点回弹。</li>
+    <li><b>Test</b>：红 ✕ 依次变绿 ✓，每个约 0.3s，全绿后锁打开。</li>
+    <li><b>Reduced motion</b>：不自动播；停在「Shipped」那一帧（东西都在，线条有 halo），中间一个 Play；点了才播，播的时候没有平移和淡入，帧之间直接切。</li>
+    <li><b>换主题</b>：不打断播放，颜色跟着变。</li>
+    <li>同一时间屏幕上只有这一个动图在动（另外两个小循环只在 mockup 里）。</li>
+  </ul>
+
+  <h3>真实数据来源</h3>
+  <ul>
+    <li>Review 原话：<code>reviews/pr-113.md</code> 第 1、2、4 轮（中文原话翻成英文，等你确认）；build review：<code>reviews/pr-120.md</code> 第 1 轮。</li>
+    <li>Spec 条目：#118 加的 GOLD-1 到 GOLD-7（动图里只露前 4 条，文字缩短）。</li>
+    <li>时间：mockup 第一版 commit <code>e6fbb95</code> 2026-12-13 11:57 UTC，#120 merge 2026-12-14 21:15 UTC，约 33 小时。</li>
+    <li>占位：第一帧你的想法原话、小标题、tagline。</li>
+  </ul>
+</div>
+</section>
+
+<!-- ======================= 大纲 ======================= -->
+<section class="pane" id="pane-outline" hidden>
+<div class="doc-inner outline">
+  <h2>spec 大纲 · 想法到上线的长动图（按推荐 V1 + P1 写，定了方案再改）</h2>
+  <h3>Context</h3>
+  <ul>
+    <li>Idea-to-shipped animation：Product section 里 demo 之后、四张 section card 之前的一段动画，讲一个想法从出现到上线，Mars 和 Claude 各做什么。它有自己的 drawing spec：<code>design/specs/drawings/idea-to-shipped-animation.md</code>。</li>
+    <li>Stage、Track（8 个阶段）、Lane（Mars / Claude）、Idea card、Caption、Replay button、Play button 这些名词在这里定义。</li>
+    <li>Example：drawings 的 gold halo（#113 → #118 → #120）。</li>
+  </ul>
+  <h3>Section（product-section.md 改动）</h3>
+  <ul>
+    <li>SEC-4 改：title、tagline、demo、caption、<b>动图（小标题 + tagline + stage）</b>、四张卡。</li>
+    <li>动图和 demo 一样宽；desktop 16:9，phone 3:4。</li>
+  </ul>
+  <h3>Stage</h3>
+  <ul>
+    <li>上：8 个阶段名，从左到右；当前阶段红点放大，过去的红点实心，之后的空心。</li>
+    <li>中：两条泳道，上 Mars 下 Claude，标签固定在左边不随镜头动。</li>
+    <li>下：字幕一句，最后一帧多一行数字。</li>
+    <li>Idea card 只有一张，它所在的泳道底色稍深。</li>
+  </ul>
+  <h3>Beats 帧序</h3>
+  <ul>
+    <li>17 帧，顺序和每帧谁在做见注释的分镜表；每帧的字幕原文写进 spec。</li>
+    <li>Shipped 帧起所有线条带 gold halo（drawing-lines 的 halo 规则）。</li>
+  </ul>
+  <h3>Motion</h3>
+  <ul>
+    <li>MO：一半进视口第一次开始；不到一半/切走暂停，回来继续；只播一次，停在最后一帧，Replay 淡入 0.2s。</li>
+    <li>MO：镜头 1.1s、卡换道 0.7s、出现 0.45s、印章 0.35s。</li>
+    <li>MO-reduced：不自动播，停在 Shipped 帧带 Play；播的时候帧间直接切。</li>
+    <li>换主题不打断（同 DEMO-9）；desktop/phone 切换从头（同 DEMO-10）。</li>
+  </ul>
+  <h3>Actions</h3>
+  <ul>
+    <li>A：滚到动图 → 自动播（同 demo A9）。</li>
+    <li>A：点 Replay → 从头播。</li>
+    <li>A：reduced motion 下点 Play → 从头播。</li>
+    <li class="ask">待定 A：点时间轴上的阶段名跳到那一帧？</li>
+  </ul>
+  <h3>Rules / 边界</h3>
+  <ul>
+    <li>动图上除了 Replay/Play 都不能点。</li>
+    <li>Fireworks（FW-7-2）在手机上也不落在动图上：把它加进 FW-7-2 的「never on」列表。</li>
+    <li>没有声音。</li>
+  </ul>
+  <h3>Journeys</h3>
+  <ul>
+    <li>J：desktop 滚到 Product，demo 后看到动图自动播到 Shipped，点 Replay 再看一遍。</li>
+    <li>J：phone 同上；reduced motion 下看到 Shipped 静帧，点 Play。</li>
+  </ul>
+</div>
+</section>
+
+<script>
+/* ===== review tabs ===== */
+document.querySelectorAll('.review-bar button').forEach(tabButton => {
+  tabButton.addEventListener('click', () => {
+    document.querySelectorAll('.review-bar button').forEach(other => other.setAttribute('aria-selected', String(other === tabButton)));
+    document.querySelectorAll('.pane').forEach(pane => { pane.hidden = pane.id !== 'pane-' + tabButton.dataset.tab; });
+  });
+});
+
+/* ===== the storyboard: one list drives V1, V2, the strip and the table ===== */
+const STAGES = ['Idea', 'Mockup', 'Review', 'Decided', 'Spec', 'Tests', 'Pull request', 'Shipped'];
+// cam: the stage the camera centres; lane: who holds the idea card (m = Mars, c = Claude); ms: how long the beat holds
+const BEATS = [
+  {cam: 0, lane: 'm', glyph: '✦', ms: 3400, cap: 'An idea shows up while Mars uses the site', zh: 'Mars 天天用网站，ink 下的画线条太平；火花出现，便签上是想法原话（占位）。', name: 'Idea'},
+  {cam: 1, lane: 'c', glyph: '▦', ms: 3600, cap: 'Claude draws the options side by side in one mockup', zh: '卡交给 Claude。镜头平移到 Mockup；一个 mockup 窗口画出来，三个金色选项依次出现，底部四个 tab。', name: 'Mockup'},
+  {cam: 2, lane: 'm', glyph: '❝', ms: 2800, cap: 'Mars reviews the mockup and says what to change', zh: 'Review 第 1 轮：Mars 一句话（不要艳俗的金，近乎白）。', name: 'Round 1'},
+  {cam: 2, lane: 'c', glyph: '▦', ms: 1800, cap: 'Claude redraws it', zh: 'Claude 改：三个选项换成近乎白的金。', name: 'Redraw 1'},
+  {cam: 2, lane: 'm', glyph: '❝', ms: 2200, cap: 'Round after round', zh: '第 2 轮：白金，光晕在弱和中之间。', name: 'Round 2'},
+  {cam: 2, lane: 'c', glyph: '▦', ms: 1600, cap: 'Round after round', zh: 'Claude 改：剩两个。', name: 'Redraw 2'},
+  {cam: 2, lane: 'm', glyph: '❝', ms: 2200, cap: 'Round after round', zh: '第 4 轮：纸主题用暖墨加金晕。', name: 'Round 4'},
+  {cam: 2, lane: 'c', glyph: '▦', ms: 1600, cap: 'Round after round', zh: 'Claude 改：只剩选中的一个，变大。', name: 'Redraw 4'},
+  {cam: 3, lane: 'm', glyph: '定', ms: 3000, cap: 'Mars picks and freezes the design', zh: '卡回到 Mars；红章「定」落下，final version · decided 2026-12-13 · 5 rounds。', name: 'Decided'},
+  {cam: 4, lane: 'c', glyph: '≡', ms: 3600, cap: 'Claude writes the decision as a spec, and a fresh reviewer checks every item', zh: '交给 Claude。spec 一行行出现（GOLD-1…4，pending），再出现「spec reviewer · fresh context ✓」。', name: 'Spec'},
+  {cam: 5, lane: 'c', glyph: '✓', ms: 3800, cap: 'Every item gets a test, and the build has to turn them all green', zh: '四个 test 先全红，Claude 实现后依次变绿，锁打开。', name: 'Tests'},
+  {cam: 6, lane: 'c', glyph: '⑂', ms: 3000, cap: 'Claude opens a pull request, and CI checks it with a preview', zh: 'PR #120 卡片；五个 check 依次变绿；Vercel preview 出现。', name: 'Pull request'},
+  {cam: 6, lane: 'm', glyph: '❝', ms: 2800, cap: 'Mars reviews the preview on a phone', zh: '卡到 Mars；手机预览旁一条评论（太长了，分段重写）。', name: 'PR review'},
+  {cam: 6, lane: 'c', glyph: '⑂', ms: 1800, cap: 'Claude fixes what Mars asked for', zh: 'Claude 改完，PR 下多一行 fixed ✓。', name: 'Fix'},
+  {cam: 7, lane: 'm', glyph: '⑂', ms: 2400, cap: 'Mars merges it', zh: '镜头到 Shipped；Merge 按钮按下变 Merged。', name: 'Merge'},
+  {cam: 7, lane: 'm', glyph: '✦', ms: 3600, cap: 'Shipped: every drawing on the site now carries a gold halo', zh: '舞台里所有线条亮起网站自己的 gold halo。', name: 'Shipped'},
+  {cam: 0, lane: 'm', glyph: '✦', ms: 4200, cap: 'Mars keeps using it, and the next idea starts the loop again', zh: '镜头倒回 Idea；画已经发光，新的火花出现。最后一行数字；然后 Replay。', name: 'Again', note: '5 review rounds · 3 pull requests · about 33 hours from first mockup to merged'},
+];
+const SHIPPED_BEAT = 15;
+const LAST = BEATS.length - 1;
+
+/* the drawing the site shows: a triangle of a person, an app and a loop, flat until it ships */
+const SITE_DRAWING = `<svg viewBox="0 0 116 87"><path class="ln" d="M58 14L28 66L88 66Z"/><circle class="ln" cx="58" cy="14" r="6"/><circle class="ln" cx="28" cy="66" r="6"/><circle class="ln" cx="88" cy="66" r="6"/><path class="ln" d="M44 78Q58 84 72 78"/></svg>`;
+const SWATCH = color => `<div><svg viewBox="0 0 48 30"><path d="M4 24Q16 2 26 16T44 6" stroke="${color}" style="filter:drop-shadow(0 0 2px ${color}88)"/></svg></div>`;
+
+// data-show="a-b": shown from beat a to beat b (open-ended with "a-"); data-add="cls@n": class from beat n on
+const WORLD_HTML = `
+  <div class="track">
+    <div class="rail"></div><div class="fill"></div>
+    ${STAGES.map((stage, index) => `<div class="st" style="left:calc(${index} * var(--col))">${stage}</div>`).join('')}
+  </div>
+
+  <div class="cell m" style="--i:0"><div class="row">
+    <div class="thumb">${SITE_DRAWING}</div>
+    <div style="display:grid;gap:6px;width:132px">
+      <span class="spark" data-show="0-">✦</span>
+      <div class="stack" style="height:84px">
+        <div class="bubble" data-show="0-15" style="--d:.3s"><small>MARS</small><span class="draft">The drawings could glow a little</span></div>
+        <div class="bubble" data-show="16-" style="--d:.5s"><small>NEXT IDEA</small>…</div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="cell c" style="--i:1"><div class="win" data-show="1-">
+    <div class="bar"><i></i><i></i><i></i><span>mockup-drawings-gold-glow.html</span></div>
+    <div class="opts">
+      <div class="opt" data-show="1-" style="--d:.4s">${SWATCH('#d9b456')}A</div>
+      <div class="opt" data-show="1-" style="--d:.6s">${SWATCH('#e7c25a')}B</div>
+      <div class="opt" data-show="1-" style="--d:.8s">${SWATCH('#c9a23c')}C</div>
+    </div>
+    <div class="tabs"><span>Design</span><span>Decisions</span><span>Notes</span><span>Outline</span></div>
+  </div></div>
+
+  <div class="cell m" style="--i:2"><div class="stack">
+    <div class="bubble" data-show="2-3"><small>ROUND 1</small>Not a gaudy gold. Almost white, with only a little gold light</div>
+    <div class="bubble" data-show="4-5"><small>ROUND 2</small>White gold, with the glow between soft and medium</div>
+    <div class="bubble" data-show="6-"><small>ROUND 4</small>Paper: warm ink with a gold halo</div>
+  </div></div>
+  <div class="cell c" style="--i:2"><div class="win" data-show="3-">
+    <div class="bar"><i></i><i></i><i></i><span>mockup-drawings-gold-glow.html</span></div>
+    <div class="opts" data-add="n2@5 n1@7">
+      <div class="opt c1">${SWATCH('#f7f3ea')}A</div>
+      <div class="opt c2">${SWATCH('#f5eedb')}B</div>
+      <div class="opt c3">${SWATCH('#f1e7cc')}C</div>
+    </div>
+    <div class="tabs"><span>Design</span><span>Decisions</span><span>Notes</span><span>Outline</span></div>
+  </div></div>
+
+  <div class="cell m" style="--i:3"><div class="row">
+    <div class="opt" data-show="8-" style="width:auto">${SWATCH('#f5eedb')}</div>
+    <div style="display:grid;gap:8px;justify-items:start">
+      <div class="seal" data-add="on@8">定</div>
+      <div class="decided" data-show="8-" style="--d:.4s">final version · decided 2026-12-13<br>5 rounds</div>
+    </div>
+  </div></div>
+
+  <div class="cell c" style="--i:4"><div class="doc" data-show="9-">
+    <div class="fn">design/specs/common/drawing-lines.md</div>
+    <div class="it" data-show="9-" style="--d:.3s"><b>GOLD-1</b>Every firm line carries a gold halo</div>
+    <div class="it" data-show="9-" style="--d:.6s"><b>GOLD-2</b>Its look depends on the theme</div>
+    <div class="it" data-show="9-" style="--d:.9s"><b>GOLD-3</b>Everything else has no halo</div>
+    <div class="it" data-show="9-" style="--d:1.2s"><b>GOLD-4</b>The halo is still</div>
+    <div data-show="9-" style="--d:2s"><span class="pill ok">✓ spec reviewer · fresh context</span></div>
+  </div></div>
+
+  <div class="cell c" style="--i:5"><div class="tests" data-show="10-">
+    <div class="list">
+      <div class="t" data-add="pass@10" style="--d:1s"><span class="mk"></span>GOLD-1 every firm line glows</div>
+      <div class="t" data-add="pass@10" style="--d:1.4s"><span class="mk"></span>GOLD-2 per theme</div>
+      <div class="t" data-add="pass@10" style="--d:1.8s"><span class="mk"></span>GOLD-3 words don't glow</div>
+      <div class="t" data-add="pass@10" style="--d:2.2s"><span class="mk"></span>GOLD-4 halo is still</div>
+      <div data-show="10-" style="--d:2.6s"><span class="pill ok">✓ build reviewer</span></div>
+    </div>
+    <svg class="gate" data-add="open@10" viewBox="0 0 88 70" width="64"><path class="ln shackle" d="M32 34V24a12 12 0 0 1 24 0v10"/><rect class="body" x="24" y="34" width="40" height="28" rx="4" fill="none" stroke-width="2"/></svg>
+  </div></div>
+
+  <div class="cell c" style="--i:6"><div class="pr" data-show="11-">
+    <div class="ttl"><span>#120</span>Build the drawings' gold halo</div>
+    <div class="checks">
+      ${['format', 'lint', 'typecheck', 'unit', 'e2e'].map((check, index) => `<span class="pill" data-add="ok@11" style="transition-delay:${0.4 + index * 0.3}s">✓ ${check}</span>`).join('')}
+    </div>
+    <div data-show="11-" style="--d:2s"><span class="pill ok">✓ Vercel preview</span></div>
+    <div class="loop" data-show="13-">fixed in b4c7423 ✓</div>
+  </div></div>
+  <div class="cell m" style="--i:6"><div class="row">
+    <div class="phone-mini" data-show="12-">${SITE_DRAWING}<i></i><i></i><i style="width:70%"></i></div>
+    <div class="bubble" data-show="12-" style="--d:.3s"><small>REVIEW</small>Too long to read. Rewrite it in sections</div>
+  </div></div>
+
+  <div class="cell m" style="--i:7"><div class="row">
+    <div class="thumb">${SITE_DRAWING}</div>
+    <div style="display:grid;gap:8px;justify-items:start">
+      <span class="merge" data-show="14-" data-add="done@14" style="--d:.2s">Merged ✓</span>
+      <span class="loop" data-show="15-">live on the site</span>
+    </div>
+  </div></div>
+`;
+
+/* build a stage in a host element; returns a player */
+function makeSwimStage(host, {mode = 'desktop', loop = false, interactive = false} = {}) {
+  host.innerHTML = `<div class="vp ${mode}">
+      <div class="lane-bg m"></div><div class="lane-bg c"></div><div class="lane-rule"></div>
+      <div class="world">${WORLD_HTML}<div class="token"><b></b><span>Gold halo</span></div></div>
+      <div class="lane-label m"><i></i>MARS</div><div class="lane-label c"><i></i>CLAUDE</div>
+      <div class="caption"><div class="line"></div><div class="note"></div></div>
+      <div class="cover"><button type="button"></button></div>
+    </div>`;
+  const viewport = host.querySelector('.vp');
+  const world = viewport.querySelector('.world');
+  const token = viewport.querySelector('.token');
+  const captionLine = viewport.querySelector('.caption .line');
+  const captionNote = viewport.querySelector('.caption .note');
+  const cover = viewport.querySelector('.cover');
+  const coverButton = cover.querySelector('button');
+  const size = () => {
+    const style = getComputedStyle(viewport);
+    const px = name => parseFloat(style.getPropertyValue(name));
+    return {width: viewport.offsetWidth, height: viewport.offsetHeight, col: px('--col'), mt: px('--mt'), ct: px('--ct'), lh: px('--lh')};
+  };
+  const fit = () => {
+    const scale = Math.min(1, host.clientWidth / viewport.offsetWidth);
+    viewport.style.transform = `scale(${scale})`;
+    host.style.height = viewport.offsetHeight * scale + 'px';
+  };
+  new ResizeObserver(fit).observe(host);
+
+  const state = {beat: 0, timer: null, playing: false, speed: 1, reduced: false, ended: false, onBeat: null};
+
+  function render(beatIndex, {cut = false} = {}) {
+    state.beat = beatIndex;
+    const beat = BEATS[beatIndex];
+    const {width, col, mt, ct, lh} = size();
+    viewport.classList.toggle('cut', cut || state.reduced);
+    world.style.transform = `translateX(${width / 2 - (beat.cam + 0.5) * col}px)`;
+    const laneTop = beat.lane === 'm' ? mt : ct;
+    token.style.left = (beat.cam + 0.5) * col + 'px';
+    token.style.top = laneTop + lh - 34 + 'px';
+    token.querySelector('b').textContent = beat.glyph;
+    viewport.querySelectorAll('.lane-bg, .lane-label').forEach(lane => lane.classList.toggle('on', lane.classList.contains(beat.lane)));
+    const progress = beatIndex === LAST ? STAGES.length - 1 : beat.cam;
+    viewport.querySelector('.track .fill').style.width = progress * col + 'px';
+    viewport.querySelectorAll('.track .st').forEach((label, index) => {
+      label.classList.toggle('now', index === beat.cam);
+      label.classList.toggle('done', index < progress && index !== beat.cam);
+    });
+    viewport.querySelectorAll('[data-show]').forEach(element => {
+      const [from, to] = element.dataset.show.split('-');
+      const shown = beatIndex >= Number(from) && (to === '' || to === undefined || beatIndex <= Number(to));
+      element.classList.toggle('on', shown);
+    });
+    viewport.querySelectorAll('[data-add]').forEach(element => {
+      element.dataset.add.split(' ').forEach(rule => {
+        const [className, at] = rule.split('@');
+        element.classList.toggle(className, beatIndex >= Number(at));
+      });
+    });
+    viewport.classList.toggle('shipped', beatIndex >= SHIPPED_BEAT);
+    if (captionLine.textContent !== beat.cap) {
+      captionLine.classList.add('swap');
+      setTimeout(() => { captionLine.textContent = beat.cap; captionLine.classList.remove('swap'); }, cut ? 0 : 200);
+    }
+    captionNote.textContent = beat.note || '';
+    if (state.onBeat) state.onBeat(beatIndex);
+  }
+
+  function schedule() {
+    clearTimeout(state.timer);
+    if (!state.playing) return;
+    state.timer = setTimeout(() => {
+      if (state.beat >= LAST) {
+        if (loop) { render(0, {cut: true}); schedule(); return; }
+        state.playing = false; state.ended = true;
+        showCover('Replay');
+        if (state.onBeat) state.onBeat(state.beat);
+        return;
+      }
+      render(state.beat + 1);
+      schedule();
+    }, BEATS[state.beat].ms / state.speed);
+  }
+  function showCover(label) { coverButton.textContent = label; cover.classList.add('on'); }
+  function hideCover() { cover.classList.remove('on'); }
+  function play() { hideCover(); state.ended = false; state.playing = true; schedule(); if (state.onBeat) state.onBeat(state.beat); }
+  function pause() { state.playing = false; clearTimeout(state.timer); if (state.onBeat) state.onBeat(state.beat); }
+  function restart() { render(0, {cut: true}); play(); }
+  function goTo(beatIndex) { hideCover(); render(Math.max(0, Math.min(LAST, beatIndex)), {cut: Math.abs(beatIndex - state.beat) > 1}); schedule(); }
+  function rest() {
+    // the still the page shows before anything plays: reduced motion's Shipped frame with Play
+    pause();
+    if (state.reduced) { render(SHIPPED_BEAT, {cut: true}); showCover('Play'); } else { render(0, {cut: true}); hideCover(); }
+  }
+  coverButton.addEventListener('click', () => { render(0, {cut: true}); play(); });
+  render(0, {cut: true});
+  requestAnimationFrame(fit);
+  return {state, play, pause, restart, goTo, rest, render, fit, viewport};
+}
+
+/* ===== the main prototype ===== */
+const protoHost = document.getElementById('proto');
+const protoFrame = document.getElementById('proto-frame');
+let player;
+let protoMode = 'desktop';
+let speed = 1;
+let reduced = false;
+let started = false;
+const readout = document.getElementById('readout');
+const playButton = document.getElementById('b-play');
+
+function buildProto() {
+  player = makeSwimStage(protoHost, {mode: protoMode});
+  player.state.speed = speed;
+  player.state.reduced = reduced;
+  player.state.onBeat = beatIndex => {
+    readout.textContent = `第 ${beatIndex + 1} / ${BEATS.length} 帧 · ${BEATS[beatIndex].name} · ${(BEATS[beatIndex].ms / 1000).toFixed(1)}s`;
+    playButton.textContent = player.state.playing ? '❚❚ 暂停' : '▶ 播放';
+    document.querySelectorAll('.frame-card').forEach((card, index) => card.setAttribute('aria-current', String(index === beatIndex)));
+  };
+  player.rest();
+  started = false;
+  checkVisible();
+}
+function pressed(selector, active) { document.querySelectorAll(selector).forEach(button => button.setAttribute('aria-pressed', String(button === active))); }
+
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+  protoMode = button.dataset.mode; pressed('[data-mode]', button);
+  protoFrame.classList.toggle('phone', protoMode === 'phone');
+  buildProto();
+}));
+document.querySelectorAll('[data-theme]').forEach(button => button.addEventListener('click', () => {
+  pressed('[data-theme]', button);
+  protoFrame.classList.toggle('t-ink', button.dataset.theme === 'ink');
+  protoFrame.classList.toggle('t-paper', button.dataset.theme === 'paper');
+}));
+document.querySelectorAll('[data-reduce]').forEach(button => button.addEventListener('click', () => {
+  reduced = button.dataset.reduce === '1'; pressed('[data-reduce]', button);
+  buildProto();
+}));
+document.querySelectorAll('[data-speed]').forEach(button => button.addEventListener('click', () => {
+  speed = Number(button.dataset.speed); pressed('[data-speed]', button);
+  player.state.speed = speed;
+}));
+playButton.addEventListener('click', () => { started = true; player.state.playing ? player.pause() : player.play(); });
+document.getElementById('b-prev').addEventListener('click', () => { started = true; player.pause(); player.goTo(player.state.beat - 1); });
+document.getElementById('b-next').addEventListener('click', () => { started = true; player.pause(); player.goTo(player.state.beat + 1); });
+document.getElementById('b-replay').addEventListener('click', () => { started = true; player.restart(); });
+
+/* the site's behaviour: start the first time half of it is in view, pause when it isn't or the tab is hidden */
+let visible = false;
+function checkVisible() {
+  if (!player || reduced) return;
+  if (visible && !document.hidden) {
+    if (!started) { started = true; player.play(); }
+    else if (player.state.resumeOnView) { player.state.resumeOnView = false; player.play(); }
+  } else if (player.state.playing) { player.state.resumeOnView = true; player.pause(); }
+}
+new IntersectionObserver(entries => { visible = entries[0].intersectionRatio >= 0.5; checkVisible(); }, {threshold: [0, 0.5, 1]}).observe(protoHost);
+document.addEventListener('visibilitychange', checkVisible);
+document.querySelectorAll('.review-bar button').forEach(button => button.addEventListener('click', () => {
+  visible = button.dataset.tab === 'design' && visible; checkVisible();
+}));
+
+/* ===== storyboard strip and table ===== */
+const ACTOR = {m: ['mars', 'Mars'], c: ['claude', 'Claude']};
+document.getElementById('board').innerHTML = BEATS.map((beat, index) => `
+  <button class="frame-card" data-beat="${index}">
+    <span class="top"><span>${String(index + 1).padStart(2, '0')} · ${STAGES[beat.cam]}</span><span>${(beat.ms / 1000).toFixed(1)}s</span></span>
+    <span><span class="who ${ACTOR[beat.lane][0]}">${ACTOR[beat.lane][1]}</span></span>
+    <b>${beat.name}</b>
+    <span class="d">${beat.zh}</span>
+  </button>`).join('');
+document.querySelectorAll('.frame-card').forEach(card => card.addEventListener('click', () => {
+  started = true; player.pause(); player.goTo(Number(card.dataset.beat));
+  document.getElementById('proto-card').scrollIntoView({behavior: 'smooth', block: 'start'});
+}));
+let clock = 0;
+document.getElementById('sb-table').innerHTML = '<tr><th>#</th><th>起</th><th>谁</th><th>阶段</th><th>画面（中文）</th><th>字幕（网站上的英文）</th><th>时长</th></tr>' +
+  BEATS.map((beat, index) => {
+    const row = `<tr><td>${index + 1}</td><td>${(clock / 1000).toFixed(1)}s</td><td>${ACTOR[beat.lane][1]}</td><td>${STAGES[beat.cam]}</td><td>${beat.zh}</td><td>${beat.cap}${beat.note ? '<br><small>' + beat.note + '</small>' : ''}</td><td>${(beat.ms / 1000).toFixed(1)}s</td></tr>`;
+    clock += beat.ms;
+    return row;
+  }).join('') + `<tr><td></td><td>${(clock / 1000).toFixed(1)}s</td><td colspan="5">结束：停在第 17 帧，Replay 淡入</td></tr>`;
+
+/* ===== V1 mini: the same stage, looping, small ===== */
+const v1mini = makeSwimStage(document.getElementById('v1mini'), {mode: 'desktop', loop: true});
+v1mini.state.speed = 1.6;
+v1mini.play();
+
+/* ===== V2: one card ===== */
+(function buildV2() {
+  const host = document.getElementById('v2');
+  const FACES = [
+    ['✦', 'Idea', 'An idea shows up while Mars uses the site'],
+    ['▦', 'Mockup', 'Claude draws the options side by side'],
+    ['❝', 'Review', 'Mars says what to change, round after round'],
+    ['定', 'Decided', 'Mars freezes the design'],
+    ['≡', 'Spec', 'Claude writes every decision as an item'],
+    ['✓', 'Tests', 'Every item is a test, all green'],
+    ['⑂', 'Pull request', 'Mars reviews the preview and merges'],
+    ['✦', 'Shipped', 'Every drawing now carries a gold halo'],
+  ];
+  const WHO = ['mars', 'claude', 'mars', 'mars', 'claude', 'claude', 'mars', 'mars'];
+  host.innerHTML = `<div class="who2"><b></b><span>GOLD HALO</span></div><div class="face"><span class="g"></span><span class="n"></span><span class="l"></span></div><div class="dots">${FACES.map(() => '<i></i>').join('')}</div>`;
+  const face = host.querySelector('.face');
+  const badge = host.querySelector('.who2 b');
+  let index = 0;
+  function show() {
+    const [glyph, name, line] = FACES[index];
+    face.querySelector('.g').textContent = glyph;
+    face.querySelector('.n').textContent = name;
+    face.querySelector('.l').textContent = line;
+    face.classList.toggle('glow', index === 7);
+    face.querySelector('.g').style.filter = index === 7 ? 'var(--line-glow)' : '';
+    badge.className = WHO[index];
+    badge.textContent = WHO[index] === 'mars' ? 'MARS' : 'CLAUDE';
+    host.querySelectorAll('.dots i').forEach((dot, dotIndex) => dot.classList.toggle('done', dotIndex <= index));
+  }
+  show();
+  setInterval(() => {
+    face.classList.add('flip');
+    setTimeout(() => { index = (index + 1) % FACES.length; show(); face.classList.remove('flip'); }, 450);
+  }, 2200);
+})();
+
+/* ===== V3: the handscroll ===== */
+(function buildV3() {
+  const host = document.getElementById('v3');
+  const SCENES = [
+    ['Idea', 'm', '<circle class="stroke" cx="0" cy="-4" r="16"/><path class="stroke" d="M0 -32V-24M22 -22L16 -16M-22 -22L-16 -16"/>'],
+    ['Mockup', 'c', '<rect class="stroke" x="-34" y="-22" width="20" height="26"/><rect class="stroke" x="-10" y="-22" width="20" height="26"/><rect class="stroke" x="14" y="-22" width="20" height="26"/>'],
+    ['Review', 'm', '<path class="stroke" d="M-30 -20Q-30 -30 -18 -30H10Q20 -30 20 -20V-10Q20 0 10 0H-12L-22 8V0Q-30 0 -30 -10Z"/><path class="stroke" d="M30 -6H38V14L32 10H6"/>'],
+    ['Decided', 'm', '<rect x="-16" y="-30" width="32" height="32" rx="3" fill="var(--accent)" transform="rotate(-8)"/>'],
+    ['Spec', 'c', '<path class="stroke" d="M-24 -28H24M-24 -18H18M-24 -8H22M-24 2H10"/>'],
+    ['Tests', 'c', '<path class="stroke" d="M-14 -10V-20A14 14 0 0 1 14 -20V-10"/><rect class="stroke" x="-20" y="-10" width="40" height="26" rx="3"/>'],
+    ['Pull request', 'c', '<circle class="stroke" cx="-16" cy="-24" r="5"/><circle class="stroke" cx="-16" cy="12" r="5"/><circle class="stroke" cx="16" cy="-6" r="5"/><path class="stroke" d="M-16 -19V7M-16 -6Q-16 -6 11 -6"/>'],
+    ['Shipped', 'm', '<path class="stroke" style="filter:var(--line-glow)" d="M0 -30L-26 14H26Z"/><circle class="stroke" style="filter:var(--line-glow)" cx="0" cy="-30" r="5"/>'],
+  ];
+  const art = SCENES.map(([name, who, drawing], index) => {
+    const x = 90 + index * 135;
+    const mark = who === 'm' ? `<rect x="${x - 7}" y="96" width="14" height="14" rx="2" fill="var(--accent)"/>` : `<circle cx="${x}" cy="103" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
+    return `<g transform="translate(${x} 70)">${drawing}</g><text x="${x}" y="132" text-anchor="middle">${name}</text>${mark}${index < SCENES.length - 1 ? `<path class="stroke" style="stroke:var(--ink-faint)" d="M${x + 42} 66 Q${x + 67} 56 ${x + 92} 66"/>` : ''}`;
+  }).join('');
+  host.innerHTML = `<div class="roller l"></div><div class="paper"><div class="strip"><svg viewBox="0 0 1120 150" preserveAspectRatio="xMinYMid meet">${art}</svg></div><div class="reveal"></div></div><div class="roller r"></div><div class="cap3">红印 = Mars · 墨圈 = Claude</div>`;
+})();
+
+buildProto();
+</script>
+</body>
+</html>
