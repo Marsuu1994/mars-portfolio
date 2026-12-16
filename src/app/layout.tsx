@@ -1,5 +1,4 @@
 import type {Metadata} from 'next';
-import {LineGlowFilter} from '@/components/site/drawings/common/LineGlowFilter';
 import {cormorant, geistMono, geistSans, sourceSerif} from './fonts';
 import './globals.css';
 
@@ -16,10 +15,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${cormorant.variable}`}
     >
-      <body className="font-sans antialiased">
-        <LineGlowFilter />
-        {children}
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

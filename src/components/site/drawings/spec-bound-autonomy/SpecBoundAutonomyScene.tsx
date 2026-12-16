@@ -41,6 +41,7 @@ import {GATES, MOMENTS, PEN} from './scene';
 import {Signal} from './Signal';
 import {TestGate} from './TestGate';
 import {JOIN_RING, PROD_RING, gateRun, ringMoments} from './timeline';
+import {Shape} from '../common/Shape';
 
 interface SpecBoundAutonomySceneProps {
   kind: SceneKind;
@@ -232,8 +233,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
 
   const renderStele = () => (
     <>
-      <path
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineBox}
         d="M12 300L12 96Q12 70 62 70Q112 70 112 96L112 300Z"
       />
       <text className={PEN.specTitle} x={62} y={96.4} textAnchor="middle">
@@ -279,8 +281,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
           </g>
         );
       })}
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={6}
         y={300}
         width={112}
@@ -301,8 +304,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       >
         HARNESS
       </text>
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={HARNESS_LEFT}
         y={HARNESS_TOP}
         width={HARNESS_RIGHT - HARNESS_LEFT}
@@ -312,8 +316,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     </>
   );
   const renderStillDashes = () => (
-    <rect
-      className={PEN.boundary}
+    <Shape
+      as="rect"
+      pen={PEN.boundary}
       x={HARNESS_LEFT + 6}
       y={HARNESS_TOP + 6}
       width={48}
@@ -329,12 +334,14 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   const renderGateLines = () =>
     GATES.map(({name, rowY}) => (
       <g key={name}>
-        <path
-          className={DRAWING_PEN.fineLine}
+        <Shape
+          as="path"
+          pen={DRAWING_PEN.fineLine}
           d={`M${HARNESS_RIGHT} ${MIDDLE_Y}L${FORK_X} ${MIDDLE_Y}L${FORK_X} ${rowY}L${GATE_LEFT} ${rowY}`}
         />
-        <path
-          className={DRAWING_PEN.fineLine}
+        <Shape
+          as="path"
+          pen={DRAWING_PEN.fineLine}
           d={`M${GATE_RIGHT} ${rowY}L${JOIN_BUS_X} ${rowY}L${JOIN_BUS_X} ${MIDDLE_Y}L${JOIN_X - JOIN_RADIUS} ${MIDDLE_Y}`}
         />
       </g>
@@ -342,8 +349,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
 
   const renderJoin = () => (
     <>
-      <circle
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="circle"
+        pen={DRAWING_PEN.fineBox}
         cx={JOIN_X}
         cy={MIDDLE_Y}
         r={JOIN_RADIUS}
@@ -378,20 +386,26 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     <>
       {/* Me, writing the spec */}
       <MePersona centreX={62} centreY={28} radius={14} />
-      <path className={DRAWING_PEN.fineLine} d="M62 44L62 66" />
-      <path className={DRAWING_PEN.fineLine} d="M58.5 61.5L62 66L65.5 61.5" />
+      <Shape as="path" pen={DRAWING_PEN.fineLine} d="M62 44L62 66" />
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d="M58.5 61.5L62 66L65.5 61.5"
+      />
       <text className={DRAWING_PEN.label} x={70} y={58}>
         WRITE
       </text>
       {renderStele()}
 
       {/* The spec into the harness */}
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${SPEC_ARROW_START} ${MIDDLE_Y}L${SPEC_ARROW_END} ${MIDDLE_Y}`}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${SPEC_ARROW_END - 4.5} ${MIDDLE_Y + 3.5}L${SPEC_ARROW_END} ${MIDDLE_Y}L${SPEC_ARROW_END - 4.5} ${MIDDLE_Y - 3.5}`}
       />
       {renderHarnessBox()}
@@ -401,12 +415,14 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
         TESTS
       </text>
       {renderGateLines()}
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${SHIP_START} ${MIDDLE_Y}L388 ${MIDDLE_Y}`}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
       />
 

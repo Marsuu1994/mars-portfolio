@@ -1,0 +1,83 @@
+/**
+ * How a drawing's firm lines are drawn, with their gold halo (drawings
+ * README › Lines). A firm line's pen entry is a `FirmPen`, made with
+ * `firmPen`; `Shape` draws it, the halo first and the shape over it.
+ */
+
+/** A pen entry for a firm line, an outline or a solid shape, which carries the halo */
+export interface FirmPen {
+  /** Its fill and its stroke colour, such as `fill-card stroke-line` */
+  paint: string;
+  /** Its stroke's width, in the drawing's units; 0 for a solid shape with no stroke */
+  strokeWidth: number;
+  /** Whether it is filled, so its halo glows from its whole area rather than from its stroke */
+  filled: boolean;
+  /** What its halo draws the same way as the shape: its dashes, its caps, its opacity */
+  shape: string;
+}
+
+/** A pen entry: a firm one, or the classes of any other shape or word */
+export type Pen = string | FirmPen;
+
+/**
+ * A firm pen entry: the shape's paint, which must hold the firm line's
+ * colour (`stroke-line`, `fill-line` or their `-strong` forms, and only here:
+ * the site's ESLint rule `firm-pen` holds every use of them to this call),
+ * its stroke's width, and the classes its halo shares with it.
+ */
+export const firmPen = (
+  paint: string,
+  strokeWidth: number,
+  shape = '',
+): FirmPen => ({
+  paint,
+  strokeWidth,
+  filled: !paint.split(' ').includes('fill-none'),
+  shape,
+});
+
+/**
+ * The halo is drawn as eight strokes of the halo's gold under the shape,
+ * each reaching this far past the shape's edge, in the drawing's units, so
+ * the halo grows and shrinks with the drawing.
+ */
+const HALO_REACHES = [0.25, 0.6, 1, 1.5, 2.2, 3, 4.2, 6] as const;
+
+/**
+ * How strongly each of the eight strokes is drawn, by the kind of shape:
+ * together they fade from the edge out as the blurred gold of two CSS
+ * `drop-shadow()`s did (1.2 and 3.5 in the drawing's units, in
+ * themes.md › Drawing lines). A filled shape glows more than a thin line,
+ * since a blur of its whole area is brighter at its edge.
+ */
+const HALO_OPACITIES = {
+  thinLine: [0.025, 0.035, 0.039, 0.038, 0.024, 0.012, 0.008, 0.009],
+  thickLine: [0.053, 0.061, 0.059, 0.051, 0.031, 0.016, 0.012, 0.013],
+  filled: [0.07, 0.075, 0.069, 0.06, 0.039, 0.024, 0.018, 0.017],
+} as const;
+
+/** From this stroke width on, a line glows as a thick one */
+const THICK_LINE_WIDTH = 1.5;
+
+/** One of the halo's strokes: how wide it is drawn, and how strongly */
+export interface HaloStroke {
+  strokeWidth: number;
+  opacity: number;
+}
+
+/** The strokes that draw a firm pen's halo, from the widest and faintest in */
+export const haloStrokes = ({strokeWidth, filled}: FirmPen): HaloStroke[] => {
+  const opacities = filled
+    ? HALO_OPACITIES.filled
+    : strokeWidth >= THICK_LINE_WIDTH
+      ? HALO_OPACITIES.thickLine
+      : HALO_OPACITIES.thinLine;
+  return HALO_REACHES.map((reach, index) => ({
+    strokeWidth: strokeWidth + 2 * reach,
+    opacity: opacities[index],
+  })).reverse();
+};
+
+/** What every stroke of a halo is drawn with: the halo's gold, round at its ends and corners */
+export const HALO_STROKE_CLASS =
+  'fill-none stroke-line-halo [stroke-linecap:round] [stroke-linejoin:round]';

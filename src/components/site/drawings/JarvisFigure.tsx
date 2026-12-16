@@ -17,6 +17,7 @@ import {
   PHONE_FIGURE_WIDTH,
   type Caption,
 } from './common/figurePen';
+import {Shape} from './common/Shape';
 
 /** Jarvis: ten-plus nested layers, migrated from the leaves up into a flat tree */
 const JARVIS_FIGURE = {
@@ -97,9 +98,10 @@ const drawAfter = () => (
     {drawPath('M427 146V170H376V196M427 170H422V196M427 170H468V196')}
     {drawPath('M563 146V170H520V196M563 170H566V196M563 170H612V196')}
     {PANEL_XS.map((left, index) => (
-      <rect
+      <Shape
+        as="rect"
         key={left}
-        className={index < MIGRATED_PANELS ? PEN.solid : PEN.dashedBox}
+        pen={index < MIGRATED_PANELS ? PEN.solid : PEN.dashedBox}
         x={left}
         y={196}
         width={40}

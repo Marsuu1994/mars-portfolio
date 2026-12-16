@@ -38,15 +38,19 @@ Every firm line in a drawing carries the gold halo. The colours and the halo's v
 
 ### How a pen draws one
 
-- Colour: `stroke-line` or `fill-line`; `stroke-line-strong` or `fill-line-strong` where the shape would have been `--ink` rather than `--ink-soft`.
-- Halo: `line-glow`, the utility in `globals.css` that puts the halo on that one shape, drawn by the SVG filter in `common/LineGlowFilter.tsx`, which the root layout draws once in the page.
-- Where: the shared pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen. A new firm line takes the same two classes, as the pens' entries do.
+- Pen entry: `firmPen(paint, strokeWidth, shape)` in `common/firmLine.ts`, where:
+  - `paint` holds the colour, `stroke-line` or `fill-line`, or `stroke-line-strong` or `fill-line-strong` where the shape would have been `--ink` rather than `--ink-soft`, with the shape's fill;
+  - `strokeWidth` is the stroke's width in the drawing's units, 0 for a solid shape with no stroke, and the entry's classes hold no width of their own;
+  - `shape` holds what the halo draws the same way as the shape: its dashes, its caps, its opacity.
+- Drawing it: `Shape` (`common/Shape.tsx`), with the SVG element it is as `as` and the entry as `pen`. A firm entry can't be a `className`, and the shared helpers (`drawRect`, `drawPath`) draw through `Shape` too. `Shape` draws any other pen entry as a plain shape with its classes.
+- Where: the shared pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen.
+- Held by: the ESLint rule `site/firm-pen` (`scripts/eslint/firmPen.mts`), which allows the firm colours only in `firmPen(...)`'s first argument.
 
-### Where the halo goes
+### How the halo is drawn
 
-- On the shape itself, never on a group or the whole SVG:
-  - a halo on a group would light the words in it too;
-  - it costs more to draw while the drawing moves.
+- `Shape` draws each firm shape's halo itself: eight strokes of the same shape in `--line-halo`, under it, each wider and fainter than the last, so the gold fades from the edge out. Its reaches and strengths are in `firmLine.ts`: a thin line, a thick line (1.5 wide or more) and a filled shape each glow by their own strengths.
+- Not a filter: an SVG or CSS filter on each shape made the page run out of memory on an iPhone, since WebKit keeps a picture of each filtered shape. The drawn halo costs about what the drawing does without it.
+- On the shape itself, never on a group or the whole SVG, which would light the words in it too.
 
 ## Before you draw
 

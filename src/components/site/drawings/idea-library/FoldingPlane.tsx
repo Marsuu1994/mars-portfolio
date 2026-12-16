@@ -10,6 +10,7 @@ import {
 import {CASE_DRAWING_BOX} from '../constants';
 import {FLIGHT_CURVE, SPARK} from './geometry';
 import {AT, PLAY_LENGTH, shownBetween} from './timeline';
+import {Shape} from '../common/Shape';
 
 /** How far the sheet and the plane reach from their middle, with room for the halo */
 const PLANE_REACH = 14;
@@ -87,7 +88,7 @@ export const FoldingPlane = () => {
           ]}
           playLength={PLAY_LENGTH}
         >
-          <path className={DRAWING_PEN.fineBox} d={shape} />
+          <Shape as="path" pen={DRAWING_PEN.fineBox} d={shape} />
         </MovingPart>
       ))}
       {PLANE_WINGS.map(({shape, shut}) => (
@@ -120,7 +121,7 @@ export const FoldingPlane = () => {
           ]}
           playLength={PLAY_LENGTH}
         >
-          <path className={DRAWING_PEN.fineBox} d={shape} />
+          <Shape as="path" pen={DRAWING_PEN.fineBox} d={shape} />
         </MovingPart>
       ))}
     </MovingGroup>

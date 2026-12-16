@@ -1,3 +1,4 @@
+import {firmPen} from './firmLine';
 /**
  * The pen the drawings are drawn with: the ink of the page, its firm lines
  * in the line colour with the gold halo (drawings README › Lines), flat
@@ -6,12 +7,19 @@
  */
 export const DRAWING_PEN = {
   /** A firm line */
-  line: 'fill-none stroke-line stroke-[1.3] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
+  line: firmPen(
+    'fill-none stroke-line',
+    1.3,
+    '[stroke-linecap:round] [stroke-linejoin:round]',
+  ),
   /** A fine line: thinner than the firm one, so a diagram reads light */
-  fineLine:
-    'fill-none stroke-line stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
+  fineLine: firmPen(
+    'fill-none stroke-line',
+    0.9,
+    '[stroke-linecap:round] [stroke-linejoin:round]',
+  ),
   /** A box or a node: the card's paper in the fine line */
-  fineBox: 'fill-card stroke-line stroke-[0.9] line-glow',
+  fineBox: firmPen('fill-card stroke-line', 0.9),
   /** A faint dotted thread, quieter than a dashed line */
   thread:
     'fill-none stroke-ink-faint stroke-[0.7] [stroke-linecap:round] [stroke-dasharray:2_3]',
@@ -22,13 +30,13 @@ export const DRAWING_PEN = {
   /** Added to a line or an outline to dash it */
   dashed: '[stroke-dasharray:3_4]',
   /** A box on the card's paper, with a firm outline */
-  box: 'fill-card stroke-line stroke-[1.3] line-glow',
+  box: firmPen('fill-card stroke-line', 1.3),
   /** A box on the card's paper, with a quiet outline */
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   wash: 'fill-wash stroke-none',
-  solid: 'fill-line-strong stroke-none line-glow',
+  solid: firmPen('fill-line-strong stroke-none', 0),
   /** A solid shape in the softer ink */
-  softSolid: 'fill-line stroke-none line-glow',
+  softSolid: firmPen('fill-line stroke-none', 0),
   indigo: 'fill-indigo stroke-none',
   umber: 'fill-umber stroke-none',
   /** A pencil firework's rays, in indigo or in umber */
