@@ -32,7 +32,8 @@ const withoutFireworks = () => {
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
- * (test/README.md › e2e).
+ * (test/README.md › e2e). In WebKit, the page opens without its fireworks
+ * (`withoutFireworks`).
  */
 export const test = base.extend<{pageChecks: void}>({
   pageChecks: [
