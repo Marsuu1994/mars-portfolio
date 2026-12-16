@@ -263,9 +263,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>按 Principles 排序</h2>
   <ul>
     <li><b>B（推荐）</b>：4.1 按重要性排序。对申请来说研究兴趣是首页最重要的一句话，B 把它放在第二屏开头，而且有地方说清楚它怎样连到下面的作品。5.1 它是一个普通的节，复用 SectionHeading，不发明新骨架。代价：header 多一个链接，手机上放不下（见框里的量测），要定一个办法。</li>
-    <li><b>A</b>：1.2 改动最小，首屏就能看到。但 About 现在是一块很干净的「你是谁」，再塞一句会挤（4.3），而且 Mars Workbench 的标题被推出首屏，违反 about-section LAY-3（框里红线可见）。也没有地方写它怎样连到作品。</li>
+    <li><b>A</b>：1.2 改动最小，首屏就能看到；量过两种宽度下 Mars Workbench 标题都还在首屏，about-section LAY-3 不受影响。但 About 现在是一块很干净的「你是谁」，再塞一句会挤（4.3），也没有地方写研究兴趣怎样连到作品。</li>
     <li><b>C</b>：作为结尾很顺（先看作品，再看下一步想研究什么），但违反 4.1：审阅人很可能看不到页底。</li>
-    <li>文字比重：<b>T1 + T3 推荐必做</b>（1.2 改动小，字数和信息量都上来，T3 还把每个作品连回研究兴趣）；<b>T2 是真正改变比例的一步</b>（每个盒子从约 556 px 高的大图变成约 290 px 高的图配一栏字），但它改的是 display box 这个共用组件，影响 Product、Projects、Work 三节和 1440 的两列布局，所以单列出来让你定。</li>
+    <li>文字比重：量出来的结果是，桌面上 Projects 一节今天约 1 : 16；只加 T1 约 1 : 13，只加 T3 约 1 : 15，加 T2 约 1 : 3。所以<b>真正改变比例的是 T2</b>（每个盒子从约 556 px 高的大图变成约 290 px 高的图配一栏字）；T1 和 T3 字数不多，但给每张图补上「这是什么、为什么」，也把作品连回研究兴趣。推荐三个都做。T2 改的是 display box 这个共用组件，影响 Product、Projects、Work 三节和 1440 的两列布局，这点需要你确认。手机上今天已经约 1 : 4，三个做法加起来约 1 : 3。</li>
   </ul>
 </section>
 
@@ -319,7 +319,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <h2 style="border:0;padding-top:0">Round 1 · 2026-12-16 · 出方案，还没选</h2>
     <p><b>起因</b>：首页整体字太少、都是图片；研究兴趣想插在首页某个地方。</p>
     <p><b>画了</b>：研究兴趣三个位置（A About 里、B 独立一节、C Contact 前一条带）；文字比重三个做法（T1 每节介绍段、T2 横排盒子、T3 研究线索）；推荐组合 B + T1 + T2 + T3 和今天的首页并排。</p>
-    <p><b>推荐</b>：B；文字上 T1 + T3 必做，T2 单独定。</p>
+    <p><b>推荐</b>：B + T1 + T2 + T3。量出来只有 T2 能把桌面上的文字 : 图片从约 1 : 16 拉到约 1 : 3；T1、T3 补的是上下文和与研究兴趣的连线。</p>
     <p><b>待你定</b>：</p>
     <ol>
       <li>研究兴趣放 A、B 还是 C？</li>
@@ -438,12 +438,12 @@ const frame=(o,scale,windowed)=>{
   const f=el('div','frame');const sizer=el('div','sizer');const site=el('div','site '+o.w,pageHtml(o));
   if(windowed&&o.only!=='projects'){const fold=el('div','fold','<span>首屏底 · '+H+'</span>');fold.style.top=H+'px';site.appendChild(fold)}
   sizer.appendChild(site);f.appendChild(sizer);
-  f.style.width=W*scale+'px';if(windowed)f.style.height=H*scale+'px';
+  f.style.width=W*scale+'px';if(windowed)f.style.height=H*scale+'px';else f.style.overflow='hidden';
   site.style.transform=`scale(${scale})`;
   frames.push({f,sizer,site,scale,o,windowed});
   return f;
 };
-const fit=()=>frames.forEach(({f,sizer,site,scale,windowed})=>{const h=site.offsetHeight;sizer.style.width=site.offsetWidth*scale+'px';sizer.style.height=h*scale+'px';if(!windowed)f.style.height=h*scale+'px'});
+const fit=()=>frames.forEach(({sizer,site,scale})=>{const h=site.offsetHeight;sizer.style.width=site.offsetWidth*scale+'px';sizer.style.height=h*scale+'px'});
 
 const overflowOf=site=>{const ul=site.querySelector('.links'),hd=site.querySelector('.hd');if(!ul)return 0;const need=[...hd.children].reduce((s,c)=>s+c.scrollWidth,0)+(hd.children.length-1)*parseFloat(getComputedStyle(hd).columnGap)+parseFloat(getComputedStyle(hd).paddingLeft)*2;return Math.round(need-hd.clientWidth)};
 
@@ -476,7 +476,7 @@ const option=(host,{key,title,desc,points,rec,tag},make)=>{
 const m1=document.getElementById('m1');
 [
   {key:'B',ri:'section',rec:true,title:'B · 独立一节，在 About 和 Mars Workbench 之间',desc:'一节 Research：标题，一句研究兴趣（serif，较大），两三句展开，三条线索（关键词 + 一句说明 + 在哪个作品里看得到）。header 和 rail 各多一个。',points:['首屏底能看到 Research 的标题和那一句，和今天能看到 Mars Workbench 标题一样（LAY-3 改成 Research）','三条线索把研究兴趣连到下面的作品，读者知道该用什么眼光看后面的图','手机 header 六个链接放不下，要另定办法（框下方量出的溢出）']},
-  {key:'A',ri:'about',title:'A · 放进 About，在角色词下面',desc:'一条短 hairline，kicker RESEARCH INTEREST，一句研究兴趣，三个关键词。不加节、不加链接。',points:['改动最小，首屏就能读到','About 变挤，Mars Workbench 标题被推出首屏（违反 about-section LAY-3）','没地方说研究兴趣怎么连到作品']},
+  {key:'A',ri:'about',title:'A · 放进 About，在角色词下面',desc:'一条短 hairline，kicker RESEARCH INTEREST，一句研究兴趣，三个关键词。不加节、不加链接。',points:['改动最小，首屏就能读到','量过：两种宽度下 Mars Workbench 标题仍在首屏，LAY-3 不受影响','About 从「你是谁」变成「你是谁 + 你想研究什么」，变挤（Principles 4.3）','没地方说研究兴趣怎么连到作品']},
   {key:'C',ri:'band',title:'C · Contact 前的一条带',desc:'看完作品之后，一条较矮的带：一句研究兴趣、关键词、一句「接下来想研究什么」，然后是 Contact。',points:['叙事顺：先看做了什么，再看下一步想研究什么','审阅人很可能滚不到这里（Principles 4.1）','不加 header 链接，读者也跳不过来']},
 ].forEach(v=>option(m1,v,()=>[cell('桌面 1280 × 800',{w:'d',ri:v.ri},0.5,true),cell('手机 390 × 844',{w:'p',ri:v.ri},0.62,true)]));
 
@@ -486,7 +486,7 @@ const m2=document.getElementById('m2');
   {title:'Before · 今天',tag:'对照',desc:'Projects 一节的前两个盒子：1280 宽时每个盒子是约 741 × 556 的整宽图，下面一行标题、两行描述。',o:{}},
   {title:'T1 · 每节一段介绍',rec:true,tag:'推荐',desc:'tagline 下面加两三句 serif 介绍（最宽 62 个字符），说这一节是什么、为什么、看点在哪。每节都加：Mars Workbench、Projects、Work。',o:{lede:true},points:['改动最小，读者在看图之前先读到上下文','文字要你写']},
   {title:'T3 · 每个盒子一条研究线索',rec:true,tag:'推荐',desc:'描述下面一行 mono：红点 + 关键词，说明这个作品连着哪条研究兴趣。配 B 时点了滚到 Research。',o:{thread:true},points:['字不多，但每张图都多了一个「为什么」','哪个作品对应哪个关键词要你填']},
-  {title:'T2 · 桌面上图文横排',tag:'单独定',desc:'桌面盒子里图在左 52%、字在右：标题、完整描述（不截两行）、meta 行（角色 · 年份 · 技术栈）、View more 在底部。手机还是上图下字。',o:{side:true},points:['唯一真正改变比例的一步：每个盒子的图从约 556 px 高降到约 290 px 高','改的是共用的 display box，影响 Product、Projects、Work 三节和 1440 的两列','多出来的描述和 meta 要你写']},
+  {title:'T2 · 桌面上图文横排',rec:true,tag:'推荐 · 影响最大',desc:'桌面盒子里图在左 52%、字在右：标题、完整描述（不截两行）、meta 行（角色 · 年份 · 技术栈）、View more 在底部。手机还是上图下字。',o:{side:true},points:['唯一真正改变比例的一步：每个盒子的图从约 556 px 高降到约 290 px 高','改的是共用的 display box，影响 Product、Projects、Work 三节和 1440 的两列','多出来的描述和 meta 要你写']},
 ].forEach(v=>option(m2,v,()=>[cell('桌面 1280 · Projects',{w:'d',only:'projects',...v.o},0.5,false),cell('手机 390 · Projects',{w:'p',only:'projects',...v.o},0.62,false)]));
 
 /* Module 3: together */
