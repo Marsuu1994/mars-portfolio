@@ -40,6 +40,14 @@ const [{label: DESIGN}] = PRODUCT_BOXES;
 const [{label: APP}] = WORK_BOXES;
 const ONE_OF_EACH = [DESIGN, APP];
 
+/** A case with a short description, and no page of its own */
+const ONE_CASE = {
+  key: 'case',
+  drawing: <svg />,
+  title: 'A title',
+  description: 'A short one',
+};
+
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
@@ -228,13 +236,6 @@ describe('display box', () => {
     const WITH_PAGE = 'With a page';
     const WITHOUT_PAGE = 'Without a page';
     const SHORT = 'Short';
-    /** A case with a short description, and no page of its own */
-    const ONE_CASE = {
-      key: 'case',
-      drawing: <svg />,
-      title: 'A title',
-      description: 'A short one',
-    };
 
     const renderBoxes = () =>
       render(
@@ -299,22 +300,16 @@ describe('display box', () => {
     // stand in for one that doesn't, under the home page's real header.
     const FIRST = 'First without a page';
     const SECOND = 'Second without a page';
-    const NO_PAGE_CASE = {
-      key: 'case',
-      drawing: <svg />,
-      title: 'A title',
-      description: 'A short one',
-    };
 
     const renderUnderHeader = () =>
       render(
         <>
           <SiteHeader sections={SECTIONS} currentIndex={0} />
           {/* Clear of the fixed header, so each box shows whole */}
-          <main style={{paddingTop: 120}}>
+          <main className="pt-[120px]">
             <ComingSoonBanner>
-              <DisplayBox name={FIRST} cases={[NO_PAGE_CASE]} />
-              <DisplayBox name={SECOND} cases={[NO_PAGE_CASE]} />
+              <DisplayBox name={FIRST} cases={[ONE_CASE]} />
+              <DisplayBox name={SECOND} cases={[ONE_CASE]} />
             </ComingSoonBanner>
           </main>
         </>,
