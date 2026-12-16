@@ -332,18 +332,18 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     // 4:3, the drawings' pen: firm lines in --line with the gold halo, words in ink
     var rings = '';
     for (var day = 0; day < 7; day++) {
-      var cx = 262 + day * 17;
+      var cx = 271 + day * 16.5;
       rings += '<circle cx="' + cx + '" cy="168" r="6" class="quiet"/>';
       if (day < 3) rings += '<circle cx="' + cx + '" cy="168" r="6" class="fline"/>';
       if (day === 3) rings += '<path d="M' + cx + ' 162 A6 6 0 0 1 ' + (cx + 6) + ' 168" class="fline"/>';
     }
     return '<svg class="c-fig" viewBox="0 0 400 300" role="img" aria-label="Habits, project steps and one-offs go into this week’s plan, which Claude can write over MCP, and the plan lands on the board, where a ring for each day fills">' +
       // Claude, top middle
-      '<rect x="150" y="18" width="100" height="46" rx="8" class="fbox"/>' +
-      '<text x="200" y="36" text-anchor="middle" class="slbl">CLAUDE</text>' +
-      '<line x1="166" y1="46" x2="222" y2="46" class="quiet"/><line x1="166" y1="54" x2="206" y2="54" class="quiet"/>' +
-      '<path d="M200 64 V 104" class="fdash"/><path d="M195 98 L200 104 L205 98" class="fline"/>' +
-      '<text x="208" y="88" class="sm">MCP</text>' +
+      '<rect x="134" y="18" width="100" height="46" rx="8" class="fbox"/>' +
+      '<text x="184" y="36" text-anchor="middle" class="slbl">CLAUDE</text>' +
+      '<line x1="150" y1="46" x2="206" y2="46" class="quiet"/><line x1="150" y1="54" x2="190" y2="54" class="quiet"/>' +
+      '<path d="M184 64 V 104" class="fdash"/><path d="M179 98 L184 104 L189 98" class="fline"/>' +
+      '<text x="192" y="88" class="sm">MCP</text>' +
       // Three kinds of work, left
       '<text x="20" y="104" class="slbl">HABITS</text>' +
       '<circle cx="24" cy="120" r="4" class="ffill"/><circle cx="38" cy="120" r="4" class="ffill"/><circle cx="52" cy="120" r="4" class="quiet"/><circle cx="66" cy="120" r="4" class="quiet"/>' +
@@ -352,20 +352,20 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
       '<text x="20" y="216" class="slbl">ONE-OFFS</text>' +
       '<rect x="20" y="226" width="44" height="44" class="fbox"/><path d="M42 226 V270 M20 248 H64" class="fline"/><rect x="25" y="231" width="12" height="12" class="redf"/>' +
       // Arrows into this week
-      '<path d="M116 118 C 136 118 140 140 150 146" class="fline"/><path d="M116 176 H 150" class="fline"/><path d="M72 246 C 120 246 136 200 150 192" class="fline"/>' +
+      '<path d="M84 120 C 120 120 126 140 140 146" class="fline"/><path d="M116 176 H 140" class="fline"/><path d="M72 248 C 116 248 124 200 140 192" class="fline"/>' +
       // This week
-      '<rect x="150" y="110" width="100" height="96" rx="4" class="fbox"/>' +
-      '<text x="200" y="128" text-anchor="middle" class="slbl">THIS WEEK</text>' +
-      '<line x1="164" y1="146" x2="236" y2="146" class="quiet"/><line x1="164" y1="160" x2="226" y2="160" class="quiet"/><line x1="164" y1="174" x2="232" y2="174" class="quiet"/><line x1="164" y1="188" x2="214" y2="188" class="quiet"/>' +
-      '<path d="M250 158 H 254" class="fline"/>' +
+      '<rect x="140" y="110" width="88" height="96" rx="4" class="fbox"/>' +
+      '<text x="184" y="128" text-anchor="middle" class="slbl">THIS WEEK</text>' +
+      '<line x1="152" y1="146" x2="216" y2="146" class="quiet"/><line x1="152" y1="160" x2="206" y2="160" class="quiet"/><line x1="152" y1="174" x2="212" y2="174" class="quiet"/><line x1="152" y1="188" x2="196" y2="188" class="quiet"/>' +
+      '<path d="M228 158 H 252" class="fline"/><path d="M247 153 L252 158 L247 163" class="fline"/>' +
       // The board, right
-      '<rect x="254" y="110" width="128" height="160" rx="4" class="fbox"/>' +
-      '<text x="318" y="128" text-anchor="middle" class="slbl">BOARD</text>' +
-      '<path d="M254 182 H 382" class="quiet"/>' +
+      '<rect x="258" y="110" width="126" height="160" rx="4" class="fbox"/>' +
+      '<text x="321" y="128" text-anchor="middle" class="slbl">BOARD</text>' +
+      '<path d="M258 184 H 384" class="quiet"/>' +
       rings +
-      '<text x="266" y="200" class="sm">Todo · Today</text>' +
-      '<rect x="266" y="208" width="104" height="16" rx="2" class="fbox"/><rect x="266" y="230" width="104" height="16" rx="2" class="fbox"/>' +
-      '<rect x="266" y="208" width="3" height="16" class="redf"/>' +
+      '<text x="270" y="202" class="sm">Todo · Today</text>' +
+      '<rect x="270" y="210" width="102" height="16" rx="2" class="fbox"/><rect x="270" y="232" width="102" height="16" rx="2" class="fbox"/>' +
+      '<rect x="270" y="210" width="3" height="16" class="redf"/>' +
       '</svg>';
   }
 
