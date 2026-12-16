@@ -121,6 +121,20 @@ const shareStillDrawn = (
   return drawn === 0 ? 0 : still / drawn;
 };
 
+/** How far the content shifts down in the test that moves it */
+const CONTENT_SHIFT = 300;
+
+/** By the demo and Product's boxes, by Work's boxes, and by Contact's addresses, fireworks never draw on what they keep off, for a while */
+const expectNeverDrawnOnKeptOffParts = async () => {
+  for (const section of [PRODUCT, WORK, CONTACT]) {
+    await scrollSectionTo(section, 0);
+    for (let frame = 0; frame < 40; frame++) {
+      await nextFrames(3);
+      expect(await drawnOn(keptOffParts())).toBe(0);
+    }
+  }
+};
+
 const wait = (milliseconds: number) =>
   new Promise(resolve => setTimeout(resolve, milliseconds));
 
@@ -179,14 +193,16 @@ describe('Fireworks', () => {
         expect(inMargins).toBeGreaterThan(0);
         return;
       }
-      // By the demo and Product's boxes, by Work's boxes, and by Contact's addresses
-      for (const section of [PRODUCT, WORK, CONTACT]) {
-        await scrollSectionTo(section, 0);
-        for (let frame = 0; frame < 40; frame++) {
-          await nextFrames(3);
-          expect(await drawnOn(keptOffParts())).toBe(0);
-        }
-      }
+      await expectNeverDrawnOnKeptOffParts();
+    });
+
+    it("home:FW-7-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts", async () => {
+      if (!isPhone()) return;
+      await renderHomePage();
+      await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
+      // Everything on the sheet moves down, after fireworks have gone off around where it was
+      document.querySelector('main')!.style.paddingTop = `${CONTENT_SHIFT}px`;
+      await expectNeverDrawnOnKeptOffParts();
     });
 
     it("home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline", async () => {
