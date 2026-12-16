@@ -7,7 +7,7 @@
   - Title: **Work**.
   - Tagline: one line under the title. It is a placeholder until the owner writes it.
   - Cases: three, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case, with a level arrow between two boxes on desktop and zoom lines between them on a phone.
-- Case: one hard problem from Mars's work, at one level: an app, the systems behind it, and a platform. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text, which are placeholders until the owner writes them. Each case has a page of its own.
+- Case: one hard problem from Mars's work, at one level: an app, the systems behind it, and a platform. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text, which are placeholders until the owner writes them.
 - Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye ([README.md](./README.md) › Displayed objects).
 - Level arrow: on desktop, a thin red dashed arrow between two boxes, pointing to the next, bigger level.
 - Zoom lines: on a phone, two thin red dashed lines between two boxes, running from the bottom corners of the upper box out to the top corners of the wider box below, as if a camera pulled back: they show that the next level is bigger.

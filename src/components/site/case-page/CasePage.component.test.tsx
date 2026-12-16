@@ -7,7 +7,9 @@ import {
   PROJECT_CASE_PAGES,
   WORK_CASE_PAGES,
 } from '@/content/casePages';
-import {ProductCaseSlug} from '@/content/productSection';
+import {ProductCaseSlug, SECTION_CARDS} from '@/content/productSection';
+import {PROJECTS} from '@/content/projectsSection';
+import {WORK_CASES} from '@/content/workSection';
 import {HOME_PATH, SectionId} from '@/content/sections';
 import {
   article,
@@ -93,28 +95,45 @@ const expectMoreCases = (
       expect(boxes[i].left).toBeGreaterThan(boxes[i - 1].right);
     }
   }
+  if (!isPhone()) {
+    // Each a third of the column's width, whether two cases or three
+    const column = boxOf(section).width;
+    for (const {width} of boxes) {
+      expect(width).toBeGreaterThan(column / 4);
+      expect(width).toBeLessThanOrEqual(column / 3);
+    }
+  }
 };
 
-/** Each section's case pages, with the words the spec gives its way back and its more cases (HD-2-2, MORE-3) */
+/** A section's cases as the home page shows them, in order: each with the name of its card or box, and its page's address */
+const casesAsShown = (
+  boxes: readonly {name: string; cases: readonly {href?: string}[]}[],
+) => boxes.flatMap(({name, cases}) => cases.map(({href}) => ({name, href})));
+
+/** Each section's case pages, with the words the spec gives its way back and its more cases (HD-2-2, MORE-3), and its cases as the section shows them */
 const SECTION_PAGES: readonly {
   collection: CaseCollection;
   backLabel: string;
   moreHeading: string;
+  shownInSection: readonly {name: string; href?: string}[];
 }[] = [
   {
     collection: PRODUCT_CASE_PAGES,
     backLabel: BACK_TO_WORKBENCH,
     moreHeading: MORE_FROM_WORKBENCH,
+    shownInSection: casesAsShown(SECTION_CARDS),
   },
   {
     collection: PROJECT_CASE_PAGES,
     backLabel: 'Projects',
     moreHeading: 'More projects',
+    shownInSection: casesAsShown(PROJECTS),
   },
   {
     collection: WORK_CASE_PAGES,
     backLabel: 'Work',
     moreHeading: 'More from my work',
+    shownInSection: casesAsShown(WORK_CASES),
   },
 ];
 
@@ -278,7 +297,7 @@ describe('case page', () => {
       }
     });
 
-    it('case-page:MORE-1 case-page:MORE-1-1 case-page:MORE-1-2 case-page:MORE-2 case-page:MORE-3 More from Mars Workbench shows the other three cases in the section order, each with its drawing, card name, title and lede: three in a row on desktop, one under the other on a phone; each leads to its page', () => {
+    it('case-page:MORE-1 case-page:MORE-1-1 case-page:MORE-1-2 case-page:MORE-2 case-page:MORE-3 more cases on a product case page shows the other three cases in the section order under More from Mars Workbench, each with its drawing, card name, title and lede: side by side on desktop, one under the other on a phone; each leads to its page', () => {
       const {others} = casePageOf(ENGINEERING);
       expect(others.map(({kicker}) => kicker)).toEqual([
         'Design',
@@ -335,24 +354,36 @@ describe('case page', () => {
   describe('in each section', () => {
     it.each(SECTION_PAGES)(
       'case-page:HD-2-2 case-page:ART-3 case-page:MORE-1 case-page:MORE-1-1 case-page:MORE-1-2 case-page:MORE-3 every case page of a section leads back to it, heads its article with its card or box name, and ends with the section other cases under the section own heading: $backLabel',
-      async ({collection, backLabel, moreHeading}) => {
+      async ({collection, backLabel, moreHeading, shownInSection}) => {
         const {section, entries} = collection;
-        for (const {slug} of entries) {
+        // A page for every case the section shows, in the section's order
+        expect(entries.map(({href}) => href)).toEqual(
+          shownInSection.map(({href}) => href),
+        );
+        for (const {slug, href} of entries) {
           const {unmount} = await renderCasePage(slug, collection);
           const {
-            entry: {kicker, title, lede},
+            entry: {title, lede},
             others,
           } = casePageOf(slug, collection);
           expect(backToSection(backLabel).element().getAttribute('href')).toBe(
             `${HOME_PATH}#${section}`,
           );
+          const boxName = shownInSection.find(
+            shown => shown.href === href,
+          )!.name;
           const [shownKicker, shownTitle, shownLede] = Array.from(
             articleHead().children,
           );
           expect(
             [shownKicker, shownTitle, shownLede].map(part => part.textContent),
-          ).toEqual([kicker, title, lede]);
-          expect(others).toHaveLength(entries.length - 1);
+          ).toEqual([boxName, title, lede]);
+          // The other cases, in the order the section shows them
+          expect(others.map(other => other.href)).toEqual(
+            shownInSection
+              .filter(shown => shown.href !== href)
+              .map(shown => shown.href),
+          );
           expectMoreCases(moreHeading, others);
           await unmount();
         }

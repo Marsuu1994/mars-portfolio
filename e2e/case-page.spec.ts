@@ -36,7 +36,7 @@ const ENGINEERING_CARD = SECTION_CARDS.find(
 
 const articleTitle = (page: Page) => page.getByRole('heading', {level: 1});
 const moreCases = (page: Page, heading: string) =>
-  page.getByRole('navigation', {name: heading});
+  page.getByRole('navigation', {name: heading, exact: true});
 
 /** Wait until the page is at its top, with `title` as its article's title. */
 const expectCasePageAtTop = async (page: Page, title: string) => {
@@ -58,7 +58,10 @@ const openFromBox = async (page: Page, section: Section, name: string) => {
 
 /** Click the header's way back, and wait for the section's title just below the header */
 const goBackTo = async (page: Page, label: string, section: Section) => {
-  await page.getByRole('banner').getByRole('link', {name: label}).click();
+  await page
+    .getByRole('banner')
+    .getByRole('link', {name: label, exact: true})
+    .click();
   await expect(page).toHaveURL(new RegExp(`/#${section.id}$`));
   // The section starts at the window's top, its title just below the header
   await expect

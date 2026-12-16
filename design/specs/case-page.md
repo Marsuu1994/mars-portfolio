@@ -50,7 +50,7 @@
 
 - **MORE-3** More cases' heading names the case's section: **More from Mars Workbench** on a product case's page, **More projects** on a project's and **More from my work** on a work case's.
 - **MORE-1** Under its heading, more cases shows every other case of the case's section, in the order the section shows them, each with its drawing, its card name or box name, its title and its lede (ART-7):
-  - **MORE-1-1** desktop: in one row, at most three to a row;
+  - **MORE-1-1** desktop: side by side in one row, each a third of the column's width; with two cases, the last third stays empty;
   - **MORE-1-2** phone: one under the other.
 - **MORE-2** Each of them leads to its case's page.
 

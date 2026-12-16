@@ -14,7 +14,6 @@ import {
 import {
   HOME_BOXES,
   PRODUCT_BOXES,
-  PROJECT_BOXES,
   WORK_BOXES,
   bannerBox,
   banners,
@@ -33,14 +32,13 @@ import {
 import {ComingSoonBanner} from './ComingSoonBanner';
 import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 import {DisplayBox} from './DisplayBox';
+import {SiteHeader} from '@/components/site/page-shell/SiteHeader';
+import {SECTIONS} from '@/content/sections';
 
 /** A product section card and a Work box: the box shows the same in both sections */
 const [{label: DESIGN}] = PRODUCT_BOXES;
-const [{label: APP}, {label: SYSTEMS}] = WORK_BOXES;
-const [{label: PORTFOLIO}] = PROJECT_BOXES;
+const [{label: APP}] = WORK_BOXES;
 const ONE_OF_EACH = [DESIGN, APP];
-/** Boxes in two sections whose things have no page of their own yet: View more shows the banner */
-const BANNER_BOXES = [APP, PORTFOLIO];
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
@@ -222,67 +220,6 @@ describe('display box', () => {
         expect(window.location.href).toBe(addressAtRest);
       }
     });
-
-    it('display-box:BOX-9 display-box:A2 display-box:BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
-      for (const label of BANNER_BOXES) {
-        viewMore(label).scrollIntoView({block: 'center', behavior: 'instant'});
-        await nextFrames(2);
-        const scrollAtRest = window.scrollY;
-        const boxAtRest = boxOf(displayBox(label).element());
-        expect(banners()).toHaveLength(0);
-        pressViewMore(label);
-        const pressedAt = performance.now();
-        await expect.poll(() => banners().length).toBe(1);
-        await expectMotion(bannerBox, {name: 'fade-in', duration: 200});
-
-        const {top, left, width} = boxOf(bannerBox());
-        const headerBottom = boxOf(header()).bottom;
-        expect(top).toBeGreaterThanOrEqual(headerBottom);
-        expect(top - headerBottom).toBeLessThan(40);
-        expect(Math.abs(left + width / 2 - window.innerWidth / 2)).toBeLessThan(
-          1,
-        );
-        // Nothing moves aside for it
-        expect(window.scrollY).toBe(scrollAtRest);
-        expect(boxOf(displayBox(label).element())).toEqual(boxAtRest);
-
-        await expect
-          .poll(() => motionsOn(bannerBox()), {interval: 16, timeout: 3000})
-          .toContainEqual({name: 'fade-out', duration: 200});
-        const shownFor = performance.now() - pressedAt;
-        expect(shownFor).toBeGreaterThan(1200);
-        expect(shownFor).toBeLessThan(1700);
-        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-        // Once it has gone, the page is as it was
-        expect(window.scrollY).toBe(scrollAtRest);
-        expect(boxOf(displayBox(label).element())).toEqual(boxAtRest);
-      }
-    });
-
-    it('display-box:BOX-10 pressing View more while the banner shows, in the same section or another, keeps the one banner and starts its time again', async () => {
-      pressViewMore(APP);
-      await expect.poll(() => banners().length).toBe(1);
-      await wait(400);
-      pressViewMore(PORTFOLIO);
-      await nextFrames(4);
-      expect(banners()).toHaveLength(1);
-      await wait(400);
-      pressViewMore(SYSTEMS);
-      const pressedAgainAt = performance.now();
-      await nextFrames(4);
-      expect(banners()).toHaveLength(1);
-
-      // Past the 1.3 s of the first press, the banner still shows
-      await wait(800);
-      expect(banners()).toHaveLength(1);
-      expect(opacityOf(bannerBox())).toBe('1');
-      expect(motionsOn(bannerBox())).toEqual([]);
-
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      const shownFor = performance.now() - pressedAgainAt;
-      expect(shownFor).toBeGreaterThan(1200);
-      expect(shownFor).toBeLessThan(2000);
-    });
   });
 
   describe('on its own', () => {
@@ -357,19 +294,116 @@ describe('display box', () => {
     });
   });
 
-  describe('under reduced motion', () => {
-    beforeEach(async () => {
-      await commands.emulateMedia({reducedMotion: 'reduce'});
-      await renderHomePage();
+  describe("below the home page's header, on boxes whose things have no page yet", () => {
+    // Every box on the home page now opens a page of its own, so these boxes
+    // stand in for one that doesn't, under the home page's real header.
+    const FIRST = 'First without a page';
+    const SECOND = 'Second without a page';
+    const NO_PAGE_CASE = {
+      key: 'case',
+      drawing: <svg />,
+      title: 'A title',
+      description: 'A short one',
+    };
+
+    const renderUnderHeader = () =>
+      render(
+        <>
+          <SiteHeader sections={SECTIONS} currentIndex={0} />
+          {/* Clear of the fixed header, so each box shows whole */}
+          <main style={{paddingTop: 120}}>
+            <ComingSoonBanner>
+              <DisplayBox name={FIRST} cases={[NO_PAGE_CASE]} />
+              <DisplayBox name={SECOND} cases={[NO_PAGE_CASE]} />
+            </ComingSoonBanner>
+          </main>
+        </>,
+      );
+
+    describe('with motion allowed', () => {
+      beforeEach(async () => {
+        await renderUnderHeader();
+      });
+
+      it('display-box:BOX-9 display-box:A2 display-box:BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
+        for (const label of [FIRST, SECOND]) {
+          viewMore(label).scrollIntoView({
+            block: 'center',
+            behavior: 'instant',
+          });
+          await nextFrames(2);
+          const scrollAtRest = window.scrollY;
+          const boxAtRest = boxOf(displayBox(label).element());
+          expect(banners()).toHaveLength(0);
+          pressViewMore(label);
+          const pressedAt = performance.now();
+          await expect.poll(() => banners().length).toBe(1);
+          await expectMotion(bannerBox, {name: 'fade-in', duration: 200});
+
+          const {top, left, width} = boxOf(bannerBox());
+          const headerBottom = boxOf(header()).bottom;
+          expect(top).toBeGreaterThanOrEqual(headerBottom);
+          expect(top - headerBottom).toBeLessThan(40);
+          expect(
+            Math.abs(left + width / 2 - window.innerWidth / 2),
+          ).toBeLessThan(1);
+          // Nothing moves aside for it
+          expect(window.scrollY).toBe(scrollAtRest);
+          expect(boxOf(displayBox(label).element())).toEqual(boxAtRest);
+
+          await expect
+            .poll(() => motionsOn(bannerBox()), {interval: 16, timeout: 3000})
+            .toContainEqual({name: 'fade-out', duration: 200});
+          const shownFor = performance.now() - pressedAt;
+          expect(shownFor).toBeGreaterThan(1200);
+          expect(shownFor).toBeLessThan(1700);
+          await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
+          // Once it has gone, the page is as it was
+          expect(window.scrollY).toBe(scrollAtRest);
+          expect(boxOf(displayBox(label).element())).toEqual(boxAtRest);
+        }
+      });
+
+      it('display-box:BOX-10 pressing View more while the banner shows, on the same box or another, keeps the one banner and starts its time again', async () => {
+        pressViewMore(FIRST);
+        await expect.poll(() => banners().length).toBe(1);
+        await wait(400);
+        pressViewMore(FIRST);
+        await nextFrames(4);
+        expect(banners()).toHaveLength(1);
+        await wait(400);
+        pressViewMore(SECOND);
+        const pressedAgainAt = performance.now();
+        await nextFrames(4);
+        expect(banners()).toHaveLength(1);
+
+        // Past the 1.3 s of the first press, the banner still shows
+        await wait(800);
+        expect(banners()).toHaveLength(1);
+        expect(opacityOf(bannerBox())).toBe('1');
+        expect(motionsOn(bannerBox())).toEqual([]);
+
+        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
+        const shownFor = performance.now() - pressedAgainAt;
+        expect(shownFor).toBeGreaterThan(1200);
+        expect(shownFor).toBeLessThan(2000);
+      });
     });
 
-    it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
-      const motions = mostMotionsDuring(document, 1800);
-      pressViewMore(APP);
-      await expect.poll(() => banners().length).toBe(1);
-      expect(opacityOf(bannerBox())).toBe('1');
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      expect(await motions).toBe(0);
+    describe('under reduced motion', () => {
+      beforeEach(async () => {
+        await commands.emulateMedia({reducedMotion: 'reduce'});
+        await renderUnderHeader();
+      });
+
+      it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
+        const motions = mostMotionsDuring(document, 1800);
+        pressViewMore(FIRST);
+        await expect.poll(() => banners().length).toBe(1);
+        expect(opacityOf(bannerBox())).toBe('1');
+        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
+        expect(await motions).toBe(0);
+      });
     });
   });
 });

@@ -30,7 +30,7 @@ export const renderCasePage = (
 export const caseBrand = () => page.getByRole('link', {name: CASE_BRAND_LABEL});
 /** The header's way back to the case's section: its arrow is only drawn, so its name is the words */
 export const backToSection = (label: string) =>
-  page.getByRole('banner').getByRole('link', {name: label});
+  page.getByRole('banner').getByRole('link', {name: label, exact: true});
 export const article = () => page.getByRole('article').element() as HTMLElement;
 export const articleTitle = () => page.getByRole('heading', {level: 1});
 /** The article's head: its card's or box's name, title, lede and byline */
@@ -42,7 +42,7 @@ export const hero = () => article().querySelector('figure') as HTMLElement;
 export const articleBody = () => hero().nextElementSibling as HTMLElement;
 /** More cases, by its heading */
 export const moreCases = (heading: string) =>
-  page.getByRole('navigation', {name: heading});
+  page.getByRole('navigation', {name: heading, exact: true});
 /** The links to the other cases, in order */
 export const moreCaseLinks = (heading: string) =>
   moreCases(heading).getByRole('link').elements() as HTMLAnchorElement[];
