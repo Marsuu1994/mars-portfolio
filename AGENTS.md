@@ -13,7 +13,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
 - Interactive components: Radix Primitives (Styling)
-- Tests: Vitest (unit, and component in browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes)
+- Tests: Vitest (unit, and component in Chromium's browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes, in Chromium and WebKit)
 - Language: TypeScript
 
 ## Project Structure
@@ -199,5 +199,5 @@ npm run check:spec   # Every item in a spec is held by a test that names it (CI)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only
-npm run test:e2e     # Playwright: every page, both widths, both themes (CI); reuses a running dev server
+npm run test:e2e     # Playwright: every page, both widths, both themes, in Chromium and WebKit (CI); reuses a running dev server
 ```

@@ -98,7 +98,7 @@ jobs:
       - name: Node and dependencies
         uses: ./.github/actions/setup
       - name: Chromium
-        uses: ./.github/actions/chromium
+        uses: ./.github/actions/browsers
       # Each component test renders in Chromium, against the site's CSS, on a
       # desktop window and on a phone's touch screen.
       - name: Run component tests
@@ -113,10 +113,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Node and dependencies
         uses: ./.github/actions/setup
-      - name: Chromium
-        uses: ./.github/actions/chromium
+      - name: Chromium and WebKit
+        uses: ./.github/actions/browsers
+        with:
+          browsers: chromium webkit
       # Builds and starts production, then runs every page at both widths and
-      # in both themes.
+      # in both themes, in Chromium and in WebKit (Safari's engine).
       - name: Run end-to-end tests
         run: npm run test:e2e
       - name: Upload the report and traces

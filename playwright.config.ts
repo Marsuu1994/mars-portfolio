@@ -1,6 +1,6 @@
 // Adapted from mars-workbench@3f741cc playwright.config.ts: no local stack, no
 // sign-in, no Design Console project.
-import {defineConfig} from '@playwright/test';
+import {defineConfig, devices} from '@playwright/test';
 import {preinstalledChromiumPath} from './test/preinstalledChromium';
 
 const BASE_URL = 'http://localhost:3000';
@@ -14,6 +14,32 @@ const MOBILE = {
   hasTouch: true,
 };
 
+/**
+ * Chromium, the engine CI's other browser tests run in: every page at both
+ * widths and in both themes.
+ */
+const CHROMIUM = {launchOptions: {executablePath: preinstalledChromiumPath}};
+const chromiumProjects = [
+  {name: 'desktop', use: {...CHROMIUM, ...DESKTOP}},
+  {name: 'mobile', use: {...CHROMIUM, ...MOBILE}},
+  {name: 'desktop-dark', use: {...CHROMIUM, ...DESKTOP, colorScheme: 'dark'}},
+  {name: 'mobile-dark', use: {...CHROMIUM, ...MOBILE, colorScheme: 'dark'}},
+] as const;
+
+/**
+ * WebKit, Safari's engine and the only one on an iPhone, so a page that
+ * breaks in Safari fails CI too. Each width keeps Chromium's window, so a
+ * test branches the same way, with Safari's own user agent and pixel ratio.
+ */
+const SAFARI_DESKTOP = {...devices['Desktop Safari'], ...DESKTOP};
+const SAFARI_PHONE = {...devices['iPhone 14'], ...MOBILE};
+const webkitProjects = [
+  {name: 'webkit-desktop', use: SAFARI_DESKTOP},
+  {name: 'webkit-mobile', use: SAFARI_PHONE},
+  {name: 'webkit-desktop-dark', use: {...SAFARI_DESKTOP, colorScheme: 'dark'}},
+  {name: 'webkit-mobile-dark', use: {...SAFARI_PHONE, colorScheme: 'dark'}},
+] as const;
+
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
@@ -22,15 +48,8 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: 'retain-on-failure',
-    launchOptions: {executablePath: preinstalledChromiumPath},
   },
-  // Every page at both widths and in both themes.
-  projects: [
-    {name: 'desktop', use: DESKTOP},
-    {name: 'mobile', use: MOBILE},
-    {name: 'desktop-dark', use: {...DESKTOP, colorScheme: 'dark'}},
-    {name: 'mobile-dark', use: {...MOBILE, colorScheme: 'dark'}},
-  ],
+  projects: [...chromiumProjects, ...webkitProjects],
   webServer: {
     // Locally, a running `npm run dev` is reused.
     command: isCI ? 'npm run build && npm run start' : 'npm run dev',

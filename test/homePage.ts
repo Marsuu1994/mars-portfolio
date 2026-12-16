@@ -16,12 +16,28 @@ import {WIDE_DESKTOP_SCREEN, isPhoneWidth} from './widths';
 export const HOME_PATH = '/';
 
 /**
+ * Workaround (WebKit's Linux port, which Playwright's `webkit` runs): with
+ * the fireworks drawn on an offscreen canvas in a worker, its page process
+ * aborts within seconds in about a third of the journeys, and the test fails
+ * with "Target crashed". Taking the canvas handoff away leaves the page as a
+ * browser without it shows it: no fireworks, which no journey asserts (the
+ * component tests hold them, in Chromium).
+ */
+const withoutFireworks = () => {
+  Reflect.deleteProperty(
+    HTMLCanvasElement.prototype,
+    'transferControlToOffscreen',
+  );
+};
+
+/**
  * Every test fails on a console error, and on a page that scrolls sideways
  * (test/README.md › e2e).
  */
 export const test = base.extend<{pageChecks: void}>({
   pageChecks: [
-    async ({page}, use) => {
+    async ({page, browserName}, use) => {
+      if (browserName === 'webkit') await page.addInitScript(withoutFireworks);
       const errors: string[] = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
@@ -56,9 +72,9 @@ export const isPhone = (page: Page) =>
   isPhoneWidth(page.viewportSize()?.width ?? 0);
 
 /**
- * Resize a `desktop` or `desktop-dark` page to the wide desktop, 1440 px
- * wide, for a journey step whose item differs there (test/README.md › Wide
- * desktop). The page keeps that size for the rest of its test.
+ * Resize a desktop project's page, in either engine, to the wide desktop,
+ * 1440 px wide, for a journey step whose item differs there (test/README.md ›
+ * Wide desktop). The page keeps that size for the rest of its test.
  */
 export const resizeToWideDesktop = async (page: Page) => {
   if (isPhone(page)) {
