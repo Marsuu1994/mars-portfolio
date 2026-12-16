@@ -2,7 +2,11 @@
 # Postgres, no integration job; the spec-coverage and component jobs from
 # mars-workbench@368bed5, with no legacy docs to compare with main.
 name: CI
-on: push
+# Every push; and by hand from the Actions tab, to run every e2e spec on a
+# branch.
+on:
+  push:
+  workflow_dispatch:
 jobs:
   format:
     name: Prettier (Google style)
@@ -115,18 +119,39 @@ jobs:
       matrix:
         engine: [chromium, webkit]
     steps:
+      # The whole history, to find where a branch left main.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Node and dependencies
         uses: ./.github/actions/setup
+      # main, and a run started by hand, run every spec; a branch runs only
+      # the specs its changes since main need (scripts/e2eScope.mts).
+      - name: Specs this run needs
+        id: scope
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            specs=all
+          else
+            specs=$(node scripts/affectedE2e.mts "$(git merge-base origin/main HEAD)" | tr '\n' ' ')
+          fi
+          echo "Specs: ${specs:-none}"
+          echo "specs=$specs" >> "$GITHUB_OUTPUT"
       - name: Browser
+        if: steps.scope.outputs.specs != ''
         uses: ./.github/actions/browsers
         with:
           browsers: ${{ matrix.engine }}
-      # Builds and starts production, then runs every page at both widths and
+      # Builds and starts production, then runs each spec at both widths and
       # in both themes, in this job's engine.
       - name: Run end-to-end tests
-        run: npm run test:e2e -- --project='${{ matrix.engine }}-*'
+        if: steps.scope.outputs.specs != ''
+        env:
+          SPECS: ${{ steps.scope.outputs.specs }}
+        run: |
+          if [ "$SPECS" = all ]; then SPECS=; fi
+          npm run test:e2e -- --project='${{ matrix.engine }}-*' $SPECS
       - name: Upload the report and traces
         if: failure()
         uses: actions/upload-artifact@v4
