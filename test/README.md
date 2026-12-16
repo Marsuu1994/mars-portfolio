@@ -12,7 +12,16 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme and motion), the two screens and the resize to the wide desktop, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, and a sideways swipe with a finger or on a trackpad), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which scrolls any drawing that moves in and out of the window and reads whether its clock moves on;
+- `component/`: the component tests' helpers.
+  - `setup.ts`: the stylesheet, and what every test starts with: the theme, motion and the pointer.
+  - The two screens (`viewports.ts`); `wideDesktop.ts`, which resizes the desktop to the wide desktop and back; and `resizeWindow.ts`, which every resize goes through.
+  - The browser commands the tests call:
+    - `mediaCommands.ts`: the system's light or dark setting, and reduced motion;
+    - `pointerCommands.ts`: holding the mouse button down, resting the pointer in a corner, and a sideways swipe with a finger or on a trackpad;
+    - `screenCommands.ts`: putting back the page's zoom after a resize.
+  - Each page's helpers for finding and measuring its parts.
+  - `carouselCards.tsx`: the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one.
+  - `movingDrawing.ts`: scrolls any drawing that moves in and out of the window, and reads whether its clock moves on.
 - `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
@@ -70,7 +79,7 @@ A displayed object (`design/specs/README.md` › Displayed objects: a drawing, t
 ## Component
 
 - **Two screens**: every component test runs in `component-desktop` (a 1280 × 800 window) and in `component-phone` (390 × 844, a touch screen that can't hover). A test branches on the width where the spec's item does (`isPhone()`), so it is written once.
-- **The real stylesheet**: `test/component/setup.ts` loads `globals.css` and starts each test with no theme picked, the system set to light, motion allowed, and the window at the top. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount.
+- **The real stylesheet**: `test/component/setup.ts` loads `globals.css` and starts each test with no theme picked, the system set to light, motion allowed, the pointer resting in the window's top-left corner, and the window at the top. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount.
 - **Render the whole page when an item needs the page**: the rail needs the sections it tracks, and the fireworks need the sheet and the parts they keep off; `renderHomePage()` renders `/` as the route does.
 - **`next/font` has no build step here**: a component that loads a font gets its fallback (`test/component/nextFontLocal.ts`).
 - **Read what the reader sees**: computed styles, positions, scrolling, the transitions and animations playing (`getAnimations()`), the canvas's pixels. Read the DOM and retry with `expect.poll`.
