@@ -12,7 +12,16 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 
 Shared helpers live here in `test/`:
 
-- `component/`: the component tests' setup (the stylesheet, the starting theme, motion and pointer), the two screens and `resizeWindow`, which every resize from one screen to another goes through, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, resting the pointer in a corner, a sideways swipe with a finger or on a trackpad, and putting back the page's zoom after a resize), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which scrolls any drawing that moves in and out of the window and reads whether its clock moves on;
+- `component/`: the component tests' helpers.
+  - `setup.ts`: the stylesheet, and what every test starts with: the theme, motion and the pointer.
+  - The two screens (`viewports.ts`); `wideDesktop.ts`, which resizes the desktop to the wide desktop and back; and `resizeWindow.ts`, which every resize goes through.
+  - The browser commands the tests call:
+    - `mediaCommands.ts`: the system's light or dark setting, and reduced motion;
+    - `pointerCommands.ts`: holding the mouse button down, resting the pointer in a corner, and a sideways swipe with a finger or on a trackpad;
+    - `screenCommands.ts`: putting back the page's zoom after a resize.
+  - Each page's helpers for finding and measuring its parts.
+  - `carouselCards.tsx`: the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one.
+  - `movingDrawing.ts`: scrolls any drawing that moves in and out of the window, and reads whether its clock moves on.
 - `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
 - `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
