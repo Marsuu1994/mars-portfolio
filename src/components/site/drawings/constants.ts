@@ -32,3 +32,31 @@ export const DIARY_PAINTING = {
   height: 1456,
   shownWidth: 256,
 } as const;
+
+/**
+ * The SVG filter that draws the gold halo on every firm line: the id the
+ * `line-glow` utility in `globals.css` names it by
+ */
+export const LINE_GLOW_FILTER_ID = 'line-glow';
+
+/**
+ * The halo's two shadows, each a blur's standard deviation in the drawing's
+ * own units: the same number a CSS `drop-shadow()` takes, whose blur length
+ * is a standard deviation too, not twice one as a `box-shadow`'s is
+ */
+export const LINE_GLOW_INNER_BLUR = 1.2;
+export const LINE_GLOW_OUTER_BLUR = 3.5;
+
+/**
+ * Where the halo may be drawn, in a drawing's own units: every canvas and
+ * every moving part's small SVG, which runs from -52 to 720, with room for
+ * the outer shadow to fade around a shape on its edge. It is a fixed box,
+ * not one around each shape, since a straight line's box has no height,
+ * and a filter sized to that would draw nothing.
+ */
+export const LINE_GLOW_REGION = {
+  x: -100,
+  y: -100,
+  width: 1000,
+  height: 1000,
+} as const;

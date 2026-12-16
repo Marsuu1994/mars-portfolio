@@ -39,7 +39,7 @@ Every firm line in a drawing carries the gold halo. The colours and the halo's v
 ### How a pen draws one
 
 - Colour: `stroke-line` or `fill-line`; `stroke-line-strong` or `fill-line-strong` where the shape would have been `--ink` rather than `--ink-soft`.
-- Halo: `line-glow`, the utility in `globals.css` that puts the halo on that one shape.
+- Halo: `line-glow`, the utility in `globals.css` that puts the halo on that one shape, drawn by the SVG filter in `common/LineGlowFilter.tsx`, which the root layout draws once in the page.
 - Where: the shared pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen. A new firm line takes the same two classes, as the pens' entries do.
 
 ### Where the halo goes

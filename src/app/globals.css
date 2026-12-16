@@ -20,11 +20,11 @@
   --ink-muted: #6b665e;
   --ink-faint: #a9a49b;
   --wash: #e3dfd6;
-  /* the drawings' firm lines, a warm ink, and their faint gold halo (themes.md › Drawing lines) */
+  /* the drawings' firm lines, a warm ink, and the colours of their faint gold halo's two shadows (themes.md › Drawing lines) */
   --line: #45392a;
   --line-strong: #3a3020;
-  --line-glow: drop-shadow(0 0 1.2px rgba(214, 178, 96, 0.5))
-    drop-shadow(0 0 3.5px rgba(214, 178, 96, 0.22));
+  --line-glow-inner: rgba(214, 178, 96, 0.5);
+  --line-glow-outer: rgba(214, 178, 96, 0.22);
   /* lines, and the tint of a strip that is pointed at */
   --hairline: rgba(27, 26, 24, 0.12);
   --tint: rgba(27, 26, 24, 0.07);
@@ -64,8 +64,8 @@
     --wash: #33312e;
     --line: #f5eedb;
     --line-strong: #f5eedb;
-    --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
-      drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
+    --line-glow-inner: rgba(230, 204, 138, 0.55);
+    --line-glow-outer: rgba(230, 204, 138, 0.18);
     --hairline: rgba(235, 233, 228, 0.12);
     --tint: rgba(235, 233, 228, 0.09);
     --accent: #d8443f;
@@ -101,8 +101,8 @@
   /* the drawings' firm lines, white gold, and their pale gold halo */
   --line: #f5eedb;
   --line-strong: #f5eedb;
-  --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
-    drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
+  --line-glow-inner: rgba(230, 204, 138, 0.55);
+  --line-glow-outer: rgba(230, 204, 138, 0.18);
   --hairline: rgba(235, 233, 228, 0.12);
   --tint: rgba(235, 233, 228, 0.09);
   --accent: #d8443f;
@@ -482,12 +482,18 @@
 /*
  * The gold halo around a drawing's firm line: put on each line, outline or
  * solid shape itself, never on a group or the whole drawing, which would
- * make its words glow too. The shadows' radii are in the drawing's own
- * units, so the halo grows and shrinks with the drawing
+ * make its words glow too. It is the SVG filter `LineGlowFilter` draws once
+ * in the page, whose id this names; its shadows' radii are in the drawing's
+ * own units, so the halo grows and shrinks with the drawing
  * (design/design-language/themes.md › Drawing lines).
+ *
+ * Workaround (WebKit): a CSS `drop-shadow()` would do, but WebKit applies a
+ * CSS filter only to an <svg> itself, never to a shape inside it, so Safari
+ * and every iPhone browser drew no halo at all. A filter referenced by URL
+ * does reach the shapes. https://bugs.webkit.org/show_bug.cgi?id=246106
  */
 @utility line-glow {
-  filter: var(--line-glow);
+  filter: url(#line-glow);
 }
 
 /* The fine grain of both papers */
