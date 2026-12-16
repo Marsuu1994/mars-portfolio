@@ -164,7 +164,16 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names, every promise awaited, destructuring, and a drawing's firm line colours only in `firmPen(...)`; the site's own rules live in `scripts/eslint/`.
+- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored).
+- **ESLint owns correctness**; the site's own rules live in `scripts/eslint/`:
+  - no `any`;
+  - no `console.log` (`console.error` / `warn` allowed);
+  - named exports and `const` arrow components (Next.js convention files excepted);
+  - one component per file;
+  - no single-letter names;
+  - every promise awaited;
+  - destructuring (Coding Conventions › General);
+  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
 - CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite — run all but Playwright before pushing (Version Control).
 
 ## Version Control
