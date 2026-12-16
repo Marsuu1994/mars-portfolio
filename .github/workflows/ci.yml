@@ -134,7 +134,8 @@ jobs:
           if [ "$GITHUB_REF" = refs/heads/main ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             specs=all
           else
-            specs=$(node scripts/affectedE2e.mts "$(git merge-base origin/main HEAD)" | tr '\n' ' ')
+            # xargs joins the lines with spaces and trims the last one off.
+            specs=$(node scripts/affectedE2e.mts "$(git merge-base origin/main HEAD)" | xargs)
           fi
           echo "Specs: ${specs:-none}"
           echo "specs=$specs" >> "$GITHUB_OUTPUT"
