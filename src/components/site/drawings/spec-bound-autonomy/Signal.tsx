@@ -53,7 +53,7 @@ export const Signal = ({
       playLength={playLength}
     >
       <g transform={`translate(${x} ${y})`}>
-        <GlowDot dotClassName={PEN.signal} glowClassName={PEN.signalGlow} />
+        <GlowDot dotPen={PEN.signal} glowPen={PEN.signalGlow} />
       </g>
     </MovingPart>
   );
