@@ -297,7 +297,6 @@ owner 问逐字匹配命中率太低，能不能模糊搜。用一个不提交�
   - 输出：对改到的每一块，列出别的文件里最像的 3 块，余弦 ≥ 0.15（标准答案里最低的一对是 0.15），跳过模板表里的文件。
   - 只报告，不报错。进 job summary，交给 `doc-reviewer` 判断（› 四、判断层 › 它查什么，怎么判）。
   - 测试：把这 6 对做成 fixture，要求每对的另一半在前 3 名里。
-- **顺带发现**：排名靠前的块里有几处这次审查也列了（› 五、审查），比如 AGENTS.md › Tooling 和 › Before every push 第 4 条都列一遍 CI 命令。
 
 ### 误报和豁免
 
@@ -402,11 +401,7 @@ owner 问逐字匹配命中率太低，能不能模糊搜。用一个不提交�
 - **白话**：按 #22 的清单读改到的块。FAIL 时引出原句和改写建议。
 - **altitude**：改到的内容是不是这份 doc 的工作（Documentation Style 第 1 条）。不是的，说它该去哪。
 - **one home**：新内容有没有重述别处的规则。按这个顺序查：
-  1. 判断新内容属于哪个主题。
-  2. 在 AGENTS.md › Where the rules live 的表里找这个主题的家。表里没有的，按 Documentation Style 第 1 条判断：每份 doc 一个工作。
-  3. 如果新内容不在它的家里，FAIL：它该搬回家，这里只留指针。
-  4. 如果在家里，去家里找有没有说同一件事的规则。有，就该改写那条，不是另加一条（› Adding a rule）。
-  5. 最后看 job summary 里 TF-IDF 列出的最像的 3 块，排除表里没想到的重复。
+  按 AGENTS.md › Where the rules live 的表，先找家，再去家里查重复（› 五、one home 怎么查）。
 - **增长**：
   - 净增词数大于 0 时，PR 描述里必须有 `Doc growth:`。没有就 FAIL。
   - 有理由时判断：新增的每句话是不是新信息；能不能并进现有的一句；改动让哪句旧话变错了，有没有改掉。
@@ -423,48 +418,23 @@ owner 问逐字匹配命中率太低，能不能模糊搜。用一个不提交�
 - 只读。和 `implement-spec-reviewer` 一样，由 `.claude/hooks/` 的 PreToolUse hook 限定命令：`git diff`、`git show`、`git log`、`npm run check:docs`。
 - 不改文件。主 session 决定改不改。
 
-## 五、审查：Where the rules live、AGENTS.md、agents、skills
+## 五、one home 怎么查：靠 Where the rules live 的表
 
-owner 定了：其他文件不主动迁移，但这几份优先级高，要好好审。这是**内容审查，不是文风改写**。
+`doc-reviewer` 查 one home，靠 AGENTS.md › Where the rules live 那张表（› 四、判断层 › 它查什么，怎么判）。
 
-### 表本身
+### 步骤
 
-- **每一行都指向真实存在的家**：8 行全部存在，包括 `design/README.md` › Mockups 和 `design/brainstorm/AGENTS.md`。
-- **没有家的主题**：
-  - `.claude/` 的 skill、agent、context：表里没有行。"一个 agent 的 brief 写在哪""skill 怎么指向规则"没有家。
-  - `src/components/site/<section>/README.md`：五份同模板的目录地图，表里没有行。它们该写什么，只在 `change-spec` 第 4 步顺带说了一句。
-  - `scripts/` 和 ESLint 规则：规则写在脚本的文件头注释里。这样就够，不用加行。
+1. 判断新内容属于哪个主题。
+2. 在表里找这个主题的家。表里没有的，按 Documentation Style 第 1 条判断：每份 doc 一个工作。
+3. 新内容不在它的家里：FAIL。它该搬回家，这里只留指针。
+4. 新内容在家里：去家里找有没有说同一件事的规则。有，就改写那条，不另加一条（› Adding a rule）。
+5. 最后看 job summary 里 TF-IDF 列出的最像的 3 块，补上表没想到的重复。
 
-### 发现清单
+### 依赖
 
-| # | 位置 | 问题 | 建议 | 约改多少词 |
-| --- | --- | --- | --- | --- |
-| 1 | AGENTS.md › Where the rules live | `.claude/` 没有行 | 加一行：skill、agent、context → AGENTS.md › Subagents 和 Documentation Style；agent 的 brief 以 agent 文件 › The brief 为家 | +25 |
-| 2 | AGENTS.md › Where the rules live | section README 没有行 | 加一行，或在 Documentation Style 第 1 条写明"目录 README：这个目录的地图" | +15 |
-| 3 | AGENTS.md › Spike first；`design/spike/README.md` 第 1 段 | "complex task" 两处定义已经走样（必修 b） | 只留 spike README 一处，AGENTS.md 指过去 | −30 |
-| 4 | AGENTS.md › Project Structure；`design/README.md` › What lives where | `design/` 的子目录列了两遍 | AGENTS.md 的树停在 `design/`，指向 `design/README.md` | −50 |
-| 5 | AGENTS.md › UI Workflow › Design；`design/README.md` › Mockups；`ui-design` 第 4 步 | mockup 链接写在 PR 描述、回复里给链接，三处都写 | 家是 `design/README.md` › Mockups；另两处只留指针 | −50 |
-| 6 | AGENTS.md › Issues；AGENTS.md › UI Workflow | "新 UI 走 design → spec → implement"两处各讲一遍 | Issues 只讲 label；流程只在 UI Workflow | −40 |
-| 7 | AGENTS.md › Subagents 最后一句 | "改 spec 条目要跑两个 reviewer"重述了上面两条 bullet | 删掉 | −25 |
-| 8 | AGENTS.md › Tooling；› Before every push 第 4 条；› Commands | CI 跑哪些命令列了三遍 | Commands 是家；另两处指过去 | −40 |
-| 9 | AGENTS.md › Before every push 第 2 条 | README Current State 的格式规则（约 90 词）只管一个文件，按表的原则该住在那个文件旁边 | 搬到 `design/README.md` › App README，这里留一句 | −70（别处 +70） |
-| 10 | AGENTS.md › Page structure › Figures | `public/fonts/` 和字体许可证，和 design-language README 的字体一节重叠 | 字体只留在 design-language，这里指过去 | −15 |
-| 11 | 两个 reviewer agent 的 description 和 › The brief；`write-spec` 第 3 步；`implement-spec` 第 4 步；`change-spec` 第 3、5 步 | 每个 brief 清单写了三到四遍 | 家是 agent 文件 › The brief；description 只说"brief 见 The brief"；skill 写"带上它的 brief（`.claude/agents/<name>.md` › The brief）"，只补 skill 特有的项 | −150 |
-| 12 | `ui-verifier.md` 的 description 和 › The brief | "scenario tabs and play steps""badge row""size chip"是 workbench 的东西；触发条件和 AGENTS.md › UI Workflow 矛盾（那边是：布局改动、新图、owner 要求） | description 指向 UI Workflow；例子换成站点的 | −30 |
-| 13 | `ui-design` 第 2 步 | "card faces, kind colours and signals"是 workbench 的词 | 换成站点的：section、display box、drawing | ±0 |
-| 14 | 8 个 `.claude/` 文件的文件头 | "the site has no Design Console and no data layer"：站点从来没有 Design Console，这句只对 workbench 有意义 | 只留 "Adapted from `mars-workbench`@`<sha>`" | −70 |
-| 15 | `design-handoff` › Rules › Each child session owns its PR | 重述 AGENTS.md › Version Control › Remote sessions 的内容 | 只留指针和 handoff 特有的部分 | −25 |
-| 16 | `write-spec` 第 4 步第 2 条 | 哪个 PR 关哪个 issue、问题挂哪个 issue，重述 AGENTS.md › Issues | 指过去 | −30 |
-| 17 | `design/specs/README.md` › Ordinary use first、Both sides of a limit | 产品的 server、Board、PR #132（必修 c），带一个悬空指针（必修 a） | 删掉不适用的部分 | −200 |
-
-- **合计**：AGENTS.md 约 −350 词，`.claude/` 约 −300 词。AGENTS.md 会从 2,886 降到约 2,550，接近 2,500 的上限。
-- **没发现的**：agent 和 skill 之间没有真正互相矛盾的步骤。唯一的矛盾是第 12 条的触发条件。
-
-### 提议：单独一个 review PR（待 owner 确认）
-
-- `check:docs` 那个 PR 合并之后，开一个 "AGENTS.md + agents/skills review" PR，修上表 1–16。
-- 第 17 条是必修清单 c，可以并进这个 PR。
-- 这个 PR 改 skill 和 agent 的内容，跑 `doc-reviewer`，并且"不丢信息、不变模糊"那一项逐块查。
+- 这套查法依赖表准确：每一行都指向真实的家，每个主题恰好一个家。
+- 表本身，以及 AGENTS.md、agents、skills、context 的内容审查，另有一份报告：[`design/spike/rule-docs-review.md`](https://github.com/Marsuu1994/mars-portfolio/blob/claude/rule-docs-review-spike/design/spike/rule-docs-review.md)。
+- 那份报告提议的修改，在它自己的 PR 里由 owner 决定，不在这个 spike 里。
 
 ## 六、迁移：不分批，靠 ratchet
 
@@ -488,7 +458,7 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
 - **b. "complex task" 两处定义不一致**：`AGENTS.md › Spike first` 和 `design/spike/README.md` 只留一处，另一处指过去。
 - **c. 不适用于站点的规则和例子**：`design/specs/README.md` 里从产品拷来的 server、Board、PR #132。
 
-其他全部交给 ratchet。例外是 AGENTS.md、agents、skills 的内容审查（› 五、审查），如果 owner 批准那个 review PR。
+其他全部交给 ratchet。AGENTS.md、agents、skills 的内容审查另见 [`design/spike/rule-docs-review.md`](https://github.com/Marsuu1994/mars-portfolio/blob/claude/rule-docs-review-spike/design/spike/rule-docs-review.md)。
 
 ## 七、实施计划
 
@@ -504,7 +474,7 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
    - agent 文件、hook 里加它的命令白名单、AGENTS.md › Subagents 加一条。
    - `write-spec-reviewer` 加一行指向 Documentation Style。
 3. **必修清单 b、c**：可以并进 PR 1，也可以单独一个小 PR。都在 #22 下面做，不另开 issue。
-4. **AGENTS.md + agents/skills review PR**（待 owner 确认）：修 › 五、审查的发现 1–16。
+4. **规则文书的内容审查**：见 `design/spike/rule-docs-review.md` 和它的 PR。
 5. **增长审批**：label `doc-growth` 的检查放进 PR 1，和预算一起上。
 
 ## 八、代价
@@ -519,7 +489,6 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
 | `doc-reviewer` | 一个 agent 文件 + hook 一行 | 改规则文书的 PR 多跑一个子 agent，几分钟 | brief 随规则调整 |
 | 增长审批（label） | 一个 `pull_request` job，约 40 行 | 超预算时等 owner 点 label | 无 |
 | 必修清单 | 一两个小 PR | — | 无 |
-| review PR | 一个 PR，约 −650 词 | — | 无 |
 
 - **烦的时间更长，但每次更轻**：不分批迁移，12% 的老块会一直等着被改到。37/40 的 PR 碰 `.md`，一个碰了五六个老块的 PR，大概率要顺手重写一块。
 - **超预算的文件最紧**：`AGENTS.md`、specs README、test README、design-language README 都冻结在现在的大小。在它们里面加一句规则，就得删掉至少一样多的字。
@@ -550,7 +519,7 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
    - **已定**：参与形状 ratchet，不设预算。
 9. **迁移和 #22 的 Done when**：
    - **已定**：不分批迁移，靠 ratchet（› 六、迁移）。必修清单 a、b、c 已接受。
-   - **待 owner 确认**：#22 的 Done when 改成："Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单 a、b、c 修完；AGENTS.md + agents/skills review PR 合并（如果第 13 题批准）。" 不再要求重写所有 skill、agent、context。
+   - **待 owner 确认**：#22 的 Done when 改成："Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单 a、b、c 修完；规则文书审查（`design/spike/rule-docs-review.md`）定下要修的内容修完。" 不再要求重写所有 skill、agent、context。
 10. **frontmatter `description`**：skill 和 agent 的 description 设 600 字符上限。它是 Claude Code 选 agent 的依据，但 owner 也读。
     - **已定**：600 字符上限，改到时压下来。
 11. **代码注释**：v1 只靠规则和 reviewer，CI 不查（推荐）。还是也让脚本查 `.ts` 里的长注释块？
@@ -559,6 +528,4 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
     - a. PR 上的 label `doc-growth`，CI 只认 owner 在网页或手机上加的（推荐）。
     - b. 评论 `/approve-doc-growth`，同样的判断，但要打字。
     - 本地 session 加的 label 分不清，靠 AGENTS.md › Version Control › Local sessions 守。这个口子可以接受吗？
-    - **待定**。
-13. **AGENTS.md + agents/skills review PR**：`check:docs` 那个 PR 之后单独开，修 › 五、审查的发现 1–16（推荐）。还是并进 `check:docs` 那个 PR？
     - **待定**。
