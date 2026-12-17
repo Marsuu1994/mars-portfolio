@@ -141,16 +141,23 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .st-team{color:var(--ink-muted);font-size:15px}
 .ph .st-team{display:block;font-size:13.5px}
 .ph .st-team .dot{display:none}
-.st-text{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
-.ph .st-text{font-size:13px;margin-top:6px}
+.st-text{margin:6px 0 14px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.ph .st-text{font-size:13px;margin:6px 0 12px}
+/* each sentence of a description starts on its own line (Principles 3.7) */
+.st-text span,.job-text span{display:block}
+.st-text span+span{margin-top:4px}
 .plh{color:var(--ink-faint)}
-.hl{margin:14px 0 8px}
-.ph .hl{margin:12px 0 7px}
-.gap{height:40px}
-.ph .gap{height:30px}
 /* the two earlier jobs: text only, three lines each: company and years, role, description */
-.early{width:100%;margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.ph .early{margin-top:36px;grid-template-columns:1fr;gap:22px;text-align:center}
+/* Earlier: a mono label, then the two jobs; one to a row, and two to a row on the wide desktop (1440 and up), like the Projects section's boxes */
+.early{width:100%;margin-top:48px}
+.ph .early{margin-top:36px;text-align:center}
+.erl{margin-bottom:14px}
+.ph .erl{margin-bottom:12px}
+.jobs{display:grid;grid-template-columns:1fr;gap:24px}
+.ph .jobs{gap:22px}
+.wide .jobs{grid-template-columns:1fr 1fr;gap:28px}
+.drafts td{font-size:13px;line-height:1.5}
+.drafts td span{display:block}
 .job-co{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .ph .job-co{flex-direction:column;align-items:center;gap:2px}
 .job-name{font-size:17px;font-weight:600;letter-spacing:-.005em}
@@ -160,6 +167,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .job-text{margin:6px 0 0;font-size:14px;line-height:1.55}
 .ph .job-text{font-size:13px}
 .pick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted)}
+.ttab{border-collapse:collapse;font-size:13px;width:100%}
+.ttab th,.ttab td{border-bottom:1px solid var(--hairline);text-align:left;padding:7px 8px;vertical-align:top}
+.ttab td:first-child{min-width:150px}
 
 /* docs panes */
 .pane{display:none}.pane.on{display:block}
@@ -179,9 +189,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 7 · 2026-12-17</div>
+  <div class="kicker">Home · Work · design · round 8 · 2026-12-17</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。最上面一行是 WePay 的彩色 logo、一个大点、Chase 的蓝色 logo 和 JPMorgan Chase；团队前面标是 WePay 还是 Chase。最下面两段更早的工作只有字：公司名和年份、职位、一句描述，没有图、没有 logo，也没有 Earlier 小标签。</p>
+  <p class="lede">三个阶段从旧到新：职位、团队、年月，两行描述，然后是那个阶段的 display box，阶段之间是红色虚线箭头（手机也是箭头）。描述按你给的意思写了三版（A / B / C），预览里可以切，下面有一张表并排对比。最下面是 Earlier 小标签和两段更早的工作，一行一个；1440 以上的宽桌面两个一行，和 Projects 的盒子一样。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -212,23 +222,23 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>三个阶段（round 4）</h2>
   <ul>
     <li>从旧到新，从上往下：<b>Junior Software Engineer · WePay · Internal Experience</b>（Sep 2021 – Oct 2022），<b>Senior Software Engineer · WePay · Partner Experience</b>（Oct 2022 – Aug 2023），<b>Lead Software Engineer · Chase · Portal Experience</b>（Aug 2023 – Oct 2025）。</li>
-    <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），两行字说这个阶段做了什么，mono 小标签 <b>Work highlight</b>，然后是那个 case 的 display box。</li>
-    <li>哪个 case 放在哪个阶段：Jarvis 在 Internal Experience（你说的）；Email V2 Migration 在 Partner Experience、Chase Commerce Center 在 Lead，是我按原来的顺序排的，待你确认。</li>
+    <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），两行描述（两句话，各占一行，句末不加句号，照 Principles 3.7），然后是那个 case 的 display box。没有 Work highlight 小标签（round 8 去掉）。</li>
+    <li>哪个 case 放在哪个阶段（定了）：Internal Experience → Jarvis，Partner Experience → Email V2 Migration，Portal Experience → Chase Commerce Center。</li>
     <li>宽度：每个阶段的头、两行字和盒子一样宽，就是原来盒子的宽度（桌面约 2/3、4/5、全宽，靠左；手机 7/10、近 9/10、全宽，居中）。职位往上、盒子变宽，一起说“越做越大”。</li>
-    <li>手机上：阶段头三行居中（职位、团队、年月各一行），两行字和 Work highlight 也居中，和雇主标注、盒子对齐。</li>
-    <li>阶段之间：<b>K1</b> 只留空白（推荐）；<b>K2</b> 保留原来的 level arrow / zoom lines，从上一个盒子连到下一个阶段的头。</li>
-    <li>占位：三段两行字还在方括号里，等你写。</li>
+    <li>手机上：阶段头三行居中（职位、团队、年月各一行），两行描述也居中，和雇主标注、盒子对齐。</li>
+    <li>阶段之间（定了，K2）：红色虚线箭头，从上一个盒子底边中间往下，指到下一个阶段的头。桌面在上一个盒子的中间；手机上盒子居中，箭头也在正中。手机不再用 zoom lines。</li>
+    <li>描述：三版草稿，都只用你给的事实。我理解有偏差的地方：Portal Experience 的“scope 是 platform 本身”我写成 on the platform layer / building the platform itself；把 WePay 并进 Chase 平台写成团队做的（We / Brought），Commerce Center 写成参与（Helped build / worked on），没写成你一个人做的。</li>
   </ul>
   <h2>更早的两段工作</h2>
   <ul>
-    <li>Round 7：只有字，没有盒子、图、logo，上面也没有 Earlier 小标签，紧接在第三个阶段下面，空得比阶段之间多一点。</li>
+    <li>只有字，没有盒子、图、logo。上面是 mono 小标签 <b>Earlier</b>，和 Chase 的几段隔开（round 8 加回来）；手机上居中。</li>
     <li>每段三行：<b>公司名</b>（粗体）后面 mono 小字年份；<b>职位</b>；<b>描述</b>（占位，等你写）。</li>
-    <li>Cerner Corporation（Software Engineer，2021），Lexury Auto Collection（Marketing Research Analyst，2020 – 2021），照简历。桌面上左右两栏，左新右旧；手机上上下两段，居中，和上面的阶段一样。</li>
+    <li>Cerner Corporation（Software Engineer，2021），Lexury Auto Collection（Marketing Research Analyst，2020 – 2021），照简历。一行一个，Cerner 在上；1440 以上的宽桌面两个一行，Cerner 在左，和 Projects 的盒子是同一条线（design-language › Widths）。每段占满内容宽，和 Platform 盒子一样宽。</li>
   </ul>
   <h2>行为</h2>
   <ul>
     <li>都不动：没有动画，滚进来就已经在那（同 work-section.md MO-2）。</li>
-    <li>阶段头、两行字和 Work highlight 小标签都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
+    <li>阶段头和两行描述都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
     <li>雇主标注、logo 和两段更早的工作都不能点，按了什么都不发生，没有 View more。</li>
   </ul>
   <h2>别人怎么做</h2>
@@ -245,8 +255,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <ul>
     <li><b>Employer label</b>：Work 区最上面一行：WePay logo、大点、Chase mark、JPMorgan Chase，后面是年份 2021 – 2025。</li>
     <li><b>WePay logo</b>：WePay 的 mark 和小写 wordmark（we 蓝、pay 绿），站点自己画的 SVG，用公司自己的颜色。</li>
-    <li><b>Stage</b>：Mars 在 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和一个 work highlight。</li>
-    <li><b>Work highlight</b>：一个阶段里挑出来的 case，就是原来的 display box。</li>
+    <li><b>Stage</b>：Mars 在 WePay 和 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和这个阶段的一个 case（原来的 display box）。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
     <li><b>Earlier jobs</b>：三个阶段下面两段更早的工作，Cerner Corporation 和 Lexury Auto Collection，只有字：公司名和年份、职位、描述。</li>
   </ul>
@@ -257,13 +266,14 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <li><b>EMP-2</b> 两个 logo 和名字一样高，垂直居中，用公司自己的颜色，两种主题都不变。</li>
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
     <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · WePay · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · WePay · Partner Experience · Oct 2022 – Aug 2023；Lead Software Engineer · Chase · Portal Experience · Aug 2023 – Oct 2025。</li>
-    <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述、mono 小标签 Work highlight、那个阶段的 case 盒子。</li>
-    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Portal Experience → Platform - Chase Commerce Center（待确认）。</li>
+    <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述（两句，各一行）、那个阶段的 case 盒子。</li>
+    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Portal Experience → Platform - Chase Commerce Center。</li>
+    <li><b>STG-5</b>（新）三段描述的文字，按这一轮选的那一版。</li>
     <li><b>SEC-6</b>（改）每个阶段的头、描述和盒子同宽，宽度照原来的 SEC-6（桌面靠左，手机居中）。</li>
-    <li><b>SEC-7</b>（改，看 K1 / K2）K1：阶段之间没有 level arrow 和 zoom lines，只留空白；K2：保留，从上一个盒子连到下一个阶段的头。</li>
-    <li><b>STG-4</b>（新）手机上阶段头三行居中：职位、团队、年月各一行；描述和小标签也居中。</li>
-    <li><b>ERL-1</b> 两段更早的工作在 Platform 盒子下面，没有小标签，空出比阶段之间更大的距离。</li>
-    <li><b>ERL-2</b> 桌面：两栏并排，左边 Cerner Corporation，右边 Lexury Auto Collection；手机：上下两段，居中，Cerner 在上。</li>
+    <li><b>SEC-7</b>（改）两个阶段之间一个 level arrow，从上一个盒子底边中间往下，指到下一个阶段的头；桌面和手机都是，手机不再有 zoom lines（Context 里的 Zoom lines 删掉）。</li>
+    <li><b>STG-4</b>（新）手机上阶段头三行居中：职位、团队、年月各一行；描述也居中。</li>
+    <li><b>ERL-1</b> Platform 盒子下面，空出比阶段之间更大的距离，是 mono 小标签 <b>Earlier</b>，下面是两段更早的工作；手机上居中。</li>
+    <li><b>ERL-2</b> 一行一个，Cerner Corporation 在上：桌面和手机；宽桌面两个一行，同宽，Cerner 在左。</li>
     <li><b>ERL-3</b> 每段三行：<b>公司名</b> 和 mono 年份（Cerner Corporation · 2021；Lexury Auto Collection · 2020 – 2021），职位（Software Engineer；Marketing Research Analyst），描述（占位）。手机上公司名和年份上下两行。</li>
     <li><b>ERL-4</b> 没有图、logo、盒子和 View more；按了什么都不发生。</li>
   </ul>
@@ -274,8 +284,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>Journeys</h2>
   <ul>
-    <li><b>J1-3</b>（新）滚到 Work：最上面是 WePay 的 logo、大点和 JPMorgan Chase 一行；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段更早的工作并排，只有字。</li>
-    <li><b>J3-2</b>（新）手机上同样，两段更早的工作上下排、居中。</li>
+    <li><b>J1-3</b>（新）滚到 Work：最上面是 WePay 的 logo、大点和 JPMorgan Chase 一行；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面 Earlier 和两段更早的工作，一行一个，只有字。</li>
+    <li><b>J3-2</b>（新）手机上同样，居中，阶段之间是箭头。</li>
+    <li><b>J5-1</b>（新）宽桌面：两段更早的工作两个一行。</li>
   </ul>
 </section>
 
@@ -283,6 +294,20 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 8 · 2026-12-17 · 箭头、Earlier 和三段描述</h2>
+    <ul>
+      <li><b>定了：</b>Email V2 Migration 放 Partner Experience，Chase Commerce Center 放 Portal Experience；阶段之间用 K2 的箭头，手机也换成箭头（不要 zoom lines）；不要 Work highlight 小标签；Earlier 加回来做分隔。</li>
+      <li><b>两段更早的工作：</b>一行一个，宽桌面（1440 以上）两个一行，照 Projects 的盒子；我是这样理解“按 display box 的 width 来算”的，不对的话告诉我。</li>
+      <li><b>这一轮的选择：</b>描述用 A（第一人称，贴近原话）、B（动词开头，推荐）还是 C（先讲人再讲事）。三段用同一版，也可以混着挑句子。</li>
+      <li><b>要你看一下：</b>第一段的头写 Junior Software Engineer，描述里又说成长为 tech lead，读的人可能会觉得矛盾；要不要在头里或描述里交代一下？</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>描述选哪一版，或者哪几句要改。</li>
+      <li>两段更早的工作的描述，你来写初稿。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 7 · 2026-12-17 · 更早的两段只留字</h2>
     <ul>
       <li><b>你给的：</b>两段更早的工作不做图，只要三行：公司名（不要 logo）和时间、职位、描述（先占位）；也不要 Earlier 小标签。</li>
@@ -408,19 +433,36 @@ const WIDTHS={desk:[66,80,100],phone:[70,87,100]};
 const box=(name,w,fig)=>`<div class="box" style="width:${w}%"><div class="seal"><i></i><span>${name}</span></div><div class="pic"><span>${fig}</span></div><div class="txt"><div class="tline"><b>Title placeholder</b><span class="vm">View more →</span></div><p>Description placeholder</p></div></div>`;
 /* desktop: a red dashed arrow down from the middle of the upper box */
 const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(${w/2}% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 30 L7 37 L11.5 30" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
-/* phone: the zoom lines from the upper box's bottom corners to the lower box's top corners */
-const zoom=(w1,w2)=>{const a=(100-w1)/2,b=(100-w2)/2;return `<svg class="lvl" width="100%" height="30" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="${a}" y1="0" x2="${b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><line x1="${100-a}" y1="0" x2="${100-b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`};
+/* phone: the same arrow, in the middle, since the boxes are centred (it replaces the zoom lines) */
+const arrowMid=()=>`<svg class="lvl" width="14" height="36" style="margin-left:calc(50% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="29" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 26 L7 33 L11.5 26" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
 /* the three stages, oldest first, each with the case that was its highlight; unknown facts are [placeholders] */
 const STAGES=[
   {role:'Junior Software Engineer',team:'WePay · Internal Experience',years:'Sep 2021 – Oct 2022'},
   {role:'Senior Software Engineer',team:'WePay · Partner Experience',years:'Oct 2022 – Aug 2023'},
   {role:'Lead Software Engineer',team:'Chase · Portal Experience',years:'Aug 2023 – Oct 2025'}
 ];
-const TWO_LINES='[Placeholder, about two lines: what the team did, what Mars owned there, and what came of it. Mars writes this.]';
+/* each stage's description: two sentences, one a line, in three drafts from the owner's notes (round 8) */
+const DRAFTS=[
+  ['A','贴近你的原话','第一人称 I，照你说的顺序：先做什么，再讲成长。最像你自己在讲。'],
+  ['B','动词开头，不写 I（推荐）','和 About 的 punchline 一样不写主语，读起来像简历但不干。比 A 短一点。'],
+  ['C','先讲人，再讲事','第一句先说你的变化或你的位置，第二句再交代团队和产品。重点最突出，但离原话最远。']
+];
+const TEXTS=[
+  [ ['I built internal-facing apps and tools for customer support and engineering teams','I joined as the team\'s most junior engineer and grew into its tech lead'],
+    ['Built internal apps and tools for customer support and engineering teams','Joined as the team\'s most junior engineer and grew into its tech lead'],
+    ['Grew from the team\'s most junior engineer into its tech lead','The team built internal apps and tools for customer support and engineering'] ],
+  [ ['I built and maintained Partner Center, the portal where WePay\'s partners track their merchants\' transactions, payouts and API logs','I kept a customer-facing app stable while looking for room to innovate, and led projects across more complex systems'],
+    ['Built and maintained Partner Center, where WePay\'s partners track their merchants\' transactions, payouts and API logs','Kept it stable for customers while pushing it forward, and led projects across more complex systems'],
+    ['Led projects across more complex systems while keeping a customer-facing app stable','Partner Center is where WePay\'s partners track their merchants\' transactions, payouts and API logs'] ],
+  [ ['We brought WePay\'s small-business payments into Chase\'s broader payment platform, which serves enterprise and mid-market merchants in more countries','I worked on Commerce Center, the new platform\'s merchant portal, building the platform itself from zero to one'],
+    ['Brought WePay\'s small-business payments into Chase\'s broader platform, serving segments like enterprise and mid-market in more countries','Helped build Commerce Center, the new platform\'s merchant portal, from zero to one, on the platform layer'],
+    ['Helped build Commerce Center from zero to one, the merchant portal for Chase\'s new payment platform','The platform took WePay\'s small-business payments to enterprise and mid-market segments in more countries'] ]
+];
+const lines=pair=>pair.map(line=>`<span>${line}</span>`).join('');
 const stage=(i,w)=>{const {role,team,years}=STAGES[i];
-  return `<div class="stage" style="width:${w}%"><div class="st-head"><div><span class="st-role">${role}</span> <span class="st-team"><span class="dot">· </span>${team}</span></div><span class="meta">${years}</span></div><p class="st-text plh">${TWO_LINES}</p><div class="hl meta">Work highlight</div>${box(CASES[i][0],100,CASES[i][1])}</div>`};
-/* between two stages: K1 only space; K2 keeps the level arrow (desktop) or zoom lines (phone), now running from a box to the next stage's head */
-const between=(phone,ws,i)=>pick.link===1?(phone?zoom(ws[i-1],ws[i]):arrow(ws[i-1])):'<div class="gap"></div>';
+  return `<div class="stage" style="width:${w}%"><div class="st-head"><div><span class="st-role">${role}</span> <span class="st-team"><span class="dot">· </span>${team}</span></div><span class="meta">${years}</span></div><p class="st-text">${lines(TEXTS[i][pick.text])}</p>${box(CASES[i][0],100,CASES[i][1])}</div>`};
+/* between two stages: the level arrow, from the middle of a box's bottom edge down to the next stage's head */
+const between=(phone,ws,i)=>phone?arrowMid():arrow(ws[i-1]);
 const boxes=phone=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
   for(let i=0;i<3;i++){if(i>0)out+=between(phone,ws,i);out+=stage(i,ws[i])}return out};
 
@@ -440,25 +482,28 @@ const JOBS=[
 const JOB_TEXT='[Placeholder: one or two lines on what Mars did here. Mars writes this.]';
 const job=({name,role,years})=>`<div class="job"><div class="job-co"><span class="job-name">${name}</span><span class="meta">${years}</span></div><p class="job-role">${role}</p><p class="job-text plh">${JOB_TEXT}</p></div>`;
 
-const LINKS=[['K1','只留空白'],['K2','保留箭头和 zoom lines']];
-const pick={link:0};  /* the recommended choice: K1 */
+const pick={text:1};  /* the recommended draft: B */
 
-const earlier=()=>`<div class="early">${JOBS.map(job).join('')}</div>`;
+const earlier=()=>`<div class="early"><div class="erl meta">Earlier</div><div class="jobs">${JOBS.map(job).join('')}</div></div>`;
 
 const section=phone=>`<div class="sec${phone?' ph':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">Tagline placeholder</p></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
+/* the wide desktop (1440 and up) differs only in Earlier, so its frame shows that part alone */
+const wideEarlier=()=>`<div class="sec wide" style="padding-top:20px;padding-bottom:24px">${earlier()}</div>`;
 
 /* ---------- frames: each page at its real width, scaled to fit ---------- */
 const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
-const both=()=>`<div class="widths">${frame('桌面 · 760px 内容宽',760,section(false))}${frame('手机 · 360px',360,section(true))}</div>`;
+const both=()=>`<div class="widths">${frame('桌面 · 1280 窗口 · 760px 内容宽',760,section(false))}${frame('手机 · 360px',360,section(true))}</div><div style="margin-top:14px">${frame('宽桌面 · 1440 窗口起 · 只有 Earlier 不一样：两个一行',880,wideEarlier())}</div>`;
+const draftTable=()=>`<article class="opt"><header><h3>描述的三版</h3><span class="tag">选一版，三段用同一种</span></header><table class="ttab drafts"><tr><th></th><th>WePay · Internal Experience</th><th>WePay · Partner Experience</th><th>Chase · Portal Experience</th></tr>${DRAFTS.map(([code,name,why],d)=>`<tr><td><b>${code}</b> ${name}<br><span style="color:var(--ink-muted)">${why}</span></td>${TEXTS.map(stageTexts=>`<td>${lines(stageTexts[d])}</td>`).join('')}</tr>`).join('')}</table></article>`;
 const pills=(key,label,opts)=>`<div class="pick">${label}<div class="pill" data-k="${key}">${opts.map((o,i)=>`<button aria-pressed="${pick[key]===i}" data-i="${i}">${o[0]}</button>`).join('')}</div></div>`;
 
 const render=()=>{document.getElementById('m1').innerHTML=[
-  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：K1</span></header><div class="bar" style="margin:0">${pills('link','阶段之间',LINKS)}</div>${both()}</article>`
+  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：B</span></header><div class="bar" style="margin:0">${pills('text','描述',DRAFTS)}</div><div class="both">${both()}</div></article>`,
+  draftTable()
 ].join('');
   document.querySelectorAll('.pill[data-k]').forEach(group=>group.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;
     pick[group.dataset.k]=Number(button.dataset.i);
     group.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-    document.querySelector('.opt.rec .widths').outerHTML=both();fit()}));
+    document.querySelector('.opt.rec .both').innerHTML=both();fit()}));
 };
 
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
