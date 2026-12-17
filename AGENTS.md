@@ -94,11 +94,12 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 ### Subagents
 
-Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
+Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs; `doc-reviewer`'s description points to its brief instead (`.claude/agents/doc-reviewer.md` › The brief).
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
 - `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs.
 
 A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
