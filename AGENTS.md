@@ -127,9 +127,9 @@ Docs are written for the owner to read; agents read them too.
   - A spec: what a page does. A skill: its steps. An agent: its brief and its verdict. A context file: pointers only.
   - Content that isn't this doc's job moves to the doc whose job it is.
 - **Say what is true now.** README Current State and everything under `design/` say what the site is now; what's still open is in the issues. No work record, no quoted messages, no dates. Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
-- **Rewrite, don't append.** Change the sentence that is now wrong, and delete what no longer applies. A new rule rewrites the one it overlaps (› Adding a rule). Length doesn't grow with the diff: a PR that adds words to a rule doc says why in a `Doc growth:` line in its description.
+- **Rewrite, don't append.** Change the sentence that is now wrong, and delete what no longer applies. A new rule rewrites the one it overlaps (› Adding a rule). Length doesn't grow with the diff. When a PR adds words to a rule doc, its description says why in a `Doc growth:` line.
 - **Headings and bullets.** One heading per topic. One bullet per point, `name: description` when it has a name. Two list levels at most, and no more than two paragraphs in a row.
-- **Plain words.** Short sentences, one idea each, with no packed clauses. Say who does what and when. Give a term its meaning the first time it appears. Code comments follow this too.
+- **Plain words.** Short sentences, one idea each: a sentence that holds a list of conditions is split up. Say who does what and when. Give a term its meaning the first time it appears. Code comments follow this too.
 - **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
 - **Bad and good from this repo**, one pair per rule at most.
 - **`npm run check:docs` holds the shape** of every block a change adds or edits, and every doc's pointers and heading levels (CI). A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.

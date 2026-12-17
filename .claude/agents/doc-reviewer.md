@@ -39,7 +39,7 @@ Check each doc in the brief against the five checks below. Give each check PASS,
 Read every block the change adds or edits:
 
 - Against AGENTS.md › Documentation Style › Plain words and › Headings and bullets.
-- Read it the way a person would say it out loud: if you'd stumble, it fails.
+- Read each sentence aloud in your head: one you'd stumble over fails.
 
 A FAIL quotes the sentence and gives a plainer one.
 
