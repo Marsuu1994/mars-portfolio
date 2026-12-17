@@ -20,7 +20,7 @@ Status: awaiting owner review
 - **和 #22 的关系**：
   - #22 定了写成什么样：短句、白话、标题分层、bullet。
   - #22 的 Done when 是把规则文书一次重写完。
-  - 这个 spike 回答：标准怎么从现在起生效，怎么防止回潮，旧文书怎么分批迁移。
+  - 这个 spike 回答：标准怎么从现在起生效，怎么防止回潮，旧文书怎么慢慢跟上。
 
 ## 现状：数据
 
@@ -221,7 +221,7 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 - **已经超的文件冻结在现在的大小**：
   - 脚本里有一张基线表（baseline），记着这些文件现在的词数。
   - 超预算的文件只能变小，不能变大。
-  - 迁移批次把它压到上限以下时，从基线表删掉它。
+  - 改到它的 PR 把它压到上限以下时，从基线表删掉它。
   - 基线比实际大 10% 以上时，CI 提示更新基线，免得留出可以再长回去的空间。
 - **提高上限或基线**：只能改脚本里的表。这是一行看得见的 diff，reviewer 必须标出来，由 owner 批。
 - **页面 spec 为什么不设预算**：它的大小跟着页面走。条目由 `write-spec-reviewer` 管。
@@ -292,7 +292,7 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
   - 找不到 base、diff 为空但工作区有改动，都报错退出，不算通过。
   - job summary 第一行打印"查了几个文件、几个改动的块"。0 个块要一眼看得出来。
   - 单元测试覆盖这两条。
-- **全仓库自检**：CI 每次都在整个仓库上跑一遍全文件检查（标题、指针、预算）。迁移前先让它在 main 上是绿的。
+- **全仓库自检**：CI 每次都在整个仓库上跑一遍全文件检查（标题、指针、预算）。上线检查的 PR 先让它在 main 上是绿的。
 
 ## 四、判断层：reviewer
 
@@ -307,7 +307,7 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 ### 什么时候必须跑
 
 - PR 改了任何规则文书：`AGENTS.md`、任何 README、`.claude/**`、`design/design-language/**`、`reviews/AGENTS.md`。
-- 每个迁移批次。
+- 必修清单的 PR（› 五、迁移 › 必须主动修的）。
 - 不跑的：只改页面 spec 条目、spike、`reviews/pr-*`。
 
 ### brief
@@ -316,7 +316,7 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 - 改了哪些规则文书。
 - 为什么改：issue 号，或 owner 的原话。
 - `check:docs` 的 job summary：每个文件的净增词数、预算余量、新增的重复片段、豁免列表。
-- 迁移批次另加一项：要求"规则不变"。
+- PR 重写了老块时另加一项：要求"规则不变"。
 
 ### 它查什么，怎么判
 
@@ -329,7 +329,7 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
   - 净增词数大于 0 时，PR 描述里必须有 `Doc growth:`。没有就 FAIL。
   - 有理由时判断：新增的每句话是不是新信息；能不能并进现有的一句；改动让哪句旧话变错了，有没有改掉。
   - 预算表或基线表被改大：一律 UNSURE，交给 owner。
-- **规则不变**（只在迁移批次）：列出改写前后的规则清单，标出丢掉的、意思变了的。
+- **规则不变**（只在 PR 重写了老块时）：列出改写前后的规则清单，标出丢掉的、意思变了的。
 
 另外输出一个**可删清单**：哪些句子可以删，各省几个词。
 
@@ -338,32 +338,29 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 - 只读。和 `implement-spec-reviewer` 一样，由 `.claude/hooks/` 的 PreToolUse hook 限定命令：`git diff`、`git show`、`git log`、`npm run check:docs`。
 - 不改文件。主 session 决定改不改。
 
-## 五、迁移
+## 五、迁移：不分批，靠 ratchet
 
-### 顺序和批次
+owner 定了方向：不做分批重写。仓库一直在做新东西，老块被改到时，由 ratchet 逼着顺手重写。
 
-先上检查，再按 owner 最常读、#22 最在意的顺序改写。一批一个 PR，一批大约 2,000–3,500 词的原文，一次坐下能审完。
+### 怎么跟上
 
-1. **`AGENTS.md`**（2,886 → ≤ 2,500）：每个 session 都加载，收益最大。顺手把 "complex task" 的定义只留一处。
-2. **`.claude/agents/`（3 份）和 `.claude/context/`（2 份）**：#22 点名最难读的就是这些。
-3. **`.claude/skills/`（5 份）**：design-handoff、implement-spec 要压到 800 以下。
-4. **`design/specs/README.md`**（2,697 → ≤ 1,500）：删掉不适用于站点的内容（server、Board、产品 PR 的例子），修悬空指针。
-5. **`test/README.md`**（2,011 → ≤ 1,500）。
-6. **`design/design-language/README.md` 和 `themes.md`**：design-language README 最大（3,301），可能要拆成几份，拆法在这一批里提给 owner。
-7. **其余**：`design/README.md`、`design/spike/README.md`、`reviews/AGENTS.md`、`reviews/README.md`、drawings README、各 section README。
+- **形状**：改到哪块，哪块按新标准写。没改到的老块留着。
+- **预算**：
+  - 超预算的文件一直冻结在基线大小。
+  - 只有 PR 改到它、并且删掉的比加的多时，它才变小。
+  - 压到上限以下，就从基线表删掉。
+- **结果**：常改的文件会先变干净；很少改的文件可能长期保持原样。这是有意的取舍：不改的文件，读的人也少。
+- **页面 spec**：一样。页面 spec 的块现在大多很短（`home.md` 最长的块 210 字符），ratchet 很少会触发。
 
-### 每批怎么做
+### 必须主动修的（父 session 的提议，待 owner 确认）
 
-- 只改写，不改规则。发现规则本身有问题，提出来，另开 issue。
-- 跑 `check:docs`，文件全文过形状检查（不只是改到的块），并且在预算内。
-- 跑 `doc-reviewer`，带"规则不变"那一项。
-- 压到预算以下的文件，从基线表删掉。
-- PR 描述写：每个文件改写前后的词数。
+只修**内容错了**的，不修只是文风差的：
 
-### 页面 spec
+- **a. 悬空指针**：`design/specs/README.md` 指向 `AGENTS.md › Layers`。指针检查查全仓库，本来就得在 `check:docs` 那个 PR 里修掉。
+- **b. "complex task" 两处定义不一致**：`AGENTS.md › Spike first` 和 `design/spike/README.md` 只留一处，另一处指过去。
+- **c. 不适用于站点的规则和例子**：`design/specs/README.md` 里从产品拷来的 server、Board、PR #132。
 
-- 不进批次。ratchet 管它：改到哪条，哪条按新标准写。
-- 页面 spec 的块现在大多很短（`home.md` 最长的块 210 字符），ratchet 很少会触发。
+其他全部交给 ratchet，包括 `AGENTS.md`、agents、skills。
 
 ## 六、实施计划
 
@@ -372,13 +369,13 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 1. **`harness`：Documentation Style + `check:docs`**。
    - 改写 AGENTS.md › Documentation Style。
    - 写 `docStyle.mts`、`checkDocs.mts`、单元测试，加进 `package.json` 和 `ci.yml`。
-   - 预算表和基线表按现在的数据填。
-   - 全仓库检查先跑绿：修 1 个悬空指针；在 Documentation Style 里写明指针可以指向加粗 bullet 名。
+   - 预算表和基线表按现在的数据填（细节等待决问题 3、4）。
+   - 全仓库检查先跑绿：修必修清单 a；在 Documentation Style 里写明指针可以指向加粗 bullet 名。
    - 看它红三次（› 三、Testing › 证明它拦得住）。
 2. **`harness`：`doc-reviewer` agent**。
    - agent 文件、hook 里加它的命令白名单、AGENTS.md › Subagents 加一条。
    - `write-spec-reviewer` 加一行指向 Documentation Style。
-3. **`harness`：迁移批次 1–7**，每批一个 issue，或一个 issue 带清单（› 待决问题 9）。
+3. **必修清单 b、c**：可以并进 PR 1，也可以单独一个小 PR。都在 #22 下面做，不另开 issue。
 
 ## 七、代价
 
@@ -386,29 +383,43 @@ Bad: one bullet listing seven helpers with their reasons (`test/README.md` befor
 | --- | --- | --- | --- |
 | 规则文本 | 一个小 PR | 无 | 无 |
 | 形状 ratchet | 约 300 行脚本 + 300 行测试 | CI 多一个约 10 秒的 job；碰到老长块就得顺手重写 | 阈值调一两次；解析器的边角情况 |
-| 预算 + 基线 | 包含在上面 | 文件长到上限时，要先删再加，或找 owner | 基线随迁移更新；上限偶尔调 |
+| 预算 + 基线 | 包含在上面 | 超预算的文件只能先删再加，或找 owner | 基线随改动更新；上限偶尔调 |
 | 指针、标题 | 包含在上面 | 几乎没有 | 标题改名时要改指针，这正是想要的 |
 | 重复报告 | 包含在上面 | 无（只报告） | 无 |
 | `doc-reviewer` | 一个 agent 文件 + hook 一行 | 改规则文书的 PR 多跑一个子 agent，几分钟 | brief 随规则调整 |
-| 迁移 | 7 个 PR | — | 做完后 ratchet 很少触发 |
+| 必修清单 | 一两个小 PR | — | 无 |
 
-- **最烦的时期是迁移完成之前**：37/40 的 PR 碰 `.md`，12% 的块超标。一个碰了五六个老块的 PR，大概率要顺手重写一块。
-- **缓解**：先做批次 1–3（规则文书和 agent 文书，最常被改）。之后 ratchet 主要落在已经达标的文件上。
+- **烦的时间更长，但每次更轻**：不分批迁移，12% 的老块会一直等着被改到。37/40 的 PR 碰 `.md`，一个碰了五六个老块的 PR，大概率要顺手重写一块。
+- **超预算的文件最紧**：`AGENTS.md`、specs README、test README、design-language README 都冻结在现在的大小。在它们里面加一句规则，就得删掉至少一样多的字。
 - **预算的烦是故意的**：它让"变长"需要一个理由。
 
 ## 待 owner 决定的问题
 
 1. **保障程度**：L1、L2、L3、L4 选哪档？推荐 L4，分两个 PR 上（先规则 + `check:docs`，再 `doc-reviewer`）。
+   - **已定**：L4，两个 PR。
 2. **形状阈值**：块 300 字符（中文一字算 2）、句 30 词（中文 60 字）、嵌套 2 层、连续正文最多 2 段，可以吗？推荐先用这组，按报错情况调一次。
+   - **已定**：用这组阈值。
 3. **预算**：
    - a. 按 doc 类型设上限 + 超的文件冻结在现在大小（推荐）。
    - b. 不设上限，只要求净增长写 `Doc growth:`。更省事，但挡不住慢慢变长。
    - c. 每个文件单独定预算。最准，但表很长。
+   - **待定**。
 4. **基线过期**：基线比实际大 10% 以上时，CI 报错要求更新（推荐），还是只提示？
-5. **跨文件重复**：只报告给 reviewer（推荐），还是对新增的重复片段报错，模板文件另列豁免？
+   - **待定**。
+5. **跨文件重复**：只报告给 reviewer（推荐），还是对新增的重复片段报错，模板文件另列豁免？`doc-reviewer` 怎么查 one home 也在这题里。
+   - **待定**。
 6. **reviewer**：新加 `doc-reviewer`（推荐），还是扩展现有的两个 reviewer？
+   - **已定**：新加 `doc-reviewer`。
 7. **什么时候必须跑 `doc-reviewer`**：改了任何规则文书就跑（推荐），还是只在净增长大于 0 时跑？
+   - **已定**：改了任何规则文书就跑。
 8. **页面 spec**：参与形状 ratchet、不设预算（推荐），还是完全豁免？
-9. **#22 的 Done when** 改成："Documentation Style 带例子；`check:docs` 在 CI 里守着；迁移批次 1–7 合并完。" 迁移用 7 个 issue，还是 #22 自己带一张清单（推荐，少开 issue）？
-10. **frontmatter `description`**：skill 和 agent 的 description 设 600 字符上限，在迁移批次 2、3 里压下来，可以吗？推荐可以：它是 Claude Code 选 agent 的依据，但 owner 也读。
+   - **已定**：参与形状 ratchet，不设预算。
+9. **迁移和 #22 的 Done when**：原来提的是分 7 批重写。
+   - **已定**：不分批迁移，靠 ratchet（› 五、迁移）。
+   - **待 owner 确认**：
+     - 必修清单只有 a、b、c 三项（父 session 的提议）。
+     - #22 的 Done when 改成："Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单 a、b、c 修完。" 不再要求重写所有 skill、agent、context。
+10. **frontmatter `description`**：skill 和 agent 的 description 设 600 字符上限。它是 Claude Code 选 agent 的依据，但 owner 也读。
+    - **已定**：600 字符上限，改到时压下来。
 11. **代码注释**：v1 只靠规则和 reviewer，CI 不查（推荐）。还是也让脚本查 `.ts` 里的长注释块？
+    - **已定**：v1 不查。
