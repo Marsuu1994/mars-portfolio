@@ -1,24 +1,33 @@
-# Adapted from mars-workbench@3f741cc .github/actions/chromium/action.yml.
-name: Chromium
+# Adapted from mars-workbench@3f741cc .github/actions/chromium/action.yml: it
+# installs the browsers a job names, not only Chromium.
+name: Browsers
 description: >-
-  Playwright's Chromium and the system libraries it needs, for the component and e2e jobs. Runs after the dependencies are installed.
+  The Playwright browsers a job names and the system libraries they need: Chromium for the component job, and each e2e job's own engine. Runs after the dependencies are installed.
+
+inputs:
+  browsers:
+    description: The browsers to install, by Playwright's names, separated by spaces.
+    default: chromium
 
 runs:
   using: composite
   steps:
-    # The browser is cached by Playwright's version so a hit downloads
-    # nothing and only the system libraries are installed from apt.
+    # The browsers are cached by Playwright's version and the browsers named,
+    # so a hit downloads nothing and only the system libraries are installed
+    # from apt.
     - name: Playwright version
       id: playwright
       shell: bash
-      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      run: |
+        echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+        echo "browsers=$(echo '${{ inputs.browsers }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
 
-    - name: Cache Chromium
+    - name: Cache the browsers
       id: cache
       uses: actions/cache@v4
       with:
         path: ~/.cache/ms-playwright
-        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ steps.playwright.outputs.browsers }}
 
     # The system libraries come from apt on every run, and a slow Ubuntu mirror
     # can stall their download past the install's timeout (PR #122's first run
@@ -38,9 +47,9 @@ runs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/apt-archives/*.deb
-        key: chromium-apt-${{ steps.image.outputs.os }}-${{ steps.image.outputs.version }}-${{ steps.playwright.outputs.version }}
+        key: ${{ steps.playwright.outputs.browsers }}-apt-${{ steps.image.outputs.os }}-${{ steps.image.outputs.version }}-${{ steps.playwright.outputs.version }}
         restore-keys: |
-          chromium-apt-${{ steps.image.outputs.os }}-
+          ${{ steps.playwright.outputs.browsers }}-apt-${{ steps.image.outputs.os }}-
 
     # apt runs as root and downloads as its sandbox user by default; root
     # downloads straight into the runner's folder instead, so the cache step
@@ -58,12 +67,12 @@ runs:
 
     # The install usually takes under a minute, but a slow mirror once held a
     # job for over five; the timeout fails it fast instead, so it can be re-run.
-    - name: Install Chromium
+    - name: Install the browsers
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      run: timeout 3m npx playwright install --with-deps chromium
+      run: timeout 4m npx playwright install --with-deps ${{ inputs.browsers }}
 
-    - name: Install Chromium's system libraries
+    - name: Install the browsers' system libraries
       if: steps.cache.outputs.cache-hit == 'true'
       shell: bash
-      run: timeout 3m npx playwright install-deps chromium
+      run: timeout 4m npx playwright install-deps ${{ inputs.browsers }}
