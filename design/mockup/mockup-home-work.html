@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work: JPMorgan Chase and two earlier jobs</title>
+<title>Work: three stages at JPMorgan Chase and two earlier jobs</title>
 <script data-mockup-latest>
 /* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
    A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
@@ -120,6 +120,23 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .ph .empA .en{font-size:18px}
 .meta{font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
 .ph .meta{font-size:10px;letter-spacing:.1em}
+/* the three stages at JPMorgan Chase: a head (role, team, years), two lines, then the stage's work highlight */
+.stage{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.ph .stage{text-align:center}
+.st-head{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ph .st-head{align-items:center;gap:2px}
+.st-role{font-size:17px;font-weight:600;letter-spacing:-.005em}
+.ph .st-role{font-size:15.5px}
+.st-team{color:var(--ink-muted);font-size:15px}
+.ph .st-team{display:block;font-size:13.5px}
+.ph .st-team .dot{display:none}
+.st-text{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.ph .st-text{font-size:13px;margin-top:6px}
+.plh{color:var(--ink-faint)}
+.hl{margin:14px 0 8px}
+.ph .hl{margin:12px 0 7px}
+.gap{height:40px}
+.ph .gap{height:30px}
 /* the two earlier jobs */
 .early{width:100%;margin-top:44px}
 .ph .early{margin-top:34px}
@@ -176,9 +193,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 3 · 2026-12-16</div>
-  <h1>Work 区：两段更早的工作，图和文字各三版</h1>
-  <p class="lede">JPMorgan Chase 那行定了：黑色 logo，职位和年份照简历写，手机上居中，和下面的盒子对齐。两段更早的工作照简历是 Cerner Corporation 和 Lexury Auto Collection。每家的图画了三版，文字也有三版，三样分开选；最上面的预览可以换着看，默认是我推荐的组合。</p>
+  <div class="kicker">Home · Work · design · round 4 · 2026-12-17</div>
+  <h1>Work 区：JPMorgan Chase 分成三个阶段</h1>
+  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。不知道的地方先用方括号占位。两段更早的工作还是 round 3 的样子，这一轮不动，预览里照样能换图和文字。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -192,16 +209,26 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h1>说明</h1>
   <h2>范围</h2>
   <ul>
-    <li>只动首页的 Work 区。三个 case 的盒子、宽度、桌面的 level arrow 和手机的 zoom lines 照 <code>work-section.md</code> 现在的样子，不改。</li>
-    <li>新加两样：<b>雇主标注</b>（employer label），三个盒子上方一行，说明这三个 case 都在 JPMorgan Chase；<b>更早的两段工作</b>（earlier jobs），三个盒子下面两个小盒子并排。</li>
+    <li>只动首页的 Work 区。三个 case 的盒子本身（seal strip、图、文字）和它们一级比一级宽，照 <code>work-section.md</code> 现在的样子。</li>
+    <li>新加三样：<b>雇主标注</b>（employer label），最上面一行，说明下面都在 JPMorgan Chase；<b>三个阶段</b>（stages），把 Chase 的几年按职位分开，每个阶段带一个 case 作为 work highlight；<b>更早的两段工作</b>（earlier jobs），最下面两个小盒子并排。</li>
     <li>公司名、职位、年份和每段的一句话都照你的简历写，只用简历里有的事实；简历里没有 WePay，所以没写。</li>
   </ul>
   <h2>雇主标注（定了）</h2>
   <ul>
     <li>Chase 的八角形标志在 JPMorgan Chase 左边，同一行、垂直居中，桌面 22px、手机 20px；颜色是墨色，跟着主题走（纸主题黑，墨主题浅）。</li>
-    <li>后面是 mono 小字 <b>Lead Software Engineer · 2021 – 2025</b>。</li>
+    <li>后面是 mono 小字 <b>2021 – 2025</b>。职位从这里拿掉了（round 4）：三个阶段各自写职位，这里再写一个就重复了。</li>
     <li>手机上换成两行，居中：logo 和公司名一行，职位和年份一行，和下面居中的盒子对齐。</li>
     <li>标志在 mockup 里用四个多边形画；做的时候照 AGENTS.md，品牌标志用站点自己的 SVG 组件画，不放图片文件。</li>
+  </ul>
+  <h2>三个阶段（round 4）</h2>
+  <ul>
+    <li>从旧到新，从上往下：<b>Junior Software Engineer · Internal Experience</b>（Sep 2021 – Oct 2022），<b>Senior Software Engineer · Partner Experience</b>，<b>Lead Software Engineer · [团队名]</b>（到 2025）。</li>
+    <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），两行字说这个阶段做了什么，mono 小标签 <b>Work highlight</b>，然后是那个 case 的 display box。</li>
+    <li>哪个 case 放在哪个阶段：Jarvis 在 Internal Experience（你说的）；Email V2 Migration 在 Partner Experience、Chase Commerce Center 在 Lead，是我按原来的顺序排的，待你确认。</li>
+    <li>宽度：每个阶段的头、两行字和盒子一样宽，就是原来盒子的宽度（桌面约 2/3、4/5、全宽，靠左；手机 7/10、近 9/10、全宽，居中）。职位往上、盒子变宽，一起说“越做越大”。</li>
+    <li>手机上：阶段头三行居中（职位、团队、年月各一行），两行字和 Work highlight 也居中，和雇主标注、盒子对齐。</li>
+    <li>阶段之间：<b>K1</b> 只留空白（推荐）；<b>K2</b> 保留原来的 level arrow / zoom lines，从上一个盒子连到下一个阶段的头。</li>
+    <li>占位：第二、三阶段的起止月份、第三阶段的团队名、三段两行字，都写在方括号里，等你填。</li>
   </ul>
   <h2>更早的两段工作</h2>
   <ul>
@@ -213,12 +240,13 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>行为</h2>
   <ul>
     <li>都不动：没有动画，滚进来就已经在那（同 work-section.md MO-2）。</li>
+    <li>阶段头、两行字和 Work highlight 小标签都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
     <li>雇主标注、logo 和两个小盒子都不能点，按了什么都不发生。小盒子没有 View more（待定）。</li>
     <li>两个小盒子在桌面和手机上都并排，各占一半宽；手机上标题和年份换成上下两行。</li>
   </ul>
   <h2>别人怎么做</h2>
   <ul>
-    <li>LinkedIn 把同一家公司里的几个职位合在一个公司标题下面，下面一条条列各个职位（<a href="https://www.socialmediatoday.com/news/linkedin-updates-experience-listings-on-profiles-to-better-represent-career/529479">Social Media Today</a>）。对应 A：公司名一次，下面挂三个 case。</li>
+    <li>LinkedIn 把同一家公司里的几个职位合在一个公司标题下面，下面一条条列各个职位（<a href="https://www.socialmediatoday.com/news/linkedin-updates-experience-listings-on-profiles-to-better-represent-career/529479">Social Media Today</a>）。对应 A：公司名一次，下面挂三个 case。round 4 的三个阶段就是这个结构：公司一次，下面按职位一条条列；不同的是这里从旧到新排，让盒子一级级变宽。</li>
     <li>Brittany Chiang 的作品集 Experience 区是一列，从新到旧，每条先写年份、再写职位和公司名，没有 logo 也没有图（<a href="https://brittanychiang.com/">brittanychiang.com</a>）。</li>
   </ul>
 </section>
@@ -228,17 +256,25 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h1>spec 大纲（work-section.md 的改动）</h1>
   <h2>Context（新增）</h2>
   <ul>
-    <li><b>Employer label</b>：三个 case 上方一行：Chase 的标志、公司名 JPMorgan Chase，后面是职位和年份（Lead Software Engineer · 2021 – 2025）。</li>
+    <li><b>Employer label</b>：Work 区最上面一行：Chase 的标志、公司名 JPMorgan Chase，后面是年份 2021 – 2025。</li>
+    <li><b>Stage</b>：Mars 在 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和一个 work highlight。</li>
+    <li><b>Work highlight</b>：一个阶段里挑出来的 case，就是原来的 display box。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
     <li><b>Earlier jobs</b>：三个 case 下面的两段更早的工作，Cerner Corporation 和 Lexury Auto Collection，每段一个小盒子：seal strip 写公司名，图是 4:3，文字按这一轮选的 T1 / T2 / T3。</li>
     <li><b>Earlier job pictures</b>：每家一张墨线画，一样东西是红的，按这一轮选的图，放在 <code>site/drawings/</code>。</li>
   </ul>
   <h2>Section</h2>
   <ul>
-    <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个 case 的盒子、earlier jobs 的小标签、两段工作的盒子。</li>
-    <li><b>EMP-1</b> employer label 从左到右：Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>Lead Software Engineer · 2021 – 2025</b>。</li>
+    <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个阶段、earlier jobs 的小标签、两段工作的盒子。</li>
+    <li><b>EMP-1</b> employer label 从左到右：Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>2021 – 2025</b>。</li>
     <li><b>EMP-2</b> Chase mark 和名字一样高，垂直居中，墨色，跟着主题。</li>
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
+    <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · Partner Experience · [年月]；Lead Software Engineer · [团队] · [年月] – 2025。</li>
+    <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述、mono 小标签 Work highlight、那个阶段的 case 盒子。</li>
+    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Lead → Platform - Chase Commerce Center（待确认）。</li>
+    <li><b>SEC-6</b>（改）每个阶段的头、描述和盒子同宽，宽度照原来的 SEC-6（桌面靠左，手机居中）。</li>
+    <li><b>SEC-7</b>（改，看 K1 / K2）K1：阶段之间没有 level arrow 和 zoom lines，只留空白；K2：保留，从上一个盒子连到下一个阶段的头。</li>
+    <li><b>STG-4</b>（新）手机上阶段头三行居中：职位、团队、年月各一行；描述和小标签也居中。</li>
     <li><b>ERL-1</b> 小标签 <b>Earlier</b>（措辞待定），在 Platform 盒子下面，空出比盒子之间更大的距离。</li>
     <li><b>ERL-2</b> 两个盒子并排、同宽同高，桌面和手机都是；左边 Cerner Corporation，右边 Lexury Auto Collection。</li>
     <li><b>ERL-3</b> 每个盒子：seal strip 红点 + 公司名（放不下就换行）；图 4:3；文字按选的那一版（手机上标题和小字上下两行）。</li>
@@ -251,7 +287,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>Journeys</h2>
   <ul>
-    <li><b>J1-3</b>（新）滚到 Work：三个盒子上方看到 Chase 标志和 JPMorgan Chase 一行；最下面两段工作并排。</li>
+    <li><b>J1-3</b>（新）滚到 Work：最上面是 Chase 标志和 JPMorgan Chase 一行；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段工作并排。</li>
     <li><b>J3-2</b>（新）手机上同样，两段工作仍并排。</li>
   </ul>
 </section>
@@ -260,6 +296,23 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 4 · 2026-12-17 · Chase 分三个阶段</h2>
+    <ul>
+      <li><b>你提的：</b>display box 留着当 highlight，但 Chase 的工作要按阶段写：Junior（Internal Experience，Sep 2021 – Oct 2022，highlight 是 Jarvis）→ Senior（Partner Experience）→ Lead，每段职位、年份、两行字、一个 work highlight。</li>
+      <li><b>跟着改的：</b>雇主标注后面只留年份 2021 – 2025，职位挪进各个阶段，免得同一件事写两遍。round 3 已经定档的标注因此动了一处，请你确认。</li>
+      <li><b>这一轮的选择：</b>阶段之间 K1 只留空白（推荐：阶段头已经说明“往上走了一级”，箭头再说一遍就重复；中间夹着字，箭头也不再是从一个盒子指向另一个盒子），还是 K2 保留箭头 / zoom lines。</li>
+      <li><b>没动：</b>两段更早的工作（round 3 的图和文字）你说先不管，原样留着。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>Email V2 Migration 放 Partner Experience、Chase Commerce Center 放 Lead，对吗？</li>
+      <li>第二、三阶段的起止年月，第三阶段的团队名。</li>
+      <li>三段两行字，你来写初稿。</li>
+      <li>小标签写 <b>Work highlight</b> 还是不要（职位下面直接是盒子）？</li>
+      <li>round 3 留下的：两段更早的工作的图（C1–C3、X1–X3）和文字（T1–T3）、要不要 View more、Earlier 小标签。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 3 · 2026-12-16 · Chase 定档，两段工作出图和文字</h2>
     <ul>
       <li><b>定了：</b>logo 用墨色（L1）；手机上雇主标注居中，和下面的盒子对齐；职位和年份照简历写 Lead Software Engineer · 2021 – 2025。去掉了 L2 Chase 蓝。</li>
@@ -326,14 +379,25 @@ const box=(name,w,fig)=>`<div class="box" style="width:${w}%"><div class="seal">
 const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(${w/2}% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 30 L7 37 L11.5 30" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
 /* phone: the zoom lines from the upper box's bottom corners to the lower box's top corners */
 const zoom=(w1,w2)=>{const a=(100-w1)/2,b=(100-w2)/2;return `<svg class="lvl" width="100%" height="30" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="${a}" y1="0" x2="${b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><line x1="${100-a}" y1="0" x2="${100-b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`};
+/* the three stages, oldest first, each with the case that was its highlight; unknown facts are [placeholders] */
+const STAGES=[
+  {role:'Junior Software Engineer',team:'Internal Experience',years:'Sep 2021 – Oct 2022'},
+  {role:'Senior Software Engineer',team:'Partner Experience',years:'[Month] 2022 – [Month Year]'},
+  {role:'Lead Software Engineer',team:'[Team name]',years:'[Month Year] – [Month] 2025'}
+];
+const TWO_LINES='[Placeholder, about two lines: what the team did, what Mars owned there, and what came of it. Mars writes this.]';
+const stage=(i,w)=>{const {role,team,years}=STAGES[i];
+  return `<div class="stage" style="width:${w}%"><div class="st-head"><div><span class="st-role">${role}</span> <span class="st-team"><span class="dot">· </span>${team}</span></div><span class="meta">${years}</span></div><p class="st-text plh">${TWO_LINES}</p><div class="hl meta">Work highlight</div>${box(CASES[i][0],100,CASES[i][1])}</div>`};
+/* between two stages: K1 only space; K2 keeps the level arrow (desktop) or zoom lines (phone), now running from a box to the next stage's head */
+const between=(phone,ws,i)=>pick.link===1?(phone?zoom(ws[i-1],ws[i]):arrow(ws[i-1])):'<div class="gap"></div>';
 const boxes=phone=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
-  for(let i=0;i<3;i++){if(i>0)out+=phone?zoom(ws[i-1],ws[i]):arrow(ws[i-1]);out+=box(CASES[i][0],ws[i],CASES[i][1])}return out};
+  for(let i=0;i<3;i++){if(i>0)out+=between(phone,ws,i);out+=stage(i,ws[i])}return out};
 
 /* the Chase octagon: four blades turning around a square hole, on a 24-unit grid; each blade is the first one turned a quarter more */
 const BLADE=[[7.74,0],[16.88,0],[23.03,6.79],[7.74,6.79]];
 const turn=([x,y],quarters)=>{let px=x,py=y;for(let q=0;q<quarters;q++)[px,py]=[24-py,px];return `${px.toFixed(2)},${py.toFixed(2)}`};
 const chaseMark=tone=>`<svg class="logo ${tone}" viewBox="0 0 24 24" role="img" aria-label="Chase">${[0,1,2,3].map(q=>`<polygon points="${BLADE.map(p=>turn(p,q)).join(' ')}"/>`).join('')}</svg>`;
-const employer=()=>`<div class="empA"><div class="nm">${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">Lead Software Engineer · 2021 – 2025</span></div>`;
+const employer=()=>`<div class="empA"><div class="nm">${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
 
 /* ---------- the two earlier jobs, newest first, from Mars's résumé ---------- */
 const JOBS={
@@ -369,7 +433,8 @@ const TEXTS=[
   ['T2','职位、年份，加一句做了什么','多一句话，说明这段工作做的是工程（Lexury 的职位名看不出来）。',job=>({title:job.role,meta:job.years,line:job.line})],
   ['T3','标题写做的东西，职位放小字','标题是做出来的系统，职位和年份变成小字。',job=>({title:job.built,meta:`${job.role} · ${job.years}`})]
 ];
-const pick={cerner:0,lexury:1,text:1};  /* the recommended combination: C1, X2, T2 */
+const LINKS=[['K1','只留空白'],['K2','保留箭头和 zoom lines']];
+const pick={cerner:0,lexury:1,text:1,link:0};  /* the recommended combination: K1, and C1, X2, T2 from round 3 */
 
 const smallBox=(key,picIndex)=>{const job=JOBS[key];const {title,meta,line}=TEXTS[pick.text][3](job);
   return `<div class="box"><div class="seal"><i></i><span>${job.name}</span></div><div style="border-bottom:1px solid var(--hairline)">${PICS[key][picIndex][3]}</div><div class="mtxt"><b>${title}</b><span class="meta">${meta}</span>${line?`<p>${line}</p>`:''}</div></div>`};
@@ -385,7 +450,7 @@ const gallery=(key,company)=>`<article class="opt"><header><h3>${company} 的图
 const textTable=()=>`<article class="opt"><header><h3>文字</h3><span class="tag">选一种，两家一样</span></header><table class="ttab"><tr><th></th><th>是什么</th><th>Cerner</th><th>Lexury</th></tr>${TEXTS.map(([code,name,desc,make],i)=>{const cell=key=>{const {title,meta,line}=make(JOBS[key]);return `<b>${title}</b> · ${meta}${line?`<br>${line}`:''}`};return `<tr><td>${code}${i===pick.text?'<br>推荐':''}</td><td>${name}。${desc}</td><td>${cell('cerner')}</td><td>${cell('lexury')}</td></tr>`}).join('')}</table></article>`;
 
 const render=()=>{document.getElementById('m1').innerHTML=[
-  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：C1 · X2 · T2</span></header><div class="bar" style="margin:0">${pills('cerner','Cerner 的图',PICS.cerner)}${pills('lexury','Lexury 的图',PICS.lexury)}${pills('text','文字',TEXTS)}</div>${both()}</article>`,
+  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：K1 · C1 · X2 · T2</span></header><div class="bar" style="margin:0">${pills('link','阶段之间',LINKS)}${pills('cerner','Cerner 的图',PICS.cerner)}${pills('lexury','Lexury 的图',PICS.lexury)}${pills('text','文字',TEXTS)}</div>${both()}</article>`,
   gallery('cerner','Cerner Corporation'),gallery('lexury','Lexury Auto Collection'),textTable()
 ].join('');
   document.querySelectorAll('.pill[data-k]').forEach(group=>group.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;
