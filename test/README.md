@@ -93,7 +93,7 @@ A displayed object (`design/specs/README.md` › Displayed objects: a drawing, t
 
 ## Wide desktop
 
-A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (design language › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the four e2e projects.
+A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md` › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the four e2e projects.
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
