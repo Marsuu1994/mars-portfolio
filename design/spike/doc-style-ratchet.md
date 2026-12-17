@@ -109,7 +109,7 @@ Status: decided
 
   一条 bullet 装了七样东西。#137 之后拆成一层 bullet，每个文件一行。这是现成的好例子。
 
-- **一段五条规则（`AGENTS.md › Adding a rule`，719 字符）**：一段话里有 one home、指向而不重述、能查的放进工具、重叠就改写、加之前先读全文，外加一个括号讲 sub-ID。五个意思应该是五条 bullet。
+- **一段五条规则（`AGENTS.md › Adding a rule`，719 字符）**：一段话讲了五件事。one home、指向而不重述、能查的放进工具、重叠就改写、加之前先读全文。外加一个括号讲 sub-ID。五个意思应该是五条 bullet。
 - **brief 段（`implement-spec-reviewer.md` 第 14 行，943 字符）**：一段列了 brief 的六样东西、三类 ID、change-spec 的特例、touched item 的定义。读者要读三遍。
 - **规则里的历史（`reviews/AGENTS.md` 第 3 条，754 字符）**：footer 的两种写法、check 怎么跳过回复、owner 用 Claude Code 写 review 时怎么办，全在一条里。
 - **好例子**：`design/design-language/README.md › Motion`，#119 重写过。一个标题一件事，一条 bullet 一个点，#22 也指它为范本。
@@ -521,7 +521,7 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
 4. **基线过期**：基线比实际大 10% 以上时，CI 报错要求更新（推荐），还是只提示？
    - **已定**：报错。
 5. **跨文件重复**：怎么查，报不报错？
-   - 数据（› 二、机械保障 › 重复检测：数据）：任何全局阈值都分不开真重复和噪音；按排名，TF-IDF 把 6 对真重复里的 5 对排在第 1、1 对排在第 2；embedding 更差，而且不适合进 CI。
+   - 数据见 › 二、机械保障 › 重复检测：数据。任何全局阈值都分不开真重复和噪音。按排名，TF-IDF 把 6 对真重复里的 5 对排在第 1、1 对排在第 2。embedding 更差，而且不适合进 CI。
    - **已定**：TF-IDF，对改到的每一块列出最像的 3 块（余弦 ≥ 0.15），只报告不报错，交给 `doc-reviewer` 按 Where the rules live 的表查 one home。
 6. **reviewer**：新加 `doc-reviewer`（推荐），还是扩展现有的两个 reviewer？
    - **已定**：新加 `doc-reviewer`。
@@ -531,7 +531,8 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
    - **已定**：参与形状 ratchet，不设预算。
 9. **迁移和 #22 的 Done when**：
    - **已定**：不分批迁移，靠 ratchet（› 六、迁移）。必修清单 a、b、c 已接受。
-   - **已定**：#22 的 Done when 改成："Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单 a、b、c 修完；规则文书审查（#147）定下要修的内容修完。" 不再要求重写所有 skill、agent、context。
+   - **已定**：#22 的 Done when 改成四件事：Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单 a、b、c 修完；#147 定下要修的内容修完。
+   - 不再要求重写所有 skill、agent、context。
 10. **frontmatter `description`**：skill 和 agent 的 description 设 600 字符上限。它是 Claude Code 选 agent 的依据，但 owner 也读。
     - **已定**：600 字符上限，改到时压下来。
 11. **代码注释**：v1 只靠规则和 reviewer，CI 不查（推荐）。还是也让脚本查 `.ts` 里的长注释块？
@@ -539,11 +540,9 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
 12. **增长审批的机制**：
     - a. PR 上的 label `doc-growth`，CI 只认 owner 在网页或手机上加的（推荐）。
     - b. 评论 `/approve-doc-growth`，同样的判断，但要打字。
-    - **本地 session 的口子是什么**：
-      - CI 认 label 是不是 owner 加的，看事件上有没有"经由 Claude App"的标记。
-      - 云端 session 的每个操作都带这个标记。owner 在网页或手机上点的不带。
-      - owner 在自己电脑上开的 Claude Code（本地 session）用电脑上 `gh` 登录的身份，不经过 Claude App。它加的 label 和 owner 手点的一模一样，CI 分不出来。
-      - 所以本地 session 理论上能替 owner "批准"。现在挡它的只有一条规则：本地 session 未经 owner 允许，不做任何对外操作（AGENTS.md › Version Control › Local sessions）。
+    - **本地 session 的口子**：CI 看 label 事件上有没有"经由 Claude App"的标记。云端 session 的操作都带它，owner 在网页或手机上点的不带。
+    - 本地 session 用电脑上 `gh` 登录的身份，不经过 Claude App。它加的 label 和 owner 手点的一样，CI 分不出来。
+    - 挡它的是一条规则：本地 session 未经 owner 允许，不做任何对外操作（AGENTS.md › Version Control › Local sessions）。
     - **已定**：a，label `doc-growth`；接受本地 session 这个口子，由 AGENTS.md › Version Control › Local sessions 守。
 13. **规则文书的内容审查**：单独开 PR，还是并进 `check:docs` 那个 PR？
     - **已定**：单独开，就是 #147（`design/spike/rule-docs-review.md`，已经并入本 spike 早先的 17 条发现）。
