@@ -1,6 +1,6 @@
 # Human-friendly docs that stay small
 
-Status: awaiting owner review
+Status: decided
 
 > 语言：叙述用中文；文件名、命令、规则名和拟写进 AGENTS.md 的规则原文保持英文，和仓库一一对应。
 
@@ -494,6 +494,19 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
 - **超预算的文件最紧**：`AGENTS.md`、specs README、test README、design-language README 都冻结在现在的大小。在它们里面加一句规则，就得删掉至少一样多的字。
 - **预算的烦是故意的**：它让"变长"需要一个理由。
 
+## Decision
+
+每一题的答案写在下面 › 待 owner 决定的问题，各题下面。汇总：
+
+- **保障程度**：L4，两个 PR：先规则 + `check:docs`（含预算、指针、标题、增长审批），再 `doc-reviewer`。
+- **形状**：块 300 字符（中文一字算 2）、句 30 词（中文 60 字）、嵌套 2 层、连续正文最多 2 段；只查改到的块。
+- **预算**：按 doc 类型设上限；超的文件冻结在基线；基线过期报错；变大要 owner 在网页或手机上加 label `doc-growth`，CI 只认这种。
+- **重复**：TF-IDF，改到的每一块列出最像的 3 块，只报告。
+- **判断层**：新加只读的 `doc-reviewer`，改了规则文书就跑；查白话、altitude、one home、增长、不丢信息不变模糊。
+- **范围**：页面 spec 参与形状 ratchet、不设预算；代码注释 v1 不查；frontmatter `description` 600 字符上限，改到时压。
+- **迁移**：不分批，靠 ratchet；必修清单 a、b、c；规则文书审查走 #147。
+- **#22 的 Done when**：Documentation Style 带例子；`check:docs` 和 `doc-reviewer` 上线；必修清单修完；#147 定下要修的内容修完。
+
 ## 待 owner 决定的问题
 
 1. **保障程度**：L1、L2、L3、L4 选哪档？推荐 L4，分两个 PR 上（先规则 + `check:docs`，再 `doc-reviewer`）。
@@ -531,7 +544,7 @@ owner 定了方向：不做分批重写。仓库一直在做新东西，老块�
       - 云端 session 的每个操作都带这个标记。owner 在网页或手机上点的不带。
       - owner 在自己电脑上开的 Claude Code（本地 session）用电脑上 `gh` 登录的身份，不经过 Claude App。它加的 label 和 owner 手点的一模一样，CI 分不出来。
       - 所以本地 session 理论上能替 owner "批准"。现在挡它的只有一条规则：本地 session 未经 owner 允许，不做任何对外操作（AGENTS.md › Version Control › Local sessions）。
-    - **待定**：接受这个口子（推荐：本地 session 每次对外操作本来就要 owner 点头），还是另找一种本地也伪造不了的批准方式（要多花一个 spike）。
+    - **已定**：a，label `doc-growth`；接受本地 session 这个口子，由 AGENTS.md › Version Control › Local sessions 守。
 13. **规则文书的内容审查**：单独开 PR，还是并进 `check:docs` 那个 PR？
     - **已定**：单独开，就是 #147（`design/spike/rule-docs-review.md`，已经并入本 spike 早先的 17 条发现）。
     - 它在 #22 的 scope 里。由另一个 session 做，但本 PR 的 session 负责跟到底：#22 关闭前，核对 #147 定下要修的内容都已修完。
