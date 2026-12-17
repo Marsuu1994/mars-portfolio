@@ -143,9 +143,6 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .ph .st-team .dot{display:none}
 .st-text{margin:6px 0 14px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
 .ph .st-text{font-size:13px;margin:6px 0 12px}
-/* each sentence of a description starts on its own line (Principles 3.7) */
-.st-text span,.job-text span{display:block}
-.st-text span+span{margin-top:4px}
 .plh{color:var(--ink-faint)}
 /* the two earlier jobs: text only, three lines each: company and years, role, description */
 /* Earlier: a mono label, then the two jobs; one to a row, and two to a row on the wide desktop (1440 and up), like the Projects section's boxes */
@@ -157,7 +154,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .ph .jobs{gap:22px}
 .wide .jobs{grid-template-columns:1fr 1fr;gap:28px}
 .drafts td{font-size:13px;line-height:1.5}
-.drafts td span{display:block}
+
 .job-co{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .ph .job-co{flex-direction:column;align-items:center;gap:2px}
 .job-name{font-size:17px;font-weight:600;letter-spacing:-.005em}
@@ -189,9 +186,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 8 · 2026-12-17</div>
+  <div class="kicker">Home · Work · design · round 9 · 2026-12-17</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">三个阶段从旧到新：职位、团队、年月，两行描述，然后是那个阶段的 display box，阶段之间是红色虚线箭头（手机也是箭头）。描述按你给的意思写了三版（A / B / C），预览里可以切，下面有一张表并排对比。最下面是 Earlier 小标签和两段更早的工作，一行一个；1440 以上的宽桌面两个一行，和 Projects 的盒子一样。</p>
+  <p class="lede">三个阶段从旧到新：职位、团队、年月，一段描述，然后是那个阶段的 display box，阶段之间是红色虚线箭头（手机也是箭头）。描述按你给的意思写了三版（A / B / C），预览里可以切，下面有一张表并排对比。最下面是 Earlier 小标签和两段更早的工作，一行一个；1440 以上的宽桌面两个一行，和 Projects 的盒子一样。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -222,10 +219,10 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>三个阶段（round 4）</h2>
   <ul>
     <li>从旧到新，从上往下：<b>Junior Software Engineer · WePay · Internal Experience</b>（Sep 2021 – Oct 2022），<b>Senior Software Engineer · WePay · Partner Experience</b>（Oct 2022 – Aug 2023），<b>Lead Software Engineer · Chase · Portal Experience</b>（Aug 2023 – Oct 2025）。</li>
-    <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），两行描述（两句话，各占一行，句末不加句号，照 Principles 3.7），然后是那个 case 的 display box。没有 Work highlight 小标签（round 8 去掉）。</li>
+    <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），一段描述（两句话连成一段，句末有句号；round 9 起不再一句一行），然后是那个 case 的 display box。没有 Work highlight 小标签（round 8 去掉）。</li>
     <li>哪个 case 放在哪个阶段（定了）：Internal Experience → Jarvis，Partner Experience → Email V2 Migration，Portal Experience → Chase Commerce Center。</li>
-    <li>宽度：每个阶段的头、两行字和盒子一样宽，就是原来盒子的宽度（桌面约 2/3、4/5、全宽，靠左；手机 7/10、近 9/10、全宽，居中）。职位往上、盒子变宽，一起说“越做越大”。</li>
-    <li>手机上：阶段头三行居中（职位、团队、年月各一行），两行描述也居中，和雇主标注、盒子对齐。</li>
+    <li>宽度：每个阶段的头、描述和盒子一样宽，就是原来盒子的宽度（桌面约 2/3、4/5、全宽，靠左；手机 7/10、近 9/10、全宽，居中）。职位往上、盒子变宽，一起说“越做越大”。</li>
+    <li>手机上：阶段头三行居中（职位、团队、年月各一行），描述也居中，和雇主标注、盒子对齐。</li>
     <li>阶段之间（定了，K2）：红色虚线箭头，从上一个盒子底边中间往下，指到下一个阶段的头。桌面在上一个盒子的中间；手机上盒子居中，箭头也在正中。手机不再用 zoom lines。</li>
     <li>描述：三版草稿，都只用你给的事实。我理解有偏差的地方：Portal Experience 的“scope 是 platform 本身”我写成 on the platform layer / building the platform itself；把 WePay 并进 Chase 平台写成团队做的（We / Brought），Commerce Center 写成参与（Helped build / worked on），没写成你一个人做的。</li>
   </ul>
@@ -238,7 +235,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>行为</h2>
   <ul>
     <li>都不动：没有动画，滚进来就已经在那（同 work-section.md MO-2）。</li>
-    <li>阶段头和两行描述都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
+    <li>阶段头和描述都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
     <li>雇主标注、logo 和两段更早的工作都不能点，按了什么都不发生，没有 View more。</li>
   </ul>
   <h2>别人怎么做</h2>
@@ -255,7 +252,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <ul>
     <li><b>Employer label</b>：Work 区最上面一行：WePay logo、大点、Chase mark、JPMorgan Chase，后面是年份 2021 – 2025。</li>
     <li><b>WePay logo</b>：WePay 的 mark 和小写 wordmark（we 蓝、pay 绿），站点自己画的 SVG，用公司自己的颜色。</li>
-    <li><b>Stage</b>：Mars 在 WePay 和 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和这个阶段的一个 case（原来的 display box）。</li>
+    <li><b>Stage</b>：Mars 在 WePay 和 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、一段描述，和这个阶段的一个 case（原来的 display box）。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
     <li><b>Earlier jobs</b>：三个阶段下面两段更早的工作，Cerner Corporation 和 Lexury Auto Collection，只有字：公司名和年份、职位、描述。</li>
   </ul>
@@ -266,7 +263,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <li><b>EMP-2</b> 两个 logo 和名字一样高，垂直居中，用公司自己的颜色，两种主题都不变。</li>
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
     <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · WePay · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · WePay · Partner Experience · Oct 2022 – Aug 2023；Lead Software Engineer · Chase · Portal Experience · Aug 2023 – Oct 2025。</li>
-    <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述（两句，各一行）、那个阶段的 case 盒子。</li>
+    <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、一段描述（两句连成一段）、那个阶段的 case 盒子。</li>
     <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Portal Experience → Platform - Chase Commerce Center。</li>
     <li><b>STG-5</b>（新）三段描述的文字，按这一轮选的那一版。</li>
     <li><b>SEC-6</b>（改）每个阶段的头、描述和盒子同宽，宽度照原来的 SEC-6（桌面靠左，手机居中）。</li>
@@ -294,6 +291,21 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 9 · 2026-12-17 · 描述合成一段</h2>
+    <ul>
+      <li><b>你给的：</b>每段描述的两句合成一段，不分两行。</li>
+      <li><b>改了：</b>A / B / C 三版都改成一段，两句之间用句号接起来，最后也有句号。字没改。</li>
+      <li><b>和规则的出入：</b>design-language 的 Principles 3.7 说描述一句一行、不加句号；那条来自产品的短提示，这里是一段经历描述，按你说的写成一段。做 spec 的时候会写明 Work 的阶段描述是一段带句号的文字。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>描述选哪一版，或者哪几句要改。</li>
+      <li>两段更早的工作“一行一个，宽桌面两个一行”这样理解对不对。</li>
+      <li>第一段标题写 Junior、描述说成长为 tech lead，要不要交代。</li>
+      <li>两段更早的工作的描述，你来写初稿。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 8 · 2026-12-17 · 箭头、Earlier 和三段描述</h2>
     <ul>
       <li><b>定了：</b>Email V2 Migration 放 Partner Experience，Chase Commerce Center 放 Portal Experience；阶段之间用 K2 的箭头，手机也换成箭头（不要 zoom lines）；不要 Work highlight 小标签；Earlier 加回来做分隔。</li>
@@ -458,7 +470,8 @@ const TEXTS=[
     ['Brought WePay\'s small-business payments into Chase\'s broader platform, serving segments like enterprise and mid-market in more countries','Helped build Commerce Center, the new platform\'s merchant portal, from zero to one, on the platform layer'],
     ['Helped build Commerce Center from zero to one, the merchant portal for Chase\'s new payment platform','The platform took WePay\'s small-business payments to enterprise and mid-market segments in more countries'] ]
 ];
-const lines=pair=>pair.map(line=>`<span>${line}</span>`).join('');
+/* a description is one paragraph: its two sentences run on, each ending with a full stop (round 9) */
+const lines=pair=>`${pair.join('. ')}.`;
 const stage=(i,w)=>{const {role,team,years}=STAGES[i];
   return `<div class="stage" style="width:${w}%"><div class="st-head"><div><span class="st-role">${role}</span> <span class="st-team"><span class="dot">· </span>${team}</span></div><span class="meta">${years}</span></div><p class="st-text">${lines(TEXTS[i][pick.text])}</p>${box(CASES[i][0],100,CASES[i][1])}</div>`};
 /* between two stages: the level arrow, from the middle of a box's bottom edge down to the next stage's head */
