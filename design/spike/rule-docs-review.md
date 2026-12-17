@@ -17,6 +17,11 @@ Status: awaiting owner review
   - 在全新容器里实跑 `npm install`，看 agent 的 setup 走不走得通。
   - 用 `gh api` 查仓库设置（合并后删分支：开着）。
 - **基准**：`main`@`44fa4c7`。
+- **并入 #138 的审查**：#138 的 spike session 在分工调整前做过一轮同范围的审查（`8ab8c92:design/spike/doc-style-ratchet.md` › 五，后来从那份 spike 删掉了），共 17 条。
+  - 每条都重新核实过。来自那里的标 **【#138-n】**，n 是它原来的编号。
+  - 和本报告重合的，并在同一条里。说法不同的，两边都写出来。
+  - 只部分成立的，写明哪部分不成立。没有一条需要标"待核实"。
+  - 它估的量：AGENTS.md 约 −350 词，`.claude/` 约 −300 词。按本报告的核实，其中几条删之前要先把内容搬到家里（› 重复或矛盾 › 9、10），实际删得会少一些。
 
 ## 摘要
 
@@ -27,7 +32,9 @@ Status: awaiting owner review
 1. **handoff 的分支名和 AGENTS.md 正面冲突**（› 错的 › 1）。同一个子 session 会同时读到"用系统提示给的分支"和"绝不用系统提示给的分支"。
 2. **`ui-verifier` 的触发条件是 Workbench 的**（› 错的 › 2、3）。它说要在 "scenario tabs and play steps" 变化时跑，站点没有这东西。它的 setup 在新容器里跑 `npm install` 必挂（实测 `EBADDEVENGINES`）。
 3. **reviewer 的 brief 清单写了三遍，已经走样**（› 重复或矛盾 › 1）。根因是 `AGENTS.md › Subagents` 把 description 定成 brief 的家，这又和 #138 定的 description 600 字符上限冲突。
-4. **推送前跑哪些检查，两处说法相反**（› 重复或矛盾 › 2）。`Tooling` 说"除了 Playwright 全跑"，`Before every push` 说"页面变了就跑 e2e，CSS 变量变了才跑 `check:themes`"。第三份清单在 `implement-spec-reviewer` 里，也走了样。
+4. **"推送前该跑什么"，两处都自相矛盾**。
+   - 检查（› 重复或矛盾 › 2）：`Tooling` 说"除了 Playwright 全跑"，`Before every push` 说"页面变了就跑 e2e，CSS 变量变了才跑 `check:themes`"。
+   - reviewer（› 重复或矛盾 › 8）：`Subagents` 末句和 spec 提醒 hook 都说"改了 spec 条目，两个 reviewer 都跑"。`write-spec` 只跑一个，而且它的 PR 没有代码可审。
 5. **有规则，没人落地**（› 放错位置或空档 › 1–3）。
    - 五份 section README 不在索引表里，也没有规则说什么时候更新。
    - "touched item" 只有 `change-spec` 会处理；`write-spec`、`implement-spec` 都不提。
@@ -35,14 +42,15 @@ Status: awaiting owner review
 
 ## spike 给的三条线索：核实结果
 
-- **"complex task" 两处定义不一致**：属实。
+- **"complex task" 两处定义不一致**：属实。【#138-3】
   - `AGENTS.md › Spike first`："several PRs, a new kind of page or content, a new dependency, or a choice with real tradeoffs"。
   - `design/spike/README.md`："several PRs, a data-model change, a new tool surface, or a choice with real tradeoffs — or a design or tooling question with no owner decision yet"。
   - 后者的 "data-model change, a new tool surface" 是 Workbench 的说法，站点没有数据层。
-- **brief 清单三处各写一遍**：属实，而且已经走样（› 重复或矛盾 › 1）。
-- **悬空指针**：属实。`design/specs/README.md › Writing items from a design` 指向 `AGENTS.md › Layers`，这一节不存在。
+- **brief 清单三处各写一遍**：属实【#138-11】，而且已经走样（› 重复或矛盾 › 1）。
+- **悬空指针**：属实。【#138-17】`design/specs/README.md › Writing items from a design` 指向 `AGENTS.md › Layers`，这一节不存在。
   - 不在本次范围的文件里，但 `write-spec-context.md` 要求把 specs README "in full" 读完。所以每个写 spec 的 session 和 reviewer 都会读到它。
   - #138 的必修清单 a 已经包含它，这里不重复计。
+- **索引表的 8 行**：全部指向真实存在、并且真写着那条规则的家（和 #138 的结论一致）。
 - **其余指针**：本次范围内的 `File › Heading` 指针全部能解析，包括指向加粗 bullet 名的（`Version Control › Remote sessions`、`Every test › See it fail`）。
 
 ## 发现：错的
@@ -61,13 +69,16 @@ Status: awaiting owner review
 
 ### 2. `ui-verifier` 的触发条件和 brief 是 Workbench 的
 
+【#138-12】
+
 - **位置**：`.claude/agents/ui-verifier.md › description`。
 - **问题**：
   - "Use it when AGENTS.md › UI Workflow calls for a browser check (layout changes, new or changed scenario tabs and play steps, or the owner asks)"。
   - "Give it what changed, the scenario pages and tabs to open"。
   - scenario tab、play step 是 Workbench Design Console 的概念。同一文件第 8 行自己说 "the site has no Design Console"。
+  - 正文 › The brief 的例子也是 Workbench 的："the badge row wraps and the size chip stays right-aligned"。
   - `AGENTS.md › UI Workflow` 的触发条件是 "A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request"。两边不一致，"新 figure" 在 description 里没有。
-- **建议**：括号整段删掉，只留"when AGENTS.md › UI Workflow calls for a browser check"；"scenario pages and tabs" 改成 "the pages, widths and themes"，和正文 › The brief 一致。
+- **建议**：括号整段删掉，只留"when AGENTS.md › UI Workflow calls for a browser check"；"scenario pages and tabs" 改成 "the pages, widths and themes"，和正文 › The brief 一致。例子换成站点的，比如"at 390 px the Work section's case titles wrap to two lines at most"。
 - **增删**：约 −15 词。
 
 ### 3. `ui-verifier` 的 setup 在新容器里必挂
@@ -82,12 +93,15 @@ Status: awaiting owner review
 
 ### 4. `write-spec` 的指针指向一条不存在的规则
 
+【#138-16】部分重合：它指出这一条重述了 `AGENTS.md › Issues`。属实，下面一并处理。
+
 - **位置**：`.claude/skills/write-spec/SKILL.md › 4. Report and hand off` 第 2 条。
 - **问题**：
   - 原文："The spec lands with no code, on the design PR or a spec PR of its own (AGENTS.md › UI Workflow)"。
   - `UI Workflow` 没有说 spec 可以放在 design PR 里。
   - `AGENTS.md › Issues` 说的是 "three issues in order, each closed by its own PR"。
   - `design-handoff` 也是先合 design PR，再开 spec PR。
+- **另外**：同一条后半句，"The spec PR closes the `feature-spec` issue; the questions still open go on the `feature-implement` issue"，重述了 `AGENTS.md › Issues` 的 "each closed by its own PR" 和 "The open questions a step leaves travel on the next step's issue"。家里两样都有，可以只留指针。
 - **建议**：删掉 "on the design PR or"，或者由 owner 决定是否允许，写进 `UI Workflow`（› 待 owner 决定 › 6）。
 - **增删**：约 −6 词。
 
@@ -134,6 +148,8 @@ Status: awaiting owner review
 
 ### 1. reviewer 的 brief 清单写了三遍
 
+【#138-11】它的建议和这里一致：家在 agent › The brief，skill 只补特有项。
+
 - **位置**：
   - `AGENTS.md › Subagents`："Each agent's description says what its brief needs"。
   - 两个 reviewer 的 `description` 和正文 › The brief。
@@ -150,6 +166,8 @@ Status: awaiting owner review
 - **增删**：三份 description 合计约 −250 词；四处 skill 合计约 −80 词；`Subagents` 一句改写，±0。
 
 ### 2. 推送前跑哪些检查，三个版本
+
+【#138-8】它把 `› Commands` 当家。`Commands` 只列命令和它跑什么，不说推送前跑哪些，所以这里仍推荐 `Before every push` 当家。
 
 - **位置**：`AGENTS.md › Tooling` 最后一条；`AGENTS.md › Version Control › Before every push` 第 4 步；`implement-spec-reviewer.md › The brief`。
 - **问题**：
@@ -178,11 +196,14 @@ Status: awaiting owner review
 
 ### 5. 同一条 mockup 规则写在三处
 
+【#138-5】
+
 - **"建完就删 mockup"**：
   - `AGENTS.md › UI Workflow › Build it exactly`："Once the design is fully built, delete its mockup"。
   - `design/README.md › Mockups`："Once a design is fully built, its mockup is deleted"。
   - `implement-spec › 3. Build`："Once every item the mockup shows is built, delete the mockup (AGENTS.md › UI Workflow)"。
-- **"PR 描述里放 raw.githack 链接"**：`AGENTS.md › UI Workflow` 的 Design 条和 `design/README.md › Mockups` 各写一遍。
+- **"PR 描述里放 raw.githack 链接"**：`AGENTS.md › UI Workflow` 的 Design 条和 `design/README.md › Mockups` 各写一遍；`ui-design › 4. Options` 又写一遍"give the owner the mockup's link in your reply"，带指针。
+  - 注意："在回复里也给链接、不把文件发进对话"只在 AGENTS.md 有，design README 没有。搬家时要一起搬过去，不能只删。
 - **建议**：两条都只留在 `design/README.md › Mockups`（索引表就是这么指的），AGENTS.md 和 skill 指过去（› 放错位置 › 4）。
 - **增删**：AGENTS.md 约 −45 词。
 
@@ -204,9 +225,66 @@ Status: awaiting owner review
 - **建议**：AGENTS.md 只留"图是主题跟随的 React SVG，照片在 `public/`"，key 的机制留给 drawings README。
 - **增删**：约 −15 词。
 
+### 8. "两个 reviewer 都跑"和 write-spec 的流程矛盾
+
+【#138-7】它判为重复、建议删。核实后是矛盾，不只是重复。
+
+- **位置**：`AGENTS.md › Subagents` 末句；`.claude/hooks/specChangeReminder.mjs` 的提醒文字；`write-spec › 3. Review`。
+- **问题**：
+  - AGENTS.md："A change that touches a spec's items runs both reviewers before the push"。
+  - hook 在每个第一次碰 spec 的 session 里说："both `write-spec-reviewer` and `implement-spec-reviewer` run on it, whatever the change"。
+  - 上面两条 bullet 说得更细：`implement-spec-reviewer` 管"builds, edits or deletes spec items or the tests"。
+  - `write-spec` 只跑 `write-spec-reviewer`。它的 PR 只加 *(pending)* 条目，没有代码和测试给 `implement-spec-reviewer` 审。
+- **建议**：末句改成"spec 和代码在同一个 PR 里改时，两个都跑"，hook 文字跟着改。› 待 owner 决定 › 12。
+- **增删**：约 ±0 词。
+
+### 9. `design/` 子目录在两处列
+
+【#138-4】部分成立。
+
+- **位置**：`AGENTS.md › Project Structure` 的树；`design/README.md › What lives where` 的表。
+- **问题**：两处都列 `design-language/`、`specs/`、`spike/`、`mockup/`、`brainstorm/`。
+- **不能直接删**：AGENTS.md 的树写了 `specs/` 下的 `drawings/` 和 `common/`；design README 的表只提 `drawings/`，没有 `common/`。
+- **建议**：先把 `common/` 写进 design README 的表，再把 AGENTS.md 的树停在 `design/` 一行。
+- **增删**：AGENTS.md 约 −50 词，design README 约 +10 词。
+
+### 10. "新 UI 走 design→spec→implement"讲两遍
+
+【#138-6】部分成立。
+
+- **位置**：`AGENTS.md › Workflow › Issues`；`AGENTS.md › UI Workflow`；`design/README.md › Mockups`。
+- **问题**：三处都讲这个顺序。
+- **不能直接删**：`Issues` 那句还带两样别处没有的东西："each closed by its own PR"，和 "The open questions a step leaves travel on the next step's issue"。
+- **建议**：`Issues` 只讲 label 和这两样，顺序指向 `UI Workflow`；design README 那句删掉。
+- **增删**：约 −30 词。
+
+### 11. 字体写了两遍
+
+【#138-10】属实。
+
+- **位置**：`AGENTS.md › Page structure › Figures`；`design/design-language/README.md › Type › Where the faces live`。
+- **问题**：
+  - AGENTS.md："the fonts (`public/fonts/`, each with its licence)"。
+  - design-language 写得更全："every face is a file in `public/fonts/`, beside its licence … loaded with `next/font/local`"。
+- **建议**：AGENTS.md 删掉字体这半句。家里信息齐全，不丢东西。
+- **增删**：约 −10 词。
+
+### 12. handoff 重述 Remote sessions
+
+【#138-15】属实。
+
+- **位置**：`design-handoff › Rules for every session › Each child session owns its PR`。
+- **问题**：
+  - 原文："it subscribes to the PR's activity, gets CI green, and handles the owner's reviews and logs them by `reviews/AGENTS.md`"。
+  - `AGENTS.md › Version Control › Remote sessions` 已说 "subscribes to its activity and sees it through"；记 review 是 `reviews/AGENTS.md` 第 1 条。
+- **建议**：只留指针。家里两样都有，不丢东西。
+- **增删**：约 −20 词。
+
 ## 发现：放错位置或空档
 
 ### 1. 五份 section README 不在索引里
+
+【#138-2】
 
 - **位置**：`AGENTS.md › Where the rules live`；`src/components/site/*-section/README.md`（5 份，约 2,300 词）。
 - **问题**：
@@ -244,9 +322,13 @@ Status: awaiting owner review
 - **mockup 链接发在回复里**：`AGENTS.md › UI Workflow` 的 Design 条（488 字符），"After every push that changes a mockup, a cloud session links it … gives the same raw.githack link in its reply"。只有 mockup 需要，应搬到 `design/README.md › Mockups`。约 AGENTS.md −45 词，design README +20 词。
 - **只处理已提交的 review**：`AGENTS.md › Version Control › Act on submitted reviews only`。索引表说 "addressing the owner's review on a PR" 去读 `reviews/AGENTS.md`，那里没有这条。应搬过去。±0。
 - **拷贝来源的规则藏在引用块里**：`AGENTS.md` 开头的 `>` 块，"Every file copied from `mars-workbench` says so at its top … When the product's harness improves, port what applies here"。这是一条规则，不是注释。应放进 `Workflow › Adding a rule` 或单独一个标题。±0。
-- **README Current State 的规则**：`Before every push` 第 2 步（494 字符），细到状态文字怎么写（"`v0 done - pending details` to `v0 done`"）。只有 `README.md` 需要。可以留一句在推送清单，细节搬到 `README.md › Current State`。待 owner 决定是否值得搬（README 是给人看的）。
+- **README Current State 的规则**【#138-9】：`Before every push` 第 2 步（494 字符），细到状态文字怎么写（"`v0 done - pending details` to `v0 done`"）。只有 `README.md` 需要。
+  - 可以留一句在推送清单，细节搬走。
+  - 搬到哪：#138 建议 `design/README.md › App README`（那里已经说 Current State 在根 README）。根 `README.md` 是给人看的，放规则不合适，所以同意 #138。约 AGENTS.md −70 词，design README +70 词。
 
 ### 5. `.claude/` 自己没有索引行
+
+【#138-1】
 
 - **位置**：`AGENTS.md › Where the rules live`。
 - **问题**：
@@ -291,15 +373,21 @@ Status: awaiting owner review
 从 `mars-workbench` 拷来、站点用不上的。
 
 - **`ui-verifier` 的 scenario tabs**：见 › 错的 › 2。
-- **`ui-design › 2. What exists`**：
+- **`ui-design › 2. What exists`**【#138-13】：
   - 原文："grow After out of the same parts — the same card faces, kind colours and signals"。
   - 仓库代码里搜不到 "card face"、"kind colour"。站点的卡片是 section card，没有 kind。
-  - **待核实**：owner 是否把 drawings 里的 "signal" 算在内。建议改成"the same parts, tokens and drawings"。约 ±0 词。
+  - drawings 里有 "signal"（"as a signal runs under a gate"），但那是画里的东西，不是可复用的部件。
+  - 建议换成站点的部件：section、display box、drawing。约 ±0 词。
 - **`ui-design › 2`** 用 `design/specs/<feature>.md`，别处都是 `<page>`。小事，顺手改。
 - **范围外、但被 context "in full" 拉进来的**：
   - `design/specs/README.md`：Board、server、"R4 on the board, R1 on the server"、`AGENTS.md › Layers`、Board R6。
   - `design/spike/README.md`："a data-model change, a new tool surface"，以及 habit / project / `create_plan` 的例子。
   - 这些已在 #138 的必修清单 c 里，这里不重复计。只补一点：spike README 也该算进去。
+- **8 个 `.claude/` 文件头的 "no Design Console"**【#138-14】：
+  - 三个 skill、三个 agent、两个 context 的开头都写 "the site has no Design Console and no data layer"。
+  - 这不算错：它说明和 Workbench 比少了什么。
+  - 但站点从来没有 Design Console，对读者是噪音；`ui-verifier` 的 scenario tabs 正好说明这句没起作用。
+  - 建议只留 "Adapted from `mars-workbench`@`<commit>`"，差别只在真有差别时写。约 −70 词。
 
 ## 发现：难读
 
@@ -326,12 +414,12 @@ Status: awaiting owner review
    - 不依赖 #138，可以先做。
    - 约 −60 词。
 2. **brief 和 mockup 规则各归一个家**（`harness`）。
-   - 内容：› 重复或矛盾 › 1、5、7；› 放错位置 › 4。
+   - 内容：› 重复或矛盾 › 1、5、7、9–12；› 放错位置 › 4；› 不适用里的 8 个文件头。
    - 在 #138 的 PR 1（`check:docs`）之后做。三份 description 要压到 600 以下，刚好被新检查验收。
    - 碰到的块按新文风重写。
-   - 约 −400 词。
+   - 约 −580 词（搬进家里的约 +100 词已扣掉）。
 3. **补空档**（`harness`，等 owner 答完问题）。
-   - 内容：› 放错位置 › 1、2、3、5、6、8，以及 7 如果要改。
+   - 内容：› 放错位置 › 1、2、3、5、6、8，以及 7 如果要改；› 重复或矛盾 › 8。
    - 不碰 spec 条目，所以不需要两个 spec reviewer；#138 的 `doc-reviewer` 上线后由它看。
    - 约 +100 词。
 
@@ -348,7 +436,7 @@ Status: awaiting owner review
    - b. 保持 description 是家。要满足 600 字符上限，只能删掉 brief 里的内容。
 3. **"complex task" 定义放哪**：
    - a. `AGENTS.md › Spike first`，spike README 指过去。（推荐：每个任务开始时都要判断，AGENTS.md 每次都加载。）
-   - b. `design/spike/README.md`，AGENTS.md 只留一句指针。
+   - b. `design/spike/README.md`，AGENTS.md 只留一句指针。（#138 的推荐：spike 的事归 spike README。）
 4. **推送前检查的家**：
    - a. `Before every push` 是家，`Tooling` 只指过去。（推荐。）
    - b. `Tooling` 是家，`Before every push` 只写"跑 › Tooling 的检查"。
@@ -373,3 +461,6 @@ Status: awaiting owner review
 11. **section README**：
     - a. 加索引行，规则家放在 `Page structure`，implement-spec 和 change-spec 都指过去。（推荐。）
     - b. 不立规则，地图写成什么样随它。
+12. **哪些改动跑两个 spec reviewer**：
+    - a. spec 和代码在同一个 PR 里改时跑两个；只改 spec（write-spec）跑 `write-spec-reviewer`；只建条目（implement-spec）跑 `implement-spec-reviewer`。末句和 hook 照此改。（推荐：和三个 skill 现在的做法一致。）
+    - b. 保持"都跑"。write-spec 也要跑 `implement-spec-reviewer`，但它没有代码可审。
