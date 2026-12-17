@@ -116,10 +116,17 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .logo{width:22px;height:22px;flex-shrink:0}
 .ph .logo{width:20px;height:20px}
 .logo.ink{fill:var(--ink)}
-/* the WePay mark's slot: a dashed square until the owner sends the real mark to trace */
-.logo.slot{fill:none;stroke:var(--ink-faint);stroke-width:1.5;stroke-dasharray:3 2.5}
-.logo.slot text{fill:var(--ink-muted);stroke:none;font:600 11px Geist,sans-serif;text-anchor:middle}
-.and{color:var(--ink-muted);font-weight:400}
+/* both marks in their own colours, the same in both themes: Chase blue, and WePay's blue, green and grey */
+.logo.brand{fill:#117aca}
+.wp{display:flex;align-items:center;gap:6px}
+.wp-mark{width:30px;height:30px;flex-shrink:0;fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.ph .wp-mark{width:27px;height:27px}
+.wp-word{font:500 25px/1 Geist,sans-serif;letter-spacing:-.02em;padding-bottom:3px}
+.ph .wp-word{font-size:23px}
+.wp-we{color:#5b94cb}.wp-pay{color:#35a736}
+/* the big dot between the two companies, in place of "and" */
+.bigdot{width:6px;height:6px;border-radius:50%;background:var(--ink-muted);flex-shrink:0;margin:0 4px}
+.ph .bigdot{width:5px;height:5px;margin:0 2px}
 .empA .en{font-size:20px;font-weight:600;letter-spacing:-.005em}
 .ph .empA .en{font-size:18px}
 .meta{font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
@@ -197,9 +204,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 5 · 2026-12-17</div>
+  <div class="kicker">Home · Work · design · round 6 · 2026-12-17</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。Round 5 补上了公司、团队和年月：最上面写 WePay and JPMorgan Chase，团队前面标是 WePay 还是 Chase。WePay 的 logo 现在是虚线框占位，等你发真的 logo 过来，我照着用墨色画。两段更早的工作还是 round 3 的样子，这一轮不动，预览里照样能换图和文字。</p>
+  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。最上面一行是 WePay 的彩色 logo、一个大点、Chase 的蓝色 logo 和 JPMorgan Chase；团队前面标是 WePay 还是 Chase。两段更早的工作还是 round 3 的样子，这一轮不动，预览里照样能换图和文字。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -219,11 +226,13 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>雇主标注（定了）</h2>
   <ul>
-    <li>Round 5：公司名写 <b>WePay and JPMorgan Chase</b>，两家的标志各在自己名字左边：WePay 的 mark、WePay、灰色的 and、Chase 的 mark、JPMorgan Chase。WePay 的 mark 现在是一个虚线框占位：网上找不到能核实的官方 logo（没有品牌素材页，商标注册是文字商标），等你发 logo 文件或截图，我照着画成墨色，和 Chase 的一样跟着主题。</li>
-    <li>Chase 的八角形标志在 JPMorgan Chase 左边，同一行、垂直居中，桌面 22px、手机 20px；颜色是墨色，跟着主题走（纸主题黑，墨主题浅）。</li>
+    <li>Round 6：从左到右是 <b>WePay 的 logo</b>（mark 加小写 wordmark，wordmark 本身就写了公司名，不再另写 WePay）、一个大点（代替 and）、<b>Chase 的八角形</b>、<b>JPMorgan Chase</b>，同一行垂直居中。</li>
+    <li>两个 logo 都用公司自己的颜色，两种主题都一样：WePay 的蓝 #5b94cb、绿 #35a736、灰 #a2a7ab（从你给的图里取的），Chase 蓝 #117ACA。</li>
+    <li>WePay 的 mark 照你给的图描：一个朝左的三角形，三条边在中间断开，剩三个圆头的角，左蓝、右上绿、右下灰。wordmark 在 mockup 里用 Geist 打字近似，做的时候照原图描成路径。</li>
+    <li>大点：墨色偏灰（ink-muted）的实心圆，桌面 6px、手机 5px，比 mono 里的 · 大。</li>
     <li>后面是 mono 小字 <b>2021 – 2025</b>。职位从这里拿掉了（round 4）：三个阶段各自写职位，这里再写一个就重复了。</li>
     <li>手机上换成两行，居中：logo 和公司名一行，职位和年份一行，和下面居中的盒子对齐。</li>
-    <li>标志在 mockup 里用四个多边形画；做的时候照 AGENTS.md，品牌标志用站点自己的 SVG 组件画，不放图片文件。</li>
+    <li>Chase 标志在 mockup 里用四个多边形画；做的时候照 AGENTS.md，品牌标志用站点自己的 SVG 组件画，不放图片文件。</li>
   </ul>
   <h2>三个阶段（round 4）</h2>
   <ul>
@@ -261,8 +270,8 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h1>spec 大纲（work-section.md 的改动）</h1>
   <h2>Context（新增）</h2>
   <ul>
-    <li><b>Employer label</b>：Work 区最上面一行：WePay 的标志、WePay、and、Chase 的标志、JPMorgan Chase，后面是年份 2021 – 2025。</li>
-    <li><b>WePay mark</b>：WePay 的标志，和 Chase mark 一样由站点自己画 SVG，墨色。</li>
+    <li><b>Employer label</b>：Work 区最上面一行：WePay logo、大点、Chase mark、JPMorgan Chase，后面是年份 2021 – 2025。</li>
+    <li><b>WePay logo</b>：WePay 的 mark 和小写 wordmark（we 蓝、pay 绿），站点自己画的 SVG，用公司自己的颜色。</li>
     <li><b>Stage</b>：Mars 在 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和一个 work highlight。</li>
     <li><b>Work highlight</b>：一个阶段里挑出来的 case，就是原来的 display box。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
@@ -272,8 +281,8 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>Section</h2>
   <ul>
     <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个阶段、earlier jobs 的小标签、两段工作的盒子。</li>
-    <li><b>EMP-1</b> employer label 从左到右：WePay mark、<b>WePay</b>、灰色 and、Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>2021 – 2025</b>。</li>
-    <li><b>EMP-2</b> 两个 mark 都和名字一样高，垂直居中，墨色，跟着主题。</li>
+    <li><b>EMP-1</b> employer label 从左到右：WePay logo、一个大点、Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>2021 – 2025</b>。</li>
+    <li><b>EMP-2</b> 两个 logo 和名字一样高，垂直居中，用公司自己的颜色，两种主题都不变。</li>
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
     <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · WePay · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · WePay · Partner Experience · Oct 2022 – Aug 2023；Lead Software Engineer · Chase · Portal Experience · Aug 2023 – Oct 2025。</li>
     <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述、mono 小标签 Work highlight、那个阶段的 case 盒子。</li>
@@ -293,7 +302,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>Journeys</h2>
   <ul>
-    <li><b>J1-3</b>（新）滚到 Work：最上面是 WePay and JPMorgan Chase 一行，带两家的标志；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段工作并排。</li>
+    <li><b>J1-3</b>（新）滚到 Work：最上面是 WePay 的 logo、大点和 JPMorgan Chase 一行；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段工作并排。</li>
     <li><b>J3-2</b>（新）手机上同样，两段工作仍并排。</li>
   </ul>
 </section>
@@ -302,6 +311,21 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 6 · 2026-12-17 · WePay logo 和彩色 logo</h2>
+    <ul>
+      <li><b>你给的：</b>WePay 用你发的 logo；两个 logo 都用彩色；不写 “WePay and JPMorgan Chase”，and 换成一个大点。</li>
+      <li><b>改了：</b>WePay 的 mark 和 wordmark 照图描，颜色从图里取；Chase 的八角形改回 Chase 蓝 #117ACA。这推翻了 round 3 定的墨色 logo（L1），记在这里。</li>
+      <li><b>代价：</b>页面上除了黑红白，多了 Chase 蓝、WePay 的蓝绿灰，四种颜色都只在这一行，算 design-language 说的 “small touch”；在墨主题里也不变色。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>Email V2 Migration 放 Partner Experience、Chase Commerce Center 放 Portal Experience，对吗？</li>
+      <li>三段两行字，你来写初稿。</li>
+      <li>阶段之间 K1 还是 K2；Work highlight 小标签留不留。</li>
+      <li>round 3 留下的：两段更早的工作的图和文字、View more、Earlier 小标签。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 5 · 2026-12-17 · 公司、团队和年月</h2>
     <ul>
       <li><b>你给的：</b>公司写 WePay and JPMorgan Chase，加 WePay 的 logo；团队是 WePay · Internal Experience（Sep 2021 – Oct 2022）、WePay · Partner Experience（Oct 2022 – Aug 2023）、Chase · Portal Experience（Aug 2023 – Oct 2025）。都照写了。</li>
@@ -309,7 +333,6 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     </ul>
     <p><b>仍待定：</b></p>
     <ol>
-      <li>WePay 的 logo：发我文件或截图。</li>
       <li>Email V2 Migration 放 Partner Experience、Chase Commerce Center 放 Portal Experience，对吗？</li>
       <li>三段两行字，你来写初稿。</li>
       <li>阶段之间 K1 还是 K2；Work highlight 小标签留不留。</li>
@@ -418,8 +441,9 @@ const boxes=phone=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
 const BLADE=[[7.74,0],[16.88,0],[23.03,6.79],[7.74,6.79]];
 const turn=([x,y],quarters)=>{let px=x,py=y;for(let q=0;q<quarters;q++)[px,py]=[24-py,px];return `${px.toFixed(2)},${py.toFixed(2)}`};
 const chaseMark=tone=>`<svg class="logo ${tone}" viewBox="0 0 24 24" role="img" aria-label="Chase">${[0,1,2,3].map(q=>`<polygon points="${BLADE.map(p=>turn(p,q)).join(' ')}"/>`).join('')}</svg>`;
-const wepayMark=()=>`<svg class="logo slot" viewBox="0 0 24 24" role="img" aria-label="WePay (placeholder)"><rect x="1" y="1" width="22" height="22" rx="3"/><text x="12" y="16">W</text></svg>`;
-const employer=()=>`<div class="empA"><div class="nm">${wepayMark()}<span class="en">WePay <span class="and">and</span></span>${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
+/* the WePay logo, traced from the owner's image: a triangle pointing left, broken at its three sides into three corner strokes (blue left, green top right, grey bottom right), then the wordmark "we" in blue and "pay" in green */
+const wepayLogo=()=>`<span class="wp" role="img" aria-label="WePay"><svg class="wp-mark" viewBox="0 0 100 100" aria-hidden="true"><path stroke="#5b94cb" d="M45 38 L16 51 L45 64"/><path stroke="#35a736" d="M51 35 L80 18 L77 49"/><path stroke="#a2a7ab" d="M76 57 L80 85 L51 70"/></svg><span class="wp-word" aria-hidden="true"><span class="wp-we">we</span><span class="wp-pay">pay</span></span></span>`;
+const employer=()=>`<div class="empA"><div class="nm">${wepayLogo()}<i class="bigdot" aria-hidden="true"></i>${chaseMark('brand')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
 
 /* ---------- the two earlier jobs, newest first, from Mars's résumé ---------- */
 const JOBS={
