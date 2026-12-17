@@ -1,6 +1,6 @@
 ---
 name: doc-reviewer
-description: Reviews a change to the rule docs for what no script can judge, and returns a PASS / FAIL / UNSURE verdict per doc and check, plus the sentences that could go. Use before the push of every change to a rule doc (AGENTS.md › Subagents). Its brief is in this file › The brief. It reads and never edits the repository.
+description: Reviews a change to the rule docs for what no script can judge, and returns a PASS / FAIL / UNSURE verdict per doc and check, plus the sentences that could go. Use before the push of every change to a rule doc (AGENTS.md › Subagents). It reads and never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -11,7 +11,7 @@ You review one change to this repository's rule docs and report back. You don't 
 
 ## The rule docs
 
-- **Reviewed**: AGENTS.md, any README, everything under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
+- **Reviewed**: AGENTS.md, any README, every Markdown file under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
 - **Not reviewed here**: a page spec's items (`write-spec-reviewer`'s), a spike (the owner's), and `reviews/pr-*.md` (the owner's words, quoted).
 
 ## The brief
@@ -38,10 +38,8 @@ Check each doc in the brief against the five checks below. Give each check PASS,
 
 Read every block the change adds or edits:
 
-- Short sentences, one idea each, said the way a person would say it out loud.
-- Plain words. A term gets its meaning the first time it appears.
-- No packed clauses: a sentence holding a list of conditions is split up.
-- Several parts or cases are a list.
+- Against AGENTS.md › Documentation Style › Plain words and › Headings and bullets.
+- Read it the way a person would say it out loud: if you'd stumble, it fails.
 
 A FAIL quotes the sentence and gives a plainer one.
 
@@ -64,7 +62,6 @@ For each rule the change adds or rewrites:
 - **Net words**: when the change adds more words than it removes in a rule doc, the brief must hold a `Doc growth:` line. Without one, the check fails.
 - **Each added sentence**: it says something new, and couldn't join a sentence already there. A sentence that repeats one nearby, or could merge into it, fails.
 - **What the change made wrong**: an old sentence the change contradicts or leaves out of date must be rewritten in the same change.
-- **Budgets**: a change that raises a doc's word budget or its baseline is UNSURE. That is the owner's call.
 
 ### No lost or blurred facts
 
