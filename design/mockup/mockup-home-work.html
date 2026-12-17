@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work: three stages at JPMorgan Chase and two earlier jobs</title>
+<title>Work: three stages at WePay and JPMorgan Chase, and two earlier jobs</title>
 <script data-mockup-latest>
 /* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
    A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
@@ -116,6 +116,10 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 .logo{width:22px;height:22px;flex-shrink:0}
 .ph .logo{width:20px;height:20px}
 .logo.ink{fill:var(--ink)}
+/* the WePay mark's slot: a dashed square until the owner sends the real mark to trace */
+.logo.slot{fill:none;stroke:var(--ink-faint);stroke-width:1.5;stroke-dasharray:3 2.5}
+.logo.slot text{fill:var(--ink-muted);stroke:none;font:600 11px Geist,sans-serif;text-anchor:middle}
+.and{color:var(--ink-muted);font-weight:400}
 .empA .en{font-size:20px;font-weight:600;letter-spacing:-.005em}
 .ph .empA .en{font-size:18px}
 .meta{font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
@@ -193,9 +197,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 4 · 2026-12-17</div>
-  <h1>Work 区：JPMorgan Chase 分成三个阶段</h1>
-  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。不知道的地方先用方括号占位。两段更早的工作还是 round 3 的样子，这一轮不动，预览里照样能换图和文字。</p>
+  <div class="kicker">Home · Work · design · round 5 · 2026-12-17</div>
+  <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
+  <p class="lede">Chase 的四年拆成三个阶段，从旧到新：每个阶段先是职位、团队和年份，下面两行字说做了什么，再下面是那个阶段的 work highlight，也就是原来的三个 display box。职位一级级往上，盒子也一级级变宽（App → Systems → Platform），两条线是同一个方向。Round 5 补上了公司、团队和年月：最上面写 WePay and JPMorgan Chase，团队前面标是 WePay 还是 Chase。WePay 的 logo 现在是虚线框占位，等你发真的 logo 过来，我照着用墨色画。两段更早的工作还是 round 3 的样子，这一轮不动，预览里照样能换图和文字。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -215,6 +219,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>雇主标注（定了）</h2>
   <ul>
+    <li>Round 5：公司名写 <b>WePay and JPMorgan Chase</b>，两家的标志各在自己名字左边：WePay 的 mark、WePay、灰色的 and、Chase 的 mark、JPMorgan Chase。WePay 的 mark 现在是一个虚线框占位：网上找不到能核实的官方 logo（没有品牌素材页，商标注册是文字商标），等你发 logo 文件或截图，我照着画成墨色，和 Chase 的一样跟着主题。</li>
     <li>Chase 的八角形标志在 JPMorgan Chase 左边，同一行、垂直居中，桌面 22px、手机 20px；颜色是墨色，跟着主题走（纸主题黑，墨主题浅）。</li>
     <li>后面是 mono 小字 <b>2021 – 2025</b>。职位从这里拿掉了（round 4）：三个阶段各自写职位，这里再写一个就重复了。</li>
     <li>手机上换成两行，居中：logo 和公司名一行，职位和年份一行，和下面居中的盒子对齐。</li>
@@ -222,13 +227,13 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>三个阶段（round 4）</h2>
   <ul>
-    <li>从旧到新，从上往下：<b>Junior Software Engineer · Internal Experience</b>（Sep 2021 – Oct 2022），<b>Senior Software Engineer · Partner Experience</b>，<b>Lead Software Engineer · [团队名]</b>（到 2025）。</li>
+    <li>从旧到新，从上往下：<b>Junior Software Engineer · WePay · Internal Experience</b>（Sep 2021 – Oct 2022），<b>Senior Software Engineer · WePay · Partner Experience</b>（Oct 2022 – Aug 2023），<b>Lead Software Engineer · Chase · Portal Experience</b>（Aug 2023 – Oct 2025）。</li>
     <li>每个阶段从上到下：头（职位，后面灰字团队名；下一行 mono 小字年月），两行字说这个阶段做了什么，mono 小标签 <b>Work highlight</b>，然后是那个 case 的 display box。</li>
     <li>哪个 case 放在哪个阶段：Jarvis 在 Internal Experience（你说的）；Email V2 Migration 在 Partner Experience、Chase Commerce Center 在 Lead，是我按原来的顺序排的，待你确认。</li>
     <li>宽度：每个阶段的头、两行字和盒子一样宽，就是原来盒子的宽度（桌面约 2/3、4/5、全宽，靠左；手机 7/10、近 9/10、全宽，居中）。职位往上、盒子变宽，一起说“越做越大”。</li>
     <li>手机上：阶段头三行居中（职位、团队、年月各一行），两行字和 Work highlight 也居中，和雇主标注、盒子对齐。</li>
     <li>阶段之间：<b>K1</b> 只留空白（推荐）；<b>K2</b> 保留原来的 level arrow / zoom lines，从上一个盒子连到下一个阶段的头。</li>
-    <li>占位：第二、三阶段的起止月份、第三阶段的团队名、三段两行字，都写在方括号里，等你填。</li>
+    <li>占位：三段两行字还在方括号里，等你写。</li>
   </ul>
   <h2>更早的两段工作</h2>
   <ul>
@@ -256,7 +261,8 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h1>spec 大纲（work-section.md 的改动）</h1>
   <h2>Context（新增）</h2>
   <ul>
-    <li><b>Employer label</b>：Work 区最上面一行：Chase 的标志、公司名 JPMorgan Chase，后面是年份 2021 – 2025。</li>
+    <li><b>Employer label</b>：Work 区最上面一行：WePay 的标志、WePay、and、Chase 的标志、JPMorgan Chase，后面是年份 2021 – 2025。</li>
+    <li><b>WePay mark</b>：WePay 的标志，和 Chase mark 一样由站点自己画 SVG，墨色。</li>
     <li><b>Stage</b>：Mars 在 JPMorgan Chase 的一个阶段，按职位分：职位、团队、起止年月、两行描述，和一个 work highlight。</li>
     <li><b>Work highlight</b>：一个阶段里挑出来的 case，就是原来的 display box。</li>
     <li><b>Chase mark</b>：Chase 的八角形标志，站点自己画的 SVG（<code>site/drawings/</code> 或 brand mark 组件，实现时定）。</li>
@@ -266,12 +272,12 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   <h2>Section</h2>
   <ul>
     <li><b>SEC-1</b>（改）从上到下：标题、tagline、employer label、三个阶段、earlier jobs 的小标签、两段工作的盒子。</li>
-    <li><b>EMP-1</b> employer label 从左到右：Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>2021 – 2025</b>。</li>
-    <li><b>EMP-2</b> Chase mark 和名字一样高，垂直居中，墨色，跟着主题。</li>
+    <li><b>EMP-1</b> employer label 从左到右：WePay mark、<b>WePay</b>、灰色 and、Chase mark、<b>JPMorgan Chase</b>，同一行后面是 mono 小字 <b>2021 – 2025</b>。</li>
+    <li><b>EMP-2</b> 两个 mark 都和名字一样高，垂直居中，墨色，跟着主题。</li>
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
-    <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · Partner Experience · [年月]；Lead Software Engineer · [团队] · [年月] – 2025。</li>
+    <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · WePay · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · WePay · Partner Experience · Oct 2022 – Aug 2023；Lead Software Engineer · Chase · Portal Experience · Aug 2023 – Oct 2025。</li>
     <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、两行描述、mono 小标签 Work highlight、那个阶段的 case 盒子。</li>
-    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Lead → Platform - Chase Commerce Center（待确认）。</li>
+    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2 Migration；Portal Experience → Platform - Chase Commerce Center（待确认）。</li>
     <li><b>SEC-6</b>（改）每个阶段的头、描述和盒子同宽，宽度照原来的 SEC-6（桌面靠左，手机居中）。</li>
     <li><b>SEC-7</b>（改，看 K1 / K2）K1：阶段之间没有 level arrow 和 zoom lines，只留空白；K2：保留，从上一个盒子连到下一个阶段的头。</li>
     <li><b>STG-4</b>（新）手机上阶段头三行居中：职位、团队、年月各一行；描述和小标签也居中。</li>
@@ -287,7 +293,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
   </ul>
   <h2>Journeys</h2>
   <ul>
-    <li><b>J1-3</b>（新）滚到 Work：最上面是 Chase 标志和 JPMorgan Chase 一行；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段工作并排。</li>
+    <li><b>J1-3</b>（新）滚到 Work：最上面是 WePay and JPMorgan Chase 一行，带两家的标志；下面三个阶段，职位从 Junior 到 Lead，每个带一个盒子；最下面两段工作并排。</li>
     <li><b>J3-2</b>（新）手机上同样，两段工作仍并排。</li>
   </ul>
 </section>
@@ -296,6 +302,21 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 5 · 2026-12-17 · 公司、团队和年月</h2>
+    <ul>
+      <li><b>你给的：</b>公司写 WePay and JPMorgan Chase，加 WePay 的 logo；团队是 WePay · Internal Experience（Sep 2021 – Oct 2022）、WePay · Partner Experience（Oct 2022 – Aug 2023）、Chase · Portal Experience（Aug 2023 – Oct 2025）。都照写了。</li>
+      <li><b>WePay logo：</b>先放虚线框占位。网上找不到能核实的官方 logo，不想凭印象画一个可能不对的。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>WePay 的 logo：发我文件或截图。</li>
+      <li>Email V2 Migration 放 Partner Experience、Chase Commerce Center 放 Portal Experience，对吗？</li>
+      <li>三段两行字，你来写初稿。</li>
+      <li>阶段之间 K1 还是 K2；Work highlight 小标签留不留。</li>
+      <li>round 3 留下的：两段更早的工作的图和文字、View more、Earlier 小标签。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 4 · 2026-12-17 · Chase 分三个阶段</h2>
     <ul>
       <li><b>你提的：</b>display box 留着当 highlight，但 Chase 的工作要按阶段写：Junior（Internal Experience，Sep 2021 – Oct 2022，highlight 是 Jarvis）→ Senior（Partner Experience）→ Lead，每段职位、年份、两行字、一个 work highlight。</li>
@@ -381,9 +402,9 @@ const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(
 const zoom=(w1,w2)=>{const a=(100-w1)/2,b=(100-w2)/2;return `<svg class="lvl" width="100%" height="30" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="${a}" y1="0" x2="${b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><line x1="${100-a}" y1="0" x2="${100-b}" y2="30" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`};
 /* the three stages, oldest first, each with the case that was its highlight; unknown facts are [placeholders] */
 const STAGES=[
-  {role:'Junior Software Engineer',team:'Internal Experience',years:'Sep 2021 – Oct 2022'},
-  {role:'Senior Software Engineer',team:'Partner Experience',years:'[Month] 2022 – [Month Year]'},
-  {role:'Lead Software Engineer',team:'[Team name]',years:'[Month Year] – [Month] 2025'}
+  {role:'Junior Software Engineer',team:'WePay · Internal Experience',years:'Sep 2021 – Oct 2022'},
+  {role:'Senior Software Engineer',team:'WePay · Partner Experience',years:'Oct 2022 – Aug 2023'},
+  {role:'Lead Software Engineer',team:'Chase · Portal Experience',years:'Aug 2023 – Oct 2025'}
 ];
 const TWO_LINES='[Placeholder, about two lines: what the team did, what Mars owned there, and what came of it. Mars writes this.]';
 const stage=(i,w)=>{const {role,team,years}=STAGES[i];
@@ -397,7 +418,8 @@ const boxes=phone=>{const ws=WIDTHS[phone?'phone':'desk'];let out='';
 const BLADE=[[7.74,0],[16.88,0],[23.03,6.79],[7.74,6.79]];
 const turn=([x,y],quarters)=>{let px=x,py=y;for(let q=0;q<quarters;q++)[px,py]=[24-py,px];return `${px.toFixed(2)},${py.toFixed(2)}`};
 const chaseMark=tone=>`<svg class="logo ${tone}" viewBox="0 0 24 24" role="img" aria-label="Chase">${[0,1,2,3].map(q=>`<polygon points="${BLADE.map(p=>turn(p,q)).join(' ')}"/>`).join('')}</svg>`;
-const employer=()=>`<div class="empA"><div class="nm">${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
+const wepayMark=()=>`<svg class="logo slot" viewBox="0 0 24 24" role="img" aria-label="WePay (placeholder)"><rect x="1" y="1" width="22" height="22" rx="3"/><text x="12" y="16">W</text></svg>`;
+const employer=()=>`<div class="empA"><div class="nm">${wepayMark()}<span class="en">WePay <span class="and">and</span></span>${chaseMark('ink')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
 
 /* ---------- the two earlier jobs, newest first, from Mars's résumé ---------- */
 const JOBS={
