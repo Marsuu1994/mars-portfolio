@@ -434,6 +434,7 @@ Status: awaiting owner review
 2. **brief 的家**：
    - a. agent 正文 › The brief；description 和 skill 指过去，skill 只填值。（推荐。）
    - b. 保持 description 是家。要满足 600 字符上限，只能删掉 brief 里的内容。
+   - **已定**：a。brief 的家是 agent 正文 › The brief；description 只写做什么、什么时候用；skill 只填值。
 3. **"complex task" 定义放哪**：
    - a. `AGENTS.md › Spike first`，spike README 指过去。（推荐：每个任务开始时都要判断，AGENTS.md 每次都加载。）
    - b. `design/spike/README.md`，AGENTS.md 只留一句指针。（#138 的推荐：spike 的事归 spike README。）
