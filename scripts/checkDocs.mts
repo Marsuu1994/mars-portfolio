@@ -14,13 +14,27 @@
 import {execFileSync} from 'node:child_process';
 import {appendFileSync, readFileSync} from 'node:fs';
 import {
+  countWords,
+  findBudgetProblems,
+  type BudgetTable,
+} from './docBudgets.mts';
+import {
+  findLookAlikes,
+  isRuleDoc,
+  type ComparedBlock,
+} from './docDuplicates.mts';
+import {
+  DOC_RULE,
   countTouchedBlocks,
+  findDescriptionProblems,
   findHeadingProblems,
   findPointerProblems,
   findShapeProblems,
   formatProblem,
   isCheckedDoc,
   parseChangedLines,
+  parseDoc,
+  type DocProblem,
 } from './docStyle.mts';
 
 const DEFAULT_BASE_BRANCH = 'origin/main';
@@ -80,7 +94,7 @@ for (const path of untracked) {
 
 let touchedBlocks = 0;
 let touchedDocs = 0;
-const problems = docs.flatMap(({path, markdown}) => {
+const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
   const lines = changedLines.get(path) ?? new Set<number>();
   const touched = countTouchedBlocks(markdown, lines);
   touchedBlocks += touched;
@@ -89,8 +103,61 @@ const problems = docs.flatMap(({path, markdown}) => {
     ...findShapeProblems(path, markdown, lines),
     ...findHeadingProblems(path, markdown),
     ...findPointerProblems(path, markdown, docs),
+    ...findDescriptionProblems(path, markdown, lines),
   ];
 });
+
+// Each doc's word budget, against this branch's table.
+const TABLE_PATH = 'scripts/docBudgets.json';
+const table: BudgetTable = JSON.parse(readFileSync(TABLE_PATH, 'utf8'));
+const budgetProblems: DocProblem[] = findBudgetProblems(
+  table,
+  docs.map(({path, markdown}) => ({path, words: countWords(markdown)})),
+).map(({path, message}) => ({
+  path,
+  line: 1,
+  rule: DOC_RULE.Budget,
+  message,
+}));
+problems.push(...budgetProblems);
+
+// The rule-doc blocks elsewhere that read most like each changed one, for
+// the doc-reviewer agent to judge. Reported, never failed.
+const ruleBlocks = docs
+  .filter(({path}) => isRuleDoc(path))
+  .flatMap(({path, markdown}) =>
+    parseDoc(markdown).blocks.map(({startLine, endLine, text}) => ({
+      path,
+      line: startLine,
+      endLine,
+      text,
+    })),
+  );
+const changedRuleBlocks: ComparedBlock[] = ruleBlocks.filter(
+  ({path, line, endLine}) => {
+    const lines = changedLines.get(path);
+    if (!lines) return false;
+    for (let number = line; number <= endLine; number++) {
+      if (lines.has(number)) return true;
+    }
+    return false;
+  },
+);
+const lookAlikes = findLookAlikes(ruleBlocks, changedRuleBlocks);
+const lookAlikeLines = lookAlikes.flatMap(
+  ({block: {path, line}, lookAlikes: others}) => [
+    `${path}:${line} reads like:`,
+    ...others.map(
+      ({block: {path: otherPath, line: otherLine, text}, similarity}) =>
+        `  ${otherPath}:${otherLine} (${similarity.toFixed(2)}) ${text.slice(0, 80)}…`,
+    ),
+  ],
+);
+if (lookAlikeLines.length > 0) {
+  console.warn(
+    `Look-alikes in other rule docs, for doc-reviewer to judge (not a failure):\n${lookAlikeLines.join('\n')}\n`,
+  );
+}
 
 const summary =
   `check:docs: read ${docs.length} docs; the shape of ${touchedBlocks} changed ` +
@@ -109,6 +176,14 @@ if (summaryPath) {
       ...(problems.length > 0
         ? problems.map(problem => `- ${formatProblem(problem)}`)
         : ['No problems.']),
+      '',
+      '### Look-alikes in other rule docs',
+      '',
+      'For the doc-reviewer agent to judge; never a failure.',
+      '',
+      '```text',
+      ...(lookAlikeLines.length > 0 ? lookAlikeLines : ['none']),
+      '```',
       '',
     ].join('\n'),
   );
