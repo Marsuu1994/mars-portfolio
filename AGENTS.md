@@ -146,8 +146,11 @@ Docs are written for the owner to read; agents read them too.
   - Code comments follow this too.
 - **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
 - **Bad and good from this repo**, one pair per rule at most.
+- **Each doc has a word budget** (`scripts/docBudgets.json`):
+  - Never squeeze a change to fit it.
+  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
 - **`npm run check:docs` holds the shape**:
-  - It checks every block a change adds or edits, and every doc's pointers and heading levels (CI).
+  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
   - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
 
 Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
@@ -246,7 +249,8 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
-npm run check:docs   # The doc style: the shape of every changed block, and every doc's pointers and headings (CI)
+npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
+npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only

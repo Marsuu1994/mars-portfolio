@@ -1,0 +1,38 @@
+name: Doc growth
+
+# A doc may grow past the word budget main sets for it only with the owner's
+# approval: the doc-growth label, added on GitHub (scripts/checkDocGrowth.mts,
+# AGENTS.md › Documentation Style). Runs when the PR opens, on every push to
+# it, and when a label is added or taken off, so adding the label turns it
+# green.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  doc-growth:
+    name: Doc growth
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the check finds where this branch left main.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Every doc past main's budget is approved
+        run: node scripts/checkDocGrowth.mts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
