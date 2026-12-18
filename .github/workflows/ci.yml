@@ -164,14 +164,19 @@ jobs:
         with:
           browsers: ${{ matrix.engine }}
       # Builds and starts production, then runs each spec at both widths and
-      # in both themes, in this job's engine.
+      # in both themes, in this job's engine. WebKit draws without a GPU, and
+      # two home pages side by side, each with its fireworks and demo video,
+      # starve it of CPU: its frames stall, so the current section and its
+      # dot change seconds late and the home journey times out. WebKit runs
+      # one test at a time.
       - name: Run end-to-end tests
         if: steps.scope.outputs.specs != ''
         env:
           SPECS: ${{ steps.scope.outputs.specs }}
+          WORKERS: ${{ matrix.engine == 'webkit' && '--workers=1' || '' }}
         run: |
           if [ "$SPECS" = all ]; then SPECS=; fi
-          npm run test:e2e -- --project='${{ matrix.engine }}-*' $SPECS
+          npm run test:e2e -- --project='${{ matrix.engine }}-*' $WORKERS $SPECS
       - name: Upload the report and traces
         if: failure()
         uses: actions/upload-artifact@v4
