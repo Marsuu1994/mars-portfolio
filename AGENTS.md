@@ -120,7 +120,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Documentation Style
 
-Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them `npm run check:docs` holds.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them `npm run check:docs` holds. Read it before you write or edit a doc: it loads on its own only once a session edits a doc or reads one in a folder.
 
 ## Page structure
 
