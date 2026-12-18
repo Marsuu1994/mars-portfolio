@@ -14,7 +14,7 @@ interface StageProps {
 
 /**
  * One stage of Mars's work, a level wider than the one above it: its head
- * (the role, the team and the months), its bio, and its case's box, all as
+ * (the title, the company and the team, then the months), its bio, and its case's box, all as
  * wide as the stage. On a phone the head and the bio are centred, while the
  * box keeps its own text on the left, as every display box does.
  */
