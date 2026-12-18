@@ -101,7 +101,10 @@ Status: awaiting owner review
   - `UI Workflow` 没有说 spec 可以放在 design PR 里。
   - `AGENTS.md › Issues` 说的是 "three issues in order, each closed by its own PR"。
   - `design-handoff` 也是先合 design PR，再开 spec PR。
-- **另外**：同一条后半句，"The spec PR closes the `feature-spec` issue; the questions still open go on the `feature-implement` issue"，重述了 `AGENTS.md › Issues` 的 "each closed by its own PR" 和 "The open questions a step leaves travel on the next step's issue"。家里两样都有，可以只留指针。
+- **另外**：同一条的后半句也是重述。
+  - 原文："The spec PR closes the `feature-spec` issue; the questions still open go on the `feature-implement` issue"。
+  - 家在 `AGENTS.md › Issues`："each closed by its own PR"，以及 "The open questions a step leaves travel on the next step's issue"。
+  - 家里两样都有，可以只留指针。
 - **建议**：删掉 "on the design PR or"，或者由 owner 决定是否允许，写进 `UI Workflow`（› 待 owner 决定 › 6）。
 - **增删**：约 −6 词。
 
