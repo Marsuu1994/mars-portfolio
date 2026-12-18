@@ -1,8 +1,11 @@
+import type {Pen} from './firmLine';
+import {Shape} from './Shape';
+
 interface GlowDotProps {
-  /** The dot's fill, a literal class */
-  dotClassName: string;
-  /** The glow's fill and its softness, a literal class */
-  glowClassName: string;
+  /** The dot's pen: its fill */
+  dotPen: Pen;
+  /** The glow's pen: its fill and its softness */
+  glowPen: Pen;
 }
 
 /** The dot's radius, and its glow's */
@@ -14,9 +17,9 @@ const GLOW_RADIUS = 6.5;
  * origin, such as a signal on a line or an idea that pops up: a drawing
  * moves it where it goes.
  */
-export const GlowDot = ({dotClassName, glowClassName}: GlowDotProps) => (
+export const GlowDot = ({dotPen, glowPen}: GlowDotProps) => (
   <>
-    <circle className={glowClassName} r={GLOW_RADIUS} />
-    <circle className={dotClassName} r={DOT_RADIUS} />
+    <Shape as="circle" pen={glowPen} r={GLOW_RADIUS} />
+    <Shape as="circle" pen={dotPen} r={DOT_RADIUS} />
   </>
 );

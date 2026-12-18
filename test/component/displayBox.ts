@@ -7,7 +7,7 @@ import {page} from 'vitest/browser';
 import {SECTION_CARDS} from '@/content/productSection';
 import {sealNameOf} from '@/components/site/projects-section/shownProjects';
 import {PROJECTS} from '@/content/projectsSection';
-import {WORK_CASES} from '@/content/workSection';
+import {WORK_STAGES} from '@/content/workSection';
 
 /** A display box, by its accessible name */
 export const displayBox = (label: string) =>
@@ -19,7 +19,7 @@ export const PRODUCT_BOXES = SECTION_CARDS.map(({name}) => ({
   name,
 }));
 /** The Work section's boxes: each named by its case's name */
-export const WORK_BOXES = WORK_CASES.map(({name}) => ({label: name, name}));
+export const WORK_BOXES = WORK_STAGES.map(({name}) => ({label: name, name}));
 
 /** The Projects section's boxes: each named by its project's name, its seal strip reading its stage too */
 export const PROJECT_BOXES = PROJECTS.map(project => ({

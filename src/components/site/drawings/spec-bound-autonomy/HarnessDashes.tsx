@@ -4,6 +4,7 @@ import {LINEAR, type Point, moveMotion} from '../common/movingDrawing';
 import {CASE_DRAWING_BOX} from '../constants';
 import {HARNESS_LEFT, HARNESS_TOP} from './geometry';
 import {MOMENTS, PEN} from './scene';
+import {Shape} from '../common/Shape';
 
 /** The harness's dashed box: its corners, inside the harness */
 const DASHED_INSET = 6;
@@ -96,8 +97,9 @@ export const HarnessDashes = () =>
           ]}
           playLength={playLength}
         >
-          <path
-            className={PEN.boundary}
+          <Shape
+            as="path"
+            pen={PEN.boundary}
             d={`M${pointText(start)}L${pointText(end)}`}
           />
         </MovingPart>

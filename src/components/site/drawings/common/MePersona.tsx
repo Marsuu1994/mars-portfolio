@@ -1,4 +1,5 @@
 import {DRAWING_PEN} from './drawingPen';
+import {Shape} from './Shape';
 
 interface MePersonaProps {
   centreX: number;
@@ -35,14 +36,16 @@ export const MePersona = ({centreX, centreY, radius}: MePersonaProps) => {
         cy={centreY}
         r={radius}
       />
-      <circle
-        className={DRAWING_PEN.solid}
+      <Shape
+        as="circle"
+        pen={DRAWING_PEN.solid}
         cx={centreX}
         cy={headY}
         r={headRadius}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${left} ${shoulderBottom}Q${left} ${shoulderTop} ${centreX} ${shoulderTop}Q${right} ${shoulderTop} ${right} ${shoulderBottom}`}
       />
     </>

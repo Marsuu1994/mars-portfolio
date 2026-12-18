@@ -34,6 +34,7 @@ States of a box with more than one case. A box with one case has one state (BOX-
 ### Seal strip
 
 - **BOX-3** The left of the seal strip shows a red dot, then the box's name. The strip itself has no red background. A section may show something at the strip's right end.
+- **BOX-25** A name too long for one line of the seal strip wraps onto a second line, with room between the two lines so they don't touch. The red dot stays beside the name's first line.
 - **BOX-15** In a box with more than one case, the right end of the seal strip shows the position. It changes with the case.
 
 ### Picture

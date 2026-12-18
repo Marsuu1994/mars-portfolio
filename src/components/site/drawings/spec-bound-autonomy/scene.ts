@@ -3,6 +3,7 @@
  * to the drawing pen.
  */
 import {playMoments} from './timeline';
+import {firmPen} from '../common/firmLine';
 
 /** A gate: the kind of test it names, the spec item it checks, its row, and whether it fails the first round */
 export interface Gate {
@@ -26,8 +27,11 @@ export const MOMENTS = playMoments(GATES.map(({rowY}) => rowY));
 /** What this drawing adds to the drawing pen */
 export const PEN = {
   /** The harness's inner boundary, dashed */
-  boundary:
-    'fill-none stroke-line stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_4] line-glow',
+  boundary: firmPen(
+    'fill-none stroke-line',
+    0.9,
+    '[stroke-linecap:round] [stroke-dasharray:3_4]',
+  ),
   /** SPEC, the stele's title: the drawing's largest and boldest word */
   specTitle: 'fill-ink font-mono text-[20px] font-extrabold tracking-[0.06em]',
   /** A spec item's ID, on the stele and in a gate */
@@ -37,9 +41,12 @@ export const PEN = {
   /** A failing gate's lock body, outlined in red */
   redBox: 'fill-card stroke-accent stroke-[0.9]',
   /** A lock not yet tested: its shackle and its body, a firm line with the gold halo */
-  untestedShackle:
-    'fill-none stroke-line-strong stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round] line-glow',
-  untestedBox: 'fill-card stroke-line-strong stroke-[0.9] line-glow',
+  untestedShackle: firmPen(
+    'fill-none stroke-line-strong',
+    0.9,
+    '[stroke-linecap:round] [stroke-linejoin:round]',
+  ),
+  untestedBox: firmPen('fill-card stroke-line-strong', 0.9),
   /** A lock that passed: its open shackle and its body, in green */
   passedShackle:
     'fill-none stroke-pass stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
@@ -60,6 +67,6 @@ export const PEN = {
   /** The green ring that lights PROD for a moment when the build ships */
   shipRing: 'fill-none stroke-pass stroke-[1.2]',
   /** A signal, a firm line with the gold halo, and the soft glow of the same colour around it */
-  signal: 'fill-line-strong line-glow',
-  signalGlow: 'fill-line-strong opacity-22 line-glow',
+  signal: firmPen('fill-line-strong', 0),
+  signalGlow: firmPen('fill-line-strong', 0, 'opacity-22'),
 };

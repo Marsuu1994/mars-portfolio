@@ -15,6 +15,7 @@ import {
   drawText,
   FIGURE_CANVAS,
   PHONE_FIGURE_WIDTH,
+  PHONE_MIDDLE,
   type Caption,
 } from './common/figurePen';
 
@@ -84,10 +85,22 @@ const {
   afterCaption,
 } = EMAIL_FIGURE;
 
-/** Before: services and repos scattered and tangled, with no owner. */
+/** The middle of the Before's tangle, on which its words are centred on a phone */
+const TANGLE_MIDDLE = 166;
+/** The middle of the After's path, on which its parts and words are centred on a phone */
+const PATH_MIDDLE = 482;
+/** The box of what a new email takes: its width, and its left on desktop */
+const ADD_EMAIL_WIDTH = 236;
+const ADD_EMAIL_LEFT = 384;
+/** How far the box's words sit in from its left */
+const ADD_EMAIL_INSET = 14;
+
+/** Before: services and repos scattered and tangled, with no owner; on a phone, its words centred under them. */
 const drawBefore = (isNarrow: boolean) => (
   <>
-    {drawText(24, 26, BEFORE_LABEL, PEN.tag)}
+    {isNarrow
+      ? drawText(TANGLE_MIDDLE, 26, BEFORE_LABEL, PEN.tag, 'middle')
+      : drawText(24, 26, BEFORE_LABEL, PEN.tag)}
     {TANGLE.map(pathData => (
       <path key={pathData} className={PEN.mess} d={pathData} />
     ))}
@@ -109,32 +122,43 @@ const drawBefore = (isNarrow: boolean) => (
     {drawText(268, 106, noOwner, PEN.question)}
     {drawText(30, 174, noOwner, PEN.question)}
     {isNarrow
-      ? drawLines(24, 326, beforeCaption, PEN.caption, 16)
+      ? drawLines(TANGLE_MIDDLE, 326, beforeCaption, PEN.caption, 16, 'middle')
       : drawText(24, 330, beforeCaption.join(' '), PEN.caption)}
   </>
 );
 
-/** After: one path, and what a new email takes. */
-const drawAfter = () => (
-  <>
-    {drawText(384, 26, AFTER_LABEL, PEN.tag)}
-    {path.map((label, index) => {
-      const top = PATH_YS[index];
-      const isLast = index === path.length - 1;
-      return (
-        <g key={label}>
-          {drawBox(384, top, 196, 28, label)}
-          {!isLast && drawPath(`M482 ${top + 29}V${top + 43}`, PEN.way)}
-          {!isLast && drawHead(482, top + 43, HeadDirection.Down)}
-        </g>
-      );
-    })}
-    {drawRect(384, 222, 236, 80, PEN.box)}
-    {drawText(398, 244, addEmailTitle, PEN.heading)}
-    {drawLines(398, 266, addEmailSteps, PEN.word, 20)}
-    {drawText(384, 330, afterCaption, PEN.caption)}
-  </>
-);
+/** After: one path, and what a new email takes; on a phone, the box and the words centred under the path. */
+const drawAfter = (isNarrow: boolean) => {
+  const addEmailLeft = isNarrow
+    ? PATH_MIDDLE - ADD_EMAIL_WIDTH / 2
+    : ADD_EMAIL_LEFT;
+  const wordsLeft = addEmailLeft + ADD_EMAIL_INSET;
+  return (
+    <>
+      {isNarrow
+        ? drawText(PATH_MIDDLE, 26, AFTER_LABEL, PEN.tag, 'middle')
+        : drawText(384, 26, AFTER_LABEL, PEN.tag)}
+      {path.map((label, index) => {
+        const top = PATH_YS[index];
+        const isLast = index === path.length - 1;
+        return (
+          <g key={label}>
+            {drawBox(384, top, 196, 28, label)}
+            {!isLast &&
+              drawPath(`M${PATH_MIDDLE} ${top + 29}V${top + 43}`, PEN.way)}
+            {!isLast && drawHead(PATH_MIDDLE, top + 43, HeadDirection.Down)}
+          </g>
+        );
+      })}
+      {drawRect(addEmailLeft, 222, ADD_EMAIL_WIDTH, 80, PEN.box)}
+      {drawText(wordsLeft, 244, addEmailTitle, PEN.heading)}
+      {drawLines(wordsLeft, 266, addEmailSteps, PEN.word, 20)}
+      {isNarrow
+        ? drawText(PATH_MIDDLE, 330, afterCaption, PEN.caption, 'middle')
+        : drawText(384, 330, afterCaption, PEN.caption)}
+    </>
+  );
+};
 
 /** The Systems case's complexity figure: the Email V2 Migration, before and after. */
 export const EmailFigure = ({label}: DrawingProps) => (
@@ -146,9 +170,9 @@ export const EmailFigure = ({label}: DrawingProps) => (
       height: 704,
       content: (
         <>
-          {drawShifted(-14, 0, drawBefore(true))}
+          {drawShifted(PHONE_MIDDLE - TANGLE_MIDDLE, 0, drawBefore(true))}
           {drawDownArrow(350, 372)}
-          {drawShifted(-344, 368, drawAfter())}
+          {drawShifted(PHONE_MIDDLE - PATH_MIDDLE, 368, drawAfter(true))}
         </>
       ),
     }}
@@ -156,7 +180,7 @@ export const EmailFigure = ({label}: DrawingProps) => (
     <>
       {drawBefore(false)}
       {drawRightArrow(318, 356)}
-      {drawAfter()}
+      {drawAfter(false)}
     </>
   </DrawingFrame>
 );
