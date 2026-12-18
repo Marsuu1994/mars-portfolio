@@ -21,5 +21,5 @@
     "SEC-2-6",
     "SEC-2-4"
   ],
-  "design/specs/work-section.md": ["SEC-2-1", "SEC-2-2", "SEC-2-3"]
+  "design/specs/work-section.md": ["ERL-1"]
 }

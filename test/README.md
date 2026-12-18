@@ -115,7 +115,7 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 ## Copy
 
-- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. The one exception is a fixed UI word an item quotes (`design/specs/README.md` › Content), such as a dot's number and title: the test writes it out as the spec does.
+- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`design/specs/README.md` › Content) is the exception: the test writes it out as the spec does.
 
 ## Spec IDs
 
