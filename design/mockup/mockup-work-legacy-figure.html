@@ -97,6 +97,8 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 .f-tag{font:500 9.5px 'Geist Mono',monospace;letter-spacing:.08em;fill:var(--ink-muted)}
 .f-note{font:10px 'Geist Mono',monospace;fill:var(--ink-muted)}
 .f-in{font:500 10.5px Geist,sans-serif;fill:var(--ink)}
+.f-dir{font:9.5px 'Geist Mono',monospace;fill:var(--indigo)}
+.f-small{font:9.5px Geist,sans-serif;fill:var(--ink-soft)}
 .f-mono{font:500 10px 'Geist Mono',monospace;letter-spacing:.06em;fill:var(--ink)}
 .firm{stroke:var(--line);filter:drop-shadow(0 0 1.2px rgb(from var(--line-halo) r g b / var(--halo-a))) drop-shadow(0 0 3.5px rgb(from var(--line-halo) r g b / var(--halo-b)))}
 </style>
@@ -106,9 +108,9 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · App 的 complexity figure · round 1</div>
+  <div class="kicker">Home · Work · App 的 complexity figure · round 2</div>
   <h1>图一 Legacy, revived：左边老的，右边新的</h1>
-  <p class="lede">画布 444 × 333（4:3）。按你的样图和想法重画：左边是老的，上面一叠重叠的层表示混乱，下面是老的 release 流程；右边是新的三层（App 底座、Hybrid host 插座、五个 panel），下面是 UI team 自己三天上线。红色是 Angular，蓝色是 React，两种颜色都是主题里已有的变量（<code>--accent</code>、<code>--rainbow-blue</code>），所以纸、墨两个主题都跟着变。三个方案只差颜色怎么上，结构一样。</p>
+  <p class="lede">Round 2：按 B 改。上下 padding 一样，结构占约 3/4，release 占约 1/4。左边改成三层加省略号再到 Panel；右边去掉颜色图例，两边顶上换成 framework logo（Before 一个 Angular，After Angular 和 React），右边加回 leaves first 向上箭头。画布 444 × 333，桌面和手机同一张。右上角切纸/墨主题。</p>
   <div class="bar"><button class="btn" id="theme">主题：跟随系统</button></div>
   <div class="stack" id="options"></div>
 </section>
@@ -120,11 +122,11 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
   <p>只换 App 盒子里的图（现在的 <code>JarvisFigure</code>）。盒子、文案、另外两张图都不动。画布 444 × 333（4:3，你定的：三张图都是 4:3，画布 444 / 777 / 1110 宽，跟着盒子一级比一级大）。桌面和手机是同一张图，手机不再单独竖着排。</p>
   <h2>图里有什么</h2>
   <ul>
-    <li><b>Before · 结构</b>：十一层重叠的菱形，红色（都是 Angular），左右两条 umber 虚线绕圈，表示改一处牵动一圈。下面写 <i>10+ nested layers</i>。</li>
-    <li><b>Before · release</b>：<i>To ship one panel</i>，UI → Backend → SRE，umber 虚线箭头，再一条虚线从 SRE 绕回 UI（来回返工）。Backend 下面小字 config, rules（配置和权限），SRE 下面 prod DB script（来自现在这张图的三步）。结尾 <i>~2 weeks · 3 teams</i>。</li>
-    <li><b>After · 结构</b>：App（红，Angular 的壳）→ Hybrid host（Angular 底座，能 render React，所以红蓝各半）→ 五个 panel 插在 host 下沿，两个红三个蓝。panel 顶上两根短线是插头。下面一行图例：● Angular ● React。</li>
-    <li><b>After · release</b>：Request → UI team → Prod，indigo 实线箭头，表示一条直路。结尾 <i>3 days · 1 team</i>。</li>
-    <li>中间一个 indigo 的右箭头，Before 指向 After，和另外两张图一样。</li>
+    <li><b>布局</b>：上下 padding 相等（18）。上面是结构，约占剩下高度的 3/4；一条虚的分隔线下面是 release，约 1/4。左右两栏，中间一个 indigo 右箭头。</li>
+    <li><b>Before · 结构</b>：顶上 BEFORE 和红色 Angular logo。四片红色菱形从上到下：App container、Outer dashboard container、Inner dashboard container，三个点表示中间还有很多层，最后一片 Panel。下面写 <i>10+ nested layers</i>。</li>
+    <li><b>After · 结构</b>：顶上 AFTER 和 Angular（红）、React（蓝）两个 logo。App（红）→ Hybrid host（红渐变到蓝）→ 五个 panel 用两根插头插在 host 下沿，两个红三个蓝。右边一条 indigo 虚线箭头从下往上，底下写 <i>leaves first</i>。没有颜色图例，logo 已经说了红是 Angular、蓝是 React。</li>
+    <li><b>Before · release</b>：<i>To ship one panel</i>，UI → Backend → SRE，umber 虚线箭头，一条虚线从 SRE 绕回 UI。结尾 <i>~2 weeks · 3 teams</i>。</li>
+    <li><b>After · release</b>：Request → UI team → Prod，indigo 实线箭头。结尾 <i>3 days · 1 team</i>。</li>
   </ul>
   <h2>动效</h2>
   <p>没有。Work 里什么都不自己动（work-section.md MO-3）。</p>
@@ -140,7 +142,7 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
   <ul>
     <li><b>Context · Complexity figure</b>：不变。</li>
     <li><b>FIG-1</b>：不变（图和盒子一样宽，不露别的图）。</li>
-    <li>content 里 App case 的 <code>drawingLabel</code>（读屏用）改成：<i>Before: ten-plus nested Angular layers and a two-week, three-team release. After: an Angular host that mounts Angular and React panels, released by the UI team in three days</i>。</li>
+    <li>content 里 App case 的 <code>drawingLabel</code>（读屏用）改成：<i>Before: ten-plus nested Angular layers, from the app container down to a panel, and a two-week, three-team release. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days</i>。</li>
     <li>如果选了「同色 halo」：themes.md › Drawing lines 加一条，drawings README › Lines 跟着改。</li>
   </ul>
 </section>
@@ -148,6 +150,10 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 <!-- ======================= DECISIONS ======================= -->
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
+  <h2>Round 2</h2>
+  <p><b>你定的</b>：走 B（彩色描边，host 红渐变到蓝），A 和 C 拿掉。上下 padding 相等，结构占约 3/4、release 约 1/4；左边十一层太密，改成 App container、Outer dashboard container、Inner dashboard container、省略号、Panel；去掉右边的颜色图例，改在两边顶上放 logo（Before Angular，After Angular + React，红和蓝）；右边加从下到上的 leaves first 箭头。</p>
+  <p><b>我顺手做的</b>：左边原来绕着层的两条虚线圈拿掉了，层分开以后有标签，圈会压到字；省略号旁边没再写 10+ layers，下面的 caption 已经说了。</p>
+  <p><b>还开着</b>：中间那层的名字（现在是 Hybrid host）；手机上字太小；彩色框要不要同色发光。</p>
   <h2>Round 1</h2>
   <p><b>你定的</b>：左老右新；上面结构、下面 release；红 Angular、蓝 React；新的三层：App（Angular 容器）、中间能插任何东西的底座、五个 panel（两个 Angular 三个 React）；新 release 是 UI team 自己，三天从需求到上线。</p>
   <p><b>我画的三个方案</b>（推荐 A）：</p>
@@ -178,84 +184,69 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 
 <script>
 {
-/* ---------- the figure, drawn in four blocks, each 280 wide in its own units ---------- */
-const OPTIONS={
-  A:{name:'A 彩色描边 · 插座硬切',rec:true,note:'框用 framework 色描边加很淡的同色底；Hybrid host 左红右蓝硬切。'},
-  B:{name:'B 彩色描边 · 插座渐变',note:'同 A，Hybrid host 从红渐变到蓝。'},
-  C:{name:'C 墨线 + 色点',note:'所有框墨线带金 halo（站点现在的画法），颜色只在左上角的小圆点。'}
-};
+/* ---------- the figure: 444 × 333, drawn in its own units, the same on both widths ---------- */
 const KIND={ng:'var(--accent)',react:'var(--blue)'};
 const txt=(x,y,s,cls='f-word',anchor='start')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
-const head=(x,y,dir,color='var(--indigo)')=>{const d={r:`M${x-5} ${y-4}L${x} ${y}L${x-5} ${y+4}`,l:`M${x+5} ${y-4}L${x} ${y}L${x+5} ${y+4}`,d:`M${x-4} ${y-5}L${x} ${y}L${x+4} ${y-5}`}[dir];return `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`};
-/* a box: firm ink outline, or a framework's colour; in C, ink with a framework dot */
-const box=(opt,x,y,w,h,label,kind,cls='f-in')=>{
-  let out;
-  if(!kind) out=`<rect class="firm" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)" stroke-width="1"/>`;
-  else if(opt==='C') out=`<rect class="firm" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)" stroke-width="1"/><circle cx="${x+7}" cy="${y+7}" r="2.6" fill="${KIND[kind]}"/>`;
-  else out=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="color-mix(in srgb, ${KIND[kind]} 10%, var(--card))" stroke="${KIND[kind]}" stroke-width="1.3"/>`;
-  return out+(label?txt(x+w/2,y+h/2+3.6,label,cls,'middle'):'');
+const head=(x,y,dir,color='var(--indigo)')=>{const d={r:`M${x-4} ${y-3.5}L${x} ${y}L${x-4} ${y+3.5}`,u:`M${x-3.5} ${y+4}L${x} ${y}L${x+3.5} ${y+4}`,d:`M${x-3.5} ${y-4}L${x} ${y}L${x+3.5} ${y-4}`}[dir];return `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`};
+/* a box: a firm ink outline, or a framework's colour with a faint wash of it */
+const box=(x,y,w,h,label,kind,cls='f-in')=>{
+  const rect=kind
+    ?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="color-mix(in srgb, ${KIND[kind]} 10%, var(--card))" stroke="${KIND[kind]}" stroke-width="1.2"/>`
+    :`<rect class="firm" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)" stroke-width="1"/>`;
+  return rect+(label?txt(x+w/2,y+h/2+3.4,label,cls,'middle'):'');
 };
-/* Before, structure: eleven overlapping layers, all Angular, with the mess going round them */
-const beforeNest=(opt,center)=>{
-  let out=center?txt(140,12,'BEFORE','f-tag','middle'):txt(0,12,'BEFORE','f-tag');
-  for(let i=0;i<11;i++){const cy=44+i*8,stroke=opt==='C'?'var(--umber)':KIND.ng;
-    out+=`<path d="M140 ${cy-18}L212 ${cy}L140 ${cy+18}L68 ${cy}Z" fill="var(--card)" fill-opacity=".55" stroke="${stroke}" stroke-width="1" opacity="${opt==='C'?.8:.85}"/>`}
-  out+=`<path d="M58 128C28 110 30 62 62 44" fill="none" stroke="var(--umber)" stroke-width="1.1" stroke-dasharray="3 3"/>`+head(62,44,'r','var(--umber)');
-  out+=`<path d="M222 44C252 62 250 110 218 128" fill="none" stroke="var(--umber)" stroke-width="1.1" stroke-dasharray="3 3"/>`+head(218,128,'l','var(--umber)');
-  return out+txt(140,160,'10+ nested layers','f-cap','middle');
+/* the brand marks, drawn here on a 24-unit grid: Angular's shield with its A, React's atom */
+const angularMark=(x,y,size)=>`<g transform="translate(${x},${y}) scale(${size/24})" role="img" aria-label="Angular"><path d="M12 1L22.5 4.7L20.9 18.4L12 23.3L3.1 18.4L1.5 4.7Z" fill="${KIND.ng}"/><path d="M7.6 17.6L12 6.2L16.4 17.6M9.3 13.4H14.7" fill="none" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"/></g>`;
+const reactMark=(x,y,size)=>`<g transform="translate(${x},${y}) scale(${size/24})" role="img" aria-label="React" fill="none" stroke="${KIND.react}" stroke-width="1.3">${[0,60,120].map(turn=>`<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(${turn} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="2.1" fill="${KIND.react}" stroke="none"/></g>`;
+/* where things sit: two columns, equal padding top and bottom, the structure taking about three quarters */
+const PAD=18,LEFT_MID=108,RIGHT_MID=336;
+/* Before: three Angular layers, an ellipsis for the many in between, and the panel at the bottom */
+const LAYERS=[['App container',84],['Outer dashboard container',110],['Inner dashboard container',136],['Panel',190]];
+const before=()=>{
+  let out=txt(LEFT_MID,PAD+8,'BEFORE','f-tag','middle')+angularMark(LEFT_MID-9,PAD+15,18);
+  const layerX=34;
+  LAYERS.forEach(([name,y])=>{
+    out+=`<path d="M${layerX} ${y-11}L${layerX+24} ${y}L${layerX} ${y+11}L${layerX-24} ${y}Z" fill="color-mix(in srgb, ${KIND.ng} 10%, var(--card))" stroke="${KIND.ng}" stroke-width="1.1"/>`;
+    out+=`<path d="M${layerX+28} ${y}H${layerX+33}" stroke="var(--ink-faint)" stroke-width=".8"/>`+txt(layerX+36,y+3.2,name,'f-small');
+  });
+  out+=[156,163,170].map(y=>`<circle cx="${layerX}" cy="${y}" r="1.4" fill="var(--ink-muted)"/>`).join('');
+  return out+txt(LEFT_MID,222,'10+ nested layers','f-cap','middle');
 };
-/* the old release: three teams, a loop back */
-const beforeRelease=opt=>{
-  const dash=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--umber)" stroke-width="1.1" stroke-dasharray="3 3"/>`+head(x2,y,'r','var(--umber)');
-  return txt(140,12,'To ship one panel','f-head','middle')
-    +box(opt,14,26,60,24,'UI')+dash(78,104,38)
-    +box(opt,108,26,64,24,'Backend')+dash(176,202,38)
-    +box(opt,206,26,60,24,'SRE')
-    +txt(140,64,'config, rules','f-note','middle')+txt(236,64,'DB script','f-note','middle')
-    +`<path d="M236 70C236 88 44 88 44 54" fill="none" stroke="var(--umber)" stroke-width="1.1" stroke-dasharray="3 3"/>`+head(44,54,'d','var(--umber)').replace(/M40 49L44 54L48 49/,'M40 59L44 54L48 59')
-    +txt(140,108,'~2 weeks · 3 teams','f-cap','middle');
-};
-/* After, structure: an Angular app, a hybrid host, five panels plugged into it */
+/* After: an Angular app, a hybrid host that is red into blue, five panels plugged into it, migrated leaves first */
 const PANELS=[['P1','ng'],['P2','ng'],['P3','react'],['P4','react'],['P5','react']];
-const host=(opt,x,y,w,h)=>{
-  if(opt==='C') return `<rect class="firm" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)" stroke-width="1"/><path d="M${x+7} ${y+4.4}A2.6 2.6 0 0 0 ${x+7} ${y+9.6}Z" fill="${KIND.ng}"/><path d="M${x+7} ${y+4.4}A2.6 2.6 0 0 1 ${x+7} ${y+9.6}Z" fill="${KIND.react}"/>`;
-  const id='g'+opt+Math.random().toString(36).slice(2,7);
-  const stops=opt==='A'
-    ?`<stop offset="0" stop-color="${KIND.ng}"/><stop offset=".5" stop-color="${KIND.ng}"/><stop offset=".5" stop-color="${KIND.react}"/><stop offset="1" stop-color="${KIND.react}"/>`
-    :`<stop offset=".08" stop-color="${KIND.ng}"/><stop offset=".92" stop-color="${KIND.react}"/>`;
-  return `<defs><linearGradient id="${id}" x1="${x}" x2="${x+w}" gradientUnits="userSpaceOnUse">${stops}</linearGradient><linearGradient id="${id}f" x1="${x}" x2="${x+w}" gradientUnits="userSpaceOnUse">${stops.replace(/stop-color="([^"]+)"/g,'stop-color="$1" stop-opacity=".1"')}</linearGradient></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${id}f)" stroke="url(#${id})" stroke-width="1.3"/>`;
+const after=()=>{
+  let out=txt(RIGHT_MID,PAD+8,'AFTER','f-tag','middle')+angularMark(RIGHT_MID-21,PAD+15,18)+reactMark(RIGHT_MID+3,PAD+15,18);
+  out+=box(RIGHT_MID-40,74,80,24,'App','ng');
+  out+=`<path class="firm" d="M${RIGHT_MID} 98V120" stroke-width="1" fill="none"/>`;
+  const hostX=246,hostW=176;
+  out+=`<defs><linearGradient id="host" x1="${hostX}" x2="${hostX+hostW}" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="${KIND.ng}"/><stop offset=".92" stop-color="${KIND.react}"/></linearGradient><linearGradient id="hostWash" x1="${hostX}" x2="${hostX+hostW}" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="${KIND.ng}" stop-opacity=".1"/><stop offset=".92" stop-color="${KIND.react}" stop-opacity=".1"/></linearGradient></defs>`;
+  out+=`<rect x="${hostX}" y="120" width="${hostW}" height="28" rx="3" fill="var(--card)"/><rect x="${hostX}" y="120" width="${hostW}" height="28" rx="3" fill="url(#hostWash)" stroke="url(#host)" stroke-width="1.2"/>`+txt(RIGHT_MID,137.5,'Hybrid host','f-in','middle');
+  PANELS.forEach(([name,kind],index)=>{const x=hostX+index*36.5;
+    out+=`<path class="firm" d="M${x+10} 148V176M${x+20} 148V176" stroke-width="1" fill="none"/>`;
+    out+=box(x,176,30,22,name,kind,'f-mono')});
+  out+=`<path d="M432 198V80" stroke="var(--indigo)" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>`+head(432,78,'u');
+  return out+txt(432,222,'leaves first','f-dir','end');
 };
-const afterTree=(opt,center)=>{
-  let out=center?txt(140,12,'AFTER','f-tag','middle'):txt(0,12,'AFTER','f-tag');
-  out+=box(opt,95,24,90,24,'App','ng');
-  out+=`<path class="firm" d="M140 48V66" stroke-width="1.1" fill="none"/>`;
-  out+=host(opt,10,66,260,28)+txt(140,84,'Hybrid host','f-in','middle');
-  PANELS.forEach(([name,kind],i)=>{const x=12+i*53;
-    out+=`<path class="firm" d="M${x+15} 94V110M${x+29} 94V110" stroke-width="1.1" fill="none"/>`;
-    out+=box(opt,x,110,44,24,name,kind,'f-mono')});
-  const leg=(x,kind,label)=>`<circle cx="${x}" cy="152" r="3" fill="${KIND[kind]}"/>`+txt(x+8,155.5,label,'f-note');
-  return out+leg(96,'ng','Angular')+leg(158,'react','React');
+/* the releases: three teams and a loop back, then the UI team alone */
+const RELEASE_TOP=246;
+const release=()=>{
+  const top=RELEASE_TOP;
+  const dash=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--umber)" stroke-width="1" stroke-dasharray="3 3"/>`+head(x2,y,'r','var(--umber)');
+  const way=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--indigo)" stroke-width="1.4" stroke-linecap="round"/>`+head(x2,y,'r');
+  let out=txt(LEFT_MID,top,'To ship one panel','f-head','middle')+txt(RIGHT_MID,top,'To ship one panel','f-head','middle');
+  const row=top+10,mid=row+10;
+  out+=box(23,row,40,20,'UI')+dash(65,79,mid)+box(81,row,54,20,'Backend')+dash(137,151,mid)+box(153,row,40,20,'SRE');
+  out+=`<path d="M173 ${row+20}C173 ${row+40} 43 ${row+40} 43 ${row+22}" fill="none" stroke="var(--umber)" stroke-width="1" stroke-dasharray="3 3"/>`+head(43,row+21,'u','var(--umber)');
+  out+=txt(LEFT_MID,315,'~2 weeks · 3 teams','f-cap','middle');
+  out+=`<rect x="247" y="${row}" width="46" height="20" rx="3" fill="var(--card)" stroke="var(--ink-faint)" stroke-dasharray="3 3"/>`+txt(270,mid+3.2,'Request','f-small','middle');
+  out+=way(293,307,mid)+box(309,row,54,20,'UI team')+way(365,379,mid)+box(381,row,40,20,'Prod');
+  return out+txt(RIGHT_MID,315,'3 days · 1 team','f-cap','middle');
 };
-/* the new release: the UI team alone */
-const afterRelease=opt=>{
-  const way=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--indigo)" stroke-width="1.6" stroke-linecap="round"/>`+head(x2,y,'r');
-  return txt(140,12,'To ship one panel','f-head','middle')
-    +`<rect x="14" y="26" width="60" height="24" rx="3" fill="var(--card)" stroke="var(--ink-faint)" stroke-dasharray="3 3"/>`+txt(44,41.6,'Request','f-word','middle')
-    +way(78,104,38)+box(opt,108,26,64,24,'UI team')+way(176,202,38)+box(opt,206,26,60,24,'Prod')
-    +txt(140,108,'3 days · 1 team','f-cap','middle');
-};
-const svgOpen=(w,h,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">`;
-const LABEL='Before: ten-plus nested Angular layers and a two-week, three-team release. After: an Angular host that mounts Angular and React panels, released by the UI team in three days';
-/* one drawing for both widths: 444 × 333 (4:3), the four blocks at 0.72 */
-const S=.72;
-const fig=opt=>svgOpen(444,333,LABEL)
-  +`<g transform="translate(8,26) scale(${S})">${beforeNest(opt,true)}</g><g transform="translate(8,196) scale(${S})">${beforeRelease(opt)}</g>`
-  +`<path d="M213 138H229" stroke="var(--indigo)" stroke-width="1.4" stroke-linecap="round"/>${head(229,138,'r')}`
-  +`<g transform="translate(234,26) scale(${S})">${afterTree(opt,true)}</g><g transform="translate(234,196) scale(${S})">${afterRelease(opt)}</g></svg>`;
+const LABEL='Before: ten-plus nested Angular layers, from the app container down to a panel, and a two-week, three-team release. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days';
+const fig=()=>`<svg viewBox="0 0 444 333" role="img" aria-label="${LABEL}">${before()}<path d="M212 163H230" stroke="var(--indigo)" stroke-width="1.4" stroke-linecap="round"/>${head(230,163,'r')}${after()}<path d="M24 236H420" stroke="var(--hairline)" stroke-dasharray="2 3"/>${release()}</svg>`;
 const DESC='Untangled a haunted graveyard into something easy to work with. Features went from two weeks of dev and cross-team release work to three days end to end, with full ownership of the release.';
 const displayBox=svg=>`<div class="box"><div class="seal"><i></i><span>App - Risk Dashboard</span></div><div class="pic">${svg}</div><div class="txt"><b>Legacy, revived</b><p>${DESC}</p></div></div>`;
-document.getElementById('options').innerHTML=Object.entries(OPTIONS).map(([key,{name,rec,note}])=>
-  `<article class="opt${rec?' rec':''}"><header><h3>${name}</h3>${rec?'<span class="tag">推荐</span>':''}</header><p>${note}</p><div class="widths"><div><div class="cap">桌面 · 盒子约 507px 宽（内容 760 的 2/3）</div><div style="max-width:507px">${displayBox(fig(key))}</div></div><div><div class="cap">手机 · 盒子约 252px 宽（360 屏的 7/10）</div><div style="max-width:252px">${displayBox(fig(key))}</div></div></div></article>`).join('');
+document.getElementById('options').innerHTML=`<article class="opt rec"><header><h3>B 彩色描边 · 插座渐变</h3><span class="tag">round 2</span></header><div class="widths"><div><div class="cap">桌面 · 盒子约 507px 宽（内容 760 的 2/3）</div><div style="max-width:507px">${displayBox(fig())}</div></div><div><div class="cap">手机 · 盒子约 252px 宽（360 屏的 7/10）</div><div style="max-width:252px">${displayBox(fig())}</div></div></div></article>`;
 
 /* ---------- controls ---------- */
 const root=document.documentElement,themeBtn=document.getElementById('theme');
