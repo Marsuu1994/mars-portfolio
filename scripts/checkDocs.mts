@@ -48,14 +48,13 @@ const findBase = () => {
 
 const base = findBase();
 
-const trackedDocs = git(
-  'ls-files',
-  '--cached',
-  '--others',
-  '--exclude-standard',
-)
-  .split('\n')
-  .filter(isCheckedDoc);
+// Mid-merge, git lists a conflicted file once per side of the conflict:
+// read each doc once.
+const trackedDocs = [
+  ...new Set(
+    git('ls-files', '--cached', '--others', '--exclude-standard').split('\n'),
+  ),
+].filter(isCheckedDoc);
 const untracked = new Set(
   git('ls-files', '--others', '--exclude-standard')
     .split('\n')
