@@ -29,8 +29,8 @@
   ],
   "baseline": {
     "AGENTS.md": 3052,
-    "test/README.md": 2146,
-    "design/specs/README.md": 2425,
+    "test/README.md": 2149,
+    "design/specs/README.md": 2708,
     "design/design-language/README.md": 3190,
     ".claude/skills/design-handoff/SKILL.md": 1153,
     ".claude/skills/implement-spec/SKILL.md": 986,

@@ -26,7 +26,7 @@ With more than 30 items, ask the owner whether to split the change first (`imple
 
 ## 3. Write the spec, and review it
 
-1. Write the items by `write-spec` › 2. Write, points 2 to 4, the edited and touched ones included.
+1. Write the items by `write-spec` › 2. Write, points 2 to 4, the edited and touched ones included. Edits drop quoted content (`design/specs/README.md` › Content).
 2. Spawn the `write-spec-reviewer` agent with its brief: the spec's path, the owner's words in place of the mockup (each message quoted, with where it is), the review log when there is one, the base to diff against, and the questions left open for the owner. Act on its report as `write-spec` › 3. Review says.
 
 The spec is reviewed before the code, so the tests are written from the words that stand.

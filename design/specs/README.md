@@ -46,6 +46,22 @@ Sections, in order:
 - A change edits, too, every built item whose words it makes wrong or narrower, though nothing asked for that item: one saying a motion never stops, when the change pauses it. Its test is read again against the new words, and broken once to see it fail (`test/README.md` › Every test).
 - A section kept as it stands until a redesign is marked `> As is.` and has no IDs.
 
+### Content
+
+The words and facts a part shows live in the mockup until the design is built, and in the content file under `src/content/` after. So a copy edit changes no spec.
+
+- **Name the part, never quote it**: an item never writes out the site's copy or a content fact. That means names, roles, years, taglines, titles, descriptions, and counts that come from the content. The item names the part instead: "the case's name", "the employer label's years".
+- **Fixed UI words stay**: an item may quote words that don't change when the content does. They are of two kinds:
+  - a section's title, with or without its rail dot's number, and its link in the header, all from `src/content/sections.ts`;
+  - the words a component holds for its own control or banner, such as **View more** and **Coming soon**.
+- **Tests read the words from the content file**: `test/README.md` › Copy.
+- **`check:spec` holds it**: it flags an item whose bold phrase is a string from a file under `src/content/`, or holds one as whole words. `sections.ts` is left out.
+  - Content an item quotes without bold slips past the check. The `write-spec-reviewer` agent catches it.
+  - The items that quoted content when the check began are listed in `scripts/specContentBaseline.json`. The check fails on any other item that quotes content, and on a listed item that no longer does, so the list only shrinks.
+  - A listed item drops its content when a change next edits it, and leaves the list in the same PR.
+
+Bad: "**SEC-2-1** **App - Jarvis**" (`work-section.md`). Good: "**SEC-2** One box per case, in the content file's order, each with its case's name on its seal strip."
+
 ### Writing items from a design
 
 A design's items come from its decided mockup (what counts as decided: `design/README.md` › Mockups) and from what the owner said on its PR.
@@ -96,7 +112,8 @@ What it shows gets no item and no test: its parts and where they sit within it, 
 ### What a spec doesn't say
 
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
-- **Copy, pixels, colours, positions** — the mockup before the design is built, the page after.
+- **Content** — the mockup before the design is built, the content file after (› Content).
+- **Pixels, colours, positions** — the mockup before the design is built, the page after.
 - **How a motion looks** — its curve and how far things move: `design/design-language/README.md` › Motion and the code.
 - **What a displayed object shows** — its parts, words, colours and frames: the owner's eye on the preview (› Displayed objects).
 - **Behaviour only the mockup's code has** — it isn't part of the design (`design/README.md` › Mockups). Ask the owner instead.

@@ -19,7 +19,7 @@ The main session sends the spec's path, the mockup's path and its decided tab, t
 
 ## Check
 
-Check each item the diff adds or changes against every rule in the standard. Also check two things from the source's side:
+Check each item the diff adds or changes against every rule in the standard. That includes content an item quotes without bold, which `check:spec` misses (`design/specs/README.md` › Content). Also check two things from the source's side:
 
 - **Coverage**: every line of the mockup's spec outline and notes, or every point the owner's words ask for, has an item. If one has none, and it isn't one of the brief's open questions, list it under Missing.
 - **Fidelity**: each item matches the mockup or what the owner said. If it contradicts them, it fails. If only the mockup's code backs it, or it says more than the owner's words decided, it fails too, and it becomes a question for the owner (`design/README.md` › Mockups).

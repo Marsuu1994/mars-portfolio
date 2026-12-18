@@ -387,6 +387,175 @@ export const listSpecItems = (
   });
 };
 
+/** A content file under src/content, by its path. */
+export interface ContentFile {
+  path: string;
+  source: string;
+}
+
+/** A comment in a content file: a block, or a line that starts with `//` (a URL's `//` is kept). */
+const CONTENT_COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
+
+/** An import line, whose path is no content. */
+const IMPORT_LINE = /^import\b.*$/gm;
+
+/** An enum, whose values are keys the code uses, not words the page shows. */
+const ENUM_BLOCK = /\benum\s+\w+\s*\{[^}]*\}/g;
+
+/** A string literal in any quotes; a template with `${…}` in it is left out. */
+const STRING_LITERAL = /(['"`])((?:\\.|(?!\1)[^\\])*)\1/g;
+
+/** A string worth looking for: it has a letter or a digit, and isn't one character. */
+const isWord = (text: string) => text.length > 1 && /[\p{L}\p{N}]/u.test(text);
+
+/** The strings a content file holds: the words and facts the page shows. */
+export const parseContentStrings = (source: string): string[] =>
+  [
+    ...source
+      .replace(CONTENT_COMMENT, '')
+      .replace(IMPORT_LINE, '')
+      .replace(ENUM_BLOCK, '')
+      .matchAll(STRING_LITERAL),
+  ]
+    .map(([, , text]) => text)
+    .filter(text => isWord(text) && !text.includes('${'));
+
+/** A bold phrase in a line: `**View more**`, an escaped star (`\*`) in it or not. */
+const BOLD = /\*\*((?:\\\*|[^*])+?)\*\*/g;
+
+/** A Markdown escape: `\*` stands for `*`. */
+const ESCAPE = /\\(.)/g;
+
+/** A phrase that starts with an ID is the item's own label (`**J1 Looking at the work - desktop**`). */
+const STARTS_WITH_ID = new RegExp(String.raw`^${ID}\b`);
+
+/** A rail dot's number before a section's title: `01 About`. */
+const LEADING_NUMBER = /^\d+\s+/;
+
+const escapeRegExp = (text: string) =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
+/** Whether a phrase is a content string, or holds one as whole words. */
+const quotesString = (phrase: string, text: string) =>
+  phrase === text ||
+  new RegExp(
+    String.raw`(?<![\p{L}\p{N}])${escapeRegExp(text)}(?![\p{L}\p{N}])`,
+    'u',
+  ).test(phrase);
+
+/** An item's line, with the ID it belongs to. */
+interface ItemLine {
+  id: string;
+  line: string;
+}
+
+/**
+ * Each line of a spec that belongs to an item: the item's own line, and the
+ * lines after it up to the next item or heading. Context, before the first
+ * item, belongs to none.
+ */
+const parseItemLines = (markdown: string): ItemLine[] => {
+  let currentId: string | null = null;
+  return markdown.split('\n').flatMap(line => {
+    if (/^#/.test(line)) {
+      currentId = null;
+      return [];
+    }
+    const match = line.match(LIST_ITEM_ID) ?? line.match(TABLE_ROW_ID);
+    if (match) currentId = match[2];
+    return currentId ? [{id: currentId, line}] : [];
+  });
+};
+
+/** An item that quotes content: its spec, its ID, and each phrase with the file it comes from. */
+export interface ContentQuote {
+  specPath: string;
+  id: string;
+  phrases: {phrase: string; contentPath: string}[];
+}
+
+/**
+ * Every item that quotes the site's content (design/specs/README.md ›
+ * Content): a bold phrase that is, or holds as whole words, a string from a
+ * content file. A fixed UI word is let through: a phrase that is one of
+ * `frameWords` (a section's title or its header link), with a rail dot's
+ * number before it or not. Words a component holds, such as **View more**,
+ * are in no content file, so they never match.
+ */
+export const findContentQuotes = (
+  specs: Spec[],
+  contentFiles: ContentFile[],
+  frameWords: string[],
+): ContentQuote[] => {
+  const frame = new Set(frameWords);
+  const contentStrings = contentFiles.flatMap(({path, source}) =>
+    parseContentStrings(source).map(text => ({text, path})),
+  );
+  const quotes = new Map<string, ContentQuote>();
+  for (const {path: specPath, markdown} of specs) {
+    for (const {id, line} of parseItemLines(markdown)) {
+      for (const [, bold] of line.matchAll(BOLD)) {
+        const phrase = bold.replace(ESCAPE, '$1').trim();
+        if (STARTS_WITH_ID.test(phrase)) continue;
+        if (frame.has(phrase.replace(LEADING_NUMBER, ''))) continue;
+        // The string it quotes most of: itself, or else the longest it holds
+        const [source] = contentStrings
+          .filter(({text}) => quotesString(phrase, text))
+          .sort((first, second) => second.text.length - first.text.length);
+        if (!source) continue;
+        const key = `${specPath}\n${id}`;
+        const quote = quotes.get(key) ?? {specPath, id, phrases: []};
+        if (quote.phrases.some(quoted => quoted.phrase === phrase)) continue;
+        quote.phrases.push({phrase, contentPath: source.path});
+        quotes.set(key, quote);
+      }
+    }
+  }
+  return [...quotes.values()];
+};
+
+/** The baseline: by spec path, the IDs of the items that quoted content when the check began. */
+export type ContentBaseline = Record<string, string[]>;
+
+/** Where the baseline lives, for the messages. */
+export const CONTENT_BASELINE_PATH = 'scripts/specContentBaseline.json';
+
+/**
+ * The ratchet on quoted content, one sentence each: an item that quotes
+ * content and isn't in the baseline, and a baseline entry whose item no
+ * longer quotes any, so the list only shrinks.
+ */
+export const findContentProblems = (
+  quotes: ContentQuote[],
+  baseline: ContentBaseline,
+): string[] => {
+  const problems: string[] = [];
+  const quoted = new Set(quotes.map(({specPath, id}) => `${specPath}\n${id}`));
+  const listed = new Set(
+    Object.entries(baseline).flatMap(([specPath, ids]) =>
+      ids.map(id => `${specPath}\n${id}`),
+    ),
+  );
+  for (const {specPath, id, phrases} of quotes) {
+    if (listed.has(`${specPath}\n${id}`)) continue;
+    const phraseList = phrases
+      .map(({phrase, contentPath}) => `**${phrase}** (${contentPath})`)
+      .join(', ');
+    problems.push(
+      `${specPath}: ${id} quotes the site's content: ${phraseList} — name the part instead, and let its test read the words from the content file (design/specs/README.md › Content).`,
+    );
+  }
+  for (const [specPath, ids] of Object.entries(baseline)) {
+    for (const id of ids) {
+      if (quoted.has(`${specPath}\n${id}`)) continue;
+      problems.push(
+        `${specPath}: ${id} no longer quotes content — delete it from ${CONTENT_BASELINE_PATH}, so the list only shrinks.`,
+      );
+    }
+  }
+  return problems;
+};
+
 /**
  * One spec's list for the terminal: an item per line with where it stands,
  * then each test holding it on its own indented line.
