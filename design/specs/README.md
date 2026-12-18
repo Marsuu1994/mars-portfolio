@@ -48,14 +48,14 @@ Sections, in order:
 
 ### Content
 
-A spec says where each part sits and how it behaves. The words and facts a part shows live in the content file under `src/content/`, so a copy edit changes no spec.
+The words and facts a part shows live in the mockup until the design is built, and in the content file under `src/content/` after. So a copy edit changes no spec.
 
 - **Name the part, never quote it**: an item never writes out the site's copy or a content fact. That means names, roles, years, taglines, titles, descriptions, and counts that come from the content. The item names the part instead: "the case's name", "the employer label's years".
 - **Fixed UI words stay**: an item may quote words that don't change when the content does. They are of two kinds:
-  - a section's title and its link in the header, from `src/content/sections.ts`, with a rail dot's number or without;
+  - a section's title, with or without its rail dot's number, and its link in the header, all from `src/content/sections.ts`;
   - the words a component holds for its own control or banner, such as **View more** and **Coming soon**.
 - **Tests read the words from the content file**: `test/README.md` › Copy.
-- **`check:spec` holds it**: it flags an item with a bold phrase that is, or holds as whole words, a string from a file under `src/content/` other than `sections.ts`.
+- **`check:spec` holds it**: it flags an item whose bold phrase is a string from a file under `src/content/`, or holds one as whole words. `sections.ts` is left out.
   - Content an item quotes without bold slips past the check. The `write-spec-reviewer` agent catches it.
   - The items that quoted content when the check began are listed in `scripts/specContentBaseline.json`. The check fails on any other item that quotes content, and on a listed item that no longer does, so the list only shrinks.
   - A listed item drops its content when a change next edits it, and leaves the list in the same PR.
@@ -112,7 +112,7 @@ What it shows gets no item and no test: its parts and where they sit within it, 
 ### What a spec doesn't say
 
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
-- **Content** — the content file (› Content).
+- **Content** — the mockup before the design is built, the content file after (› Content).
 - **Pixels, colours, positions** — the mockup before the design is built, the page after.
 - **How a motion looks** — its curve and how far things move: `design/design-language/README.md` › Motion and the code.
 - **What a displayed object shows** — its parts, words, colours and frames: the owner's eye on the preview (› Displayed objects).
