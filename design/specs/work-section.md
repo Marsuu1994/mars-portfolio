@@ -34,7 +34,7 @@
 
 ### Employer label
 
-- **EMP-1** The employer label shows, from left to right: the logos, with a dot between each two, then a company name after the last logo, then the years in small type. The dot is a plain round dot, bigger than the dot between two words in small type.
+- **EMP-1** The employer label shows, from left to right: the logos, a dot between each two, a company name, then the years in small type. The name follows the last logo. The dot is a plain round dot, bigger than the dot between two words in small type.
   - **EMP-1-1** desktop: all on one line, on the left;
   - **EMP-1-2** phone: two lines, centred: the logos and the name on the first, the years on the second.
 - **EMP-2** The logos are about as tall as the name, and sit on the middle of its line.
@@ -48,7 +48,7 @@
 ### Stages
 
 - **STG-1** The stages run from top to bottom, the oldest first.
-- **STG-2** Each stage shows, from top to bottom: its head, its bio and its case's box. In the head, the title is in bold, the company and the team follow in a lighter grey, and the months are in small type on a line of their own under them.
+- **STG-2** Each stage shows, from top to bottom: its head, its bio and its case's box. In the head, the title is in bold, and the company and the team follow in a lighter grey. The months are in small type, on a line of their own under them.
   - **STG-2-1** desktop: the head and the bio sit on the left; the title, the company and the team share the first line, with a dot between each two;
   - **STG-2-2** phone: the head is three lines, centred: the title, then the company and the team, then the months, with no dot between the title and the company. The bio is centred too. The box's own text stays on the left, as in every display box.
 - **STG-3** Each stage holds exactly one case, the one the content gives it.
@@ -62,7 +62,7 @@
 - **ERL-2** The earlier jobs, in the content's order:
   - **ERL-2-1** wide desktop: two to a row, the same width;
   - **ERL-2-2** desktop and phone: one to a row, each as wide as the section's content.
-- **ERL-3** Each earlier job shows, from top to bottom: the company's name in bold with its years in small type, its role, and its description, in one paragraph, never cut short.
+- **ERL-3** Each earlier job shows, from top to bottom: the company's name in bold with its years in small type, its role, and its description. The description is one paragraph, never cut short.
 - **ERL-4** Where the name and its years sit:
   - **ERL-4-1** desktop: the years follow the name on its line, and the role and the description sit on the left under it;
   - **ERL-4-2** phone: the name and the years are two lines, and everything in the job is centred.
@@ -78,7 +78,7 @@
 
 ## Motion
 
-- **MO-3** Nothing in Work moves on its own: the employer label, the stages, the level arrows, the figures and the earlier jobs are already there as the section scrolls into view.
+- **MO-3** Nothing in Work moves on its own. The employer label, the stages, the level arrows, the figures and the earlier jobs are already there as the section scrolls into view.
 
 ## Actions
 
@@ -93,7 +93,7 @@
 ## Journeys
 
 - **J1 Looking at the work - desktop**:
-  - **J1-3** open the home page and scroll to Work: the employer label on top, then the stages, each wider than the one above and holding a box, with a level arrow between each two, and at the bottom Earlier with the earlier jobs, one to a row, in words only (SEC-8, SEC-10, SEC-11, ERL-2)
+  - **J1-3** open the home page and scroll to Work: the employer label on top, then the stages, each wider than the one above and holding a box. A level arrow sits between each two stages. At the bottom, Earlier shows the earlier jobs, one to a row, in words only (SEC-8, SEC-10, SEC-11, ERL-2)
   - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
 - **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - **J3-2** everything but the boxes' own text is centred, and the level arrow between each two stages sits in the middle (EMP-1-2, SEC-10, STG-2-2, SEC-11, ERL-4-2)

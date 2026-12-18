@@ -4,7 +4,13 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 ## Where the section comes from
 
-`src/app/page.tsx` renders `WorkSection` for the Work section, and hands it its content from `src/content/workSection.ts`: the employer label's name and years, the tagline, the three stages (each with its role, team, months, bio and case: its box's name, title, description, which figure it shows and what it shows), the Earlier label and the two earlier jobs. The figures and the words drawn in them are in `../drawings/`.
+`src/app/page.tsx` renders `WorkSection` for the Work section. It hands the section its content from `src/content/workSection.ts`:
+
+- the employer label's name and years, and the tagline;
+- the three stages, each with its title, company, team, months and bio, and its case: its box's name, title and description, and which figure it shows;
+- the Earlier label and the earlier jobs.
+
+The figures and the words drawn in them are in `../drawings/`.
 
 Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
 
@@ -33,7 +39,7 @@ Every component here renders on the server. View more is the display box's own c
 
 ## The other files
 
-- `constants.ts`: each stage's width on desktop and on a phone, which its box and the level arrow below it follow, and the small type the years, the months and the Earlier label are set in.
+- `constants.ts`: each stage's width on desktop and on a phone, which its box and the level arrow below it follow. It also holds the small type of the years, the months and the Earlier label, and the bold style of a name.
 - `src/app/globals.css`: the two logos' brand colours, in its `@theme`.
 - `../drawings/`: where the section's figures are, with every other section's drawings (its README).
 
