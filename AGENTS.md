@@ -68,7 +68,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
-| any doc (a `.md` file) | `.claude/rules/doc-style.md` |
+| any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder |
 
 ### Issues
 
@@ -120,7 +120,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Documentation Style
 
-Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them `npm run check:docs` holds. Read it before you write or edit a doc: it loads on its own only once a session edits a doc or reads one in a folder.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them `npm run check:docs` holds.
 
 ## Page structure
 

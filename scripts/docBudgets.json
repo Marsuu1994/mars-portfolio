@@ -29,7 +29,7 @@
     {"kind": "a rule file", "paths": [".claude/rules/*.md"], "words": 1000}
   ],
   "baseline": {
-    "AGENTS.md": 2786,
+    "AGENTS.md": 2779,
     "test/README.md": 2146,
     "design/specs/README.md": 2425,
     "design/design-language/README.md": 3190,
