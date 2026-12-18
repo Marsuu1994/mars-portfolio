@@ -206,7 +206,9 @@ Bad: one bullet listing seven test helpers with what each does (`test/README.md`
   - every promise awaited;
   - destructuring (Coding Conventions › General);
   - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
-- CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite (on a branch, only the e2e specs its changes need: `test/README.md` › e2e) — run all but Playwright before pushing (Version Control).
+- **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
+  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md` › e2e).
+  - Run all but Playwright before pushing (Version Control).
 
 ## Version Control
 
