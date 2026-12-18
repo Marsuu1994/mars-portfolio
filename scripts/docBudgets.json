@@ -28,7 +28,7 @@
     {"kind": "a context file", "paths": [".claude/context/*.md"], "words": 300}
   ],
   "baseline": {
-    "AGENTS.md": 3052,
+    "AGENTS.md": 3122,
     "test/README.md": 2146,
     "design/specs/README.md": 2425,
     "design/design-language/README.md": 3190,
