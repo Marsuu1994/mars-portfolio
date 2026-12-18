@@ -19,7 +19,7 @@ interface StageProps {
  * box keeps its own text on the left, as every display box does.
  */
 export const Stage = ({
-  stage: {id, role, team, months, bio, name, cases},
+  stage: {id, role, company, team, months, bio, name, cases},
 }: StageProps) => (
   <div
     style={boxWidthStyle(id)}
@@ -38,7 +38,7 @@ export const Stage = ({
     >
       <p className="m-0">
         <span className={NAME_CLASS_NAME}>{role}</span>{' '}
-        {/* On a phone the team takes a line of its own, with no dot */}
+        {/* On a phone the company and the team take a line of their own, with no dot before them */}
         <span
           className={classNames(
             'text-[15px] text-ink-muted',
@@ -46,7 +46,7 @@ export const Stage = ({
           )}
         >
           <span className="max-phone:hidden">· </span>
-          {team}
+          {company} · {team}
         </span>
       </p>
       <span className={SMALL_TYPE_CLASS_NAME}>{months}</span>

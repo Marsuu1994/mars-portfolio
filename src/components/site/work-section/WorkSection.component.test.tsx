@@ -32,9 +32,9 @@ const [, , , WORK] = SECTIONS;
 const BOX_NAMES = WORK_STAGES.map(({name}) => name);
 
 /** The stages' heads, top to bottom, from the content (STG-1) */
-const STAGE_HEADS = WORK_STAGES.map(({role, team, months}) => ({
+const STAGE_HEADS = WORK_STAGES.map(({role, company, team, months}) => ({
   role,
-  team,
+  team: `${company} · ${team}`,
   months,
 }));
 
@@ -60,11 +60,27 @@ const byText = (text: string) =>
 const contentOf = () =>
   sectionTitle(WORK).element().closest('header') as HTMLElement;
 
-/** Each line of words an element shows, where it sits on the screen */
+/** Each line of words an element shows, where it sits on the screen: the pieces of text on one line, merged */
 const linesOf = (element: Element) => {
   const range = document.createRange();
   range.selectNodeContents(element);
-  return Array.from(range.getClientRects()).filter(rect => rect.width > 0);
+  const pieces = Array.from(range.getClientRects())
+    .filter(rect => rect.width > 0)
+    .sort((one, other) => one.top - other.top);
+  const lines: DOMRect[] = [];
+  for (const piece of pieces) {
+    const middle = piece.top + piece.height / 2;
+    const line = lines.find(({top, bottom}) => middle > top && middle < bottom);
+    if (!line) {
+      lines.push(DOMRect.fromRect(piece));
+      continue;
+    }
+    const left = Math.min(line.left, piece.left);
+    const right = Math.max(line.right, piece.right);
+    line.x = left;
+    line.width = right - left;
+  }
+  return lines;
 };
 /** The words an element shows, as one box around all their lines */
 const wordsOf = (element: Element) => {
@@ -408,14 +424,27 @@ describe('work section', () => {
         expect(wordsOf(team).top).toBeGreaterThanOrEqual(
           wordsOf(role).bottom - 0.5,
         );
-        expect(team.innerText.trim().startsWith('·')).toBe(false);
+        // No dot before the company; the company and the team still have theirs
+        const {company, team: teamName} = WORK_STAGES.find(
+          stage => stage.name === name,
+        )!;
+        expect(team.innerText.trim()).toBe(`${company} · ${teamName}`);
         const middle = stageBox.left + stageBox.width / 2;
         for (const line of [role, team, months, bio]) {
           expectLinesCentredOn(line, middle);
         }
       } else {
         expect(Math.abs(wordsOf(team).top - wordsOf(role).top)).toBeLessThan(4);
-        expect(team.innerText.trim().startsWith('·')).toBe(true);
+        // The title, the company and the team on one line, a dot between each two
+        const {
+          role: title,
+          company,
+          team: teamName,
+        } = WORK_STAGES.find(stage => stage.name === name)!;
+        expect(head.firstElementChild!.textContent).toBe(
+          `${title} · ${company} · ${teamName}`,
+        );
+        expect(linesOf(head.firstElementChild!)).toHaveLength(1);
         expect(Math.abs(wordsOf(role).left - stageBox.left)).toBeLessThan(1);
         expect(Math.abs(wordsOf(months).left - stageBox.left)).toBeLessThan(1);
         expectLinesOnTheLeftOf(bio, stageBox.left);
@@ -468,7 +497,7 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:ERL-2 work-section:ERL-2-1 work-section:ERL-2-2 the earlier jobs in the content order: one to a row on desktop and a phone, each as wide as the content; two to a row of the same width on a wide desktop, the first on the left', async () => {
+  it('work-section:ERL-2 work-section:ERL-2-1 work-section:ERL-2-2 the earlier jobs in the content order: one to a row on desktop and a phone, each as wide as the content; two to a row of the same width on a wide desktop', async () => {
     const jobNames = () =>
       earlierJobs().map(job => jobParts(job).name.textContent);
     expect(jobNames()).toEqual(JOBS.map(({name}) => name));

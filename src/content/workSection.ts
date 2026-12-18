@@ -20,9 +20,10 @@ export enum WorkCaseId {
 
 export interface WorkStage {
   id: WorkCaseId;
-  /** The role Mars held, in bold in the stage's head */
+  /** The title Mars held, in bold in the stage's head */
   role: string;
-  /** The company and the team */
+  /** The company the stage was at */
+  company: string;
   team: string;
   /** The months the stage ran */
   months: string;
@@ -60,7 +61,8 @@ export const WORK_STAGES: readonly WorkStage[] = [
   {
     id: WorkCaseId.App,
     role: 'Junior Software Engineer',
-    team: 'WePay · Internal Experience',
+    company: 'WePay',
+    team: 'Internal Experience',
     months: 'Sep 2021 – Oct 2022',
     bio: "Built internal tools for support and engineering teams. Joined as the team's most junior engineer and grew into tech lead within a year.",
     name: 'App - Risk Dashboard',
@@ -78,7 +80,8 @@ export const WORK_STAGES: readonly WorkStage[] = [
   {
     id: WorkCaseId.Systems,
     role: 'Senior Software Engineer',
-    team: 'WePay · Partner Experience',
+    company: 'WePay',
+    team: 'Partner Experience',
     months: 'Oct 2022 – Aug 2023',
     bio: 'Evolved Partner Center, where payment partners run daily operations across transactions, payouts, and API logs. Balanced production stability with forward progress, taking on projects that stretched across multiple systems.',
     name: 'Systems - Email V2',
@@ -96,7 +99,8 @@ export const WORK_STAGES: readonly WorkStage[] = [
   {
     id: WorkCaseId.Platform,
     role: 'Lead Software Engineer',
-    team: 'Chase · Portal Experience',
+    company: 'Chase',
+    team: 'Portal Experience',
     months: 'Aug 2023 – Oct 2025',
     bio: "Worked on Commerce Center, the merchant-facing portal built during a sprawling cross-org effort to absorb WePay into Chase's payment platform. It marked a shift from building on defined platforms to contributing key parts of the platform itself.",
     name: 'Platform - Commerce Center',
