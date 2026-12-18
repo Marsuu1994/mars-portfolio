@@ -405,26 +405,78 @@ Status: awaiting owner review
 
 - 改到这些块的 PR，会被 #138 的 ratchet 逼着重写。上面建议的修复会碰到前三块。
 
+## 新方向：规则进 `.claude/rules/`，reviewer 按编号判
+
+owner 定的方向（经父 session 转述）。这里只把它和本报告的发现对齐，现在不实现。
+
+### 方向本身
+
+- **规则集放进 `.claude/rules/`**：
+  - 每份规则一个文件。
+  - frontmatter 用 `paths:` 声明它管哪些路径。读或改匹配的文件时，Claude Code 自动加载它。
+  - 第一份是 `doc-style`，在 #149 里做；`AGENTS.md › Documentation Style` 缩成指针。
+- **reviewer 不自带规则**：它只对照所审规则的条目编号，逐条判 PASS / FAIL / UNSURE，和 `write-spec-reviewer` 判 spec 条目一样。#149 会在 `AGENTS.md › Subagents` 写一句通用规则。
+- **老规则不分批迁移**：test、specs、spike、design-language 的规则，在被改到时、或在本报告的修复 PR 里，搬进 `.claude/rules/` 并加编号。
+  - 过渡期，Where the rules live 表同时指向 README 和 `.claude/rules/`。
+- **索引表**：可以让 CI 读每份规则的 `paths:`，核对或生成 Where the rules live 表。
+
+### 待核实
+
+- **子 agent 会不会自动加载**：按路径加载的规则，在子 agent 用 Read 读到匹配文件时会不会加载，本报告没有实测。
+- **云端 session 会不会加载**：同上，也没实测。
+- 在 #149 里验证之前，reviewer 不能只靠自动加载。context 文件仍要把它该读的规则文件一份份列出来（› 受影响的发现 › 各 reviewer 的规则来源）。
+
+### 受影响的发现
+
+- **brief 的家**（› 重复或矛盾 › 1；第 2 题已定 a）：
+  - 修法不变。brief 仍以 agent 正文 › The brief 为家。
+  - 变的是 brief 旁边的"标准"：context 文件的 › The standard 改成列 `.claude/rules/` 里的规则文件。reviewer 报告里的 "the rule by file and heading" 改成 "the rule's ID"。
+- **各 reviewer 的规则来源**：
+  - `write-spec-reviewer`：标准是 `design/specs/README.md`，约 2,700 词，没有编号。要搬成 `.claude/rules/specs.md`，每条加编号。#138 必修 c 要删的 Workbench 内容应该先删、再搬，免得把不适用的规则也编上号。
+  - `implement-spec-reviewer`：标准散在五处。`test/README.md`、`AGENTS.md › Page structure`、`› Coding Conventions`、`› UI Workflow`、`design/design-language/README.md`。都没有编号。这是最大的一块，要分开搬。
+  - `ui-verifier`：不需要改造。它判的是 brief 里的每条检查句，这些句子本身就是它的"条目"，不依据仓库规则。只做 › 错的 › 2、3 的修复。
+  - `implement-spec-reviewer` 的 › Check 里有四条它"自己查"的规则（代码做到条目说的、断言能失败、break 是真的、删了就是没了）。改造后这四条也要有编号，放进 tests 规则里，不再写在 agent 里。
+- **索引表的空档**（› 放错位置 › 1、5）：
+  - 修法变了。section README 和 `.claude/` 不再手加表行，而是各写一份带 `paths:` 的规则文件。比如 section README 的规则写进 `.claude/rules/section-readme.md`，`paths:` 是 `src/components/site/*-section/**`。
+  - 表由 CI 对着 `paths:` 核对，空档会被查出来，不用靠人发现。
+- **只有一类文件需要的规则**（› 放错位置 › 4）：
+  - 修法变了。mockup 链接规则原计划搬到 `design/README.md › Mockups`，现在应该直接进 `.claude/rules/mockups.md`，免得搬两次。
+  - "只处理已提交的 review" 同理：进 reviews 的规则文件，`paths:` 是 `reviews/**`。
+- **"complex task"**（› 重复或矛盾 › 3，第 3 题）：选 b（放 spike README）的话，它会跟着 spike 规则一起进 `.claude/rules/spike.md`。选 a 不受影响。
+- **不受影响**：› 错的 › 1–8；› 重复或矛盾 › 2、4、6、8；› 放错位置 › 2、3、6、7、8。这些是事实错误或流程空档，放在哪个文件里都得改。
+
 ## 建议的修复 PR
 
-分三个，按顺序。
+按新方向调整后分五个，按顺序。都在 #149 合入之后开，免得在 `AGENTS.md` 上冲突。
 
 1. **改错和矛盾**（`harness`，小）。
    - 内容：› 错的 › 1–8；› 重复或矛盾 › 2、3、4；› 不适用里 `ui-design` 的两处。
-   - 不依赖 #138，可以先做。
    - 约 −60 词。
-2. **brief 和 mockup 规则各归一个家**（`harness`）。
+2. **brief 和重复各归一个家**（`harness`）。
    - 内容：› 重复或矛盾 › 1、5、7、9–12；› 放错位置 › 4；› 不适用里的 8 个文件头。
-   - 在 #138 的 PR 1（`check:docs`）之后做。三份 description 要压到 600 以下，刚好被新检查验收。
-   - 碰到的块按新文风重写。
+   - 只在一类文件需要的规则，直接搬进 `.claude/rules/`，带 `paths:` 和编号（第 16 题）。
+   - 三份 description 压到 600 字符以下。
    - 约 −580 词（搬进家里的约 +100 词已扣掉）。
-3. **补空档**（`harness`，等 owner 答完问题）。
+3. **spec 规则编号，`write-spec-reviewer` 按编号判**（`harness`）。
+   - `design/specs/README.md` 的规则搬进 `.claude/rules/specs.md`，每条加编号；README 只留目录说明。
+   - 前提：#138 必修 c 先删掉 Workbench 内容。
+   - `write-spec-reviewer` 的报告改成按规则编号；`write-spec-context.md` 指向新文件。
+   - 会改 spec 写法规则，但不改任何 spec 条目，所以不需要两个 spec reviewer。
+   - 词数大致持平，多出编号。
+4. **测试和代码规则编号，`implement-spec-reviewer` 按编号判**（`harness`，大，可再拆）。
+   - `test/README.md` 的规则进 `.claude/rules/tests.md`；agent › Check 里的四条也并进来。
+   - `AGENTS.md › Page structure`、`› Coding Conventions` 是否搬，见第 14 题。
+   - `implement-spec-reviewer` 的报告改成按规则编号；`implement-spec-context.md` 指向新文件。
+   - 词数大致持平；AGENTS.md 若搬代码规则，约 −750 词。
+5. **补空档和索引核对**（`harness`，等 owner 答完问题）。
    - 内容：› 放错位置 › 1、2、3、5、6、8，以及 7 如果要改；› 重复或矛盾 › 8。
-   - 不碰 spec 条目，所以不需要两个 spec reviewer；#138 的 `doc-reviewer` 上线后由它看。
-   - 约 +100 词。
+   - section README、`.claude/` 的规则以带 `paths:` 的规则文件补上。
+   - 加 CI 检查：Where the rules live 表和各规则文件的 `paths:` 一致（第 15 题）。
+   - 约 +150 词，外加一个检查脚本。
 
-- **和 #138 的分工**：#138 必修清单的 a（悬空指针）、c（specs README 的 Workbench 内容）留在 #138 那边。b（complex task）在这里的 PR 1 做，#138 不必再做。
-- 三个都在 #22 下面做。是否开 issue 由 owner 定（AGENTS.md › Issues）。
+- **和 #138 的分工**：#138 必修 a（悬空指针）、c（specs README 的 Workbench 内容）留在 #138 那边。b（complex task）在这里的 PR 1 做。
+- **`ui-verifier`** 不进 PR 3、4，它的修复全在 PR 1。
+- 五个都在 #22 下面做。是否开 issue 由 owner 定（AGENTS.md › Issues）。
 
 ## 待 owner 决定的问题
 
@@ -465,3 +517,16 @@ Status: awaiting owner review
 12. **哪些改动跑两个 spec reviewer**：
     - a. spec 和代码在同一个 PR 里改时跑两个；只改 spec（write-spec）跑 `write-spec-reviewer`；只建条目（implement-spec）跑 `implement-spec-reviewer`。末句和 hook 照此改。（推荐：和三个 skill 现在的做法一致。）
     - b. 保持"都跑"。write-spec 也要跑 `implement-spec-reviewer`，但它没有代码可审。
+13. **reviewer 的标准什么时候编号**：
+    - a. 在 PR 3、4 里一次搬完一个 reviewer 的全部标准。（推荐：reviewer 按编号判，就要它的标准全部有编号。只搬一半时，报告里会一半是编号、一半是"文件 › 标题"。）
+    - b. 被改到时才搬，和其他老规则一样。
+14. **`AGENTS.md › Page structure`、`› Coding Conventions` 进不进 `.claude/rules/`**：
+    - a. 进，搬成 `.claude/rules/code.md`，`paths:` 是 `src/**`，AGENTS.md 只留指针。（推荐：只有改代码时才需要；AGENTS.md 能短约 750 词；`implement-spec-reviewer` 的标准也能全部编号。）
+    - b. 留在 AGENTS.md，因为每个任务都加载它。
+15. **索引表和 `paths:` 怎么对上**：
+    - a. CI 核对：表还是人写的，每行要和某个规则文件的 `paths:` 对上，反过来也一样。（推荐：表里有给人看的说明，生成的表写不出来。）
+    - b. CI 从 `paths:` 生成整张表。
+    - c. 不查，靠 `doc-reviewer`。
+16. **PR 2 里要搬家的单文件规则搬去哪**：
+    - a. 直接进 `.claude/rules/`。（推荐：免得先搬进 README、以后再搬一次。）
+    - b. 先进对应的 README，等那个 README 整体迁移时再一起搬。
