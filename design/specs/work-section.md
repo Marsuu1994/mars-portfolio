@@ -11,7 +11,7 @@
 - Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye ([README.md](./README.md) › Displayed objects).
 - Level arrow: on desktop, a thin red dashed arrow between two boxes, pointing to the next, bigger level.
 - Zoom lines: on a phone, two thin red dashed lines between two boxes, running from the bottom corners of the upper box out to the top corners of the wider box below, as if a camera pulled back: they show that the next level is bigger.
-- Case page: a case's own page. It isn't designed yet (#14).
+- Case page: a case's own page, an article about it. What it shows is in its own spec, [case-page.md](./case-page.md).
 
 ## Section
 
@@ -35,7 +35,7 @@
 
 ## View more
 
-- **SEC-5** No case has a case page yet, so View more on each of the three boxes shows the Coming soon banner (display-box.md BOX-8).
+- **SEC-5** Every case has its page, so View more on each of the three boxes opens its own case's page, never the Coming soon banner (display-box.md BOX-8-1).
 
 ## Motion
 
@@ -45,7 +45,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: display-box.md A1, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (display-box.md A2, SEC-5). | | |
+| A1 | Open a case | click View more on a box (display-box.md A1) | the case's page opens at its top (SEC-5, [case-page.md](./case-page.md)) |
 
 ## Rules
 
@@ -55,6 +55,6 @@
 
 - **J1 Looking at the work - desktop**:
   - **J1-1** open the home page and scroll to Work: three boxes, each wider than the one above, with a level arrow between each two (SEC-6, SEC-7)
-  - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-2** click View more on the Systems box (A1): the Email V2 page opens at its top (SEC-5)
 - **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - **J3-1** the three boxes are centred, each wider than the one above, with zoom lines between each two instead of a level arrow (SEC-6, SEC-7)

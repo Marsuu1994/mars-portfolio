@@ -1,7 +1,7 @@
 // Spec: design/specs/product-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
-import {PRODUCT_TAGLINE} from '@/content/productSection';
+import {PRODUCT_CASES, PRODUCT_TAGLINE} from '@/content/productSection';
 import {SECTIONS} from '@/content/sections';
 import {
   expectOneToARow,
@@ -13,10 +13,9 @@ import {
   sectionTitle,
 } from '../../../../test/component/homePage';
 import {
-  banners,
   boxParts,
   displayBox,
-  pressViewMore,
+  viewMore,
 } from '../../../../test/component/displayBox';
 import {
   NEXT_CASE_LABEL,
@@ -116,13 +115,17 @@ describe('product section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('product-section:TXT-6 View more on every card shows the Coming soon banner', async () => {
-      for (const name of CARD_NAMES) {
-        pressViewMore(name);
-        await expect.poll(() => banners().length).toBe(1);
-        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
+    it('product-section:TXT-6 View more on every card is a link to its own case page', () => {
+      for (const {card: sectionCard, productCase} of PRODUCT_CASES) {
+        const more = viewMore(sectionCard.name);
+        expect(more.tagName).toBe('A');
+        expect(more.getAttribute('href')).toBe(productCase.href);
       }
+      // Four cards, four pages
+      const pages = PRODUCT_CASES.map(({productCase: {href}}) => href);
+      expect(new Set(pages).size).toBe(CARD_NAMES.length);
     });
+
     it('product-section:R6 every card holds one case, and shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', () => {
       for (const name of CARD_NAMES) {
         const [strip, picture] = boxParts(name);

@@ -18,8 +18,8 @@ interface WorkSectionProps {
 /**
  * The Work section: its title, its tagline, and its three cases, each in a
  * display box a level bigger than the one above it, with a level arrow
- * between each two on desktop and the zoom lines on a phone. No case has a page of its own yet (#14), so each View
- * more shows the Coming soon banner. The folder's README maps its components.
+ * between each two on desktop and the zoom lines on a phone. Each box's View
+ * more opens its case's page. The folder's README maps its components.
  */
 export const WorkSection = ({section, tagline, cases}: WorkSectionProps) => {
   /** What sits between two boxes: the level arrow on desktop, the zoom lines on a phone */

@@ -24,7 +24,6 @@ import {
   boxParts,
   boxTitle,
   displayBox,
-  pressViewMore,
   viewMore,
 } from '../../../../test/component/displayBox';
 import {
@@ -195,14 +194,15 @@ describe('projects section', () => {
       expect(sectionOf(PROJECTS_SECTION).textContent).not.toContain('View all');
     });
 
-    it('projects-section:SEC-5 View more on each of the four boxes shows the Coming soon banner', async () => {
-      for (const name of BOX_NAMES) {
-        const addressAtRest = window.location.href;
-        pressViewMore(name);
-        await expect.poll(() => banners().length).toBe(1);
-        expect(window.location.href).toBe(addressAtRest);
-        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      }
+    it('projects-section:SEC-5 View more on each of the four boxes is a link to its own project page, never the Coming soon banner', () => {
+      PROJECTS.forEach(({name, cases: [projectCase]}) => {
+        const more = viewMore(name);
+        expect(more.tagName).toBe('A');
+        expect(more.getAttribute('href')).toBe(projectCase.href);
+      });
+      // Four boxes, four pages
+      const pages = PROJECTS.map(({cases: [{href}]}) => href);
+      expect(new Set(pages).size).toBe(BOX_NAMES.length);
     });
 
     it('projects-section:MO-3 the Ideas Library drawing is the only picture in Projects that moves on its own: the other three are already there, still, as the section scrolls into view', async () => {
@@ -319,18 +319,14 @@ describe('projects section', () => {
       }
     });
 
-    it('projects-section:ALL-2 projects-section:A2 pressing View all shows the Coming soon banner and the page stays where it is; View all and View more share the one banner, and pressing either while it shows starts its time again', async () => {
+    it('projects-section:ALL-2 projects-section:A2 pressing View all shows the Coming soon banner and the page stays where it is; pressing it again while the banner shows starts its time again', async () => {
       const addressAtRest = window.location.href;
       const scrollAtRest = window.scrollY;
       await userEvent.click(viewAll()[0]);
       await expect.poll(() => banners().length).toBe(1);
       expect(window.location.href).toBe(addressAtRest);
       expect(window.scrollY).toBe(scrollAtRest);
-      await wait(400);
-      pressViewMore(DIARY);
-      await nextFrames(4);
-      expect(banners()).toHaveLength(1);
-      await wait(400);
+      await wait(800);
       viewAll()[0].click();
       const pressedAgainAt = performance.now();
       await nextFrames(4);

@@ -1,3 +1,6 @@
+/** The home page's address: the site's root */
+export const HOME_PATH = '/';
+
 /** The home page's five sections, in the order the page shows them. */
 export enum SectionId {
   About = 'about',
@@ -23,3 +26,7 @@ export const SECTIONS: readonly Section[] = [
   {id: SectionId.Work, title: 'Work', navLabel: 'Work'},
   {id: SectionId.Contact, title: 'Contact', navLabel: 'Contact'},
 ];
+
+/** A case's own page: under the home page, named for its section, then the case */
+export const casePath = (section: SectionId, slug: string) =>
+  `${HOME_PATH}${section}/${slug}`;

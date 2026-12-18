@@ -3,7 +3,8 @@
 // The Projects section's journeys, on the home page. Everything else is held
 // by the component and unit tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
-import {SECTIONS} from '../src/content/sections';
+import {ProjectId} from '../src/content/projectsSection';
+import {SECTIONS, SectionId, casePath} from '../src/content/sections';
 import {
   isPhone,
   openHomePage,
@@ -29,7 +30,7 @@ const box = (page: Page, name: string) =>
 const boxesOf = (page: Page) =>
   Promise.all(BOX_NAMES.map(name => box(page, name).boundingBox()));
 
-test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-section:J2 looking at the projects: four boxes one to a row, with no View all, then View more', async ({
+test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-section:J2 looking at the projects: four boxes one to a row, with no View all, then View more opens its page', async ({
   page,
 }) => {
   await openHomePage(page);
@@ -46,11 +47,18 @@ test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-s
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
   });
 
-  await test.step('projects-section:A1 click View more on the Ideas Library box: the Coming soon banner shows', async () => {
+  await test.step('projects-section:A1 click View more on the Ideas Library box: the Ideas Library page opens at its top', async () => {
     await box(page, IDEA_LIBRARY)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL(
+      casePath(SectionId.Projects, ProjectId.IdeaLibrary),
+    );
+    await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    // Back on the home page, for the wide desktop
+    await page.goBack();
+    await expect(sectionTitle(page, PROJECTS)).toBeVisible();
   });
 
   // The wide desktop, last: the page stays at 1440 for the checks every test ends with

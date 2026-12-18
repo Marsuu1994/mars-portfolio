@@ -3,7 +3,8 @@
 // The Work section's journey, on the home page. Everything else is held by
 // the component tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
-import {SECTIONS} from '../src/content/sections';
+import {SECTIONS, SectionId, casePath} from '../src/content/sections';
+import {WorkCaseSlug} from '../src/content/workSection';
 import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, , , WORK] = SECTIONS;
@@ -49,8 +50,10 @@ test('work-section:J1 work-section:J1-1 work-section:J1-2 work-section:J3 work-s
     }
   });
 
-  await test.step('work-section:A1 click View more on the Systems box: the Coming soon banner shows', async () => {
-    await box(page, SYSTEMS).getByRole('button', {name: 'View more'}).click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+  await test.step('work-section:A1 click View more on the Systems box: the Email V2 page opens at its top', async () => {
+    await box(page, SYSTEMS).getByRole('link', {name: 'View more'}).click();
+    await expect(page).toHaveURL(casePath(SectionId.Work, WorkCaseSlug.Email));
+    await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 });
