@@ -15,6 +15,7 @@ import {
   drawText,
   FIGURE_CANVAS,
   PHONE_FIGURE_WIDTH,
+  PHONE_MIDDLE,
   type Caption,
 } from './common/figurePen';
 import {Shape} from './common/Shape';
@@ -62,35 +63,49 @@ const {
   afterNote,
 } = JARVIS_FIGURE;
 
-/** Before: ten-plus nested layers, and what one more panel took. */
-const drawBefore = (isNarrow: boolean) => (
-  <>
-    {drawText(24, 26, BEFORE_LABEL, PEN.tag)}
-    {Array.from({length: LAYER_COUNT}, (_, i) => (
-      <rect
-        key={i}
-        className={PEN.nest}
-        x={24 + i * 9}
-        y={44 + i * 8}
-        width={236 - i * 18}
-        height={178 - i * 16}
-        rx={2}
-      />
-    ))}
-    {drawRect(123, 124, 38, 18, PEN.solid)}
-    {drawText(142, 137, innermost, PEN.onSolid, 'middle')}
-    {drawText(24, 246, addPanelTitle, PEN.heading)}
-    {drawLines(24, 266, addPanelSteps, PEN.word, 18)}
-    {isNarrow
-      ? drawLines(24, 330, beforeCaption, PEN.caption, 16)
-      : drawText(24, 330, beforeCaption.join(' '), PEN.caption)}
-  </>
-);
+/** The middle of the Before's nest, on which its words are centred on a phone */
+const NEST_MIDDLE = 142;
+/** The middle of the After's tree, on which its words are centred on a phone */
+const TREE_MIDDLE = 495;
+/** How far the After's legend moves right on a phone, to sit under the tree's middle */
+const LEGEND_SHIFT = 50;
 
-/** After: a flat tree, its leaves migrated first. */
-const drawAfter = () => (
+/** Before: ten-plus nested layers, and what one more panel took; on a phone, its words centred under the nest. */
+const drawBefore = (isNarrow: boolean) => {
+  const [wordsLeft, anchor] = isNarrow
+    ? [NEST_MIDDLE, 'middle' as const]
+    : [24, 'start' as const];
+  return (
+    <>
+      {drawText(wordsLeft, 26, BEFORE_LABEL, PEN.tag, anchor)}
+      {Array.from({length: LAYER_COUNT}, (_, i) => (
+        <rect
+          key={i}
+          className={PEN.nest}
+          x={24 + i * 9}
+          y={44 + i * 8}
+          width={236 - i * 18}
+          height={178 - i * 16}
+          rx={2}
+        />
+      ))}
+      {drawRect(123, 124, 38, 18, PEN.solid)}
+      {drawText(142, 137, innermost, PEN.onSolid, 'middle')}
+      {drawText(wordsLeft, 246, addPanelTitle, PEN.heading, anchor)}
+      {drawLines(wordsLeft, 266, addPanelSteps, PEN.word, 18, anchor)}
+      {isNarrow
+        ? drawLines(wordsLeft, 330, beforeCaption, PEN.caption, 16, anchor)
+        : drawText(24, 330, beforeCaption.join(' '), PEN.caption)}
+    </>
+  );
+};
+
+/** After: a flat tree, its leaves migrated first; on a phone, its words centred under the tree. */
+const drawAfter = (isNarrow: boolean) => (
   <>
-    {drawText(360, 26, AFTER_LABEL, PEN.tag)}
+    {isNarrow
+      ? drawText(TREE_MIDDLE, 26, AFTER_LABEL, PEN.tag, 'middle')
+      : drawText(360, 26, AFTER_LABEL, PEN.tag)}
     {drawBox(440, 44, 110, 28, root)}
     {drawBox(372, 118, 110, 28, branch)}
     {drawBox(508, 118, 110, 28, branch)}
@@ -112,11 +127,19 @@ const drawAfter = () => (
     {drawPath('M634 230V62', PEN.wayDotted)}
     {drawHead(634, 60, HeadDirection.Up)}
     {drawText(624, 248, direction, PEN.direction, 'end')}
-    {drawRect(360, 272, 12, 12, PEN.solid)}
-    {drawText(380, 282, migrated)}
-    {drawRect(440, 272, 12, 12, PEN.dashedBox)}
-    {drawText(460, 282, notYet)}
-    {drawLines(360, 312, afterNote, PEN.word, 18)}
+    {drawShifted(
+      isNarrow ? LEGEND_SHIFT : 0,
+      0,
+      <>
+        {drawRect(360, 272, 12, 12, PEN.solid)}
+        {drawText(380, 282, migrated)}
+        {drawRect(440, 272, 12, 12, PEN.dashedBox)}
+        {drawText(460, 282, notYet)}
+      </>,
+    )}
+    {isNarrow
+      ? drawLines(TREE_MIDDLE, 312, afterNote, PEN.word, 18, 'middle')
+      : drawLines(360, 312, afterNote, PEN.word, 18)}
   </>
 );
 
@@ -130,9 +153,9 @@ export const JarvisFigure = ({label}: DrawingProps) => (
       height: 720,
       content: (
         <>
-          {drawShifted(-12, 0, drawBefore(true))}
+          {drawShifted(PHONE_MIDDLE - NEST_MIDDLE, 0, drawBefore(true))}
           {drawDownArrow(356, 378)}
-          {drawShifted(-344, 382, drawAfter())}
+          {drawShifted(PHONE_MIDDLE - TREE_MIDDLE, 382, drawAfter(true))}
         </>
       ),
     }}
@@ -140,7 +163,7 @@ export const JarvisFigure = ({label}: DrawingProps) => (
     <>
       {drawBefore(false)}
       {drawRightArrow(300, 342)}
-      {drawAfter()}
+      {drawAfter(false)}
     </>
   </DrawingFrame>
 );

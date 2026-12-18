@@ -62,17 +62,24 @@ export const drawText = (
   </text>
 );
 
-/** Lines of words, one under the other, `step` apart. */
+/** Lines of words, one under the other, `step` apart, each anchored at `left` as `anchor` says. */
 export const drawLines = (
   left: number,
   top: number,
   rows: readonly string[],
   className = PEN.word,
   step = 16,
+  anchor: Anchor = 'start',
 ) => (
   <>
     {rows.map((row, index) => (
-      <text key={row} className={className} x={left} y={top + index * step}>
+      <text
+        key={row}
+        className={className}
+        x={left}
+        y={top + index * step}
+        textAnchor={anchor}
+      >
         {row}
       </text>
     ))}
@@ -172,8 +179,8 @@ export const drawRightArrow = (fromX: number, toX: number) => (
 /** The arrow from Before to After: down the middle on a phone */
 export const drawDownArrow = (fromY: number, toY: number) => (
   <>
-    {drawPath(`M160 ${fromY}V${toY}`, PEN.way)}
-    {drawHead(160, toY, HeadDirection.Down)}
+    {drawPath(`M${PHONE_MIDDLE} ${fromY}V${toY}`, PEN.way)}
+    {drawHead(PHONE_MIDDLE, toY, HeadDirection.Down)}
   </>
 );
 
@@ -182,6 +189,9 @@ export const FIGURE_CANVAS = {width: 640, height: 344} as const;
 
 /** How wide a figure's phone layout is; each figure sets its own height */
 export const PHONE_FIGURE_WIDTH = 320;
+
+/** The vertical middle line of a figure's phone layout, on which its shapes and words are centred */
+export const PHONE_MIDDLE = PHONE_FIGURE_WIDTH / 2;
 
 /**
  * A figure's closing line, the heaviest words in it: on one line on

@@ -49,6 +49,8 @@ The fireworks' colours don't come from these variables: each firework picks a ra
 
 Nor do the Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words, declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`) rather than in each theme.
 
+Nor do the logos the Work section names: WePay's, in its blue, green and grey, and Chase's octagon, in its blue. A company's logo keeps the company's own colours in both themes, declared once in `globals.css`'s `@theme` (`wepay-blue`, `wepay-green`, `wepay-grey`, `chase-blue`).
+
 ## Drawing lines
 
 A firm line is a line, an outline or a solid shape in a drawing that isn't a word.
