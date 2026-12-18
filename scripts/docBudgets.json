@@ -25,10 +25,11 @@
     },
     {"kind": "a skill", "paths": [".claude/skills/*/SKILL.md"], "words": 800},
     {"kind": "an agent", "paths": [".claude/agents/*.md"], "words": 800},
-    {"kind": "a context file", "paths": [".claude/context/*.md"], "words": 300}
+    {"kind": "a context file", "paths": [".claude/context/*.md"], "words": 300},
+    {"kind": "a rule file", "paths": [".claude/rules/*.md"], "words": 1000}
   ],
   "baseline": {
-    "AGENTS.md": 3052,
+    "AGENTS.md": 2779,
     "test/README.md": 2146,
     "design/specs/README.md": 2425,
     "design/design-language/README.md": 3190,
