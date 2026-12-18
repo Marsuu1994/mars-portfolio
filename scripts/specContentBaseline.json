@@ -1,0 +1,25 @@
+{
+  "design/specs/about-section.md": [
+    "NAME-1",
+    "PUN-1",
+    "ROLE-1-1",
+    "ROLE-1-6",
+    "ROLE-1-7",
+    "ROLE-1-4",
+    "ROLE-1-5",
+    "MO-1",
+    "MO-4",
+    "MO-5",
+    "J1-4",
+    "J1-5"
+  ],
+  "design/specs/contact-section.md": ["CT-2", "CT-4"],
+  "design/specs/product-section.md": ["CAP-1", "SEC-5", "SEC-5-1"],
+  "design/specs/projects-section.md": [
+    "SEC-2-1",
+    "SEC-2-5",
+    "SEC-2-6",
+    "SEC-2-4"
+  ],
+  "design/specs/work-section.md": ["SEC-2-1", "SEC-2-2", "SEC-2-3"]
+}

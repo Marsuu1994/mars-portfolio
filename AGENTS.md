@@ -208,7 +208,7 @@ npm run format:check # Verify formatting (CI)
 npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
-npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
+npm run check:spec   # Every item in a spec is held by a test that names it, and quotes no content but the baseline's (CI); `-- --list <page>` lists each item's tests
 npm run check:docs   # The doc style: the shape of every changed block, and every doc's pointers and headings (CI)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
