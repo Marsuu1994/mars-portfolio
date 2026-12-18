@@ -8,9 +8,9 @@ paths:
 
 The rules every doc in this repository follows, each with an ID. Docs are written for the owner to read; agents read them too.
 
-- **Who uses it**: a session that writes a doc writes by these rules. The `doc-reviewer` agent judges a change by their IDs and holds no rule of its own.
-- **What a script holds**: an item that ends "`check:docs` holds it" is checked by `npm run check:docs` in CI. The reviewer takes the script's result for it.
-- **IDs**: they follow `design/specs/README.md` › Items and IDs. A new rule takes the next number in its area.
+- **Who uses it**: a session that writes a doc writes by these rules, and a reviewer judges a change by their IDs (AGENTS.md › Subagents).
+- **What a script holds**: when an item says `check:docs` holds it, or part of it, the reviewer takes the script's result for that part and judges the rest. The script checks the shape items on the blocks a change adds or edits, and pointers, headings and budgets on every doc.
+- **IDs**: they follow `design/specs/README.md` › Items and IDs.
 
 ## Each doc's job
 
@@ -41,7 +41,7 @@ The rules every doc in this repository follows, each with an ID. Docs are writte
 ## Budget
 
 - **BUDGET-1** Each kind of doc has a word budget, and a doc already over it is frozen at its size (`scripts/docBudgets.json`). `check:docs` holds it.
-- **BUDGET-2** A change is never squeezed to fit. If it can't be cut without losing a fact, the owner decides, and approves the growth with the `doc-growth` label. `check:doc-growth` holds it.
+- **BUDGET-2** A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner, who approves the growth with the `doc-growth` label. `check:doc-growth` holds it.
 
 ## Shape
 
@@ -64,6 +64,7 @@ The rules every doc in this repository follows, each with an ID. Docs are writte
 
 - **HOME-1** Every rule has one home, and every other doc points to it. AGENTS.md › Where the rules live names the homes.
 - **HOME-2** A pointer reads `File › Heading`, or `File › Heading › bold label`, and finds its heading. `check:docs` holds it.
+- **HOME-3** A pointer to an item with an ID names the file and the ID: `.claude/rules/doc-style.md` EDIT-1.
 
 ## Examples and exemptions
 

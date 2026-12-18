@@ -21,7 +21,7 @@ The main session sends:
 - **The base** to diff against, usually `main`.
 - **The rule docs the change touches**, by path.
 - **Why the change is made**: the issue's number, or the owner's words, each message quoted.
-- **The output of `npm run check:docs`**.
+- **The output of `npm run check:docs` and `npm run check:doc-growth`**.
 - **The PR description's `Doc growth:` line**, or that it has none.
 - **The old blocks the change rewrites**, by doc and line.
 
@@ -35,7 +35,7 @@ The main session sends:
 
 For each doc in the brief, take every ID in `.claude/rules/doc-style.md` in order:
 
-- **An item that ends "`check:docs` holds it"**: give the result `check:docs` gave in the brief. Don't judge it again.
+- **An item a script holds, whole or in part**: give the script's result from the brief for that part, and judge the rest.
 - **Any other item**: hold the blocks the change adds or edits against the item's words. Give PASS, FAIL or UNSURE, with the evidence: the line, and what in it meets or breaks the item.
 - **An item the change gives nothing to judge**: n/a.
 - **A FAIL** quotes the line and says what would meet the item.

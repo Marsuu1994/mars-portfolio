@@ -97,7 +97,7 @@ jobs:
           install: 'false'
       # Dependency-free script, run by Node: the shape of every block this
       # branch changes, and every doc's pointers and headings
-      # (AGENTS.md › Documentation Style).
+      # (.claude/rules/doc-style.md).
       - name: Check the doc style
         run: npm run check:docs
 
