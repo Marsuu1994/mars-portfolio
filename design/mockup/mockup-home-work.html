@@ -186,9 +186,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 17 · 2026-12-18</div>
+  <div class="kicker">Home · Work · design · round 18 · 2026-12-18</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">Tagline、Jarvis 和 Email 的盒子都定了：Email 的 seal strip 改成 Partner Center Email Flow，描述用 E1。这一轮写 Commerce Center：seal strip 末尾加 0 → 1；标题四版（H1–H4），讲从平台的使用者变成建平台的人，不用 from；描述三版（P1–P3），讲主导一个面向商户的大平台，从立项做到第一个商户在生产环境上线。预览里可以切，表里把定了的两个盒子放在一起对照。</p>
+  <p class="lede">Tagline、Jarvis 和 Email 的盒子定了。Commerce Center 的标题定为 H4（The builder behind the platform）；描述按你说的收一点，不说 drove the direction，改成 owned key parts 和 drove development，写了三版（Q1–Q3），预览里可以切。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -293,6 +293,19 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 18 · 2026-12-18 · Commerce Center 标题定了，描述收一点</h2>
+    <ul>
+      <li><b>定了：</b>标题 H4，The builder behind the platform。去掉 H1–H3。</li>
+      <li><b>描述：</b>P1–P3 的 drove the direction 说大了，去掉。新的三版都讲 owned key parts 和 drove development，从立项到第一个商户在生产环境上线。这样也和上面阶段描述的 Helped build 对得上了。</li>
+      <li><b>这一轮的选择：</b>Q1（推荐：照你说的顺序，先 owned 再 drove，最完整）、Q2（短一点，platform 只出现一次，和标题不重复）、Q3（交付放前面，owned 放最后）。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>Commerce Center 的描述。</li>
+      <li>然后一句“定档”，整份设计收尾。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 17 · 2026-12-18 · Email 定了，写 Commerce Center</h2>
     <ul>
       <li><b>定了：</b>Email 盒子的 seal strip 改成 Systems - Partner Center Email Flow（保留 Systems - 前缀，和另外两个盒子的层级一致）；标题 From a side request to a full migration；描述 E1。去掉 E2、E3。</li>
@@ -558,19 +571,14 @@ const TAGLINE='Selected highlights from my previous work, from one app to the pl
 const EMAIL_TITLE='From a side request to a full migration';
 const EMAIL_TEXT='Dug into a side request until it became the first shipped task of a company-wide email overhaul, and set the rest of it in motion.';
 /* Commerce Center's box, drafted in round 17: a title for going from the platform's user to its builder (with no "from", which Email V2's title has), and a description of driving the platform to its first live merchant */
-const CC_TITLES=[
-  ['H1','最短，和 Legacy, revived 一个节奏（推荐）','User, turned builder'],
-  ['H2','站到平台的另一边','The other side of the platform'],
-  ['H3','以前在上面做，现在做它本身','Building what others build on'],
-  ['H4','直说角色','The builder behind the platform']
-];
+const CC_TITLE='The builder behind the platform';
 const CC_TEXTS=[
-  ['P1','照你的话，改顺（推荐）','Drove the direction of a large-scale, merchant-facing platform, and scaled it from inception to its first live merchant in production.'],
-  ['P2','点名是 Chase 的新门户','Set the direction for the platform behind Chase\'s new merchant portal, and took it from inception to the first merchant live in production.'],
-  ['P3','短一点，结果在前','Took a merchant-facing platform from inception to its first live merchant in production, driving its direction throughout.']
+  ['Q1','照你的话：先 owned，再 drove（推荐）','Owned key parts of a large-scale, merchant-facing platform and drove its development from inception to its first live merchant in production.'],
+  ['Q2','短一点，不重复 platform','Owned key parts and drove development, taking a merchant-facing platform from inception to its first live merchant in production.'],
+  ['Q3','先讲交付，owned 放后面','Drove development of a merchant-facing platform from inception to its first live merchant in production, owning key parts along the way.']
 ];
-const boxPick={title:0,text:0};  /* the recommended Commerce Center copy: H1 and P1 */
-const boxTitle=index=>[ 'Legacy, revived', EMAIL_TITLE, CC_TITLES[boxPick.title][2] ][index];
+const boxPick={text:0};  /* the recommended Commerce Center description: Q1 */
+const boxTitle=index=>[ 'Legacy, revived', EMAIL_TITLE, CC_TITLE ][index];
 const boxText=index=>[
   'Untangled a haunted graveyard into something easy to work with, through an incremental migration framework.',
   EMAIL_TEXT,
@@ -637,9 +645,9 @@ const both=()=>`<div class="widths">${frame('桌面 · 1280 窗口 · 760px 内�
 const descriptionTable=()=>`<article class="opt"><header><h3>描述全文</h3><span class="tag">round 11 · round 13</span></header><table class="ttab drafts">${DESCRIPTIONS.map((pair,i)=>`<tr><td><b>${STAGES[i].team}</b></td><td>${lines(pair)}</td></tr>`).join('')}${JOB_DESCRIPTIONS.map((pair,index)=>`<tr><td><b>${JOBS[index].name}</b></td><td>${lines(pair)}</td></tr>`).join('')}</table></article>`;
 
 const boxPills=(key,label,opts)=>`<div class="pick">${label}<div class="pill" data-box="${key}">${opts.map(([code],o)=>`<button aria-pressed="${boxPick[key]===o}" data-i="${o}">${code}</button>`).join('')}</div></div>`;
-const boxTable=()=>`<article class="opt"><header><h3>Platform - Chase Commerce Center 0 → 1 的字</h3><span class="tag">round 17 · 标题和描述各选一版</span></header><table class="ttab drafts"><tr><th></th><th>是什么</th><th>文字</th></tr>${CC_TITLES.map(([code,why,text])=>`<tr><td><b>标题</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td><b>${text}</b></td></tr>`).join('')}${CC_TEXTS.map(([code,why,text])=>`<tr><td><b>描述</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${text}</td></tr>`).join('')}<tr><td><b>对照</b><br>Jarvis</td><td style="color:var(--ink-muted)">定了</td><td><b>${boxTitle(0)}</b><br>${boxText(0)}</td></tr><tr><td><b>对照</b><br>Email</td><td style="color:var(--ink-muted)">定了</td><td><b>${boxTitle(1)}</b><br>${boxText(1)}</td></tr></table></article>`;
+const boxTable=()=>`<article class="opt"><header><h3>Platform - Chase Commerce Center 0 → 1 的字</h3><span class="tag">round 18 · 标题定了，描述选一版</span></header><table class="ttab drafts"><tr><th></th><th>是什么</th><th>文字</th></tr><tr><td><b>标题</b><br>H4</td><td style="color:var(--ink-muted)">定了</td><td><b>${CC_TITLE}</b></td></tr>${CC_TEXTS.map(([code,why,text])=>`<tr><td><b>描述</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${text}</td></tr>`).join('')}<tr><td><b>对照</b><br>Jarvis</td><td style="color:var(--ink-muted)">定了</td><td><b>${boxTitle(0)}</b><br>${boxText(0)}</td></tr><tr><td><b>对照</b><br>Email</td><td style="color:var(--ink-muted)">定了</td><td><b>${boxTitle(1)}</b><br>${boxText(1)}</td></tr></table></article>`;
 const render=()=>{document.getElementById('m1').innerHTML=[
-  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：H1 · P1</span></header><div class="bar" style="margin:0">${boxPills('title','Commerce 标题',CC_TITLES)}${boxPills('text','Commerce 描述',CC_TEXTS)}</div><div class="both">${both()}</div></article>`,
+  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：Q1</span></header><div class="bar" style="margin:0">${boxPills('text','Commerce 描述',CC_TEXTS)}</div><div class="both">${both()}</div></article>`,
   boxTable(),
   descriptionTable()
 ].join('');
