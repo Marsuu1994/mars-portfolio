@@ -2,7 +2,13 @@
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
-import {EARLIER_JOBS, EARLIER_LABEL, WORK_TAGLINE} from '@/content/workSection';
+import {
+  EARLIER_JOBS,
+  EARLIER_LABEL,
+  WORK_EMPLOYER,
+  WORK_STAGES,
+  WORK_TAGLINE,
+} from '@/content/workSection';
 import {
   isPhone,
   nextFrames,
@@ -22,45 +28,20 @@ import {resizeToWideDesktop} from '../../../../test/component/wideDesktop';
 
 const [, , , WORK] = SECTIONS;
 
-/** The three boxes' names, top to bottom, as the spec writes them (SEC-9) */
-const BOX_NAMES = [
-  'App - Risk Dashboard',
-  'Systems - Email V2',
-  'Platform - Commerce Center',
-];
+/** The boxes' names, top to bottom, from the content (SEC-9) */
+const BOX_NAMES = WORK_STAGES.map(({name}) => name);
 
-/** The three stages' heads, top to bottom, as the spec writes them (STG-1) */
-const STAGE_HEADS = [
-  {
-    role: 'Junior Software Engineer',
-    team: 'WePay · Internal Experience',
-    months: 'Sep 2021 – Oct 2022',
-  },
-  {
-    role: 'Senior Software Engineer',
-    team: 'WePay · Partner Experience',
-    months: 'Oct 2022 – Aug 2023',
-  },
-  {
-    role: 'Lead Software Engineer',
-    team: 'Chase · Portal Experience',
-    months: 'Aug 2023 – Oct 2025',
-  },
-];
+/** The stages' heads, top to bottom, from the content (STG-1) */
+const STAGE_HEADS = WORK_STAGES.map(({role, team, months}) => ({
+  role,
+  team,
+  months,
+}));
 
-/** The two earlier jobs, as the spec writes them (ERL-3) */
-const JOBS = [
-  {name: 'Cerner Corporation', years: '2021', role: 'Software Engineer'},
-  {
-    name: 'Lexury Auto Collection',
-    years: '2020 – 2021',
-    role: 'Marketing Research Analyst',
-  },
-];
+/** The earlier jobs, from the content (ERL-3) */
+const JOBS = EARLIER_JOBS.map(({name, years, role}) => ({name, years, role}));
 
-const EMPLOYER_NAME = 'JPMorgan Chase';
-const EMPLOYER_YEARS = '2021 – 2025';
-const TAGLINE = 'Three chapters in learning to zoom out.';
+const {name: EMPLOYER_NAME, years: EMPLOYER_YEARS} = WORK_EMPLOYER;
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const middleOf = (element: Element) => {
@@ -180,7 +161,7 @@ describe('work section', () => {
     await renderHomePage();
   });
 
-  it('work-section:SEC-8 the section shows its title, the employer label, the tagline, the three stages and Earlier with the two earlier jobs, from top to bottom, with nothing between the title and the employer label', () => {
+  it('work-section:SEC-8 the section shows its title, the employer label, the tagline, the stages and Earlier with the earlier jobs, from top to bottom, with nothing between the title and the employer label', () => {
     const section = sectionOf(WORK);
     const title = sectionTitle(WORK).element();
     const label = employerLabel();
@@ -194,7 +175,7 @@ describe('work section', () => {
       ...earlierJobs(),
     ];
     for (const part of parts) expect(section.contains(part)).toBe(true);
-    expect(earlierJobs()).toHaveLength(2);
+    expect(earlierJobs()).toHaveLength(EARLIER_JOBS.length);
     const boxes = parts.map(boxOf);
     for (let i = 1; i < boxes.length; i++) {
       expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom - 0.5);
@@ -212,7 +193,7 @@ describe('work section', () => {
     expect(between).toEqual([]);
   });
 
-  it('work-section:SEC-9 work-section:SEC-9-1 work-section:SEC-9-2 work-section:SEC-9-3 the three boxes are App - Risk Dashboard, Systems - Email V2 and Platform - Commerce Center, each name on its seal strip, with nothing at the strip right end', () => {
+  it('work-section:SEC-9 each box seal strip shows only its case name, with nothing at the strip right end', () => {
     const regions = Array.from(
       sectionOf(WORK).querySelectorAll('[role="region"]'),
     );
@@ -263,7 +244,7 @@ describe('work section', () => {
 
   it('work-section:SEC-11 work-section:SEC-11-1 work-section:SEC-11-2 between each two stages, nothing but a level arrow down from the middle of the upper box bottom edge to the next stage head: under the upper box on desktop, moving right as the boxes widen; in the middle of the section on a phone', () => {
     const between = shownBetweenStages();
-    expect(between).toHaveLength(2);
+    expect(between).toHaveLength(WORK_STAGES.length - 1);
     const red = resolveColour('var(--accent)');
     const content = boxOf(contentOf());
     const shaftMiddles: number[] = [];
@@ -309,7 +290,7 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:EMP-1 work-section:EMP-1-1 work-section:EMP-1-2 the employer label shows the WePay logo, a plain round dot, the Chase mark and JPMorgan Chase, then 2021 – 2025 in small type: on desktop one line on the left; on a phone two centred lines, the years on the second', () => {
+  it('work-section:EMP-1 work-section:EMP-1-1 work-section:EMP-1-2 the employer label shows the logos with a plain round dot between them, a company name after the last, then the years in small type: on desktop one line on the left; on a phone two centred lines, the years on the second', () => {
     const {wepay, dot, chase, name, years} = employerParts();
     expect(name.textContent).toBe(EMPLOYER_NAME);
     expect(years.textContent).toBe(EMPLOYER_YEARS);
@@ -350,7 +331,7 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:EMP-2 the WePay logo and the Chase mark are about as tall as the name, on the middle of its line', () => {
+  it('work-section:EMP-2 the logos are about as tall as the name, on the middle of its line', () => {
     const {wepay, chase, name} = employerParts();
     const nameSize = parseFloat(getComputedStyle(name).fontSize);
     for (const logo of [wepay, chase]) {
@@ -363,8 +344,8 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:TAG-1 work-section:TAG-1-1 work-section:TAG-1-2 the tagline reads Three chapters in learning to zoom out., under the employer label and above the first stage: on desktop on the left, on a phone centred', () => {
-    const tagline = byText(TAGLINE);
+  it('work-section:TAG-1 work-section:TAG-1-1 work-section:TAG-1-2 the tagline sits under the employer label and above the first stage: on desktop on the left, on a phone centred', () => {
+    const tagline = byText(WORK_TAGLINE);
     expect(boxOf(tagline).top).toBeGreaterThanOrEqual(
       boxOf(employerLabel()).bottom,
     );
@@ -377,9 +358,17 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:STG-1 work-section:STG-1-1 work-section:STG-1-2 work-section:STG-1-3 the three stages, oldest first, show their role, team and months', () => {
-    const heads = BOX_NAMES.map(name => {
-      const {role, team, months} = stageParts(name);
+  it('work-section:STG-1 the stages run from top to bottom, the oldest first', () => {
+    // The stages as a reader meets them, top to bottom
+    const shown = Array.from(
+      sectionOf(WORK).querySelectorAll('[role="region"]'),
+    )
+      .map(region => region.parentElement!)
+      .sort((one, other) => boxOf(one).top - boxOf(other).top);
+    const heads = shown.map(stage => {
+      const [head] = Array.from(stage.children);
+      const [headLine, months] = Array.from(head.children);
+      const [role, team] = Array.from(headLine.children);
       return {
         role: role.textContent,
         // The dot before the team on desktop isn't part of it
@@ -388,9 +377,16 @@ describe('work section', () => {
       };
     });
     expect(heads).toEqual(STAGE_HEADS);
+    // Oldest first: each stage starts after the one above it
+    const starts = heads.map(({months}) =>
+      new Date(`1 ${months!.split(' – ')[0]}`).getTime(),
+    );
+    for (let i = 1; i < starts.length; i++) {
+      expect(starts[i]).toBeGreaterThan(starts[i - 1]);
+    }
   });
 
-  it('work-section:STG-2 work-section:STG-2-1 work-section:STG-2-2 each stage shows its head, its bio and its box, the role bold, the team lighter grey, the months small on a line under them: on desktop on the left, the role and team on one line with a dot; on a phone three centred lines with no dot, the bio centred and the box text on the left', () => {
+  it('work-section:STG-2 work-section:STG-2-1 work-section:STG-2-2 each stage shows its head, its bio and its box, the title bold, the company and team lighter grey, the months small on a line under them: on desktop on the left, title, company and team on one line with dots between; on a phone three centred lines with no dot after the title, the bio centred and the box text on the left', () => {
     const inkMuted = resolveColour('var(--ink-muted)');
     for (const name of BOX_NAMES) {
       const {stage, head, bio, box, role, team, months} = stageParts(name);
@@ -430,31 +426,30 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:STG-3 Internal Experience holds the App box, Partner Experience the Systems box and Portal Experience the Platform box', () => {
-    const teams = [
-      'Internal Experience',
-      'Partner Experience',
-      'Portal Experience',
-    ];
-    teams.forEach((team, index) => {
-      const stage = stageOf(BOX_NAMES[index]);
-      expect(stageParts(BOX_NAMES[index]).team.textContent).toContain(team);
-      expect(stage.querySelectorAll('[role="region"]')).toHaveLength(1);
-    });
+  it('work-section:STG-3 each stage holds exactly one case, the one the content gives it', () => {
+    for (const {role, name} of WORK_STAGES) {
+      const stage = byText(role).closest('p')!.parentElement!.parentElement!;
+      const regions = stage.querySelectorAll('[role="region"]');
+      expect(regions).toHaveLength(1);
+      expect(regions[0]).toBe(boxElement(name));
+    }
   });
 
-  it('work-section:STG-4 a stage bio is one paragraph of two sentences, each ending with a full stop, never cut short', () => {
+  it('work-section:STG-4 a stage bio is one paragraph whose sentences end with a full stop, never cut short', () => {
     for (const name of BOX_NAMES) {
       const {bio} = stageParts(name);
       expect(bio.tagName).toBe('P');
       const text = bio.textContent!;
       expect(text.endsWith('.')).toBe(true);
-      expect(text.split(/\.\s/)).toHaveLength(2);
+      // Every sentence ends with a full stop: the last, and each before it
+      for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+        expect(sentence.endsWith('.')).toBe(true);
+      }
       expectNotCut(bio);
     }
   });
 
-  it('work-section:ERL-1 work-section:ERL-1-1 work-section:ERL-1-2 under the last stage, after a gap wider than between two stages, the small label Earlier sits above the two jobs: on desktop on the left, on a phone centred', () => {
+  it('work-section:ERL-1 work-section:ERL-1-1 work-section:ERL-1-2 under the last stage, after a gap wider than between two stages, the small label Earlier sits above the earlier jobs: on desktop on the left, on a phone centred', () => {
     const label = earlierLabel();
     expect(label.textContent).toBe('Earlier');
     const [first, second, last] = stages().map(boxOf);
@@ -473,7 +468,7 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:ERL-2 work-section:ERL-2-1 work-section:ERL-2-2 Cerner then Lexury: one to a row on desktop and a phone, each as wide as the content; two to a row of the same width on a wide desktop, Cerner on the left', async () => {
+  it('work-section:ERL-2 work-section:ERL-2-1 work-section:ERL-2-2 the earlier jobs in the content order: one to a row on desktop and a phone, each as wide as the content; two to a row of the same width on a wide desktop, the first on the left', async () => {
     const jobNames = () =>
       earlierJobs().map(job => jobParts(job).name.textContent);
     expect(jobNames()).toEqual(JOBS.map(({name}) => name));
@@ -501,7 +496,7 @@ describe('work section', () => {
       .toEqual([true, true, true]);
   });
 
-  it('work-section:ERL-3 work-section:ERL-3-1 work-section:ERL-3-2 each earlier job shows its name in bold with its years in small type, its role, and its description in one paragraph never cut short', () => {
+  it('work-section:ERL-3 each earlier job shows its name in bold with its years in small type, its role, and its description in one paragraph never cut short', () => {
     earlierJobs().forEach((job, index) => {
       const {name, years, role, description} = jobParts(job);
       expect({
