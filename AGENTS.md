@@ -97,7 +97,7 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
 
-An agent's brief lives in its own file, under the heading The brief; its description follows `.claude/rules/doc-style.md` JOB-5. A reviewer holds no rule of its own: it judges a change item by item, by the IDs of the rule doc it reviews against.
+An agent's brief lives in its own file, under the heading The brief; its description follows `.claude/rules/doc-style.md` JOB-8. A reviewer holds no rule of its own: it judges a change item by item, by the IDs of the rule doc it reviews against.
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.

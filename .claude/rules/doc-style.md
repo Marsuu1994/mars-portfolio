@@ -10,16 +10,19 @@ The rules every doc in this repository follows, each with an ID. Docs are writte
 
 - **Who uses it**: a session that writes a doc writes by these rules, and a reviewer judges a change by their IDs (AGENTS.md › Subagents).
 - **What a script holds**: when an item says `check:docs` holds it, or part of it, the reviewer takes the script's result for that part and judges the rest. The script checks the shape items on the blocks a change adds or edits, and pointers, headings and budgets on every doc.
-- **IDs**: they follow `design/specs/README.md` › Items and IDs.
+- **IDs**: they follow `design/specs/README.md` › Items and IDs. A Bad or Good example under an item carries no ID of its own.
 
 ## Each doc's job
 
 - **JOB-1** AGENTS.md holds the rules every task needs, and the index of where the rest live.
 - **JOB-2** A directory's README holds the rules for its kind of file, or a map of the folder.
-- **JOB-3** A spec says what a page does. A skill holds its steps. An agent holds its brief and its verdict. A context file holds pointers only.
-- **JOB-4** A file in `.claude/rules/` holds the rules for one kind of file, each with an ID.
-- **JOB-5** A skill's or an agent's description says what it does and when to use it, in 600 characters at most. `check:docs` holds the length when a change touches it.
-- **JOB-6** Content that isn't this doc's job moves to the doc whose job it is.
+- **JOB-3** A spec says what a page does.
+- **JOB-4** A skill holds its steps.
+- **JOB-5** An agent holds its brief and its verdict.
+- **JOB-6** A context file holds pointers only.
+- **JOB-7** A file in `.claude/rules/` holds the rules for one kind of file, each with an ID.
+- **JOB-8** A skill's or an agent's description says what it does and when to use it, in 600 characters at most. `check:docs` holds the length when a change touches it.
+- **JOB-9** Content that isn't this doc's job moves to the doc whose job it is.
 
 ## What is true now
 
@@ -34,9 +37,9 @@ The rules every doc in this repository follows, each with an ID. Docs are writte
 - **EDIT-2** A new rule rewrites the rule it overlaps instead of adding a second (AGENTS.md › Adding a rule).
 - **EDIT-3** Each added sentence says something new, and couldn't join a sentence already there. Length doesn't grow with the diff.
 - **EDIT-4** A rewrite keeps every fact and rule the old text held, as sharp as it was.
-  - Bad: a number becomes "some", a named file becomes "the docs", or a condition drops out.
-  - Good: the same number, file and condition, in shorter sentences.
-- **EDIT-5** When a PR adds words to a rule doc, its description says why in a `Doc growth:` line.
+  - Bad: "ask the owner, who approves the growth" rewritten as "the owner decides, and approves the growth", which drops who asks (BUDGET-2 in its first draft).
+  - Good: "the session asks the owner, who approves the growth".
+- **EDIT-5** When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md` › The rule docs), its description says why in a `Doc growth:` line.
 
 ## Budget
 
