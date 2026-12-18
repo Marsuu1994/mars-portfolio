@@ -8,7 +8,7 @@ Three layers, each where it pays. This file is the one home of the rules for wri
 | --- | --- | --- | --- |
 | unit | Vitest | `src/**/x.unit.test.ts`, next to the module | nothing — pure functions (the scroll math, the fireworks' geometry, content helpers) |
 | component | Vitest browser mode, in Chromium | `src/**/X.component.test.tsx`, next to the component | a component, or a whole page, rendered against the site's real stylesheet |
-| e2e | Playwright | `e2e/`, one spec per spec doc | the production build, at desktop and phone width, in both themes |
+| e2e | Playwright, in Chromium and WebKit | `e2e/`, one spec per spec doc | the production build, at desktop and phone width, in both themes |
 
 Shared helpers live here in `test/`:
 
@@ -34,9 +34,10 @@ Shared helpers live here in `test/`:
 npm test               # every Vitest layer: unit in UTC and Los Angeles time, component in Chromium on both screens
 npm run test:unit      # unit only
 npm run test:component # component only
-npm run test:e2e       # Playwright: every page, both widths, both themes; reuses a running npm run dev
+npm run test:e2e       # Playwright: every page, both widths, both themes, in Chromium and WebKit; reuses a running npm run dev
 npx vitest run src/app/HomePage.component.test.tsx --project component-phone  # one file on one screen
-npx playwright test e2e/home.spec.ts --project=mobile  # one spec in one project
+npx playwright test e2e/home.spec.ts --project=chromium-mobile  # one spec in one project
+npx playwright test --project='webkit-*'                        # every spec in one engine, as each CI job runs it
 ```
 
 ## Which layer
@@ -86,18 +87,31 @@ A displayed object (`design/specs/README.md` › Displayed objects: a drawing, t
 
 ## e2e
 
-- **Every page in four projects**: `desktop`, `mobile`, `desktop-dark`, `mobile-dark` (`playwright.config.ts`).
+- **Every page in eight projects** (`playwright.config.ts`): `desktop`, `mobile`, `desktop-dark` and `mobile-dark`, once in each engine:
+  - Chromium: `chromium-desktop` and so on.
+  - WebKit, Safari's engine and the only one on an iPhone: `webkit-desktop` and so on. Each keeps its Chromium twin's window, with Safari's user agent, so a test branches the same way in both. A local run needs `npx playwright install webkit` once (with `--with-deps` on Linux).
+  - CI runs each engine's four in a job of its own, side by side.
+- **A branch runs the specs its changes need; main runs them all** (`scripts/e2eScope.mts`, whose unit test lists the cases). On a branch, CI looks at the changes since main:
+  - a section's or a drawing's folder or content file: its own spec and home's;
+  - one e2e spec: that spec;
+  - docs, the harness and the lower layers' tests: no spec;
+  - anything shared, or a path the script doesn't know: every spec.
+  - A push to main, or a CI run started by hand from the Actions tab, runs every spec.
+- **A check one engine can't hold runs in the other alone**:
+  - It sits behind `browserName`, with a `Workaround (<whose>):` comment saying what goes wrong.
+  - Its item stays held in Chromium and in the lower layers, and the test's title keeps naming it, since the Chromium projects prove it.
+  - Playwright's `webkit` on Linux, which CI runs, is WebKit's Linux port, not Safari: it draws, plays video and crashes in its own ways, so a WebKit-only failure is traced to its cause before it is scoped.
 - **Any console error fails a test**, and so does a page that scrolls sideways (`test/homePage.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
 - **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).
 
 ## Wide desktop
 
-A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md` › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the four e2e projects.
+A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md` › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
-- **e2e**: a journey step in `desktop` or `desktop-dark` calls `resizeToWideDesktop(page)` (`test/homePage.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
+- **e2e**: a journey step in a desktop project, in either engine, calls `resizeToWideDesktop(page)` (`test/homePage.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
 
 ## Copy
 

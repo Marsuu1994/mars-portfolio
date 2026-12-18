@@ -5,6 +5,8 @@ import {
   MAX_BLOCK_WIDTH,
   MAX_SENTENCE_WORDS,
   countTouchedBlocks,
+  findDescriptionProblems,
+  MAX_DESCRIPTION_LENGTH,
   findHeadingProblems,
   findPointerProblems,
   findShapeProblems,
@@ -339,5 +341,45 @@ describe('isCheckedDoc', () => {
     expect(isCheckedDoc('design/brainstorm/AGENTS.md')).toBe(false);
     expect(isCheckedDoc('design/spike/archived/site-scaffold.md')).toBe(false);
     expect(isCheckedDoc('src/app/page.tsx')).toBe(false);
+  });
+});
+
+describe('findDescriptionProblems', () => {
+  const AGENT = '.claude/agents/doc-reviewer.md';
+  const agentWith = (description: string) =>
+    [
+      '---',
+      'name: doc-reviewer',
+      `description: ${description}`,
+      '---',
+      '',
+      'Body.',
+    ].join('\n');
+
+  it("fails an agent's description over the limit when a change touches it, and passes one at the limit", () => {
+    expect(
+      findDescriptionProblems(
+        AGENT,
+        agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH)),
+        new Set([3]),
+      ),
+    ).toEqual([]);
+    expect(
+      findDescriptionProblems(
+        AGENT,
+        agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH + 1)),
+        new Set([3]),
+      ),
+    ).toEqual([
+      expect.objectContaining({rule: DOC_RULE.DescriptionLength, line: 3}),
+    ]);
+  });
+
+  it('leaves an untouched description alone, and any doc that is no skill or agent', () => {
+    const long = agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH + 1));
+    expect(findDescriptionProblems(AGENT, long, new Set([6]))).toEqual([]);
+    expect(findDescriptionProblems('docs/a.md', long, new Set([3]))).toEqual(
+      [],
+    );
   });
 });

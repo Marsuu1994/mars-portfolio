@@ -3,6 +3,7 @@
  * state changes over a loop of the play.
  */
 import {DRAWING_PEN} from '../common/drawingPen';
+import type {Pen} from '../common/firmLine';
 import {GATE_HEIGHT, GATE_LEFT, GATE_RIGHT} from './geometry';
 import {type Gate, MOMENTS, PEN} from './scene';
 import {gateRun} from './timeline';
@@ -32,22 +33,22 @@ export const LOCK_STATES = Object.values(LockState);
 /** How a lock looks in each state: whether its shackle is open, and its pen */
 export const LOCK_LOOK: Record<
   LockState,
-  {open: boolean; shackleClassName: string; boxClassName: string}
+  {open: boolean; shacklePen: Pen; boxPen: Pen}
 > = {
   [LockState.Untested]: {
     open: false,
-    shackleClassName: PEN.untestedShackle,
-    boxClassName: PEN.untestedBox,
+    shacklePen: PEN.untestedShackle,
+    boxPen: PEN.untestedBox,
   },
   [LockState.Passed]: {
     open: true,
-    shackleClassName: PEN.passedShackle,
-    boxClassName: PEN.passedBox,
+    shacklePen: PEN.passedShackle,
+    boxPen: PEN.passedBox,
   },
   [LockState.Failed]: {
     open: false,
-    shackleClassName: DRAWING_PEN.fineAccentLine,
-    boxClassName: PEN.redBox,
+    shacklePen: DRAWING_PEN.fineAccentLine,
+    boxPen: PEN.redBox,
   },
 };
 

@@ -11,6 +11,7 @@ import {
   drawText,
   FIGURE_CANVAS,
   PHONE_FIGURE_WIDTH,
+  PHONE_MIDDLE,
 } from './common/figurePen';
 
 /** Chase Commerce Center: one shell that loads each part at runtime per merchant entitlement */
@@ -110,10 +111,35 @@ const drawWide = () => (
   </>
 );
 
+/** On a phone, how many of the shell's parts share a row, and each part's width and step */
+const NARROW_PARTS_IN_ROW = 3;
+const NARROW_PART_WIDTH = 88;
+const NARROW_PART_STEP = 92;
+
+/** On a phone, where a part of the shell starts: each row of parts centred on the middle */
+const narrowPartLeft = (index: number) => {
+  const row = Math.floor(index / NARROW_PARTS_IN_ROW);
+  const inRow = Math.min(
+    NARROW_PARTS_IN_ROW,
+    parts.length - row * NARROW_PARTS_IN_ROW,
+  );
+  const rowWidth = (inRow - 1) * NARROW_PART_STEP + NARROW_PART_WIDTH;
+  return (
+    PHONE_MIDDLE -
+    rowWidth / 2 +
+    (index % NARROW_PARTS_IN_ROW) * NARROW_PART_STEP
+  );
+};
+
+/** On a phone, the domain services: two rows, centred on the middle */
+const NARROW_SERVICES_IN_ROW = 13;
+const NARROW_SERVICES_LEFT =
+  PHONE_MIDDLE - ((NARROW_SERVICES_IN_ROW - 1) * 22.8 + 16) / 2;
+
 /** On a phone: the kinds of user two by two, the parts in two rows, the services in two rows. */
 const drawNarrow = () => (
   <>
-    {drawText(12, 22, whoItServes, PEN.tag)}
+    {drawText(PHONE_MIDDLE, 22, whoItServes, PEN.tag, 'middle')}
     {segments.map((label, index) => (
       <g key={label}>
         {drawBox(
@@ -129,21 +155,21 @@ const drawNarrow = () => (
     {drawPath('M160 92V108', PEN.way)}
     {drawHead(160, 109, HeadDirection.Down)}
     {drawRect(12, 114, 296, 184, PEN.shell, 4)}
-    {drawText(24, 136, shell, PEN.heading)}
-    {drawLines(24, 154, shellDoes, PEN.word, 16)}
+    {drawText(PHONE_MIDDLE, 136, shell, PEN.heading, 'middle')}
+    {drawLines(PHONE_MIDDLE, 154, shellDoes, PEN.word, 16, 'middle')}
     {parts.map((label, index) => (
       <g key={label}>
         {drawPart(
-          24 + (index % 3) * 92,
-          182 + Math.floor(index / 3) * 36,
-          88,
+          narrowPartLeft(index),
+          182 + Math.floor(index / NARROW_PARTS_IN_ROW) * 36,
+          NARROW_PART_WIDTH,
           30,
           label,
           index === 0,
         )}
       </g>
     ))}
-    {drawLines(24, 268, onboardingNote, PEN.note, 15)}
+    {drawLines(PHONE_MIDDLE, 268, onboardingNote, PEN.note, 15, 'middle')}
     {drawRect(12, 308, 296, 28, PEN.box)}
     {drawText(160, 326, componentLibrary, PEN.word, 'middle')}
     {drawRect(12, 344, 296, 28, PEN.box)}
@@ -152,14 +178,14 @@ const drawNarrow = () => (
       <rect
         key={i}
         className={PEN.service}
-        x={13 + (i % 13) * 22.8}
-        y={382 + Math.floor(i / 13) * 22}
+        x={NARROW_SERVICES_LEFT + (i % NARROW_SERVICES_IN_ROW) * 22.8}
+        y={382 + Math.floor(i / NARROW_SERVICES_IN_ROW) * 22}
         width={16}
         height={16}
         rx={2.5}
       />
     ))}
-    {drawText(12, 448, caption, PEN.caption)}
+    {drawText(PHONE_MIDDLE, 448, caption, PEN.caption, 'middle')}
   </>
 );
 

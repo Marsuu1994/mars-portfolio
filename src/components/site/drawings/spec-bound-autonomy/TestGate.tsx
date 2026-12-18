@@ -5,6 +5,7 @@ import {GateLock} from './GateLock';
 import {GATE_HEIGHT, GATE_LEFT, GATE_RIGHT} from './geometry';
 import {NAME_INSET, SPEC_ID_INSET, gateMarks, lockSchedule} from './lockStates';
 import {type Gate, PEN} from './scene';
+import {Shape} from '../common/Shape';
 
 interface TestGateProps {
   gate: Gate;
@@ -24,8 +25,9 @@ export const TestGate = ({gate, kind}: TestGateProps) => {
   const [{state: stillState}] = lockSchedule(gate);
   return (
     <g>
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={GATE_LEFT}
         y={top}
         width={GATE_RIGHT - GATE_LEFT}

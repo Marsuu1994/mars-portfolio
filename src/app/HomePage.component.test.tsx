@@ -6,7 +6,7 @@ import {PRODUCT_TAGLINE} from '@/content/productSection';
 import {demoFrame} from '../../test/component/demoVideo';
 import {ABOUT_NAME, ABOUT_PUNCHLINE, ROLE_WORDS} from '@/content/aboutSection';
 import {CONTACT_TAGLINE} from '@/content/contactSection';
-import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
+import {WORK_STAGES, WORK_TAGLINE} from '@/content/workSection';
 import {
   PROJECTS as PROJECT_LIST,
   PROJECTS_TAGLINE,
@@ -321,12 +321,15 @@ describe('home page', () => {
       expect(work.querySelector('h2')?.textContent).toBe('Work');
       expect(work.textContent).toContain(WORK_TAGLINE);
       expect(work.querySelectorAll('[role="region"]')).toHaveLength(
-        WORK_CASES.length,
+        WORK_STAGES.length,
       );
       expect(contact.querySelector('h2')?.textContent).toBe('Contact');
       expect(contact.textContent).toContain(CONTACT_TAGLINE);
       for (const section of [workbench, projects, work, contact]) {
-        expect(section.querySelector('h2')?.nextElementSibling).not.toBeNull();
+        // Content follows the title's header
+        expect(
+          section.querySelector('h2')?.closest('header')?.nextElementSibling,
+        ).not.toBeNull();
       }
       for (const section of [WORKBENCH, PROJECTS, WORK, CONTACT]) {
         expect(sectionTitle(section).element().closest('section')).toBe(
@@ -343,18 +346,16 @@ describe('home page', () => {
       expect(about).toBeGreaterThan(
         aboutContent.getBoundingClientRect().height + 100,
       );
-      // Mars Workbench, Projects and Work end just below their last box
+      // Mars Workbench, Projects and Work end just below their content: a box, or Work's earlier jobs
       for (const section of [WORKBENCH, PROJECTS, WORK]) {
         const element = sectionOf(section);
-        const lastBox = Array.from(
-          element.querySelectorAll('[role="region"]'),
-        ).at(-1)!;
+        const content = element.firstElementChild!;
         expect(element.getBoundingClientRect().height).toBeGreaterThan(
           window.innerHeight,
         );
         expect(
           element.getBoundingClientRect().bottom -
-            lastBox.getBoundingClientRect().bottom,
+            content.getBoundingClientRect().bottom,
         ).toBeLessThan(100);
       }
     });

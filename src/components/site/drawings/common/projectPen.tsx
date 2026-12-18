@@ -1,4 +1,6 @@
 import {ArrowHeadDirection, DRAWING_PEN, arrowHeadPath} from './drawingPen';
+import type {Pen} from './firmLine';
+import {Shape} from './Shape';
 
 /**
  * The small drawing helpers the projects' drawings share, each drawing one
@@ -11,12 +13,13 @@ export const drawRect = (
   top: number,
   width: number,
   height: number,
-  className: string,
+  pen: Pen,
   radius = 3,
   rotation = 0,
 ) => (
-  <rect
-    className={className}
+  <Shape
+    as="rect"
+    pen={pen}
     x={left}
     y={top}
     width={width}
@@ -34,11 +37,11 @@ export const drawCircle = (
   centreX: number,
   centreY: number,
   radius: number,
-  className: string,
-) => <circle className={className} cx={centreX} cy={centreY} r={radius} />;
+  pen: Pen,
+) => <Shape as="circle" pen={pen} cx={centreX} cy={centreY} r={radius} />;
 
-export const drawPath = (pathData: string, className = DRAWING_PEN.line) => (
-  <path className={className} d={pathData} />
+export const drawPath = (pathData: string, pen: Pen = DRAWING_PEN.line) => (
+  <Shape as="path" pen={pen} d={pathData} />
 );
 
 /** A small mono label, from `left`, on a baseline `top` down. */

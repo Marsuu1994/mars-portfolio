@@ -1,0 +1,39 @@
+{
+  "caps": [
+    {"kind": "the rulebook", "paths": ["AGENTS.md"], "words": 2500},
+    {
+      "kind": "a rule README",
+      "paths": [
+        "test/README.md",
+        "design/README.md",
+        "design/specs/README.md",
+        "design/spike/README.md",
+        "design/design-language/*.md",
+        "src/components/site/drawings/README.md",
+        "reviews/AGENTS.md"
+      ],
+      "words": 1500
+    },
+    {
+      "kind": "a folder map",
+      "paths": [
+        "README.md",
+        "reviews/README.md",
+        "src/components/site/*-section/README.md"
+      ],
+      "words": 600
+    },
+    {"kind": "a skill", "paths": [".claude/skills/*/SKILL.md"], "words": 800},
+    {"kind": "an agent", "paths": [".claude/agents/*.md"], "words": 800},
+    {"kind": "a context file", "paths": [".claude/context/*.md"], "words": 300}
+  ],
+  "baseline": {
+    "AGENTS.md": 3052,
+    "test/README.md": 2146,
+    "design/specs/README.md": 2425,
+    "design/design-language/README.md": 3190,
+    ".claude/skills/design-handoff/SKILL.md": 1153,
+    ".claude/skills/implement-spec/SKILL.md": 986,
+    ".claude/agents/implement-spec-reviewer.md": 1004
+  }
+}

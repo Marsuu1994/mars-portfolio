@@ -91,7 +91,5 @@
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
   - **J3-2** scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
   - **J3-3** scroll back up to it (A9): it goes on from where it paused
-  - **J3-4** let it play to the end: it stays on its last picture, and the Replay button shows (DEMO-6)
-  - **J3-5** click Replay (A10): the video plays again from the start
 - **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
   - **J4-1** the mobile version plays instead of the desktop one (DEMO-1)
