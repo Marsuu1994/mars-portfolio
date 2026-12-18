@@ -1,6 +1,6 @@
 /**
  * The doc style checks as pure text functions, so they can be tested without
- * touching files or git (AGENTS.md › Documentation Style; the plan is in
+ * touching files or git (.claude/rules/doc-style.md; the plan is in
  * design/spike/doc-style-ratchet.md). The command, `npm run check:docs`, is
  * scripts/checkDocs.mts.
  *

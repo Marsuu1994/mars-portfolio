@@ -1,6 +1,6 @@
 /**
  * `npm run check:docs` (CI): the docs hold the doc style
- * (AGENTS.md › Documentation Style). The checks themselves are pure, in
+ * (.claude/rules/doc-style.md). The checks themselves are pure, in
  * scripts/docStyle.mts.
  *
  * - The shape of every block this branch adds or edits, against where it
@@ -191,7 +191,7 @@ if (summaryPath) {
 if (problems.length > 0) {
   console.error(problems.map(formatProblem).join('\n'));
   console.error(
-    `\n${problems.length} problems. The rules: AGENTS.md › Documentation Style.`,
+    `\n${problems.length} problems. The rules: .claude/rules/doc-style.md.`,
   );
   process.exit(1);
 }

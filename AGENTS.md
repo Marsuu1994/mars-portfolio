@@ -68,6 +68,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
+| any doc (a `.md` file) | `.claude/rules/doc-style.md` |
 
 ### Issues
 
@@ -96,7 +97,7 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
 
-An agent's brief lives in its own file, under the heading The brief. Its description says only what it does and when to use it, in 600 characters at most.
+An agent's brief lives in its own file, under the heading The brief; its description follows `.claude/rules/doc-style.md` JOB-5. A reviewer holds no rule of its own: it judges a change item by item, by the IDs of the rule doc it reviews against.
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
@@ -119,45 +120,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Documentation Style
 
-Docs are written for the owner to read; agents read them too.
-
-- **Each doc has one job**:
-  - AGENTS.md: the rules every task needs, and the index of where the rest live.
-  - A directory's README: the rules for its kind of file, or a map of the folder.
-  - A spec: what a page does.
-  - A skill: its steps.
-  - An agent: its brief and its verdict.
-  - A context file: pointers only.
-  - Content that isn't this doc's job moves to the doc whose job it is.
-- **Say what is true now**:
-  - README Current State and everything under `design/` say what the site is now.
-  - What's still open lives in the issues.
-  - No work record, no quoted messages, no dates.
-  - Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
-- **Rewrite, don't append**:
-  - Change the sentence that is now wrong, and delete what no longer applies.
-  - A new rule rewrites the one it overlaps (› Adding a rule).
-  - Length doesn't grow with the diff.
-  - When a PR adds words to a rule doc, its description says why in a `Doc growth:` line.
-- **Headings and bullets**:
-  - One heading per topic.
-  - One bullet per point, `name: description` when it has a name.
-  - Two list levels at most, and no more than two paragraphs in a row.
-- **Plain words**:
-  - Short sentences, one idea each: a sentence that holds a list of conditions is split up.
-  - Say who does what and when.
-  - Give a term its meaning the first time it appears.
-  - Code comments follow this too.
-- **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
-- **Bad and good from this repo**, one pair per rule at most.
-- **Each doc has a word budget** (`scripts/docBudgets.json`):
-  - Never squeeze a change to fit it.
-  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
-- **`npm run check:docs` holds the shape**:
-  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
-  - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
-
-Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them `npm run check:docs` holds.
 
 ## Page structure
 

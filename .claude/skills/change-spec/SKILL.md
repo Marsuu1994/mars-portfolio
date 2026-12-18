@@ -36,7 +36,7 @@ The spec is reviewed before the code, so the tests are written from the words th
 1. The added and edited items: `implement-spec` › 3. Build, a test first for each, seen to fail, then the code.
 2. The touched items: read each one's test against its new words, rewrite what no longer proves them, and break the line the item depends on once to see the test turn red (`test/README.md` › Every test). Each break goes on the list `implement-spec` › 4. Review keeps.
 3. The deleted items: their tests, and the code only they needed, go with them.
-4. The READMEs of the folders whose components changed say what is now true (AGENTS.md › Documentation Style).
+4. The READMEs of the folders whose components changed say what is now true (`.claude/rules/doc-style.md` NOW-1).
 
 ## 5. Review and report
 
