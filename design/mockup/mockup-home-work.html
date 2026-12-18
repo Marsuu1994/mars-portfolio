@@ -186,9 +186,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 14 · 2026-12-18</div>
+  <div class="kicker">Home · Work · design · round 15 · 2026-12-18</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">三个阶段从旧到新：职位、团队、年月，一段描述，然后是那个阶段的 display box，阶段之间是红色虚线箭头（手机也是箭头）。阶段和更早的工作的描述都定了（最下面的表）。这一轮把 PR #122 里 Work 的字搬过来：tagline 和 Jarvis 盒子的标题、描述是那边写好的，Email 和 Commerce Center 两个盒子照 PR #143 的文章补上，标题出了两套（A / B），tagline 出了三版（G1–G3），预览里可以切。最下面是 Earlier 小标签和两段更早的工作，一行一个；1440 以上的宽桌面两个一行，和 Projects 的盒子一样。</p>
+  <p class="lede">Tagline 用 PR #122 的 G1，Jarvis 盒子的标题和描述照 #122 定了。这一轮写 Email V2 盒子的字：标题四版（T1–T4），描述三版（D1–D3），讲从一个支线请求起步、质疑已经定好的方案、一路挖到把整条 email 线迁完。预览里可以切。Commerce Center 盒子的字下一轮再来，现在还是 round 14 的草稿。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -291,6 +291,20 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 15 · 2026-12-18 · Tagline、Jarvis 定了，写 Email V2</h2>
+    <ul>
+      <li><b>定了：</b>tagline 用 G1（Selected highlights from my previous work, from one app to the platform）；Jarvis 盒子：Legacy, revived / Untangled a haunted graveyard…。去掉 G2、G3 和标题 B 套。</li>
+      <li><b>Email V2 的意思：</b>项目本来不是你的，你只接了一个支线请求，还质疑了已经定好的技术方案；从这一点一路挖下去，把整条 email 线全迁到现在的 Email V2。写成大厂简历的风格：动词开头，影响放前面。</li>
+      <li><b>这一轮的选择：</b>标题 T1–T4、描述 D1–D3，各选一版。推荐 T1 + D1：T1 “Came for one email, moved them all” 一句话讲出“支线顺带做完主线”；D1 一句讲完，结果在冒号前，过程在后，最像简历。</li>
+      <li><b>只用到的事实：</b>三个团队、几个 repo、one message one schema one service、新 email 只要配置，都来自 PR #143 的文章；“outside my scope” 是你说的“这个 project 不是我 on 的”。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>Email V2 的标题和描述。</li>
+      <li>下一轮：Chase Commerce Center 盒子的字。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 14 · 2026-12-18 · 三个盒子的字</h2>
     <ul>
       <li><b>定了：</b>round 13 的文字（三个阶段、两段更早的工作）。</li>
@@ -510,23 +524,27 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 /* ---------- the Work section, drawn ---------- */
 const CASES=[['App - Jarvis','Jarvis figure'],['Systems - Email V2 Migration','Email figure'],['Platform - Chase Commerce Center','Commerce Center figure']];
 const WIDTHS={desk:[66,80,100],phone:[70,87,100]};
-/* the three boxes' text: the tagline, Jarvis's title and description from PR #122, the rest drafted in round 14 from PR #143's articles */
-const TAGLINES=[
-  ['G1','PR #122 写好的','Selected highlights from my previous work, from one app to the platform'],
-  ['G2','短一点','From one app to the platform'],
-  ['G3','讲层级','Three cases, each a level up: an app, its systems, a platform']
+/* the tagline and the three boxes' text. Decided: the tagline (PR #122) and Jarvis's title and description (PR #122). Email V2 is drafted in round 15; Commerce Center comes next */
+const TAGLINE='Selected highlights from my previous work, from one app to the platform';
+const EMAIL_TITLES=[
+  ['T1','支线变主线（推荐）','Came for one email, moved them all'],
+  ['T2','直接说 side quest','A side quest that became the migration'],
+  ['T3','从请求到迁移','From a side request to a full migration'],
+  ['T4','最短','Side quest, main quest']
 ];
-const TITLES=[
-  ['A','对仗：Legacy, revived 一样的节奏',['Legacy, revived','Many owners, one path','One shell, many parts']],
-  ['B','直接说结果',['Leaves first, zero downtime','A new email is just configuration','One front door for every merchant']]
+const EMAIL_TEXTS=[
+  ['D1','大厂简历：一句讲完，影响放前面（推荐）','Turned a side request outside my scope into the full Email V2 migration: challenged the technical approach already agreed for it, traced the flow across three teams and several repos, and moved every email onto one message, one schema and one service.'],
+  ['D2','讲过程：两句，先起点再一路挖下去','Started with a side request outside my scope, and a challenge to the technical approach already agreed for it. Kept pulling the thread until the whole email flow, spread across three teams and several repos, had migrated to one message, one schema and one service.'],
+  ['D3','最短，落在结果','Challenged the agreed approach on a side request, then dug in and migrated the entire email flow to Email V2, where a new email is just configuration.']
 ];
-const BOX_TEXT=[
+const boxPick={title:0,text:0};  /* the recommended Email V2 copy: T1 and D1 */
+const boxTitle=index=>[ 'Legacy, revived', EMAIL_TITLES[boxPick.title][2], 'One shell, many parts' ][index];
+const boxText=index=>[
   'Untangled a haunted graveyard into something easy to work with, through an incremental migration framework.',
-  'Pulled an email flow spread across three teams and several repos into one message, one schema and one service, so a new email became configuration.',
+  EMAIL_TEXTS[boxPick.text][2],
   'Built a shell that loads each part of the product at runtime, so every merchant sees only what they\'re entitled to.'
-];
-const boxPick={tagline:0,title:0};  /* the recommended choice: G1 and A */
-const box=(index,w)=>{const [name,fig]=CASES[index];return `<div class="box" style="width:${w}%"><div class="seal"><i></i><span>${name}</span></div><div class="pic"><span>${fig}</span></div><div class="txt"><div class="tline"><b>${TITLES[boxPick.title][2][index]}</b><span class="vm">View more →</span></div><p>${BOX_TEXT[index]}</p></div></div>`};
+][index];
+const box=(index,w)=>{const [name,fig]=CASES[index];return `<div class="box" style="width:${w}%"><div class="seal"><i></i><span>${name}</span></div><div class="pic"><span>${fig}</span></div><div class="txt"><div class="tline"><b>${boxTitle(index)}</b><span class="vm">View more →</span></div><p>${boxText(index)}</p></div></div>`};
 /* desktop: a red dashed arrow down from the middle of the upper box */
 const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(${w/2}% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 30 L7 37 L11.5 30" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
 /* phone: the same arrow, in the middle, since the boxes are centred (it replaces the zoom lines) */
@@ -577,7 +595,7 @@ const job=({name,role,years},index)=>`<div class="job"><div class="job-co"><span
 
 const earlier=()=>`<div class="early"><div class="erl meta">Earlier</div><div class="jobs">${JOBS.map((entry,index)=>job(entry,index)).join('')}</div></div>`;
 
-const section=phone=>`<div class="sec${phone?' ph':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">${TAGLINES[boxPick.tagline][2]}</p></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
+const section=phone=>`<div class="sec${phone?' ph':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">${TAGLINE}</p></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
 /* the wide desktop (1440 and up) differs only in Earlier, so its frame shows that part alone */
 const wideEarlier=()=>`<div class="sec wide" style="padding-top:20px;padding-bottom:24px">${earlier()}</div>`;
 
@@ -587,9 +605,9 @@ const both=()=>`<div class="widths">${frame('桌面 · 1280 窗口 · 760px 内�
 const descriptionTable=()=>`<article class="opt"><header><h3>描述全文</h3><span class="tag">round 11 · round 13</span></header><table class="ttab drafts">${DESCRIPTIONS.map((pair,i)=>`<tr><td><b>${STAGES[i].team}</b></td><td>${lines(pair)}</td></tr>`).join('')}${JOB_DESCRIPTIONS.map((pair,index)=>`<tr><td><b>${JOBS[index].name}</b></td><td>${lines(pair)}</td></tr>`).join('')}</table></article>`;
 
 const boxPills=(key,label,opts)=>`<div class="pick">${label}<div class="pill" data-box="${key}">${opts.map(([code],o)=>`<button aria-pressed="${boxPick[key]===o}" data-i="${o}">${code}</button>`).join('')}</div></div>`;
-const boxTable=()=>`<article class="opt"><header><h3>Tagline 和三个盒子的字</h3><span class="tag">round 14</span></header><table class="ttab drafts"><tr><th></th><th>是什么</th><th>文字</th></tr>${TAGLINES.map(([code,why,text])=>`<tr><td><b>Tagline</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${text}</td></tr>`).join('')}${TITLES.map(([code,why,titles])=>`<tr><td><b>标题</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${titles.map((title,index)=>`${CASES[index][0]}：<b>${title}</b>`).join('<br>')}</td></tr>`).join('')}${BOX_TEXT.map((text,index)=>`<tr><td><b>描述</b><br>${CASES[index][0]}</td><td style="color:var(--ink-muted)">${index===0?'PR #122 写好的':'照 PR #143 的文章写'}</td><td>${text}</td></tr>`).join('')}</table></article>`;
+const boxTable=()=>`<article class="opt"><header><h3>Systems - Email V2 Migration 的字</h3><span class="tag">round 15 · 标题和描述各选一版</span></header><table class="ttab drafts"><tr><th></th><th>是什么</th><th>文字</th></tr>${EMAIL_TITLES.map(([code,why,text])=>`<tr><td><b>标题</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td><b>${text}</b></td></tr>`).join('')}${EMAIL_TEXTS.map(([code,why,text])=>`<tr><td><b>描述</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${text}</td></tr>`).join('')}</table></article>`;
 const render=()=>{document.getElementById('m1').innerHTML=[
-  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：G1 · A</span></header><div class="bar" style="margin:0">${boxPills('tagline','Tagline',TAGLINES)}${boxPills('title','标题',TITLES)}</div><div class="both">${both()}</div></article>`,
+  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：T1 · D1</span></header><div class="bar" style="margin:0">${boxPills('title','Email 标题',EMAIL_TITLES)}${boxPills('text','Email 描述',EMAIL_TEXTS)}</div><div class="both">${both()}</div></article>`,
   boxTable(),
   descriptionTable()
 ].join('');
