@@ -28,6 +28,7 @@
     "check:review-log": "node scripts/check-review-log.mjs",
     "check:mockup-links": "node scripts/check-mockup-links.mjs",
     "check:spec": "node scripts/checkSpec.mts",
+    "check:docs": "node scripts/checkDocs.mts",
     "test": "vitest run",
     "test:unit": "vitest run --project 'unit-*'",
     "test:component": "vitest run --project 'component-*'",
