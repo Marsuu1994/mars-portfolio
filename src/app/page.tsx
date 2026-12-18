@@ -7,7 +7,13 @@ import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
-import {WORK_CASES, WORK_TAGLINE} from '@/content/workSection';
+import {
+  EARLIER_JOBS,
+  EARLIER_LABEL,
+  WORK_EMPLOYER,
+  WORK_STAGES,
+  WORK_TAGLINE,
+} from '@/content/workSection';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {CONTACT_LINES, CONTACT_TAGLINE} from '@/content/contactSection';
 import {
@@ -47,8 +53,11 @@ const renderSection = (section: Section) => {
         <WorkSection
           key={section.id}
           section={section}
+          employer={WORK_EMPLOYER}
           tagline={WORK_TAGLINE}
-          cases={WORK_CASES}
+          stages={WORK_STAGES}
+          earlierLabel={EARLIER_LABEL}
+          earlierJobs={EARLIER_JOBS}
         />
       );
     case SectionId.Contact:

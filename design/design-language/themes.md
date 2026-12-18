@@ -45,9 +45,13 @@ Indigo and umber are the two tints of 浅绛, used by the Work section's complex
 
 The gold and the rainbow are About's two touches of colour, on its role words only (perfectionist's guide lines are the accent's red, faded, not a colour of their own), which the Colour rules allow ("details may be refined, such as the role words in About"). Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`). In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet; in ink they are v1's.
 
-The fireworks' colours don't come from these variables: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
+## Colours outside the variables
 
-Nor do the Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words, declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`) rather than in each theme.
+Three things take colours that don't come from these variables:
+
+- The fireworks: each firework picks a random hue, drawn lighter in ink (`src/components/ui/fireworks/constants.ts`). They are the "small touch" the Colour rules allow.
+- The Play and Replay buttons over the Mars Workbench demo video: a video looks the same in both themes, so the buttons over it do too. They are a dark veil, `rgba(20, 18, 16, 0.62)` and `0.8` when pointed at, with white words. They are declared once in `globals.css`'s `@theme` (`video-veil`, `video-veil-strong`, `on-video`), not in each theme.
+- The logos the Work section names: WePay's, in its blue, green and grey, and Chase's octagon, in its blue. A company's logo keeps the company's own colours in both themes. They are declared once in `globals.css`'s `@theme` (`wepay-blue`, `wepay-green`, `wepay-grey`, `chase-blue`).
 
 ## Drawing lines
 
@@ -62,7 +66,7 @@ A firm line is a line, an outline or a solid shape in a drawing that isn't a wor
 ### The halo
 
 - What it looks like: the gold of `--line-halo` fading from the line's edge out, as two CSS `drop-shadow()`s blurred by 1.2 and 3.5 in the drawing's units would draw it, the first at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
-- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last, rather than a filter, which ran an iPhone out of memory (drawings README › Lines).
+- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last. A filter would draw it too, but it ran an iPhone out of memory (`src/components/site/drawings/README.md` › Lines).
 - Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
 - How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 

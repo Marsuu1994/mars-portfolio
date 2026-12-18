@@ -28,7 +28,7 @@ src/
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
+scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
 .claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job and remind a session how a spec change is made
 design/                            # Design docs — index in design/README.md
@@ -116,9 +116,44 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Documentation Style
 
-- **Living docs are for the owner to re-orient, not the agent's work record.** README Current State and everything under `design/` say what the site is now; what's still open is in the issues. Write at the doc's altitude; length doesn't scale with diff size; rewrite the sentence that is now wrong instead of appending a paragraph. Completeness lives in PR descriptions and the git history.
-- **A living doc states its rules as a summary.** It quotes no message of the owner's and dates nothing as "the owner, <date>"; where a rule came from lives in its spike and the PR's review log.
-- **Docs and code comments are written for a person.** Whole sentences: say who does what and when, not noun phrases or shorthand; give a term its meaning the first time it appears. When a description runs long and splits along its own structure, make it a list with `name: description` per item.
+Docs are written for the owner to read; agents read them too.
+
+- **Each doc has one job**:
+  - AGENTS.md: the rules every task needs, and the index of where the rest live.
+  - A directory's README: the rules for its kind of file, or a map of the folder.
+  - A spec: what a page does.
+  - A skill: its steps.
+  - An agent: its brief and its verdict.
+  - A context file: pointers only.
+  - Content that isn't this doc's job moves to the doc whose job it is.
+- **Say what is true now**:
+  - README Current State and everything under `design/` say what the site is now.
+  - What's still open lives in the issues.
+  - No work record, no quoted messages, no dates.
+  - Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
+- **Rewrite, don't append**:
+  - Change the sentence that is now wrong, and delete what no longer applies.
+  - A new rule rewrites the one it overlaps (› Adding a rule).
+  - Length doesn't grow with the diff.
+- **Headings and bullets**:
+  - One heading per topic.
+  - One bullet per point, `name: description` when it has a name.
+  - Two list levels at most, and no more than two paragraphs in a row.
+- **Plain words**:
+  - Short sentences, one idea each.
+  - Say who does what and when.
+  - Give a term its meaning the first time it appears.
+  - Code comments follow this too.
+- **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
+- **Bad and good from this repo**, one pair per rule at most.
+- **Each doc has a word budget** (`scripts/docBudgets.json`):
+  - Never squeeze a change to fit it.
+  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
+- **`npm run check:docs` holds the shape**:
+  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
+  - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
+
+Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
 
 ## Page structure
 
@@ -174,7 +209,9 @@ A change that touches a spec's items runs both reviewers before the push, with n
   - every promise awaited;
   - destructuring (Coding Conventions › General);
   - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
-- CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite (on a branch, only the e2e specs its changes need: `test/README.md` › e2e) — run all but Playwright before pushing (Version Control).
+- **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
+  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md` › e2e).
+  - Run all but Playwright before pushing (Version Control).
 
 ## Version Control
 
@@ -195,7 +232,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
   2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
-  4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
+  4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Commands
@@ -212,6 +249,8 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
+npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
+npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only
