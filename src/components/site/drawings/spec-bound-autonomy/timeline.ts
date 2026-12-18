@@ -1,10 +1,9 @@
 /**
  * When everything in the Spec-Bound Autonomy drawing moves, in seconds from
- * the start of each loop, and the SMIL timing each moving part takes. Every
- * animation runs over the whole loop, from one start, and repeats with it,
+ * the start of each loop. Every
+ * motion runs over the whole loop, from one start, and repeats with it,
  * so they stay in step.
  */
-import {keyTimesOf} from '../common/movingDrawing';
 import {
   FORK_X,
   GATE_LEFT,
@@ -135,22 +134,3 @@ export const crossFlips = (failsAt: number) =>
     {length: CROSS_FLASH_COUNT},
     (_, flip) => failsAt + flip * CROSS_FLASH,
   );
-
-/**
- * A value that switches between two at `flips`, starting on `first`: SMIL
- * `values` and `keyTimes` for a discrete animation.
- */
-export const switchesAt = (
-  flips: readonly number[],
-  first: number,
-  playLength: number,
-) => {
-  const values = [0, ...flips].map((_moment, index) =>
-    index % 2 === 0 ? first : 1 - first,
-  );
-  return {
-    calcMode: 'discrete',
-    values: values.join(';'),
-    keyTimes: keyTimesOf([0, ...flips], playLength),
-  };
-};

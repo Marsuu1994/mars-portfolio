@@ -1,4 +1,4 @@
-# Product section (/v1#workbench)
+# Product section (/#workbench)
 
 ## Context
 
@@ -8,7 +8,7 @@
   - Tagline: one line under the title.
   - Demo (#10): the demo video, with its caption under it.
   - Section cards: four cards, **Design**, **Engineering**, **Product** and **Future**. They look and work the same, and differ only in what they hold.
-- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and then uses it day to day. The video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it. It comes in two versions:
+- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and then uses it day to day. The video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays ([README.md](./README.md) › Displayed objects). It comes in two versions:
   - desktop version: a laptop and a phone side by side;
   - mobile version: the phone alone.
 - Poster: the picture the demo video shows before it plays. It is the moment the plan lands on the board, on every device in the video.
@@ -18,7 +18,7 @@
 - Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner ([display-box.md](./common/display-box.md)) stands in for it.
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. What it shows and how it moves is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
 
 ## Section
 
@@ -37,10 +37,11 @@
 - **DEMO-4** The first time at least half of the demo video is in the window, it starts playing from the beginning.
 - **DEMO-5** While the demo video plays, it pauses when less than half of it is in the window. When half of it is back in the window, it goes on from where it paused.
   - **DEMO-5-1** Reduced motion: the same, once the Play button has been pressed (A11).
+- **DEMO-11** While the demo video plays, it pauses while the reader is in another window or app. When they come back, it goes on from where it paused.
 - **DEMO-6** The demo video plays once and doesn't loop. When it ends, it stays on its last picture, and the Replay button shows in its middle.
 - **DEMO-7** When the system asks for reduced motion, the demo video doesn't start by itself (DEMO-4). It shows its poster with the Play button in its middle until the Play button is pressed (A11), unless it can't be loaded (DEMO-8).
 - **DEMO-8** When the demo video can't be loaded, it keeps showing its poster, with no button.
-- **DEMO-9** Changing the theme leaves the demo video as it is: it looks the same in both themes, and it doesn't stop or start.
+- **DEMO-9** Changing the theme leaves the demo video as it is: it doesn't stop or start.
 - **DEMO-10** When the window changes between the desktop and the phone layout while the page is open, such as a tablet turned on its side, the other version takes the demo video's place (DEMO-1). It starts over as it does when the page opens: it shows its poster until it starts (DEMO-3, DEMO-4).
 
 ### Caption
@@ -90,7 +91,5 @@
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start
   - **J3-2** scroll on down to the section cards, until less than half of the video is in the window: it pauses (A9)
   - **J3-3** scroll back up to it (A9): it goes on from where it paused
-  - **J3-4** let it play to the end: it stays on its last picture, and the Replay button shows (DEMO-6)
-  - **J3-5** click Replay (A10): the video plays again from the start
 - **J4 Watching the demo - mobile**: J3 on a phone, with the same steps, except:
   - **J4-1** the mobile version plays instead of the desktop one (DEMO-1)

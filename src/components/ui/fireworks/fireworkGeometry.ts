@@ -1,17 +1,14 @@
 /**
  * The pencil fireworks' pure parts: each one's shape, colour and life, where
- * it may go off and which canvas covers it, when the next ones go off, and
- * which frames are drawn. Randomness comes in as a parameter, so a test can
- * fix it. Positions are page coordinates, so a firework travels with the page
- * as it scrolls.
+ * it may go off and which canvas covers it, and when the next ones go off.
+ * Randomness comes in as a parameter, so a test can fix it. Positions are
+ * page coordinates, so a firework travels with the page as it scrolls.
  */
 import {
   BURST_MS,
   CLEARANCE,
   COLOUR,
   FADE_MS,
-  FRAME_MS,
-  FRAME_SLACK_MS,
   HOLD_MS,
   LAUNCH_EVERY_MS,
   LAUNCH_JITTER,
@@ -482,25 +479,3 @@ export const stillFireworkCount = (
   pageHeight: number,
   viewportHeight: number,
 ) => Math.round((most * pageHeight) / Math.max(1, viewportHeight));
-
-interface FramePlan {
-  /** Whether this frame is drawn */
-  due: boolean;
-  /** The beat the next frame is timed from */
-  lastFrame: number;
-}
-
-/**
- * Whether the frame at `now` is drawn, so that the fireworks draw at most
- * `MAX_FRAMES_PER_SECOND` frames a second on a faster screen. Drawn frames
- * keep to a steady beat, so a screen a little faster still draws nearly every
- * frame; after a pause the beat starts again from `now`, with no catching up.
- */
-export const planFrame = (now: number, lastFrame: number): FramePlan => {
-  const sinceLast = now - lastFrame;
-  if (sinceLast < FRAME_MS - FRAME_SLACK_MS) return {due: false, lastFrame};
-  return {
-    due: true,
-    lastFrame: sinceLast < FRAME_MS * 2 ? lastFrame + FRAME_MS : now,
-  };
-};

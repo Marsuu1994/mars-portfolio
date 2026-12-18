@@ -27,7 +27,7 @@ Vercel imports this repository as a project with the default Next.js settings; t
 
 ## Current State
 
-V0 is done; V1 is in progress. The page is at `/v1`, kept out of search engines, and moves to `/` once every section is done (#7); until then `/` serves a static stopgap, `public/home.html`.
+V0 is done; V1 is in progress.
 
 | Part | Content | Status |
 | --- | --- | --- |
@@ -35,5 +35,5 @@ V0 is done; V1 is in progress. The page is at `/v1`, kept out of search engines,
 | About | Name, punchline and role words | v0 done |
 | Product | Demo video and highlights from Mars Workbench | v0 done - pending details |
 | Projects | Four projects in display boxes | v0 done - pending details |
-| Work | Three cases from Mars's work, each with its complexity figure | v0 done - pending details |
+| Work | Three stages at WePay and JPMorgan Chase, each with a case and its complexity figure, and two earlier jobs | v0 done - pending details |
 | Contact | Email, LinkedIn and GitHub | v0 done |

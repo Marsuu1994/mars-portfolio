@@ -52,13 +52,14 @@ export const BoxFrame = ({
   >
     <div
       className={classNames(
-        // A row across the top, a hairline below it
-        'flex items-center gap-2 border-b border-hairline px-3.5 py-[9px]',
-        // The box's name, as a mono label in capitals
-        'font-mono text-[11px] leading-none font-medium tracking-[0.22em] text-ink-soft uppercase',
+        // A row across the top, a hairline below it, as tall as one line of the name and 9px above and below it
+        'flex items-start gap-2 border-b border-hairline px-3.5 py-[6.5px]',
+        // The box's name, as a mono label in capitals; a name too long for one line wraps, its lines apart
+        'font-mono text-[11px] leading-[16px] font-medium tracking-[0.22em] text-ink-soft uppercase',
       )}
     >
-      <span className="size-[7px] shrink-0 rounded-full bg-accent" />
+      {/* Beside the name's first line, in its middle */}
+      <span className="mt-[4.5px] size-[7px] shrink-0 rounded-full bg-accent" />
       <span>{name}</span>
       {sealEnd}
     </div>

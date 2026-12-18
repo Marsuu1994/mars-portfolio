@@ -11,6 +11,8 @@ import {CASE_DRAWING_CANVAS, DIARY_PAINTING} from './constants';
 import {DrawingFrame} from './DrawingFrame';
 import type {DrawingProps} from './drawingProps';
 import {diaryItalicFont, keywordFont} from './diaryToPaintFonts';
+import {firmPen} from './common/firmLine';
+import {Shape} from './common/Shape';
 
 /** What this drawing adds to the drawing pen */
 const PEN = {
@@ -32,7 +34,7 @@ const PEN = {
   /** The painting's hairline edge */
   edge: 'fill-none stroke-hairline stroke-1',
   /** A rod the painting hangs between, like a hanging scroll's */
-  rod: 'fill-none stroke-ink-soft stroke-2 [stroke-linecap:round]',
+  rod: firmPen('fill-none stroke-line', 2, '[stroke-linecap:round]'),
 };
 
 /** The diary page: its box, and the margin line down its left side */
@@ -163,9 +165,10 @@ export const DiaryToPaintDrawing = ({label}: DrawingProps) => {
           height={height}
         />
         {ROD_YS.map(rodY => (
-          <path
+          <Shape
+            as="path"
             key={rodY}
-            className={PEN.rod}
+            pen={PEN.rod}
             d={`M${rodLeft} ${rodY}H${rodRight.toFixed(1)}`}
           />
         ))}

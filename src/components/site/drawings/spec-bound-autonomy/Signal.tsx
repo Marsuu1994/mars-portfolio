@@ -1,19 +1,13 @@
 import {PEN} from './scene';
 import {GlowDot} from '../common/GlowDot';
-import {keyTimesOf, smilTiming} from '../common/movingDrawing';
-import {switchesAt} from './timeline';
-
-/** A point on the drawing's canvas */
-export interface Point {
-  x: number;
-  y: number;
-}
-
-/** How far along its way a signal is, as a share of the way, at a moment in seconds */
-export interface WayPoint {
-  at: number;
-  share: number;
-}
+import {MovingPart} from '../common/MovingPart';
+import {
+  type Point,
+  type WayPoint,
+  switchMotion,
+  wayMotion,
+} from '../common/movingDrawing';
+import {CASE_DRAWING_BOX} from '../constants';
 
 interface SignalProps {
   /** The way it runs, as the points it turns at */
@@ -27,10 +21,13 @@ interface SignalProps {
   playLength: number;
 }
 
+/** How far the signal's glow reaches from its middle, with room for its halo */
+const SIGNAL_REACH = 8;
+
 /**
- * A small dot that runs along a line while the drawing plays (spec MO-2),
- * with a soft glow around it. It sits at the start of its way, and moves
- * from there, so before the drawing plays it waits where its way starts.
+ * A small dot that runs along a line while the drawing plays, with a soft
+ * glow around it. It sits at the start of its way, and moves from there, so
+ * before the drawing plays it waits where its way starts.
  */
 export const Signal = ({
   way,
@@ -39,38 +36,25 @@ export const Signal = ({
   showsFirst = false,
   playLength,
 }: SignalProps) => {
-  const [{x: startX, y: startY}] = way;
-  // Its way, measured from where it starts
-  const path = way
-    .map(
-      ({x, y}, index) =>
-        `${index === 0 ? 'M' : 'L'}${x - startX} ${y - startY}`,
-    )
-    .join('');
-  const timing = smilTiming(playLength);
-  const shows = showsFirst ? 1 : 0;
-  // From its start, through each way point, to where it is at the end
-  const shares = [0, ...wayPoints.map(({share}) => share)];
-  const moments = [0, ...wayPoints.map(({at}) => at)];
+  const [{x, y}] = way;
   return (
-    <g transform={`translate(${startX} ${startY})`}>
-      <g opacity={shows}>
-        <animateMotion
-          {...timing}
-          path={path}
-          calcMode="linear"
-          keyPoints={[...shares, shares[shares.length - 1]]
-            .map(share => share.toFixed(4))
-            .join(';')}
-          keyTimes={keyTimesOf([...moments, playLength], playLength)}
-        />
-        <animate
-          {...timing}
-          attributeName="opacity"
-          {...switchesAt(flips, shows, playLength)}
-        />
-        <GlowDot dotClassName={PEN.signal} glowClassName={PEN.signalGlow} />
+    <MovingPart
+      box={{
+        x: x - SIGNAL_REACH,
+        y: y - SIGNAL_REACH,
+        width: SIGNAL_REACH * 2,
+        height: SIGNAL_REACH * 2,
+      }}
+      parent={CASE_DRAWING_BOX}
+      motions={[
+        wayMotion(way, wayPoints, playLength),
+        switchMotion(flips, showsFirst, playLength),
+      ]}
+      playLength={playLength}
+    >
+      <g transform={`translate(${x} ${y})`}>
+        <GlowDot dotPen={PEN.signal} glowPen={PEN.signalGlow} />
       </g>
-    </g>
+    </MovingPart>
   );
 };

@@ -9,7 +9,7 @@ import {
 } from '../src/components/ui/display-box/constants';
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
 import {SECTIONS} from '../src/content/sections';
-import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
+import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -31,7 +31,6 @@ const playback = (video: Locator) =>
   video.evaluate((element: HTMLVideoElement) => ({
     file: new URL(element.currentSrc).pathname,
     paused: element.paused,
-    ended: element.ended,
     time: element.currentTime,
     // Each unbroken stretch it has played, as [start, end] in seconds
     stretches: Array.from({length: element.played.length}, (_, index) => [
@@ -54,7 +53,7 @@ const expectPlaying = async (video: Locator) => {
 test('product-section:J5 product-section:J5-1 product-section:J5-2 product-section:J6 looking at the cases: every card shows its one case, then View more', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('product-section:R6 scroll to Mars Workbench: every card shows its one case, with no arrow and no position', async () => {
     await sectionTitle(page, WORKBENCH).scrollIntoViewIfNeeded();
@@ -77,10 +76,10 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
   });
 });
 
-test('product-section:J3 product-section:J3-1 product-section:J3-2 product-section:J3-3 product-section:J3-4 product-section:J3-5 product-section:J4 product-section:J4-1 watching the demo: it plays once in the window, pauses when scrolled past, goes on when back, and plays again from Replay', async ({
+test('product-section:J3 product-section:J3-1 product-section:J3-2 product-section:J3-3 product-section:J4 product-section:J4-1 watching the demo: it plays in the window, pauses when scrolled past, and goes on when back', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
   const video = demoVideo(page);
   let pausedAt = 0;
 
@@ -104,21 +103,5 @@ test('product-section:J3 product-section:J3-1 product-section:J3-2 product-secti
     const {time, stretches} = await playback(video);
     expect(time).toBeGreaterThan(pausedAt);
     expect(stretches).toHaveLength(1);
-  });
-
-  await test.step('product-section:DEMO-6 let it play to the end: it stays on its last picture, and the Replay button shows', async () => {
-    // Skip ahead to its last moment rather than wait out the whole video
-    await video.evaluate((element: HTMLVideoElement) => {
-      element.currentTime = element.duration - 0.3;
-    });
-    await expect.poll(async () => (await playback(video)).ended).toBe(true);
-    await expect(page.getByRole('button', {name: 'Replay'})).toBeVisible();
-  });
-
-  await test.step('product-section:A10 click Replay: the video plays again from the start', async () => {
-    await page.getByRole('button', {name: 'Replay'}).click();
-    await expect(page.getByRole('button', {name: 'Replay'})).toHaveCount(0);
-    await expectPlaying(video);
-    expect((await playback(video)).time).toBeLessThan(2);
   });
 });

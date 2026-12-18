@@ -1,6 +1,6 @@
 import {SceneKind} from '../common/movingDrawing';
 import {CASE_DRAWING_CANVAS} from '../constants';
-import {DrawingFrame} from '../DrawingFrame';
+import {MovingDrawingFrame} from '../MovingDrawingFrame';
 import {DrawingPlayer} from '../DrawingPlayer';
 import type {DrawingProps} from '../drawingProps';
 import {IdeaLibraryScene} from './IdeaLibraryScene';
@@ -15,12 +15,12 @@ import {IdeaLibraryScene} from './IdeaLibraryScene';
  */
 export const IdeaLibraryDrawing = ({label}: DrawingProps) => (
   <DrawingPlayer>
-    <DrawingFrame
+    <MovingDrawingFrame
       label={label}
       {...CASE_DRAWING_CANVAS}
       still={<IdeaLibraryScene kind={SceneKind.Still} />}
     >
       <IdeaLibraryScene kind={SceneKind.Playing} />
-    </DrawingFrame>
+    </MovingDrawingFrame>
   </DrawingPlayer>
 );

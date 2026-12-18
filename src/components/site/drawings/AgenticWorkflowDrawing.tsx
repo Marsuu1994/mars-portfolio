@@ -5,15 +5,21 @@ import {WorkbenchIcon} from './common/WorkbenchIcon';
 import {CASE_DRAWING_CANVAS} from './constants';
 import {DrawingFrame} from './DrawingFrame';
 import type {DrawingProps} from './drawingProps';
+import {firmPen} from './common/firmLine';
+import {Shape} from './common/Shape';
 
 /**
  * What this drawing adds to the drawing pen: the hats and the dotted threads.
  */
 const PEN = {
   /** A hat, filled with the wash and outlined with the edges' line */
-  hat: 'fill-wash stroke-ink-soft stroke-[0.9] [stroke-linejoin:round]',
+  hat: firmPen('fill-wash stroke-line', 0.9, '[stroke-linejoin:round]'),
   /** A hat's seams, brim and band */
-  seam: 'fill-none stroke-ink-soft stroke-[0.6] [stroke-linecap:round] [stroke-linejoin:round]',
+  seam: firmPen(
+    'fill-none stroke-line',
+    0.6,
+    '[stroke-linecap:round] [stroke-linejoin:round]',
+  ),
 };
 
 /** The pain points: red dots clustered on the loop's left */
@@ -73,9 +79,10 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     />
 
     {/* The app to me: daily use */}
-    <path className={DRAWING_PEN.fineLine} d="M142.4 57.2L206.8 146.4" />
-    <path
-      className={DRAWING_PEN.fineLine}
+    <Shape as="path" pen={DRAWING_PEN.fineLine} d="M142.4 57.2L206.8 146.4" />
+    <Shape
+      as="path"
+      pen={DRAWING_PEN.fineLine}
       d="M201.3 144L206.8 146.4L206.2 140.4"
     />
     <text className={DRAWING_PEN.label} x={162} y={133.5} textAnchor="end">
@@ -83,9 +90,10 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     </text>
 
     {/* Claude to the app: a new iteration */}
-    <path className={DRAWING_PEN.fineLine} d="M294 34.5L150 34.5" />
-    <path
-      className={DRAWING_PEN.fineLine}
+    <Shape as="path" pen={DRAWING_PEN.fineLine} d="M294 34.5L150 34.5" />
+    <Shape
+      as="path"
+      pen={DRAWING_PEN.fineLine}
       d="M155.2 31.5L150 34.5L155.2 37.5"
     />
     <rect
@@ -101,12 +109,14 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     </text>
 
     {/* Below me, the loop back to me: reflect & observe */}
-    <path
-      className={DRAWING_PEN.fineLine}
+    <Shape
+      as="path"
+      pen={DRAWING_PEN.fineLine}
       d="M197.3 212.6A66 43 0 1 0 246.7 212.6"
     />
-    <path
-      className={DRAWING_PEN.fineLine}
+    <Shape
+      as="path"
+      pen={DRAWING_PEN.fineLine}
       d="M252.6 211.2L246.7 212.6L250.9 217"
     />
     <rect
@@ -158,8 +168,12 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     </text>
 
     {/* Me to Claude: instruct */}
-    <path className={DRAWING_PEN.fineLine} d="M237.2 146.4L301 58" />
-    <path className={DRAWING_PEN.fineLine} d="M300.4 64L301 58L295.6 60.5" />
+    <Shape as="path" pen={DRAWING_PEN.fineLine} d="M237.2 146.4L301 58" />
+    <Shape
+      as="path"
+      pen={DRAWING_PEN.fineLine}
+      d="M300.4 64L301 58L295.6 60.5"
+    />
     <text className={DRAWING_PEN.label} x={282} y={133.5}>
       INSTRUCT
     </text>
@@ -168,20 +182,20 @@ export const AgenticWorkflowDrawing = ({label}: DrawingProps) => (
     <path className={DRAWING_PEN.thread} d="M72 165.5L198 165.5" />
     <path className={DRAWING_PEN.thread} d="M246 165.5L370 165.5" />
     {CAP_OUTLINES.map(outline => (
-      <path key={outline} className={PEN.hat} d={outline} />
+      <Shape as="path" key={outline} pen={PEN.hat} d={outline} />
     ))}
     {CAP_SEAMS.map(seam => (
-      <path key={seam} className={PEN.seam} d={seam} />
+      <Shape as="path" key={seam} pen={PEN.seam} d={seam} />
     ))}
-    <circle className={DRAWING_PEN.softSolid} cx={40.2} cy={147.2} r={2} />
+    <Shape as="circle" pen={DRAWING_PEN.softSolid} cx={40.2} cy={147.2} r={2} />
     <text className={DRAWING_PEN.label} x={46} y={188.5} textAnchor="middle">
       USER HAT
     </text>
     {HARD_HAT_OUTLINES.map(outline => (
-      <path key={outline} className={PEN.hat} d={outline} />
+      <Shape as="path" key={outline} pen={PEN.hat} d={outline} />
     ))}
     {HARD_HAT_SEAMS.map(seam => (
-      <path key={seam} className={PEN.seam} d={seam} />
+      <Shape as="path" key={seam} pen={PEN.seam} d={seam} />
     ))}
     <text className={DRAWING_PEN.label} x={398} y={188.5} textAnchor="middle">
       BUILDER HAT

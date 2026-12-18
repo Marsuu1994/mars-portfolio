@@ -2,77 +2,101 @@
 //
 // The Work section's journey, on the home page. Everything else is held by
 // the component tests (test/README.md › Which layer).
-import {type Page, expect} from '@playwright/test';
+import {type Locator, type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
 import {
-  AFTER_LABEL,
-  BEFORE_LABEL,
-} from '../src/components/site/drawings/constants';
-import {isPhone, openV1Page, sectionTitle, test} from '../test/v1Page';
+  EARLIER_JOBS,
+  EARLIER_LABEL,
+  WORK_EMPLOYER,
+  WORK_STAGES,
+} from '../src/content/workSection';
+import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, , , WORK] = SECTIONS;
-
-/** The three boxes' names, top to bottom, as the spec writes them (SEC-2) */
-const BOX_NAMES = [
-  'App - Jarvis',
-  'Systems - Email V2 Migration',
-  'Platform - Chase Commerce Center',
-];
-const [APP, SYSTEMS] = BOX_NAMES;
+const [, SYSTEMS] = WORK_STAGES;
 
 const box = (page: Page, name: string) =>
   page.getByRole('region', {name, exact: true});
 
-/** The App figure's drawing at this width: Before and After are words in it */
-const shownAppFigure = (page: Page) =>
-  box(page, APP).getByRole('img').locator('visible=true');
+const middleOf = ({x, width}: {x: number; width: number}) => x + width / 2;
+const boundsOf = async (locator: Locator) => (await locator.boundingBox())!;
 
-test('work-section:J1 work-section:J1-1 work-section:J1-2 work-section:J3 work-section:J3-1 work-section:J3-2 looking at the work: three boxes growing a level at a time, the App figure Before and After, then View more', async ({
+test('work-section:J1 work-section:J1-3 work-section:J1-2 work-section:J3 work-section:J3-2 looking at the work: the employer label, three stages growing a level at a time, the earlier jobs, then View more', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
+  const content = await boundsOf(
+    page.locator(`#${WORK.id} header`).filter({has: sectionTitle(page, WORK)}),
+  );
+  const contentMiddle = middleOf(content);
 
-  await test.step('scroll to Work: three boxes, each wider than the one above, on the left on desktop and centred on a phone, a level arrow or the zoom lines between each two, and the App figure Before beside or above After', async () => {
+  await test.step('work-section:J1-3 work-section:J3-2 scroll to Work: the logos and JPMorgan Chase on top, three stages from Junior to Lead growing wider with a level arrow between each two, then Earlier with the two jobs one to a row; on a phone all of it centred', async () => {
     await sectionTitle(page, WORK).scrollIntoViewIfNeeded();
-    const boxes = await Promise.all(
-      BOX_NAMES.map(name => box(page, name).boundingBox()),
+    const wepay = await boundsOf(page.getByRole('img', {name: 'WePay'}));
+    const chase = await boundsOf(page.getByRole('img', {name: 'Chase'}));
+    const name = await boundsOf(
+      page.getByText(WORK_EMPLOYER.name, {exact: true}),
     );
-    const middleOf = ({x, width}: {x: number; width: number}) => x + width / 2;
-    for (let i = 1; i < boxes.length; i++) {
-      expect(boxes[i]!.width).toBeGreaterThan(boxes[i - 1]!.width);
-      if (isPhone(page)) {
-        expect(middleOf(boxes[i]!)).toBeCloseTo(middleOf(boxes[0]!), 0);
-      } else {
-        expect(boxes[i]!.x).toBeCloseTo(boxes[0]!.x, 0);
-      }
-      // The gap between two boxes holds the level arrow on desktop, the zoom lines on a phone
-      const mark = box(page, BOX_NAMES[i - 1])
-        .locator('xpath=following-sibling::*')
-        .locator('visible=true')
-        .first();
-      const markBox = await mark.boundingBox();
-      expect(markBox!.y).toBeCloseTo(boxes[i - 1]!.y + boxes[i - 1]!.height, 0);
-      expect(markBox!.y + markBox!.height).toBeCloseTo(boxes[i]!.y, 0);
-      await expect(mark.locator('line')).toHaveCount(isPhone(page) ? 2 : 0);
-    }
-    const figure = shownAppFigure(page);
-    await expect(figure).toHaveCount(1);
-    const before = await figure
-      .getByText(BEFORE_LABEL, {exact: true})
-      .boundingBox();
-    const after = await figure
-      .getByText(AFTER_LABEL, {exact: true})
-      .boundingBox();
+    expect(chase.x).toBeGreaterThan(wepay.x);
+    expect(name.x).toBeGreaterThan(chase.x);
     if (isPhone(page)) {
-      expect(after!.y).toBeGreaterThan(before!.y + before!.height);
+      expect(
+        middleOf({x: wepay.x, width: name.x + name.width - wepay.x}),
+      ).toBeCloseTo(contentMiddle, 0);
+    }
+
+    const stageBoxes = await Promise.all(
+      WORK_STAGES.map(({name: boxName}) => boundsOf(box(page, boxName))),
+    );
+    const roles = await Promise.all(
+      WORK_STAGES.map(({role}) =>
+        boundsOf(page.getByText(role, {exact: true})),
+      ),
+    );
+    for (let i = 1; i < stageBoxes.length; i++) {
+      expect(stageBoxes[i].width).toBeGreaterThan(stageBoxes[i - 1].width);
+      expect(roles[i].y).toBeGreaterThan(stageBoxes[i - 1].y);
+      // The level arrow: the one thing after the upper stage, down to the next stage's head
+      const arrow = box(page, WORK_STAGES[i - 1].name).locator(
+        'xpath=parent::*/following-sibling::*[1]',
+      );
+      await expect(arrow).toBeVisible();
+      const arrowBox = await boundsOf(arrow);
+      const upper = stageBoxes[i - 1];
+      expect(arrowBox.y).toBeCloseTo(upper.y + upper.height, 0);
+      expect(middleOf(arrowBox)).toBeCloseTo(middleOf(upper), 0);
+      if (isPhone(page)) {
+        expect(middleOf(arrowBox)).toBeCloseTo(contentMiddle, 0);
+        expect(middleOf(stageBoxes[i])).toBeCloseTo(contentMiddle, 0);
+        expect(middleOf(roles[i])).toBeCloseTo(contentMiddle, 0);
+      } else {
+        expect(stageBoxes[i].x).toBeCloseTo(stageBoxes[0].x, 0);
+      }
+    }
+
+    const label = await boundsOf(page.getByText(EARLIER_LABEL, {exact: true}));
+    const last = stageBoxes[stageBoxes.length - 1];
+    expect(label.y).toBeGreaterThan(last.y + last.height);
+    const jobs = await Promise.all(
+      EARLIER_JOBS.map(({name: jobName}) =>
+        boundsOf(page.getByText(jobName, {exact: true})),
+      ),
+    );
+    const [cerner, lexury] = jobs;
+    expect(cerner.y).toBeGreaterThan(label.y);
+    expect(lexury.y).toBeGreaterThan(cerner.y + cerner.height);
+    if (isPhone(page)) {
+      for (const job of jobs)
+        expect(middleOf(job)).toBeCloseTo(contentMiddle, 0);
     } else {
-      expect(after!.x).toBeGreaterThan(before!.x + before!.width);
-      expect(after!.y).toBeCloseTo(before!.y, 0);
+      expect(lexury.x).toBeCloseTo(cerner.x, 0);
     }
   });
 
   await test.step('work-section:A1 click View more on the Systems box: the Coming soon banner shows', async () => {
-    await box(page, SYSTEMS).getByRole('button', {name: 'View more'}).click();
+    await box(page, SYSTEMS.name)
+      .getByRole('button', {name: 'View more'})
+      .click();
     await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
   });
 });

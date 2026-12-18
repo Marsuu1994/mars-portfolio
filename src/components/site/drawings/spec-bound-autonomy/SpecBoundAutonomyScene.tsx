@@ -1,4 +1,3 @@
-import type {ReactNode} from 'react';
 import {ClaudeIcon} from '../common/ClaudeIcon';
 import {MePersona} from '../common/MePersona';
 import {DRAWING_PEN} from '../common/drawingPen';
@@ -25,22 +24,24 @@ import {
   SPEC_ARROW_END,
   SPEC_ARROW_START,
 } from './geometry';
+import {DrawingLayer} from '../common/DrawingLayer';
+import {MovingPart} from '../common/MovingPart';
 import {
+  LINEAR,
+  type Point,
   type SceneKind,
+  fadeMotion,
   isPlaying,
-  keyTimesOf,
-  smilTiming,
+  switchMotion,
 } from '../common/movingDrawing';
+import {CASE_DRAWING_BOX, CASE_DRAWING_CANVAS} from '../constants';
+import {GateLockParts} from './GateLockParts';
+import {HarnessDashes} from './HarnessDashes';
 import {GATES, MOMENTS, PEN} from './scene';
-import {type Point, Signal} from './Signal';
+import {Signal} from './Signal';
 import {TestGate} from './TestGate';
-import {
-  JOIN_RING,
-  PROD_RING,
-  gateRun,
-  ringMoments,
-  switchesAt,
-} from './timeline';
+import {JOIN_RING, PROD_RING, gateRun, ringMoments} from './timeline';
+import {Shape} from '../common/Shape';
 
 interface SpecBoundAutonomySceneProps {
   kind: SceneKind;
@@ -66,7 +67,6 @@ const STAND_IN_DROP = 10;
 const LINE_STEP = 11.5;
 
 const {
-  harnessRuns,
   inkArrives,
   joinRingLights,
   redoArrives,
@@ -77,7 +77,6 @@ const {
   shipDeparts,
   playLength,
 } = MOMENTS;
-const timing = smilTiming(playLength);
 /** Where REDO's label sits, on the way back */
 const REDO_LABEL_PLACE = {x: 269, y: 324.5, textAnchor: 'middle'} as const;
 
@@ -107,24 +106,42 @@ const SPEC_WAY: Point[] = [
   {x: SPEC_ARROW_END, y: MIDDLE_Y},
 ];
 
-/** A light's opacity over the play: dark, then fading in, holding and fading out from `start` */
-const lightUp = (start: number, steps: readonly number[]) => ({
-  calcMode: 'linear',
-  values: '0;0;1;1;0;0',
-  keyTimes: keyTimesOf(
+/** A light that is dark, then fades in, holds and fades out from `start` */
+const lightUp = (start: number, steps: readonly number[]) =>
+  fadeMotion(
+    [0, 0, 1, 1, 0, 0],
     [0, ...ringMoments(start, steps), playLength],
-    playLength,
-  ),
-});
+    LINEAR,
+  );
+/** REDO is red from the join's red ring until the signal is back in the harness */
+const redoTurnsRed = () =>
+  switchMotion([joinRingLights, redoArrives], false, playLength);
+
+/** The boxes the moving parts sit in, in the drawing's units */
+const REDO_BOX = {
+  x: HARNESS_X - 6,
+  y: REDO_TIP_Y - 2,
+  width: JOIN_X - HARNESS_X + 12,
+  height: REDO_Y - REDO_TIP_Y + 6,
+};
+const REDO_LABEL_BOX = {x: 250, y: 314, width: 38, height: 14};
+const JOIN_RING_BOX = {x: JOIN_X - 13, y: MIDDLE_Y - 13, width: 26, height: 26};
+const PROD_RING_BOX = {
+  x: PROD_LEFT - 6,
+  y: MIDDLE_Y - 26,
+  width: 52,
+  height: 52,
+};
 
 /**
- * The Spec-Bound Autonomy drawing's picture (spec SBA-1): I write the spec
+ * The Spec-Bound Autonomy drawing's picture: I write the spec
  * onto a stele; it goes into the harness, where Claude builds from it; the
  * build forks to four test gates in a column, each checking one spec item,
  * and they meet again at the join, so the build ships to prod, the Mars
  * Workbench app, only when every gate passes. One failing sends the build
- * back along REDO. Drawn either playing, on its first frame with its
- * animations, or as the still frame of the first round failing.
+ * back along REDO. Drawn either playing, as layers of still parts
+ * with its moving parts laid between them, or as the still frame of the
+ * first round failing, in one SVG.
  */
 export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
   const playing = isPlaying(kind);
@@ -191,47 +208,34 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     </>
   );
 
-  /**
-   * REDO in its two states (spec SBA-4): grey at rest, and red from the
-   * join's red ring until the signal is back in the harness. While the
-   * drawing plays the red one lies over the grey one and shows only then;
-   * the still frame, the moment the build goes back, shows the red one.
-   */
-  const renderRedoState = (quiet: ReactNode, active: ReactNode) =>
-    playing ? (
-      <>
-        {quiet}
-        <g opacity={0}>
-          <animate
-            {...timing}
-            attributeName="opacity"
-            {...switchesAt([joinRingLights, redoArrives], 0, playLength)}
-          />
-          {active}
-        </g>
-      </>
-    ) : (
-      active
-    );
-
-  const renderWayBack = () => {
-    const head = `M${HARNESS_X + 3.5} ${REDO_TIP_Y + 4.5}L${HARNESS_X} ${REDO_TIP_Y}L${HARNESS_X - 3.5} ${REDO_TIP_Y + 4.5}`;
-    return renderRedoState(
-      <>
-        <path className={PEN.quietRedo} d={REDO_PATH} />
-        <path className={PEN.quietRedoHead} d={head} />
-      </>,
+  const wayBackHead = `M${HARNESS_X + 3.5} ${REDO_TIP_Y + 4.5}L${HARNESS_X} ${REDO_TIP_Y}L${HARNESS_X - 3.5} ${REDO_TIP_Y + 4.5}`;
+  /** The way back to the harness, red while the build goes back, grey at rest */
+  const renderWayBack = (red: boolean) =>
+    red ? (
       <>
         <path className={PEN.redo} d={REDO_PATH} />
-        <path className={DRAWING_PEN.fineAccentLine} d={head} />
-      </>,
+        <path className={DRAWING_PEN.fineAccentLine} d={wayBackHead} />
+      </>
+    ) : (
+      <>
+        <path className={PEN.quietRedo} d={REDO_PATH} />
+        <path className={PEN.quietRedoHead} d={wayBackHead} />
+      </>
     );
-  };
+  const renderRedoLabel = (red: boolean) => (
+    <text
+      className={red ? PEN.redoLabel : PEN.quietRedoLabel}
+      {...REDO_LABEL_PLACE}
+    >
+      REDO
+    </text>
+  );
 
   const renderStele = () => (
     <>
-      <path
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineBox}
         d="M12 300L12 96Q12 70 62 70Q112 70 112 96L112 300Z"
       />
       <text className={PEN.specTitle} x={62} y={96.4} textAnchor="middle">
@@ -277,8 +281,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
           </g>
         );
       })}
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={6}
         y={300}
         width={112}
@@ -288,8 +293,9 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
     </>
   );
 
-  const renderHarness = () => (
-    <g>
+  /** The harness's box and label; its dashed box and Claude sit over it */
+  const renderHarnessBox = () => (
+    <>
       <text
         className={DRAWING_PEN.label}
         x={HARNESS_X}
@@ -298,66 +304,54 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       >
         HARNESS
       </text>
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={HARNESS_LEFT}
         y={HARNESS_TOP}
         width={HARNESS_RIGHT - HARNESS_LEFT}
         height={HARNESS_BOTTOM - HARNESS_TOP}
         rx={3}
       />
-      {/* Its dashed box runs while Claude builds (spec MO-2-1, MO-2-3) */}
-      <rect
-        className={PEN.boundary}
-        x={HARNESS_LEFT + 6}
-        y={HARNESS_TOP + 6}
-        width={48}
-        height={48}
-        rx={2}
-      >
-        {playing && (
-          <animate
-            {...timing}
-            attributeName="stroke-dashoffset"
-            calcMode="linear"
-            values="0;0;-21;-21;-42;-42"
-            keyTimes={keyTimesOf(
-              [
-                0,
-                harnessRuns,
-                roundOneDeparts,
-                redoArrives,
-                roundTwoDeparts,
-                playLength,
-              ],
-              playLength,
-            )}
-          />
-        )}
-      </rect>
-      <ClaudeIcon left={HARNESS_LEFT + 10} top={HARNESS_TOP + 10} />
-    </g>
+    </>
+  );
+  const renderStillDashes = () => (
+    <Shape
+      as="rect"
+      pen={PEN.boundary}
+      x={HARNESS_LEFT + 6}
+      y={HARNESS_TOP + 6}
+      width={48}
+      height={48}
+      rx={2}
+    />
+  );
+  const renderClaude = () => (
+    <ClaudeIcon left={HARNESS_LEFT + 10} top={HARNESS_TOP + 10} />
   );
 
   /** Each gate's line, whole in every frame: in from the fork, out to the join */
   const renderGateLines = () =>
     GATES.map(({name, rowY}) => (
       <g key={name}>
-        <path
-          className={DRAWING_PEN.fineLine}
+        <Shape
+          as="path"
+          pen={DRAWING_PEN.fineLine}
           d={`M${HARNESS_RIGHT} ${MIDDLE_Y}L${FORK_X} ${MIDDLE_Y}L${FORK_X} ${rowY}L${GATE_LEFT} ${rowY}`}
         />
-        <path
-          className={DRAWING_PEN.fineLine}
+        <Shape
+          as="path"
+          pen={DRAWING_PEN.fineLine}
           d={`M${GATE_RIGHT} ${rowY}L${JOIN_BUS_X} ${rowY}L${JOIN_BUS_X} ${MIDDLE_Y}L${JOIN_X - JOIN_RADIUS} ${MIDDLE_Y}`}
         />
       </g>
     ));
 
   const renderJoin = () => (
-    <g>
-      <circle
-        className={DRAWING_PEN.fineBox}
+    <>
+      <Shape
+        as="circle"
+        pen={DRAWING_PEN.fineBox}
         cx={JOIN_X}
         cy={MIDDLE_Y}
         r={JOIN_RADIUS}
@@ -370,26 +364,11 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       >
         &amp;
       </text>
-      {playing && (
-        <circle
-          className={PEN.ring}
-          cx={JOIN_X}
-          cy={MIDDLE_Y}
-          r={10.5}
-          opacity={0}
-        >
-          <animate
-            {...timing}
-            attributeName="opacity"
-            {...lightUp(joinRingLights, JOIN_RING)}
-          />
-        </circle>
-      )}
-    </g>
+    </>
   );
 
   const renderProd = () => (
-    <g>
+    <>
       <WorkbenchIcon left={PROD_LEFT} top={MIDDLE_Y - 20} />
       <text
         className={DRAWING_PEN.label}
@@ -399,7 +378,93 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
       >
         PROD
       </text>
-      {playing && (
+    </>
+  );
+
+  /** What sits under the harness's dashed box: me and the stele, the lines, and the way back */
+  const renderUnderneath = (redWayBack: boolean) => (
+    <>
+      {/* Me, writing the spec */}
+      <MePersona centreX={62} centreY={28} radius={14} />
+      <Shape as="path" pen={DRAWING_PEN.fineLine} d="M62 44L62 66" />
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d="M58.5 61.5L62 66L65.5 61.5"
+      />
+      <text className={DRAWING_PEN.label} x={70} y={58}>
+        WRITE
+      </text>
+      {renderStele()}
+
+      {/* The spec into the harness */}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d={`M${SPEC_ARROW_START} ${MIDDLE_Y}L${SPEC_ARROW_END} ${MIDDLE_Y}`}
+      />
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d={`M${SPEC_ARROW_END - 4.5} ${MIDDLE_Y + 3.5}L${SPEC_ARROW_END} ${MIDDLE_Y}L${SPEC_ARROW_END - 4.5} ${MIDDLE_Y - 3.5}`}
+      />
+      {renderHarnessBox()}
+
+      {/* The fork to the gates, and the join */}
+      <text className={DRAWING_PEN.label} x={284} y={80} textAnchor="middle">
+        TESTS
+      </text>
+      {renderGateLines()}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d={`M${SHIP_START} ${MIDDLE_Y}L388 ${MIDDLE_Y}`}
+      />
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
+        d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
+      />
+
+      {/* The way back, from the join to the harness */}
+      {renderWayBack(redWayBack)}
+    </>
+  );
+
+  /** What the signals run under, so they go in and out of it: the gates, the join, the app and REDO's label */
+  const renderOverhead = (redLabel: boolean) => (
+    <>
+      {GATES.map(gate => (
+        <TestGate key={gate.name} gate={gate} kind={kind} />
+      ))}
+      {renderJoin()}
+      {renderProd()}
+      {/* REDO, on the way back */}
+      <rect className={DRAWING_PEN.paper} {...REDO_LABEL_BOX} rx={3} />
+      {renderRedoLabel(redLabel)}
+    </>
+  );
+
+  /** The moving parts over the overhead layer: the locks and cross, the two rings, and REDO turning red */
+  const renderLights = () => (
+    <>
+      {GATES.map(gate => (
+        <GateLockParts key={gate.name} gate={gate} />
+      ))}
+      <MovingPart
+        box={JOIN_RING_BOX}
+        parent={CASE_DRAWING_BOX}
+        motions={[lightUp(joinRingLights, JOIN_RING)]}
+        playLength={playLength}
+      >
+        <circle className={PEN.ring} cx={JOIN_X} cy={MIDDLE_Y} r={10.5} />
+      </MovingPart>
+      <MovingPart
+        box={PROD_RING_BOX}
+        parent={CASE_DRAWING_BOX}
+        motions={[lightUp(shipArrives, PROD_RING)]}
+        playLength={playLength}
+      >
         <rect
           className={PEN.shipRing}
           x={PROD_LEFT - 3.5}
@@ -407,82 +472,51 @@ export const SpecBoundAutonomyScene = ({kind}: SpecBoundAutonomySceneProps) => {
           width={47}
           height={47}
           rx={11.5}
-          opacity={0}
-        >
-          <animate
-            {...timing}
-            attributeName="opacity"
-            {...lightUp(shipArrives, PROD_RING)}
-          />
-        </rect>
-      )}
-    </g>
+        />
+      </MovingPart>
+      <MovingPart
+        box={REDO_LABEL_BOX}
+        parent={CASE_DRAWING_BOX}
+        motions={[redoTurnsRed()]}
+        playLength={playLength}
+      >
+        {renderRedoLabel(true)}
+      </MovingPart>
+    </>
   );
+
+  // The still frame: the moment the first round fails and the build goes back
+  if (!playing) {
+    return (
+      <>
+        {renderUnderneath(true)}
+        {renderStillDashes()}
+        {renderClaude()}
+        {renderOverhead(true)}
+      </>
+    );
+  }
 
   return (
     <>
-      {/* Me, writing the spec */}
-      <MePersona centreX={62} centreY={28} radius={14} />
-      <path className={DRAWING_PEN.fineLine} d="M62 44L62 66" />
-      <path className={DRAWING_PEN.fineLine} d="M58.5 61.5L62 66L65.5 61.5" />
-      <text className={DRAWING_PEN.label} x={70} y={58}>
-        WRITE
-      </text>
-      {renderStele()}
-
-      {/* The spec into the harness */}
-      <path
-        className={DRAWING_PEN.fineLine}
-        d={`M${SPEC_ARROW_START} ${MIDDLE_Y}L${SPEC_ARROW_END} ${MIDDLE_Y}`}
-      />
-      <path
-        className={DRAWING_PEN.fineLine}
-        d={`M${SPEC_ARROW_END - 4.5} ${MIDDLE_Y + 3.5}L${SPEC_ARROW_END} ${MIDDLE_Y}L${SPEC_ARROW_END - 4.5} ${MIDDLE_Y - 3.5}`}
-      />
-      {renderHarness()}
-
-      {/* The fork to the gates, and the join */}
-      <text className={DRAWING_PEN.label} x={284} y={80} textAnchor="middle">
-        TESTS
-      </text>
-      {renderGateLines()}
-      <path
-        className={DRAWING_PEN.fineLine}
-        d={`M${SHIP_START} ${MIDDLE_Y}L388 ${MIDDLE_Y}`}
-      />
-      <path
-        className={DRAWING_PEN.fineLine}
-        d={`M383.5 ${MIDDLE_Y + 3.5}L388 ${MIDDLE_Y}L383.5 ${MIDDLE_Y - 3.5}`}
-      />
-
-      {/* The way back, from the join to the harness (spec SBA-4) */}
-      {renderWayBack()}
-
-      {/* The signals run under the gates, the join and the app, so they go in and out of them */}
-      {playing && renderSignals()}
-      {GATES.map(gate => (
-        <TestGate key={gate.name} gate={gate} kind={kind} />
-      ))}
-      {renderJoin()}
-      {renderProd()}
-
-      {/* REDO, on the way back */}
-      <rect
-        className={DRAWING_PEN.paper}
-        x={250}
-        y={314}
-        width={38}
-        height={14}
-        rx={3}
-      />
-      {renderRedoState(
-        <text className={PEN.quietRedoLabel} {...REDO_LABEL_PLACE}>
-          REDO
-        </text>,
-        <text className={PEN.redoLabel} {...REDO_LABEL_PLACE}>
-          REDO
-        </text>,
-      )}
+      <DrawingLayer canvas={CASE_DRAWING_CANVAS}>
+        {renderUnderneath(false)}
+      </DrawingLayer>
+      <MovingPart
+        box={REDO_BOX}
+        parent={CASE_DRAWING_BOX}
+        motions={[redoTurnsRed()]}
+        playLength={playLength}
+      >
+        {renderWayBack(true)}
+      </MovingPart>
+      <HarnessDashes />
+      <DrawingLayer canvas={CASE_DRAWING_CANVAS}>{renderClaude()}</DrawingLayer>
+      {renderSignals()}
+      <DrawingLayer canvas={CASE_DRAWING_CANVAS}>
+        {renderOverhead(false)}
+      </DrawingLayer>
+      {renderLights()}
     </>
   );
 };

@@ -10,6 +10,7 @@ Every page and every theme follows these rules:
 - Black and white are the background and the text, each the other's contrast.
 - Red is the accent.
 - Every other colour is only a small touch.
+- The lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold ([themes.md](./themes.md) › Drawing lines).
 - Details may be refined, such as the role words in About, but the body stays simple and keeps visual consistency.
 
 What "black and white" means:
@@ -40,7 +41,7 @@ Two themes, **paper** (light) and **ink** (dark), over one variable contract: bl
 ## Motifs
 
 - **The seal**: the page's signature, in the accent red.
-- **Complexity figures**: one per case, Before → After, drawn in the same ink as the page (React SVG components, not images, so they follow the theme and the fonts).
+- **Complexity figures**: one per case, Before → After, drawn in the page's palette, their lines with the drawings' gold halo (React SVG components, not images, so they follow the theme and the fonts).
 
 ## Drawings
 
@@ -244,4 +245,33 @@ phone width (#115 R2).
 
 ## Motion
 
-Motion is small and short. Apart from the fireworks in the background, what moves on its own is held back: something may move without the reader doing anything only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver, or the grey wash drifting through its critical thinker. The paper never moves. Every transition uses the `ease` curve, and lasts longer the more of the page it changes: about 0.2 s for a change of colour or a label fading in or out, about 0.25 s for a control changing its shape or what it shows, and 0.4 to 0.45 s for the seal's stamp and the whole page fading to the other theme. A transition changes opacity or transform, and a colour or a size only where that is the change itself. `prefers-reduced-motion` turns every transition and animation off. A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
+Motion is small and short.
+
+### What moves on its own
+
+- The fireworks in the background.
+- Elsewhere, only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver, or the grey wash drifting through its critical thinker.
+- The paper never moves.
+
+### When it moves
+
+- What moves on its own moves only while it is in the window and the reader is in the page's window.
+- Scrolled away, or with the reader in another window or app, it pauses where it is, and goes on from there when it is back.
+- A drawing that moves plays at the screen's own rate. Its moving parts change only what the browser's compositor can play alone, a move, a turn, a scale or a fade, so the page's main thread does next to nothing while it plays.
+
+### Transitions
+
+- Every transition uses the `ease` curve.
+- A transition lasts longer the more of the page it changes:
+  - about 0.2 s for a change of colour, or a label fading in or out;
+  - about 0.25 s for a control changing its shape or what it shows;
+  - 0.4 to 0.45 s for the seal's stamp, and for the whole page fading to the other theme.
+- A transition changes opacity or transform, and a colour or a size only where that is the change itself.
+
+### Reduced motion
+
+`prefers-reduced-motion` turns every transition and animation off.
+
+### Where the rest lives
+
+A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).

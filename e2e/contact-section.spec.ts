@@ -4,13 +4,13 @@
 // by the component tests (test/README.md › Which layer).
 import {expect} from '@playwright/test';
 import {
-  V1_PATH,
+  HOME_PATH,
   expectAtBottom,
   headerLinks,
   isPhone,
-  openV1Page,
+  openHomePage,
   test,
-} from '../test/v1Page';
+} from '../test/homePage';
 
 /** Two of the addresses, as the spec writes them (CT-4) */
 const EMAIL_ADDRESS = 'cljmars@gmail.com';
@@ -20,7 +20,7 @@ const GITHUB_URL = 'https://github.com/marsuu1994';
 test('contact-section:J1 contact-section:J1-1 contact-section:J1-2 contact-section:J1-3 contact-section:J1-4 contact-section:J2 contact-section:J2-1 reaching Mars: to Contact, point at GitHub, open it in a new tab, then write an email', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('click Contact in the header: the page scrolls to the bottom, to Contact', async () => {
     await headerLinks(page).getByText('Contact', {exact: true}).click();
@@ -52,7 +52,7 @@ test('contact-section:J1 contact-section:J1-1 contact-section:J1-2 contact-secti
     await newTab.waitForLoadState();
     expect(newTab.url()).toBe(GITHUB_URL);
     await newTab.close();
-    expect(page.url()).toContain(V1_PATH);
+    expect(new URL(page.url()).pathname).toBe(HOME_PATH);
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
   });
 

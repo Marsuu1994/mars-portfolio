@@ -1,42 +1,60 @@
-import {Theme, readTheme, subscribeToTheme} from '../theme/currentTheme';
 import {
   DRAW_MARGIN,
   FIREWORK_OPACITY,
   FIREWORK_SIZE,
-  FIREWORKS_AVOID_SELECTOR,
-  FIREWORKS_SHEET_SELECTOR,
   FRAME_MS,
-  MAX_PIXEL_RATIO,
 } from './constants';
-import {REDUCED_MOTION_QUERY} from '../motion';
-import {DESKTOP_QUERY} from '../screens';
+import {planFrame} from '../frameRate';
 import {drawFirework} from './drawFirework';
 import {
   type Firework,
-  type Pane,
-  avoidArea,
-  canvasPanes,
   createFirework,
   findSpot,
   fireworkColour,
   isOnScreen,
   launchZones,
   mostOnScreen,
-  planFrame,
   planLaunches,
   stillFireworkCount,
   widthOf,
 } from './fireworkGeometry';
+import type {FireworksLayout, FireworksViewport} from './fireworksMessages';
 
 interface Surface {
-  canvas: HTMLCanvasElement;
-  context: CanvasRenderingContext2D;
+  canvas: OffscreenCanvas;
+  context: OffscreenCanvasRenderingContext2D;
+}
+
+interface EngineStart {
+  canvases: OffscreenCanvas[];
+  /** Reduced motion: still fireworks cover the whole page */
+  still: boolean;
+  isInk: boolean;
+  viewport: FireworksViewport;
+  layout: FireworksLayout;
+  /** Asks the page for its layout, which comes back through `layout()` */
+  requestLayout: () => void;
 }
 
 /**
- * Runs the pencil fireworks on `canvases` until the returned function stops
- * them. Each canvas is the window's height and covers a pane of its width:
- * on desktop the margins beside the sheet, on a phone the whole width.
+ * The frame loop's clock: the screen's frames where the worker has them,
+ * else a timer at the most frames a second.
+ */
+const requestFrame = (callback: (timestamp: number) => void) =>
+  typeof requestAnimationFrame === 'function'
+    ? requestAnimationFrame(callback)
+    : self.setTimeout(() => callback(performance.now()), FRAME_MS);
+
+const cancelFrame = (frame: number) => {
+  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
+  else self.clearTimeout(frame);
+};
+
+/**
+ * Runs the pencil fireworks on `canvases`, in the worker that draws them.
+ * Each canvas is the window's height and covers a pane of its width: on
+ * desktop the margins beside the sheet, on a phone the whole width. The page
+ * tells the engine what it can't read itself through the methods it returns.
  *
  * With motion allowed, fireworks go off one after another in a frame loop of
  * at most 60 frames a second, which stops when the window loses focus: the
@@ -45,26 +63,27 @@ interface Surface {
  * Fireworks that aren't moving are drawn again only when the page scrolls or
  * the theme changes.
  */
-export const startFireworks = (canvases: HTMLCanvasElement[]) => {
+export const startFireworksEngine = ({
+  canvases,
+  still,
+  isInk: startsInk,
+  viewport: firstViewport,
+  layout: firstLayout,
+  requestLayout,
+}: EngineStart) => {
   const surfaces = canvases.flatMap((canvas): Surface[] => {
     const context = canvas.getContext('2d');
     return context ? [{canvas, context}] : [];
   });
-  if (surfaces.length === 0) return () => {};
 
   const random = Math.random;
-  // At desktop width and up, the fireworks go off only in the sheet's margins
-  const desktop = window.matchMedia(DESKTOP_QUERY);
-  const still = window.matchMedia(REDUCED_MOTION_QUERY).matches;
-  let width = 0;
-  let height = 0;
-  let pixelRatio = 1;
-  let sheetLeft = 0;
-  let sheetRight = 0;
-  let panes: Pane[] = [];
-  let isInk = readTheme() === Theme.Ink;
+  let viewport = firstViewport;
+  let scrollY = firstLayout.scrollY;
+  let isInk = startsInk;
   let colours = new WeakMap<Firework, string>();
   let live: Firework[] = [];
+  /** When fireworks waiting for the page's layout go off, on the fireworks' clock */
+  let waiting: number[] = [];
   let lastLaunch = 0;
   let frame = 0;
   /** Whether the frame loop runs: motion allowed, and the window hasn't lost focus */
@@ -80,26 +99,25 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
   let lastFrame = Number.NEGATIVE_INFINITY;
   let drawnAt = 0;
 
-  const widthKey = () => widthOf(desktop.matches);
+  const widthKey = () => widthOf(viewport.isDesktop);
 
-  const launch = (born: number, wholePage: boolean) => {
-    const {scrollY} = window;
+  const launch = (
+    born: number,
+    wholePage: boolean,
+    layout: FireworksLayout,
+  ) => {
+    const {width, height, isDesktop, sheetLeft, sheetRight} = viewport;
+    const {scrollY: layoutScrollY, pageHeight, avoid} = layout;
     const zones = launchZones({
-      isDesktop: desktop.matches,
+      isDesktop,
       viewportWidth: width,
       viewportHeight: height,
-      scrollY,
-      pageHeight: document.documentElement.scrollHeight,
+      scrollY: layoutScrollY,
+      pageHeight,
       sheetLeft,
       sheetRight,
       wholePage,
     });
-    const avoid = desktop.matches
-      ? []
-      : Array.from(document.querySelectorAll(FIREWORKS_AVOID_SELECTOR))
-          .map(element => element.getBoundingClientRect())
-          .filter(rect => rect.width > 0)
-          .map(rect => avoidArea(rect, scrollY));
     const size = FIREWORK_SIZE[widthKey()];
     const spot = findSpot({zones, avoid, others: live, size, random});
     if (spot) live.push(createFirework(spot, size, born, random));
@@ -115,7 +133,7 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
 
   /** Draw each canvas's fireworks as they are at `now`, on the fireworks' clock. */
   const render = (now: number) => {
-    const {scrollY} = window;
+    const {height, pixelRatio, panes} = viewport;
     const opacity = FIREWORK_OPACITY[widthKey()];
     surfaces.forEach(({canvas, context}, index) => {
       context.setTransform(1, 0, 0, 1, 0, 0);
@@ -149,48 +167,52 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
   };
 
   const tick = (timestamp: number) => {
-    frame = window.requestAnimationFrame(tick);
+    frame = requestFrame(tick);
     if (starting) {
       clockOffset = timestamp - drawnAt - FRAME_MS;
       starting = false;
     }
     const now = timestamp - clockOffset;
-    const {due, lastFrame: beat} = planFrame(now, lastFrame);
+    const {due, lastFrame: beat} = planFrame(now, lastFrame, FRAME_MS);
     lastFrame = beat;
     if (!due) return;
     live = live.filter(({born, life}) => now - born < life);
-    const onScreen = live.filter(firework =>
-      isOnScreen(firework, window.scrollY, height),
-    ).length;
+    // Fireworks waiting for the page's layout count as on screen, so none are planned twice
+    const onScreen =
+      live.filter(firework => isOnScreen(firework, scrollY, viewport.height))
+        .length + waiting.length;
     const {
       count,
       stagger,
       lastLaunch: nextLaunch,
     } = planLaunches({
       onScreen,
-      most: mostOnScreen(desktop.matches),
+      most: mostOnScreen(viewport.isDesktop),
       now,
       lastLaunch,
       random,
     });
     lastLaunch = nextLaunch;
-    for (let i = 0; i < count; i++) launch(now + i * stagger, false);
+    if (count > 0) {
+      if (waiting.length === 0) requestLayout();
+      for (let i = 0; i < count; i++) waiting.push(now + i * stagger);
+    }
     render(now);
   };
 
   /** Start the frame loop: the fireworks carry on from where they stood. */
   const play = () => {
-    if (playing) return;
+    if (still || playing) return;
     playing = true;
     starting = true;
-    frame = window.requestAnimationFrame(tick);
+    frame = requestFrame(tick);
   };
 
   /** Stop the frame loop: the fireworks stand where they are (spec MO-10). */
   const stand = () => {
     if (!playing) return;
     playing = false;
-    window.cancelAnimationFrame(frame);
+    cancelFrame(frame);
   };
 
   /** Draw standing fireworks again, so they scroll with the page and change colour with the theme. */
@@ -198,11 +220,11 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
     if (!playing) render(drawnAt);
   };
 
-  const coverPageWithStillFireworks = () => {
+  const coverPageWithStillFireworks = (layout: FireworksLayout) => {
     const count = stillFireworkCount(
-      mostOnScreen(desktop.matches),
-      document.documentElement.scrollHeight,
-      height,
+      mostOnScreen(viewport.isDesktop),
+      layout.pageHeight,
+      viewport.height,
     );
     const now = performance.now();
     for (
@@ -210,69 +232,60 @@ export const startFireworks = (canvases: HTMLCanvasElement[]) => {
       attempt < count * 3 && live.length < count;
       attempt++
     ) {
-      launch(now, true);
+      launch(now, true, layout);
     }
     render(now);
   };
 
-  const resize = () => {
-    const {devicePixelRatio, innerWidth, innerHeight} = window;
-    pixelRatio = Math.min(MAX_PIXEL_RATIO, devicePixelRatio || 1);
-    width = innerWidth;
-    height = innerHeight;
-    const {left = 0, right = width} =
-      document
-        .querySelector(FIREWORKS_SHEET_SELECTOR)
-        ?.getBoundingClientRect() ?? {};
-    sheetLeft = left;
-    sheetRight = right;
-    panes = canvasPanes({
-      isDesktop: desktop.matches,
-      viewportWidth: width,
-      sheetLeft,
-      sheetRight,
-    });
+  const resize = (nextViewport: FireworksViewport, layout: FireworksLayout) => {
+    viewport = nextViewport;
+    scrollY = layout.scrollY;
+    const {height, pixelRatio, panes} = viewport;
     surfaces.forEach(({canvas}, index) => {
-      const {left: paneLeft, right: paneRight} = panes[index] ?? {
-        left: 0,
-        right: 0,
-      };
-      const paneWidth = Math.max(0, paneRight - paneLeft);
-      canvas.style.left = `${paneLeft}px`;
-      canvas.style.width = `${paneWidth}px`;
-      canvas.width = Math.round(paneWidth * pixelRatio);
+      const {left, right} = panes[index] ?? {left: 0, right: 0};
+      canvas.width = Math.round(Math.max(0, right - left) * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
     });
     live = [];
-    if (still) coverPageWithStillFireworks();
+    if (still) coverPageWithStillFireworks(layout);
   };
 
-  /* Fireworks already on screen change colour at once (spec MO-5). */
-  const unsubscribe = subscribeToTheme(() => {
-    isInk = readTheme() === Theme.Ink;
-    colours = new WeakMap();
-    redraw();
-  });
-
-  window.addEventListener('resize', resize);
-  window.addEventListener('scroll', redraw, {passive: true});
-  resize();
+  resize(firstViewport, firstLayout);
   /*
    * Fireworks start at once, without asking whether the window is focused: in
    * a frame, such as a preview's, the page reads as unfocused until clicked.
    */
-  if (!still) {
-    window.addEventListener('focus', play);
-    window.addEventListener('blur', stand);
-    play();
-  }
+  play();
 
-  return () => {
-    unsubscribe();
-    window.removeEventListener('resize', resize);
-    window.removeEventListener('scroll', redraw);
-    window.removeEventListener('focus', play);
-    window.removeEventListener('blur', stand);
-    window.cancelAnimationFrame(frame);
+  return {
+    resize,
+    scroll: (nextScrollY: number) => {
+      scrollY = nextScrollY;
+      redraw();
+    },
+    /** The page's layout came back: the fireworks waiting for it go off. */
+    layout: (layout: FireworksLayout) => {
+      scrollY = layout.scrollY;
+      const born = waiting;
+      waiting = [];
+      for (const time of born) launch(time, false, layout);
+    },
+    /* Fireworks already on screen change colour at once. */
+    theme: (nextIsInk: boolean) => {
+      isInk = nextIsInk;
+      colours = new WeakMap();
+      redraw();
+    },
+    play,
+    stand,
+    /** What each canvas shows now; null for one with no pixels */
+    frames: () =>
+      Promise.all(
+        surfaces.map(({canvas}) =>
+          canvas.width > 0 && canvas.height > 0
+            ? createImageBitmap(canvas)
+            : null,
+        ),
+      ),
   };
 };

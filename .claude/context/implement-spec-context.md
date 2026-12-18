@@ -2,7 +2,7 @@
 
 # Implementation context
 
-What the `implement-spec` skill and the `implement-spec-reviewer` agent both read: the skill to build a page's spec items and their tests, the agent to check them. This file points to where each rule lives (AGENTS.md › Adding a rule) and lists the inputs; what the skill and the agent each do is in their own files.
+What the `implement-spec` and `change-spec` skills and the `implement-spec-reviewer` agent read: the skills to build a page's spec items and their tests, the agent to check them. This file points to where each rule lives (AGENTS.md › Adding a rule) and lists the inputs; what the skill and the agent each do is in their own files.
 
 ## The standard
 
@@ -13,7 +13,7 @@ What the `implement-spec` skill and the `implement-spec-reviewer` agent both rea
 
 ## The inputs
 
-- **The page's spec**, `design/specs/<page>.md`: its items still marked *(pending)* or *(removing)* are the change's scope.
-- **The decided mockup**, `design/mockup/mockup-<area>.html`, for what the spec leaves to it (`design/specs/README.md` › What a spec doesn't say): the layout, the copy, the spacing, the colours, the icons.
+- **The page's spec**, `design/specs/<page>.md`: its items still marked *(pending)* or *(removing)* are the change's scope; for the `change-spec` skill, the IDs it names.
+- **The decided mockup**, `design/mockup/mockup-<area>.html`, or, with no mockup, the owner's words the change came from (the `change-spec` skill), for what the spec leaves to it (`design/specs/README.md` › What a spec doesn't say): the layout, the copy, the spacing, the colours, the icons.
 - **The questions the spec left open**: the `feature-implement` issue, and the review log of the PR that wrote the spec, `reviews/pr-<NNN>.md`.
 - **The change**: `git diff <base>`, where the base is usually `main`.

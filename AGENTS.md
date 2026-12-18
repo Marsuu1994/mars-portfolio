@@ -13,7 +13,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
 - Interactive components: Radix Primitives (Styling)
-- Tests: Vitest (unit, and component in browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes)
+- Tests: Vitest (unit, and component in Chromium's browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes, in Chromium and WebKit)
 - Language: TypeScript
 
 ## Project Structure
@@ -28,9 +28,9 @@ src/
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the site's own ESLint rules
+scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job and remind a session how a spec change is made
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
@@ -97,8 +97,10 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
 
 - `ui-verifier`: the browser check (UI Workflow).
-- `write-spec-reviewer`: a spec change written from a design, by the `write-spec` skill.
-- `implement-spec-reviewer`: a change that builds spec items, by the `implement-spec` skill, before the push.
+- `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
+- `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+
+A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
 ## UI Workflow
 
@@ -109,13 +111,49 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
   - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
   - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
   - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
+- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them. The same skill runs whenever any other task changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
 
-- **Living docs are for the owner to re-orient, not the agent's work record.** README Current State and everything under `design/` say what the site is now; what's still open is in the issues. Write at the doc's altitude; length doesn't scale with diff size; rewrite the sentence that is now wrong instead of appending a paragraph. Completeness lives in PR descriptions and the git history.
-- **A living doc states its rules as a summary.** It quotes no message of the owner's and dates nothing as "the owner, <date>"; where a rule came from lives in its spike and the PR's review log.
-- **Docs and code comments are written for a person.** Whole sentences: say who does what and when, not noun phrases or shorthand; give a term its meaning the first time it appears. When a description runs long and splits along its own structure, make it a list with `name: description` per item.
+Docs are written for the owner to read; agents read them too.
+
+- **Each doc has one job**:
+  - AGENTS.md: the rules every task needs, and the index of where the rest live.
+  - A directory's README: the rules for its kind of file, or a map of the folder.
+  - A spec: what a page does.
+  - A skill: its steps.
+  - An agent: its brief and its verdict.
+  - A context file: pointers only.
+  - Content that isn't this doc's job moves to the doc whose job it is.
+- **Say what is true now**:
+  - README Current State and everything under `design/` say what the site is now.
+  - What's still open lives in the issues.
+  - No work record, no quoted messages, no dates.
+  - Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
+- **Rewrite, don't append**:
+  - Change the sentence that is now wrong, and delete what no longer applies.
+  - A new rule rewrites the one it overlaps (› Adding a rule).
+  - Length doesn't grow with the diff.
+- **Headings and bullets**:
+  - One heading per topic.
+  - One bullet per point, `name: description` when it has a name.
+  - Two list levels at most, and no more than two paragraphs in a row.
+- **Plain words**:
+  - Short sentences, one idea each.
+  - Say who does what and when.
+  - Give a term its meaning the first time it appears.
+  - Code comments follow this too.
+- **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
+- **Bad and good from this repo**, one pair per rule at most.
+- **Each doc has a word budget** (`scripts/docBudgets.json`):
+  - Never squeeze a change to fit it.
+  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
+- **`npm run check:docs` holds the shape**:
+  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
+  - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
+
+Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
 
 ## Page structure
 
@@ -161,13 +199,31 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored). **ESLint owns correctness**: no `any`, no `console.log` (`console.error` / `warn` allowed), named exports and `const` arrow components (Next.js convention files excepted), one component per file, no single-letter names, every promise awaited, and destructuring; the site's own rules live in `scripts/eslint/`.
-- CI runs `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, the Vitest suite and the Playwright suite — run all but Playwright before pushing (Version Control).
+- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored).
+- **ESLint owns correctness**; the site's own rules live in `scripts/eslint/`:
+  - no `any`;
+  - no `console.log` (`console.error` / `warn` allowed);
+  - named exports and `const` arrow components (Next.js convention files excepted);
+  - one component per file;
+  - no single-letter names;
+  - every promise awaited;
+  - destructuring (Coding Conventions › General);
+  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
+- **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
+  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md` › e2e).
+  - Run all but Playwright before pushing (Version Control).
 
 ## Version Control
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
-- **Remote sessions** (cloud containers): commit and push with `git push -u origin <branch>` without asking; once a PR is open, subscribe to its activity and see it through: red CI and review comments are the session's to fix.
+- **Remote sessions** (cloud containers):
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking.
+  - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
+  - Merge: when the owner says **合并** (or "merge") in the session, the session:
+    1. merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict; otherwise it says what blocks the merge and stops;
+    2. stops watching the PR;
+    3. reports the merge in one line;
+    4. archives itself. GitHub deletes the merged branch.
 - Never commit or push to `main`; changes land through pull requests.
 - **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
 - **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
@@ -176,7 +232,7 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
   2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
-  4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
+  4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Commands
@@ -193,8 +249,10 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
+npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
+npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only
-npm run test:e2e     # Playwright: every page, both widths, both themes (CI); reuses a running dev server
+npm run test:e2e     # Playwright: every page, both widths, both themes, in Chromium and WebKit (CI); reuses a running dev server
 ```

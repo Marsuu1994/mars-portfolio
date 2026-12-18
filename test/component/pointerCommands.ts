@@ -3,8 +3,8 @@
  * Browser commands a component test calls through `commands` from
  * `vitest/browser`, for what `userEvent` can't do: hold the mouse button
  * down on an element, so a test can read how it looks while it is pressed
- * (`:active`), then let go; and swipe sideways across one, with a finger or
- * on a trackpad.
+ * (`:active`), then let go; swipe sideways across one, with a finger or on a
+ * trackpad; and rest the pointer in a corner, away from what a test points at.
  */
 import type {BrowserCommand} from 'vitest/node';
 import {swipeWithFinger} from '../fingerSwipe';
@@ -20,6 +20,16 @@ const holdPointer: BrowserCommand<[selector: string]> = async (
   if (!box) throw new Error(`Nothing to press at ${selector}`);
   await context.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await context.page.mouse.down();
+};
+
+/**
+ * Moves the mouse to the window's top-left corner. The mouse stays where the
+ * last test left it, and a part a new test renders under it would start out
+ * pointed at.
+ */
+const restPointer: BrowserCommand<[]> = async context => {
+  if (!('page' in context)) throw new Error('Needs the Playwright provider');
+  await context.page.mouse.move(0, 0);
 };
 
 /** Lets go of the mouse button that holdPointer pressed. */
@@ -58,12 +68,18 @@ const swipeSideways: BrowserCommand<
   await session.detach();
 };
 
-export const pointerCommands = {holdPointer, releasePointer, swipeSideways};
+export const pointerCommands = {
+  holdPointer,
+  releasePointer,
+  restPointer,
+  swipeSideways,
+};
 
 declare module 'vitest/browser' {
   interface BrowserCommands {
     holdPointer: (selector: string) => Promise<void>;
     releasePointer: () => Promise<void>;
+    restPointer: () => Promise<void>;
     swipeSideways: (
       selector: string,
       distance: number,

@@ -9,13 +9,13 @@ import {ROLE_WORDS_LABEL} from '../src/components/site/about-section/constants';
 import {SECTIONS} from '../src/content/sections';
 import {
   isPhone,
-  openV1Page,
+  openHomePage,
   pageIsInk,
   seal,
   sectionOf,
   sectionTitle,
   test,
-} from '../test/v1Page';
+} from '../test/homePage';
 
 const [ABOUT, WORKBENCH] = SECTIONS;
 
@@ -82,7 +82,7 @@ test('about-section:J1 about-section:J1-4 about-section:J1-5 about-section:J1-6 
   page,
 }) => {
   await page.emulateMedia({colorScheme: 'light'});
-  await openV1Page(page);
+  await openHomePage(page);
 
   await test.step('about-section:J1-4 about-section:J2-1 open the page: About shows the name, the punchline and the role words, and the Mars Workbench title shows in full below it', async () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(NAME);
@@ -135,7 +135,7 @@ test('about-section:PUN-2 about-section:PUN-2-1 about-section:PUN-2-2 the punchl
   const widths = isPhone(page)
     ? [360, 390, 430, 600, 899]
     : [900, 960, 1024, 1280, 1440, 1920];
-  await openV1Page(page);
+  await openHomePage(page);
   for (const width of widths) {
     await page.setViewportSize({width, height});
     await expect.poll(() => lineCount(page)).toBe(isPhone(page) ? 2 : 1);
@@ -145,7 +145,7 @@ test('about-section:PUN-2 about-section:PUN-2-1 about-section:PUN-2-2 the punchl
 test('about-section:PUN-1 about-section:ROLE-1-1 about-section:ROLE-1-4 about-section:ROLE-1-6 the punchline is drawn in a serif, software engineer in square pixel letters, perfectionist in carved capitals on its guide lines and code artist in an elegant serif italic, in the faces the build serves', async ({
   page,
 }) => {
-  await openV1Page(page);
+  await openHomePage(page);
   /** The face an element is drawn in, and whether the page has it loaded */
   const faceOf = (element: Element) => {
     const {fontFamily, fontStyle, fontWeight, fontSize} =

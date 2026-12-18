@@ -3,6 +3,7 @@
  * to the drawing pen.
  */
 import {playMoments} from './timeline';
+import {firmPen} from '../common/firmLine';
 
 /** A gate: the kind of test it names, the spec item it checks, its row, and whether it fails the first round */
 export interface Gate {
@@ -12,7 +13,7 @@ export interface Gate {
   failsFirstRound: boolean;
 }
 
-/** The gates, from top to bottom; INT fails the first round (spec SBA-2-2, MO-2-2) */
+/** The gates, from top to bottom; INT fails the first round */
 export const GATES: readonly Gate[] = [
   {name: 'UNIT', specId: 'ID-1', rowY: 105, failsFirstRound: false},
   {name: 'COMP', specId: 'ID-2', rowY: 161, failsFirstRound: false},
@@ -26,8 +27,11 @@ export const MOMENTS = playMoments(GATES.map(({rowY}) => rowY));
 /** What this drawing adds to the drawing pen */
 export const PEN = {
   /** The harness's inner boundary, dashed */
-  boundary:
-    'fill-none stroke-ink-soft stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_4]',
+  boundary: firmPen(
+    'fill-none stroke-line',
+    0.9,
+    '[stroke-linecap:round] [stroke-dasharray:3_4]',
+  ),
   /** SPEC, the stele's title: the drawing's largest and boldest word */
   specTitle: 'fill-ink font-mono text-[20px] font-extrabold tracking-[0.06em]',
   /** A spec item's ID, on the stele and in a gate */
@@ -36,10 +40,13 @@ export const PEN = {
   specText: 'fill-ink-soft font-sans text-[9.5px]',
   /** A failing gate's lock body, outlined in red */
   redBox: 'fill-card stroke-accent stroke-[0.9]',
-  /** A lock not yet tested: its shackle and its body, in ink */
-  untestedShackle:
-    'fill-none stroke-ink stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
-  untestedBox: 'fill-card stroke-ink stroke-[0.9]',
+  /** A lock not yet tested: its shackle and its body, a firm line with the gold halo */
+  untestedShackle: firmPen(
+    'fill-none stroke-line-strong',
+    0.9,
+    '[stroke-linecap:round] [stroke-linejoin:round]',
+  ),
+  untestedBox: firmPen('fill-card stroke-line-strong', 0.9),
   /** A lock that passed: its open shackle and its body, in green */
   passedShackle:
     'fill-none stroke-pass stroke-[0.9] [stroke-linecap:round] [stroke-linejoin:round]',
@@ -59,7 +66,7 @@ export const PEN = {
   ring: 'fill-none stroke-accent stroke-[1.2]',
   /** The green ring that lights PROD for a moment when the build ships */
   shipRing: 'fill-none stroke-pass stroke-[1.2]',
-  /** A signal, in the theme's ink, and the soft glow of the same colour around it */
-  signal: 'fill-ink',
-  signalGlow: 'fill-ink opacity-22',
+  /** A signal, a firm line with the gold halo, and the soft glow of the same colour around it */
+  signal: firmPen('fill-line-strong', 0),
+  signalGlow: firmPen('fill-line-strong', 0, 'opacity-22'),
 };
