@@ -20,6 +20,12 @@ export const MAX_BLOCK_WIDTH = 300;
 /** The longest sentence, in words: a CJK character counts half a word. */
 export const MAX_SENTENCE_WORDS = 30;
 
+/**
+ * The longest `description` a skill or an agent may have: what it does and
+ * when to use it. Its brief lives in its body (› The brief).
+ */
+export const MAX_DESCRIPTION_LENGTH = 600;
+
 /** The deepest list: a bullet and its sub-bullets, no deeper. */
 export const MAX_LIST_DEPTH = 2;
 
@@ -39,6 +45,8 @@ export const DOC_RULE = {
   HeadingLevel: 'heading-level',
   Pointer: 'pointer',
   Exemption: 'exemption',
+  DescriptionLength: 'description-length',
+  Budget: 'budget',
 } as const;
 export type DocRule = (typeof DOC_RULE)[keyof typeof DOC_RULE];
 
@@ -316,6 +324,44 @@ const touchesLines = (
     if (lines.has(line)) return true;
   }
   return false;
+};
+
+/** A skill's or an agent's front matter, whose `description` has a length limit */
+const DESCRIBED_DOCS = [
+  /^\.claude\/skills\/[^/]+\/SKILL\.md$/,
+  /^\.claude\/agents\/[^/]+\.md$/,
+];
+
+/**
+ * A skill's or an agent's `description` over the limit, when a change
+ * touches its line. Read in characters: Claude Code reads it to pick the
+ * agent, and the owner reads it too.
+ */
+export const findDescriptionProblems = (
+  path: string,
+  markdown: string,
+  changedLines: ReadonlySet<number>,
+): DocProblem[] => {
+  if (!DESCRIBED_DOCS.some(pattern => pattern.test(path))) return [];
+  const lines = markdown.split('\n');
+  if (lines[0] !== '---') return [];
+  const end = lines.indexOf('---', 1);
+  for (let index = 1; index < end; index++) {
+    const description = lines[index].match(/^description:\s*(.*)$/);
+    if (!description || !changedLines.has(index + 1)) continue;
+    const {length} = description[1];
+    if (length > MAX_DESCRIPTION_LENGTH) {
+      return [
+        {
+          path,
+          line: index + 1,
+          rule: DOC_RULE.DescriptionLength,
+          message: `a description of ${length} characters, over ${MAX_DESCRIPTION_LENGTH}: say what it does and when to use it; the brief goes in the body.`,
+        },
+      ];
+    }
+  }
+  return [];
 };
 
 /** How many blocks of a doc a change touches. */

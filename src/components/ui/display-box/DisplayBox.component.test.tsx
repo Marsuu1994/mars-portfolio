@@ -335,6 +335,36 @@ describe('display box', () => {
       expect(short.scrollHeight).toBeLessThanOrEqual(short.clientHeight);
     });
 
+    it('display-box:BOX-25 a name too long for one line of the seal strip wraps onto a second line, the two lines not touching, the red dot beside the first', async () => {
+      const LONG_NAME = 'Systems - Partner Center Email Flow';
+      await render(
+        <ComingSoonBanner>
+          <div className="w-[240px]">
+            <DisplayBox name={LONG_NAME} cases={[ONE_CASE]} />
+          </div>
+        </ComingSoonBanner>,
+      );
+      const [strip] = boxParts(LONG_NAME);
+      const [dot, nameLabel] = Array.from(strip.children);
+      const range = document.createRange();
+      range.selectNodeContents(nameLabel);
+      // A line's words are as tall as their glyphs, without the room between lines
+      const lines = Array.from(range.getClientRects()).filter(
+        (rect, index, rects) =>
+          rect.width > 0 &&
+          rects.findIndex(other => other.top === rect.top) === index,
+      );
+      expect(lines).toHaveLength(2);
+      const [first, second] = lines;
+      expect(second.top - first.bottom).toBeGreaterThan(0.5);
+      const dotBox = boxOf(dot);
+      const dotMiddle = dotBox.top + dotBox.height / 2;
+      expect(Math.abs(dotMiddle - (first.top + first.height / 2))).toBeLessThan(
+        1.5,
+      );
+      expect(dotBox.right).toBeLessThanOrEqual(first.left);
+    });
+
     it('display-box:BOX-8 display-box:BOX-8-1 display-box:BOX-8-2 display-box:A1 display-box:A2 View more opens the thing page when it has one, with no banner; when it has none yet, it shows the banner and the address stays the same', async () => {
       await renderBoxes();
       const addressAtRest = window.location.href;

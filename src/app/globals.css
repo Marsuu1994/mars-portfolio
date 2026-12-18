@@ -20,11 +20,10 @@
   --ink-muted: #6b665e;
   --ink-faint: #a9a49b;
   --wash: #e3dfd6;
-  /* the drawings' firm lines, a warm ink, and their faint gold halo (themes.md › Drawing lines) */
+  /* the drawings' firm lines, a warm ink, and the gold of their faint halo (themes.md › Drawing lines) */
   --line: #45392a;
   --line-strong: #3a3020;
-  --line-glow: drop-shadow(0 0 1.2px rgba(214, 178, 96, 0.5))
-    drop-shadow(0 0 3.5px rgba(214, 178, 96, 0.22));
+  --line-halo: #d6b260;
   /* lines, and the tint of a strip that is pointed at */
   --hairline: rgba(27, 26, 24, 0.12);
   --tint: rgba(27, 26, 24, 0.07);
@@ -64,8 +63,7 @@
     --wash: #33312e;
     --line: #f5eedb;
     --line-strong: #f5eedb;
-    --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
-      drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
+    --line-halo: #e6cc8a;
     --hairline: rgba(235, 233, 228, 0.12);
     --tint: rgba(235, 233, 228, 0.09);
     --accent: #d8443f;
@@ -101,8 +99,7 @@
   /* the drawings' firm lines, white gold, and their pale gold halo */
   --line: #f5eedb;
   --line-strong: #f5eedb;
-  --line-glow: drop-shadow(0 0 1.2px rgba(230, 204, 138, 0.55))
-    drop-shadow(0 0 3.5px rgba(230, 204, 138, 0.18));
+  --line-halo: #e6cc8a;
   --hairline: rgba(235, 233, 228, 0.12);
   --tint: rgba(235, 233, 228, 0.09);
   --accent: #d8443f;
@@ -152,6 +149,7 @@
   --color-wash: var(--wash);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-halo: var(--line-halo);
   --color-hairline: var(--hairline);
   --color-tint: var(--tint);
   --color-accent: var(--accent);
@@ -208,6 +206,15 @@
   --color-on-chatgpt: #fff;
   --color-gemini-tile: #fff;
   --color-gemini-mark: #8e75b2;
+
+  /*
+   * The logos of the companies Work names, in each company's own colours,
+   * the same in both themes: WePay's blue, green and grey, and Chase's blue
+   */
+  --color-wepay-blue: #5b94cb;
+  --color-wepay-green: #35a736;
+  --color-wepay-grey: #a2a7ab;
+  --color-chase-blue: #117aca;
 
   /* The seal's stamp when it is pressed */
   --animate-stamp: stamp 0.42s ease;
@@ -477,17 +484,6 @@
   @variant max-phone {
     padding-top: 82px;
   }
-}
-
-/*
- * The gold halo around a drawing's firm line: put on each line, outline or
- * solid shape itself, never on a group or the whole drawing, which would
- * make its words glow too. The shadows' radii are in the drawing's own
- * units, so the halo grows and shrinks with the drawing
- * (design/design-language/themes.md › Drawing lines).
- */
-@utility line-glow {
-  filter: var(--line-glow);
 }
 
 /* The fine grain of both papers */
