@@ -207,6 +207,15 @@
   --color-gemini-tile: #fff;
   --color-gemini-mark: #8e75b2;
 
+  /*
+   * The logos of the companies Work names, in each company's own colours,
+   * the same in both themes: WePay's blue, green and grey, and Chase's blue
+   */
+  --color-wepay-blue: #5b94cb;
+  --color-wepay-green: #35a736;
+  --color-wepay-grey: #a2a7ab;
+  --color-chase-blue: #117aca;
+
   /* The seal's stamp when it is pressed */
   --animate-stamp: stamp 0.42s ease;
   /* A tooltip fades in and out, sliding 4px from the side it opens on */
