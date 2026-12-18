@@ -46,6 +46,7 @@ import {
 import {PEN} from './pen';
 import {PlayingCard} from './PlayingCard';
 import {AT, PLAY_LENGTH, shownBetween} from './timeline';
+import {Shape} from '../common/Shape';
 
 interface IdeaLibrarySceneProps {
   kind: SceneKind;
@@ -166,12 +167,14 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         <g key={shelf.bottom}>{renderShelf(shelf)}</g>
       ))}
       {/* The case and its shelves over the books, so their halo shows where the books stand */}
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${CASE.left} ${CASE.top}H${CASE.right}M${CASE.left} ${CASE.top}V${CASE.bottom}M${CASE.right} ${CASE.top}V${CASE.bottom}`}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${CASE.left} ${CASE.middle}H${CASE.right}M${CASE.left} ${CASE.bottom}H${CASE.right}`}
       />
     </>
@@ -186,7 +189,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
   const renderWayBack = () => <path className={PEN.wayBack} d={WAY_BACK} />;
 
   const renderInboxFront = () => (
-    <path className={DRAWING_PEN.fineBox} d={INBOX_FRONT} />
+    <Shape as="path" pen={DRAWING_PEN.fineBox} d={INBOX_FRONT} />
   );
   const renderInboxBack = () => (
     <>
@@ -205,22 +208,25 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
   /** The search box under me, and the words typed into it */
   const renderSearchBox = () => (
     <>
-      <rect
-        className={DRAWING_PEN.fineBox}
+      <Shape
+        as="rect"
+        pen={DRAWING_PEN.fineBox}
         x={SEARCH.left}
         y={SEARCH.top}
         width={SEARCH.width}
         height={SEARCH.height}
         rx={SEARCH.height / 2}
       />
-      <circle
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="circle"
+        pen={DRAWING_PEN.fineLine}
         cx={SEARCH.left + 13}
         cy={SEARCH.top + 9}
         r={3.6}
       />
-      <path
-        className={DRAWING_PEN.fineLine}
+      <Shape
+        as="path"
+        pen={DRAWING_PEN.fineLine}
         d={`M${SEARCH.left + 15.6} ${SEARCH.top + 11.6}L${SEARCH.left + 18} ${SEARCH.top + 14}`}
       />
     </>
@@ -282,7 +288,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
           [0, AT.filed, AT.filed + 0.1, AT.pull, AT.pull + 0.05, PLAY_LENGTH],
         ),
         <>
-          <rect className={DRAWING_PEN.fineBox} {...SPINE_BOX} />
+          <Shape as="rect" pen={DRAWING_PEN.fineBox} {...SPINE_BOX} />
           <rect
             className={DRAWING_PEN.accent}
             x={SPINE.left + SPINE_TAG.inset}
@@ -329,7 +335,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
           playLength={PLAY_LENGTH}
         >
           <g transform={atSpark}>
-            <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
+            <GlowDot dotPen={PEN.idea} glowPen={PEN.ideaGlow} />
           </g>
         </MovingPart>
         <MovingPart
@@ -432,7 +438,7 @@ export const IdeaLibraryScene = ({kind}: IdeaLibrarySceneProps) => {
         playLength={PLAY_LENGTH}
       >
         <g transform={`translate(${WAY_BACK_START.x} ${WAY_BACK_START.y})`}>
-          <GlowDot dotClassName={PEN.idea} glowClassName={PEN.ideaGlow} />
+          <GlowDot dotPen={PEN.idea} glowPen={PEN.ideaGlow} />
         </g>
       </MovingPart>
       {renderFading(

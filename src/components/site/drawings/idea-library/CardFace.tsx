@@ -1,5 +1,6 @@
 import {DRAWING_PEN} from '../common/drawingPen';
 import {CARD, CARD_NUMBER, CARD_NUMBER_PLACE, CARD_TAG} from './geometry';
+import {Shape} from '../common/Shape';
 
 interface CardFaceProps {
   /** Whether Claude has written its number and tagged it, as the still frame shows it */
@@ -13,8 +14,9 @@ interface CardFaceProps {
  */
 export const CardFace = ({written}: CardFaceProps) => (
   <>
-    <rect
-      className={DRAWING_PEN.fineBox}
+    <Shape
+      as="rect"
+      pen={DRAWING_PEN.fineBox}
       x={-CARD.width / 2}
       y={-CARD.height / 2}
       width={CARD.width}

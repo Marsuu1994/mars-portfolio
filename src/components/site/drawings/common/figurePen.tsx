@@ -1,4 +1,6 @@
 import type {ReactNode} from 'react';
+import {type Pen, firmPen} from './firmLine';
+import {Shape} from './Shape';
 
 /**
  * The pen the complexity figures are drawn with: the theme's variables,
@@ -25,22 +27,22 @@ export const PEN = {
   /** A word on a solid block */
   onSolid: 'font-sans text-[10.5px] font-medium fill-card',
   /** A box on the card's paper, with a firm outline */
-  box: 'fill-card stroke-line stroke-1 line-glow',
+  box: firmPen('fill-card stroke-line', 1),
   /** A box on the card's paper, with a quiet outline */
   quietBox: 'fill-card stroke-ink-faint stroke-1',
   /** A box with a quiet dashed outline: not done yet */
   dashedBox: 'fill-card stroke-ink-faint stroke-1 [stroke-dasharray:3_3]',
-  solid: 'fill-line stroke-none line-glow',
+  solid: firmPen('fill-line stroke-none', 0),
   /** One of the nested layers on the messy side */
   nest: 'fill-none stroke-umber stroke-1 opacity-80',
-  line: 'fill-none stroke-line stroke-[1.1] line-glow',
+  line: firmPen('fill-none stroke-line', 1.1),
   /** A tangled line on the messy side */
   mess: 'fill-none stroke-umber stroke-[1.1]',
   /** An arrow's stroke: the way things go */
   way: 'fill-none stroke-indigo stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round]',
   wayDotted:
     'fill-none stroke-indigo stroke-[1.3] [stroke-dasharray:2_4] [stroke-linecap:round]',
-  shell: 'fill-none stroke-line stroke-[1.6] line-glow',
+  shell: firmPen('fill-none stroke-line', 1.6),
   /** A small service square */
   service: 'fill-wash stroke-ink-faint stroke-1',
 };
@@ -83,11 +85,12 @@ export const drawRect = (
   top: number,
   width: number,
   height: number,
-  className: string,
+  pen: Pen,
   radius = 2.5,
 ) => (
-  <rect
-    className={className}
+  <Shape
+    as="rect"
+    pen={pen}
     x={left}
     y={top}
     width={width}
@@ -103,11 +106,11 @@ export const drawBox = (
   width: number,
   height: number,
   label: string,
-  className = PEN.box,
+  pen: Pen = PEN.box,
   labelClassName = PEN.word,
 ) => (
   <>
-    {drawRect(left, top, width, height, className)}
+    {drawRect(left, top, width, height, pen)}
     {drawText(
       left + width / 2,
       top + height / 2 + 4,
@@ -118,8 +121,8 @@ export const drawBox = (
   </>
 );
 
-export const drawPath = (pathData: string, className = PEN.line) => (
-  <path className={className} d={pathData} />
+export const drawPath = (pathData: string, pen: Pen = PEN.line) => (
+  <Shape as="path" pen={pen} d={pathData} />
 );
 
 /** The way an arrow head points */
@@ -144,12 +147,12 @@ export const drawHead = (
   tipX: number,
   tipY: number,
   direction: HeadDirection,
-  className = PEN.way,
+  pen: Pen = PEN.way,
 ) => {
   const [firstX, firstY, secondX, secondY] = HEAD_STROKES[direction];
   return drawPath(
     `M${tipX + firstX} ${tipY + firstY}L${tipX} ${tipY}L${tipX + secondX} ${tipY + secondY}`,
-    className,
+    pen,
   );
 };
 
