@@ -1,0 +1,343 @@
+import {describe, expect, it} from 'vitest';
+import {
+  BLOCK_KIND,
+  DOC_RULE,
+  MAX_BLOCK_WIDTH,
+  MAX_SENTENCE_WORDS,
+  countTouchedBlocks,
+  findHeadingProblems,
+  findPointerProblems,
+  findShapeProblems,
+  isCheckedDoc,
+  parseChangedLines,
+  parseDoc,
+  sentenceWords,
+  splitSentences,
+  textWidth,
+  type PointerTarget,
+} from './docStyle.mts';
+
+const PATH = 'docs/example.md';
+
+/** Every line of a doc, as a change that rewrites the whole of it */
+const allLines = (markdown: string) =>
+  new Set(markdown.split('\n').map((_, index) => index + 1));
+
+/** The rules a doc breaks when every line of it is changed */
+const rulesBroken = (markdown: string) =>
+  findShapeProblems(PATH, markdown, allLines(markdown)).map(({rule}) => rule);
+
+/** A sentence of this many words, each one "word" */
+const sentenceOf = (count: number) =>
+  `${Array.from({length: count}, () => 'word').join(' ')}.`;
+
+/** A block of exactly this width: short sentences, padded with x */
+const blockOfWidth = (width: number) => {
+  const sentence = 'Five words in a row. ';
+  const repeated = sentence.repeat(Math.floor(width / sentence.length));
+  return repeated + 'x'.repeat(width - repeated.length);
+};
+
+/** test/README.md's component helpers before #137: seven helpers in one bullet */
+const BEFORE_137 =
+  "- `component/`: the component tests' setup (the stylesheet, the starting theme, motion and pointer), the two screens and `resizeWindow`, which every resize from one screen to another goes through, the browser commands they call (the system's light or dark setting, reduced motion, holding the mouse button down, resting the pointer in a corner, a sideways swipe with a finger or on a trackpad, and putting back the page's zoom after a resize), each page's helpers for finding and measuring its parts, `carouselCards.tsx`, the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one, and `movingDrawing.ts`, which scrolls any drawing that moves in and out of the window and reads whether its clock moves on;";
+
+/**
+ * The same helpers after #137, a bullet each under one. The file nests the
+ * browser commands a level deeper, past the two levels the rule allows; this
+ * keeps them at two.
+ */
+const AFTER_137 = [
+  "- `component/`: the component tests' helpers.",
+  '  - `setup.ts`: the stylesheet, and what every test starts with: the theme, motion and the pointer.',
+  "  - `mediaCommands.ts`: the system's light or dark setting, and reduced motion.",
+  '  - `movingDrawing.ts`: scrolls any drawing that moves in and out of the window, and reads whether its clock moves on.',
+].join('\n');
+
+describe('parseDoc', () => {
+  it('joins a wrapped paragraph and keeps a bullet apart from its sub-bullets', () => {
+    const {blocks} = parseDoc(
+      ['A paragraph', 'wrapped.', '', '- A bullet', '  - its sub-bullet'].join(
+        '\n',
+      ),
+    );
+    expect(
+      blocks.map(({kind, text, listDepth}) => [kind, text, listDepth]),
+    ).toEqual([
+      [BLOCK_KIND.Paragraph, 'A paragraph wrapped.', 0],
+      [BLOCK_KIND.Bullet, 'A bullet', 1],
+      [BLOCK_KIND.Bullet, 'its sub-bullet', 2],
+    ]);
+  });
+
+  it("counts a numbered list's sub-bullets, indented by 3, one level down", () => {
+    const {blocks} = parseDoc(
+      ['1. **First**', '   - its point', '     - deeper'].join('\n'),
+    );
+    expect(blocks.map(({listDepth}) => listDepth)).toEqual([1, 2, 3]);
+  });
+
+  it('reads no block in front matter, fenced code, a table, a quote or a comment', () => {
+    const {blocks} = parseDoc(
+      [
+        '---',
+        'description: a long line',
+        '---',
+        '```',
+        'code',
+        '```',
+        '| a | b |',
+        '> quoted',
+        '<!-- a note -->',
+        'Text.',
+      ].join('\n'),
+    );
+    expect(blocks.map(({text}) => text)).toEqual(['Text.']);
+  });
+});
+
+describe('textWidth and sentences', () => {
+  it('counts a CJK character as 2 wide and half a word', () => {
+    expect(textWidth('中文ab')).toBe(6);
+    expect(sentenceWords('中文 two words')).toBe(3);
+  });
+
+  it('counts a link by its words and inline code as one token', () => {
+    expect(textWidth('[ab](https://example.com/long/path)')).toBe(2);
+    expect(textWidth('`a/very/long/path.ts`')).toBe('code'.length);
+  });
+
+  it('splits after a full stop and a space, but not after e.g. or a file name', () => {
+    expect(
+      splitSentences('See AGENTS.md now, e.g. here. Next one! 下一句。末句'),
+    ).toEqual([
+      'See AGENTS.md now, e.g. here.',
+      'Next one!',
+      '下一句。',
+      '末句',
+    ]);
+  });
+});
+
+describe('findShapeProblems', () => {
+  it('passes a block exactly as wide as the limit, and fails one a character wider', () => {
+    expect(rulesBroken(blockOfWidth(MAX_BLOCK_WIDTH))).toEqual([]);
+    expect(rulesBroken(blockOfWidth(MAX_BLOCK_WIDTH + 1))).toEqual([
+      DOC_RULE.BlockLength,
+    ]);
+  });
+
+  it('passes a sentence of the longest length, and fails one a word longer', () => {
+    expect(rulesBroken(sentenceOf(MAX_SENTENCE_WORDS))).toEqual([]);
+    expect(rulesBroken(sentenceOf(MAX_SENTENCE_WORDS + 1))).toEqual([
+      DOC_RULE.SentenceLength,
+    ]);
+  });
+
+  it('holds a Chinese sentence at 60 characters', () => {
+    expect(rulesBroken(`${'字'.repeat(60)}。`)).toEqual([]);
+    expect(rulesBroken(`${'字'.repeat(62)}。`)).toEqual([
+      DOC_RULE.SentenceLength,
+    ]);
+  });
+
+  it('fails a list three levels deep', () => {
+    expect(rulesBroken(['- one', '  - two', '    - three'].join('\n'))).toEqual(
+      [DOC_RULE.ListDepth],
+    );
+  });
+
+  it('fails three paragraphs in a row, and passes two', () => {
+    expect(rulesBroken(['One.', '', 'Two.'].join('\n'))).toEqual([]);
+    expect(rulesBroken(['One.', '', 'Two.', '', 'Three.'].join('\n'))).toEqual([
+      DOC_RULE.ParagraphRun,
+      DOC_RULE.ParagraphRun,
+      DOC_RULE.ParagraphRun,
+    ]);
+  });
+
+  it("fails test/README.md's bullet before #137, and passes it after", () => {
+    expect(rulesBroken(BEFORE_137)).toContain(DOC_RULE.BlockLength);
+    expect(rulesBroken(AFTER_137)).toEqual([]);
+  });
+
+  it('checks only the blocks the change touches', () => {
+    const markdown = [
+      blockOfWidth(MAX_BLOCK_WIDTH + 50),
+      '',
+      '- A new bullet.',
+    ].join('\n');
+    expect(findShapeProblems(PATH, markdown, new Set([3]))).toEqual([]);
+    expect(findShapeProblems(PATH, markdown, new Set([1]))).toHaveLength(1);
+  });
+
+  it('checks a sub-bullet the change touches, and not its parent', () => {
+    const markdown = [
+      `- ${blockOfWidth(MAX_BLOCK_WIDTH + 50)}`,
+      '  - A new point.',
+    ].join('\n');
+    expect(findShapeProblems(PATH, markdown, new Set([2]))).toEqual([]);
+  });
+
+  it('checks the whole of a wrapped paragraph when a change touches one of its lines', () => {
+    const long = blockOfWidth(MAX_BLOCK_WIDTH + 50);
+    const markdown = [long.slice(0, 200), long.slice(200)].join('\n');
+    expect(findShapeProblems(PATH, markdown, new Set([2]))).toHaveLength(1);
+  });
+
+  it('lets an exempted block through, with its rule and a reason', () => {
+    const markdown = [
+      '<!-- doc-style: allow block-length — a table of contents in prose -->',
+      blockOfWidth(MAX_BLOCK_WIDTH + 1),
+    ].join('\n');
+    expect(rulesBroken(markdown)).toEqual([]);
+  });
+
+  it('fails an exemption with no reason, and one naming no rule', () => {
+    const noReason = [
+      '<!-- doc-style: allow block-length -->',
+      blockOfWidth(MAX_BLOCK_WIDTH + 1),
+    ].join('\n');
+    expect(rulesBroken(noReason)).toEqual([
+      DOC_RULE.Exemption,
+      DOC_RULE.BlockLength,
+    ]);
+    const noRule = [
+      '<!-- doc-style: allow everything — why not -->',
+      'Text.',
+    ].join('\n');
+    expect(rulesBroken(noRule)).toEqual([DOC_RULE.Exemption]);
+  });
+
+  it('counts the blocks a change touches', () => {
+    const markdown = ['One.', '', '- Two.', '- Three.'].join('\n');
+    expect(countTouchedBlocks(markdown, new Set([3, 4]))).toBe(2);
+    expect(countTouchedBlocks(markdown, new Set())).toBe(0);
+  });
+});
+
+describe('findHeadingProblems', () => {
+  it('passes one title and levels that step down one at a time', () => {
+    expect(findHeadingProblems(PATH, '# T\n\n## A\n\n### B\n\n## C')).toEqual(
+      [],
+    );
+  });
+
+  it('fails a second title and a skipped level', () => {
+    expect(
+      findHeadingProblems(PATH, '# T\n\n#### Deep\n\n# Again').map(
+        ({line}) => line,
+      ),
+    ).toEqual([5, 3]);
+  });
+});
+
+describe('findPointerProblems', () => {
+  const targets: PointerTarget[] = [
+    {
+      path: 'AGENTS.md',
+      markdown: [
+        '# Guide',
+        '## Version Control',
+        '- **Before every push**: run the checks.',
+        '### Adding a rule',
+      ].join('\n'),
+    },
+    {
+      path: 'test/README.md',
+      markdown: [
+        '# Tests',
+        '## Every test',
+        '- **See it fail**: break it.',
+      ].join('\n'),
+    },
+    {
+      path: '.claude/skills/write-spec/SKILL.md',
+      markdown: '# Write\n## 2. Write',
+    },
+  ];
+  const problemsIn = (path: string, text: string) =>
+    findPointerProblems(path, text, [...targets, {path, markdown: text}]).map(
+      ({message}) => message,
+    );
+
+  it('finds a heading, a heading under a heading, and a bold label', () => {
+    expect(
+      problemsIn(
+        'docs/a.md',
+        'See AGENTS.md › Version Control › Before every push, and `test/README.md` › Every test › See it fail.',
+      ),
+    ).toEqual([]);
+  });
+
+  it("finds a skill's step by the skill's name, and a link to a doc", () => {
+    expect(
+      problemsIn(
+        'docs/a.md',
+        'As `write-spec` › 2. Write says, and [the guide](../AGENTS.md) › Adding a rule.',
+      ),
+    ).toEqual([]);
+  });
+
+  it('reads a bare pointer in the doc last named, or in this one', () => {
+    expect(
+      problemsIn(
+        'docs/a.md',
+        'By test/README.md › Every test (› See it fail).',
+      ),
+    ).toEqual([]);
+    expect(problemsIn('docs/a.md', '# A\n## Here\n\nAs › Here says.')).toEqual(
+      [],
+    );
+  });
+
+  it('fails a heading the doc lacks, and a doc that is not there', () => {
+    expect(problemsIn('docs/a.md', 'AGENTS.md › Layers.')).toHaveLength(1);
+    expect(problemsIn('docs/a.md', 'gone.md › Anything.')).toHaveLength(1);
+  });
+
+  it("ignores a pointer's form in inline code, and every pointer in a spike", () => {
+    expect(problemsIn('docs/a.md', 'Write `File › Heading` to point.')).toEqual(
+      [],
+    );
+    expect(problemsIn('design/spike/old.md', 'AGENTS.md › Layers.')).toEqual(
+      [],
+    );
+  });
+});
+
+describe('parseChangedLines', () => {
+  it("reads each file's added lines from a diff with no context", () => {
+    const diff = [
+      'diff --git a/AGENTS.md b/AGENTS.md',
+      '--- a/AGENTS.md',
+      '+++ b/AGENTS.md',
+      '@@ -3 +3,2 @@',
+      '-old',
+      '+new',
+      '+more',
+      '@@ -10,2 +11 @@',
+      '+one',
+      'diff --git a/gone.md b/gone.md',
+      '--- a/gone.md',
+      '+++ /dev/null',
+      '@@ -1 +0,0 @@',
+    ].join('\n');
+    expect(
+      Object.fromEntries(
+        [...parseChangedLines(diff)].map(([path, lines]) => [path, [...lines]]),
+      ),
+    ).toEqual({'AGENTS.md': [3, 4, 11]});
+  });
+});
+
+describe('isCheckedDoc', () => {
+  it('reads the docs, and leaves quoted reviews, drafts and frozen spikes alone', () => {
+    expect(isCheckedDoc('AGENTS.md')).toBe(true);
+    expect(isCheckedDoc('design/spike/doc-style-ratchet.md')).toBe(true);
+    expect(isCheckedDoc('reviews/pr-138.md')).toBe(false);
+    expect(isCheckedDoc('design/brainstorm/AGENTS.md')).toBe(false);
+    expect(isCheckedDoc('design/spike/archived/site-scaffold.md')).toBe(false);
+    expect(isCheckedDoc('src/app/page.tsx')).toBe(false);
+  });
+});

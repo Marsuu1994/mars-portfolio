@@ -62,7 +62,7 @@ A firm line is a line, an outline or a solid shape in a drawing that isn't a wor
 ### The halo
 
 - What it looks like: the gold of `--line-halo` fading from the line's edge out, as two CSS `drop-shadow()`s blurred by 1.2 and 3.5 in the drawing's units would draw it, the first at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
-- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last, rather than a filter, which ran an iPhone out of memory (drawings README › Lines).
+- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last. A filter would draw it too, but it ran an iPhone out of memory (`src/components/site/drawings/README.md` › Lines).
 - Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
 - How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 
