@@ -118,6 +118,11 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 /* the employer label: a heading line over the three boxes, with the Chase mark beside the name; centred on a phone, like the boxes */
 .empA{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;width:100%}
 .ph .empA{flex-direction:column;gap:4px;margin-bottom:12px;align-items:center;text-align:center}
+/* the tagline sits under the employer label, above the first stage (round 20) */
+.empA{margin-bottom:6px}
+.ph .empA{margin-bottom:6px}
+.w-tag{margin:0 0 22px;font-size:15px;line-height:1.45;color:var(--ink-muted)}
+.ph .w-tag{margin-bottom:18px;font-size:14px;text-align:center}
 .nm{display:flex;align-items:center;gap:9px}
 .ph .nm{gap:8px}
 .logo{width:22px;height:22px;flex-shrink:0}
@@ -193,9 +198,9 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · design · round 19 · 2026-12-18</div>
+  <div class="kicker">Home · Work · design · round 20 · 2026-12-18</div>
   <h1>Work 区：WePay 和 JPMorgan Chase，分成三个阶段</h1>
-  <p class="lede">三个盒子的字都定了（第二张表）。这一轮：手机上阶段之间的箭头放到正中；手机上每张 complexity figure 里的图形和文字也居中（mockup 里的图是占位，规则写在说明和 spec 大纲里）；tagline 改成讲 scope 怎么长大的，出了四版（W1–W4），预览里可以切。</p>
+  <p class="lede">文案换成你 polish 过的版本：三个阶段的 bio，三个盒子的 label、hook（标题）和描述。Tagline 换成 Three chapters in learning to zoom out.，挪到公司那一行下面，Work 标题下面不再有 tagline。盒子描述照所有 display box 的规则，两行后省略号；seal strip 放不下就换行。全文在下面的表里。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -245,6 +250,13 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <li>阶段头和描述都不能点；三个 case 盒子的 View more 照旧弹 Coming soon（SEC-5）。</li>
     <li>雇主标注、logo 和两段更早的工作都不能点，按了什么都不发生，没有 View more。</li>
   </ul>
+  <h2>文案和图的侧重（round 20）</h2>
+  <ul>
+    <li>Tagline：Three chapters in learning to zoom out.，在公司那一行（logo、JPMorgan Chase、年份）下面，第一个阶段上面；手机上居中。Work 标题下面原来的 tagline 位置空出来。</li>
+    <li>三个盒子的 label 变短：App - Risk Dashboard，Systems - Email V2，Platform - Commerce Center；0 → 1 从 label 挪进 Commerce Center 的标题。</li>
+    <li>每张图讲“怎么做的”：Jarvis 画渐进式迁移框架；Email 画邮件架构从过去到现在的演变；Commerce Center 画整体 container 图，标出你 own 的模块。画图是之后单独的事，这份设计只记下侧重。</li>
+    <li>你写的 Details（完整故事）留给 case 页，这份设计不管。</li>
+  </ul>
   <h2>手机上的图（round 19）</h2>
   <ul>
     <li>手机上三张 complexity figure 里的图形和文字，都沿竖直中线居中，和盒子、阶段、箭头对齐。</li>
@@ -252,7 +264,7 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <li>图本身的内容和顺序不变，只改对齐；桌面版不动。</li>
     <li>Seal strip：Systems - Partner Center Email Flow 在手机上一行放不下，换到第二行，两行之间留出行距（现在站点的 seal strip 行高是 1，换行会挤在一起）。</li>
     <li>盒子里的字照站点现在的 display box 靠左；之前几轮 mockup 里手机上盒子的描述跟着阶段居中，是画错了，这一轮改回来。</li>
-    <li>盒子描述：display-box.md 的 BOX-5 规定描述最多两行，后面省略号。定下来的三段描述在手机上有三到四行，会被截掉。预览里“盒子描述”可以切全文 / 两行看效果。</li>
+    <li>盒子描述（定了，round 20）：和所有 display box 一样，最多两行，后面省略号（display-box.md BOX-5，不改）。全文在 case 页上。</li>
   </ul>
   <h2>别人怎么做</h2>
   <ul>
@@ -280,13 +292,14 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
     <li><b>EMP-3</b> 手机上 employer label 两行居中：mark 和名字一行，职位和年份一行。</li>
     <li><b>STG-1</b>（新）三个阶段从上到下、从旧到新：Junior Software Engineer · WePay · Internal Experience · Sep 2021 – Oct 2022；Senior Software Engineer · WePay · Partner Experience · Oct 2022 – Aug 2023；Lead Software Engineer · Chase · Portal Experience · Aug 2023 – Oct 2025。</li>
     <li><b>STG-2</b>（新）每个阶段从上到下：头（职位、团队、年月）、一段描述（两句连成一段）、那个阶段的 case 盒子。</li>
-    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Partner Center Email Flow；Portal Experience → Platform - Chase Commerce Center 0 → 1。</li>
-    <li><b>SEC-2</b>（改）三个盒子的 seal strip：App - Jarvis；Systems - Partner Center Email Flow；Platform - Chase Commerce Center 0 → 1。</li>
-    <li><b>BOX-T</b>（新）Work tagline 和三个盒子的标题、描述，照设计页的表（Commerce Center 待选）。</li>
-    <li><b>STG-5</b>（新）三段描述的文字，照设计页的表，一字不改。</li>
+    <li><b>STG-3</b>（新）阶段和 case：Internal Experience → App - Jarvis；Partner Experience → Systems - Email V2；Portal Experience → Platform - Commerce Center。</li>
+    <li><b>SEC-2</b>（改）三个盒子的 seal strip：App - Risk Dashboard；Systems - Email V2；Platform - Commerce Center。</li>
+    <li><b>BOX-T</b>（新）Work tagline、三个阶段的 bio、三个盒子的标题和描述，照设计页的表一字不改；描述照 display-box.md BOX-5 两行截断。</li>
+    <li><b>FIG-3</b>（新，之后画）三张图的侧重：渐进式迁移框架；邮件架构的前后演变；Commerce Center 整体 container 图，标出 own 的模块。</li>
+    <li><b>STG-5</b>（新）三段 bio 的文字，照设计页的表，一字不改。</li>
     <li><b>SEC-6</b>（改）每个阶段的头、描述和盒子同宽，宽度照原来的 SEC-6（桌面靠左，手机居中）。</li>
     <li><b>SEC-7</b>（改）两个阶段之间一个 level arrow，从上一个盒子底边中间往下，指到下一个阶段的头；桌面和手机都是，手机不再有 zoom lines（Context 里的 Zoom lines 删掉）。</li>
-    <li><b>SEC-8</b>（新，看选择）Work 的三个盒子描述全文显示，不受 display-box.md BOX-5 的两行限制；或者照 BOX-5 两行截断。</li>
+    <li><b>SEC-1</b>（改）标题下面不再有 tagline；tagline 在 employer label 下面、第一个阶段上面，手机上居中。</li>
     <li><b>BOX-3</b>（改，display-box.md）seal strip 的名字放不下就换行，两行之间有行距。</li>
     <li><b>FIG-2</b>（新）手机上，每张 complexity figure 里的图形和文字都沿竖直中线居中；桌面不变。</li>
     <li><b>STG-4</b>（新）手机上阶段头三行居中：职位、团队、年月各一行；描述也居中。</li>
@@ -312,6 +325,20 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
   <div class="round">
+    <h2 style="border:0;padding-top:0">Round 20 · 2026-12-18 · 你 polish 过的文案，tagline 挪位置</h2>
+    <ul>
+      <li><b>定了：</b>seal strip 放不下就换行；盒子描述保持所有 display box 的规则，两行后省略号。</li>
+      <li><b>文案：</b>三个阶段的 bio、三个盒子的 label / hook / 描述全部换成你 polish 过的版本。round 11–19 定下的阶段描述和盒子文字都被替换，留在这一页下面的历史里。</li>
+      <li><b>Tagline：</b>Three chapters in learning to zoom out.，放到公司那一行下面；W1–W4 去掉。</li>
+      <li><b>图的侧重：</b>记进说明和 spec 大纲（FIG-3），画图之后单独做；Details 留给 case 页。</li>
+    </ul>
+    <p><b>仍待定：</b></p>
+    <ol>
+      <li>手机 figure 居中（FIG-2）这样理解对不对。</li>
+      <li>一句“定档”。</li>
+    </ol>
+  </div>
+  <div class="round" style="margin-top:28px">
     <h2 style="border:0;padding-top:0">Round 19 · 2026-12-18 · 盒子定了，手机居中，tagline 重写</h2>
     <ul>
       <li><b>定了：</b>Commerce Center 描述 Q1。三个盒子的 seal strip、标题、描述全部定了。</li>
@@ -599,29 +626,19 @@ code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;bor
 <script>
 {
 /* ---------- the Work section, drawn ---------- */
-const CASES=[['App - Jarvis','Jarvis figure'],['Systems - Partner Center Email Flow','Email figure'],['Platform - Chase Commerce Center 0 → 1','Commerce Center figure']];
+/* the owner's polished copy (round 20): each case's label, hook (the box's title), description, and what its figure shows */
+const CASES=[['App - Risk Dashboard','Jarvis figure'],['Systems - Email V2','Email figure'],['Platform - Commerce Center','Commerce Center figure']];
 const WIDTHS={desk:[66,80,100],phone:[70,87,100]};
-/* the tagline and the three boxes' text. Decided: the tagline (PR #122) and Jarvis's title and description (PR #122). Email V2 is drafted in round 15; Commerce Center comes next */
-/* the tagline, redrafted in round 19 around how the scope grew */
-const TAGLINES=[
-  ['W1','evolution of scope 放前面','An evolution of scope, from junior engineer to the core of a platform'],
-  ['W2','不用 from（推荐）','How my scope grew: junior engineer to platform core'],
-  ['W3','from 在前，scope 收尾','From junior engineer to platform core, an evolution of scope'],
-  ['W4','照盒子的层级讲','Scope, evolving: one app, then its systems, then the platform']
+const TAGLINE='Three chapters in learning to zoom out.';
+const HOOKS=['Legacy, revived','From side quest to migration','The groundwork behind a 0 → 1 platform'];
+const BOX_TEXTS=[
+  'Untangled a haunted graveyard into something easy to work with. Features went from two weeks of dev and cross-team release work to three days end to end, with full ownership of the release.',
+  'Turned one async download email into the first production use case on the new email service. It reduced future emails to config and business logic, advancing a broader migration off the monolith.',
+  'Owned multiple critical parts during the initial build, delivering foundations that later teams relied on. Brought the portal from inception to its first live merchant in production.'
 ];
-const EMAIL_TITLE='From a side request to a full migration';
-const EMAIL_TEXT='Dug into a side request until it became the first shipped task of a company-wide email overhaul, and set the rest of it in motion.';
-/* Commerce Center's box, drafted in round 17: a title for going from the platform's user to its builder (with no "from", which Email V2's title has), and a description of driving the platform to its first live merchant */
-const CC_TITLE='The builder behind the platform';
-const CC_TEXT='Owned key parts of a large-scale, merchant-facing platform and drove its development from inception to its first live merchant in production.';
-const CLAMPS=[['全文','Work 的盒子描述全文显示（推荐）'],['两行','照现在的 BOX-5：两行后省略号']];
-const boxPick={tagline:1,clamp:0};  /* the recommended tagline: W2; descriptions in full */
-const boxTitle=index=>[ 'Legacy, revived', EMAIL_TITLE, CC_TITLE ][index];
-const boxText=index=>[
-  'Untangled a haunted graveyard into something easy to work with, through an incremental migration framework.',
-  EMAIL_TEXT,
-  CC_TEXT
-][index];
+const FIGURE_FOCUS=['Incremental migration framework diagram','Email architecture past-to-new evolution diagram','Overall Commerce Center container diagram highlighting owned modules'];
+const boxTitle=index=>HOOKS[index];
+const boxText=index=>BOX_TEXTS[index];
 const box=(index,w)=>{const [name,fig]=CASES[index];return `<div class="box" style="width:${w}%"><div class="seal"><i></i><span>${name}</span></div><div class="pic"><span>${fig}</span></div><div class="txt"><div class="tline"><b>${boxTitle(index)}</b><span class="vm">View more →</span></div><p>${boxText(index)}</p></div></div>`};
 /* desktop: a red dashed arrow down from the middle of the upper box */
 const arrow=w=>`<svg class="lvl" width="14" height="40" style="margin-left:calc(${w/2}% - 7px)" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M2.5 30 L7 37 L11.5 30" fill="none" stroke="var(--accent)" stroke-width="1.2"/></svg>`;
@@ -633,12 +650,11 @@ const STAGES=[
   {role:'Senior Software Engineer',team:'WePay · Partner Experience',years:'Oct 2022 – Aug 2023'},
   {role:'Lead Software Engineer',team:'Chase · Portal Experience',years:'Aug 2023 – Oct 2025'}
 ];
-/* each stage's description: two sentences, one a line, in three drafts from the owner's notes (round 8) */
-/* each stage's description, decided in round 11 */
+/* each stage's bio, the owner's polished copy (round 20) */
 const DESCRIPTIONS=[
-  ['Built internal apps and tools for customer support and engineering teams','Joined as the team\'s most junior engineer and grew into its tech lead within a year'],
-  ['Built and maintained Partner Center, where WePay\'s partners track their day-to-day payment operations, from merchant transactions to payouts and API logs','Kept it stable for customers while pushing it forward, and led projects across more complex systems'],
-  ['Filled the small-business gap in Chase\'s payment platform by bringing in WePay\'s payment solution, alongside the mid-market and enterprise merchants it already served','Helped build Commerce Center, the single entry for all of them, from zero to one on the platform layer']
+  ['Built internal tools for support and engineering teams','Joined as the team\'s most junior engineer and grew into tech lead within a year'],
+  ['Evolved Partner Center, where payment partners run daily operations across transactions, payouts, and API logs','Balanced production stability with forward progress, taking on projects that stretched across multiple systems'],
+  ['Worked on Commerce Center, the merchant-facing portal built during a sprawling cross-org effort to absorb WePay into Chase\'s payment platform','It marked a shift from building on defined platforms to contributing key parts of the platform itself']
 ];
 /* a description is one paragraph: its two sentences run on, each ending with a full stop (round 9) */
 const lines=pair=>`${pair.join('. ')}.`;
@@ -655,7 +671,7 @@ const turn=([x,y],quarters)=>{let px=x,py=y;for(let q=0;q<quarters;q++)[px,py]=[
 const chaseMark=tone=>`<svg class="logo ${tone}" viewBox="0 0 24 24" role="img" aria-label="Chase">${[0,1,2,3].map(q=>`<polygon points="${BLADE.map(p=>turn(p,q)).join(' ')}"/>`).join('')}</svg>`;
 /* the WePay logo, traced from the owner's image: a triangle pointing left, broken at its three sides into three corner strokes (blue left, green top right, grey bottom right), then the wordmark "we" in blue and "pay" in green */
 const wepayLogo=()=>`<span class="wp" role="img" aria-label="WePay"><svg class="wp-mark" viewBox="0 0 100 100" aria-hidden="true"><path stroke="#5b94cb" d="M45 38 L16 51 L45 64"/><path stroke="#35a736" d="M51 35 L80 18 L77 49"/><path stroke="#a2a7ab" d="M76 57 L80 85 L51 70"/></svg><span class="wp-word" aria-hidden="true"><span class="wp-we">we</span><span class="wp-pay">pay</span></span></span>`;
-const employer=()=>`<div class="empA"><div class="nm">${wepayLogo()}<i class="bigdot" aria-hidden="true"></i>${chaseMark('brand')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div>`;
+const employer=()=>`<div class="empA"><div class="nm">${wepayLogo()}<i class="bigdot" aria-hidden="true"></i>${chaseMark('brand')}<span class="en">JPMorgan Chase</span></div><span class="meta">2021 – 2025</span></div><p class="w-tag">${TAGLINE}</p>`;
 
 /* ---------- the two earlier jobs, newest first, from Mars's résumé; each description is a placeholder ---------- */
 const JOBS=[
@@ -673,7 +689,7 @@ const job=({name,role,years},index)=>`<div class="job"><div class="job-co"><span
 
 const earlier=()=>`<div class="early"><div class="erl meta">Earlier</div><div class="jobs">${JOBS.map((entry,index)=>job(entry,index)).join('')}</div></div>`;
 
-const section=phone=>`<div class="sec${phone?' ph':''}${boxPick.clamp===1?' clamp':''}"><header><h2 class="s-title">Work</h2><p class="s-tag">${TAGLINES[boxPick.tagline][2]}</p></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
+const section=phone=>`<div class="sec${phone?' ph':''} clamp"><header><h2 class="s-title">Work</h2></header><div>${employer()}<div class="col" style="width:100%">${boxes(phone)}</div>${earlier()}</div></div>`;
 /* the wide desktop (1440 and up) differs only in Earlier, so its frame shows that part alone */
 const wideEarlier=()=>`<div class="sec wide" style="padding-top:20px;padding-bottom:24px">${earlier()}</div>`;
 
@@ -682,18 +698,11 @@ const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><di
 const both=()=>`<div class="widths">${frame('桌面 · 1280 窗口 · 760px 内容宽',760,section(false))}${frame('手机 · 360px',360,section(true))}</div><div style="margin-top:14px">${frame('宽桌面 · 1440 窗口起 · 只有 Earlier 不一样：两个一行',880,wideEarlier())}</div>`;
 const descriptionTable=()=>`<article class="opt"><header><h3>描述全文</h3><span class="tag">round 11 · round 13</span></header><table class="ttab drafts">${DESCRIPTIONS.map((pair,i)=>`<tr><td><b>${STAGES[i].team}</b></td><td>${lines(pair)}</td></tr>`).join('')}${JOB_DESCRIPTIONS.map((pair,index)=>`<tr><td><b>${JOBS[index].name}</b></td><td>${lines(pair)}</td></tr>`).join('')}</table></article>`;
 
-const boxPills=(key,label,opts)=>`<div class="pick">${label}<div class="pill" data-box="${key}">${opts.map(([code],o)=>`<button aria-pressed="${boxPick[key]===o}" data-i="${o}">${code}</button>`).join('')}</div></div>`;
-const boxTable=()=>`<article class="opt"><header><h3>Work tagline</h3><span class="tag">round 19 · 选一版</span></header><table class="ttab drafts"><tr><th></th><th>是什么</th><th>文字</th></tr>${TAGLINES.map(([code,why,text])=>`<tr><td><b>Tagline</b><br>${code}</td><td style="color:var(--ink-muted)">${why}</td><td>${text}</td></tr>`).join('')}<tr><td><b>原来的</b><br>G1</td><td style="color:var(--ink-muted)">PR #122，换掉</td><td>Selected highlights from my previous work, from one app to the platform</td></tr></table></article><article class="opt"><header><h3>三个盒子的字（定了）</h3></header><table class="ttab drafts">${[0,1,2].map(index=>`<tr><td><b>${CASES[index][0]}</b></td><td><b>${boxTitle(index)}</b><br>${boxText(index)}</td></tr>`).join('')}</table></article>`;
+const copyTable=()=>`<article class="opt"><header><h3>文案全文（round 20，你 polish 过的）</h3></header><table class="ttab drafts"><tr><td><b>Tagline</b></td><td colspan="2">${TAGLINE}<br><span style="color:var(--ink-muted)">放在公司那一行下面</span></td></tr>${STAGES.map(({role,team},i)=>`<tr><td><b>${role}</b><br>${team}</td><td style="color:var(--ink-muted)">Bio<br>Label<br>Hook<br>Description<br>Figure</td><td>${lines(DESCRIPTIONS[i])}<br><b>${CASES[i][0]}</b><br><b>${HOOKS[i]}</b><br>${BOX_TEXTS[i]}<br><span style="color:var(--ink-muted)">${FIGURE_FOCUS[i]}</span></td></tr>`).join('')}${JOBS.map((entry,index)=>`<tr><td><b>${entry.name}</b></td><td style="color:var(--ink-muted)">Earlier</td><td>${lines(JOB_DESCRIPTIONS[index])}</td></tr>`).join('')}</table></article>`;
 const render=()=>{document.getElementById('m1').innerHTML=[
-  `<article class="opt rec"><header><h3>预览</h3><span class="tag red">默认是推荐：W2 · 全文</span></header><div class="bar" style="margin:0">${boxPills('tagline','Tagline',TAGLINES)}${boxPills('clamp','盒子描述',CLAMPS)}</div><div class="both">${both()}</div></article>`,
-  boxTable(),
-  descriptionTable()
-].join('');
-  document.querySelectorAll('.pill[data-box]').forEach(group=>group.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;
-    boxPick[group.dataset.box]=Number(button.dataset.i);
-    group.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-    document.querySelector('.opt.rec .both').innerHTML=both();fit()}));
-};
+  `<article class="opt rec"><header><h3>预览</h3></header>${both()}</article>`,
+  copyTable()
+].join('')};
 
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
   const s=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${s})`;fr.style.height=fw.offsetHeight*s+'px'});
