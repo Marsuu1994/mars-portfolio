@@ -2,6 +2,8 @@
 // legacy-doc tests, and a test for the docs without IDs instead.
 import {describe, expect, it} from 'vitest';
 import {
+  findContentProblems,
+  findContentQuotes,
   findDocsWithoutIds,
   findSpecProblems,
   formatSpecList,
@@ -9,7 +11,9 @@ import {
   listSpecItems,
   parseSpecItems,
   pickSpecDocNames,
+  parseContentStrings,
   parseTestTitles,
+  type ContentQuote,
   type ListedItem,
 } from './specCoverage.mts';
 
@@ -573,5 +577,191 @@ describe('pickSpecDocNames', () => {
       'home.md',
       'product-section.md',
     ]);
+  });
+});
+
+const WORK_PATH = 'design/specs/work-section.md';
+const CONTENT_PATH = 'src/content/workSection.ts';
+
+/** A content file: its words, a URL, an enum's values, an import and comments, which hold no words. */
+const CONTENT_SOURCE = `import {Drawing} from './drawings';
+
+/** The Work section's words: 'Not a word' */
+export enum WorkCaseId {
+  App = 'app',
+  Systems = 'systems',
+}
+// 'Not a word either'
+export const WORK_TAGLINE = 'Tagline placeholder';
+export const WORK_CASES = [
+  {name: "App - Jarvis", href: 'https://github.com/marsuu1994', id: WorkCaseId.App},
+  {name: \`Systems - Email\`, stage: 'v0', mark: '*', letter: 'a'},
+];
+`;
+
+const contentFile = {path: CONTENT_PATH, source: CONTENT_SOURCE};
+
+/** The frame's words: a section's title and its header link. */
+const FRAME_WORDS = ['Work', 'Product'];
+
+const workSpec = (markdown: string) => ({path: WORK_PATH, markdown});
+
+describe('parseContentStrings', () => {
+  it("reads a content file's strings in any quotes, URLs whole, and no enum value, import, comment or lone mark", () => {
+    expect(parseContentStrings(CONTENT_SOURCE)).toEqual([
+      'Tagline placeholder',
+      'App - Jarvis',
+      'https://github.com/marsuu1994',
+      'Systems - Email',
+      'v0',
+    ]);
+  });
+
+  it('leaves out a template with a value in it', () => {
+    expect(
+      parseContentStrings('export const LABEL = `${count} cases`;'),
+    ).toEqual([]);
+  });
+});
+
+describe('findContentQuotes', () => {
+  it("finds a bold phrase that is a content string, or holds one as whole words, in an item's lines", () => {
+    const markdown = `# Work
+
+## Section
+
+- **SEC-2** The boxes, each with its name:
+  - **SEC-2-1** **App - Jarvis**;
+  - **SEC-2-2** **Systems - Email - v0**.
+
+  The last one reads **Tagline placeholder** below it.
+`;
+    expect(
+      findContentQuotes([workSpec(markdown)], [contentFile], FRAME_WORDS),
+    ).toEqual<ContentQuote[]>([
+      {
+        specPath: WORK_PATH,
+        id: 'SEC-2-1',
+        phrases: [{phrase: 'App - Jarvis', contentPath: CONTENT_PATH}],
+      },
+      {
+        specPath: WORK_PATH,
+        id: 'SEC-2-2',
+        phrases: [
+          {phrase: 'Systems - Email - v0', contentPath: CONTENT_PATH},
+          {phrase: 'Tagline placeholder', contentPath: CONTENT_PATH},
+        ],
+      },
+    ]);
+  });
+
+  it('reads an escaped star in a bold phrase as the star itself', () => {
+    const markdown = String.raw`- **CAP-1** The caption reads **\*Tagline placeholder**.`;
+    const source = "export const CAPTION = '*Tagline placeholder';";
+    expect(
+      findContentQuotes(
+        [workSpec(markdown)],
+        [{path: CONTENT_PATH, source}],
+        FRAME_WORDS,
+      ),
+    ).toEqual<ContentQuote[]>([
+      {
+        specPath: WORK_PATH,
+        id: 'CAP-1',
+        phrases: [{phrase: '*Tagline placeholder', contentPath: CONTENT_PATH}],
+      },
+    ]);
+  });
+
+  it('lets through the fixed UI words: a frame word with a rail number or not, and words in no content file', () => {
+    const markdown = `- **SEC-1** The section is titled **Work**, the header links to **Product**, and its rail dot reads **02 Product**.
+- **BOX-4** **View more** shows **Coming soon**.
+`;
+    expect(
+      findContentQuotes(
+        [workSpec(markdown)],
+        [contentFile, {path: 'src/content/product.ts', source: "'Product'"}],
+        FRAME_WORDS,
+      ),
+    ).toEqual([]);
+  });
+
+  it("reads no phrase in Context, even after an item, an item's own ID or a journey's title, or a string held only in part", () => {
+    const markdown = `# Work
+
+## Section
+
+- **SEC-1** The section.
+
+## Context
+
+- Section: titled **App - Jarvis**.
+
+## Journeys
+
+- **J1 App - Jarvis - desktop**: open the page
+  - **J1-1** look at **Jarvis** and **Systems - Emails**
+`;
+    expect(
+      findContentQuotes([workSpec(markdown)], [contentFile], FRAME_WORDS),
+    ).toEqual([]);
+  });
+
+  it('names each phrase once in an item, from the longest string it holds', () => {
+    const markdown = `- **SEC-2** **Systems - Email** then **Systems - Email** again.`;
+    const source = `${CONTENT_SOURCE}\nexport const CHANNEL = 'Email';`;
+    expect(
+      findContentQuotes(
+        [workSpec(markdown)],
+        [
+          {
+            path: 'src/content/contact.ts',
+            source: "export const CHANNEL = 'Email';",
+          },
+          {path: CONTENT_PATH, source},
+        ],
+        FRAME_WORDS,
+      ),
+    ).toEqual<ContentQuote[]>([
+      {
+        specPath: WORK_PATH,
+        id: 'SEC-2',
+        phrases: [{phrase: 'Systems - Email', contentPath: CONTENT_PATH}],
+      },
+    ]);
+  });
+});
+
+describe('findContentProblems', () => {
+  const quote = (id: string): ContentQuote => ({
+    specPath: WORK_PATH,
+    id,
+    phrases: [{phrase: 'App - Jarvis', contentPath: CONTENT_PATH}],
+  });
+
+  it('finds nothing when every item that quotes content is in the baseline', () => {
+    expect(
+      findContentProblems([quote('SEC-2-1')], {[WORK_PATH]: ['SEC-2-1']}),
+    ).toEqual([]);
+  });
+
+  it('reports an item that quotes content and is not in the baseline', () => {
+    expect(findContentProblems([quote('SEC-2-1')], {})).toEqual([
+      `${WORK_PATH}: SEC-2-1 quotes the site's content: **App - Jarvis** (${CONTENT_PATH}) — name the part instead, and let its test read the words from the content file (design/specs/README.md › Content).`,
+    ]);
+  });
+
+  it('reports a baseline entry whose item no longer quotes content, or is gone, so the list only shrinks', () => {
+    expect(findContentProblems([], {[WORK_PATH]: ['SEC-2-1']})).toEqual([
+      `${WORK_PATH}: SEC-2-1 no longer quotes content — delete it from scripts/specContentBaseline.json, so the list only shrinks.`,
+    ]);
+  });
+
+  it('tells apart the same ID in two specs', () => {
+    expect(
+      findContentProblems([quote('SEC-2-1')], {
+        'design/specs/projects-section.md': ['SEC-2-1'],
+      }),
+    ).toHaveLength(2);
   });
 });
