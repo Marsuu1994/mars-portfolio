@@ -48,6 +48,9 @@ What runs where:
 
 - `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there. A card with more than one case, CARD-6's and the carousel's, is tested on `test/component/carouselCards.tsx`: the four cards, each given two test cases.
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
-- `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens; `e2e/spec-bound-autonomy-drawing.spec.ts`, its journeys.
+- `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens.
+- `e2e/spec-bound-autonomy-drawing.spec.ts`: the Spec-Bound Autonomy drawing's journeys.
 - `e2e/product-section.spec.ts`: the journeys.
-- `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too; `test/component/demoVideo.ts`, the demo video's; `test/component/movingDrawing.ts`, the Spec-Bound Autonomy drawing's, as every moving drawing's.
+- `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too.
+- `test/component/demoVideo.ts`: the demo video's helpers.
+- `test/component/movingDrawing.ts`: the Spec-Bound Autonomy drawing's helpers, as every moving drawing's.

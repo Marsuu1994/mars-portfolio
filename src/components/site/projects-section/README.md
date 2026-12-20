@@ -37,4 +37,5 @@ Every component here renders on the server, except View more and View all, the d
 - `ProjectsSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, and at 1440 for the layout (test/README.md › Wide desktop).
 - `shownProjects.unit.test.ts`: which projects show.
 - `e2e/projects-section.spec.ts`: the two journeys.
-- The display box's own items are held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, with its helpers in `test/component/displayBox.ts`.
+- `src/components/ui/display-box/DisplayBox.component.test.tsx`: the display box's own items.
+- `test/component/displayBox.ts`: the display box's helpers.
