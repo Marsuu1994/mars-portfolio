@@ -60,7 +60,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 ## Budget
 
 - **BUDGET-1** (script) Each kind of doc, and each skill's or agent's description, has a budget in `scripts/docBudgets.json`. A doc already over its budget is frozen at its size.
-- **BUDGET-2** (script) A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner, who approves the growth with the `doc-growth` label.
+- **BUDGET-2** (script) A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner. Once the owner approves in words, the session writes `Doc growth: approved by the owner` on a line of its own in the PR description.
 
 ## Shape
 

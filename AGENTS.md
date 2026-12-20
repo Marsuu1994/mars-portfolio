@@ -221,7 +221,7 @@ npm run check:mockup-links  # Every mockup a PR changes is linked from its descr
 npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
 npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget, and a test naming each rule a doc-style script checks (CI)
 npm run check:doc-review  # A PR that changes a rule doc says doc-reviewer passed it, at a commit no rule doc change follows (CI; PR_BODY locally)
-npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
+npm run check:doc-growth  # A doc past main's budget has the owner's approval line in the PR description (CI; PR_BODY locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only
