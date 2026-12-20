@@ -32,16 +32,16 @@ describe('the spot left', () => {
     rememberSpot(storage, 1234.6);
     expect(storage.getItem(SPOT_KEY)).toBe('1235');
     expect(askToReturnToSpot(storage)).toBe(true);
-    expect(takeSpotToReturnTo(storage)).toBe(1235);
+    expect(takeSpotToReturnTo(storage, SPOT_KEY, RETURN_KEY)).toBe(1235);
     // Used up: the next visit opens as usual
-    expect(takeSpotToReturnTo(storage)).toBeNull();
+    expect(takeSpotToReturnTo(storage, SPOT_KEY, RETURN_KEY)).toBeNull();
     expect(askToReturnToSpot(storage)).toBe(false);
   });
 
   it('details-page:R3 a visit to the home page no way back asked for opens as usual, and forgets the spot', () => {
     const storage = memoryStorage();
     rememberSpot(storage, 500);
-    expect(takeSpotToReturnTo(storage)).toBeNull();
+    expect(takeSpotToReturnTo(storage, SPOT_KEY, RETURN_KEY)).toBeNull();
     expect(storage.getItem(SPOT_KEY)).toBeNull();
     expect(askToReturnToSpot(storage)).toBe(false);
   });
@@ -51,6 +51,6 @@ describe('the spot left', () => {
     rememberSpot(storage, 300);
     rememberSpot(storage, 900);
     expect(askToReturnToSpot(storage)).toBe(true);
-    expect(takeSpotToReturnTo(storage)).toBe(900);
+    expect(takeSpotToReturnTo(storage, SPOT_KEY, RETURN_KEY)).toBe(900);
   });
 });

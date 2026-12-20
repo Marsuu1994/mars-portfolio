@@ -6,7 +6,8 @@ import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
-import {ReturnToSpot} from '@/components/ui/spot-left/ReturnToSpot';
+import {ForgetSpotOnRestore} from '@/components/ui/spot-left/ForgetSpotOnRestore';
+import {OpenAtSpotLeft} from '@/components/ui/spot-left/OpenAtSpotLeft';
 import {
   EARLIER_JOBS,
   EARLIER_LABEL,
@@ -88,8 +89,8 @@ const renderSection = (section: Section) => {
 export default function HomePage() {
   return (
     <>
-      {/* Back from a detail page: open where the reader left */}
-      <ReturnToSpot />
+      {/* The browser's Back restoring the page forgets the spot left */}
+      <ForgetSpotOnRestore />
       <Fireworks />
       <PageChrome sections={SECTIONS}>
         <Sheet>
@@ -97,6 +98,9 @@ export default function HomePage() {
           <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
         </Sheet>
       </PageChrome>
+      {/* Back from a detail page: open where the reader left, before the
+          first paint; it comes last so the page above it is laid out */}
+      <OpenAtSpotLeft />
     </>
   );
 }

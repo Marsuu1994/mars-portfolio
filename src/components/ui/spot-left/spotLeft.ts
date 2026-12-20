@@ -44,13 +44,18 @@ export const askToReturnToSpot = (storage: Storage): boolean => {
 /**
  * On the home page: the spot to open at, when a way back asked for it. Any
  * visit clears both the spot and the ask, so a spot from an older visit is
- * never returned to.
+ * never returned to. It runs inline before the page first paints
+ * (OpenAtSpotLeft), so it uses nothing from outside itself: the keys come in.
  */
-export const takeSpotToReturnTo = (storage: Storage): number | null => {
-  const asked = storage.getItem(RETURN_KEY) !== null;
-  const spot = storage.getItem(SPOT_KEY);
-  storage.removeItem(RETURN_KEY);
-  storage.removeItem(SPOT_KEY);
+export const takeSpotToReturnTo = (
+  storage: Storage,
+  spotKey: string,
+  returnKey: string,
+): number | null => {
+  const asked = storage.getItem(returnKey) !== null;
+  const spot = storage.getItem(spotKey);
+  storage.removeItem(returnKey);
+  storage.removeItem(spotKey);
   if (!asked || spot === null) {
     return null;
   }

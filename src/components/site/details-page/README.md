@@ -29,7 +29,7 @@ Every component here renders on the server, except `BackLink`, which runs in the
 
 - `updatedLabel.ts`: the byline's date, from the day the page was last updated.
 - `constants.ts`: the brand's label, the byline's author, the room above the way back, and how tall the hero and more from's drawings get at most.
-- `../../ui/spot-left/`: the spot left on the home page. View more keeps it, a way back asks for it, and `ReturnToSpot` on the home page opens there.
+- `../../ui/spot-left/`: the spot left on the home page. View more keeps it, a way back asks for it, and `OpenAtSpotLeft` on the home page opens there before its first paint.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 
 ## Tests
@@ -38,4 +38,4 @@ Every component here renders on the server, except `BackLink`, which runs in the
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
 - `updatedLabel.unit.test.ts`: the byline's date.
 - `../../ui/spot-left/spotLeft.unit.test.ts`: when the home page returns to the spot left.
-- `e2e/details-page.spec.ts`: the journeys, the Not found page and the tab's title.
+- `e2e/details-page.spec.ts`: the journeys, the Not found page, the tab's title, and the home page at the spot left before React runs.

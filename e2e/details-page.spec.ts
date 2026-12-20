@@ -1,7 +1,8 @@
 // Spec: design/specs/details-page.md
 //
 // The detail pages' journeys, plus what only a real page load shows: an
-// address no case has, and the page's tab. Everything else is held by the
+// address no case has, the page's tab, and the home page opening at the spot
+// left before React's scripts run. Everything else is held by the
 // component and unit tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
 import {SECTIONS, type Section} from '../src/content/sections';
@@ -150,7 +151,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await page.getByRole('link', {name: 'Mars, home page'}).click();
     await expect(page).toHaveURL(HOME_PATH);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    // Once the page is running, the spot from the Systems box is forgotten
+    // The home page forgets the spot from the Systems box as it opens
     await expect
       .poll(() => page.evaluate(key => sessionStorage.getItem(key), SPOT_KEY))
       .toBeNull();
@@ -182,6 +183,43 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   await waitUntilRunning(otherTab);
   await wayBack(otherTab, 'Work').click();
   await expectSectionBelowHeader(otherTab, WORK);
+});
+
+test.describe('the home page before React runs', () => {
+  // React's script files are refused, and the browser notes each refusal in
+  // the console: this test checks the spot instead
+  test.use({expectedConsoleErrors: [/Failed to load resource/]});
+
+  test('details-page:A2 the way back opens the home page at the spot left at once, before React’s scripts run', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+    await openFromBox(page, PROJECTS, 'Diary to Paint');
+    await expectOpenedAtTop(
+      page,
+      '/details/diary-to-paint',
+      'Painting what I wrote down',
+    );
+    const spot = await spotLeft(page);
+    expect(spot).toBeGreaterThan(0);
+
+    // From here on React's script files never reach the browser: only the
+    // page's own inline script can open it at the spot. Where the page is
+    // once it's read, before any smooth scroll could get there, is kept.
+    await page.route('**/_next/static/**/*.js', route => route.abort());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        sessionStorage.setItem('scroll-when-read', String(window.scrollY));
+      });
+    });
+    await wayBack(page, 'Projects').click();
+    await expect(page).toHaveURL(HOME_PATH);
+    await page.waitForLoadState('domcontentloaded');
+    const scrollWhenRead = await page.evaluate(() =>
+      Number(sessionStorage.getItem('scroll-when-read')),
+    );
+    expect(scrollWhenRead).toBeCloseTo(spot, -1);
+  });
 });
 
 test.describe('a missing page', () => {

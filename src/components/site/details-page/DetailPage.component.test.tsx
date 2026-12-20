@@ -232,14 +232,6 @@ describe('detail page', () => {
       expect(sessionStorage.getItem(SPOT_KEY)).toBeNull();
     });
 
-    it('details-page:A2 the home page a way back opens is at the spot left at once, with no scrolling', async () => {
-      sessionStorage.setItem(SPOT_KEY, '1500');
-      sessionStorage.setItem(RETURN_KEY, 'yes');
-      await renderHomePage();
-      expect(window.scrollY).toBe(1500);
-      expect(sessionStorage.getItem(SPOT_KEY)).toBeNull();
-    });
-
     it('details-page:R3 the home page the browser’s Back brings back as it was forgets the spot', async () => {
       await renderHomePage();
       sessionStorage.setItem(SPOT_KEY, '700');

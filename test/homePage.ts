@@ -32,9 +32,9 @@ const withoutFireworks = () => {
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
- * (test/README.md › e2e). A test that opens a missing page on purpose names
- * the one error it expects, the browser's note that the page answered 404, in
- * `expectedConsoleErrors`. In WebKit, the page opens without its fireworks
+ * (test/README.md › e2e). A test that causes an error on purpose, such as
+ * the browser's note that a missing page answered 404, names the errors it
+ * expects in `expectedConsoleErrors`. In WebKit, the page opens without its fireworks
  * (`withoutFireworks`).
  */
 export const test = base.extend<{
