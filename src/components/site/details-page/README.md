@@ -35,5 +35,7 @@ Every component here renders on the server, except `BackLink`, which runs in the
 ## Tests
 
 - `DetailPage.component.test.tsx`: the spec's items, on a desktop and a phone screen.
-- `src/content/details.unit.test.ts`: the addresses and the slugs; `updatedLabel.unit.test.ts`: the byline's date; `../../ui/spot-left/spotLeft.unit.test.ts`: when the home page returns to the spot left.
+- `src/content/details.unit.test.ts`: the addresses and the slugs.
+- `updatedLabel.unit.test.ts`: the byline's date.
+- `../../ui/spot-left/spotLeft.unit.test.ts`: when the home page returns to the spot left.
 - `e2e/details-page.spec.ts`: the journeys, the Not found page and the tab's title.

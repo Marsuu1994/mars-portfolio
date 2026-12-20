@@ -5,9 +5,10 @@ import {SectionId} from './sections';
 import {WORK_STAGES} from './workSection';
 
 /**
- * The detail pages (design/specs/details-page.md): one page for each case a
- * display box shows in the product section, Projects and Work, at
- * `/details/<slug>`, grouped by the section the box is in. Each page is
+ * The detail pages (design/specs/details-page.md): one page at
+ * `/details/<slug>` for each case a display box shows. The cases come from
+ * the product section, Projects and Work, grouped by the section their box is
+ * in. Each page is
  * built from its case's content alone, so the content can later move to a
  * backend as it is.
  */

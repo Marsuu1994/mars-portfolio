@@ -12,9 +12,10 @@ import {classNames} from '@/components/ui/classNames';
 type DetailPageProps = DetailPageContent;
 
 /**
- * A case's detail page: the header, the fireworks at the sides, and on the
- * sheet, in one column, the way back, the head, the case's drawing, the
- * section's other cases, and the way back again. The page's own text comes later, page by page.
+ * A case's detail page: the header, and the fireworks at the sides. On the
+ * sheet, one column holds the way back, the head, the case's drawing, the
+ * section's other cases, and the way back again. The page's own text comes
+ * later, page by page.
  */
 export const DetailPage = ({
   entry: {boxName, displayCase},

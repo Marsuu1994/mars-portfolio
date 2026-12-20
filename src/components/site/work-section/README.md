@@ -35,7 +35,7 @@ WorkSection                        the section, top to bottom
 │   └── EarlierJobs                the Earlier label and the two earlier jobs, in words only
 ```
 
-Every component here renders on the server, View more included: a link to the case's detail page (`../details-page`).
+Every component here renders on the server, except View more: the display box's own client component, a link to the case's detail page (`../details-page`).
 
 ## The other files
 

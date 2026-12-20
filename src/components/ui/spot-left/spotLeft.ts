@@ -43,7 +43,8 @@ export const askToReturnToSpot = (storage: Storage): boolean => {
 
 /**
  * On the home page: the spot to open at, when a way back asked for it. Any
- * visit uses both up, so a spot from an older visit is never returned to.
+ * visit clears both the spot and the ask, so a spot from an older visit is
+ * never returned to.
  */
 export const takeSpotToReturnTo = (storage: Storage): number | null => {
   const asked = storage.getItem(RETURN_KEY) !== null;

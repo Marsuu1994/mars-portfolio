@@ -15,9 +15,9 @@ interface MoreDetailsProps {
 /**
  * The end of a detail page: the section's other cases, each with its
  * drawing, its box's name, its title and its description, leading to its
- * page. On
- * desktop three columns as wide as the text, their drawings in frames of one
- * height; on a phone one row each, a small drawing beside the words.
+ * page. On desktop, the cases sit in three columns as wide as the text, their
+ * drawings in frames of one height. On a phone, each case takes a row, with a
+ * small drawing beside its words.
  */
 export const MoreDetails = ({heading, entries}: MoreDetailsProps) => (
   <nav

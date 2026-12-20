@@ -30,15 +30,14 @@ ProductSection                     the section: title, tagline, demo, cards
 What runs where:
 
 - The carousel: each card holds one case for now. A card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component.
-- The demo: `DemoVideo` is this folder's client component. It renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster, since which version to play is known only in the browser.
-- View more: a link to the case's detail page (`../details-page`).
+- The demo: `DemoVideo` is this folder's client component. It renders `DemoPlayer` and `DemoButton`, so those run in the browser too. Which version to play is known only in the browser, so on the server, and until the page hydrates, `DemoVideo` shows only the poster.
+- View more: the display box's own client component, a link to the case's detail page (`../details-page`) that keeps the spot the reader leaves.
 - Everything else renders on the server, the drawings included. The Spec-Bound Autonomy drawing's animations are drawn there too, waiting. Only `DrawingPlayer` around it runs in the browser, to start and pause them.
 
 ## State
 
 - The demo video, in `DemoPlayer`: where it is in its one play-through (not started, started, ended, or not loadable), whether half of it is in the window while the window has focus (`useInWindowAndFocused`, `../../ui`), and whether it waits for the Play button. A new version, when the window changes between the desktop and the phone layout, is a new `DemoPlayer`, so it starts over.
 - The Spec-Bound Autonomy drawing's play: the SVG's own animation clock holds where it is in its loop, and `DrawingPlayer` whether it has started and whether it plays now.
-- Whether the Coming soon banner shows: `ComingSoonBanner` (`../../ui/display-box`) holds it for the whole page, through `useTimedToast` (`../../ui/toast`).
 
 ## The other files
 

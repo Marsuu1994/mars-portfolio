@@ -26,8 +26,9 @@ interface BackLinkProps {
 export const BackLink = ({sectionHref, children, className}: BackLinkProps) => {
   const goBack = (event: MouseEvent<HTMLAnchorElement>) => {
     const storage = tabStorage();
-    // With a spot, the home page itself, which opens there (ReturnToSpot);
-    // with none, such as on a page the browser's Back brought again, the section
+    // With a spot left, the link leads to the home page, which opens there
+    // (ReturnToSpot). With none, it leads to the case's section. A page the
+    // browser's Back brought again has none: its spot is used up.
     const toSpot =
       isPlainClick(event.nativeEvent) &&
       storage !== null &&

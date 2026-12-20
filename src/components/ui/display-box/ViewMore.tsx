@@ -26,8 +26,10 @@ const VIEW_MORE_CLASS_NAME = classNames(
 );
 
 /**
- * View more: a link to the thing's own page when it has one, which keeps the
- * spot the reader leaves so a way back can return to it; until then a button that shows the Coming soon banner, leaving the page where it is.
+ * View more: a link to the thing's own page when it has one. The link keeps
+ * the spot the reader leaves, so a way back can return to it. Until the
+ * thing has a page, View more is a button that shows the Coming soon banner
+ * and leaves the page where it is.
  * A section's own link to a page, such as View all, is a View more with its
  * own words.
  */

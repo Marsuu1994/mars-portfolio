@@ -17,7 +17,8 @@ export const ReturnToSpot = () => {
     }
   }, []);
 
-  // The browser's Back can bring the page back as it was, without running it again
+  // The browser's Back can bring the page back as it was without running it
+  // again, so the spot is forgotten then too
   useEffect(() => {
     const forgetOnRestore = ({persisted}: PageTransitionEvent) => {
       const storage = tabStorage();
