@@ -62,7 +62,7 @@
   - **SEC-11-3** **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
   - **SEC-11-4** **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
   - **SEC-11-5** **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives.
+- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) › LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) › CT-3 gives.
 - **SEC-3** Where the sections sit:
   - **SEC-3-1** desktop: on the sheet;
   - **SEC-3-2** phone: across the full width, on one paper.

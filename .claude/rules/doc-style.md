@@ -9,7 +9,7 @@ paths:
 The rules every doc in this repository follows. Docs are written for the owner to read; agents read them too.
 
 - A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (AGENTS.md › Subagents).
-- Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it, and a test of that script names the rule's ID at the start of its title. (llm): `doc-reviewer` judges it.
+- Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it, and a test of that script names the rule's ID at the start of its title (`it('PLAIN-1: passes a sentence of the longest length, …')`). (llm): `doc-reviewer` judges it.
 - IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md` › Items and IDs). A Bad or Good example under a rule has no ID of its own.
 
 ## Each kind of doc
