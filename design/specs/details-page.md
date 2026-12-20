@@ -14,7 +14,7 @@
 - Box name: the name on the case's box's seal strip, without a project's stage, such as **Engineering**, **Diary to Paint** or **App - Risk Dashboard**.
 - Page - parts, from top to bottom:
   - Head: the box name, the case's title, its description and the byline.
-  - Title and description: the ones the case's box shows (display-box.md); the description is the line under the title.
+  - Title and description: the ones the case's box shows ([display-box.md](./common/display-box.md)); the description is the line under the title.
   - Byline: who wrote the page.
   - Hero: the case's drawing, the one its box shows. The Spec-Bound Autonomy and Ideas Library drawings move, here and in more from, as their own specs say ([drawings/spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md), [drawings/idea-library-drawing.md](./drawings/idea-library-drawing.md)).
   - More from: the other cases of the case's section, each leading to its own page.

@@ -321,7 +321,7 @@ describe('detail page', () => {
     }
   }, 25_000);
 
-  it('details-page:MORE-2-1 details-page:MORE-2-2 drawings of different shapes under more from sit in frames of one height, so their box names line up on desktop', async () => {
+  it('details-page:MORE-2-1 drawings of different shapes under more from sit in frames of one height, so their box names line up on desktop', async () => {
     // A project's 4:3 drawing beside a work case's wider figure
     const mixed = [
       content('diary-to-paint').entry,
