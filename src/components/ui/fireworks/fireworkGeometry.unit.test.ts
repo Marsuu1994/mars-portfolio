@@ -120,7 +120,7 @@ describe('fireworkGeometry', () => {
     }
   });
 
-  it('home:FW-7-2 home:FW-8 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, anything that can be tapped) or the header, their rising trail included', () => {
+  it('home:FW-7-2 home:FW-8 home:FW-8-4 on a phone, fireworks go off anywhere on the screen but a part they keep off (the demo, a display box, anything that can be tapped) or the header, their rising trail included', () => {
     const random = seededRandom(2);
     const keptOff = {left: 16, top: 400, right: 300, bottom: 450};
     const zones = launchZones(PHONE);
