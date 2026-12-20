@@ -12,6 +12,8 @@ export interface DisplayCase {
    * can change without moving the page (design/specs/details-page.md)
    */
   slug: string;
+  /** The day the case's detail page was last updated, `YYYY-MM-DD`: in its byline */
+  updated: string;
   title: string;
   /** Any length: the box cuts it at two lines */
   description: string;

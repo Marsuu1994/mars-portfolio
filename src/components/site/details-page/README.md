@@ -26,11 +26,12 @@ Every component here renders on the server. The seal and the fireworks are their
 
 ## The other files
 
+- `updatedLabel.ts`: the byline's date, from the day the page was last updated.
 - `constants.ts`: the brand's label, the byline's author, and how tall the hero and more from's drawings get at most.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 
 ## Tests
 
 - `DetailPage.component.test.tsx`: the spec's items, on a desktop and a phone screen.
-- `src/content/details.unit.test.ts`: the addresses and the slugs.
+- `src/content/details.unit.test.ts`: the addresses and the slugs; `updatedLabel.unit.test.ts`: the byline's date.
 - `e2e/details-page.spec.ts`: the journeys, the Not found page and the tab's title.

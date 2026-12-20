@@ -18,6 +18,7 @@ import {
 import {resizeWindow} from '../../../../test/component/resizeWindow';
 import {resizeToDesktop} from '../../../../test/component/wideDesktop';
 import {DetailPage} from './DetailPage';
+import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
 
 /** One page from each section, as the spec names their slugs, with the way back and the heading over more from (HD-2-2, MORE-1) */
@@ -180,13 +181,13 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-3 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar and Mars Chu', async () => {
+  it('details-page:PG-3 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar, Mars Chu and the day the page was last updated', async () => {
     for (const slug of ALL_SLUGS) {
       const {unmount} = await renderDetailPage(slug);
       const {
         entry: {
           boxName,
-          displayCase: {title: caseTitle, description},
+          displayCase: {title: caseTitle, description, updated},
         },
       } = content(slug);
       const [eyebrow, title, line, byline] = Array.from(head().children);
@@ -208,11 +209,15 @@ describe('detail page', () => {
       );
       expect(sizeOf(title)).toBeGreaterThan(largest);
       expect(line.textContent).toBe(description);
-      const [avatar, author] = Array.from(byline.children);
+      const [avatar, author, , date] = Array.from(byline.children);
       expect(getComputedStyle(avatar).backgroundColor).toBe(
         resolveColour('var(--accent)'),
       );
       expect(author.textContent).toBe('Mars Chu');
+      expect(date.textContent).toBe(updatedLabel(updated));
+      expect(date.textContent).toMatch(
+        /^Updated [A-Z][a-z]{2} \d{1,2}, \d{4}$/,
+      );
       await unmount();
     }
   });

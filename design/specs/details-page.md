@@ -15,7 +15,7 @@
 - Page - parts, from top to bottom:
   - Head: the box name, the case's title, its description and the byline.
   - Title and description: the ones the case's box shows ([display-box.md](./common/display-box.md)); the description is the line under the title.
-  - Byline: who wrote the page.
+  - Byline: who wrote the page, and when it was last updated.
   - Hero: the case's drawing, the one its box shows. The Spec-Bound Autonomy and Ideas Library drawings move, here and in more from, as their own specs say ([drawings/spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md), [drawings/idea-library-drawing.md](./drawings/idea-library-drawing.md)).
   - More from: the other cases of the case's section, each leading to its own page.
 
@@ -40,7 +40,7 @@
 - **PG-2** Where the head, the hero and more from sit: in one column of the same width, its left and right edges shared by all three:
   - **PG-2-1** desktop: on the sheet, in its middle, narrower than the sheet;
   - **PG-2-2** phone: across the screen, with the same margin on its left and its right.
-- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the byline, with a red avatar and **Mars Chu**.
+- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the byline. The byline shows a red avatar, **Mars Chu** and the day the page was last updated, such as **Updated Dec 20, 2026**.
 - **PG-4** The hero is the drawing the case's box shows, framed, as wide as the column unless that makes it too tall:
   - **PG-4-1** desktop: never taller than about seven tenths of the window;
   - **PG-4-2** phone: never taller than about six tenths of the screen.

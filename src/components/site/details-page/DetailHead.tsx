@@ -1,6 +1,7 @@
 import {classNames} from '@/components/ui/classNames';
 import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
 import {AUTHOR_INITIAL, AUTHOR_NAME} from './constants';
+import {updatedLabel} from './updatedLabel';
 
 interface DetailHeadProps {
   /** The name of the case's box, above the title */
@@ -8,13 +9,20 @@ interface DetailHeadProps {
   title: string;
   /** The line under the title: the case's description */
   description: string;
+  /** The day the page was last updated, `YYYY-MM-DD` */
+  updated: string;
 }
 
 /**
  * The top of a detail page: its box's name, its title, its description, and the
- * byline with who wrote it. Fireworks keep off it on a phone.
+ * byline with who wrote it and when it was last updated. Fireworks keep off it on a phone.
  */
-export const DetailHead = ({eyebrow, title, description}: DetailHeadProps) => (
+export const DetailHead = ({
+  eyebrow,
+  title,
+  description,
+  updated,
+}: DetailHeadProps) => (
   <header {...FIREWORKS_AVOID_PROPS} className="flex flex-col gap-4">
     <p
       className={classNames(
@@ -66,6 +74,10 @@ export const DetailHead = ({eyebrow, title, description}: DetailHeadProps) => (
         {AUTHOR_INITIAL}
       </span>
       <span className="font-medium text-ink">{AUTHOR_NAME}</span>
+      <span aria-hidden="true" className="text-ink-faint">
+        ·
+      </span>
+      <span className="text-ink-muted">{updatedLabel(updated)}</span>
     </div>
   </header>
 );

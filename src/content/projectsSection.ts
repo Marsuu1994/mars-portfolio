@@ -35,6 +35,7 @@ export const PROJECTS: readonly Project[] = [
     cases: [
       {
         slug: 'mars-portfolio',
+        updated: '2026-12-20',
         title: 'A museum of my own work',
         description:
           'A digital museum of Mars and his work, where the curator, the artist and the exhibit are one person.',
@@ -51,6 +52,7 @@ export const PROJECTS: readonly Project[] = [
     cases: [
       {
         slug: 'diary-to-paint',
+        updated: '2026-12-20',
         title: 'Painting what I wrote down',
         description:
           'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.',
@@ -67,6 +69,7 @@ export const PROJECTS: readonly Project[] = [
     cases: [
       {
         slug: 'ideas-library',
+        updated: '2026-12-20',
         title: 'Catching ideas before they fly',
         description:
           'I send each passing idea off like a paper plane. An agent sorts them, until the shelves look like me.',
@@ -83,6 +86,7 @@ export const PROJECTS: readonly Project[] = [
     cases: [
       {
         slug: 'lets-cook',
+        updated: '2026-12-20',
         title: 'Cooking up a life together',
         description:
           'A private list of dishes, films and plans for us two, and the place my wife writes her first code.',

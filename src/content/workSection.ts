@@ -69,6 +69,7 @@ export const WORK_STAGES: readonly WorkStage[] = [
     cases: [
       {
         slug: 'risk-dashboard',
+        updated: '2026-12-20',
         title: 'Legacy, revived',
         description:
           'Untangled a haunted graveyard into something easy to work with. Features went from two weeks of dev and cross-team release work to three days end to end, with full ownership of the release.',
@@ -89,6 +90,7 @@ export const WORK_STAGES: readonly WorkStage[] = [
     cases: [
       {
         slug: 'email-v2',
+        updated: '2026-12-20',
         title: 'From side quest to migration',
         description:
           'Turned one async download email into the first production use case on the new email service. It reduced future emails to config and business logic, advancing a broader migration off the monolith.',
@@ -109,6 +111,7 @@ export const WORK_STAGES: readonly WorkStage[] = [
     cases: [
       {
         slug: 'commerce-center',
+        updated: '2026-12-20',
         title: 'The groundwork behind a 0 → 1 platform',
         description:
           'Owned multiple critical parts during the initial build, delivering foundations that later teams relied on. Brought the portal from inception to its first live merchant in production.',

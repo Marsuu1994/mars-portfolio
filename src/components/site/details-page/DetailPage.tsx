@@ -22,7 +22,7 @@ export const DetailPage = ({
   moreHeading,
   sectionHref,
 }: DetailPageProps) => {
-  const {title, description, drawing, drawingLabel} = displayCase;
+  const {title, description, updated, drawing, drawingLabel} = displayCase;
   return (
     <>
       <Fireworks />
@@ -35,6 +35,7 @@ export const DetailPage = ({
               eyebrow={boxName}
               title={title}
               description={description}
+              updated={updated}
             />
             <DetailFigure drawing={drawing} drawingLabel={drawingLabel} />
           </article>
