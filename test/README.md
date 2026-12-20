@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `test/README.md`: the site has no database, so no integration layer, no factories and no signed-in users; the component layer runs on two screens, a desktop window and a phone's touch screen.
 
-Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule).
+Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md` › HOME-1).
 
 | Layer | Runner | Lives in | Talks to |
 | --- | --- | --- | --- |

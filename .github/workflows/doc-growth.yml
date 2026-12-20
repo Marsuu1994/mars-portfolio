@@ -2,7 +2,7 @@ name: Doc growth
 
 # A doc may grow past the word budget main sets for it only with the owner's
 # approval: the doc-growth label, added on GitHub (scripts/checkDocGrowth.mts,
-# AGENTS.md › Documentation Style). Runs when the PR opens, on every push to
+# `.claude/rules/doc-style.md`). Runs when the PR opens, on every push to
 # it, and when a label is added or taken off, so adding the label turns it
 # green.
 on:
