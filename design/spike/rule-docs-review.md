@@ -16,7 +16,7 @@ Status: awaiting owner review
   - 事实对照 `package.json`、`eslint.config.mjs`（`eslint --print-config`）、`.github/workflows/`、`.github/actions/setup/`、`vercel.json`、两个 hook 的代码。
   - 在全新容器里实跑 `npm install`，看 agent 的 setup 走不走得通。
   - 用 `gh api` 查仓库设置（合并后删分支：开着）。
-- **基准**：`main`@`44fa4c7`。
+- **基准**：`main`@`44fa4c7`。之后合入了 `main`@`a37bda8`（#149、#160、#122），它们改了什么见 › main 合入后的变化。
 - **并入 #138 的审查**：#138 的 spike session 在分工调整前做过一轮同范围的审查（`8ab8c92:design/spike/doc-style-ratchet.md` › 五，后来从那份 spike 删掉了），共 17 条。
   - 每条都重新核实过。来自那里的标 **【#138-n】**，n 是它原来的编号。
   - 和本报告重合的，并在同一条里。说法不同的，两边都写出来。
@@ -39,6 +39,18 @@ Status: awaiting owner review
    - 五份 section README 不在索引表里，也没有规则说什么时候更新。
    - "touched item" 只有 `change-spec` 会处理；`write-spec`、`implement-spec` 都不提。
    - `*(bug)*` 条目没有任何 skill 负责修。
+
+## main 合入后的变化
+
+#149（规则进 `.claude/rules/doc-style.md`，加 `doc-reviewer`）和 #160（AGENTS.md 加 `Talking with the owner`，doc growth 改成在 PR 描述里写批准）合入后，下面几条发现变了。没列出的都还成立。
+
+- **brief 的家**（› 重复或矛盾 › 1）：根因已修。`doc-style.md` › JOB-6 写明 agent 的 brief 在 › The brief，JOB-10 写明 description 只说做什么、什么时候用；`Subagents` 里 "Each agent's description says what its brief needs" 已删。
+  - 还剩：三份 description 仍超 600 字符（`change-spec` 1,033、`implement-spec-reviewer` 1,015、`write-spec-reviewer` 817），四处 skill 仍各写一遍 brief。`check:docs` 只查改到的块，所以它们没有报红。
+- **`.claude/` 的索引行**（› 放错位置 › 5）：基本已解决。`doc-style.md` › Each kind of doc 给 skill、agent、context、`.claude/rules/` 文件各定了职责，AGENTS.md 的表也指向它。
+- **索引表**：spec、spike 两行从表里移到了 `doc-style.md` › JOB-3、JOB-4。表现在是 8 行，加 `doc-style.md` 一行。
+- **只读 hook**（› 放错位置 › 6，第 9 题）：hook 已改成按 agent 列名单（`ALLOWED_COMMANDS_BY_AGENT`），`doc-reviewer` 已在里面。`write-spec-reviewer` 仍不在，第 9 题仍要答，选 a 的话只加一行。
+- **自动加载**（› 新方向 › 待核实）：#149 已答。Claude Code 只在 session 改一份文档、或读子文件夹里的文档时自动加载 `doc-style.md`，子 agent 靠不住，所以 `doc-reviewer` 自己读它。本报告对 reviewer 的建议本来就是这样，不变。
+- **向 owner 提问的方式**：#160 的 `Workflow › Talking with the owner` 规定一个决定只问一次、owner 答之前不推它的任何选项。下面的待定问题照此处理，修复 PR 1 等第 1、3、4 题的答案再开。
 
 ## spike 给的三条线索：核实结果
 
@@ -417,17 +429,16 @@ owner 定的方向（经父 session 转述）。这里只把它和本报告的�
 - **规则集放进 `.claude/rules/`**：
   - 每份规则一个文件。
   - frontmatter 用 `paths:` 声明它管哪些路径。读或改匹配的文件时，Claude Code 自动加载它。
-  - 第一份是 `doc-style`，在 #149 里做；`AGENTS.md › Documentation Style` 缩成指针。
-- **reviewer 不自带规则**：它只对照所审规则的条目编号，逐条判 PASS / FAIL / UNSURE，和 `write-spec-reviewer` 判 spec 条目一样。#149 会在 `AGENTS.md › Subagents` 写一句通用规则。
+  - 第一份是 `doc-style`，#149 已合入；`AGENTS.md › Documentation Style` 已缩成指针。
+- **reviewer 不自带规则**：它只对照所审规则的条目编号，逐条判 PASS / FAIL / UNSURE，和 `write-spec-reviewer` 判 spec 条目一样。#149 已把这条写成 `doc-style.md` › JOB-11。
 - **老规则不分批迁移**：test、specs、spike、design-language 的规则，在被改到时、或在本报告的修复 PR 里，搬进 `.claude/rules/` 并加编号。
   - 过渡期，Where the rules live 表同时指向 README 和 `.claude/rules/`。
 - **索引表**：可以让 CI 读每份规则的 `paths:`，核对或生成 Where the rules live 表。
 
-### 待核实
+### 自动加载
 
-- **子 agent 会不会自动加载**：按路径加载的规则，在子 agent 用 Read 读到匹配文件时会不会加载，本报告没有实测。
-- **云端 session 会不会加载**：同上，也没实测。
-- 在 #149 里验证之前，reviewer 不能只靠自动加载。context 文件仍要把它该读的规则文件一份份列出来（› 受影响的发现 › 各 reviewer 的规则来源）。
+- #149 实测：Claude Code 只在 session 改一份文档、或读子文件夹里的文档时自动加载规则，子 agent 不一定加载。
+- 所以 reviewer 不能靠自动加载。context 文件和 agent 的 › Read 要把它该读的规则文件一份份列出来，`doc-reviewer` 已经这样做（› 受影响的发现 › 各 reviewer 的规则来源）。
 
 ### 受影响的发现
 
@@ -450,7 +461,7 @@ owner 定的方向（经父 session 转述）。这里只把它和本报告的�
 
 ## 建议的修复 PR
 
-按新方向调整后分五个，按顺序。都在 #149 合入之后开，免得在 `AGENTS.md` 上冲突。
+按新方向调整后分五个，按顺序。#149 已合入，不再有 `AGENTS.md` 的冲突；每个 PR 等它依赖的待定问题答完再开。
 
 1. **改错和矛盾**（`harness`，小）。
    - 内容：› 错的 › 1–8；› 重复或矛盾 › 2、3、4；› 不适用里 `ui-design` 的两处。
