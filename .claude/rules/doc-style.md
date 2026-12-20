@@ -31,7 +31,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 
 - **JOB-9** (llm) A folder without a README gets one only when the owner agrees. The session proposes what it would hold, and why.
 - **JOB-10** (llm) A skill's or an agent's description says what it does and when to use it.
-- **JOB-11** (llm) A reviewer agent judges a change by the IDs of the rule doc it reviews against, and holds no rule of its own.
+- **JOB-11** (llm) A reviewer agent holds no rule of its own: it judges a change item by item, by the IDs of the rule doc it reviews against.
 
 ## One home
 
