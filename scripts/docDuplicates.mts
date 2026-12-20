@@ -2,7 +2,7 @@
  * Near-duplicate blocks across the rule docs, by TF-IDF cosine: for each
  * block a change touches, the blocks in other docs that read most like it.
  * It only reports, for the `doc-reviewer` agent to judge (AGENTS.md ›
- * Documentation Style › One home). On the repo's docs, this ranking put
+ * `.claude/rules/doc-style.md` › HOME-1). On the repo's docs, this ranking put
  * five of six known duplicates first and the sixth second, where no single
  * score threshold could tell them from noise
  * (design/spike/doc-style-ratchet.md › 重复检测：数据).

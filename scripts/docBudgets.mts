@@ -7,6 +7,8 @@
  * - `caps`: the most words a kind of doc may hold, by path pattern (`*`
  *   stands for any name within one folder). A doc no pattern names has no
  *   budget: a page's spec, a spike.
+ * - `descriptionCharacters`: the most characters a skill's or an agent's
+ *   `description` may hold, checked when a change touches it.
  * - `baseline`: a doc already over its cap when the budgets began, frozen at
  *   its size then. It may shrink; when it does by more than a tenth, its
  *   baseline must come down with it, and once it is under its cap, its entry
@@ -26,6 +28,7 @@ export interface BudgetCap {
 
 export interface BudgetTable {
   caps: BudgetCap[];
+  descriptionCharacters: number;
   baseline: Record<string, number>;
 }
 

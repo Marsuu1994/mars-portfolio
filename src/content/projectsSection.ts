@@ -5,8 +5,7 @@ import {Drawing} from './drawings';
  * The Projects section of the home page: its tagline and its projects, each
  * shown in a display box (design/specs/projects-section.md).
  *
- * The tagline is a placeholder until the owner writes it. A project's title,
- * description and drawing are the owner's.
+ * A project's title, description and drawing are the owner's.
  */
 
 /** The projects there are, in the order the section shows them */
@@ -27,7 +26,7 @@ export interface Project {
   cases: readonly DisplayCase[];
 }
 
-export const PROJECTS_TAGLINE = 'Tagline placeholder';
+export const PROJECTS_TAGLINE = 'The rest of the collection';
 
 export const PROJECTS: readonly Project[] = [
   {

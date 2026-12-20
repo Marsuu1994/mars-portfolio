@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `test/README.md`: the site has no database, so no integration layer, no factories and no signed-in users; the component layer runs on two screens, a desktop window and a phone's touch screen.
 
-Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule).
+Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md` › HOME-1).
 
 | Layer | Runner | Lives in | Talks to |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 ## Copy
 
-- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`design/specs/README.md` › Content), such as a dot's number and title, is the exception: the test writes it out as the spec does.
+- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`design/specs/README.md` › Content), such as a dot's number and title, is the exception: the test writes it as the spec does.
 
 ## Spec IDs
 

@@ -26,7 +26,7 @@ With more than 30 items, ask the owner whether to split the change first (`imple
 
 ## 3. Write the spec, and review it
 
-1. Write the items by `write-spec` › 2. Write, points 2 to 4, the edited and touched ones included. Edits drop quoted content (`design/specs/README.md` › Content).
+1. Write the items by `write-spec` › 2. Write, points 2 to 4, the edited and touched ones included. Drop quoted content (`design/specs/README.md` › Content).
 2. Spawn the `write-spec-reviewer` agent with its brief: the spec's path, the owner's words in place of the mockup (each message quoted, with where it is), the review log when there is one, the base to diff against, and the questions left open for the owner. Act on its report as `write-spec` › 3. Review says.
 
 The spec is reviewed before the code, so the tests are written from the words that stand.
@@ -36,7 +36,7 @@ The spec is reviewed before the code, so the tests are written from the words th
 1. The added and edited items: `implement-spec` › 3. Build, a test first for each, seen to fail, then the code.
 2. The touched items: read each one's test against its new words, rewrite what no longer proves them, and break the line the item depends on once to see the test turn red (`test/README.md` › Every test). Each break goes on the list `implement-spec` › 4. Review keeps.
 3. The deleted items: their tests, and the code only they needed, go with them.
-4. The READMEs of the folders whose components changed say what is now true (AGENTS.md › Documentation Style).
+4. If a folder's components changed, update its README so everything it says is true now (`.claude/rules/doc-style.md` › EDIT-1).
 
 ## 5. Review and report
 

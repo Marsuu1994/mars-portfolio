@@ -30,7 +30,7 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job and remind a session how a spec change is made
+.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
@@ -60,14 +60,13 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | Before you edit… | Read first |
 | --- | --- |
 | a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
-| a spike (`design/spike/`) | `design/spike/README.md` |
-| a spec (`design/specs/`) | `design/specs/README.md` |
 | a mockup (`design/mockup/`) | `design/README.md` › Mockups |
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
+| any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
 ### Issues
 
@@ -86,7 +85,12 @@ New UI runs through three issues in order, each closed by its own PR: `design`, 
 
 ### Adding a rule
 
-Every rule has one home, and everything else points to it: code taste and the rules every task needs live in this file, and a rule only one kind of file needs lives where the table above says. A skill, a subagent or a `.claude/context/` file points to a rule's home and never restates it. A rule a linter or script can check goes into the tool, with at most one line here. A rule that overlaps an existing one rewrites that rule instead of adding a second. Before adding a rule, read the whole doc it goes into for rules it would repeat: move what they share into one place they all point to, or write only what is new and say which rule the rest follows (a sub-ID is an ID for a bullet, and follows the rules for IDs).
+Every rule has one home, and everything else points to it (`.claude/rules/doc-style.md` › One home).
+
+- Code taste and the rules every task needs go in this file.
+- A rule for one kind of file goes in that kind's own doc, listed in the table above or in `.claude/rules/doc-style.md` › Each kind of doc. For example, how to write a test goes in `test/README.md`.
+- A rule a linter or script can check goes into the tool, with at most one line here.
+- Before adding a rule, read the whole doc it goes into for rules it would repeat. Move what they share into one place they all point to, or write only what is new and say which rule the rest follows.
 
 ### Spike first for complex tasks
 
@@ -94,11 +98,14 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 ### Subagents
 
-Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
+Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
+
+How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 and JOB-11.
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
 - `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
 
 A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
@@ -116,44 +123,7 @@ A change that touches a spec's items runs both reviewers before the push, with n
 
 ## Documentation Style
 
-Docs are written for the owner to read; agents read them too.
-
-- **Each doc has one job**:
-  - AGENTS.md: the rules every task needs, and the index of where the rest live.
-  - A directory's README: the rules for its kind of file, or a map of the folder.
-  - A spec: what a page does.
-  - A skill: its steps.
-  - An agent: its brief and its verdict.
-  - A context file: pointers only.
-  - Content that isn't this doc's job moves to the doc whose job it is.
-- **Say what is true now**:
-  - README Current State and everything under `design/` say what the site is now.
-  - What's still open lives in the issues.
-  - No work record, no quoted messages, no dates.
-  - Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
-- **Rewrite, don't append**:
-  - Change the sentence that is now wrong, and delete what no longer applies.
-  - A new rule rewrites the one it overlaps (› Adding a rule).
-  - Length doesn't grow with the diff.
-- **Headings and bullets**:
-  - One heading per topic.
-  - One bullet per point, `name: description` when it has a name.
-  - Two list levels at most, and no more than two paragraphs in a row.
-- **Plain words**:
-  - Short sentences, one idea each.
-  - Say who does what and when.
-  - Give a term its meaning the first time it appears.
-  - Code comments follow this too.
-- **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
-- **Bad and good from this repo**, one pair per rule at most.
-- **Each doc has a word budget** (`scripts/docBudgets.json`):
-  - Never squeeze a change to fit it.
-  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
-- **`npm run check:docs` holds the shape**:
-  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
-  - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
-
-Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them a script checks.
 
 ## Page structure
 
@@ -250,6 +220,7 @@ npm run check:review-log  # Every owner review on a PR has its entry in reviews/
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it, and no item outside the baseline quotes content (CI); `-- --list <page>` lists each item's tests
 npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
+npm run check:doc-review  # A PR that changes a rule doc says doc-reviewer passed it, at a commit no rule doc change follows (CI; PR_BODY locally)
 npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only

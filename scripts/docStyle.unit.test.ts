@@ -6,7 +6,6 @@ import {
   MAX_SENTENCE_WORDS,
   countTouchedBlocks,
   findDescriptionProblems,
-  MAX_DESCRIPTION_LENGTH,
   findHeadingProblems,
   findPointerProblems,
   findShapeProblems,
@@ -257,6 +256,17 @@ describe('findPointerProblems', () => {
       path: '.claude/skills/write-spec/SKILL.md',
       markdown: '# Write\n## 2. Write',
     },
+    {
+      path: 'design/specs/home.md',
+      markdown: [
+        '# Home',
+        '- **ROLE-1** The header shows.',
+        '| ID | Action |',
+        '| --- | --- |',
+        '| A1 | Open a section. |',
+        '| *(pending)* A2 | Switch the theme. |',
+      ].join('\n'),
+    },
   ];
   const problemsIn = (path: string, text: string) =>
     findPointerProblems(path, text, [...targets, {path, markdown: text}]).map(
@@ -290,6 +300,18 @@ describe('findPointerProblems', () => {
     ).toEqual([]);
     expect(problemsIn('docs/a.md', '# A\n## Here\n\nAs › Here says.')).toEqual(
       [],
+    );
+  });
+
+  it('finds an ID by its bold label or in the first column of a table', () => {
+    expect(
+      problemsIn(
+        'docs/a.md',
+        'As `design/specs/home.md` › ROLE-1 says, and design/specs/home.md › A1 and › A2.',
+      ),
+    ).toEqual([]);
+    expect(problemsIn('docs/a.md', 'design/specs/home.md › A3.')).toHaveLength(
+      1,
     );
   });
 
@@ -345,6 +367,7 @@ describe('isCheckedDoc', () => {
 });
 
 describe('findDescriptionProblems', () => {
+  const MAX_DESCRIPTION_LENGTH = 600;
   const AGENT = '.claude/agents/doc-reviewer.md';
   const agentWith = (description: string) =>
     [
@@ -362,6 +385,7 @@ describe('findDescriptionProblems', () => {
         AGENT,
         agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH)),
         new Set([3]),
+        MAX_DESCRIPTION_LENGTH,
       ),
     ).toEqual([]);
     expect(
@@ -369,6 +393,7 @@ describe('findDescriptionProblems', () => {
         AGENT,
         agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH + 1)),
         new Set([3]),
+        MAX_DESCRIPTION_LENGTH,
       ),
     ).toEqual([
       expect.objectContaining({rule: DOC_RULE.DescriptionLength, line: 3}),
@@ -377,9 +402,21 @@ describe('findDescriptionProblems', () => {
 
   it('leaves an untouched description alone, and any doc that is no skill or agent', () => {
     const long = agentWith('x'.repeat(MAX_DESCRIPTION_LENGTH + 1));
-    expect(findDescriptionProblems(AGENT, long, new Set([6]))).toEqual([]);
-    expect(findDescriptionProblems('docs/a.md', long, new Set([3]))).toEqual(
-      [],
-    );
+    expect(
+      findDescriptionProblems(
+        AGENT,
+        long,
+        new Set([6]),
+        MAX_DESCRIPTION_LENGTH,
+      ),
+    ).toEqual([]);
+    expect(
+      findDescriptionProblems(
+        'docs/a.md',
+        long,
+        new Set([3]),
+        MAX_DESCRIPTION_LENGTH,
+      ),
+    ).toEqual([]);
   });
 });
