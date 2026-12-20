@@ -33,7 +33,8 @@
 })();
 </script>
 <style>
-/* Detail pages: the way back. Its look (round 2: top left, muted, with an arrow, plus one at the page's end),
+/* Detail pages: the way back. Its look (round 3: top left with no brand, or the brand kept and back above the title;
+   either with one more at the page's end; the arrow muted or red),
    and where it leads (back to where the reader left the home page), with a page to try it in.
    COLOUR  themes.md paper / ink variables   TYPE Geist, Geist Mono, a serif for titles */
 :root,[data-theme=paper]{
@@ -112,6 +113,9 @@ code{font:12.5px 'Geist Mono',ui-monospace,monospace;background:var(--tint);padd
 .hero{height:240px;border:1px solid var(--hairline);border-radius:6px;background:var(--card) repeating-linear-gradient(135deg,var(--tint) 0 8px,transparent 8px 16px)}
 .endback{display:inline-block;margin:26px 0 0;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
 .endback:hover{color:var(--ink)}
+.toptback{display:inline-block;margin:0 0 14px;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.toptback:hover{color:var(--ink)}
+.red-arrow .arr{color:var(--accent)}
 .more{border-top:1px solid var(--hairline);margin-top:30px;padding-top:18px}
 .more h6{font-size:15px;margin:0 0 10px}
 .more .m{display:flex;gap:10px;margin-bottom:12px;cursor:pointer}
@@ -142,9 +146,9 @@ a{color:inherit}
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Detail pages · 返回 · round 2</div>
+  <div class="kicker">Detail pages · 返回 · round 3</div>
   <h1>详情页的「返回」：长什么样，回到哪里</h1>
-  <p class="lede"><b>长什么样</b>（第 2 轮，按你说的）：返回放在左上角，像 B；颜色和箭头用 A 的暗色「← Projects」；去掉红点；文末再放一个「← Back to Projects」，就是 C。<b>回到哪里</b>还没挑，下面仍推荐 ①「回到离开的位置」。</p>
+  <p class="lede"><b>长什么样</b>（第 3 轮）：第 2 轮的「左上角返回、没有品牌」留着；加一版<b>保留品牌</b>，返回挪到<b>标题上方</b>。两版文末都有「← Back to Projects」。另有一个开关，只把<b>箭头标红</b>，两版都能看。<b>回到哪里</b>还没挑，下面仍推荐 ①「回到离开的位置」。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -152,6 +156,10 @@ a{color:inherit}
 
   <h2>试一下</h2>
   <p class="lede">在首页往下滚，点任意盒子的 View more，再点返回。右边记着每一步的滚动位置。可以切「现在 (#158)」对比：现在回到的是区块顶部。</p>
+  <div class="bar">
+    <span class="pill" id="pickLook"><button aria-pressed="true" data-v="R3">保留品牌，返回在标题上方</button><button aria-pressed="false" data-v="R2">左上角返回，没有品牌</button></span>
+    <span class="pill" id="pickArrow"><button aria-pressed="true" data-v="muted">箭头：暗色</button><button aria-pressed="false" data-v="red">箭头：红色</button></span>
+  </div>
   <div class="bar">
     <span class="pill" id="pickWidth"><button aria-pressed="true" data-v="phone">手机</button><button aria-pressed="false" data-v="desk">桌面</button></span>
     <span class="pill" id="pickWhere"><button aria-pressed="true" data-v="spot">① 回到离开的位置（推荐）</button><button aria-pressed="false" data-v="browser">② 浏览器后退</button><button aria-pressed="false" data-v="top">现在 (#158)：区块顶部</button></span>
@@ -162,8 +170,8 @@ a{color:inherit}
       <p class="hint">① 和 ② 的差别只在从 More from 跳过一次之后：首页 → A → B，① 回首页离开的地方，② 回 A。</p></div>
   </div>
 
-  <h2>返回长什么样：第 2 轮</h2>
-  <p class="lede">桌面和手机的顶栏，加上文末那一行。上面试的页面已经是这个画法。</p>
+  <h2>返回长什么样：两版</h2>
+  <p class="lede">每版画了桌面和手机的顶栏、返回所在的那一块，和文末那一行。点一张卡片，上面试的页面就换成那一版；箭头颜色跟着上面的开关。</p>
   <div class="grid" id="looks"></div>
 </section>
 
@@ -173,7 +181,22 @@ a{color:inherit}
   <div class="kicker">决策</div>
   <h1>每一轮定了什么</h1>
   <div class="round">
-   <h2 style="border:0;padding-top:0">Round 2 · 左上角暗色返回 + 文末返回</h2>
+   <h2 style="border:0;padding-top:0">Round 3 · 保留品牌的一版，和红箭头</h2>
+   <p><b>你这一轮说的</b>：</p>
+   <ul>
+    <li>第 2 轮那版留着。</li>
+    <li>再做一版保留品牌的：顶栏和首页一样有红点和 Mars，返回放到标题上方。</li>
+    <li>加一个选项：只把返回的箭头标红，看看效果。</li>
+   </ul>
+   <p><b>这一稿请你挑的</b>：</p>
+   <ul>
+    <li>两版里选一版：<b>保留品牌、返回在标题上方（推荐）</b>，还是左上角返回、没有品牌。推荐前者，因为品牌留着、顶栏和首页一样；代价是读下去后顶上的返回会滚走，读完靠文末那个。</li>
+    <li>箭头：暗色还是红色。两版都能切。</li>
+    <li>回到哪里：① 回到离开的位置（推荐）还是 ② 浏览器后退，仍然没挑。</li>
+   </ul>
+  </div>
+  <div class="round">
+   <h2>Round 2 · 左上角暗色返回 + 文末返回</h2>
    <p><b>你这一轮定的</b>：</p>
    <ul>
     <li>位置往 B 走：返回在顶栏左上角。</li>
@@ -216,9 +239,11 @@ a{color:inherit}
    <li><b>没记录时</b>（直接打开详情页、换了标签页）：回到区块，标题在顶栏下方，和现在一样。</li>
    <li><b>从 More from 跳过</b>：① 不改记录，返回仍回首页离开的地方；② 用浏览器的历史，先退回上一篇。</li>
    <li><b>浏览器自带的后退键</b>：两种方案下都由浏览器自己恢复位置（Next.js 对前进后退本来就会恢复），不用另做。</li>
-   <li>顶栏的返回文字照旧：<b>← Mars Workbench</b>、<b>← Projects</b>、<b>← Work</b>，跟着详情页所在的区块；在左上角，暗色（ink-muted），悬停变深。</li>
+   <li><b>保留品牌那版</b>：顶栏和首页一模一样（红点 + Mars，手机只有红点，印章在右）。返回是正文最上面一行，在 eyebrow 上方，跟着页面滚走。</li>
+   <li><b>箭头标红</b>：只有 ← 用强调红（accent），文字仍是暗色。</li>
+   <li>左上角那版：顶栏的返回文字照旧：<b>← Mars Workbench</b>、<b>← Projects</b>、<b>← Work</b>，跟着详情页所在的区块；在左上角，暗色（ink-muted），悬停变深。</li>
    <li>文末的返回：More from 下面一行「<b>← Back to Projects</b>」，同样的颜色，行为和顶栏的返回一模一样。</li>
-   <li>详情页顶栏不再有红点和 Mars；首页顶栏不变。</li>
+   <li>左上角那版：详情页顶栏不再有红点和 Mars；首页顶栏不变。</li>
    <li>没有新的动效。</li>
   </ul>
   <h2>别人怎么做</h2>
@@ -241,7 +266,7 @@ a{color:inherit}
 <!-- ======================= OUTLINE ======================= -->
 <section class="pane" id="p-outline">
  <div class="doc">
-  <div class="kicker">spec 大纲 · 按第 2 轮 + 推荐 ① 写</div>
+  <div class="kicker">spec 大纲 · 按推荐（保留品牌、返回在标题上方）+ ① 写</div>
   <h1>details-page.md 要改的</h1>
   <h2>Context</h2>
   <ul>
@@ -249,9 +274,12 @@ a{color:inherit}
   </ul>
   <h2>Header</h2>
   <ul>
-   <li><b>HD-2</b>（改）顶栏从左到右：返回、印章。</li>
-   <li><b>HD-2-1</b>（删）品牌：详情页顶栏不再有红点和 Mars。</li>
-   <li><b>HD-2-2</b>（改）返回在左上角，桌面和手机都有，暗色文字带 ←，文字照旧。</li>
+   <li><b>HD-2</b>（改）顶栏从左到右：品牌、印章，和首页一样。</li>
+   <li><b>HD-2-2</b>（删）顶栏里的返回。</li>
+  </ul>
+  <h2>正文最上面</h2>
+  <ul>
+   <li><b>新</b> eyebrow 上方一行「← Mars Workbench / ← Projects / ← Work」，暗色，箭头的颜色看你挑哪种。</li>
   </ul>
   <h2>文末</h2>
   <ul>
@@ -260,7 +288,7 @@ a{color:inherit}
   <h2>Actions</h2>
   <table>
    <tr><th>ID</th><th>动作</th><th>结果</th></tr>
-   <tr><td>A2（改）</td><td>点顶栏或文末的返回</td><td>首页打开，直接落在离开的位置，没有动画；没有离开的位置时，区块标题在顶栏下方（home.md SEC-9-3）</td></tr>
+   <tr><td>A2（改）</td><td>点标题上方或文末的返回</td><td>首页打开，直接落在离开的位置，没有动画；没有离开的位置时，区块标题在顶栏下方（home.md SEC-9-3）</td></tr>
   </table>
   <h2>Rules</h2>
   <ul>
@@ -271,7 +299,7 @@ a{color:inherit}
   <ul>
    <li><b>J1-4</b>（改）点 ← Mars Workbench：首页落在点 View more 时的位置，不是区块顶部。</li>
    <li>加一步：从 More from 跳到另一篇，再点文末的返回，仍落在首页离开的位置。</li>
-   <li><b>J1-7 / A4</b>（删）点品牌回首页顶部：详情页上没有品牌了。</li>
+   <li><b>J1-7 / A4</b> 不变：点品牌回首页顶部。</li>
   </ul>
  </div>
 </section>
@@ -316,25 +344,32 @@ const SECTIONS = [
 ];
 
 const LOOKS = [
-  {key: 'R2', name: '左上角暗色返回 + 文末返回', rec: true, tag: '第 2 轮',
-   say: '顶栏左上角只放「← Projects」，暗色，和 A 一样的箭头；没有红点，也没有 Mars 两个字；右边照旧是印章。读到最后，More from 下面再放一行「← Back to Projects」。',
-   pros: ['返回在手最熟的左上角（Apple HIG）', '颜色安静，不和标题抢', '读完不用滚回顶部找返回'],
-   cons: ['详情页上不再有品牌，回首页只靠返回', '首页和详情页的顶栏左边不一样了', '同一个返回出现两次（原则 1.1），你说要加']},
+  {key: 'R3', name: '保留品牌，返回在标题上方', rec: true, tag: '推荐',
+   say: '顶栏和首页一样：红点和 Mars 在左（手机只有红点），印章在右。返回不在顶栏里，放在正文最上面、eyebrow 上方一行「← Projects」。文末照旧「← Back to Projects」。',
+   pros: ['顶栏首页和详情页是同一根（原则 1.2），品牌一直在', '返回挨着标题，读的人一进来就看到', '点品牌仍回首页顶部'],
+   cons: ['往下读之后，顶上的返回跟着滚走；要靠文末那个或浏览器后退', '同一个返回出现两次（原则 1.1）']},
+  {key: 'R2', name: '左上角返回，没有品牌', tag: '第 2 轮',
+   say: '顶栏左上角只放「← Projects」，没有红点，也没有 Mars；右边照旧是印章。文末再放「← Back to Projects」。',
+   pros: ['返回在手最熟的左上角（Apple HIG），顶栏固定，随时点得到', '读完不用滚回顶部找返回'],
+   cons: ['详情页上不再有品牌，回首页只靠返回', '首页和详情页的顶栏左边不一样了', '同一个返回出现两次（原则 1.1）']},
 ];
 
-let width = 'phone', where = 'spot', look = 'R2';
+let width = 'phone', where = 'spot', look = 'R3';
 /* the simulated tab: a history of pages, and the spot remembered on leaving home */
 let stack = [{page: 'home'}], saved = null;
 
 const backLabel = sec => sec.title;
+const ARROW = '<span class="arr">←</span>';
 const header = (isDesk, page) => {
   const sec = page.sec;
   const brandName = isDesk ? ' Mars' : '';
+  const brand = `<span class="brand"><span class="dot"></span>${brandName}</span>`;
   if (page.page === 'home') {
     const links = ['About', 'Product', 'Projects', 'Work', 'Contact'].map(name => `<span style="color:var(--ink-muted)">${name}</span>`).join('');
-    return `<div class="hb ${isDesk ? 'desk' : ''}"><span class="brand"><span class="dot"></span>${brandName}</span><span style="display:flex;gap:${isDesk ? 22 : 10}px;font-size:${isDesk ? 13 : 11.5}px">${links}</span><span class="seal">墨</span></div>`;
+    return `<div class="hb ${isDesk ? 'desk' : ''}">${brand}<span style="display:flex;gap:${isDesk ? 22 : 10}px;font-size:${isDesk ? 13 : 11.5}px">${links}</span><span class="seal">墨</span></div>`;
   }
-  return `<div class="hb ${isDesk ? 'desk' : ''}"><button class="back" data-back style="margin-right:auto">← ${backLabel(sec)}</button><span class="seal">墨</span></div>`;
+  if (look === 'R3') return `<div class="hb ${isDesk ? 'desk' : ''}">${brand}<span class="seal">墨</span></div>`;
+  return `<div class="hb ${isDesk ? 'desk' : ''}"><button class="back" data-back style="margin-right:auto">${ARROW} ${backLabel(sec)}</button><span class="seal">墨</span></div>`;
 };
 
 const homeHtml = () => SECTIONS.map(s => `<div class="sec" id="s-${s.id}"><h4>${s.title}</h4><p class="tl">${s.tagline}</p>${
@@ -344,11 +379,11 @@ const homeHtml = () => SECTIONS.map(s => `<div class="sec" id="s-${s.id}"><h4>${
 const detailHtml = (sec, i) => {
   const [name, title, desc] = sec.boxes[i];
   const others = sec.boxes.map((b, j) => [b, j]).filter(([, j]) => j !== i);
-  return `<div class="dhead"><div class="ey"><span class="dot" style="width:6px;height:6px"></span>${name}</div><h5>${title}</h5><p class="d">${desc}</p>
+  return `<div class="dhead">${look === 'R3' ? `<button class="toptback" data-back>${ARROW} ${backLabel(sec)}</button>` : ''}<div class="ey"><span class="dot" style="width:6px;height:6px"></span>${name}</div><h5>${title}</h5><p class="d">${desc}</p>
   <div class="byl"><span class="av">M</span><b style="font-weight:500">Mars Chu</b><span style="color:var(--ink-faint)">·</span><span style="color:var(--ink-muted)">Updated Dec 20, 2026</span></div></div>
   <div class="hero"></div>
   <div class="more"><h6>${sec.more}</h6>${others.map(([[n, t], j]) => `<div class="m" data-open="${sec.id}:${j}"><div class="t"></div><div><span>${n.toUpperCase()}</span><b>${t}</b></div></div>`).join('')}</div>
-  <button class="endback" data-back>← Back to ${backLabel(sec)}</button>`;
+  <button class="endback" data-back>${ARROW} Back to ${backLabel(sec)}</button>`;
 };
 
 const screen = $('#screen'), logEl = $('#log');
@@ -402,7 +437,9 @@ const pick = (el, fn) => el.addEventListener('click', e => {
 pick($('#pickWidth'), v => { width = v; $('#device').classList.toggle('phone', v === 'phone'); const s = screen.scrollTop; render(); screen.scrollTop = s; });
 pick($('#pickWhere'), v => { where = v; stack = [{page: 'home'}]; saved = null; render(); log('— 换成：' + {spot: '① 回到离开的位置', browser: '② 浏览器后退', top: '现在：区块顶部'}[v] + ' —'); });
 
-/* the three looks */
+/* the two looks, and the arrow's colour */
+pick($('#pickLook'), v => { look = v; syncLook(); render(); log('— 换成：' + LOOKS.find(l => l.key === v).name + ' —'); });
+pick($('#pickArrow'), v => { document.body.classList.toggle('red-arrow', v === 'red'); log('— 箭头：' + (v === 'red' ? '红色' : '暗色') + ' —'); });
 const fakeSec = SECTIONS[1];
 $('#looks').innerHTML = LOOKS.map(l => {
   const saveLook = look; look = l.key;
@@ -411,12 +448,22 @@ $('#looks').innerHTML = LOOKS.map(l => {
     <header><h3>${l.name}</h3><span class="tag ${l.rec ? 'red' : ''}">${l.tag}</span></header>
     <div class="cap">桌面</div>${header(true, page)}
     <div class="cap">手机</div><div style="max-width:390px">${header(false, page)}</div>
-    <div class="cap">文末（More from 下面）</div><div style="padding:4px 2px"><span class="endback" style="margin:0">← Back to Projects</span></div>
+    ${l.key === 'R3' ? `<div class="cap">正文最上面（标题上方）</div><div class="dhead" style="padding:4px 2px 0"><span class="toptback">${ARROW} Projects</span><div class="ey"><span class="dot" style="width:6px;height:6px"></span>Mars Portfolio</div><h5 style="font-size:22px;margin:6px 0 0">A museum of my own work</h5></div>` : ''}
+    <div class="cap">文末（More from 下面）</div><div style="padding:4px 2px"><span class="endback" style="margin:0">${ARROW} Back to Projects</span></div>
     <p>${l.say}</p>
     <ul>${l.pros.map(p => `<li>＋ ${p}</li>`).join('')}${l.cons.map(c => `<li>－ ${c}</li>`).join('')}</ul></div>`;
   look = saveLook; return html;
 }).join('');
 for (const b of document.querySelectorAll('#looks [data-back]')) b.disabled = true;
+function syncLook() {
+  for (const c of document.querySelectorAll('[data-look]')) c.setAttribute('aria-pressed', c.dataset.look === look);
+  for (const b of $('#pickLook').children) b.setAttribute('aria-pressed', b.dataset.v === look);
+}
+$('#looks').addEventListener('click', e => {
+  const card = e.target.closest('[data-look]'); if (!card) return;
+  look = card.dataset.look; syncLook(); render(); log('— 换成：' + LOOKS.find(l => l.key === look).name + ' —');
+});
+syncLook();
 
 render();
 log('首页。往下滚，点一个 View more。');
