@@ -148,41 +148,16 @@ export const findGrowthPastBase = (
       : [];
   });
 
-/** The label the owner adds to a pull request to let its docs grow */
-export const GROWTH_LABEL = 'doc-growth';
-
-/** A pull request's label event, as GitHub's issue events list returns it */
-export interface LabelEvent {
-  event: string;
-  created_at: string;
-  label?: {name: string};
-  actor?: {login: string} | null;
-  performed_via_github_app?: {slug: string} | null;
-}
+/** The line a PR description holds once the owner approves its growth */
+export const GROWTH_APPROVAL_LINE = 'Doc growth: approved by the owner';
+const GROWTH_APPROVAL = /^\s*Doc growth:\s*approved by the owner\.?\s*$/im;
 
 /**
- * Whether the owner approved the growth: the doc-growth label stands on the
- * pull request, and the event that last added it was the owner's own, on the
- * web or a phone, after `since` (the last commit that grew a doc).
- *
- * A cloud session acts under the owner's account too, but through the Claude
- * GitHub App, which GitHub records in `performed_via_github_app`; the owner's
- * own click has none. A local session's label can't be told apart: the rule
- * that a local session takes no outward action without the owner's
- * permission holds that gap (AGENTS.md › Version Control › Local sessions).
+ * Whether the owner approved the growth: the PR description holds the
+ * approval line on a line of its own. The owner approves in words, in the
+ * session, and the session writes the line. The check can't tell who wrote
+ * it: the rule that a session writes it only after the owner's words holds
+ * that gap (`.claude/rules/doc-style.md` › BUDGET-2).
  */
-export const isGrowthApproved = (
-  events: LabelEvent[],
-  owner: string,
-  since: Date,
-) => {
-  const labelEvents = events.filter(
-    ({event, label}) =>
-      (event === 'labeled' || event === 'unlabeled') &&
-      label?.name === GROWTH_LABEL,
-  );
-  const last = labelEvents.at(-1);
-  if (!last || last.event !== 'labeled') return false;
-  const {actor, performed_via_github_app: viaApp, created_at: addedAt} = last;
-  return actor?.login === owner && !viaApp && new Date(addedAt) > since;
-};
+export const isGrowthApproved = (description: string) =>
+  GROWTH_APPROVAL.test(description);

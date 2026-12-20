@@ -22,7 +22,7 @@ The main session sends:
 - **The rule docs the change touches**, by path.
 - **Why the change is made**: the issue's number, or the owner's words, each message quoted.
 - **The output of `npm run check:docs` and `npm run check:doc-growth`**.
-- **The PR description's `Doc growth:` line**, or that it has none.
+- **The PR description's `Doc growth:` lines**, or that it has none.
 - **The old blocks the change rewrites**, by doc and line.
 
 ## Read

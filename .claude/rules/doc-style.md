@@ -9,7 +9,7 @@ paths:
 The rules every doc in this repository follows. Docs are written for the owner to read; agents read them too.
 
 - A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (AGENTS.md › Subagents).
-- Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it. (llm): `doc-reviewer` judges it.
+- Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it, and a test of that script names the rule's ID at the start of its title (`it('PLAIN-1: passes a sentence of the longest length, …')`). (llm): `doc-reviewer` judges it.
 - IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md` › Items and IDs). A Bad or Good example under a rule has no ID of its own.
 
 ## Each kind of doc
@@ -60,7 +60,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 ## Budget
 
 - **BUDGET-1** (script) Each kind of doc, and each skill's or agent's description, has a budget in `scripts/docBudgets.json`. A doc already over its budget is frozen at its size.
-- **BUDGET-2** (script) A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner, who approves the growth with the `doc-growth` label.
+- **BUDGET-2** (script) A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner. Once the owner approves in words, the session writes `Doc growth: approved by the owner` on a line of its own in the PR description.
 
 ## Shape
 
