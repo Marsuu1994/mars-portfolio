@@ -52,7 +52,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a project | click View more on its box | the project's detail page opens at its top (display-box.md A1, SEC-5) |
+| A1 | Open a project: display-box.md A1. View more opens the project's detail page (SEC-5, details-page.md A1). | | |
 | A2 | Look for every project | click View all, once there are more than four projects | the Coming soon banner shows, and the page stays where it is (ALL-2) |
 | A3 | See that View all can be pressed | point at View all, on desktop | it gets an underline (ALL-1) |
 

@@ -117,14 +117,17 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   });
 });
 
-test('details-page:ADDR-3 an address under /details/ that no case has shows the Not found page', async ({
-  page,
-}) => {
-  // The page's own 404 is logged as a console error: this test checks it instead
-  page.removeAllListeners('console');
-  const response = await page.goto('/details/no-such-case');
-  expect(response!.status()).toBe(404);
-  await expect(page.getByText('This page could not be found.')).toBeVisible();
+test.describe('a missing page', () => {
+  // The browser notes the 404 in the console: this test checks it instead
+  test.use({expectedConsoleErrors: [/status of 404/]});
+
+  test('details-page:ADDR-3 an address under /details/ that no case has shows the Not found page', async ({
+    page,
+  }) => {
+    const response = await page.goto('/details/no-such-case');
+    expect(response!.status()).toBe(404);
+    await expect(page.getByText('This page could not be found.')).toBeVisible();
+  });
 });
 
 test('details-page:ADDR-4 a detail page’s tab shows the case’s title followed by · Mars Chu', async ({

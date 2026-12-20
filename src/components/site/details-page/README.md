@@ -17,7 +17,7 @@ DetailPage                         the page: fireworks, header, and the column o
 │   ├── HeaderBar                  ../../ui/page-frame: the bar the home page's header shares
 │   └── Brand                      ../../ui/page-frame: the red dot and Mars, leading home
 └── Sheet                          ../../ui/page-frame: the sheet the home page shares
-    ├── DetailHead                 the box name, the title, the hook and the byline
+    ├── DetailHead                 the box name, the title, the description and the byline
     ├── DetailFigure               the hero: the case's drawing, framed, its height capped
     └── MoreDetails                more from: the section's other cases
 ```

@@ -7,15 +7,16 @@
   - product section: `agentic-workflow`, `spec-bound-autonomy`, `mcp-planner` and `future-directions`;
   - Projects: `mars-portfolio`, `diary-to-paint`, `ideas-library` and `lets-cook`;
   - Work: `risk-dashboard`, `email-v2` and `commerce-center`.
+- Not found page: the page the site shows at an address it doesn't have. It reads **This page could not be found.**
 - The case's section: the section of the home page whose box shows the case.
 - Header: a bar at the top of the page with the brand, the way back to the case's section, and the seal.
 - Sheet, fireworks, themes and the seal: as on the home page ([home.md](./home.md)).
 - Box name: the name on the case's box's seal strip, without a project's stage, such as **Engineering**, **Diary to Paint** or **App - Risk Dashboard**.
 - Page - parts, from top to bottom:
-  - Head: the box name, the case's title, its hook and the byline.
-  - Hook: the line under the title, the description the case's box shows.
+  - Head: the box name, the case's title, its description and the byline.
+  - Title and description: the ones the case's box shows (display-box.md); the description is the line under the title.
   - Byline: who wrote the page.
-  - Hero: the case's drawing, the one its box shows.
+  - Hero: the case's drawing, the one its box shows. The Spec-Bound Autonomy and Ideas Library drawings move, here and in more from, as their own specs say ([drawings/spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md), [drawings/idea-library-drawing.md](./drawings/idea-library-drawing.md)).
   - More from: the other cases of the case's section, each leading to its own page.
 
 ## Addresses
@@ -39,7 +40,7 @@
 - **PG-2** Where the head, the hero and more from sit: in one column of the same width, its left and right edges shared by all three:
   - **PG-2-1** desktop: on the sheet, in its middle, narrower than the sheet;
   - **PG-2-2** phone: across the screen, with the same margin on its left and its right.
-- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the hook and the byline, with a red avatar and **Mars Chu**.
+- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the byline, with a red avatar and **Mars Chu**.
 - **PG-4** The hero is the drawing the case's box shows, framed, as wide as the column unless that makes it too tall:
   - **PG-4-1** desktop: never taller than about seven tenths of the window;
   - **PG-4-2** phone: never taller than about six tenths of the screen.
@@ -47,16 +48,16 @@
 ## More from
 
 - **MORE-1** More from's heading names the case's section. It reads **More from Mars Workbench** on a product case's page, **More projects** on a project's and **More from my work** on a work case's.
-- **MORE-2** Under its heading, more from shows every other case of the case's section, in the order the section shows them. Each has its drawing, its box name, its title and its hook:
+- **MORE-2** Under its heading, more from shows every other case of the case's section, in the order the section shows them. Each has its drawing, its box name, its title and its description:
   - **MORE-2-1** desktop: side by side in one row, each a third of the column's width. Their drawings sit in frames of one height, so their box names line up. With two cases, the last third stays empty;
   - **MORE-2-2** phone: one under the other, each a row with a small drawing on the left and its words beside it.
 - **MORE-3** Each of them leads to its case's page.
 
 ## Fireworks
 
-- **FW-1** Fireworks go off in the background, as on the home page (home.md FW-1 and FW-3 to FW-6). Where they go off:
+- **FW-1** Fireworks go off in the background, as on the home page (home.md FW-1, FW-3, FW-5, FW-6, MO-9 and MO-10). Where they go off:
   - **FW-1-1** desktop: only in the margins on either side of the sheet;
-  - **FW-1-2** phone: never on the head, the hero, more from or the header.
+  - **FW-1-2** phone: never on the head, the hero, more from or the header, neither where a firework bursts nor along the trail it rises on.
 
 ## Actions
 

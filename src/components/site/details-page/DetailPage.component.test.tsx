@@ -15,7 +15,10 @@ import {
   scrollToInstantly,
   seal,
 } from '../../../../test/component/homePage';
+import {resizeWindow} from '../../../../test/component/resizeWindow';
+import {resizeToDesktop} from '../../../../test/component/wideDesktop';
 import {DetailPage} from './DetailPage';
+import {MoreDetails} from './MoreDetails';
 
 /** One page from each section, as the spec names their slugs, with the way back and the heading over more from (HD-2-2, MORE-1) */
 const PAGES = [
@@ -41,19 +44,20 @@ const PAGES = [
 const [WORKBENCH_PAGE, PROJECT_PAGE, WORK_PAGE] = PAGES;
 
 /** Every case's slug, in the order the home page shows them (spec Context) */
-const ALL_SLUGS = [
-  'agentic-workflow',
-  'spec-bound-autonomy',
-  'mcp-planner',
-  'future-directions',
-  'mars-portfolio',
-  'diary-to-paint',
-  'ideas-library',
-  'lets-cook',
-  'risk-dashboard',
-  'email-v2',
-  'commerce-center',
+const SECTION_SLUGS = [
+  [
+    'agentic-workflow',
+    'spec-bound-autonomy',
+    'mcp-planner',
+    'future-directions',
+  ],
+  ['mars-portfolio', 'diary-to-paint', 'ideas-library', 'lets-cook'],
+  ['risk-dashboard', 'email-v2', 'commerce-center'],
 ];
+const ALL_SLUGS = SECTION_SLUGS.flat();
+
+/** A desktop window too short for a drawing as wide as the column */
+const SHORT_DESKTOP = {width: 1280, height: 520};
 
 /** A detail page, as its route renders it */
 const renderDetailPage = (slug: string) =>
@@ -74,6 +78,31 @@ const shownDrawing = (element: Element) =>
   )!;
 const sizeOf = (element: Element) =>
   parseFloat(getComputedStyle(element).fontSize);
+
+/** Each case's hero is as wide as its frame, or as tall as the cap, never taller (PG-4); at least one reaches the cap */
+const expectHeroCapped = async () => {
+  const cap = window.innerHeight * (isPhone() ? 0.6 : 0.7);
+  let capped = 0;
+  for (const slug of ALL_SLUGS) {
+    const {unmount} = await renderDetailPage(slug);
+    const frame = hero();
+    const drawing = shownDrawing(frame);
+    expect(drawing.getAttribute('aria-label')).toBe(
+      content(slug).entry.displayCase.drawingLabel,
+    );
+    expect(getComputedStyle(frame).borderTopStyle).toBe('solid');
+    const {width, height} = boxOf(drawing);
+    const {paddingLeft, paddingRight} = getComputedStyle(frame);
+    const inner =
+      frame.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    expect(height).toBeLessThanOrEqual(cap + 1);
+    if (Math.abs(height - cap) < 1) capped++;
+    else expect(Math.abs(width - inner)).toBeLessThan(1);
+    await unmount();
+  }
+  // At least one drawing is tall enough to reach the cap
+  expect(capped).toBeGreaterThan(0);
+};
 
 describe('detail page', () => {
   it('details-page:HD-1 details-page:HD-2 details-page:HD-2-1 the header stays at the top while scrolling, and shows the brand, leading home, with Mars beside its red dot on desktop and only the dot on a phone', async () => {
@@ -151,7 +180,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-3 the head shows the box name after a red dot, the title as the largest text on the page, the hook, and the byline with a red avatar and Mars Chu', async () => {
+  it('details-page:PG-3 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar and Mars Chu', async () => {
     for (const slug of ALL_SLUGS) {
       const {unmount} = await renderDetailPage(slug);
       const {
@@ -160,7 +189,7 @@ describe('detail page', () => {
           displayCase: {title: caseTitle, description},
         },
       } = content(slug);
-      const [eyebrow, title, hook, byline] = Array.from(head().children);
+      const [eyebrow, title, line, byline] = Array.from(head().children);
       expect(eyebrow.textContent).toBe(boxName);
       expect(getComputedStyle(eyebrow.firstElementChild!).backgroundColor).toBe(
         resolveColour('var(--accent)'),
@@ -178,7 +207,7 @@ describe('detail page', () => {
           .map(sizeOf),
       );
       expect(sizeOf(title)).toBeGreaterThan(largest);
-      expect(hook.textContent).toBe(description);
+      expect(line.textContent).toBe(description);
       const [avatar, author] = Array.from(byline.children);
       expect(getComputedStyle(avatar).backgroundColor).toBe(
         resolveColour('var(--accent)'),
@@ -189,30 +218,16 @@ describe('detail page', () => {
   });
 
   it('details-page:PG-4 details-page:PG-4-1 details-page:PG-4-2 the hero is the case’s drawing, framed, as wide as the column unless that makes it taller than about seven tenths of the window on desktop, or six tenths of the screen on a phone', async () => {
-    const cap = window.innerHeight * (isPhone() ? 0.6 : 0.7);
-    let capped = 0;
-    for (const slug of ALL_SLUGS) {
-      const {unmount} = await renderDetailPage(slug);
-      const frame = hero();
-      const drawing = shownDrawing(frame);
-      expect(drawing.getAttribute('aria-label')).toBe(
-        content(slug).entry.displayCase.drawingLabel,
-      );
-      expect(getComputedStyle(frame).borderTopStyle).toBe('solid');
-      const {width, height} = boxOf(drawing);
-      const {paddingLeft, paddingRight} = getComputedStyle(frame);
-      const inner =
-        frame.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
-      expect(height).toBeLessThanOrEqual(cap + 1);
-      if (Math.abs(height - cap) < 1) capped++;
-      else expect(Math.abs(width - inner)).toBeLessThan(1);
-      await unmount();
+    // A short desktop window, so a drawing as wide as the column is taller than the cap
+    if (!isPhone()) await resizeWindow(SHORT_DESKTOP);
+    try {
+      await expectHeroCapped();
+    } finally {
+      if (!isPhone()) await resizeToDesktop();
     }
-    // On a phone at least one drawing is tall enough to reach the cap
-    if (isPhone()) expect(capped).toBeGreaterThan(0);
   });
 
-  it('details-page:MORE-2 details-page:MORE-2-1 details-page:MORE-2-2 details-page:MORE-3 more from shows the section’s other cases in order, each with its drawing, box name, title and hook, leading to its page: three across on desktop with their names lined up, one row each on a phone with the drawing on the left', async () => {
+  it('details-page:MORE-2 details-page:MORE-2-1 details-page:MORE-2-2 details-page:MORE-3 more from shows the section’s other cases in order, each with its drawing, box name, title and description, leading to its page: three across on desktop with their names lined up, one row each on a phone with the drawing on the left', async () => {
     for (const {slug, moreHeading} of [
       PROJECT_PAGE,
       WORK_PAGE,
@@ -221,7 +236,13 @@ describe('detail page', () => {
       const {unmount} = await renderDetailPage(slug);
       const {others} = content(slug);
       const entries = moreEntries(moreHeading);
-      expect(entries).toHaveLength(others.length);
+      // Every other case of the section, in the section's order, as the spec lists them
+      const section = SECTION_SLUGS.find(slugs => slugs.includes(slug))!;
+      expect(entries.map(entry => entry.getAttribute('href'))).toEqual(
+        section
+          .filter(other => other !== slug)
+          .map(other => `/details/${other}`),
+      );
       entries.forEach((entry, index) => {
         const {
           boxName,
@@ -299,4 +320,27 @@ describe('detail page', () => {
       }
     }
   }, 25_000);
+
+  it('details-page:MORE-2-1 details-page:MORE-2-2 drawings of different shapes under more from sit in frames of one height, so their box names line up on desktop', async () => {
+    // A project's 4:3 drawing beside a work case's wider figure
+    const mixed = [
+      content('diary-to-paint').entry,
+      content('risk-dashboard').entry,
+      content('mcp-planner').entry,
+    ];
+    await render(<MoreDetails heading="More" entries={mixed} />);
+    const entries = moreEntries('More');
+    const frames = entries.map(entry =>
+      entry.firstElementChild!.getBoundingClientRect(),
+    );
+    const [{height: frameHeight}] = frames;
+    for (const {height} of frames)
+      expect(Math.abs(height - frameHeight)).toBeLessThan(1);
+    if (isPhone()) return;
+    const names = entries.map(entry =>
+      entry.children[1].getBoundingClientRect(),
+    );
+    for (const {top} of names)
+      expect(Math.abs(top - names[0].top)).toBeLessThan(1);
+  });
 });

@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case | click View more on its box | the case's detail page opens at its top (display-box.md A1, SEC-5) |
+| A1 | Open a case: display-box.md A1. View more opens the case's detail page (SEC-5, details-page.md A1). | | |
 
 ## Rules
 

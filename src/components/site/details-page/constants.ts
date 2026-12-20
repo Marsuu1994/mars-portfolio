@@ -1,3 +1,5 @@
+import {classNames} from '@/components/ui/classNames';
+
 /** The brand's accessible name on a detail page, where it leads to the home page */
 export const DETAILS_BRAND_LABEL = 'Mars, home page';
 
@@ -7,5 +9,15 @@ export const AUTHOR_INITIAL = 'M';
 
 /** How tall the hero drawing gets at most: on a phone, and on desktop */
 export const HERO_CAP = 'drawing-cap-[60svh] sheet:drawing-cap-[70vh]';
-/** How tall a drawing under More from gets at most: in its row on a phone, and in its column on desktop */
-export const MORE_CAP = 'drawing-cap-[72px] phone:drawing-cap-[120px]';
+/** The one column the head, the hero and more from share (spec PG-2) */
+export const DETAIL_COLUMN = 'mx-auto w-full max-w-[680px]';
+
+/**
+ * A drawing's frame under more from: one height for every drawing, the
+ * drawing capped at that height less the frame's 8px padding on each side.
+ * On desktop 136px, on a phone 88px.
+ */
+export const MORE_FRAME = classNames(
+  'h-[136px] p-2 drawing-cap-[120px]',
+  'max-phone:h-[88px] max-phone:drawing-cap-[72px]',
+);

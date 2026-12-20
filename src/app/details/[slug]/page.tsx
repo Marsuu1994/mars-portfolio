@@ -12,7 +12,7 @@ export const dynamicParams = false;
 
 export const generateStaticParams = () => DETAIL_SLUGS.map(slug => ({slug}));
 
-/** A detail page is named for its case's title, and described by its hook */
+/** A detail page is named for its case's title, and described by its description */
 export const generateMetadata = async ({
   params,
 }: DetailRouteProps): Promise<Metadata> => {

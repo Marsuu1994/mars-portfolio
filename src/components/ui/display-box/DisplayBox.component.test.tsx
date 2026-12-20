@@ -42,6 +42,16 @@ const ONE_OF_EACH = [DESIGN, APP];
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
+/** A box whose thing has no page of its own: no box on the home page is one now */
+const WITHOUT_PAGE = 'Without a page';
+/** A case with a short description, and no page of its own */
+const ONE_CASE = {
+  key: 'case',
+  drawing: <svg />,
+  title: 'A title',
+  description: 'A short one',
+};
+
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const backgroundOf = (element: Element) =>
   getComputedStyle(element).backgroundColor;
@@ -226,15 +236,7 @@ describe('display box', () => {
     /** A box whose thing has a page of its own: here, a place on this page */
     const PAGE_ADDRESS = '#a-page-of-its-own';
     const WITH_PAGE = 'With a page';
-    const WITHOUT_PAGE = 'Without a page';
     const SHORT = 'Short';
-    /** A case with a short description, and no page of its own */
-    const ONE_CASE = {
-      key: 'case',
-      drawing: <svg />,
-      title: 'A title',
-      description: 'A short one',
-    };
 
     /** The boxes under a page's header, which the banner shows below */
     const renderBoxes = () =>
@@ -399,24 +401,13 @@ describe('display box', () => {
 
     it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
       // No box on the home page lacks a page now: a box of its own beside it
-      const withoutPage = 'Without a page';
       await render(
         <ComingSoonBanner>
-          <DisplayBox
-            name={withoutPage}
-            cases={[
-              {
-                key: 'case',
-                drawing: <svg />,
-                title: 'A title',
-                description: 'A short one',
-              },
-            ]}
-          />
+          <DisplayBox name={WITHOUT_PAGE} cases={[ONE_CASE]} />
         </ComingSoonBanner>,
       );
       const motions = mostMotionsDuring(document, 1800);
-      pressViewMore(withoutPage);
+      pressViewMore(WITHOUT_PAGE);
       await expect.poll(() => banners().length).toBe(1);
       expect(opacityOf(bannerBox())).toBe('1');
       await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);

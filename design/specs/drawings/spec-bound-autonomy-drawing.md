@@ -3,6 +3,7 @@
 ## Context
 
 - Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, in the product section ([product-section.md](../product-section.md)). It shows how a change goes from the spec to prod: the owner writes the spec, Claude builds from it in the harness, four gates test the build, a failing gate sends it back to be redone, and the build ships into the app once all four pass. What it shows is checked by eye; this spec says how it plays ([README.md](../README.md) › Displayed objects).
+- Detail pages: the drawing also shows on its case's detail page and in more from on the other product cases' pages ([details-page.md](../details-page.md)). It plays there as it does in its section.
 
 ## Motion
 

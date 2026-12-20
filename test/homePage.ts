@@ -32,12 +32,18 @@ const withoutFireworks = () => {
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
- * (test/README.md › e2e). In WebKit, the page opens without its fireworks
+ * (test/README.md › e2e). A test that opens a missing page on purpose names
+ * the one error it expects, the browser's note that the page answered 404, in
+ * `expectedConsoleErrors`. In WebKit, the page opens without its fireworks
  * (`withoutFireworks`).
  */
-export const test = base.extend<{pageChecks: void}>({
+export const test = base.extend<{
+  pageChecks: void;
+  expectedConsoleErrors: RegExp[];
+}>({
+  expectedConsoleErrors: [[], {option: true}],
   pageChecks: [
-    async ({page, browserName}, use) => {
+    async ({page, browserName, expectedConsoleErrors}, use) => {
       if (browserName === 'webkit') await page.addInitScript(withoutFireworks);
       const errors: string[] = [];
       page.on('console', message => {
@@ -45,7 +51,11 @@ export const test = base.extend<{pageChecks: void}>({
       });
       page.on('pageerror', error => errors.push(error.message));
       await use();
-      expect(errors).toEqual([]);
+      expect(
+        errors.filter(
+          error => !expectedConsoleErrors.some(pattern => pattern.test(error)),
+        ),
+      ).toEqual([]);
       const scrollsSideways = await page.evaluate(
         () =>
           document.documentElement.scrollWidth >

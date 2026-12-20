@@ -5,6 +5,8 @@ import {DetailFigure} from './DetailFigure';
 import {DetailHead} from './DetailHead';
 import {DetailsHeader} from './DetailsHeader';
 import {MoreDetails} from './MoreDetails';
+import {DETAIL_COLUMN} from './constants';
+import {classNames} from '@/components/ui/classNames';
 
 type DetailPageProps = DetailPageContent;
 
@@ -28,11 +30,15 @@ export const DetailPage = ({
       <Sheet>
         {/* Room for the header above, margins at the sides, and everything in one column */}
         <div className="section-room gutter-4 sheet:px-14">
-          <article className="mx-auto flex max-w-[680px] flex-col gap-9">
-            <DetailHead eyebrow={boxName} title={title} hook={description} />
+          <article className={classNames(DETAIL_COLUMN, 'flex flex-col gap-9')}>
+            <DetailHead
+              eyebrow={boxName}
+              title={title}
+              description={description}
+            />
             <DetailFigure drawing={drawing} drawingLabel={drawingLabel} />
           </article>
-          <div className="mx-auto mt-16 max-w-[680px]">
+          <div className={classNames(DETAIL_COLUMN, 'mt-16')}>
             <MoreDetails heading={moreHeading} entries={others} />
           </div>
         </div>
