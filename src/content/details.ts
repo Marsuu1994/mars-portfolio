@@ -31,7 +31,7 @@ export interface DetailEntry {
 /** The detail pages of one section's boxes */
 export interface DetailGroup {
   section: SectionId;
-  /** The header's way back to the section, after its arrow */
+  /** The section's name on the way back, after its arrow */
   backLabel: string;
   /** The heading over the section's other cases, at the end of a page */
   moreHeading: string;
@@ -80,7 +80,7 @@ export interface DetailPageContent {
   others: readonly DetailEntry[];
   backLabel: string;
   moreHeading: string;
-  /** The case's section on the home page, where the header's way back leads */
+  /** The case's section on the home page, where the way back leads with no spot left */
   sectionHref: string;
 }
 

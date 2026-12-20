@@ -1,5 +1,5 @@
 // Spec: design/specs/details-page.md
-import {describe, expect, it} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {detailPageOf} from '@/content/details';
@@ -11,33 +11,38 @@ import {
   maxScroll,
   nextFrames,
   pageIsInk,
+  renderHomePage,
   resolveColour,
   scrollToInstantly,
   seal,
 } from '../../../../test/component/homePage';
 import {resizeWindow} from '../../../../test/component/resizeWindow';
 import {resizeToDesktop} from '../../../../test/component/wideDesktop';
+import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {ViewMore} from '@/components/ui/display-box/ViewMore';
+import {RETURN_KEY, SPOT_KEY} from '@/components/ui/spot-left/constants';
 import {DetailPage} from './DetailPage';
+import {BACK_TO} from './constants';
 import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
 
-/** One page from each section, as the spec names their slugs, with the way back and the heading over more from (HD-2-2, MORE-1) */
+/** One page from each section, as the spec names their slugs, with the section the way back names and the heading over more from (BACK-2, MORE-1) */
 const PAGES = [
   {
     slug: 'spec-bound-autonomy',
-    back: '← Mars Workbench',
+    back: 'Mars Workbench',
     sectionHref: '/#workbench',
     moreHeading: 'More from Mars Workbench',
   },
   {
     slug: 'diary-to-paint',
-    back: '← Projects',
+    back: 'Projects',
     sectionHref: '/#projects',
     moreHeading: 'More projects',
   },
   {
     slug: 'email-v2',
-    back: '← Work',
+    back: 'Work',
     sectionHref: '/#work',
     moreHeading: 'More from my work',
   },
@@ -67,6 +72,14 @@ const renderDetailPage = (slug: string) =>
 const content = (slug: string) => detailPageOf(slug)!;
 
 const head = () => document.querySelector('article > header') as HTMLElement;
+/** The page's two ways back, top to bottom: every link to the section outside the header */
+const waysBack = (sectionHref: string) =>
+  Array.from(document.querySelectorAll(`a[href="${sectionHref}"]`)).filter(
+    link => !header().contains(link),
+  ) as HTMLAnchorElement[];
+
+/** Keep a click on a link from leaving the test's page, as the browser would follow it */
+const stayOnPage = (event: Event) => event.preventDefault();
 const hero = () => document.querySelector('article > figure') as HTMLElement;
 const moreFrom = (heading: string) =>
   page.getByRole('navigation', {name: heading}).element() as HTMLElement;
@@ -116,27 +129,134 @@ describe('detail page', () => {
     );
     expect(name.textContent).toBe('Mars');
     expect(name.getClientRects().length > 0).toBe(!isPhone());
-    const back = page.getByRole('link', {name: 'Projects', exact: true});
-    const seal_ = seal().element();
-    // Brand, way back and seal, left to right
-    expect(boxOf(brand).left).toBeLessThan(boxOf(back.element()).left);
-    expect(boxOf(back.element()).left).toBeLessThan(boxOf(seal_).left);
+    // Only the brand and the seal, left to right
+    expect(header().querySelectorAll('a')).toHaveLength(1);
+    expect(boxOf(brand).left).toBeLessThan(boxOf(seal().element()).left);
     await scrollToInstantly(maxScroll());
     expect(maxScroll()).toBeGreaterThan(200);
     expect(Math.abs(boxOf(header()).top)).toBeLessThan(1);
   });
 
-  it('details-page:HD-2-2 details-page:MORE-1 the way back leads to the case’s section on the home page, and more from’s heading names that section', async () => {
+  it('details-page:BACK-1 details-page:BACK-1-1 details-page:BACK-1-2 details-page:BACK-2 details-page:MORE-1 the way back shows below the header above the head, moving with the page, and again under more from; both name the case’s section, and more from’s heading names it too', async () => {
     for (const {slug, back, sectionHref, moreHeading} of PAGES) {
       const {unmount} = await renderDetailPage(slug);
-      const link = header().querySelector(`a[href="${sectionHref}"]`)!;
-      expect(link.textContent).toBe(back);
-      expect(link.getAttribute('href')).toBe(sectionHref);
+      const [top, end] = waysBack(sectionHref);
+      expect(waysBack(sectionHref)).toHaveLength(2);
+      expect(top.textContent).toBe(`←${back}`);
+      expect(end.textContent).toBe(`←${BACK_TO} ${back}`);
+      // Its arrow sits apart from its words
+      expect(
+        parseFloat(getComputedStyle(top.firstElementChild!).marginRight),
+      ).toBeGreaterThan(0);
+      const rect = (element: Element) => element.getBoundingClientRect();
+      expect(rect(header()).bottom).toBeLessThanOrEqual(rect(top).top);
+      expect(rect(top).bottom).toBeLessThanOrEqual(rect(head()).top);
+      expect(rect(moreFrom(moreHeading)).bottom).toBeLessThanOrEqual(
+        rect(end).top,
+      );
+      // The top one scrolls away with the page
+      const before = boxOf(top).top;
+      await scrollToInstantly(100);
+      expect(boxOf(top).top).toBeCloseTo(before - 100, 0);
+      await scrollToInstantly(0);
       expect(moreFrom(moreHeading).querySelector('h2')!.textContent).toBe(
         moreHeading,
       );
       await unmount();
     }
+  });
+
+  describe('going back', () => {
+    beforeEach(() => {
+      sessionStorage.clear();
+      window.addEventListener('click', stayOnPage, {capture: true});
+    });
+    afterEach(() => {
+      window.removeEventListener('click', stayOnPage, {capture: true});
+      sessionStorage.clear();
+    });
+
+    it('details-page:A2 View more keeps the spot the reader leaves; either way back then leads to the home page and asks it to open there, and with no spot left leads to the case’s section', async () => {
+      const {unmount} = await render(
+        <ComingSoonBanner>
+          <div style={{height: '3000px', paddingTop: '1200px'}}>
+            <ViewMore href="/details/risk-dashboard" />
+          </div>
+        </ComingSoonBanner>,
+      );
+      await scrollToInstantly(700);
+      await userEvent.click(page.getByRole('link', {name: /View more/}));
+      expect(sessionStorage.getItem(SPOT_KEY)).toBe('700');
+      await unmount();
+      await scrollToInstantly(0);
+
+      for (const index of [0, 1]) {
+        sessionStorage.setItem(SPOT_KEY, '700');
+        sessionStorage.removeItem(RETURN_KEY);
+        const detail = await renderDetailPage(WORK_PAGE.slug);
+        const link = waysBack(WORK_PAGE.sectionHref)[index];
+        await userEvent.click(link);
+        expect(link.getAttribute('href')).toBe('/');
+        expect(sessionStorage.getItem(RETURN_KEY)).not.toBeNull();
+        await detail.unmount();
+      }
+
+      sessionStorage.clear();
+      await renderDetailPage(WORK_PAGE.slug);
+      const [top] = waysBack(WORK_PAGE.sectionHref);
+      await userEvent.click(top);
+      expect(top.getAttribute('href')).toBe(WORK_PAGE.sectionHref);
+      expect(sessionStorage.getItem(RETURN_KEY)).toBeNull();
+
+      // Back to the spot, then again on the same page, as the browser's Back brings it: the spot is used up
+      sessionStorage.setItem(SPOT_KEY, '700');
+      await userEvent.click(top);
+      expect(top.getAttribute('href')).toBe('/');
+      sessionStorage.clear();
+      await userEvent.click(top);
+      expect(top.getAttribute('href')).toBe(WORK_PAGE.sectionHref);
+    });
+
+    it('details-page:A2 a click that opens View more in a new tab leaves no spot', async () => {
+      await render(
+        <ComingSoonBanner>
+          <div style={{height: '3000px', paddingTop: '1200px'}}>
+            <ViewMore href="/details/risk-dashboard" />
+          </div>
+        </ComingSoonBanner>,
+      );
+      await scrollToInstantly(700);
+      await userEvent.keyboard('{Control>}');
+      await userEvent.click(page.getByRole('link', {name: /View more/}));
+      await userEvent.keyboard('{/Control}');
+      expect(sessionStorage.getItem(SPOT_KEY)).toBeNull();
+    });
+
+    it('details-page:A2 the home page a way back opens is at the spot left at once, with no scrolling', async () => {
+      sessionStorage.setItem(SPOT_KEY, '1500');
+      sessionStorage.setItem(RETURN_KEY, 'yes');
+      await renderHomePage();
+      expect(window.scrollY).toBe(1500);
+      expect(sessionStorage.getItem(SPOT_KEY)).toBeNull();
+    });
+
+    it('details-page:R3 the home page the browser’s Back brings back as it was forgets the spot', async () => {
+      await renderHomePage();
+      sessionStorage.setItem(SPOT_KEY, '700');
+      window.dispatchEvent(
+        new PageTransitionEvent('pageshow', {persisted: true}),
+      );
+      expect(sessionStorage.getItem(SPOT_KEY)).toBeNull();
+    });
+
+    it('details-page:R1 going to another case under more from keeps the spot left as it is', async () => {
+      sessionStorage.setItem(SPOT_KEY, '700');
+      await renderDetailPage(PROJECT_PAGE.slug);
+      const [other] = moreEntries(PROJECT_PAGE.moreHeading);
+      await userEvent.click(other);
+      expect(sessionStorage.getItem(SPOT_KEY)).toBe('700');
+      expect(sessionStorage.getItem(RETURN_KEY)).toBeNull();
+    });
   });
 
   it('details-page:HD-2-3 pressing the seal switches the whole page to the other theme', async () => {
@@ -148,11 +268,19 @@ describe('detail page', () => {
     await expect.poll(pageIsInk).toBe(false);
   });
 
-  it('details-page:PG-1 details-page:PG-2 details-page:PG-2-1 details-page:PG-2-2 the head, the hero and more from sit top to bottom in one column: on desktop narrower than the sheet, in its middle; on a phone with the same margin on either side', async () => {
+  it('details-page:PG-1 details-page:PG-2 details-page:PG-2-1 details-page:PG-2-2 the way back, the head, the hero, more from and the way back again sit top to bottom in one column: on desktop narrower than the sheet, in its middle; on a phone with the same margin on either side', async () => {
     await renderDetailPage(PROJECT_PAGE.slug);
     const parts = [head(), hero(), moreFrom(PROJECT_PAGE.moreHeading)].map(
       part => part.getBoundingClientRect(),
     );
+    const [topBack, endBack] = waysBack(PROJECT_PAGE.sectionHref).map(link =>
+      link.getBoundingClientRect(),
+    );
+    // The ways back open and close the column, on its left edge
+    expect(topBack.bottom).toBeLessThanOrEqual(parts[0].top);
+    expect(endBack.top).toBeGreaterThanOrEqual(parts[2].bottom);
+    for (const back of [topBack, endBack])
+      expect(Math.abs(back.left - parts[0].left)).toBeLessThan(1);
     const [{top, bottom: headBottom, left: columnLeft, right: columnRight}] =
       parts;
     expect(top).toBeLessThan(headBottom);

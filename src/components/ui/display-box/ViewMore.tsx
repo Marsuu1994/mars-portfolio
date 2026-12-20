@@ -1,6 +1,8 @@
 'use client';
 
+import type {MouseEvent} from 'react';
 import {classNames} from '../classNames';
+import {isPlainClick, rememberSpot, tabStorage} from '../spot-left/spotLeft';
 import {useShowComingSoon} from './ComingSoonBanner';
 import {VIEW_MORE_LABEL} from './constants';
 
@@ -24,8 +26,8 @@ const VIEW_MORE_CLASS_NAME = classNames(
 );
 
 /**
- * View more: a link to the thing's own page when it has one, and until then
- * a button that shows the Coming soon banner, leaving the page where it is.
+ * View more: a link to the thing's own page when it has one, which keeps the
+ * spot the reader leaves so a way back can return to it; until then a button that shows the Coming soon banner, leaving the page where it is.
  * A section's own link to a page, such as View all, is a View more with its
  * own words.
  */
@@ -35,6 +37,13 @@ export const ViewMore = ({
   label = VIEW_MORE_LABEL,
 }: ViewMoreProps) => {
   const showComingSoon = useShowComingSoon();
+  // Only a click that leaves the home page in this tab leaves a spot
+  const keepSpot = (event: MouseEvent<HTMLAnchorElement>) => {
+    const storage = tabStorage();
+    if (storage && isPlainClick(event.nativeEvent)) {
+      rememberSpot(storage, window.scrollY);
+    }
+  };
   const tabIndex = hidden ? -1 : 0;
   const content = (
     <>
@@ -43,7 +52,12 @@ export const ViewMore = ({
   );
 
   return href ? (
-    <a href={href} tabIndex={tabIndex} className={VIEW_MORE_CLASS_NAME}>
+    <a
+      href={href}
+      tabIndex={tabIndex}
+      onClick={keepSpot}
+      className={VIEW_MORE_CLASS_NAME}
+    >
       {content}
     </a>
   ) : (

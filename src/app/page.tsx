@@ -6,6 +6,7 @@ import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {ReturnToSpot} from '@/components/ui/spot-left/ReturnToSpot';
 import {
   EARLIER_JOBS,
   EARLIER_LABEL,
@@ -87,6 +88,8 @@ const renderSection = (section: Section) => {
 export default function HomePage() {
   return (
     <>
+      {/* Back from a detail page: open where the reader left */}
+      <ReturnToSpot />
       <Fireworks />
       <PageChrome sections={SECTIONS}>
         <Sheet>
