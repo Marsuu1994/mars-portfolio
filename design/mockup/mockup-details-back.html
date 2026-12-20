@@ -148,7 +148,7 @@ a{color:inherit}
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Detail pages · 返回 · round 5</div>
+  <div class="kicker">Detail pages · 返回 · final version · decided 2026-12-20</div>
   <h1>详情页的「返回」：长什么样，回到哪里</h1>
   <p class="lede"><b>长什么样</b>（第 5 轮，按你定的）：保留品牌，顶栏和首页一样；返回在标题上方，暗色，离顶栏 10px，离标题 21px，箭头和字之间 7px。文末照旧「← Back to Projects」。<b>回到哪里</b>：①，回到离开首页时滚到的地方。</p>
 
@@ -181,7 +181,11 @@ a{color:inherit}
   <div class="kicker">决策</div>
   <h1>每一轮定了什么</h1>
   <div class="round">
-   <h2 style="border:0;padding-top:0">Round 5 · 拉开标题，选 ①</h2>
+   <h2 style="border:0;padding-top:0">定稿 · 2026-12-20</h2>
+   <p>你说可以定稿了。spec 大纲只写行为和布局，文案和间距（px）都不写，看这份 mockup。</p>
+  </div>
+  <div class="round">
+   <h2>Round 5 · 拉开标题，选 ①</h2>
    <p><b>你这一轮定的</b>：</p>
    <ul>
     <li>返回和标题之间的距离拉大 1.5 倍：14px 变 21px。</li>
@@ -284,7 +288,7 @@ a{color:inherit}
 <!-- ======================= OUTLINE ======================= -->
 <section class="pane" id="p-outline">
  <div class="doc">
-  <div class="kicker">spec 大纲 · 按定版（保留品牌、返回在标题上方、①）写</div>
+  <div class="kicker">spec 大纲 · 只写行为和布局，不写文案和间距</div>
   <h1>details-page.md 要改的</h1>
   <h2>Context</h2>
   <ul>
@@ -295,18 +299,16 @@ a{color:inherit}
    <li><b>HD-2</b>（改）顶栏从左到右：品牌、印章，和首页一样。</li>
    <li><b>HD-2-2</b>（删）顶栏里的返回。</li>
   </ul>
-  <h2>正文最上面</h2>
+  <h2>返回（the way back）</h2>
   <ul>
-   <li><b>新</b> eyebrow 上方一行「← Mars Workbench / ← Projects / ← Work」，暗色，箭头和字之间 7px，标题区上面留白 10px，离 eyebrow 21px。</li>
-  </ul>
-  <h2>文末</h2>
-  <ul>
-   <li><b>新</b> More from 下面一行「← Back to …」，区块名跟顶栏一样，点了和顶栏的返回一样。</li>
+   <li><b>新</b> 标题区最上面、eyebrow 上方有一个返回，写着 case 所在区块的名字，跟着页面滚动。</li>
+   <li><b>新</b> More from 下面再有一个返回，同样写着区块的名字。</li>
+   <li><b>新</b> 两个返回做同一件事（A2）。</li>
   </ul>
   <h2>Actions</h2>
   <table>
    <tr><th>ID</th><th>动作</th><th>结果</th></tr>
-   <tr><td>A2（改）</td><td>点标题上方或文末的返回</td><td>首页打开，直接落在离开的位置，没有动画；没有离开的位置时，区块标题在顶栏下方（home.md SEC-9-3）</td></tr>
+   <tr><td>A2（改）</td><td>点任一个返回</td><td>首页打开，直接落在离开的位置，没有动画；没有离开的位置时，区块标题在顶栏下方（home.md SEC-9-3）</td></tr>
   </table>
   <h2>Rules</h2>
   <ul>
@@ -315,8 +317,9 @@ a{color:inherit}
   </ul>
   <h2>Journeys</h2>
   <ul>
-   <li><b>J1-4</b>（改）点 ← Mars Workbench：首页落在点 View more 时的位置，不是区块顶部。</li>
+   <li><b>J1-4</b>（改）点标题上方的返回：首页落在点 View more 时的位置，不是区块顶部。</li>
    <li>加一步：从 More from 跳到另一篇，再点文末的返回，仍落在首页离开的位置。</li>
+   <li>加一步：直接打开一篇详情页，点返回，区块标题在顶栏下方。</li>
    <li><b>J1-7 / A4</b> 不变：点品牌回首页顶部。</li>
   </ul>
  </div>
