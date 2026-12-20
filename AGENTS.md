@@ -213,6 +213,10 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
+- **The PR description** lets the owner decide without opening the diff:
+  - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
+  - Everything the owner must decide sits under one `For Mars to confirm` heading (Workflow › Talking with the owner). Each decision under it gives its options and the one the session recommends.
+  - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Commands

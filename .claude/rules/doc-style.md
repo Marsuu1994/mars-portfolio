@@ -55,7 +55,9 @@ If a doc holds something that belongs to another kind of doc, move it there and 
   - Bad: "ask the owner, who approves the growth" rewritten as "the owner decides, and approves the growth", which drops who asks (BUDGET-2 in its first draft).
   - Good: "the session asks the owner, who approves the growth".
 - **EDIT-5** (llm) When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md` › The rule docs), its description says why in a `Doc growth:` line.
-- **EDIT-6** (llm) When a change points to a section that breaks these rules, the session tells the owner which section, which rules, and about how much would change. The owner decides whether to rewrite it now, in later PRs, or not at all.
+- **EDIT-6** (llm) When a change points to a section that breaks these rules, the session reports it to the owner. The owner decides whether to rewrite it now, in later PRs, or not at all.
+  - The report gives the file and section, and the rules it breaks.
+  - The report quotes the sentences that would change, as they read now, and what they would become.
 
 ## Budget
 
