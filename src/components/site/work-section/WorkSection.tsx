@@ -24,9 +24,8 @@ interface WorkSectionProps {
  * The Work section: its title; the employer label, with the tagline under
  * it; the three stages at WePay and JPMorgan Chase, each a level wider than
  * the one above and holding one case in a display box, with a level arrow
- * between each two; and the two earlier jobs. No case has a page of its own
- * yet (#14), so each View more shows the Coming soon banner. The folder's
- * README maps its components.
+ * between each two; and the two earlier jobs. Each View more leads to its
+ * case's detail page. The folder's README maps its components.
  */
 export const WorkSection = ({
   section,

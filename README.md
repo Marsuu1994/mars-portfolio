@@ -36,4 +36,5 @@ V0 is done; V1 is in progress.
 | Product | Demo video and highlights from Mars Workbench | v0 done - pending details |
 | Projects | Four projects in display boxes | v0 done - pending details |
 | Work | Three stages at WePay and JPMorgan Chase, each with a case and its complexity figure, and two earlier jobs | v0 done - pending details |
+| Detail pages | A page at `/details/<slug>` for each of the eleven boxes: head, drawing and more from, text to come | skeleton |
 | Contact | Email, LinkedIn and GitHub | v0 done |

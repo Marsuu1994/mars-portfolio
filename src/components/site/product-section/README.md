@@ -27,7 +27,12 @@ ProductSection                     the section: title, tagline, demo, cards
 │               └── DrawingPlayer  ../drawings, client: around the Engineering card's drawing, the one that moves
 ```
 
-Each card holds one case for now; a card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component. `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections. Everything else is rendered on the server, the drawings included: the Spec-Bound Autonomy drawing's animations are drawn there too, waiting, and only `DrawingPlayer` around it runs in the browser, to start and pause them.
+What runs where:
+
+- The carousel: each card holds one case for now. A card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component.
+- The demo: `DemoVideo` is this folder's client component. It renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster, since which version to play is known only in the browser.
+- View more: a link to the case's detail page (`../details-page`).
+- Everything else renders on the server, the drawings included. The Spec-Bound Autonomy drawing's animations are drawn there too, waiting. Only `DrawingPlayer` around it runs in the browser, to start and pause them.
 
 ## State
 

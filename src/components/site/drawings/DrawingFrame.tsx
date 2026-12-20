@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import {classNames} from '@/components/ui/classNames';
-import type {DrawingProps} from './drawingProps';
+import {type DrawingProps, drawingRatioStyle} from './drawingProps';
 
 /** A drawing's canvas, in its own units, and what is drawn on it */
 interface Canvas {
@@ -49,6 +49,7 @@ export const DrawingFrame = ({
       role="img"
       aria-label={label}
       className={className}
+      style={drawingRatioStyle(canvasWidth, canvasHeight)}
     >
       {content}
     </svg>

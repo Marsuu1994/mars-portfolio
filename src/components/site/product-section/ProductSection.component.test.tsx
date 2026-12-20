@@ -13,10 +13,9 @@ import {
   sectionTitle,
 } from '../../../../test/component/homePage';
 import {
-  banners,
   boxParts,
   displayBox,
-  pressViewMore,
+  viewMore,
 } from '../../../../test/component/displayBox';
 import {
   NEXT_CASE_LABEL,
@@ -116,12 +115,16 @@ describe('product section', () => {
       expect(await motions).toBe(0);
     });
 
-    it('product-section:TXT-6 View more on every card shows the Coming soon banner', async () => {
-      for (const name of CARD_NAMES) {
-        pressViewMore(name);
-        await expect.poll(() => banners().length).toBe(1);
-        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      }
+    it("product-section:TXT-6 View more on every card leads to its case's detail page", () => {
+      const slugs = [
+        'agentic-workflow',
+        'spec-bound-autonomy',
+        'mcp-planner',
+        'future-directions',
+      ];
+      expect(
+        CARD_NAMES.map(name => viewMore(name).getAttribute('href')),
+      ).toEqual(slugs.map(slug => `/details/${slug}`));
     });
     it('product-section:R6 every card holds one case, and shows its whole drawing across the picture, with no peek, no arrow and no position on its seal strip', () => {
       for (const name of CARD_NAMES) {

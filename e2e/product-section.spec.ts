@@ -68,11 +68,14 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
     }
   });
 
-  await test.step('product-section:A8 click View more on the Engineering card: the Coming soon banner shows', async () => {
+  await test.step('product-section:A8 click View more on the Engineering card: its detail page opens', async () => {
     await card(page, ENGINEERING)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL('/details/spec-bound-autonomy');
+    await expect(
+      page.getByRole('heading', {level: 1, name: 'Spec-Bound Autonomy'}),
+    ).toBeVisible();
   });
 });
 

@@ -37,11 +37,11 @@
   - **ALL-3-1** four projects or fewer: it doesn't, and the title line holds only the title;
   - **ALL-3-2** more than four: it shows at the right end of the title line. The section still shows only four boxes (R2).
 - **ALL-1** View all looks like View more (display-box.md BOX-6), and changes the same way when you point at it (display-box.md BOX-7).
-- **ALL-2** The projects page doesn't exist yet, so pressing View all shows the Coming soon banner (display-box.md BOX-9, BOX-11), and the page stays where it is. View all and View more share the one banner: pressing either while it shows starts its time again (display-box.md BOX-10).
+- **ALL-2** The projects page doesn't exist yet, so pressing View all shows the Coming soon banner (display-box.md BOX-9, BOX-11), and the page stays where it is. Pressing View all again while the banner shows starts its time again (display-box.md BOX-10).
 
 ## View more
 
-- **SEC-5** No project has a project page yet, so View more on each of the four boxes shows the Coming soon banner (display-box.md BOX-8).
+- **SEC-5** View more on each of the four boxes opens its project's detail page (display-box.md BOX-8-1, details-page.md ADDR-1).
 
 ## Motion
 
@@ -52,18 +52,18 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a project: display-box.md A1, which isn't built for Projects yet. Until a project has its own page, View more shows the Coming soon banner instead (display-box.md A2, SEC-5). | | |
+| A1 | Open a project | click View more on its box | the project's detail page opens at its top (display-box.md A1, SEC-5) |
 | A2 | Look for every project | click View all, once there are more than four projects | the Coming soon banner shows, and the page stays where it is (ALL-2) |
 | A3 | See that View all can be pressed | point at View all, on desktop | it gets an underline (ALL-1) |
 
 ## Rules
 
 - **R1** The pictures can't be pressed: clicking them does nothing. View more and View all are the section's only ways in.
-- **R2** The section shows at most four projects. Left open on purpose until the owner decides them: which four show once there are more, and where View more leads once a project has a page of its own.
+- **R2** The section shows at most four projects. Left open on purpose until the owner decides it: which four show once there are more.
 
 ## Journeys
 
 - **J1 Looking at the projects - desktop**, with the four projects of SEC-2:
   - **J1-1** open the home page and scroll to Projects: four boxes, one to a row (SEC-3), and the title line holds only the title (ALL-3)
-  - **J1-2** click View more on the Ideas Library box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-2** click View more on the Ideas Library box (A1): the Ideas Library detail page opens (SEC-5)
 - **J2 Looking at the projects - mobile**: J1 on a phone, with the same steps.

@@ -93,10 +93,16 @@ test('work-section:J1 work-section:J1-3 work-section:J1-2 work-section:J3 work-s
     }
   });
 
-  await test.step('work-section:A1 click View more on the Systems box: the Coming soon banner shows', async () => {
+  await test.step('work-section:A1 click View more on the Systems box: its detail page opens', async () => {
     await box(page, SYSTEMS.name)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL('/details/email-v2');
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'From side quest to migration',
+      }),
+    ).toBeVisible();
   });
 });

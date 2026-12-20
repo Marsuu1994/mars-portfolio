@@ -74,7 +74,7 @@
 
 ## View more
 
-- **SEC-5** No case has a case page yet, so View more on each of the three boxes shows the Coming soon banner (display-box.md BOX-8).
+- **SEC-5** View more on each of the three boxes opens its case's detail page (display-box.md BOX-8-1, details-page.md ADDR-1).
 
 ## Motion
 
@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: display-box.md A1, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (display-box.md A2, SEC-5). | | |
+| A1 | Open a case | click View more on its box | the case's detail page opens at its top (display-box.md A1, SEC-5) |
 
 ## Rules
 
@@ -94,6 +94,6 @@
 
 - **J1 Looking at the work - desktop**:
   - **J1-3** open the home page and scroll to Work: the employer label on top, then the stages, each wider than the one above and holding a box. A level arrow sits between each two stages. At the bottom, Earlier shows the earlier jobs, one to a row, in words only (SEC-8, SEC-10, SEC-11, ERL-2)
-  - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
+  - **J1-2** click View more on the Systems box (A1): the Email V2 detail page opens (SEC-5)
 - **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
   - **J3-2** everything but the boxes' own text is centred, and the level arrow between each two stages sits in the middle (EMP-1-2, SEC-10, STG-2-2, SEC-11, ERL-4-2)

@@ -70,6 +70,7 @@ export const PRODUCT_DEMO: ProductDemo = {
 
 /** The Design card's case, as the owner wrote it */
 const AGENTIC_WORKFLOW_CASE: DisplayCase = {
+  slug: 'agentic-workflow',
   title: 'Autobiographical Agentic Workflow',
   description:
     'One user, two hats, builder and user, in a loop of iteration and reflection.',
@@ -80,6 +81,7 @@ const AGENTIC_WORKFLOW_CASE: DisplayCase = {
 
 /** The Engineering card's case, as the owner decided it */
 const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
+  slug: 'spec-bound-autonomy',
   title: 'Spec-Bound Autonomy',
   description:
     'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.',
@@ -90,6 +92,7 @@ const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
 
 /** The Product card's case, as the owner decided it */
 const MCP_PLANNER_CASE: DisplayCase = {
+  slug: 'mcp-planner',
   title: 'MCP-Assisted Weekly Planner and Tracker',
   description:
     'Bring your own AI, discuss the weekly plan, and track it on the app.',
@@ -100,6 +103,7 @@ const MCP_PLANNER_CASE: DisplayCase = {
 
 /** The Future card's case, as the owner decided it */
 const FUTURE_DIRECTIONS_CASE: DisplayCase = {
+  slug: 'future-directions',
   title: 'Where should the app go?',
   description:
     'Lots of small ideas and four directions I’m interested in exploring next',

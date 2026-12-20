@@ -46,15 +46,22 @@ test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-s
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
   });
 
-  await test.step('projects-section:A1 click View more on the Ideas Library box: the Coming soon banner shows', async () => {
+  await test.step('projects-section:A1 click View more on the Ideas Library box: its detail page opens', async () => {
     await box(page, IDEA_LIBRARY)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL('/details/ideas-library');
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Catching ideas before they fly',
+      }),
+    ).toBeVisible();
   });
 
   // The wide desktop, last: the page stays at 1440 for the checks every test ends with
   if (isPhone(page)) return;
+  await page.goBack();
   await test.step('in a window 1440 px wide, the boxes sit two to a row', async () => {
     await resizeToWideDesktop(page);
     await expect

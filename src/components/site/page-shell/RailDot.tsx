@@ -5,7 +5,8 @@ import {
   TooltipCase,
   TooltipSide,
 } from '@/components/ui/tooltip/Tooltip';
-import {FOCUS_RING, RAIL_LABEL_OFFSET} from './constants';
+import {FOCUS_RING} from '@/components/ui/page-frame/constants';
+import {RAIL_LABEL_OFFSET} from './constants';
 import {railDotLabel, railName, sectionHref} from './sectionNames';
 
 export enum DotLook {

@@ -1,0 +1,101 @@
+import type {DisplayCase} from './displayCase';
+import {SECTION_CARDS} from './productSection';
+import {PROJECTS} from './projectsSection';
+import {SectionId} from './sections';
+import {WORK_STAGES} from './workSection';
+
+/**
+ * The detail pages (design/specs/details-page.md): one page for each case a
+ * display box shows in the product section, Projects and Work, at
+ * `/details/<slug>`, grouped by the section the box is in. Each page is
+ * built from its case's content alone, so the content can later move to a
+ * backend as it is.
+ */
+
+/** Where every detail page lives */
+export const DETAILS_PATH = '/details';
+
+/** The home page, where a detail page's brand leads */
+export const HOME_PATH = '/';
+
+/** A case's detail page's address: `/details/risk-dashboard` */
+export const detailHref = (slug: string) => `${DETAILS_PATH}/${slug}`;
+
+/** One case's detail page: the case, and the name of the box it is in */
+export interface DetailEntry {
+  /** The name of the case's box, as its seal strip shows it without a stage: the eyebrow over the title */
+  boxName: string;
+  displayCase: DisplayCase;
+}
+
+/** The detail pages of one section's boxes */
+export interface DetailGroup {
+  section: SectionId;
+  /** The header's way back to the section, after its arrow */
+  backLabel: string;
+  /** The heading over the section's other cases, at the end of a page */
+  moreHeading: string;
+  /** In the order the section shows them */
+  entries: readonly DetailEntry[];
+}
+
+/** Each box's cases, with the box's name */
+const entriesOf = (
+  boxes: readonly {name: string; cases: readonly DisplayCase[]}[],
+): DetailEntry[] =>
+  boxes.flatMap(({name, cases}) =>
+    cases.map(displayCase => ({boxName: name, displayCase})),
+  );
+
+export const DETAIL_GROUPS: readonly DetailGroup[] = [
+  {
+    section: SectionId.Workbench,
+    backLabel: 'Mars Workbench',
+    moreHeading: 'More from Mars Workbench',
+    entries: entriesOf(SECTION_CARDS),
+  },
+  {
+    section: SectionId.Projects,
+    backLabel: 'Projects',
+    moreHeading: 'More projects',
+    entries: entriesOf(PROJECTS),
+  },
+  {
+    section: SectionId.Work,
+    backLabel: 'Work',
+    moreHeading: 'More from my work',
+    entries: entriesOf(WORK_STAGES),
+  },
+];
+
+/** Every detail page's slug, in the order the home page shows their boxes */
+export const DETAIL_SLUGS: readonly string[] = DETAIL_GROUPS.flatMap(
+  ({entries}) => entries.map(({displayCase: {slug}}) => slug),
+);
+
+/** What a detail page shows, and where its links lead */
+export interface DetailPageContent {
+  entry: DetailEntry;
+  /** The section's other cases, in the order it shows them */
+  others: readonly DetailEntry[];
+  backLabel: string;
+  moreHeading: string;
+  /** The case's section on the home page, where the header's way back leads */
+  sectionHref: string;
+}
+
+/** A detail page by its slug; none for a slug no case has */
+export const detailPageOf = (slug: string): DetailPageContent | undefined => {
+  for (const {section, backLabel, moreHeading, entries} of DETAIL_GROUPS) {
+    const entry = entries.find(({displayCase}) => displayCase.slug === slug);
+    if (entry)
+      return {
+        entry,
+        others: entries.filter(other => other !== entry),
+        backLabel,
+        moreHeading,
+        sectionHref: `${HOME_PATH}#${section}`,
+      };
+  }
+  return undefined;
+};

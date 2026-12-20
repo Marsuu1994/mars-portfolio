@@ -1,8 +1,7 @@
-import {FIREWORKS_SHEET_PROPS} from '@/components/ui/fireworks/constants';
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {PageChrome} from '@/components/site/page-shell/PageChrome';
 import {ProjectsSection} from '@/components/site/projects-section/ProjectsSection';
-import {classNames} from '@/components/ui/classNames';
+import {Sheet} from '@/components/ui/page-frame/Sheet';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
@@ -90,18 +89,10 @@ export default function HomePage() {
     <>
       <Fireworks />
       <PageChrome sections={SECTIONS}>
-        <main
-          {...FIREWORKS_SHEET_PROPS}
-          className={classNames(
-            // The sheet: centred, above the fireworks
-            'sheet-column relative z-1 mx-auto',
-            // Brighter grained paper with a shadow on desktop; on a phone the page is one paper
-            'paper-grain bg-sheet sheet:shadow-sheet max-sheet:bg-transparent max-sheet:bg-none',
-          )}
-        >
+        <Sheet>
           {/* The one Coming soon banner every display box on the page shares */}
           <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
-        </main>
+        </Sheet>
       </PageChrome>
     </>
   );

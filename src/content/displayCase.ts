@@ -6,6 +6,12 @@ import type {Drawing} from './drawings';
  * more.
  */
 export interface DisplayCase {
+  /**
+   * The last part of the case's detail page's address, `/details/<slug>`: from
+   * the name of its box or its card's case, never from its title, so a title
+   * can change without moving the page (design/specs/details-page.md)
+   */
+  slug: string;
   title: string;
   /** Any length: the box cuts it at two lines */
   description: string;
