@@ -53,14 +53,14 @@
 ## Section card
 
 - **CARD-6** A card is the same height whichever case it shows:
-  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs, which can be taller than display-box.md BOX-24 alone makes it;
-  - **CARD-6-2** desktop and phone: the height display-box.md BOX-24 gives it.
+  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs. That can be taller than common/display-box.md › BOX-24 alone makes it;
+  - **CARD-6-2** desktop and phone: the height common/display-box.md › BOX-24 gives it.
 
-- **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (spec-bound-autonomy-drawing.md MO-1); every other case's drawing stays still.
+- **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (drawings/spec-bound-autonomy-drawing.md › MO-1); every other case's drawing stays still.
 
 ### Text
 
-- **TXT-6** No case has a detail page yet, so View more on every card shows the Coming soon banner (display-box.md BOX-8).
+- **TXT-6** No case has a detail page yet, so View more on every card shows the Coming soon banner (common/display-box.md › BOX-8).
 
 ## Motion
 
@@ -72,14 +72,14 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A8 | Open a case: display-box.md A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (display-box.md A2, TXT-6). | | |
+| A8 | Open a case: common/display-box.md › A1, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (common/display-box.md › A2, TXT-6). | | |
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
 
 ## Rules
 
-- **R6** A card holds at most three cases. A card with one case shows it as display-box.md BOX-13 says.
+- **R6** A card holds at most three cases. A card with one case shows it as common/display-box.md › BOX-13 says.
 
 ## Journeys
 

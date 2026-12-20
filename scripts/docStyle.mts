@@ -41,6 +41,7 @@ export const DOC_RULE = {
   Exemption: 'exemption',
   DescriptionLength: 'description-length',
   Budget: 'budget',
+  ScriptRuleTest: 'script-rule-test',
 } as const;
 export type DocRule = (typeof DOC_RULE)[keyof typeof DOC_RULE];
 
@@ -723,6 +724,36 @@ export const parseChangedLines = (diff: string): Map<string, Set<number>> => {
     }
   }
   return changed;
+};
+
+/** A rule a script checks, in the rule doc: `- **PLAIN-1** (script) …` */
+const SCRIPT_RULE = /^[ \t]*-\s+\*\*([A-Z]+-\d+)\*\*\s+\(script\)/gm;
+
+/**
+ * Every (script) rule of the rule doc that no script test names in its
+ * title (`it('PLAIN-1: …')`), so the rule's words and the script that
+ * checks them can't drift apart unseen.
+ */
+export const findUntestedScriptRules = (
+  ruleDocPath: string,
+  ruleDoc: string,
+  testSources: string[],
+): DocProblem[] => {
+  return [...ruleDoc.matchAll(SCRIPT_RULE)].flatMap(match => {
+    const [, id] = match;
+    const isNamed = testSources.some(source =>
+      new RegExp(`\\bit\\(\\s*['"\`]${id}:`).test(source),
+    );
+    if (isNamed) return [];
+    return [
+      {
+        path: ruleDocPath,
+        line: ruleDoc.slice(0, match.index).split('\n').length,
+        rule: DOC_RULE.ScriptRuleTest,
+        message: `${id} is a (script) rule, and no script test names it. Start the title of the test that holds it with "${id}:".`,
+      },
+    ];
+  });
 };
 
 /** One problem as a line of output: `path:line [rule] message`. */

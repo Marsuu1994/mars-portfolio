@@ -40,7 +40,7 @@ describe('findLimit', () => {
 });
 
 describe('findBudgetProblems', () => {
-  it('passes a doc at its limit, and fails one a word over', () => {
+  it('BUDGET-1: passes a doc at its limit, and fails one a word over', () => {
     expect(
       findBudgetProblems(TABLE, [
         {path: SKILL, words: 800},
@@ -55,7 +55,7 @@ describe('findBudgetProblems', () => {
     ).toEqual([expect.objectContaining({path: SKILL})]);
   });
 
-  it("fails a doc over its baseline, though the baseline is the branch's own", () => {
+  it("BUDGET-1: fails a doc over its baseline, though the baseline is the branch's own", () => {
     expect(
       findBudgetProblems(TABLE, [{path: 'AGENTS.md', words: 2901}]),
     ).toHaveLength(1);
@@ -105,7 +105,7 @@ describe('isGrowthApproved', () => {
     ...overrides,
   });
 
-  it("approves the owner's own label, added after the last growth", () => {
+  it("BUDGET-2: approves the owner's own label, added after the last growth", () => {
     expect(isGrowthApproved([labeled()], OWNER, lastGrowth)).toBe(true);
   });
 
@@ -119,7 +119,7 @@ describe('isGrowthApproved', () => {
     ).toBe(false);
   });
 
-  it('refuses a label added before the last commit that grew a doc', () => {
+  it('BUDGET-2: refuses a label added before the last commit that grew a doc', () => {
     expect(
       isGrowthApproved(
         [labeled({created_at: '2026-12-17T09:00:00Z'})],

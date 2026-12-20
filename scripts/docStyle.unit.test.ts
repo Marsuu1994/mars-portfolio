@@ -9,6 +9,7 @@ import {
   findHeadingProblems,
   findPointerProblems,
   findShapeProblems,
+  findUntestedScriptRules,
   isCheckedDoc,
   parseChangedLines,
   parseDoc,
@@ -121,34 +122,34 @@ describe('textWidth and sentences', () => {
 });
 
 describe('findShapeProblems', () => {
-  it('passes a block exactly as wide as the limit, and fails one a character wider', () => {
+  it('SHAPE-6: passes a block exactly as wide as the limit, and fails one a character wider', () => {
     expect(rulesBroken(blockOfWidth(MAX_BLOCK_WIDTH))).toEqual([]);
     expect(rulesBroken(blockOfWidth(MAX_BLOCK_WIDTH + 1))).toEqual([
       DOC_RULE.BlockLength,
     ]);
   });
 
-  it('passes a sentence of the longest length, and fails one a word longer', () => {
+  it('PLAIN-1: passes a sentence of the longest length, and fails one a word longer', () => {
     expect(rulesBroken(sentenceOf(MAX_SENTENCE_WORDS))).toEqual([]);
     expect(rulesBroken(sentenceOf(MAX_SENTENCE_WORDS + 1))).toEqual([
       DOC_RULE.SentenceLength,
     ]);
   });
 
-  it('holds a Chinese sentence at 60 characters', () => {
+  it('PLAIN-1: holds a Chinese sentence at 60 characters', () => {
     expect(rulesBroken(`${'字'.repeat(60)}。`)).toEqual([]);
     expect(rulesBroken(`${'字'.repeat(62)}。`)).toEqual([
       DOC_RULE.SentenceLength,
     ]);
   });
 
-  it('fails a list three levels deep', () => {
+  it('SHAPE-4: fails a list three levels deep', () => {
     expect(rulesBroken(['- one', '  - two', '    - three'].join('\n'))).toEqual(
       [DOC_RULE.ListDepth],
     );
   });
 
-  it('fails three paragraphs in a row, and passes two', () => {
+  it('SHAPE-5: fails three paragraphs in a row, and passes two', () => {
     expect(rulesBroken(['One.', '', 'Two.'].join('\n'))).toEqual([]);
     expect(rulesBroken(['One.', '', 'Two.', '', 'Three.'].join('\n'))).toEqual([
       DOC_RULE.ParagraphRun,
@@ -186,7 +187,7 @@ describe('findShapeProblems', () => {
     expect(findShapeProblems(PATH, markdown, new Set([2]))).toHaveLength(1);
   });
 
-  it('lets an exempted block through, with its rule and a reason', () => {
+  it('EX-2: lets an exempted block through, with its rule and a reason', () => {
     const markdown = [
       '<!-- doc-style: allow block-length — a table of contents in prose -->',
       blockOfWidth(MAX_BLOCK_WIDTH + 1),
@@ -194,7 +195,7 @@ describe('findShapeProblems', () => {
     expect(rulesBroken(markdown)).toEqual([]);
   });
 
-  it('fails an exemption with no reason, and one naming no rule', () => {
+  it('EX-2: fails an exemption with no reason, and one naming no rule', () => {
     const noReason = [
       '<!-- doc-style: allow block-length -->',
       blockOfWidth(MAX_BLOCK_WIDTH + 1),
@@ -218,13 +219,13 @@ describe('findShapeProblems', () => {
 });
 
 describe('findHeadingProblems', () => {
-  it('passes one title and levels that step down one at a time', () => {
+  it('SHAPE-2: passes one title and levels that step down one at a time', () => {
     expect(findHeadingProblems(PATH, '# T\n\n## A\n\n### B\n\n## C')).toEqual(
       [],
     );
   });
 
-  it('fails a second title and a skipped level', () => {
+  it('SHAPE-2: fails a second title and a skipped level', () => {
     expect(
       findHeadingProblems(PATH, '# T\n\n#### Deep\n\n# Again').map(
         ({line}) => line,
@@ -273,7 +274,7 @@ describe('findPointerProblems', () => {
       ({message}) => message,
     );
 
-  it('finds a heading, a heading under a heading, and a bold label', () => {
+  it('HOME-2: finds a heading, a heading under a heading, and a bold label', () => {
     expect(
       problemsIn(
         'docs/a.md',
@@ -303,7 +304,7 @@ describe('findPointerProblems', () => {
     );
   });
 
-  it('finds an ID by its bold label or in the first column of a table', () => {
+  it('HOME-2: finds an ID by its bold label or in the first column of a table', () => {
     expect(
       problemsIn(
         'docs/a.md',
@@ -315,7 +316,7 @@ describe('findPointerProblems', () => {
     );
   });
 
-  it('fails a heading the doc lacks, and a doc that is not there', () => {
+  it('HOME-2: fails a heading the doc lacks, and a doc that is not there', () => {
     expect(problemsIn('docs/a.md', 'AGENTS.md › Layers.')).toHaveLength(1);
     expect(problemsIn('docs/a.md', 'gone.md › Anything.')).toHaveLength(1);
   });
@@ -379,7 +380,7 @@ describe('findDescriptionProblems', () => {
       'Body.',
     ].join('\n');
 
-  it("fails an agent's description over the limit when a change touches it, and passes one at the limit", () => {
+  it("BUDGET-1: fails an agent's description over the limit when a change touches it, and passes one at the limit", () => {
     expect(
       findDescriptionProblems(
         AGENT,
@@ -418,5 +419,38 @@ describe('findDescriptionProblems', () => {
         MAX_DESCRIPTION_LENGTH,
       ),
     ).toEqual([]);
+  });
+});
+
+describe('findUntestedScriptRules', () => {
+  const RULE_DOC = [
+    '# Doc style',
+    '',
+    '- **PLAIN-1** (script) A sentence is at most 30 words.',
+    '- **PLAIN-2** (llm) One idea per sentence.',
+    '- **SHAPE-4** (script) Two list levels at most.',
+  ].join('\n');
+
+  it('passes when a test title names each (script) rule, and asks nothing of an (llm) rule', () => {
+    expect(
+      findUntestedScriptRules('rules.md', RULE_DOC, [
+        "it('PLAIN-1: fails a long sentence', () => {});",
+        'it("SHAPE-4: fails a deep list", () => {});',
+      ]),
+    ).toEqual([]);
+  });
+
+  it('fails a (script) rule no test title names, at its line', () => {
+    expect(
+      findUntestedScriptRules('rules.md', RULE_DOC, [
+        "it('PLAIN-1: fails a long sentence', () => {}); // SHAPE-4",
+      ]),
+    ).toEqual([
+      expect.objectContaining({
+        path: 'rules.md',
+        line: 5,
+        rule: DOC_RULE.ScriptRuleTest,
+      }),
+    ]);
   });
 });

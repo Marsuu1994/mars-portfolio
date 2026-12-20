@@ -30,6 +30,7 @@ import {
   findHeadingProblems,
   findPointerProblems,
   findShapeProblems,
+  findUntestedScriptRules,
   formatProblem,
   isCheckedDoc,
   parseChangedLines,
@@ -126,6 +127,20 @@ const budgetProblems: DocProblem[] = findBudgetProblems(
   message,
 }));
 problems.push(...budgetProblems);
+
+// Every (script) rule is held by a script test that names its ID.
+const RULE_DOC_PATH = '.claude/rules/doc-style.md';
+const scriptTests = git('ls-files', 'scripts/*.unit.test.ts')
+  .split('\n')
+  .filter(path => path !== '')
+  .map(path => readFileSync(path, 'utf8'));
+problems.push(
+  ...findUntestedScriptRules(
+    RULE_DOC_PATH,
+    readFileSync(RULE_DOC_PATH, 'utf8'),
+    scriptTests,
+  ),
+);
 
 // The rule-doc blocks elsewhere that read most like each changed one, for
 // the doc-reviewer agent to judge. Reported, never failed.
