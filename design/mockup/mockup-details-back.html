@@ -113,7 +113,7 @@ code{font:12.5px 'Geist Mono',ui-monospace,monospace;background:var(--tint);padd
 .hero{height:240px;border:1px solid var(--hairline);border-radius:6px;background:var(--card) repeating-linear-gradient(135deg,var(--tint) 0 8px,transparent 8px 16px)}
 .endback{display:inline-block;margin:26px 0 0;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
 .endback:hover{color:var(--ink)}
-.toptback{display:inline-block;margin:0 0 14px;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.toptback{display:inline-block;margin:0 0 21px;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
 .toptback:hover{color:var(--ink)}
 /* the arrow sits twice a space's width from the words */
 .arr{margin-right:7px}
@@ -148,9 +148,9 @@ a{color:inherit}
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Detail pages · 返回 · round 4</div>
+  <div class="kicker">Detail pages · 返回 · round 5</div>
   <h1>详情页的「返回」：长什么样，回到哪里</h1>
-  <p class="lede"><b>长什么样</b>（第 4 轮，按你定的）：保留品牌，顶栏和首页一样；返回在标题上方，暗色；返回离顶栏近了，箭头和字之间拉开一倍。文末照旧「← Back to Projects」。<b>回到哪里</b>还没挑，下面仍推荐 ①「回到离开的位置」。</p>
+  <p class="lede"><b>长什么样</b>（第 5 轮，按你定的）：保留品牌，顶栏和首页一样；返回在标题上方，暗色，离顶栏 10px，离标题 21px，箭头和字之间 7px。文末照旧「← Back to Projects」。<b>回到哪里</b>：①，回到离开首页时滚到的地方。</p>
 
   <div class="bar">
     <button class="btn" id="theme">主题：跟随系统</button>
@@ -162,12 +162,12 @@ a{color:inherit}
   </div>
   <div class="bar">
     <span class="pill" id="pickWidth"><button aria-pressed="true" data-v="phone">手机</button><button aria-pressed="false" data-v="desk">桌面</button></span>
-    <span class="pill" id="pickWhere"><button aria-pressed="true" data-v="spot">① 回到离开的位置（推荐）</button><button aria-pressed="false" data-v="browser">② 浏览器后退</button><button aria-pressed="false" data-v="top">现在 (#158)：区块顶部</button></span>
+    <span class="pill" id="pickWhere"><button aria-pressed="true" data-v="spot">① 回到离开的位置（定了）</button><button aria-pressed="false" data-v="top">现在 (#158)：区块顶部</button></span>
   </div>
   <div class="trybox">
     <div class="device phone" id="device"><div class="screen" id="screen"></div></div>
     <div><div class="cap">发生了什么</div><div class="log" id="log"></div>
-      <p class="hint">① 和 ② 的差别只在从 More from 跳过一次之后：首页 → A → B，① 回首页离开的地方，② 回 A。</p></div>
+      <p class="hint">从 More from 跳过几篇再返回，仍回首页离开的地方。</p></div>
   </div>
 
   <h2>返回长什么样</h2>
@@ -181,7 +181,16 @@ a{color:inherit}
   <div class="kicker">决策</div>
   <h1>每一轮定了什么</h1>
   <div class="round">
-   <h2 style="border:0;padding-top:0">Round 4 · 定版式，调距离</h2>
+   <h2 style="border:0;padding-top:0">Round 5 · 拉开标题，选 ①</h2>
+   <p><b>你这一轮定的</b>：</p>
+   <ul>
+    <li>返回和标题之间的距离拉大 1.5 倍：14px 变 21px。</li>
+    <li>回到哪里选 ①：回到离开首页时滚到的地方。从 More from 跳过之后也一样。</li>
+   </ul>
+   <p><b>照推荐画、你没反对的</b>：直接打开详情页（别人发的链接）时没有离开的位置，返回落在区块顶部。</p>
+  </div>
+  <div class="round">
+   <h2>Round 4 · 定版式，调距离</h2>
    <p><b>你这一轮定的</b>：</p>
    <ul>
     <li>保留品牌：顶栏和首页一样，返回在标题上方。左上角、没有品牌那版不要了。</li>
@@ -189,7 +198,6 @@ a{color:inherit}
     <li>返回离顶栏太远：标题区上面的留白从 26px 收到 10px。</li>
     <li>箭头和字之间的距离加一倍：从一个空格（约 3.5px）变成 7px。标题上方、文末的返回都一样。</li>
    </ul>
-   <p><b>还没挑的</b>：回到哪里，① 回到离开的位置（推荐）还是 ② 浏览器后退。</p>
   </div>
   <div class="round">
    <h2>Round 3 · 保留品牌的一版，和红箭头</h2>
@@ -253,7 +261,7 @@ a{color:inherit}
    <li><b>保留品牌</b>：顶栏和首页一模一样（红点 + Mars，手机只有红点，印章在右）。返回是正文最上面一行，在 eyebrow 上方，跟着页面滚走。</li>
    <li>文末的返回：More from 下面一行「<b>← Back to Projects</b>」，同样的颜色，行为和标题上方的返回一模一样。</li>
    <li>返回的文字跟着详情页所在的区块：<b>← Mars Workbench</b>、<b>← Projects</b>、<b>← Work</b>；暗色（ink-muted），悬停变深；箭头和字之间 7px。</li>
-   <li>标题区上面的留白 10px，返回紧挨着顶栏下方。</li>
+   <li>标题区上面的留白 10px，返回紧挨着顶栏下方；返回和 eyebrow 之间 21px。</li>
    <li>没有新的动效。</li>
   </ul>
   <h2>别人怎么做</h2>
@@ -276,7 +284,7 @@ a{color:inherit}
 <!-- ======================= OUTLINE ======================= -->
 <section class="pane" id="p-outline">
  <div class="doc">
-  <div class="kicker">spec 大纲 · 按推荐（保留品牌、返回在标题上方）+ ① 写</div>
+  <div class="kicker">spec 大纲 · 按定版（保留品牌、返回在标题上方、①）写</div>
   <h1>details-page.md 要改的</h1>
   <h2>Context</h2>
   <ul>
@@ -289,7 +297,7 @@ a{color:inherit}
   </ul>
   <h2>正文最上面</h2>
   <ul>
-   <li><b>新</b> eyebrow 上方一行「← Mars Workbench / ← Projects / ← Work」，暗色，箭头和字之间 7px，标题区上面留白 10px。</li>
+   <li><b>新</b> eyebrow 上方一行「← Mars Workbench / ← Projects / ← Work」，暗色，箭头和字之间 7px，标题区上面留白 10px，离 eyebrow 21px。</li>
   </ul>
   <h2>文末</h2>
   <ul>
