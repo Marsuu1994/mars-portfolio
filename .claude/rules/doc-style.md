@@ -6,70 +6,87 @@ paths:
 
 # Doc style
 
-The rules every doc in this repository follows, each with an ID. Docs are written for the owner to read; agents read them too.
+The rules every doc in this repository follows. Docs are written for the owner to read; agents read them too.
 
-- **Who uses it**: a session that writes a doc writes by these rules, and a reviewer judges a change by their IDs (AGENTS.md › Subagents).
-- **What a script holds**: when an item says `check:docs` holds it, or part of it, the reviewer takes the script's result for that part and judges the rest. The script checks the shape items on the blocks a change adds or edits, and pointers, headings and budgets on every doc.
-- **IDs**: they follow `design/specs/README.md` › Items and IDs. A Bad or Good example under an item carries no ID of its own.
+- A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (AGENTS.md › Subagents).
+- Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it. (llm): `doc-reviewer` judges it.
+- IDs take the form `design/specs/README.md` › Items and IDs gives: `AREA-n`, a new one one more than the highest in its area. A Bad or Good example under a rule has no ID of its own.
 
-## Each doc's job
+## Each kind of doc
 
-- **JOB-1** AGENTS.md holds the rules every task needs, and the index of where the rest live.
-- **JOB-2** A directory's README holds the rules for its kind of file, or a map of the folder.
-- **JOB-3** A spec says what a page does.
-- **JOB-4** A skill holds its steps.
-- **JOB-5** An agent holds its brief and its verdict.
-- **JOB-6** A context file holds pointers only.
-- **JOB-7** A file in `.claude/rules/` holds the rules for one kind of file, each with an ID.
-- **JOB-8** A skill's or an agent's description says what it does and when to use it, in 600 characters at most. `check:docs` holds the length when a change touches it.
-- **JOB-9** Content that isn't this doc's job moves to the doc whose job it is.
+Each kind of doc has one job, and its own rules live where the last column says. Every row is (llm).
 
-## What is true now
+| ID | Kind | Its job | Its rules |
+| --- | --- | --- | --- |
+| JOB-1 | AGENTS.md | The rules every task needs, and an index of where the rest live | Here |
+| JOB-2 | A folder's README | The rules for one kind of file, or a map of the folder | Here |
+| JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `design/specs/README.md` |
+| JOB-4 | A spike | One open question: the options, and what the owner decided | `design/spike/README.md` |
+| JOB-5 | A skill | The steps of one workflow that sessions repeat | Here |
+| JOB-6 | An agent | Its brief, what it reads, and its report | Here |
+| JOB-7 | A context file | What a skill and its reviewer both read: where each rule lives, and the inputs | Here |
+| JOB-8 | A file in `.claude/rules/` | The rules for one kind of file, each with an ID | Here |
 
-- **NOW-1** README Current State and everything under `design/` say what the site is now.
-- **NOW-2** What's still open lives in the issues.
-- **NOW-3** No work record, no quoted messages, no dates.
-- **NOW-4** Where a rule came from lives in its spike and the PR's review log. The full story lives in the PR and the git history.
+If a doc holds something that belongs to another kind of doc, move it there and leave a pointer.
 
-## Rewrite, don't append
-
-- **EDIT-1** A change rewrites every sentence it makes wrong, in the same change, and deletes what no longer applies.
-- **EDIT-2** A new rule rewrites the rule it overlaps instead of adding a second (AGENTS.md › Adding a rule).
-- **EDIT-3** Each added sentence says something new, and couldn't join a sentence already there. Length doesn't grow with the diff.
-- **EDIT-4** A rewrite keeps every fact and rule the old text held, as sharp as it was.
-  - Bad: "ask the owner, who approves the growth" rewritten as "the owner decides, and approves the growth", which drops who asks (BUDGET-2 in its first draft).
-  - Good: "the session asks the owner, who approves the growth".
-- **EDIT-5** When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md` › The rule docs), its description says why in a `Doc growth:` line.
-
-## Budget
-
-- **BUDGET-1** Each kind of doc has a word budget, and a doc already over it is frozen at its size (`scripts/docBudgets.json`). `check:docs` holds it.
-- **BUDGET-2** A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner, who approves the growth with the `doc-growth` label. `check:doc-growth` holds it.
-
-## Shape
-
-- **SHAPE-1** One heading per topic, one `#` title, and no heading level skipped. `check:docs` holds the levels.
-- **SHAPE-2** One bullet per point, `name: description` when it has a name.
-  - Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137).
-  - Good: a bullet per helper, nested under `component/`.
-- **SHAPE-3** Two list levels at most, and no more than two paragraphs in a row. `check:docs` holds it.
-- **SHAPE-4** A paragraph or a bullet is at most 300 characters wide, a CJK character counting 2. `check:docs` holds it.
-
-## Plain words
-
-- **PLAIN-1** Short sentences, one idea each: at most 30 words, a CJK character counting half. `check:docs` holds the length.
-- **PLAIN-2** A sentence that holds a list of conditions is split up.
-- **PLAIN-3** A sentence says who does what, and when.
-- **PLAIN-4** A term gets its meaning the first time it appears.
-- **PLAIN-5** Code comments follow PLAIN-1 to PLAIN-4 too.
+- **JOB-9** (llm) A folder without a README gets one only when the owner agrees. The session proposes what it would hold, and why.
+- **JOB-10** (llm) A skill's or an agent's description says what it does and when to use it.
 
 ## One home
 
-- **HOME-1** Every rule has one home, and every other doc points to it. AGENTS.md › Where the rules live names the homes.
-- **HOME-2** A pointer reads `File › Heading`, or `File › Heading › bold label`, and finds its heading. `check:docs` holds it.
-- **HOME-3** A pointer to an item with an ID names the file and the ID: `.claude/rules/doc-style.md` EDIT-1.
+- **HOME-1** (llm) Every rule has one home, and every other doc points to it. The table above and AGENTS.md › Where the rules live name the homes.
+- **HOME-2** (script) A pointer reads `File › Heading`, `File › Heading › bold label` or `File › ID`, and finds what it names.
+- **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/doc-style.md` › EDIT-1.
+
+## What is true now
+
+- **NOW-1** (llm) README Current State and everything under `design/` say what the site is now.
+- **NOW-2** (llm) What's still open lives in the issues.
+- **NOW-3** (llm) No work record, no quoted messages, no dates.
+- **NOW-4** (llm) Where a rule came from lives in its spike and the PR's review log. The full story lives in the PR and the git history.
+
+## Rewrite, don't append
+
+- **EDIT-1** (llm) A change rewrites every sentence it makes wrong, in the same change, and deletes what no longer applies.
+- **EDIT-2** (llm) A new rule rewrites the rule it overlaps instead of adding a second.
+- **EDIT-3** (llm) Each added sentence says something new, and couldn't join a sentence already there. Length doesn't grow with the diff.
+- **EDIT-4** (llm) A rewrite changes as few words as it can and keeps the old sentence's structure, so its meaning doesn't drift. Every fact and rule the old text held stays, as sharp as it was. A block may still change shape to meet SHAPE.
+  - Bad: "ask the owner, who approves the growth" rewritten as "the owner decides, and approves the growth", which drops who asks (BUDGET-2 in its first draft).
+  - Good: "the session asks the owner, who approves the growth".
+- **EDIT-5** (llm) When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md` › The rule docs), its description says why in a `Doc growth:` line.
+- **EDIT-6** (llm) When a change points to a section that breaks these rules, the session tells the owner which section, which rules, and about how much would change. The owner decides whether to rewrite it now, in later PRs, or not at all.
+
+## Budget
+
+- **BUDGET-1** (script) Each kind of doc, and each skill's or agent's description, has a budget in `scripts/docBudgets.json`. A doc already over its budget is frozen at its size.
+- **BUDGET-2** (script) A change is never squeezed to fit. If it can't be cut without losing a fact, the session asks the owner, who approves the growth with the `doc-growth` label.
+
+## Shape
+
+- **SHAPE-1** (llm) One heading per topic.
+- **SHAPE-2** (script) One `#` title, and no heading level skipped.
+- **SHAPE-3** (llm) One bullet per point. A bullet that is a full sentence has no label. A bullet that names a thing, such as a file, a term or a helper, reads `name: description`.
+  - Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137).
+  - Good: a bullet per helper, nested under `component/`.
+- **SHAPE-4** (script) Two list levels at most: a bullet and its sub-bullets, nothing deeper.
+- **SHAPE-5** (script) No more than two paragraphs in a row.
+- **SHAPE-6** (script) A paragraph or a bullet is at most 300 characters wide, a CJK character counting 2.
+
+## Plain words
+
+- **PLAIN-1** (script) A sentence is at most 30 words, a CJK character counting half.
+- **PLAIN-2** (llm) One idea per sentence. A sentence too long for PLAIN-1 is split, never squeezed until its meaning changes.
+- **PLAIN-3** (llm) A sentence that holds a list of conditions is split up.
+- **PLAIN-4** (llm) A sentence says who does what, and when.
+- **PLAIN-5** (llm) Use subject, verb, object, and common words. Write a verb as a verb: "read it", not "give the reading".
+- **PLAIN-6** (llm) Every "it", "its" or "this" points to a noun in the same sentence or the one before.
+- **PLAIN-7** (llm) A term gets its meaning the first time it appears.
+- **PLAIN-8** (llm) When a rule gives a reason, the reason follows "so": "Every machine runs the npm that `package.json` pins, so the lockfile reads the same everywhere."
+- **PLAIN-9** (llm) Say the usual case, then the exception. Don't say an exception never happens.
+- **PLAIN-10** (llm) Show the exact text or a real example instead of describing it.
+- **PLAIN-11** (llm) Code comments follow PLAIN-1 to PLAIN-10 too.
 
 ## Examples and exemptions
 
-- **EX-1** A rule gives at most one bad and one good example, both from this repository.
-- **EX-2** A block `check:docs` can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
+- **EX-1** (llm) A rule gives at most one bad and one good example, both from this repository.
+- **EX-2** (script) A block `check:docs` can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.

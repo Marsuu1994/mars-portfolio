@@ -92,6 +92,10 @@ for (const path of untracked) {
 }
 
 let touchedBlocks = 0;
+// The budgets, words and description lengths, from this branch's table.
+const TABLE_PATH = 'scripts/docBudgets.json';
+const table: BudgetTable = JSON.parse(readFileSync(TABLE_PATH, 'utf8'));
+
 let touchedDocs = 0;
 const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
   const lines = changedLines.get(path) ?? new Set<number>();
@@ -102,13 +106,16 @@ const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
     ...findShapeProblems(path, markdown, lines),
     ...findHeadingProblems(path, markdown),
     ...findPointerProblems(path, markdown, docs),
-    ...findDescriptionProblems(path, markdown, lines),
+    ...findDescriptionProblems(
+      path,
+      markdown,
+      lines,
+      table.descriptionCharacters,
+    ),
   ];
 });
 
 // Each doc's word budget, against this branch's table.
-const TABLE_PATH = 'scripts/docBudgets.json';
-const table: BudgetTable = JSON.parse(readFileSync(TABLE_PATH, 'utf8'));
 const budgetProblems: DocProblem[] = findBudgetProblems(
   table,
   docs.map(({path, markdown}) => ({path, words: countWords(markdown)})),

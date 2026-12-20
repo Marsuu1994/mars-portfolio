@@ -119,6 +119,6 @@ console.error(
   `check:doc-growth: these docs grow past main's budgets:\n${listing}\n\n` +
     `Each needs the owner's approval: the owner adds the ${GROWTH_LABEL} label to PR #${pullNumber} on GitHub, ` +
     `after its last commit that grew one. A label an agent adds doesn't count. ` +
-    `Before asking, cut what can go without losing a fact (.claude/rules/doc-style.md BUDGET-2).`,
+    `Before asking, cut what can go without losing a fact (.claude/rules/doc-style.md › BUDGET-2).`,
 );
 process.exit(1);
