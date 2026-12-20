@@ -99,6 +99,7 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 .f-in{font:500 10.5px Geist,sans-serif;fill:var(--ink)}
 .f-dir{font:9.5px 'Geist Mono',monospace;fill:var(--indigo)}
 .f-small{font:9.5px Geist,sans-serif;fill:var(--ink-soft)}
+.f-mid{font:500 9px Geist,sans-serif;fill:var(--indigo)}
 .f-mono{font:500 10px 'Geist Mono',monospace;letter-spacing:.06em;fill:var(--ink)}
 .firm{stroke:var(--line);filter:drop-shadow(0 0 1.2px rgb(from var(--line-halo) r g b / var(--halo-a))) drop-shadow(0 0 3.5px rgb(from var(--line-halo) r g b / var(--halo-b)))}
 </style>
@@ -108,9 +109,9 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 
 <!-- ======================= DESIGN ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">Home · Work · App 的 complexity figure · round 2</div>
+  <div class="kicker">Home · Work · App 的 complexity figure · round 3</div>
   <h1>图一 Legacy, revived：左边老的，右边新的</h1>
-  <p class="lede">Round 2：按 B 改。上下 padding 一样，结构占约 3/4，release 占约 1/4。左边改成三层加省略号再到 Panel；右边去掉颜色图例，两边顶上换成 framework logo（Before 一个 Angular，After Angular 和 React），右边加回 leaves first 向上箭头。画布 444 × 333，桌面和手机同一张。右上角切纸/墨主题。</p>
+  <p class="lede">Round 3：去掉 10+ nested layers；左边四片之间用曲线一片连一片，表示 coupling；BEFORE / AFTER 和 logo 并一行，中间放 Incremental migration framework 和左到右的箭头；release 只留一个居中的 To ship one panel，左边 UI、Backend 并列汇到 SRE 再到 Prod，右边 UI team 直接到 Prod。画布 444 × 333，桌面和手机同一张。右上角切纸/墨主题。</p>
   <div class="bar"><button class="btn" id="theme">主题：跟随系统</button></div>
   <div class="stack" id="options"></div>
 </section>
@@ -122,11 +123,11 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
   <p>只换 App 盒子里的图（现在的 <code>JarvisFigure</code>）。盒子、文案、另外两张图都不动。画布 444 × 333（4:3，你定的：三张图都是 4:3，画布 444 / 777 / 1110 宽，跟着盒子一级比一级大）。桌面和手机是同一张图，手机不再单独竖着排。</p>
   <h2>图里有什么</h2>
   <ul>
-    <li><b>布局</b>：上下 padding 相等（18）。上面是结构，约占剩下高度的 3/4；一条虚的分隔线下面是 release，约 1/4。左右两栏，中间一个 indigo 右箭头。</li>
-    <li><b>Before · 结构</b>：顶上 BEFORE 和红色 Angular logo。四片红色菱形从上到下：App container、Outer dashboard container、Inner dashboard container，三个点表示中间还有很多层，最后一片 Panel。下面写 <i>10+ nested layers</i>。</li>
-    <li><b>After · 结构</b>：顶上 AFTER 和 Angular（红）、React（蓝）两个 logo。App（红）→ Hybrid host（红渐变到蓝）→ 五个 panel 用两根插头插在 host 下沿，两个红三个蓝。右边一条 indigo 虚线箭头从下往上，底下写 <i>leaves first</i>。没有颜色图例，logo 已经说了红是 Angular、蓝是 React。</li>
-    <li><b>Before · release</b>：<i>To ship one panel</i>，UI → Backend → SRE，umber 虚线箭头，一条虚线从 SRE 绕回 UI。结尾 <i>~2 weeks · 3 teams</i>。</li>
-    <li><b>After · release</b>：Request → UI team → Prod，indigo 实线箭头。结尾 <i>3 days · 1 team</i>。</li>
+    <li><b>布局</b>：上下 padding 相等（18）。一行 header，下面是结构，再下面是 release。左右两栏，中间不画分隔线。</li>
+    <li><b>Header</b>：左边 BEFORE 加红色 Angular logo；右边 AFTER 加 Angular（红）、React（蓝）logo；中间 indigo 虚线箭头从左指到右，上面写 <i>Incremental migration framework</i>。</li>
+    <li><b>Before · 结构</b>：四片红色菱形从上到下：App container、Outer dashboard container、Inner dashboard container，三个点表示中间还有很多层，最后一片 Panel。每两片之间一条 umber 曲线连着，表示层层耦合。</li>
+    <li><b>After · 结构</b>：App（红）→ Hybrid host（红渐变到蓝）→ 五个 panel 用两根插头插在 host 下沿，两个红三个蓝。右边一条 indigo 虚线箭头从下往上，底下写 <i>leaves first</i>。</li>
+    <li><b>Release</b>：中间一个标签 <i>To ship one panel</i>。左边 UI 和 Backend 上下并列，umber 虚线汇到 SRE，再到 Prod，结尾 <i>~2 weeks · 3 teams</i>；右边 UI team 一条 indigo 实线到 Prod，结尾 <i>3 days · 1 team</i>。</li>
   </ul>
   <h2>动效</h2>
   <p>没有。Work 里什么都不自己动（work-section.md MO-3）。</p>
@@ -142,7 +143,7 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
   <ul>
     <li><b>Context · Complexity figure</b>：不变。</li>
     <li><b>FIG-1</b>：不变（图和盒子一样宽，不露别的图）。</li>
-    <li>content 里 App case 的 <code>drawingLabel</code>（读屏用）改成：<i>Before: ten-plus nested Angular layers, from the app container down to a panel, and a two-week, three-team release. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days</i>。</li>
+    <li>content 里 App case 的 <code>drawingLabel</code>（读屏用）改成：<i>Incremental migration framework. Before: Angular layers nested ten deep, from the app container down to a panel, each tied to the next, and a two-week release across three teams. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days</i>。</li>
     <li>如果选了「同色 halo」：themes.md › Drawing lines 加一条，drawings README › Lines 跟着改。</li>
   </ul>
 </section>
@@ -150,6 +151,10 @@ td,th{border:1px solid var(--hairline);padding:6px 10px;text-align:left;vertical
 <!-- ======================= DECISIONS ======================= -->
 <section class="pane doc" id="p-decisions">
   <h1>决策</h1>
+  <h2>Round 3</h2>
+  <p><b>你定的</b>：去掉 10+ nested layers；左边四片之间每两片一条从上到下的曲线，表示 coupling；BEFORE / AFTER 和 logo 放一行，省出竖向空间；左到右的箭头挪到 header 中间，上面写 Incremental migration framework（放得下，9px）；中间竖虚线你说不要；release 只要一个居中的 To ship one panel；右边去掉 Request，UI team 直接到 Prod；左边补上 Prod，UI 和 Backend 并列。</p>
+  <p><b>我顺手做的</b>：左边原来从 SRE 绕回 UI 的返工虚线拿掉了，UI、Backend 并列汇到 SRE 以后再绕回来会乱。</p>
+  <p><b>还开着</b>：中间那层的名字（现在是 Hybrid host）；手机上字太小；彩色框要不要同色发光。</p>
   <h2>Round 2</h2>
   <p><b>你定的</b>：走 B（彩色描边，host 红渐变到蓝），A 和 C 拿掉。上下 padding 相等，结构占约 3/4、release 约 1/4；左边十一层太密，改成 App container、Outer dashboard container、Inner dashboard container、省略号、Panel；去掉右边的颜色图例，改在两边顶上放 logo（Before Angular，After Angular + React，红和蓝）；右边加从下到上的 leaves first 箭头。</p>
   <p><b>我顺手做的</b>：左边原来绕着层的两条虚线圈拿掉了，层分开以后有标签，圈会压到字；省略号旁边没再写 10+ layers，下面的 caption 已经说了。</p>
@@ -198,55 +203,63 @@ const box=(x,y,w,h,label,kind,cls='f-in')=>{
 /* the brand marks, drawn here on a 24-unit grid: Angular's shield with its A, React's atom */
 const angularMark=(x,y,size)=>`<g transform="translate(${x},${y}) scale(${size/24})" role="img" aria-label="Angular"><path d="M12 1L22.5 4.7L20.9 18.4L12 23.3L3.1 18.4L1.5 4.7Z" fill="${KIND.ng}"/><path d="M7.6 17.6L12 6.2L16.4 17.6M9.3 13.4H14.7" fill="none" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"/></g>`;
 const reactMark=(x,y,size)=>`<g transform="translate(${x},${y}) scale(${size/24})" role="img" aria-label="React" fill="none" stroke="${KIND.react}" stroke-width="1.3">${[0,60,120].map(turn=>`<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(${turn} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="2.1" fill="${KIND.react}" stroke="none"/></g>`;
-/* where things sit: two columns, equal padding top and bottom, the structure taking about three quarters */
-const PAD=18,LEFT_MID=108,RIGHT_MID=336;
-/* Before: three Angular layers, an ellipsis for the many in between, and the panel at the bottom */
-const LAYERS=[['App container',84],['Outer dashboard container',110],['Inner dashboard container',136],['Panel',190]];
+/* where things sit: two columns, equal padding top and bottom; a header row, the structure, then the release */
+const PAD=18,LEFT_MID=108,RIGHT_MID=336,HEAD_Y=PAD+8;
+/* the header: BEFORE and its logo, the migration's arrow and name, AFTER and its two logos, all on one line */
+const header=()=>{
+  let out=txt(LEFT_MID-12,HEAD_Y+3.4,'BEFORE','f-tag','end')+angularMark(LEFT_MID-5,HEAD_Y-8,16);
+  out+=txt(RIGHT_MID-8,HEAD_Y+3.4,'AFTER','f-tag','end')+angularMark(RIGHT_MID-1,HEAD_Y-8,16)+reactMark(RIGHT_MID+19,HEAD_Y-8,16);
+  out+=txt(206,HEAD_Y-4,'Incremental migration framework','f-mid','middle');
+  out+=`<path d="M132 ${HEAD_Y+4}H${278}" stroke="var(--indigo)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round"/>`+head(280,HEAD_Y+4,'r');
+  return out;
+};
+/* Before: three Angular layers, an ellipsis for the many in between, and the panel, each tied to the next by a curve */
+const LAYERS=[['App container',60],['Outer dashboard container',102],['Inner dashboard container',144],['Panel',204]];
+const LAYER_X=44,LAYER_HALF_W=24,LAYER_HALF_H=11;
 const before=()=>{
-  let out=txt(LEFT_MID,PAD+8,'BEFORE','f-tag','middle')+angularMark(LEFT_MID-9,PAD+15,18);
-  const layerX=34;
+  let out='';
+  LAYERS.slice(1).forEach(([,lowerY],index)=>{const upperY=LAYERS[index][1];
+    const from=upperY+LAYER_HALF_H,to=lowerY-LAYER_HALF_H,bow=index%2?LAYER_X-30:LAYER_X-22;
+    out+=`<path d="M${LAYER_X-8} ${upperY+6}C${bow} ${from+6} ${bow} ${to-6} ${LAYER_X-8} ${lowerY-6}" fill="none" stroke="var(--umber)" stroke-width="1.1"/>`});
   LAYERS.forEach(([name,y])=>{
-    out+=`<path d="M${layerX} ${y-11}L${layerX+24} ${y}L${layerX} ${y+11}L${layerX-24} ${y}Z" fill="color-mix(in srgb, ${KIND.ng} 10%, var(--card))" stroke="${KIND.ng}" stroke-width="1.1"/>`;
-    out+=`<path d="M${layerX+28} ${y}H${layerX+33}" stroke="var(--ink-faint)" stroke-width=".8"/>`+txt(layerX+36,y+3.2,name,'f-small');
+    out+=`<path d="M${LAYER_X} ${y-LAYER_HALF_H}L${LAYER_X+LAYER_HALF_W} ${y}L${LAYER_X} ${y+LAYER_HALF_H}L${LAYER_X-LAYER_HALF_W} ${y}Z" fill="color-mix(in srgb, ${KIND.ng} 10%, var(--card))" stroke="${KIND.ng}" stroke-width="1.1"/>`;
+    out+=`<path d="M${LAYER_X+28} ${y}H${LAYER_X+33}" stroke="var(--ink-faint)" stroke-width=".8"/>`+txt(LAYER_X+36,y+3.2,name,'f-small');
   });
-  out+=[156,163,170].map(y=>`<circle cx="${layerX}" cy="${y}" r="1.4" fill="var(--ink-muted)"/>`).join('');
-  return out+txt(LEFT_MID,222,'10+ nested layers','f-cap','middle');
+  return out+[167,174,181].map(y=>`<circle cx="${LAYER_X+6}" cy="${y}" r="1.4" fill="var(--ink-muted)"/>`).join('');
 };
 /* After: an Angular app, a hybrid host that is red into blue, five panels plugged into it, migrated leaves first */
 const PANELS=[['P1','ng'],['P2','ng'],['P3','react'],['P4','react'],['P5','react']];
 const after=()=>{
-  let out=txt(RIGHT_MID,PAD+8,'AFTER','f-tag','middle')+angularMark(RIGHT_MID-21,PAD+15,18)+reactMark(RIGHT_MID+3,PAD+15,18);
-  out+=box(RIGHT_MID-40,74,80,24,'App','ng');
-  out+=`<path class="firm" d="M${RIGHT_MID} 98V120" stroke-width="1" fill="none"/>`;
+  let out=box(RIGHT_MID-40,52,80,24,'App','ng');
+  out+=`<path class="firm" d="M${RIGHT_MID} 76V104" stroke-width="1" fill="none"/>`;
   const hostX=246,hostW=176;
   out+=`<defs><linearGradient id="host" x1="${hostX}" x2="${hostX+hostW}" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="${KIND.ng}"/><stop offset=".92" stop-color="${KIND.react}"/></linearGradient><linearGradient id="hostWash" x1="${hostX}" x2="${hostX+hostW}" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="${KIND.ng}" stop-opacity=".1"/><stop offset=".92" stop-color="${KIND.react}" stop-opacity=".1"/></linearGradient></defs>`;
-  out+=`<rect x="${hostX}" y="120" width="${hostW}" height="28" rx="3" fill="var(--card)"/><rect x="${hostX}" y="120" width="${hostW}" height="28" rx="3" fill="url(#hostWash)" stroke="url(#host)" stroke-width="1.2"/>`+txt(RIGHT_MID,137.5,'Hybrid host','f-in','middle');
+  out+=`<rect x="${hostX}" y="104" width="${hostW}" height="28" rx="3" fill="var(--card)"/><rect x="${hostX}" y="104" width="${hostW}" height="28" rx="3" fill="url(#hostWash)" stroke="url(#host)" stroke-width="1.2"/>`+txt(RIGHT_MID,121.5,'Hybrid host','f-in','middle');
   PANELS.forEach(([name,kind],index)=>{const x=hostX+index*36.5;
-    out+=`<path class="firm" d="M${x+10} 148V176M${x+20} 148V176" stroke-width="1" fill="none"/>`;
-    out+=box(x,176,30,22,name,kind,'f-mono')});
-  out+=`<path d="M432 198V80" stroke="var(--indigo)" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>`+head(432,78,'u');
-  return out+txt(432,222,'leaves first','f-dir','end');
+    out+=`<path class="firm" d="M${x+10} 132V168M${x+20} 132V168" stroke-width="1" fill="none"/>`;
+    out+=box(x,168,30,22,name,kind,'f-mono')});
+  out+=`<path d="M432 190V58" stroke="var(--indigo)" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>`+head(432,56,'u');
+  return out+txt(432,206,'leaves first','f-dir','end');
 };
-/* the releases: three teams and a loop back, then the UI team alone */
-const RELEASE_TOP=246;
+/* the releases, under one label: UI and Backend side by side, then SRE, then Prod; or the UI team straight to Prod */
 const release=()=>{
-  const top=RELEASE_TOP;
-  const dash=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--umber)" stroke-width="1" stroke-dasharray="3 3"/>`+head(x2,y,'r','var(--umber)');
+  const dash=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--umber)" stroke-width="1" stroke-dasharray="3 3"/>`;
   const way=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2}" stroke="var(--indigo)" stroke-width="1.4" stroke-linecap="round"/>`+head(x2,y,'r');
-  let out=txt(LEFT_MID,top,'To ship one panel','f-head','middle')+txt(RIGHT_MID,top,'To ship one panel','f-head','middle');
-  const row=top+10,mid=row+10;
-  out+=box(23,row,40,20,'UI')+dash(65,79,mid)+box(81,row,54,20,'Backend')+dash(137,151,mid)+box(153,row,40,20,'SRE');
-  out+=`<path d="M173 ${row+20}C173 ${row+40} 43 ${row+40} 43 ${row+22}" fill="none" stroke="var(--umber)" stroke-width="1" stroke-dasharray="3 3"/>`+head(43,row+21,'u','var(--umber)');
-  out+=txt(LEFT_MID,315,'~2 weeks · 3 teams','f-cap','middle');
-  out+=`<rect x="247" y="${row}" width="46" height="20" rx="3" fill="var(--card)" stroke="var(--ink-faint)" stroke-dasharray="3 3"/>`+txt(270,mid+3.2,'Request','f-small','middle');
-  out+=way(293,307,mid)+box(309,row,54,20,'UI team')+way(365,379,mid)+box(381,row,40,20,'Prod');
+  let out=txt(222,234,'To ship one panel','f-head','middle');
+  /* before: two rows that meet at SRE */
+  out+=box(22,246,54,20,'UI')+box(22,274,54,20,'Backend');
+  out+=dash(78,256,100,268)+dash(78,284,100,272)+head(101,270,'r','var(--umber)');
+  out+=box(104,260,40,20,'SRE')+dash(146,270,160,270)+head(161,270,'r','var(--umber)')+box(164,260,40,20,'Prod');
+  out+=txt(113,315,'~2 weeks · 3 teams','f-cap','middle');
+  /* after: one team, one arrow */
+  out+=box(280,260,54,20,'UI team')+way(336,350,270)+box(352,260,40,20,'Prod');
   return out+txt(RIGHT_MID,315,'3 days · 1 team','f-cap','middle');
 };
-const LABEL='Before: ten-plus nested Angular layers, from the app container down to a panel, and a two-week, three-team release. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days';
-const fig=()=>`<svg viewBox="0 0 444 333" role="img" aria-label="${LABEL}">${before()}<path d="M212 163H230" stroke="var(--indigo)" stroke-width="1.4" stroke-linecap="round"/>${head(230,163,'r')}${after()}<path d="M24 236H420" stroke="var(--hairline)" stroke-dasharray="2 3"/>${release()}</svg>`;
+const LABEL='Incremental migration framework. Before: Angular layers nested ten deep, from the app container down to a panel, each tied to the next, and a two-week release across three teams. After: an Angular app over a hybrid host that mounts Angular and React panels, migrated leaves first, and released by the UI team in three days';
+const fig=()=>`<svg viewBox="0 0 444 333" role="img" aria-label="${LABEL}">${header()}${before()}${after()}${release()}</svg>`;
 const DESC='Untangled a haunted graveyard into something easy to work with. Features went from two weeks of dev and cross-team release work to three days end to end, with full ownership of the release.';
 const displayBox=svg=>`<div class="box"><div class="seal"><i></i><span>App - Risk Dashboard</span></div><div class="pic">${svg}</div><div class="txt"><b>Legacy, revived</b><p>${DESC}</p></div></div>`;
-document.getElementById('options').innerHTML=`<article class="opt rec"><header><h3>B 彩色描边 · 插座渐变</h3><span class="tag">round 2</span></header><div class="widths"><div><div class="cap">桌面 · 盒子约 507px 宽（内容 760 的 2/3）</div><div style="max-width:507px">${displayBox(fig())}</div></div><div><div class="cap">手机 · 盒子约 252px 宽（360 屏的 7/10）</div><div style="max-width:252px">${displayBox(fig())}</div></div></div></article>`;
+document.getElementById('options').innerHTML=`<article class="opt rec"><header><h3>B 彩色描边 · 插座渐变</h3><span class="tag">round 3</span></header><div class="widths"><div><div class="cap">桌面 · 盒子约 507px 宽（内容 760 的 2/3）</div><div style="max-width:507px">${displayBox(fig())}</div></div><div><div class="cap">手机 · 盒子约 252px 宽（360 屏的 7/10）</div><div style="max-width:252px">${displayBox(fig())}</div></div></div></article>`;
 
 /* ---------- controls ---------- */
 const root=document.documentElement,themeBtn=document.getElementById('theme');
