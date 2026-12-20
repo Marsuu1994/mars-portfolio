@@ -66,7 +66,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
-| any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder |
+| any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
 ### Issues
 
@@ -100,7 +100,7 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
 
-An agent's brief lives in its own file, under the heading The brief. Its description follows `.claude/rules/doc-style.md` › JOB-10. A reviewer holds no rule of its own: it judges a change item by item, by the IDs of the rule doc it reviews against.
+How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 and JOB-11.
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.

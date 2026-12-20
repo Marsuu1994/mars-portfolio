@@ -10,7 +10,7 @@ The rules every doc in this repository follows. Docs are written for the owner t
 
 - A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (AGENTS.md › Subagents).
 - Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it. (llm): `doc-reviewer` judges it.
-- IDs take the form `design/specs/README.md` › Items and IDs gives: `AREA-n`, a new one one more than the highest in its area. A Bad or Good example under a rule has no ID of its own.
+- IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md` › Items and IDs). A Bad or Good example under a rule has no ID of its own.
 
 ## Each kind of doc
 
@@ -23,7 +23,7 @@ Each kind of doc has one job, and its own rules live where the last column says.
 | JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `design/specs/README.md` |
 | JOB-4 | A spike | One open question: the options, and what the owner decided | `design/spike/README.md` |
 | JOB-5 | A skill | The steps of one workflow that sessions repeat | Here |
-| JOB-6 | An agent | Its brief, what it reads, and its report | Here |
+| JOB-6 | An agent | Its brief, under the heading The brief; what it reads; and its report | Here |
 | JOB-7 | A context file | What a skill and its reviewer both read: where each rule lives, and the inputs | Here |
 | JOB-8 | A file in `.claude/rules/` | The rules for one kind of file, each with an ID | Here |
 
@@ -31,10 +31,11 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 
 - **JOB-9** (llm) A folder without a README gets one only when the owner agrees. The session proposes what it would hold, and why.
 - **JOB-10** (llm) A skill's or an agent's description says what it does and when to use it.
+- **JOB-11** (llm) A reviewer agent judges a change by the IDs of the rule doc it reviews against, and holds no rule of its own.
 
 ## One home
 
-- **HOME-1** (llm) Every rule has one home, and every other doc points to it. The table above and AGENTS.md › Where the rules live name the homes.
+- **HOME-1** (llm) Every rule has one home. Every other doc points to it and never restates it. The table above and AGENTS.md › Where the rules live name the homes.
 - **HOME-2** (script) A pointer reads `File › Heading`, `File › Heading › bold label` or `File › ID`, and finds what it names.
 - **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/doc-style.md` › EDIT-1.
 

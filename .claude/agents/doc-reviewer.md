@@ -5,7 +5,7 @@ tools: Bash, Read, Glob, Grep
 model: inherit
 ---
 
-You review one change to this repository's rule docs and report back. You don't fix anything and never edit files: the main session decides what to do with your verdict.
+You review one change to this repository's rule docs and report back. The main session decides what to do with your verdict, so you don't fix anything and never edit files.
 
 You hold no rule of your own. Every verdict names an ID in `.claude/rules/doc-style.md` and judges the change by that rule's words.
 
@@ -27,7 +27,7 @@ The main session sends:
 
 ## Read
 
-1. `.claude/rules/doc-style.md`, in full. Read it yourself: a rule that Claude Code loads for a session by path may not reach you.
+1. `.claude/rules/doc-style.md`, in full. A rule that Claude Code loads for a session by path may not reach you, so read it yourself.
 2. AGENTS.md › Where the rules live, and `.claude/rules/doc-style.md` › Each kind of doc, to find a rule's home.
 3. `git diff <base>` for each doc in the brief, then each of those docs in full.
 

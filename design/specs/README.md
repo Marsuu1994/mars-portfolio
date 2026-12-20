@@ -11,7 +11,7 @@ A part that several sections show the same way, such as the display box that the
 - A part gets a common spec once a second section shows it. Until then its items stay in the one section's spec.
 - A test of the part names the common spec on its first line (`// Spec: design/specs/common/display-box.md`); a test file that holds items of both names both specs, a line each, and names every item by its full ID (`test/README.md` › Spec IDs). `npm run check:spec -- --list common/display-box` lists its items.
 
-This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule); how a test holds an item is `test/README.md`'s.
+This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md` › HOME-1); how a test holds an item is `test/README.md`'s.
 
 ## Spec v2
 
