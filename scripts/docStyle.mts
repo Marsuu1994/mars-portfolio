@@ -1,6 +1,6 @@
 /**
  * The doc style checks as pure text functions, so they can be tested without
- * touching files or git (AGENTS.md › Documentation Style; the plan is in
+ * touching files or git (.claude/rules/doc-style.md; the plan is in
  * design/spike/doc-style-ratchet.md). The command, `npm run check:docs`, is
  * scripts/checkDocs.mts.
  *
@@ -19,12 +19,6 @@ export const MAX_BLOCK_WIDTH = 300;
 
 /** The longest sentence, in words: a CJK character counts half a word. */
 export const MAX_SENTENCE_WORDS = 30;
-
-/**
- * The longest `description` a skill or an agent may have: what it does and
- * when to use it. Its brief lives in its body (› The brief).
- */
-export const MAX_DESCRIPTION_LENGTH = 600;
 
 /** The deepest list: a bullet and its sub-bullets, no deeper. */
 export const MAX_LIST_DEPTH = 2;
@@ -47,6 +41,7 @@ export const DOC_RULE = {
   Exemption: 'exemption',
   DescriptionLength: 'description-length',
   Budget: 'budget',
+  ScriptRuleTest: 'script-rule-test',
 } as const;
 export type DocRule = (typeof DOC_RULE)[keyof typeof DOC_RULE];
 
@@ -341,6 +336,7 @@ export const findDescriptionProblems = (
   path: string,
   markdown: string,
   changedLines: ReadonlySet<number>,
+  maxLength: number,
 ): DocProblem[] => {
   if (!DESCRIBED_DOCS.some(pattern => pattern.test(path))) return [];
   const lines = markdown.split('\n');
@@ -350,13 +346,13 @@ export const findDescriptionProblems = (
     const description = lines[index].match(/^description:\s*(.*)$/);
     if (!description || !changedLines.has(index + 1)) continue;
     const {length} = description[1];
-    if (length > MAX_DESCRIPTION_LENGTH) {
+    if (length > maxLength) {
       return [
         {
           path,
           line: index + 1,
           rule: DOC_RULE.DescriptionLength,
-          message: `a description of ${length} characters, over ${MAX_DESCRIPTION_LENGTH}: say what it does and when to use it; the brief goes in the body.`,
+          message: `a description of ${length} characters, over ${maxLength}: say what it does and when to use it; the brief goes in the body.`,
         },
       ];
     }
@@ -566,6 +562,18 @@ const findsSection = (names: ReadonlySet<string>, text: string) => {
   return [...names].some(name => name.startsWith(`${whole} `));
 };
 
+/**
+ * The IDs a doc's tables give in their first column (`| JOB-3 | …`,
+ * `| *(pending)* A8 | …`), so `File › ID` finds an item kept in a table.
+ */
+const TABLE_ID =
+  /^\s*\|\s*(?:\*\([a-z]+\)\*\s*)?\**([A-Z][A-Z0-9]*(?:-\d+)*)\**\s*\|/;
+const tableIds = (markdown: string) =>
+  markdown.split('\n').flatMap(line => {
+    const id = line.match(TABLE_ID)?.[1];
+    return id ? [id] : [];
+  });
+
 /** A path made from a doc's folder and a relative link: `a/b/../c.md` is `a/c.md`. */
 const resolvePath = (fromPath: string, link: string) => {
   const parts = fromPath.split('/').slice(0, -1);
@@ -596,8 +604,8 @@ const isPointerExemption = (exemption: Exemption | null) => {
 };
 
 /**
- * Every `File › Heading` pointer in a doc that finds no heading and no bold
- * label in the doc it names. Each step after `›` is looked for in the whole
+ * Every `File › Heading` pointer in a doc that finds no heading, no bold
+ * label and no table ID in the doc it names. Each step after `›` is looked for in the whole
  * doc, so `AGENTS.md › Version Control › Before every push` is found by its
  * section and its bold label.
  */
@@ -618,6 +626,7 @@ export const findPointerProblems = (
       names = new Set([
         ...headings.map(({text}) => normalized(text)),
         ...boldLabels.map(normalized),
+        ...tableIds(targetMarkdown).map(normalized),
       ]);
       sectionNames.set(targetPath, names);
     }
@@ -715,6 +724,36 @@ export const parseChangedLines = (diff: string): Map<string, Set<number>> => {
     }
   }
   return changed;
+};
+
+/** A rule a script checks, in the rule doc: `- **PLAIN-1** (script) …` */
+const SCRIPT_RULE = /^[ \t]*-\s+\*\*([A-Z]+-\d+)\*\*\s+\(script\)/gm;
+
+/**
+ * Every (script) rule of the rule doc that no script test names in its
+ * title (`it('PLAIN-1: …')`), so the rule's words and the script that
+ * checks them can't drift apart unseen.
+ */
+export const findUntestedScriptRules = (
+  ruleDocPath: string,
+  ruleDoc: string,
+  testSources: string[],
+): DocProblem[] => {
+  return [...ruleDoc.matchAll(SCRIPT_RULE)].flatMap(match => {
+    const [, id] = match;
+    const isNamed = testSources.some(source =>
+      new RegExp(`\\bit\\(\\s*['"\`]${id}:`).test(source),
+    );
+    if (isNamed) return [];
+    return [
+      {
+        path: ruleDocPath,
+        line: ruleDoc.slice(0, match.index).split('\n').length,
+        rule: DOC_RULE.ScriptRuleTest,
+        message: `${id} is a (script) rule, and no script test names it. Start the title of the test that holds it with "${id}:".`,
+      },
+    ];
+  });
 };
 
 /** One problem as a line of output: `path:line [rule] message`. */

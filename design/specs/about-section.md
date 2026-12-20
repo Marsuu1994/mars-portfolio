@@ -25,7 +25,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - **LAY-3-2** phone: in a window 390 wide and 844 tall.
 - **LAY-4** What About's content is centred in:
   - **LAY-4-1** desktop: the sheet;
-  - **LAY-4-2** phone: the screen, between its margins ([home.md](./home.md) SEC-6).
+  - **LAY-4-2** phone: the screen, between its margins ([home.md](./home.md) › SEC-6).
 
 ## Name
 
@@ -62,7 +62,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - **MO-7-1** while the role words are scrolled out of the window;
   - **MO-7-2** while the reader is in another window or app.
 - **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
-- **MO-6** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) MO-5), and the rainbow and the grey wash both keep moving.
+- **MO-6** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) › MO-5), and the rainbow and the grey wash both keep moving.
 
 ## Actions
 
@@ -75,8 +75,8 @@ About has no actions.
 ## Journeys
 
 - **J1 Opening the page - desktop**, with the system set to light:
-  - **J1-4** open the page ([home.md](./home.md) ST-1): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them, and the Mars Workbench title shows in full in the window, below About
+  - **J1-4** open the page ([home.md](./home.md) › ST-1): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them. The Mars Workbench title shows in full in the window, below About
   - **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
-  - **J1-6** click the seal ([home.md](./home.md) A4): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
+  - **J1-6** click the seal ([home.md](./home.md) › A4): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
 - **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** open the page: the punchline is on two lines, and the role words are one to a line

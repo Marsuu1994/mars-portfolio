@@ -26,7 +26,7 @@ export interface FireworksViewport {
 export interface FireworksLayout {
   scrollY: number;
   pageHeight: number;
-  /** On a phone, the areas fireworks keep clear of (spec FW-7-2); none on desktop */
+  /** On a phone, the areas fireworks keep clear of (spec FW-8); none on desktop */
   avoid: Area[];
 }
 

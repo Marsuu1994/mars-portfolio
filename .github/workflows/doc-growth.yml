@@ -1,18 +1,17 @@
 name: Doc growth
 
 # A doc may grow past the word budget main sets for it only with the owner's
-# approval: the doc-growth label, added on GitHub (scripts/checkDocGrowth.mts,
-# AGENTS.md › Documentation Style). Runs when the PR opens, on every push to
-# it, and when a label is added or taken off, so adding the label turns it
-# green.
+# approval: once the owner approves in words, the session writes "Doc growth:
+# approved by the owner" in the PR description (scripts/checkDocGrowth.mts,
+# `.claude/rules/doc-style.md` › BUDGET-2). Runs when the PR opens, on every
+# push to it, and when its description is edited, so adding the line turns
+# it green.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, labeled, unlabeled]
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: read
-  pull-requests: read
-  issues: read
 
 jobs:
   doc-growth:
@@ -34,5 +33,4 @@ jobs:
       - name: Every doc past main's budget is approved
         run: node scripts/checkDocGrowth.mts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
