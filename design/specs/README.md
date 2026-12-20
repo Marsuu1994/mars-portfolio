@@ -58,12 +58,12 @@ The words and facts a part shows live in the mockup until the design is built, a
   - a section's title, with or without its rail dot's number, and its link in the header, all from `src/content/sections.ts`;
   - the words a component holds for its own control or banner, such as **View more** and **Coming soon**.
 - **Tests read the words from the content file**: `test/README.md` › Copy.
-- **`check:spec` holds it**: it flags an item whose bold phrase is a string from a file under `src/content/`, or holds one as whole words. `sections.ts` is left out.
+- **`check:spec` holds it**: `check:spec` flags an item with a bold phrase that is a string from a file under `src/content/`, or that holds one as whole words. `sections.ts` is left out.
   - Content an item quotes without bold slips past the check. The `write-spec-reviewer` agent catches it.
   - The items that quoted content when the check began are listed in `scripts/specContentBaseline.json`. The check fails on any other item that quotes content, and on a listed item that no longer does, so the list only shrinks.
   - A listed item drops its content when a change next edits it, and leaves the list in the same PR.
 
-Bad: "**SEC-2-1** **App - Jarvis**" (`work-section.md`). Good: "**SEC-2** One box per case, in the content file's order, each with its case's name on its seal strip."
+Bad: "**SEC-2-1** **Mars Portfolio**" (`projects-section.md`). Good: "**SEC-9** Each box's seal strip shows only its case's name." (`work-section.md`)
 
 ### Writing items from a design
 
