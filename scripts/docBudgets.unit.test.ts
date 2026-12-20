@@ -16,6 +16,7 @@ const TABLE: BudgetTable = {
     {kind: 'a skill', paths: ['.claude/skills/*/SKILL.md'], words: 800},
     {kind: 'the rulebook', paths: ['AGENTS.md'], words: 2500},
   ],
+  descriptionCharacters: 600,
   baseline: {'AGENTS.md': 2900},
 };
 

@@ -11,7 +11,7 @@ A part that several sections show the same way, such as the display box that the
 - A part gets a common spec once a second section shows it. Until then its items stay in the one section's spec.
 - A test of the part names the common spec on its first line (`// Spec: design/specs/common/display-box.md`); a test file that holds items of both names both specs, a line each, and names every item by its full ID (`test/README.md` › Spec IDs). `npm run check:spec -- --list common/display-box` lists its items.
 
-This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (AGENTS.md › Adding a rule); how a test holds an item is `test/README.md`'s.
+This file is the one home of the rules for writing a spec. The `write-spec` skill and the `write-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md` › HOME-1); how a test holds an item is `test/README.md`'s.
 
 ## Spec v2
 
@@ -29,7 +29,10 @@ Sections, in order:
 
 ### Items and IDs
 
-- Every item starts with an ID: `<AREA>-n` (`COL-2`, `BL-5`), `A` for actions, `R` for rules, `J` for journeys. A new ID is one more than the highest its area has in the doc (`BL-9` → `BL-10`), whether the item is new or replaces a changed one. IDs are never renumbered. When the highest ID of an area is deleted, the next new item takes its number again: an ID names one item in the spec as it stands, and an older PR or review that names it meant the item of its day.
+- Every item starts with an ID: `<AREA>-n` (`COL-2`, `BL-5`), `A` for actions, `R` for rules, `J` for journeys.
+  - A new ID is one more than the highest its area has in the doc (`BL-9` → `BL-10`), whether the item is new or replaces a changed one.
+  - Once a doc is on main, its IDs are never renumbered. In a PR that hasn't merged, they can be, as long as that PR renames its tests and the review log's outcomes with them.
+  - When the highest ID of an area is deleted, the next new item takes its number again. An ID names one item in the spec as it stands, so an older PR or review that names it meant the item of its day.
 - **Sub-IDs**: each bullet of an item has an ID of its own, a sub-ID: the item's ID, a dash and a number (`ROLE-1-2`, `J1-3`). A sub-ID follows every rule here for IDs, and the item's ID still names its own sentence. Sub-IDs go one level only: a bullet under a bullet has no ID, so `ROLE-1-1-1` is never written.
 - Items sit where a reader looks for them, not in ID order: the IDs only name items. A new item sits beside the one it replaces or the ones it belongs with. An area with many items on one subject gives them a `###` heading of their own.
 - One ID is one thing a test's title can state in a sentence. A card's parts are one item, not one per field. Two statements are two items, even about the same thing: Done cards locked on the board is one, the server refusing the move another.

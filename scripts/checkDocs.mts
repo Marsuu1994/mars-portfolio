@@ -1,6 +1,6 @@
 /**
  * `npm run check:docs` (CI): the docs hold the doc style
- * (AGENTS.md › Documentation Style). The checks themselves are pure, in
+ * (.claude/rules/doc-style.md). The checks themselves are pure, in
  * scripts/docStyle.mts.
  *
  * - The shape of every block this branch adds or edits, against where it
@@ -92,6 +92,10 @@ for (const path of untracked) {
 }
 
 let touchedBlocks = 0;
+// The budgets, words and description lengths, from this branch's table.
+const TABLE_PATH = 'scripts/docBudgets.json';
+const table: BudgetTable = JSON.parse(readFileSync(TABLE_PATH, 'utf8'));
+
 let touchedDocs = 0;
 const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
   const lines = changedLines.get(path) ?? new Set<number>();
@@ -102,13 +106,16 @@ const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
     ...findShapeProblems(path, markdown, lines),
     ...findHeadingProblems(path, markdown),
     ...findPointerProblems(path, markdown, docs),
-    ...findDescriptionProblems(path, markdown, lines),
+    ...findDescriptionProblems(
+      path,
+      markdown,
+      lines,
+      table.descriptionCharacters,
+    ),
   ];
 });
 
 // Each doc's word budget, against this branch's table.
-const TABLE_PATH = 'scripts/docBudgets.json';
-const table: BudgetTable = JSON.parse(readFileSync(TABLE_PATH, 'utf8'));
 const budgetProblems: DocProblem[] = findBudgetProblems(
   table,
   docs.map(({path, markdown}) => ({path, words: countWords(markdown)})),
@@ -191,7 +198,7 @@ if (summaryPath) {
 if (problems.length > 0) {
   console.error(problems.map(formatProblem).join('\n'));
   console.error(
-    `\n${problems.length} problems. The rules: AGENTS.md › Documentation Style.`,
+    `\n${problems.length} problems. The rules: .claude/rules/doc-style.md.`,
   );
   process.exit(1);
 }
