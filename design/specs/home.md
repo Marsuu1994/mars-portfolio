@@ -62,7 +62,7 @@
   - **SEC-11-3** **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
   - **SEC-11-4** **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
   - **SEC-11-5** **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) CT-3 gives.
+- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) › LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) › CT-3 gives.
 - **SEC-3** Where the sections sit:
   - **SEC-3-1** desktop: on the sheet;
   - **SEC-3-2** phone: across the full width, on one paper.
@@ -87,11 +87,12 @@
 - **FW-1** Fireworks go off in the background, behind the content. They never block a click.
 - **FW-7** Where they go off:
   - **FW-7-1** desktop: only in the margins on either side of the sheet;
-  - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on the following, neither where a firework bursts nor along the trail it rises on:
-    - the demo: the video with its caption ([product-section.md](./product-section.md));
-    - a display box ([common/display-box.md](./common/display-box.md));
-    - anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) CT-4);
-    - the header.
+  - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on what FW-8 lists.
+- **FW-8** On a phone, fireworks never go off on the following, neither where a firework bursts nor along the trail it rises on:
+  - **FW-8-1** the demo: the video with its caption ([product-section.md](./product-section.md));
+  - **FW-8-2** a display box ([common/display-box.md](./common/display-box.md));
+  - **FW-8-3** anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) › CT-4);
+  - **FW-8-4** the header.
 - **FW-3** The most on screen at once:
   - **FW-3-1** desktop: 22;
   - **FW-3-2** phone: 12.

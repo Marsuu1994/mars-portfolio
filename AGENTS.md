@@ -83,6 +83,16 @@ Each issue carries one label:
 
 New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
+### Talking with the owner
+
+The owner acts only once they understand, so a session answers before it asks for a decision.
+
+- When the owner asks a question, the reply only answers it. It opens with the direct answer, such as yes or no, then explains from the exact point the owner didn't follow.
+- The reply ends with "还有问题吗？", and the session waits. The session moves on only when the owner says they understand or states a decision. The reply never ends with a line that hurries the owner to choose, such as "选哪个？".
+- The session asks for a decision once, in one decision card or one message. Later replies don't repeat it, remind the owner of it or restate it.
+- Each option says what it means, and the owner decides when ready. The session never makes choosing look effortless, such as "全按推荐就行".
+- Before the owner answers a decision the session asked for, the session doesn't push or apply any of its options. Pushing first and then writing "更正：已经推了" still rushes the owner.
+
 ### Adding a rule
 
 Every rule has one home, and everything else points to it (`.claude/rules/doc-style.md` › One home).
@@ -187,7 +197,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
 - **Remote sessions** (cloud containers):
-  - Push: the session commits and pushes with `git push -u origin <branch>` without asking.
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (Workflow › Talking with the owner).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
   - Merge: when the owner says **合并** (or "merge") in the session, the session:
     1. merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict; otherwise it says what blocks the merge and stops;
@@ -219,9 +229,9 @@ npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
 npm run check:spec   # Every item in a spec is held by a test that names it, and no item outside `scripts/specContentBaseline.json` quotes content (CI); `-- --list <page>` lists each item's tests
-npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
+npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget, and a test naming each rule a doc-style script checks (CI)
 npm run check:doc-review  # A PR that changes a rule doc says doc-reviewer passed it, at a commit no rule doc change follows (CI; PR_BODY locally)
-npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
+npm run check:doc-growth  # A doc past main's budget has the owner's approval line in the PR description (CI; PR_BODY locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only

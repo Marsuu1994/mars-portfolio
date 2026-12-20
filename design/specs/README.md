@@ -7,7 +7,7 @@ One spec per page. A section of a page that has content of its own gets a spec o
 A part that several sections show the same way, such as the display box that the product section and the Work section both use, gets one spec of its own in `common/` (`common/display-box.md`), named for the part as a reader would call it:
 
 - The common spec holds what the part is wherever it shows: its parts, how it looks, what pressing it does. A section's spec says only what that section puts in it, how many, how they are laid out, and what the section adds on top, such as the product section's carousel.
-- The section's spec names the part in its Context and links the common spec there; an item that needs one of the part's facts points to its ID (`display-box.md BOX-3`) instead of saying it again.
+- The section's spec names the part in its Context and links the common spec there. An item that needs one of the part's facts points to its ID (`common/display-box.md › BOX-3`) instead of saying it again.
 - A part gets a common spec once a second section shows it. Until then its items stay in the one section's spec.
 - A test of the part names the common spec on its first line (`// Spec: design/specs/common/display-box.md`); a test file that holds items of both names both specs, a line each, and names every item by its full ID (`test/README.md` › Spec IDs). `npm run check:spec -- --list common/display-box` lists its items.
 
