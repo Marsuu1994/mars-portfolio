@@ -306,3 +306,9 @@ Status: awaiting owner review
 - **工具的说明**（› 错的 › 7）：`AGENTS.md › Tooling` 缩成两三句，指向新建的 `scripts/README.md`。它是 `scripts/` 的地图：每个检查查什么、CI 在哪跑、规则住在哪。ESLint 规则的清单从 AGENTS.md 删掉。
 - **Commands**：加一条 `npm run check`，把推送前的七个静态检查串起来。Commands 只留 `dev`、`build`、`check`、`test`、`test:e2e`，其余的进 `scripts/README.md`。`Before every push` 第 4 步跟着缩成一句。
 - **公用的 harness 仓库**：另一个项目，记在 #166，它链接了 mars-workbench 里已有的 spike。
+- **工具已经管住的规则**：
+  - `main` 的 ruleset `common-main` 现在要求 15 个 GitHub Actions 检查全绿才能合并，bypass 列表清空，owner 和 session 都不能绕过。
+  - 删掉 `Version Control` 的 "Never commit or push to `main`"，ruleset 管着。
+  - `Merge` 第 1 步删掉 "once CI is green on the PR's head and there is no conflict"，改成：GitHub 拒绝合并时，session 说明原因并停下。
+  - `Coding Conventions › Destructure` 整条搬进 `scripts/README.md`，lint 管着。
+  - 留着：命名、enum 的写法，"Act on submitted reviews only"。
