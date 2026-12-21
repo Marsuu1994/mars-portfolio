@@ -6,6 +6,7 @@ import {
   Theme,
   pickTheme,
   readTheme,
+  restorePickedThemeOnReturn,
   subscribeToSystemTheme,
   subscribeToTheme,
 } from '../theme/currentTheme';
@@ -29,7 +30,8 @@ import {sealFont} from './sealFont';
 const readServerTheme = () => null;
 
 /**
- * The red seal that switches the page between paper and ink, for this visit.
+ * The red seal that switches the page between paper and ink. The tab keeps
+ * the theme picked for the pages it opens next (currentTheme.ts).
  * Its character follows the theme through CSS (`ink:`), so the first paint is
  * right before any script runs.
  */
@@ -65,6 +67,15 @@ export const ThemeToggle = () => {
       ),
     [],
   );
+
+  // A page the browser's Back restores as it was takes the tab's picked theme (spec ST-4-1)
+  useEffect(() => {
+    const restoreOnReturn = ({persisted}: PageTransitionEvent) => {
+      if (persisted) restorePickedThemeOnReturn();
+    };
+    window.addEventListener('pageshow', restoreOnReturn);
+    return () => window.removeEventListener('pageshow', restoreOnReturn);
+  }, []);
 
   const fadeColours = () => {
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;

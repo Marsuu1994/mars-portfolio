@@ -2,25 +2,7 @@
 import {describe, expect, it} from 'vitest';
 import {RETURN_KEY, SPOT_KEY} from './constants';
 import {askToReturnToSpot, rememberSpot, takeSpotToReturnTo} from './spotLeft';
-
-/** A tab's session storage, in memory */
-const memoryStorage = (): Storage => {
-  const items = new Map<string, string>();
-  return {
-    get length() {
-      return items.size;
-    },
-    clear: () => items.clear(),
-    getItem: key => items.get(key) ?? null,
-    key: index => [...items.keys()][index] ?? null,
-    removeItem: key => {
-      items.delete(key);
-    },
-    setItem: (key, value) => {
-      items.set(key, value);
-    },
-  };
-};
+import {memoryStorage} from '../../../../test/memoryStorage';
 
 describe('the spot left', () => {
   it('details-page:A2 details-page:R3 the home page opens at the spot left only when a way back asked for it, and once', () => {

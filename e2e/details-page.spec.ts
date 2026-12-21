@@ -1,4 +1,5 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/common/page-skeleton.md
 //
 // The detail pages' journeys, plus what only a real page load shows: an
 // address no case has, the page's tab, and the home page opening at the spot
@@ -183,6 +184,51 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   await waitUntilRunning(otherTab);
   await wayBack(otherTab, 'Work').click();
   await expectSectionBelowHeader(otherTab, WORK);
+});
+
+test.describe('the theme picked, before React runs', () => {
+  // React's script files are refused, and the browser notes each refusal in
+  // the console: this test checks the theme instead
+  test.use({expectedConsoleErrors: [/Failed to load resource/]});
+
+  test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
+    page,
+  }) => {
+    await page.emulateMedia({colorScheme: 'light'});
+    await openHomePage(page);
+    await page.getByRole('banner').getByRole('button').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+
+    // From here on React's script files never reach the browser: only the
+    // page's own head script can set its theme. The theme each page has
+    // once it's read is kept.
+    await page.route('**/_next/static/**/*.js', route => route.abort());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        sessionStorage.setItem(
+          'theme-when-read',
+          document.documentElement.getAttribute('data-theme') ?? 'system',
+        );
+      });
+    });
+    const themeWhenRead = async () => {
+      await page.waitForLoadState('domcontentloaded');
+      return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
+    };
+
+    await box(page, 'Systems - Email V2')
+      .getByRole('link', {name: 'View more'})
+      .click();
+    await expect(page).toHaveURL('/details/email-v2');
+    expect(await themeWhenRead()).toBe('ink');
+
+    await wayBack(page, 'Work').click();
+    await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
+    expect(await themeWhenRead()).toBe('ink');
+
+    await page.reload();
+    expect(await themeWhenRead()).toBe('system');
+  });
 });
 
 test.describe('the home page before React runs', () => {
