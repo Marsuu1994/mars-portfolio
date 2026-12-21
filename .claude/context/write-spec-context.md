@@ -6,7 +6,7 @@ What the `write-spec` and `change-spec` skills and the `write-spec-reviewer` age
 
 ## The standard
 
-- `design/specs/README.md`, in full. A spec change from a design is written and checked against its Spec v2 sections, Items and IDs, Writing items from a design, and What a spec doesn't say.
+- `design/specs/README.md`, in full. A spec change from a design is written and checked against its Spec v2 sections, Items and IDs, Content, Writing items from a design, and What a spec doesn't say.
 - `.claude/rules/doc-style.md`, for how the items read.
 
 ## The inputs

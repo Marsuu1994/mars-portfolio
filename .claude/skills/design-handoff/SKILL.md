@@ -15,7 +15,10 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 
 ## Rules for every session
 
-- **No questions to the owner.** The owner isn't watching until the end. Where a skill or a rule sends a question to the owner, the session decides it by that rule's own guidance and the Principles (`design/design-language/README.md`), and lists each decision in its PR description under **Decided by the session**, for the owner to keep or turn down when accepting. Two cases still reach the owner, through a message to the main session, while the session carries on with the rest: a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn.
+- **No questions to the owner.** The owner isn't watching until the end.
+  - Where a skill or a rule sends a question to the owner, the session decides it by that rule's own guidance and the Principles (`design/design-language/README.md`).
+  - The session lists each decision in its PR description under `For Mars to confirm` (AGENTS.md › Version Control › The PR description), for the owner to keep or turn down when accepting.
+  - Two cases still reach the owner, through a message to the main session. They are a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn. The session carries on with the rest meanwhile.
 - **Branches**: the spec session works on `claude/<feature>-spec` and the build session on `claude/<feature>-build`, each set as the child's outcome branch when it is started, so it is the branch the child's system prompt names (AGENTS.md › Version Control).
 - **Issues**: a handoff opens no issue unless the owner asks for one. When the design has an issue, both PRs name it, and the build PR closes it (`Closes #n`).
 - **Each child session owns its PR**, as any cloud session does (AGENTS.md › Version Control › Remote sessions): it subscribes to the PR's activity, gets CI green, and handles the owner's reviews and logs them by `reviews/AGENTS.md`.
@@ -33,15 +36,17 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 ## Spec session
 
 1. **Write the spec.** On the brief's branch, run the `write-spec` skill, all four steps. Its questions for the owner are decided (Rules › No questions), and its report to the owner becomes the PR description and the report to the main session. Where the skill sends open questions to an issue, the spec PR's description holds the decisions instead.
-2. **Open the spec PR** against `main`, ready for review. At the top, the decided mockup's raw.githack link on `main`. Then the items added and marked *(removing)*, by ID; the reviewer's verdict; and **Decided by the session**. Subscribe to it and get CI green.
+2. **Open the spec PR** against `main`, ready for review. At the top, the decided mockup's raw.githack link on `main`. Then the items added and marked *(removing)*, by ID; the reviewer's verdict; and `For Mars to confirm`. Subscribe to it and get CI green.
 3. **Start the build session** with `create_session`: `source_url` the repository, `source_revision` `claude/<feature>-spec`, `outcome_branch` `claude/<feature>-build`, a title naming the feature, and the build brief below, filled in. Without a `create_session` tool, send the filled brief to the main session, which starts it.
 4. **Report** to the main session: the spec PR, the build session's ID, and the decisions.
 5. **Keep the build in step.** After the build session has started, every push to the spec branch, such as a review fix, is followed by a message to the build session to merge the spec branch in. When the owner merges the spec PR, tell the build session too.
 
 ## Build session
 
-1. **Build the spec.** On the brief's branch, run the `implement-spec` skill, all five steps, including the browser check AGENTS.md › UI Workflow calls for and `npm run test:e2e`. The questions the spec left open are in the spec PR's **Decided by the session** and its review log. The build is one PR whatever the number of items; with more than 30, say so at the top of the description, with the split the skill would have proposed, so the owner can ask for it.
-2. **Open the build PR** against the spec branch, ready for review, so its diff is the build alone. At the top: that it is stacked on the spec PR (link it) and merges after it. Then what the skill's step 5 puts in a PR description, with **Decided by the session**. Subscribe to it and get CI green.
+1. **Build the spec.** On the brief's branch, run the `implement-spec` skill, all five steps, including the browser check AGENTS.md › UI Workflow calls for and `npm run test:e2e`.
+   - The questions the spec left open are in the spec PR's `For Mars to confirm` and its review log.
+   - The build is one PR whatever the number of items. With more than 30, say so at the top of the description, with the split the skill would have proposed, so the owner can ask for it.
+2. **Open the build PR** against the spec branch, ready for review, so its diff is the build alone. At the top: that it is stacked on the spec PR (link it) and merges after it. Then what the skill's step 5 puts in a PR description, with `For Mars to confirm`. Subscribe to it and get CI green.
 3. **Follow the spec branch.** When the spec session says the spec branch moved, merge it in and push. When the spec PR merges, point the build PR at `main` (`gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -f base=main`), merge `main` in, and push.
 4. **Report** to the main session: the build PR, its Vercel preview, and what the owner should look at.
 
