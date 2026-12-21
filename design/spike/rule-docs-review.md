@@ -341,3 +341,9 @@ Status: awaiting owner review
 - **ratchet 不会自动改写**（› 空档 › 1）：修复 PR 顺手改写 `design/specs/README.md` › Items and IDs 里 "A change edits, too, …" 那句。
   - After："When a change makes a built item wrong or narrower, the change edits that item too, even though nobody asked for it."
   - 接着一句："For example, an item says a motion never stops, and the change pauses the motion."
+- **README Current State**（› 空档 › 3）：
+  - 怎么写这一节，放进 `README.md` 里 `## Current State` 标题下面的一段 HTML 注释。
+  - `Before every push` 第 2 步缩成一句："`README.md` › Current State: update it as the comment under its heading says."
+  - 删掉 `design/README.md` › App README。
+- **"Act on submitted reviews only"**（› 空档 › 3）：原样搬进 `reviews/AGENTS.md`。
+- **`Before every push` 第 3 步**：留着，改写成 "If the change alters a rule or what a folder holds, update the doc that says so: AGENTS.md or that folder's README."
