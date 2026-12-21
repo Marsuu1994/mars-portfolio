@@ -28,7 +28,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 ## Main session
 
 1. **Finish the design PR.** Log the owner's decision (`reviews/AGENTS.md`). The mockup keeps only the chosen design and says `final version · decided <date>` (`design/README.md` › Mockups). What the owner left to the session goes into the mockup's decisions tab and the PR description. Push, and get CI green.
-2. **Merge the design PR** without asking the owner again (AGENTS.md › Version Control › The owner approves a merge), so the spec session can start from `main`. Follow Merge steps 1 to 3, and skip step 4: this session goes on.
+2. **Merge the design PR** without asking the owner again (AGENTS.md › Version Control › The owner approves a merge), so the spec session starts from `main`. Follow AGENTS.md › Version Control › Merge, steps 1 to 3, and skip step 4: this session goes on.
 3. **Start the spec session** with `create_session`: `source_url` the repository, `source_revision` `main`, a title naming the feature, and the spec brief below, filled in, with this session's own ID from `get_session`.
 4. **Watch.** Keep one check-in with `send_later`, about an hour out, until the build session reports done. At each one, read each child's `status_bucket` (`get_session`) and how its last turn ended (`list_events`, kinds `result`). Steer a stalled or failed child with `send_message`, or take its part over. Cancel the check-in when the build is done.
 5. **Report to the owner** each child's report as it comes: the PR, its CI, the decisions it lists, and what it asks the owner to look at. Check the PR's state before repeating a child's claim about it. The last report names the PRs to accept and their merge order: the spec PR, then the build PR.

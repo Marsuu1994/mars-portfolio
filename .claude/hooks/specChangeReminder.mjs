@@ -28,7 +28,7 @@ const REMINDER = [
   `This edits a file in ${SPECS_DIR}. A change to a spec's items goes through a skill (AGENTS.md › UI Workflow).`,
   '`spec-and-build` takes a decided mockup whose spec outline has 20 lines or fewer, and any change no mockup drives.',
   'A design handoff takes the rest: `write-spec`, then `implement-spec`.',
-  'Before the push, `write-spec-reviewer` checks the items, and `implement-spec-reviewer` checks how the code and the tests build them (AGENTS.md › Subagents).',
+  'Before the push, `write-spec-reviewer` checks the items, and `implement-spec-reviewer` checks the code that builds them and the tests that hold them (AGENTS.md › Subagents).',
 ].join(' ');
 
 /** Whether the call edits a file in the specs */

@@ -29,7 +29,7 @@ A file in `mockup/` is a design that isn't built yet: a full, self-contained HTM
   - The owner reviews it together with the drawing. Once the design is decided, `spec-and-build` or `write-spec` turns each line into an item (AGENTS.md › UI Workflow).
 - Write the narrative (notes, labels, research) in Chinese with English terms, like the spikes; the site's own copy on the drawn pages stays English.
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
-- New UI goes design → spec → implementation (AGENTS.md › UI Workflow), walked by the `ui-design` skill, then the skills AGENTS.md › UI Workflow names.
+- New UI goes design → spec → implementation, walked by the `ui-design` skill, then the skills AGENTS.md › UI Workflow names.
 - Once a design is fully built, its mockup is deleted: the site's pages are its source of truth from then on.
 
 ## App README

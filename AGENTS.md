@@ -79,7 +79,7 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two together.
 
 The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
@@ -124,8 +124,8 @@ How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 a
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
   - Spec and build, when the decided mockup's spec outline (`design/README.md` › Mockups) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
-  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two child sessions in a row. One opens the spec PR (`write-spec`), the other the build PR (`implement-spec`), and the owner accepts both at the end.
-- **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. It covers:
+  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
+- **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
   - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
   - any other task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
@@ -203,19 +203,19 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   2. stops watching the PR;
   3. reports the merge in one line;
   4. archives itself. GitHub deletes the merged branch.
-- **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. A design handoff is the other case: the owner asking for one approves the merge of the design PR.
+- **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. The owner asking for a design handoff approves the merge of the design PR too.
 - **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its own, without asking the owner. The kinds:
   - `design/`: a design (`ui-design`).
   - `spike/`: a spike.
   - `build/`: spec items with their code and tests (`spec-and-build`).
   - `spec/`: a spec PR with no code (`write-spec`).
-  - `implement/`: the build PR that follows a spec PR (`implement-spec`).
+  - `implement/`: the implementation PR that follows a spec PR (`implement-spec`).
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
-  2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
+  2. `README.md` › Current State: update it as the comment under its heading says.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **The PR description** lets the owner decide without opening the diff:
