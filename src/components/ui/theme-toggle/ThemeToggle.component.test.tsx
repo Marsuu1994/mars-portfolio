@@ -99,7 +99,18 @@ describe('ThemeToggle', () => {
       new PageTransitionEvent('pageshow', {persisted: true}),
     );
     await expectTheme(Theme.Ink);
+  });
+
+  it('page-skeleton:ST-4-2 page-skeleton:ST-1 a page the browser’s Back brings back as it was after a reload follows the system again', async () => {
+    await renderSeal();
+    await userEvent.click(seal());
+    await expectTheme(Theme.Ink);
+    // A later page of the tab was reloaded, which forgets the theme picked
     sessionStorage.removeItem(PICKED_THEME_KEY);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
+    await expectTheme(Theme.Paper);
   });
 
   it('page-skeleton:TH-3 page-skeleton:TH-3-1 page-skeleton:TH-3-2 page-skeleton:A2 page-skeleton:MO-4 page-skeleton:MO-4-1 page-skeleton:MO-4-2 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {

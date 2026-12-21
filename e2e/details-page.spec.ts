@@ -187,8 +187,8 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
 });
 
 test.describe('the theme picked, before React runs', () => {
-  // React's script files are refused, and the browser notes each refusal in
-  // the console: this test checks the theme instead
+  // The test refuses React's script files, and the browser logs each refusal
+  // in the console: this test checks the theme instead
   test.use({expectedConsoleErrors: [/Failed to load resource/]});
 
   test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
@@ -200,8 +200,8 @@ test.describe('the theme picked, before React runs', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
 
     // From here on React's script files never reach the browser: only the
-    // page's own head script can set its theme. The theme each page has
-    // once it's read is kept.
+    // page's own head script can set its theme. The script below stores the
+    // theme each page has once it's read in the tab's session storage.
     await page.route('**/_next/static/**/*.js', route => route.abort());
     await page.addInitScript(() => {
       document.addEventListener('DOMContentLoaded', () => {
@@ -232,8 +232,8 @@ test.describe('the theme picked, before React runs', () => {
 });
 
 test.describe('the home page before React runs', () => {
-  // React's script files are refused, and the browser notes each refusal in
-  // the console: this test checks the spot instead
+  // The test refuses React's script files, and the browser logs each refusal
+  // in the console: this test checks the spot instead
   test.use({expectedConsoleErrors: [/Failed to load resource/]});
 
   test('details-page:A2 the way back opens the home page at the spot left at once, before React’s scripts run', async ({
@@ -250,8 +250,9 @@ test.describe('the home page before React runs', () => {
     expect(spot).toBeGreaterThan(0);
 
     // From here on React's script files never reach the browser: only the
-    // page's own inline script can open it at the spot. Where the page is
-    // once it's read, before any smooth scroll could get there, is kept.
+    // page's own inline script can open it at the spot. The script below
+    // stores where the page is once it's read, before any smooth scroll could
+    // get there.
     await page.route('**/_next/static/**/*.js', route => route.abort());
     await page.addInitScript(() => {
       document.addEventListener('DOMContentLoaded', () => {
