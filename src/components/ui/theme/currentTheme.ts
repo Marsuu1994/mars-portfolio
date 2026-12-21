@@ -37,42 +37,42 @@ export const pickTheme = (theme: Theme) => {
 
 /**
  * As a page opens: put back the theme picked on an earlier page of this tab,
- * or forget it when the reader reloaded. Every value restorePickedTheme needs
- * comes in as an argument, so it can run inline before the page first paints
- * (ThemeScript).
+ * or forget it when the reader reloaded. With no theme picked, the page follows
+ * the system. Every value restorePickedTheme needs comes in as an argument, so
+ * it can run inline before the page first paints (ThemeScript).
  */
 export const restorePickedTheme = (
   storage: Storage,
   navigationType: string,
-  root: Pick<Element, 'setAttribute'>,
+  root: Pick<Element, 'setAttribute' | 'removeAttribute'>,
   storageKey: string,
   attribute: string,
   themes: readonly string[],
 ) => {
-  if (navigationType === 'reload') {
-    storage.removeItem(storageKey);
-    return;
-  }
+  if (navigationType === 'reload') storage.removeItem(storageKey);
   const picked = storage.getItem(storageKey);
   if (picked !== null && themes.includes(picked)) {
     root.setAttribute(attribute, picked);
+  } else {
+    root.removeAttribute(attribute);
   }
 };
 
 /**
- * Put the tab's picked theme back on a page the browser's Back brought back
- * as it was: the browser doesn't run the page's head script again. With no
- * theme picked, as after a reload, the page follows the system.
+ * The browser doesn't run the head script of a page its Back brought back as
+ * it was, so restorePickedThemeOnReturn puts the tab's picked theme back on it.
+ * With no theme picked, as after a reload, the page follows the system.
  */
 export const restorePickedThemeOnReturn = () => {
-  const root = document.documentElement;
   try {
-    const picked = window.sessionStorage.getItem(PICKED_THEME_KEY);
-    if (isTheme(picked)) {
-      root.setAttribute(THEME_ATTRIBUTE, picked);
-    } else {
-      root.removeAttribute(THEME_ATTRIBUTE);
-    }
+    restorePickedTheme(
+      window.sessionStorage,
+      'back_forward',
+      document.documentElement,
+      PICKED_THEME_KEY,
+      THEME_ATTRIBUTE,
+      Object.values(Theme),
+    );
   } catch {
     // A browser that refuses the storage keeps the page's theme as it was
   }

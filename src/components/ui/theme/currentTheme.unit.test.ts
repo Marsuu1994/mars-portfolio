@@ -15,6 +15,9 @@ const pageRoot = () => {
     setAttribute: (name: string, value: string) => {
       attributes.set(name, value);
     },
+    removeAttribute: (name: string) => {
+      attributes.delete(name);
+    },
     theme: () => attributes.get(THEME_ATTRIBUTE) ?? null,
   };
 };

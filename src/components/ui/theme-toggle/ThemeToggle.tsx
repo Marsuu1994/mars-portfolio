@@ -68,7 +68,8 @@ export const ThemeToggle = () => {
     [],
   );
 
-  // A page the browser's Back restores as it was takes the tab's picked theme (spec ST-4-1)
+  // A page the browser's Back restores as it was takes the tab's picked theme,
+  // or the system's after a reload (spec ST-4-1, ST-4-2)
   useEffect(() => {
     const restoreOnReturn = ({persisted}: PageTransitionEvent) => {
       if (persisted) restorePickedThemeOnReturn();
