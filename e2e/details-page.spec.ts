@@ -1,4 +1,5 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/common/page-skeleton.md
 //
 // The detail pages' journeys, plus what only a real page load shows: an
 // address no case has, the page's tab, and the home page opening at the spot
@@ -183,6 +184,43 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   await waitUntilRunning(otherTab);
   await wayBack(otherTab, 'Work').click();
   await expectSectionBelowHeader(otherTab, WORK);
+});
+
+test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
+  page,
+}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  await openHomePage(page);
+  // The theme each page has once it's read, before React runs
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      sessionStorage.setItem(
+        'theme-when-read',
+        document.documentElement.getAttribute('data-theme') ?? 'system',
+      );
+    });
+  });
+  const themeWhenRead = () =>
+    page.evaluate(() => sessionStorage.getItem('theme-when-read'));
+  await page.getByRole('banner').getByRole('button').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+
+  await openFromBox(page, WORK, 'Systems - Email V2');
+  await expectOpenedAtTop(
+    page,
+    '/details/email-v2',
+    'From side quest to migration',
+  );
+  expect(await themeWhenRead()).toBe('ink');
+
+  await wayBack(page, 'Work').click();
+  await expect(page).toHaveURL(HOME_PATH);
+  await page.waitForLoadState('domcontentloaded');
+  expect(await themeWhenRead()).toBe('ink');
+
+  await page.reload();
+  await page.waitForLoadState('domcontentloaded');
+  expect(await themeWhenRead()).toBe('system');
 });
 
 test.describe('the home page before React runs', () => {

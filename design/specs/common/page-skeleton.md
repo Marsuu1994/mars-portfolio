@@ -18,7 +18,9 @@
   - **ST-1-2** system set to dark: `ink`.
 - **ST-2** Until you press the seal, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
 - **ST-3** Once you press the seal, the page stays on the theme you picked, even if the system's setting changes.
-- **ST-4** A theme you pick lasts for this visit only. Reloading opens the page in the system's theme again.
+- **ST-4** A theme you pick stays with you in that tab until you reload:
+  - **ST-4-1** a page you open from a link, or go back to, opens in the theme you picked, from the moment it appears;
+  - **ST-4-2** reloading a page opens it in the system's theme again.
 
 ## Header
 

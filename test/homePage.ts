@@ -34,8 +34,8 @@ const withoutFireworks = () => {
  * Every test fails on a console error, and on a page that scrolls sideways
  * (test/README.md › e2e). A test that causes an error on purpose, such as
  * the browser's note that a missing page answered 404, names the errors it
- * expects in `expectedConsoleErrors`. In WebKit, the page opens without its fireworks
- * (`withoutFireworks`).
+ * expects in `expectedConsoleErrors`. In WebKit, every tab the test opens
+ * shows no fireworks (`withoutFireworks`), the first and any other.
  */
 export const test = base.extend<{
   pageChecks: void;
@@ -44,7 +44,9 @@ export const test = base.extend<{
   expectedConsoleErrors: [[], {option: true}],
   pageChecks: [
     async ({page, browserName, expectedConsoleErrors}, use) => {
-      if (browserName === 'webkit') await page.addInitScript(withoutFireworks);
+      if (browserName === 'webkit') {
+        await page.context().addInitScript(withoutFireworks);
+      }
       const errors: string[] = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());

@@ -29,7 +29,8 @@ import {sealFont} from './sealFont';
 const readServerTheme = () => null;
 
 /**
- * The red seal that switches the page between paper and ink, for this visit.
+ * The red seal that switches the page between paper and ink. The tab keeps
+ * the theme picked for the pages it opens next (currentTheme.ts).
  * Its character follows the theme through CSS (`ink:`), so the first paint is
  * right before any script runs.
  */
