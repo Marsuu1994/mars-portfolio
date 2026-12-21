@@ -11,7 +11,7 @@ import {
   pageIsInk,
   tooltip,
 } from '../../../../test/component/homePage';
-import {Theme} from '../theme/currentTheme';
+import {PICKED_THEME_KEY, Theme} from '../theme/currentTheme';
 import {ThemeToggle} from './ThemeToggle';
 
 const seal = () => page.getByRole('button');
@@ -68,7 +68,7 @@ describe('ThemeToggle', () => {
     }
   });
 
-  it('page-skeleton:ST-2 until the seal is pressed, the page follows a change of the system setting', async () => {
+  it('page-skeleton:ST-2 until a theme is picked, the page follows a change of the system setting', async () => {
     await renderSeal();
     await expectTheme(Theme.Paper);
     await commands.emulateMedia({colorScheme: 'dark'});
@@ -88,6 +88,18 @@ describe('ThemeToggle', () => {
     }
     await userEvent.click(seal());
     await expectTheme(Theme.Paper);
+  });
+
+  it('page-skeleton:ST-4-1 a page the browser’s Back brings back as it was takes the theme picked in the tab since', async () => {
+    await renderSeal();
+    await expectTheme(Theme.Paper);
+    // Picked on a later page of the tab, then Back to this one
+    sessionStorage.setItem(PICKED_THEME_KEY, Theme.Ink);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
+    await expectTheme(Theme.Ink);
+    sessionStorage.removeItem(PICKED_THEME_KEY);
   });
 
   it('page-skeleton:TH-3 page-skeleton:TH-3-1 page-skeleton:TH-3-2 page-skeleton:A2 page-skeleton:MO-4 page-skeleton:MO-4-1 page-skeleton:MO-4-2 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {

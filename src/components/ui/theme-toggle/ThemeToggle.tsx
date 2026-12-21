@@ -6,6 +6,7 @@ import {
   Theme,
   pickTheme,
   readTheme,
+  restorePickedThemeOnReturn,
   subscribeToSystemTheme,
   subscribeToTheme,
 } from '../theme/currentTheme';
@@ -66,6 +67,15 @@ export const ThemeToggle = () => {
       ),
     [],
   );
+
+  // A page the browser's Back restores as it was takes the tab's picked theme (spec ST-4-1)
+  useEffect(() => {
+    const restoreOnReturn = ({persisted}: PageTransitionEvent) => {
+      if (persisted) restorePickedThemeOnReturn();
+    };
+    window.addEventListener('pageshow', restoreOnReturn);
+    return () => window.removeEventListener('pageshow', restoreOnReturn);
+  }, []);
 
   const fadeColours = () => {
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;

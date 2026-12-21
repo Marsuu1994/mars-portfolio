@@ -1,6 +1,7 @@
 import {
   PICKED_THEME_KEY,
   THEME_ATTRIBUTE,
+  Theme,
   restorePickedTheme,
 } from './currentTheme';
 
@@ -12,14 +13,14 @@ import {
 const RESTORE_PICKED_THEME = `(() => {
   try {
     const navigation = performance.getEntriesByType('navigation')[0];
-    (${restorePickedTheme.toString()})(window.sessionStorage, navigation ? navigation.type : 'navigate', document.documentElement, ${JSON.stringify(PICKED_THEME_KEY)}, ${JSON.stringify(THEME_ATTRIBUTE)});
+    (${restorePickedTheme.toString()})(window.sessionStorage, navigation ? navigation.type : 'navigate', document.documentElement, ${JSON.stringify(PICKED_THEME_KEY)}, ${JSON.stringify(THEME_ATTRIBUTE)}, ${JSON.stringify(Object.values(Theme))});
   } catch {}
 })();`;
 
 /**
- * In every page's head: the browser runs this before it paints anything, so
- * a page opened from another in the same tab shows the theme picked there
- * from its first paint (restorePickedTheme).
+ * ThemeScript goes in every page's head. The browser runs its script before
+ * it paints anything, so a page opened from another in the same tab shows the
+ * theme picked there from its first paint (restorePickedTheme).
  */
 export const ThemeScript = () => (
   <script dangerouslySetInnerHTML={{__html: RESTORE_PICKED_THEME}} />

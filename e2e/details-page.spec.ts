@@ -186,41 +186,49 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   await expectSectionBelowHeader(otherTab, WORK);
 });
 
-test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
-  page,
-}) => {
-  await page.emulateMedia({colorScheme: 'light'});
-  await openHomePage(page);
-  // The theme each page has once it's read, before React runs
-  await page.addInitScript(() => {
-    document.addEventListener('DOMContentLoaded', () => {
-      sessionStorage.setItem(
-        'theme-when-read',
-        document.documentElement.getAttribute('data-theme') ?? 'system',
-      );
-    });
-  });
-  const themeWhenRead = () =>
-    page.evaluate(() => sessionStorage.getItem('theme-when-read'));
-  await page.getByRole('banner').getByRole('button').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+test.describe('the theme picked, before React runs', () => {
+  // React's script files are refused, and the browser notes each refusal in
+  // the console: this test checks the theme instead
+  test.use({expectedConsoleErrors: [/Failed to load resource/]});
 
-  await openFromBox(page, WORK, 'Systems - Email V2');
-  await expectOpenedAtTop(
+  test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
     page,
-    '/details/email-v2',
-    'From side quest to migration',
-  );
-  expect(await themeWhenRead()).toBe('ink');
+  }) => {
+    await page.emulateMedia({colorScheme: 'light'});
+    await openHomePage(page);
+    await page.getByRole('banner').getByRole('button').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
 
-  await wayBack(page, 'Work').click();
-  await expect(page).toHaveURL(HOME_PATH);
-  await page.waitForLoadState('domcontentloaded');
-  expect(await themeWhenRead()).toBe('ink');
+    // From here on React's script files never reach the browser: only the
+    // page's own head script can set its theme. The theme each page has
+    // once it's read is kept.
+    await page.route('**/_next/static/**/*.js', route => route.abort());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        sessionStorage.setItem(
+          'theme-when-read',
+          document.documentElement.getAttribute('data-theme') ?? 'system',
+        );
+      });
+    });
+    const themeWhenRead = async () => {
+      await page.waitForLoadState('domcontentloaded');
+      return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
+    };
 
-  await page.reload();
-  await page.waitForLoadState('domcontentloaded');
-  expect(await themeWhenRead()).toBe('system');
+    await box(page, 'Systems - Email V2')
+      .getByRole('link', {name: 'View more'})
+      .click();
+    await expect(page).toHaveURL('/details/email-v2');
+    expect(await themeWhenRead()).toBe('ink');
+
+    await wayBack(page, 'Work').click();
+    await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
+    expect(await themeWhenRead()).toBe('ink');
+
+    await page.reload();
+    expect(await themeWhenRead()).toBe('system');
+  });
 });
 
 test.describe('the home page before React runs', () => {

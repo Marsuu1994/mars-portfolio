@@ -38,8 +38,8 @@ export const pickTheme = (theme: Theme) => {
 /**
  * As a page opens: put back the theme picked on an earlier page of this tab,
  * or forget it when the reader reloaded. It runs inline before the page first
- * paints (ThemeScript), so it uses nothing from outside itself: everything
- * comes in.
+ * paints (ThemeScript). So it uses nothing from outside itself: every value
+ * it needs comes in as an argument.
  */
 export const restorePickedTheme = (
   storage: Storage,
@@ -47,14 +47,34 @@ export const restorePickedTheme = (
   root: Pick<Element, 'setAttribute'>,
   storageKey: string,
   attribute: string,
+  themes: readonly string[],
 ) => {
   if (navigationType === 'reload') {
     storage.removeItem(storageKey);
     return;
   }
   const picked = storage.getItem(storageKey);
-  if (picked === 'paper' || picked === 'ink') {
+  if (picked !== null && themes.includes(picked)) {
     root.setAttribute(attribute, picked);
+  }
+};
+
+/**
+ * Put the tab's picked theme back on a page the browser's Back brought back
+ * as it was, without running its head script again.
+ */
+export const restorePickedThemeOnReturn = () => {
+  try {
+    restorePickedTheme(
+      window.sessionStorage,
+      'back_forward',
+      document.documentElement,
+      PICKED_THEME_KEY,
+      THEME_ATTRIBUTE,
+      Object.values(Theme),
+    );
+  } catch {
+    // A browser that refuses the storage keeps the page's theme as it was
   }
 };
 

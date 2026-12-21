@@ -27,12 +27,13 @@ const restore = (storage: Storage, navigationType: string) => {
     root,
     PICKED_THEME_KEY,
     THEME_ATTRIBUTE,
+    Object.values(Theme),
   );
   return root.theme();
 };
 
 describe('the theme picked in a tab', () => {
-  it('page-skeleton:ST-4 page-skeleton:ST-4-1 a page opened from a link, or gone back to, opens in the theme picked on an earlier page', () => {
+  it('page-skeleton:ST-4 page-skeleton:ST-4-1 a page opened from a link, or loaded again by the browser’s Back, opens in the theme picked on an earlier page', () => {
     const storage = memoryStorage();
     storage.setItem(PICKED_THEME_KEY, Theme.Ink);
     expect(restore(storage, 'navigate')).toBe(Theme.Ink);
