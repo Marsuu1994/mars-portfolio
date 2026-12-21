@@ -70,7 +70,7 @@
 | A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (display-box.md BOX-8-1, ADDR-1) |
 | A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (home.md SEC-9-3) |
 | A3 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
-| A4 | Go to the home page | click the brand | the home page opens at its top (page-skeleton.md HD-2-1) |
+| A4 | Go to the home page | click the brand (page-skeleton.md HD-2-1) | the home page opens at its top |
 
 ## Rules
 

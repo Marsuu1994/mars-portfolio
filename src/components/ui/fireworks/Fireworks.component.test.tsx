@@ -183,7 +183,7 @@ describe('Fireworks', () => {
     });
 
     it(
-      "page-skeleton:FW-7 page-skeleton:FW-7-1 page-skeleton:FW-7-2 home:FW-8 home:FW-8-1 home:FW-8-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header",
+      "page-skeleton:FW-7 page-skeleton:FW-7-1 page-skeleton:FW-7-2 home:FW-1 home:FW-1-1 home:FW-1-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header",
       async () => {
         await renderHomePage();
         await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -211,7 +211,7 @@ describe('Fireworks', () => {
     );
 
     it(
-      "page-skeleton:FW-7-2 home:FW-8-1 home:FW-8-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts",
+      "page-skeleton:FW-7-2 home:FW-1-1 home:FW-1-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts",
       async () => {
         if (!isPhone()) return;
         await renderHomePage();
@@ -224,7 +224,7 @@ describe('Fireworks', () => {
     );
 
     it(
-      "home:FW-8 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
+      "home:FW-1 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
       async () => {
         if (!isPhone()) return;
         await renderHomePage();
@@ -309,7 +309,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("page-skeleton:FW-7-1 page-skeleton:FW-7-2 page-skeleton:MO-9-1 home:FW-8-1 home:FW-8-2 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
+    it("page-skeleton:FW-7-1 page-skeleton:FW-7-2 page-skeleton:MO-9-1 home:FW-1-1 home:FW-1-2 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);

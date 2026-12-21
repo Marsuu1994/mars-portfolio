@@ -8,7 +8,7 @@ import {
   isPlainClick,
   tabStorage,
 } from '@/components/ui/spot-left/spotLeft';
-import {HOME_PATH} from '@/content/details';
+import {HOME_PATH} from '@/content/sections';
 
 interface BackLinkProps {
   /** The case's section on the home page, for a reader with no spot left */

@@ -57,9 +57,9 @@
 
 ## Fireworks
 
-- **FW-8** On a phone, fireworks go off on About's name, punchline and role words, and on every section's title and tagline. They never go off on the following (page-skeleton.md FW-7-2):
-  - **FW-8-1** the demo: the video with its caption ([product-section.md](./product-section.md));
-  - **FW-8-2** a display box ([common/display-box.md](./common/display-box.md)).
+- **FW-1** On a phone, fireworks go off on About's name, punchline and role words, and on every section's title and tagline. They never go off on the following (page-skeleton.md FW-7-2):
+  - **FW-1-1** the demo: the video with its caption ([product-section.md](./product-section.md));
+  - **FW-1-2** a display box ([common/display-box.md](./common/display-box.md)).
 
 ## Motion
 

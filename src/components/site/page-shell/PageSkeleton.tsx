@@ -1,32 +1,37 @@
 import type {ReactNode} from 'react';
 import {Fireworks} from '@/components/ui/fireworks/Fireworks';
 import {Sheet} from '@/components/ui/page-frame/Sheet';
-import {HOME_PATH} from '@/content/details';
-import {SECTIONS} from '@/content/sections';
-import {HOME_LINK_LABEL} from './constants';
-import {HomeChrome} from './HomeChrome';
-import {SiteHeader} from './SiteHeader';
+import {PageChrome} from './PageChrome';
+import {RoutedPageChrome} from './RoutedPageChrome';
 
 interface PageSkeletonProps {
-  /** Whether the page is the home page, which adds its section links and rail */
-  isHome: boolean;
+  /**
+   * Whether the page is the home page. The root layout leaves it out, so the
+   * page's address decides; a component test, which has no address, gives it.
+   */
+  isHome?: boolean;
   /** The page's own content, on the sheet */
   children: ReactNode;
 }
 
 /**
  * What every page is built on: the fireworks behind it, the header, and the
- * sheet its content sits on. On the home page the header also links each
- * section, and the rail follows them; elsewhere the brand leads home.
+ * sheet its content sits on (design/specs/common/page-skeleton.md).
  */
-export const PageSkeleton = ({isHome, children}: PageSkeletonProps) => (
-  <>
-    <Fireworks />
-    {isHome ? (
-      <HomeChrome sections={SECTIONS} />
+export const PageSkeleton = ({isHome, children}: PageSkeletonProps) => {
+  const sheet = <Sheet>{children}</Sheet>;
+  // The header and, on the home page, the rail, around the sheet
+  const renderChrome = () =>
+    isHome === undefined ? (
+      <RoutedPageChrome>{sheet}</RoutedPageChrome>
     ) : (
-      <SiteHeader brandHref={HOME_PATH} brandLabel={HOME_LINK_LABEL} />
-    )}
-    <Sheet>{children}</Sheet>
-  </>
-);
+      <PageChrome isHome={isHome}>{sheet}</PageChrome>
+    );
+
+  return (
+    <>
+      <Fireworks />
+      {renderChrome()}
+    </>
+  );
+};

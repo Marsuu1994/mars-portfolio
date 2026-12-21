@@ -8,17 +8,17 @@ A map of this folder, for a person or an agent finding their way. It says which 
 
 ## Components
 
-Each line is a component, then the part of the page it draws. Indentation says what sits inside what. A name with no folder is a file here.
+Each line is a component, then the part of the page it draws. Indentation says what sits inside what.
 
 ```text
-DetailPage                         the column on the page skeleton's sheet
+DetailPage                         the column on the sheet
 ├── BackLink                       the way back, above the head and again at the end
 ├── DetailHead                     the box name, the title, the description and the byline
 ├── DetailFigure                   the hero: the case's drawing, framed, its height capped
 └── MoreDetails                    more from: the section's other cases
 ```
 
-The fireworks, the header and the sheet around it come from `../page-shell/PageSkeleton`, which the root layout puts around every page.
+The fireworks, the header and the sheet `DetailPage` sits on come from `../page-shell/PageSkeleton`, which the root layout puts around every page. Its header picks what it shows by the page's address.
 
 Every component here renders on the server, except `BackLink`, which runs in the browser to go back to the spot left.
 
@@ -31,7 +31,7 @@ Every component here renders on the server, except `BackLink`, which runs in the
 
 ## Tests
 
-- `DetailPage.component.test.tsx`: the spec's items, and the page skeleton's around a detail page, on a desktop and a phone screen.
+- `DetailPage.component.test.tsx`: the spec's items, and `common/page-skeleton.md`'s on a detail page, on a desktop and a phone screen.
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
 - `updatedLabel.unit.test.ts`: the byline's date.
 - `../../ui/spot-left/spotLeft.unit.test.ts`: when the home page returns to the spot left.

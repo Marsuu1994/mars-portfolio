@@ -1,7 +1,7 @@
 import type {DisplayCase} from './displayCase';
 import {SECTION_CARDS} from './productSection';
 import {PROJECTS} from './projectsSection';
-import {SectionId} from './sections';
+import {HOME_PATH, SectionId} from './sections';
 import {WORK_STAGES} from './workSection';
 
 /**
@@ -15,9 +15,6 @@ import {WORK_STAGES} from './workSection';
 
 /** Where every detail page lives */
 export const DETAILS_PATH = '/details';
-
-/** The home page, where a detail page's brand leads */
-export const HOME_PATH = '/';
 
 /** A case's detail page's address: `/details/risk-dashboard` */
 export const detailHref = (slug: string) => `${DETAILS_PATH}/${slug}`;

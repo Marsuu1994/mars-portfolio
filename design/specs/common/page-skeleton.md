@@ -3,7 +3,7 @@
 ## Context
 
 - Page skeleton: what every page of the site is built on, the same on each. It is the header at the top, the sheet the page's content sits on, and the fireworks behind it.
-- Pages that show it: the home page ([home.md](../home.md)) and the detail pages ([details-page.md](../details-page.md)). A page's spec says what it puts in the header, and which of its parts the fireworks keep off.
+- Pages that show it: the home page ([home.md](../home.md)), the detail pages ([details-page.md](../details-page.md)) and the site's Not found page. A page's spec says what it puts in the header, and which of its parts the fireworks keep off.
 - Header: a bar at the top of the page with the brand, the page's own links when it has any, and the seal.
 - Brand: the red dot and **Mars** at the header's left. Where it leads is the page's own: its spec says.
 - Seal: the red stamp at the header's right that switches the theme.
@@ -24,14 +24,18 @@
 
 - **HD-1** The header stays at the top while you scroll.
 - **HD-2** The header shows, from left to right:
-  - **HD-2-1** the brand: on desktop a red dot and **Mars**, on a phone only the red dot;
+  - **HD-2-1** the brand:
+    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as design/specs/README.md asks, as home.md had it -->
+    - desktop: a red dot and **Mars**;
+    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as design/specs/README.md asks, as home.md had it -->
+    - phone: only the red dot;
   - **HD-2-2** the page's own links, when its spec gives it any;
   - **HD-2-3** the seal.
 
 ## Theme
 
 - **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
-- **TH-2** Pressing the seal switches the whole page to the other theme, the fireworks included.
+- **TH-2** Pressing the seal switches the whole page to the other theme.
 - **TH-3** The seal's hint, **Switch paper and ink**:
   - **TH-3-1** desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
   - **TH-3-2** phone: no hint shows.
