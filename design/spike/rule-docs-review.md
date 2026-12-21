@@ -278,8 +278,8 @@ Status: awaiting owner review
 - **› 空档 › 5**：删掉 audit 模式（第 10 题 a）。
 - **拷贝来源**：删掉所有文件头的 "Adapted from `mars-workbench`@…"，以及 `AGENTS.md` 开头要求写它的引用块。
 - **spike README 的 Workbench 例子**：不改。
-- **分支名**（› 错的 › 1）：每个 session 都按任务自己起名，前缀是 PR 的类型，不带 `claude/`：`design/`、`spike/`、`build/`、`spec/`、`implement/`、`harness/`。handoff 不再设系统提示里的分支。云端 session 推不带 `claude/` 的分支，已实测能推。
+- **分支名**（› 错的 › 1）：每个 session 都按任务自己起名，前缀是 PR 的类型，不带 `claude/`：`design/`、`spike/`、`build/`、`spec/`、`implement/`、`harness/`、`fix/`。`fix/` 是不碰 spec 条目的小改动，比如文案、样式。handoff 不再设系统提示里的分支。云端 session 推不带 `claude/` 的分支，已实测能推。
 - **PR 的形状**（› 错的 › 4）：
   - 设计到定档是一个 design PR。spike 是一个 spike PR。
-  - spec outline 不超过 20 行，新功能或改已有的都算：一个 PR，spec 和代码一起做。这个 skill 叫 `build`，取代 `change-spec`。
+  - spec outline 不超过 20 行，新功能或改已有的都算：一个 PR，spec 和代码一起做。这个 skill 叫 `spec-and-build`，取代 `change-spec`，分支前缀用 `build/`。
   - outline 超过 20 行：handoff，spec PR 和 implement PR 各一个。
