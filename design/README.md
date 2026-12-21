@@ -2,8 +2,6 @@
 
 The site's design: what it looks like, why, and what is still open. The code lives in `src/`; the design source of truth lives here until a design is built, and the site's pages after.
 
-> **`brainstorm/` is not part of building the site.** It is the owner's application brainstorm — the narrative, the sessions, the source material — kept in this repository for convenience. Nothing in the site's code or rules depends on it; its own rules are in `brainstorm/AGENTS.md`.
-
 ## What lives where
 
 | Path | Purpose |
@@ -12,7 +10,6 @@ The site's design: what it looks like, why, and what is still open. The code liv
 | [specs/](./specs/README.md) | One spec per page, or per section with content of its own, or per drawing that moves (in `drawings/`), in spec v2; how a spec is written is its README. |
 | [spike/](./spike/README.md) | Point-in-time proposals for open questions; lifecycle and shape in its README. Implemented spikes move to [spike/archived/](./spike/archived/). |
 | [mockup/](./mockup/) | Self-contained HTML mockups of designs **not yet built** (see Mockups below). |
-| [brainstorm/](./brainstorm/README.md) | The application brainstorm — not part of the site (see the note above). |
 
 ## Mockups
 

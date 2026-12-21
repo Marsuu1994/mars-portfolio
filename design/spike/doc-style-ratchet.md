@@ -302,7 +302,7 @@ owner 问逐字匹配命中率太低，能不能模糊搜。用一个不提交�
 
 - **豁免整类文件**：路径表写在脚本里。
   - `reviews/pr-*.md`：原样引用，不能改写。
-  - `design/brainstorm/`、`design/mockup/`、`design/spike/archived/`。
+  - `design/mockup/`、`design/spike/archived/`。
 - **豁免一个块**：块前一行写
 
   ```markdown

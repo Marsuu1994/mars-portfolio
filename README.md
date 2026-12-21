@@ -23,7 +23,6 @@ Vercel imports this repository as a project with the default Next.js settings; t
 - [design/](./design/README.md) — the design: visual language and Principles, specs, spikes, mockups
 - [test/README.md](./test/README.md) — how tests are written
 - [reviews/](./reviews/README.md) — the owner's code reviews
-- [design/brainstorm/](./design/brainstorm/README.md) — the owner's application brainstorm, kept here but not part of the site
 
 ## Current State
 

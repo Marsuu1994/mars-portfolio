@@ -56,7 +56,6 @@ const EXEMPTABLE_RULES: ReadonlySet<string> = new Set([
 
 /** Docs the checks leave alone: quoted words, drafts, frozen history. */
 const SKIPPED_PATHS = [
-  /^design\/brainstorm\//,
   /^design\/mockup\//,
   /^design\/spike\/archived\//,
   /^reviews\/pr-[^/]+\.md$/,

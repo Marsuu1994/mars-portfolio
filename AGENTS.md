@@ -35,8 +35,7 @@ design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
-├── mockup/                        # Self-contained HTML mockups of designs not yet built
-└── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
+└── mockup/                        # Self-contained HTML mockups of designs not yet built
 ```
 
 ## Workflow
@@ -51,7 +50,7 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
-A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
+A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere. When npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command.
 
 ### Where the rules live
 
@@ -64,7 +63,6 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
-| `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
 | any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
