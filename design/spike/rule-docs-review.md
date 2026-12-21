@@ -312,3 +312,8 @@ Status: awaiting owner review
   - `Merge` 第 1 步删掉 "once CI is green on the PR's head and there is no conflict"，改成：GitHub 拒绝合并时，session 说明原因并停下。
   - `Coding Conventions › Destructure` 整条搬进 `scripts/README.md`，lint 管着。
   - 留着：命名、enum 的写法，"Act on submitted reviews only"。
+- **hook**（› 错的 › 8，› 空档 › 6）：
+  - spec 提醒 hook 留着，只在用编辑工具改 spec 文件时才提醒，提醒文字按上面「两个 spec reviewer」改。
+  - 子 agent 文件头里的 hook 在云端现在跑不跑，另开 thread 验证。验证之前，`reviewerCommands.mjs` 的注释标成 `Workaround (Claude Code):`。
+  - `Coding Conventions › A workaround is fine, but marked` 补一句：升级一个依赖之前，先搜 `Workaround (<它的名字>`，新版本不再需要的在同一个改动里删掉。
+  - Claude Code 的 workaround 不设定时检查。
