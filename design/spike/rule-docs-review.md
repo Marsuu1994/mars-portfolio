@@ -315,7 +315,7 @@ Status: awaiting owner review
 - **hook**（› 错的 › 8，› 空档 › 6）：
   - spec 提醒 hook 留着，只在用编辑工具改 spec 文件时才提醒，提醒文字按上面「两个 spec reviewer」改。
   - 子 agent 文件头里的 hook 已经验证过：云端 Claude Code 2.1.353 上仍然不跑，新开的 session 也一样。`.claude/settings.json` 的做法留着，`reviewerCommands.mjs` 的注释标成 `Workaround (Claude Code):`。
-  - `Coding Conventions › A workaround is fine, but marked` 补一句：升级一个依赖之前，先搜 `Workaround (<它的名字>`，新版本不再需要的在同一个改动里删掉。
+  - 升级依赖前先搜 workaround：合进下面的 **workaround** 一条。
   - Claude Code 的 workaround 不设定时检查。
 - **reviewer 的 brief**（› 重复或矛盾 › 1）：按建议。
   - description 只写 agent 做什么、什么时候用。
@@ -347,3 +347,13 @@ Status: awaiting owner review
   - 删掉 `design/README.md` › App README。
 - **"Act on submitted reviews only"**（› 空档 › 3）：原样搬进 `reviews/AGENTS.md`。
 - **`Before every push` 第 3 步**：留着，改写成 "If the change alters a rule or what a folder holds, update the doc that says so: AGENTS.md or that folder's README."
+- **component 放哪**（`AGENTS.md` › 4）：不矛盾，改写成三句：
+
+  > Each component has a file of its own, named after it (ESLint checks this). Components that belong together go in one kebab-case folder, named for the group. A small block that needs its parent's variables is a render function inside the parent, not a component.
+- **workaround**（`AGENTS.md` › 5）：仓库里有 4 个。`Coding Conventions › A workaround is fine, but marked` 改成：
+
+  > - **A workaround is the last resort**: code that only gets around someone else's bug.
+  >   - Before writing one, the session tries a fix in its own code or a newer version of the dependency.
+  >   - A new one goes under For Mars to confirm in the PR description, with what the session tried first.
+  >   - Its comment opens with `Workaround (<whose>):`, says what breaks without it, and links the upstream issue if there is one.
+  >   - Before upgrading a dependency, the session searches for `Workaround (<its name>` and deletes the ones the new version doesn't need.
