@@ -47,4 +47,4 @@ The decided mockup and the review log are the handoff: together they say what wa
 
 ## After the design is decided
 
-The `write-spec` skill writes the design's spec items next, and the implementation follows from `main` (AGENTS.md › UI Workflow). When the owner asks for the spec and the build to be handed off, the `design-handoff` skill takes it from here instead.
+The spec outline's length decides what comes next (AGENTS.md › UI Workflow). With 20 lines or fewer, the `spec-and-build` skill writes the spec, the code and the tests in one PR. With more, the `design-handoff` skill hands them to two child sessions, once the owner asks for it.

@@ -1,12 +1,14 @@
 /**
- * Reminds a session how a spec change is made, the first time it touches
- * `design/specs/`. `.claude/settings.json` wires this script as a PreToolUse
- * hook on file edits and shell commands: Claude Code runs it before each one,
- * with the call as JSON on standard input, and adds what the script prints
- * to the session's context.
+ * Reminds a session how a spec change is made, the first time it edits a
+ * file in `design/specs/`. `.claude/settings.json` wires this script as a
+ * PreToolUse hook on the tools that edit a file: Claude Code runs it before
+ * each edit, with the call as JSON on standard input, and adds what the
+ * script prints to the session's context. Reading a spec, or naming it in a
+ * shell command, doesn't fire it, so the one reminder isn't spent before the
+ * session edits anything.
  *
  * A session can change a spec from a task that names no skill, such as a
- * harness issue, and then skip the skill and both reviewers (AGENTS.md ›
+ * harness issue, and then skip the skill and the reviewers (AGENTS.md ›
  * Subagents). The reminder doesn't block anything: it puts the rule in front
  * of the session at the moment it starts on a spec. It fires once a session,
  * so the context doesn't fill with copies, and never in a subagent, whose
@@ -16,29 +18,23 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
-/** Where the specs live, as a path or a shell command names them */
+/** Where the specs live, as an edited file's path names them */
 const SPECS_DIR = 'design/specs/';
 
 /** The tools that edit a file, whose `file_path` names it */
 const EDIT_TOOLS = ['Edit', 'Write', 'MultiEdit', 'NotebookEdit'];
 
 const REMINDER = [
-  `This touches ${SPECS_DIR}. A change to a spec's items goes through a skill:`,
-  "`write-spec` then `implement-spec` when a decided mockup drives it, `change-spec` for anything else (the owner's words, a rule or a harness change).",
-  'Before the push, both `write-spec-reviewer` and `implement-spec-reviewer` run on it, whatever the change (AGENTS.md › Subagents).',
-  'Only reading a spec needs neither.',
+  `This edits a file in ${SPECS_DIR}. A change to a spec's items goes through a skill:`,
+  '`spec-and-build` for a decided mockup whose spec outline has 20 lines or fewer, and for any change no mockup drives;',
+  '`write-spec` then `implement-spec` in a design handoff (AGENTS.md › UI Workflow).',
+  'Before the push, `write-spec-reviewer` checks the items, and `implement-spec-reviewer` the code and tests that hold them (AGENTS.md › Subagents).',
 ].join(' ');
 
-/** Whether the call touches the specs: edits a file in them, or names them in a shell command */
-const touchesSpecs = (toolName, toolInput) => {
-  if (EDIT_TOOLS.includes(toolName)) {
-    return String(toolInput?.file_path ?? '').includes(SPECS_DIR);
-  }
-  if (toolName === 'Bash') {
-    return String(toolInput?.command ?? '').includes(SPECS_DIR);
-  }
-  return false;
-};
+/** Whether the call edits a file in the specs */
+const editsSpecs = (toolName, toolInput) =>
+  EDIT_TOOLS.includes(toolName) &&
+  String(toolInput?.file_path ?? '').includes(SPECS_DIR);
 
 // `agent_type` is the calling subagent's name, and absent in a main session.
 const {
@@ -53,7 +49,7 @@ const remindedMark = join(tmpdir(), `spec-change-reminder-${sessionId}`);
 
 if (
   !agentType &&
-  touchesSpecs(toolName, toolInput) &&
+  editsSpecs(toolName, toolInput) &&
   !existsSync(remindedMark)
 ) {
   writeFileSync(remindedMark, '');

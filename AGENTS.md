@@ -30,7 +30,7 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
+.claude/                           # Claude Code skills (ui-design, spec-and-build, write-spec, implement-spec, design-handoff), subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
@@ -111,11 +111,9 @@ Delegate to a subagent only work whose tool output would outgrow the brief and t
 How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 and JOB-11.
 
 - `ui-verifier`: the browser check (UI Workflow).
-- `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
-- `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
+- `write-spec-reviewer`: every change that adds, edits, marks or deletes a spec's items, whether a skill made it (`write-spec`, `spec-and-build`) or not, a harness change included. A build that only drops *(pending)* markers or deletes *(removing)* items doesn't need it.
+- `implement-spec-reviewer`: every change to the code or the tests that hold a spec's items, whether a skill made it (`implement-spec`, `spec-and-build`) or not, before the push.
 - `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
-
-A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
 
 ## UI Workflow
 
@@ -123,10 +121,11 @@ A change that touches a spec's items runs both reviewers before the push, with n
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
-  - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
-  - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
-  - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
-- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them. The same skill runs whenever any other task changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
+  - Spec and build, when the decided mockup's spec outline has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
+  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the build PR (`implement-spec`), and the owner accepts both at the end.
+- **A change decided in words goes in one PR**, through the `spec-and-build` skill: the spec items, the code and the tests together, checked by both spec reviewers. The same holds for:
+  - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
+  - a task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
@@ -197,14 +196,19 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **Remote sessions** (cloud containers):
   - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (Workflow › Talking with the owner).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
-  - Merge: when the owner says **合并** (or "merge") in the session, the session:
-    1. merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict; otherwise it says what blocks the merge and stops;
-    2. stops watching the PR;
-    3. reports the merge in one line;
-    4. archives itself. GitHub deletes the merged branch.
-- Never commit or push to `main`; changes land through pull requests.
-- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
-- **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
+- **Merge**: when the owner approves the merge in a remote session, the session:
+  1. merges its open PR with a merge commit. If GitHub refuses, it says why and stops;
+  2. stops watching the PR;
+  3. reports the merge in one line;
+  4. archives itself. GitHub deletes the merged branch.
+- **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. A design handoff is the other case: the owner asking for one approves the merge of the design PR.
+- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch this way, without asking the owner. The kinds:
+  - `design/`: a design, until the owner calls it decided (`ui-design`).
+  - `spike/`: a spike.
+  - `build/`: spec items with their code and tests (`spec-and-build`).
+  - `spec/` and `implement/`: the spec PR and the build PR of a design handoff.
+  - `harness/`: the rules, skills, agents, hooks or CI checks.
+  - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
