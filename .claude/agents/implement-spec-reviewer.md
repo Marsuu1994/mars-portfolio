@@ -1,6 +1,6 @@
 ---
 name: implement-spec-reviewer
-description: Reviews a change to the code and the tests that hold a page's spec items: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks. Use before pushing any such change, whether the implement-spec or spec-and-build skill made it or not. What to send it: its file's The brief. It reads and runs no test: it never edits the repository, and how the UI looks is ui-verifier's and the owner's.
+description: Reviews a change that builds, edits or deletes a page's spec items in the code, or the tests that hold them: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks. Use before pushing any such change, whether the implement-spec or spec-and-build skill made it or not. The session sends it the brief that `.claude/agents/implement-spec-reviewer.md` › The brief lists. It reads, and runs no test: it never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -17,7 +17,7 @@ The first round's brief sends:
 - **The IDs to review**: from the `implement-spec` skill, the ones the change built (their *(pending)* marker dropped) and removed (their *(removing)* item deleted). From the `spec-and-build` skill, which leaves no markers, the ones it added, edited, deleted and touched, a group each.
 - **The source**: the decided mockup's path or, with no mockup, the owner's words, each message quoted.
 - **The base** to diff against.
-- **The checks** the main session ran, with their results: lint, typecheck, the test suites, and e2e when a page changed.
+- **The checks** the main session ran by AGENTS.md › Version Control › Before every push, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
 A touched item is one whose words the change made wrong or narrower (`design/specs/README.md` › Items and IDs): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.

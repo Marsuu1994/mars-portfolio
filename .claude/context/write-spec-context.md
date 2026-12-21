@@ -2,7 +2,7 @@
 
 # Write spec context
 
-What the `write-spec` and `spec-and-build` skills and the `write-spec-reviewer` agent read. The skills read it to write a page's spec change from a decided design or from the owner's words, and the agent to check it.
+What the `write-spec` and `spec-and-build` skills and the `write-spec-reviewer` agent read. The skills read this file to write a page's spec change from a decided design or from the owner's words, and the agent reads it to check that change.
 
 This file points to where each rule lives (AGENTS.md › Adding a rule) and says how to read the inputs. What the skills and the agent each do is in their own files.
 

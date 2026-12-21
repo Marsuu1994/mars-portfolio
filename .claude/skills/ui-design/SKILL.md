@@ -47,4 +47,4 @@ The decided mockup and the review log are the handoff: together they say what wa
 
 ## After the design is decided
 
-The spec outline's length decides what comes next (AGENTS.md › UI Workflow). With 20 lines or fewer, the `spec-and-build` skill writes the spec, the code and the tests in one PR. With more, the `design-handoff` skill hands them to two child sessions, once the owner asks for it.
+What comes next depends on the decided mockup's spec outline: AGENTS.md › UI Workflow names the skill for each length.

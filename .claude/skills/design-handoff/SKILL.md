@@ -19,7 +19,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
   - Where a skill or a rule sends a question to the owner, the session decides it by that rule's own guidance and the Principles (`design/design-language/README.md`).
   - The session lists each decision in its PR description under `For Mars to confirm` (AGENTS.md › Version Control › The PR description), for the owner to keep or turn down when accepting.
   - Two cases still reach the owner, through a message to the main session. They are a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn. The session carries on with the rest meanwhile.
-- **Branches**: the spec session works on `spec/<feature>` and the build session on `implement/<feature>` (AGENTS.md › Version Control › Branch names). Each child creates its branch from the brief; neither is set as an outcome branch.
+- **Branches**: the spec session works on `spec/<feature>` and the build session on `implement/<feature>` (AGENTS.md › Version Control › Branch names). Each `create_session` call passes no `outcome_branch`, so each child creates the branch its brief names.
 - **Issues**: a handoff opens no issue unless the owner asks for one. When the design has an issue, both PRs name it, and the build PR closes it (`Closes #n`).
 - **Each child session owns its PR**, as any cloud session does (AGENTS.md › Version Control › Remote sessions): it subscribes to the PR's activity, gets CI green, and handles the owner's reviews and logs them by `reviews/AGENTS.md`.
 - **Only the owner merges the spec and build PRs**, the spec PR first.
@@ -28,7 +28,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 ## Main session
 
 1. **Finish the design PR.** Log the owner's decision (`reviews/AGENTS.md`). The mockup keeps only the chosen design and says `final version · decided <date>` (`design/README.md` › Mockups). What the owner left to the session goes into the mockup's decisions tab and the PR description. Push, and get CI green.
-2. **Merge the design PR** without waiting for the owner's approval: asking for the handoff approves it, since the spec session starts from `main` (AGENTS.md › Version Control › Merge). Follow Merge steps 1 to 3, and skip step 4: this session goes on.
+2. **Merge the design PR** without asking the owner again (AGENTS.md › Version Control › The owner approves a merge), so the spec session can start from `main`. Follow Merge steps 1 to 3, and skip step 4: this session goes on.
 3. **Start the spec session** with `create_session`: `source_url` the repository, `source_revision` `main`, a title naming the feature, and the spec brief below, filled in, with this session's own ID from `get_session`.
 4. **Watch.** Keep one check-in with `send_later`, about an hour out, until the build session reports done. At each one, read each child's `status_bucket` (`get_session`) and how its last turn ended (`list_events`, kinds `result`). Steer a stalled or failed child with `send_message`, or take its part over. Cancel the check-in when the build is done.
 5. **Report to the owner** each child's report as it comes: the PR, its CI, the decisions it lists, and what it asks the owner to look at. Check the PR's state before repeating a child's claim about it. The last report names the PRs to accept and their merge order: the spec PR, then the build PR.

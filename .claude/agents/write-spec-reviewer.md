@@ -1,6 +1,6 @@
 ---
 name: write-spec-reviewer
-description: Reviews a change to a page's spec items against its source, the decided mockup or the owner's words, and the spec v2 standard. Returns a PASS / FAIL / UNSURE verdict per item, plus what the source asks for that no item covers. Use whenever a change adds, edits, marks or deletes a spec's items, whether the write-spec or spec-and-build skill made it or not; a build that only drops a marker or deletes a *(removing)* item doesn't need it. What to send it: its file's The brief. It never edits the repository.
+description: Reviews a change to a page's spec items against its source, the decided mockup or the owner's words, and the spec v2 standard. Returns a PASS / FAIL / UNSURE verdict per item, plus what the source asks for that no item covers. Use whenever a change adds, edits, marks or deletes a spec's items, whether the write-spec or spec-and-build skill made it or not; a build that only drops a marker or deletes a *(removing)* item doesn't need it. The session sends it the brief that `.claude/agents/write-spec-reviewer.md` › The brief lists. It never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -14,7 +14,7 @@ You review one change to a page's spec in this repository and report back. You d
 The main session sends:
 
 - **The spec**: its path.
-- **The source**: the decided mockup's path and its decided tab. A change with no mockup sends the owner's words instead, each message quoted with where it is. They are the source below, wherever this file says the mockup.
+- **The source**: the decided mockup's path and its decided tab. For a change with no mockup, the main session sends the owner's words instead, each message quoted with where it is. They are the source below, wherever this file says the mockup.
 - **The review log**, when there is one, and the owner's answers that it doesn't hold yet.
 - **The base** to diff against.
 - **The questions** the main session left open for the owner.

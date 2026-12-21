@@ -79,7 +79,9 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
+New UI runs through three issues in order: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two.
+
+The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Talking with the owner
 
@@ -112,7 +114,7 @@ How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 a
 
 - `ui-verifier`: the browser check (UI Workflow).
 - `write-spec-reviewer`: every change that adds, edits, marks or deletes a spec's items, whether a skill made it (`write-spec`, `spec-and-build`) or not, a harness change included. A build that only drops *(pending)* markers or deletes *(removing)* items doesn't need it.
-- `implement-spec-reviewer`: every change to the code or the tests that hold a spec's items, whether a skill made it (`implement-spec`, `spec-and-build`) or not, before the push.
+- `implement-spec-reviewer`: every change that builds, edits or deletes a spec's items in the code, or the tests that hold them. It runs before the push, whether a skill made the change (`implement-spec`, `spec-and-build`) or not.
 - `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
 
 ## UI Workflow
@@ -121,11 +123,11 @@ How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 a
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
-  - Spec and build, when the decided mockup's spec outline has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
-  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the build PR (`implement-spec`), and the owner accepts both at the end.
-- **A change decided in words goes in one PR**, through the `spec-and-build` skill: the spec items, the code and the tests together, checked by both spec reviewers. The same holds for:
+  - Spec and build, when the decided mockup's spec outline (`design/README.md` › Mockups) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
+  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two child sessions in a row. One opens the spec PR (`write-spec`), the other the build PR (`implement-spec`), and the owner accepts both at the end.
+- **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. It covers:
   - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
-  - a task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
+  - any other task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
@@ -202,11 +204,12 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   3. reports the merge in one line;
   4. archives itself. GitHub deletes the merged branch.
 - **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. A design handoff is the other case: the owner asking for one approves the merge of the design PR.
-- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch this way, without asking the owner. The kinds:
-  - `design/`: a design, until the owner calls it decided (`ui-design`).
+- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its own, without asking the owner. The kinds:
+  - `design/`: a design (`ui-design`).
   - `spike/`: a spike.
   - `build/`: spec items with their code and tests (`spec-and-build`).
-  - `spec/` and `implement/`: the spec PR and the build PR of a design handoff.
+  - `spec/`: a spec PR with no code (`write-spec`).
+  - `implement/`: the build PR that follows a spec PR (`implement-spec`).
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.

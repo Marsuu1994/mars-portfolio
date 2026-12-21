@@ -3,16 +3,16 @@ name: spec-and-build
 description: Writing a page's spec items, their code and their tests in one PR, reviewed by the write-spec-reviewer and implement-spec-reviewer agents. Use for a decided mockup whose spec outline has 20 lines or fewer, and for every change to a spec's items that no mockup drives: the owner decides it in words (直接做、改一下行为、不用设计), or an issue, a rule or a harness change makes items wrong. Not for UI that has to be drawn first (ui-design), not for an outline of more than 20 lines (design-handoff), and not for a change that touches no item, such as copy, a colour or a refactor.
 ---
 
-# Spec and build — from a decided design to items, code and tests in one PR
+# Spec and build — from a small decided mockup or the owner's words to items, code and tests in one PR
 
-The `write-spec` and `implement-spec` skills take a large decided mockup to a spec PR, then a build PR (AGENTS.md › UI Workflow). This skill takes the rest to one PR, so the spec and the code land together and no item carries a marker. The rest is:
+The `write-spec` and `implement-spec` skills take a decided mockup whose spec outline has more than 20 lines to a spec PR, then a build PR. This skill takes every other change to a spec's items to one PR (AGENTS.md › UI Workflow), so the spec and the code land together and no item carries a marker.
 
-- a decided mockup whose spec outline has 20 lines or fewer;
-- a change the owner decided in words.
+The source of the change:
 
-The source of the change is the decided mockup when there is one (`.claude/context/write-spec-context.md` › The inputs). With no mockup, the owner's words take its place: their messages in this session, and the review log of the PR when they wrote on one (`reviews/pr-<NNN>.md`).
+- **The decided mockup**, when there is one (`.claude/context/write-spec-context.md` › The inputs).
+- **The owner's words**, with no mockup: their messages in this session, and the review log of the PR when they wrote on one (`reviews/pr-<NNN>.md`).
 
-What the source leaves open is a question for the owner, asked before the item is written.
+The session asks the owner what the source leaves open, before it writes the item.
 
 ## 1. Read
 
@@ -44,7 +44,7 @@ The spec is reviewed before the code, so the tests are written from the words th
 2. The touched items: read each one's test against its new words, and rewrite what no longer proves them. Then break the line the item depends on once, to see the test turn red (`test/README.md` › Every test). Each break goes on the list `implement-spec` › 4. Review keeps.
 3. The deleted items: their tests, and the code only they needed, go with them.
 4. If a folder's components changed, update its README so everything it says is true now (`.claude/rules/doc-style.md` › EDIT-1).
-5. With a decided mockup, delete it once every item it shows is built (AGENTS.md › UI Workflow).
+5. With a decided mockup, delete it as `design/README.md` › Mockups says.
 
 ## 5. Review and report
 
