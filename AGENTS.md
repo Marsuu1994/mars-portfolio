@@ -68,20 +68,20 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 ### Issues
 
-Open work lives in GitHub issues, one per thing to do, never in a file. An issue is opened only when the owner approves it; an agent proposes one and waits, and never opens one on its own. A PR names the issue it closes (`Closes #n`), and a spike or a mockup is linked from its issue. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
+Open work lives in GitHub issues, never in a file. An issue is opened only when the owner approves it; an agent proposes one and waits, and never opens one on its own. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
+
+- **One idea, one issue.** An idea keeps one issue from its first design to its last build: its design, spike and build PRs all name it. A spike or a mockup is linked from it.
+- **Every PR names its issue**: `Closes #n` when the PR finishes the issue, `Refs #n` when work on it is left.
+- **After a `Refs #n` PR merges**, the session checks the issue. When everything it asks for is done, the session closes it; otherwise it comments what is left.
+- **Open questions** a PR leaves go on the issue, where the next PR's session reads them. A design handoff's PRs carry them in their descriptions instead.
 
 Each issue carries one label:
 
-- `design`: a design or a spike. The owner decides it fully.
-- `feature-spec`: writing a decided design into its page's spec.
-- `feature-implement`: building spec items, or another change whose design is settled.
+- `idea`: an idea for later, not scheduled yet. Its issue moves to `design` when work on it starts.
+- `design`: an idea being worked on, from its design to its last build. The owner decides the design fully.
 - `enhancement`: a small improvement that needs no design.
-- `question`: an open question for the owner.
+- `bug`: something built that is wrong.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
-
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two together.
-
-The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Talking with the owner
 
@@ -214,7 +214,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
-  1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
+  1. The issues: the PR names its issue (Workflow › Issues), and an issue whose plan the change alters says so.
   2. `README.md` › Current State: update it as the comment under its heading says.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
