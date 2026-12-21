@@ -314,6 +314,14 @@ Status: awaiting owner review
   - 留着：命名、enum 的写法，"Act on submitted reviews only"。
 - **hook**（› 错的 › 8，› 空档 › 6）：
   - spec 提醒 hook 留着，只在用编辑工具改 spec 文件时才提醒，提醒文字按上面「两个 spec reviewer」改。
-  - 子 agent 文件头里的 hook 在云端现在跑不跑，另开 thread 验证。验证之前，`reviewerCommands.mjs` 的注释标成 `Workaround (Claude Code):`。
+  - 子 agent 文件头里的 hook 已经验证过：云端 Claude Code 2.1.353 上仍然不跑，新开的 session 也一样。`.claude/settings.json` 的做法留着，`reviewerCommands.mjs` 的注释标成 `Workaround (Claude Code):`。
   - `Coding Conventions › A workaround is fine, but marked` 补一句：升级一个依赖之前，先搜 `Workaround (<它的名字>`，新版本不再需要的在同一个改动里删掉。
   - Claude Code 的 workaround 不设定时检查。
+- **reviewer 的 brief**（› 重复或矛盾 › 1）：按建议。
+  - description 只写 agent 做什么、什么时候用。
+  - skill 的 Review 步骤指向 agent › The brief，只补这个 skill 自己才有的东西，不再抄一遍清单。
+  - 修复 PR 改到的 brief，按 `doc-style.md` 重写。
+- **规则 ID**（› 和 `.claude/rules/` 的关系）：这次不做。
+  - `AGENTS.md`、`design/specs/README.md`、`test/README.md` 的规则编 ID，跟拆分 AGENTS.md 一起，记在 #162。
+  - 同一处还记了：两个 spec reviewer 的报告每个判定写出规则 ID，并引用判的那一行原文，像 `doc-reviewer` 一样。
+  - design language 的 ID 在 #165。
