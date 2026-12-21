@@ -303,3 +303,6 @@ Status: awaiting owner review
   - setup 第 1 步改成指向 `AGENTS.md › Session start`。
   - 不加「设备上的问题先请 owner 截图」这条。
   - 按 design language 的规则 ID 来判，记在 #165，等 design language 成形再做。
+- **工具的说明**（› 错的 › 7）：`AGENTS.md › Tooling` 缩成两三句，指向新建的 `scripts/README.md`。它是 `scripts/` 的地图：每个检查查什么、CI 在哪跑、规则住在哪。ESLint 规则的清单从 AGENTS.md 删掉。
+- **Commands**：加一条 `npm run check`，把推送前的七个静态检查串起来。Commands 只留 `dev`、`build`、`check`、`test`、`test:e2e`，其余的进 `scripts/README.md`。`Before every push` 第 4 步跟着缩成一句。
+- **公用的 harness 仓库**：另一个项目，记在 #166，它链接了 mars-workbench 里已有的 spike。
