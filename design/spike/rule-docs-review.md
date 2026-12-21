@@ -8,7 +8,7 @@ Status: awaiting owner review
 
 - **范围**：每个 session、每个子 agent 都会加载的文书：`AGENTS.md`、`.claude/agents/`、`.claude/skills/`、`.claude/context/`、`.claude/hooks/`。
 - **查什么**：规则对不对、放的位置对不对。文风由 `.claude/rules/doc-style.md` 和 `doc-reviewer` 管，这里不查。
-- **基准**：`main`@`a37bda8`。下面每一条都对照这个版本核实过，已经解决的不再列出。
+- **基准**：`main`@`2b40ed0`。下面每一条都对照这个版本核实过，已经解决的不再列出。
 
 ## 摘要
 
@@ -31,7 +31,7 @@ Status: awaiting owner review
 - **skill 说**："each set as the child's outcome branch when it is started, so it is the branch the child's system prompt names (AGENTS.md › Version Control)"。
 - **AGENTS.md 说**："A cloud session never uses the branch name its system prompt fixes"。
 - **后果**：子 session 两条都读到。skill 的指针指向的，正是反对它的那条。
-- **建议**：第 1 题。
+- **建议**：`Branch names` 加一个例外，带 outcome branch 启动的子 session 用它。skill 的指针改成指向这个例外。（第 1 题）
 
 ### 2. `ui-verifier` 的触发条件和例子是 Workbench 的
 
@@ -53,7 +53,7 @@ Status: awaiting owner review
 - **现在**："The spec lands with no code, on the design PR or a spec PR of its own (AGENTS.md › UI Workflow)"。
 - **问题**：`UI Workflow` 没这么说。`Issues` 说的是三个 issue、各由自己的 PR 关闭。
 - **同一条的后半句**重述了 `AGENTS.md` › Issues（谁关哪个 issue、问题跟着下一步走），可以只留指针。
-- **建议**：第 4 题。
+- **建议**：删掉 "on the design PR or"，spec 只走自己的 spec PR。后半句只留指向 `AGENTS.md` › Issues 的指针。（第 4 题）
 
 ### 5. `change-spec` 的「四组」对不上
 
@@ -99,20 +99,20 @@ Status: awaiting owner review
 
 - **`Tooling` 说**："Run all but Playwright before pushing"。
 - **`Before every push` 说**：`check:themes` 只在 CSS 变量变了时跑，e2e 在页面变了时跑。
-- **建议**：第 3 题。
+- **建议**：以 `Before every push` 为准。`Tooling` 只写一句指过去。（第 3 题）
 
 ### 3. 「complex task」两处定义不一样
 
 - **`AGENTS.md` › Spike first**："several PRs, a new kind of page or content, a new dependency, or a choice with real tradeoffs"。
 - **`design/spike/README.md`**："several PRs, a data-model change, a new tool surface, or a choice with real tradeoffs"。
 - **问题**：spike README 的 "data-model change, a new tool surface" 是 Workbench 的说法，站点没有数据层。
-- **建议**：第 2 题。
+- **建议**：定义只留在 `AGENTS.md` › Spike first，spike README 指过去，并删掉 Workbench 的说法。（第 2 题）
 
 ### 4. 「两个 spec reviewer 都跑」和 write-spec 的流程矛盾
 
 - **`AGENTS.md` › Subagents 末句**："A change that touches a spec's items runs both reviewers before the push"。spec 提醒 hook 也这么说。
 - **`write-spec`** 只跑 `write-spec-reviewer`。它的 PR 只加 *(pending)* 条目，没有代码和测试给 `implement-spec-reviewer` 审。
-- **建议**：第 5 题。
+- **建议**：末句改成只改 spec 跑 `write-spec-reviewer`，只建条目跑 `implement-spec-reviewer`，spec 和代码在同一个 PR 里改时两个都跑。hook 的提醒文字跟着改。（第 5 题）
 
 ### 5. handoff 自己合并 design PR，AGENTS.md 没记这个例外
 
@@ -125,7 +125,7 @@ Status: awaiting owner review
 
 - **`write-spec`** › 3. Review："run the reviewer again after every change to the spec, however small … until it passes"，没有上限。
 - **`implement-spec`** › 4. Review："A change gets three rounds at most"。
-- **建议**：第 6 题。
+- **建议**：write-spec 也设最多三轮，三轮后还没过的写进报告。（第 6 题）
 
 ### 7. mockup 规则写在三处
 
@@ -160,13 +160,13 @@ Status: awaiting owner review
 
 - **家**：`design/specs/README.md` › Items and IDs："A change edits, too, every built item whose words it makes wrong or narrower"。
 - **问题**：只有 `change-spec` 会去找这类条目（touched item）。`write-spec`、`implement-spec` 都不提。
-- **建议**：第 7 题。
+- **建议**：`write-spec` › 2. Write 加一步，按 `change-spec` 的办法找出被改错的旧条目，标 *(removing)*，再写新条目 *(pending)*。（第 7 题）
 
 ### 2. `*(bug)*` 条目没有 skill 负责修
 
 - **家**：`design/specs/README.md` › Items and IDs 定义了 *(bug)*："built but wrong, held by an `it.fails`"。
 - **问题**：修一个 bug 条目，要去掉标记、把 `it.fails` 改回 `it`。没有一个 skill 的 description 覆盖这件事。
-- **建议**：第 8 题。
+- **建议**：`change-spec` 的 description 和步骤 2 加一组 Fixed：把一个 *(bug)* 条目修对。（第 8 题）
 
 ### 3. 只有一类文件需要的规则还写在 AGENTS.md
 
@@ -174,19 +174,19 @@ Status: awaiting owner review
 - **只处理已提交的 review**：`Version Control` › Act on submitted reviews only。只有处理 review 时需要，应搬进 `reviews/AGENTS.md`。
 - **拷贝来源的规则**：`AGENTS.md` 开头的引用块写着 "Every file copied from `mars-workbench` says so at its top"。这是规则，不是注释，应放进 `Adding a rule` 或单独一节。
 - **README Current State 的写法**：`Before every push` 第 2 步细到状态文字怎么写。只有 `README.md` 需要，细节应搬到 `design/README.md` › App README。
-- **搬去哪**：第 13 题。
+- **建议**：直接搬进 `.claude/rules/`，带 `paths:` 和 ID，AGENTS.md 只留指针。（第 13 题）
 
 ### 4. `write-spec-reviewer` 没有只读 hook
 
 - **现在**：`reviewerCommands.mjs` 按 agent 列名单，管着 `implement-spec-reviewer` 和 `doc-reviewer`。
 - **问题**：`write-spec-reviewer` 也有 Bash，只靠 description 里的 "never edits"。
-- **建议**：第 9 题。
+- **建议**：在 hook 的名单里加一行，`write-spec-reviewer` 只许跑 `git diff`、`git show`、`git log`、`npm run check:spec`。（第 9 题）
 
 ### 5. `implement-spec-reviewer` 的 audit 模式没人调用
 
 - **现在**：description 写 "or to audit the tests already holding a spec's items"，正文为它写了两处特例。
 - **问题**：没有 skill、也没有 AGENTS.md 的规则会触发 audit。它让 brief 更长。
-- **建议**：第 10 题。
+- **建议**：删掉 audit 模式，description 和正文里的特例一起删。（第 10 题）
 
 ### 6. spec 提醒 hook 在第一次「读」时就用掉了
 
@@ -218,8 +218,8 @@ Status: awaiting owner review
 1. **改错和矛盾**（小）：› 错的 › 1–8；› 重复或矛盾 › 2–6；› Workbench 残留 里 `ui-design` 的两处。
 2. **每条规则一个家**：› 重复或矛盾 › 1、7–10；› 空档 › 3；8 个文件头。三份 description 压到 600 字符以下。
 3. **spec 规则加 ID**：`design/specs/README.md` 的规则搬进 `.claude/rules/specs.md`，`write-spec-reviewer` 改成按 ID 判。
-4. **测试和代码规则加 ID**（大，可再拆）：`test/README.md` 的规则搬进 `.claude/rules/tests.md`，`implement-spec-reviewer` 改成按 ID 判。代码规则搬不搬看第 11 题。
-5. **补空档**：› 空档 › 1、2、4、5，以及 6 如果要改；索引表核对（第 12 题）。
+4. **测试和代码规则加 ID**（大，可再拆）：`test/README.md` 的规则搬进 `.claude/rules/tests.md`，`implement-spec-reviewer` 改成按 ID 判。`AGENTS.md` 的代码规则也搬进 `.claude/rules/code.md`（第 11 题）。
+5. **补空档**：› 空档 › 1、2、4、5，以及 6 如果要改；CI 核对索引表和各规则文件的 `paths:`（第 12 题）。
 
 ## 待你决定
 
