@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detail page · wide figure · mockup</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* VOICE   the detail page as it is on claude/details-pages-skeleton @ d6e0100 (details-page.md PG-2, PG-4), drawn at real pixel sizes
+   IDEA    Mars, Dec 21: on a wide screen the text column looks good with room at the sides, but the hero drawing shrinks to 680px, smaller than on the home page
+   COLOUR  themes.md paper / ink variables
+   TYPE    Geist, Geist Mono, Source Serif for the title, as the page sets them
+   FIGURE  the Commerce Center drawing redrawn here in simple shapes, same 640×344 viewBox, so its size reads true */
+:root,[data-theme=paper]{
+--desk:#ece8df;--sheet:#fbfaf6;--card:#fdfcf9;--ink:#1b1a18;--ink-soft:#3d3b37;--ink-muted:#6b665e;--ink-faint:#a9a49b;
+--hairline:rgba(27,26,24,.12);--tint:rgba(27,26,24,.06);--accent:#b3262a;--on-accent:#fdfcf9;--gold:rgba(201,162,74,.55);--hi:#f3ead2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--accent:#d8443f;--on-accent:#fdfcf9;--gold:rgba(214,180,100,.6);--hi:#f3ead2;color-scheme:dark}}
+[data-theme=ink]{
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--accent:#d8443f;--on-accent:#fdfcf9;--gold:rgba(214,180,100,.6);--hi:#f3ead2;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.6 Geist,'Helvetica Neue',Arial,sans-serif;padding-bottom:96px}
+.sheet{max-width:1180px;margin:0 auto;background:var(--sheet);min-height:100vh;padding:28px 32px 40px;box-shadow:0 0 24px rgba(40,34,26,.08)}
+@media (max-width:640px){.sheet{padding:20px 14px 32px}}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:18px;margin:32px 0 6px;font-weight:600}
+h3{font-size:15px;margin:0;font-weight:600}
+.kicker{font:500 11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{color:var(--ink-soft);margin:4px 0 0;max-width:780px}
+code{font:13px 'Geist Mono',monospace;background:var(--tint);padding:1px 4px;border-radius:3px}
+a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.pill{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--hairline);border-radius:999px;background:var(--card)}
+.pill button,.btn{font:inherit;font-size:13px;color:var(--ink-soft);background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.pill button[aria-pressed=true],.pill button[aria-selected=true]{background:var(--ink);color:var(--sheet)}
+.btn{border:1px solid var(--hairline);background:var(--card)}
+.stack{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.opt{border:1px solid var(--hairline);border-radius:10px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.opt.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt>header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--hairline);color:var(--ink-muted);white-space:nowrap}
+.tag.red{color:var(--accent);border-color:var(--accent)}
+.opt>p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.opt>ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+.cap{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink-muted);text-transform:uppercase;margin-bottom:4px}
+.widths{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.widths{grid-template-columns:minmax(0,1fr)}}
+/* a frame holds the page at its real width, scaled down to fit */
+.fr{position:relative;overflow:hidden;border-radius:6px;outline:1px dashed var(--hairline);background:var(--desk)}
+.fw{position:absolute;left:0;top:0;transform-origin:0 0}
+.pane{display:none}.pane.on{display:block}
+.tabs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.16)}
+.tabs button{font-size:14px;padding:7px 14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border-top:1px solid var(--hairline);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink-soft)}
+.pane li{margin:3px 0}
+.pane p,.pane li{color:var(--ink-soft)}
+
+/* ============ the detail page, as drawn (real px) ============ */
+.win{background:var(--desk);position:relative}
+.top{height:56px;border-bottom:1px solid var(--hairline);background:var(--sheet);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font:600 16px Geist,sans-serif;color:var(--ink)}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.sealmark{width:32px;height:32px;background:var(--accent);border-radius:3px;color:var(--on-accent);display:grid;place-items:center;font:600 15px serif}
+.pg{margin:0 auto;background:var(--sheet);box-shadow:0 0 0 1px var(--hairline),0 24px 70px rgba(40,34,26,.08);padding:66px 56px 56px;position:relative}
+.ph .pg{padding:60px 16px 40px;box-shadow:none}
+.col{max-width:680px;margin:0 auto;width:100%}
+.back{font-size:14px;color:var(--ink-muted);margin-bottom:21px}
+.eb{display:flex;align-items:center;gap:8px;font:500 11px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.eb i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ttl{margin:16px 0 0;font:600 40px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-.015em;color:var(--ink)}
+.ph .ttl{font-size:30px}
+.dsc{margin:16px 0 0;font-size:20px;line-height:1.45;color:var(--ink-muted)}
+.ph .dsc{font-size:17px}
+.by{margin-top:24px;display:flex;align-items:center;gap:12px;font-size:14px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:12px 0}
+.by b{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-grid;place-items:center;font-weight:600}
+.by span{color:var(--ink-muted)}
+/* the hero frame, as built: hairline, soft corners, card paper, 20px padding (8px on a phone) */
+.hero{margin:36px auto 0;border:1px solid var(--hairline);border-radius:6px;background:var(--card);padding:20px;position:relative}
+.ph .hero{padding:8px}
+.hero svg{display:block;width:100%;height:auto;margin:0 auto}
+/* the width the hero takes, measured, written on it */
+.meas{position:absolute;top:-18px;left:0;right:0;display:flex;align-items:center;gap:6px;font:500 11px 'Geist Mono',monospace;color:var(--accent)}
+.meas:before,.meas:after{content:'';flex:1;height:1px;background:var(--accent)}
+/* the text that comes later, as grey lines, to show what the hero sits among */
+.body{margin-top:36px}
+.body .ln{height:11px;border-radius:3px;background:var(--tint);margin:0 0 13px}
+.body .note{font:500 11px 'Geist Mono',monospace;color:var(--ink-faint);letter-spacing:.06em;margin-bottom:10px}
+.inl{margin:26px auto;border:1px solid var(--hairline);border-radius:6px;background:var(--card);padding:16px;height:150px;display:grid;place-items:center;font:500 11px 'Geist Mono',monospace;color:var(--ink-faint);letter-spacing:.08em;
+  background-image:repeating-linear-gradient(135deg,transparent 0 9px,var(--tint) 9px 10px)}
+.more{margin-top:56px;border-top:1px solid var(--hairline);padding-top:40px;font:600 18px Geist,sans-serif}
+.gide{position:absolute;top:0;bottom:0;border-left:1px dashed var(--accent);opacity:.35;pointer-events:none}
+
+/* the drawing, redrawn */
+.cc text{font-family:Geist,sans-serif;fill:var(--ink)}
+.cc .m{font-family:'Geist Mono',monospace;fill:var(--ink-muted)}
+.cc .bx{fill:none;stroke:var(--ink);stroke-width:1}
+.cc .gl{filter:drop-shadow(0 0 3px var(--gold))}
+.cc .on{fill:var(--hi);stroke:var(--ink)}
+.cc .sq{fill:var(--tint);stroke:var(--ink-faint);stroke-width:.8}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<!-- ======================= 设计 ======================= -->
+<section class="pane on" id="p-design">
+  <div class="kicker">详情页 · 宽屏下的图 · round 1</div>
+  <h1>正文窄，图怎么办</h1>
+  <p class="lede">现在详情页一切都在 680px 一栏里，Commerce Center 的图在首页 1968 宽的窗口里是 <b>1198px</b>，进了详情页只剩 <b>638px</b>。四个选项都保留正文 680px 两边留白，只改图的宽度。图按真实像素画，缩小放进框里；红线标的是图框的实际宽度。</p>
+  <div class="bar">
+    <span class="kicker">窗口宽</span>
+    <div class="pill" id="wins"></div>
+    <button class="btn" id="theme">主题：跟随系统</button>
+  </div>
+  <div class="stack" id="opts"></div>
+</section>
+
+<!-- ======================= 说明 ======================= -->
+<section class="pane" id="p-notes">
+  <div class="kicker">说明</div>
+  <h1>调研：别人怎么处理窄正文里的宽图</h1>
+  <p>几乎所有长文排版都是同一个思路：<b>正文一栏窄（为了好读），图可以“破栏”（breakout）</b>，按图自己需要的宽度选一档。区别只在有几档、最宽到哪。</p>
+  <table>
+    <tr><th>谁</th><th>怎么做</th><th>和我们的关系</th></tr>
+    <tr><td><b>Apple News Format</b></td><td>图可以设 <code>ignoreDocumentMargin</code>：伸进文档的左右留白，“在大多数屏幕上满宽，但在 Mac 这种很宽的屏上不会无限变宽”；另一档 <code>ignoreViewportPadding</code> 才是贴满屏幕。Apple 也写明：屏幕再宽，栏数不加，只加两边留白。（<a href="https://developer.apple.com/documentation/applenews/positioning-the-content-in-your-article">Positioning the Content</a>，<a href="https://developer.apple.com/documentation/applenews/planning-the-layout-for-your-article">Planning the Layout</a>）</td><td>正好是选项 C 和 D 的区别：C = 伸到“纸”的边，D = 伸到屏幕边。Apple 默认推荐的是 C 这一档。</td></tr>
+    <tr><td><b>Medium</b></td><td>编辑器里每张图都能选摆放方式（正文宽 / 更宽 / 满屏）；图至少 1192px 宽才会出现全部选项。（<a href="https://help.medium.com/hc/en-us/articles/215679797-Images">Medium Help · Images</a>）</td><td>说明“宽图”是一档正常选项，而且宽的那档大概就在 1200px 左右，和我们首页上的 1198px 很接近。</td></tr>
+    <tr><td><b>WordPress (Gutenberg)</b></td><td>每个块可选 <code>alignwide</code>（比正文宽，不到屏幕边）和 <code>alignfull</code>（满屏）。（<a href="https://joshcollinsworth.com/adding-gutenberg-full-and-wide-width-image-support-to-your-wordpress-theme/">Josh Collinsworth</a>）</td><td>alignwide = 选项 B/C，alignfull = 选项 D。</td></tr>
+    <tr><td><b>Distill / R Markdown</b></td><td>科技文章常用的几档：<code>l-body</code>、<code>l-body-outset</code>（稍宽）、<code>l-page</code>（更宽）、<code>l-screen</code>（满屏）。（<a href="https://rstudio.github.io/distill/figures.html">Distill · Figure Layout</a>）</td><td>图表、架构图通常放 <code>l-page</code>，也就是“比正文宽、但在页面里”的那档。</td></tr>
+    <tr><td><b>CSS 做法</b></td><td>一个 CSS grid，命名几条线：<code>content</code>、<code>popout</code>、<code>feature</code>、<code>full</code>；元素用 <code>grid-column</code> 选一档，窄屏时外面几档自动收成 0。（<a href="https://ryanmulligan.dev/blog/layout-breakouts/">Ryan Mulligan · Layout Breakouts</a>，<a href="https://joshwcomeau.com/css/full-bleed/">Josh Comeau · Full-Bleed</a>，<a href="https://cloudfour.com/thinks/breaking-out-with-css-grid-layout/">Cloud Four</a>）</td><td>实现简单：详情页那一栏改成这种 grid，正文仍在 680，图选一档。手机上所有档自然变成同一个宽度。</td></tr>
+  </table>
+  <h2>四个选项按 Principles 排</h2>
+  <ol>
+    <li><b>C 满纸（推荐）</b>：图伸到纸的左右边距为止，和首页同一张图同样大。<i>5 同一结构复用</i>：同一张图在首页和详情页一样大，不会“点进去反而变小”；<i>1.2 改动最小</i>：只改图，纸、正文、More from 都不动；也是 Apple 的默认做法（伸到文档边，不到屏幕边）。代价：在 1968 宽时图比正文宽很多（1200 vs 680），左边缘不对齐，是一种“刻意的破栏”。</li>
+    <li><b>B 宽一档</b>：图最多 1000px，比正文两边各多 160。比现在大很多，又不会离正文太远。代价：在很宽的窗口里还是比首页小（1000 vs 1198），问题只是减轻。</li>
+    <li><b>A 现状</b>：一切对齐 680。最整齐，但就是你看到的问题。</li>
+    <li><b>D 出血到窗口</b>：图跨出纸，盖到两边的桌面上。最有冲击力，但打破了“纸放在桌上”的结构（纸是整站的骨架），而且图是线稿，不是照片，满屏没有好处。不推荐。</li>
+  </ol>
+  <h2>其他说明</h2>
+  <ul>
+    <li><b>手机</b>：四个选项在手机上完全一样，图都是屏幕宽减两边 16px（现在的样子）。手机图太大是另一个已知问题，不在这一轮。</li>
+    <li><b>高度上限不变</b>：PG-4 的“不高于窗口七成”继续有效；图变宽以后如果碰到高度上限，就按高度缩，居中。</li>
+    <li><b>以后正文里的图</b>：正文写出来后还会有更多图。用上面的 grid 做法，每张图可以选自己那档（大部分架构图用 C，小截图留在正文宽）。这一轮只定 hero 的规则，正文图的档位等写正文时再定。</li>
+    <li><b>点击放大</b>（Medium 那种 zoom）可以以后单独加，它补的是“图里字太小”，和这一轮的宽度是两件事。</li>
+  </ul>
+</section>
+
+<!-- ======================= spec 大纲 ======================= -->
+<section class="pane" id="p-outline">
+  <div class="kicker">spec 大纲</div>
+  <h1>details-page.md 要改的地方（以选项 C 为例）</h1>
+  <h2>Context</h2>
+  <ul><li>Column：正文那一栏，桌面上 680px，在纸的中间。</li><li>Sheet's width：纸去掉左右边距之后的宽度，首页的图也是这么宽。</li></ul>
+  <h2>Page</h2>
+  <ul>
+    <li><b>PG-2</b>（改）：way back、head、more from 在同一栏（column）里，左右边缘一致；hero 不再在这一栏里。</li>
+    <li><b>PG-4</b>（改）：hero 桌面上和纸一样宽（Sheet's width），也就是和首页同一张图一样大；窗口变宽它跟着变宽；正文那一栏不变。</li>
+    <li><b>PG-4-1</b>（不变）：桌面上不高于窗口约七成；碰到上限时按高度缩小、居中。</li>
+    <li><b>PG-4-2</b>（不变）：手机上和这一栏一样宽，不高于屏幕约六成。</li>
+  </ul>
+  <h2>留给 spec 的问题</h2>
+  <ul><li>hero 很宽时，head 是否也跟着往外放？（这一轮的建议：不跟，正文和 head 留在 680）</li></ul>
+</section>
+
+<!-- ======================= 决策 ======================= -->
+<section class="pane" id="p-decisions">
+  <div class="kicker">决策</div>
+  <h1>决策记录</h1>
+  <h2>Round 1 · 2026-12-21 · 首版</h2>
+  <p>起因：宽屏下详情页的图被正文那一栏（680px）限住，Commerce Center 的图在首页 1198px、详情页 638px。Mars 喜欢正文两边留白，问图怎么处理。</p>
+  <table>
+    <tr><th></th><th>是什么</th><th>好处</th><th>代价</th></tr>
+    <tr><td><b>A 现状</b></td><td>图和正文同宽 680</td><td>最整齐</td><td>宽屏下图比首页小一半</td></tr>
+    <tr><td><b>B 宽一档</b></td><td>图最多 1000，正文 680</td><td>明显变大，离正文不远</td><td>很宽时仍比首页小</td></tr>
+    <tr><td><b>C 满纸</b>（推荐）</td><td>图和纸的内容区同宽，= 首页大小</td><td>同一张图哪里都一样大；Apple 默认做法</td><td>很宽时图和正文宽度差很多</td></tr>
+    <tr><td><b>D 出血</b></td><td>图跨出纸到窗口边</td><td>最有冲击力</td><td>打破纸和桌面的结构</td></tr>
+  </table>
+  <p><b>还没定</b>：选哪个。</p>
+</section>
+
+<nav class="pill tabs" role="tablist" aria-label="Tabs">
+  <button role="tab" data-p="design" aria-selected="true">设计</button>
+  <button role="tab" data-p="notes" aria-selected="false">说明</button>
+  <button role="tab" data-p="outline" aria-selected="false">spec 大纲</button>
+  <button role="tab" data-p="decisions" aria-selected="false">决策</button>
+</nav>
+</div>
+
+<script>
+{
+/* ---------- the Commerce Center drawing, redrawn in simple shapes (640×344) ---------- */
+const row=(labels,y,x0,w,gap,h,cls)=>labels.map((label,index)=>{const x=x0+index*(w+gap);return `<rect class="bx ${index===0&&cls?cls:''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/><text x="${x+w/2}" y="${y+h/2+3.5}" font-size="9.5" text-anchor="middle"${index===0&&cls?' style="fill:#1b1a18"':''}>${label}</text>`}).join('');
+const squares=()=>Array.from({length:26},(_,index)=>`<rect class="sq" x="${44+index*21.6}" y="296" width="14" height="14" rx="2"/>`).join('');
+const drawing=()=>`<svg class="cc" viewBox="0 0 640 344" role="img" aria-label="Commerce Center figure">
+<text class="m" x="44" y="40" font-size="8" letter-spacing="1">WHO IT SERVES</text>
+${row(['Small business','Mid-market','Enterprise','Several countries'],50,44,125,20.67,24)}
+<path d="M343 78v14m-4-4 4 4 4-4" stroke="var(--ink-muted)" fill="none"/>
+<g class="gl"><rect class="bx" x="44" y="96" width="562" height="110" rx="3" stroke-width="1.5"/></g>
+<text x="60" y="117" font-size="10" font-weight="600">Shell</text><text x="100" y="117" font-size="9.5" fill="var(--ink-muted)">reads each merchant's entitlements, loads each part at runtime</text>
+${row(['Onboarding','Payments','Transactions','Dashboards','Users'],130,60,98,10,28,'on')}
+<text class="m" x="60" y="190" font-size="8.5">Onboarding: one entry point that says where you stand and what to do next</text>
+<rect class="bx" x="44" y="220" width="562" height="26" rx="2"/><text x="325" y="237" font-size="9.5" text-anchor="middle">Shared component library and design tokens</text>
+<rect class="bx" x="44" y="256" width="562" height="26" rx="2"/><text x="325" y="273" font-size="9.5" text-anchor="middle">Backend-for-frontend</text>
+${squares()}
+<text x="44" y="330" font-size="10">Domain services, across the payment stacks</text>
+</svg>`;
+
+/* ---------- the page, at a window width, for one option ---------- */
+const COLUMN=680, SHEET_PAD=56, WIDE=1000;
+const sheetWidth=win=>Math.max(560,win*2/3);
+const heroWidth=(option,win)=>{const inner=sheetWidth(win)-SHEET_PAD*2;
+  switch(option){case 'A':return Math.min(COLUMN,inner);case 'B':return Math.min(WIDE,inner);case 'C':return inner;case 'D':return win-48;default:throw new Error(option)}};
+const lines=(count,last)=>Array.from({length:count},(_,index)=>`<div class="ln" style="width:${index===count-1?last:100}%"></div>`).join('');
+const head=()=>`<div class="back">← Work</div><div class="eb"><i></i>Platform - Commerce Center</div>
+<h2 class="ttl">The groundwork behind a 0 → 1 platform</h2>
+<p class="dsc">Owned multiple critical parts during the initial build, delivering foundations that later teams relied on. Brought the portal from inception to its first live merchant in production.</p>
+<div class="by"><b>M</b>Mars Chu <span>·</span><span>Updated Dec 20, 2026</span></div>`;
+const page=(option,win,windowHeight)=>{
+  const sheet=sheetWidth(win), hero=heroWidth(option,win);
+  /* PG-4-1: never taller than 70% of the window; the drawing is 640×344 inside 20px padding */
+  const capWidth=(windowHeight*0.7-40)*640/344+40;
+  const shown=Math.min(hero,capWidth);
+  const heroStyle=option==='D'?`width:${hero}px;margin-left:calc(50% - ${hero/2}px)`:`width:${hero}px;margin-left:calc(50% - ${hero/2}px)`;
+  const svgStyle=shown<hero?`max-width:${shown-40}px`:'';
+  return `<div class="win" style="width:${win}px"><div class="top" style="padding:0 ${(win-sheet)/2+24}px"><span class="brand"><i></i>Mars</span><span class="sealmark">纸</span></div>
+<div class="pg" style="width:${sheet}px">
+<div class="col">${head()}</div>
+<div class="hero" style="${heroStyle}"><div class="meas">${Math.round(hero)}px</div>${drawing().replace('<svg ',`<svg style="${svgStyle}" `)}</div>
+<div class="col body"><div class="note">以后的正文（这里用灰线代替）</div>${lines(4,62)}</div>
+<div class="col more">More from my work</div>
+</div></div>`};
+const phone=()=>`<div class="win ph" style="width:390px"><div class="top" style="padding:0 16px;height:50px"><span class="brand"><i></i>Mars</span><span class="sealmark">纸</span></div>
+<div class="pg" style="width:390px"><div class="col">${head()}</div><div class="hero"><div class="meas">${390-32}px</div>${drawing()}</div><div class="col body"><div class="note">以后的正文</div>${lines(4,62)}</div></div></div>`;
+
+const OPTIONS=[
+  ['C','满纸 · 和首页一样大',true,'图伸到纸的左右边距为止（纸宽减两边 56px），正文和 head 仍是 680。同一张图在首页和详情页一样大。Apple News 的默认做法：伸到文档边，不到屏幕边。'],
+  ['B','宽一档 · 最多 1000',false,'图最多 1000px（正文两边各多出 160），纸不够宽时就到纸的边。比现在大很多，又不离正文太远；但在很宽的窗口里仍比首页小。'],
+  ['A','现状 · 和正文同宽',false,'一切都在 680 一栏里（PG-2）。最整齐，但这就是 Mars 看到的问题：宽屏下图被缩小。'],
+  ['D','出血 · 到窗口边',false,'图跨出纸，盖到两边的桌面上（Medium full width / alignfull）。最有冲击力，但打破了纸放在桌面上的结构，线稿也不需要满屏。'],
+];
+const WINDOWS=[[1280,800],[1440,900],[1968,1100]];
+let current=2;
+
+const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
+const render=()=>{const [win,height]=WINDOWS[current];
+  document.getElementById('opts').innerHTML=OPTIONS.map(([key,name,recommended,text],index)=>`<article class="opt${recommended?' rec':''}"><header><h3>${key} · ${name}</h3><span class="tag${recommended?' red':''}">${recommended?'推荐 · ':''}第 ${index+1}</span></header><p>${text}</p>
+  ${(desktop=>recommended?`<div class="widths">${desktop}${frame('手机 · 390 · 四个选项一样',390,phone())}</div>`:desktop)(frame(`桌面 · ${win}×${height} 窗口 · 图框 ${Math.round(heroWidth(key,win))}px · 正文 680px`,win,page(key,win,height)))}</article>`).join('');
+  fit()};
+const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
+  const scale=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${scale})`;fr.style.height=fw.offsetHeight*scale+'px'});
+
+const wins=document.getElementById('wins');
+wins.innerHTML=WINDOWS.map(([w],index)=>`<button data-i="${index}" aria-pressed="${index===current}">${w}${w===1968?'（你的截图）':''}</button>`).join('');
+wins.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;current=+button.dataset.i;
+  wins.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render()});
+
+render();
+new ResizeObserver(fit).observe(document.body);
+document.fonts&&document.fonts.ready.then(fit);
+
+/* ---------- controls ---------- */
+const root=document.documentElement,themeBtn=document.getElementById('theme');
+const THEMES=[[undefined,'跟随系统'],['paper','纸 paper'],['ink','墨 ink']];let ti=0;
+themeBtn.addEventListener('click',()=>{ti=(ti+1)%3;const [t,n]=THEMES[ti];if(t)root.dataset.theme=t;else delete root.dataset.theme;themeBtn.textContent='主题：'+n});
+const tb=[...document.querySelectorAll('[role=tab]')];
+const setP=p=>{tb.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));try{sessionStorage.setItem('dw-pane',p)}catch(e){};fit()};
+tb.forEach(b=>b.addEventListener('click',()=>{setP(b.dataset.p);window.scrollTo(0,0)}));
+try{const p=sessionStorage.getItem('dw-pane');if(p)setP(p)}catch(e){}
+}
+</script>
+</body>
+</html>
