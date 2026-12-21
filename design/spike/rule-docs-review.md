@@ -331,3 +331,5 @@ Status: awaiting owner review
   - 文件夹默认只有一个 README，人和 agent 都读。只有 README 的读者用不着 agent 规则时，才另拆一份 AGENTS.md，比如 `reviews/`。`doc-style.md` 的文档类型表补上「文件夹的 AGENTS.md」一行。
   - 图和字体：按建议，删掉 `AGENTS.md` › Page structure 里那两句。
   - `design/brainstorm/` 整个删掉，另开 thread 做。
+  - `e2e/` 留在根目录，不搬进 `test/`。
+- **UI Workflow 放哪**：不做成 skill，留在 `AGENTS.md`。只留它独有的规则：先设计、后 spec、再实现的顺序，PR 的形状，浏览器检查是例外，按 mockup 一模一样地做。skill 和 `design/README.md` 已经写过的步骤改成指针。要不要挪去 `.claude/rules/`，由 #162 决定。
