@@ -9,10 +9,9 @@
   - Work: `risk-dashboard`, `email-v2` and `commerce-center`.
 - Not found page: the page the site shows at an address it doesn't have. It reads **This page could not be found.**
 - The case's section: the section of the home page whose box shows the case.
-- Header: a bar at the top of the page with the brand and the seal.
 - Way back: a link from a detail page back to the home page, named after the case's section.
 - Spot you left: how far down the home page was scrolled when you clicked View more there.
-- Sheet, fireworks, themes and the seal: as on the home page ([home.md](./home.md)).
+- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares ([common/page-skeleton.md](./common/page-skeleton.md)).
 - Box name: the name on the case's box's seal strip, without a project's stage, such as **Engineering**, **Diary to Paint** or **App - Risk Dashboard**.
 - Page - parts, from top to bottom:
   - Way back, above the head.
@@ -32,10 +31,7 @@
 
 ## Header
 
-- **HD-1** The header stays at the top while you scroll.
-- **HD-2** The header shows, from left to right, as on the home page:
-  - **HD-2-1** the brand, which leads to the home page: on desktop a red dot and **Mars**, on a phone only the red dot;
-  - **HD-2-3** the seal: pressing it switches the whole page to the other theme, the fireworks included, as on the home page (home.md TH-1, TH-2).
+- **HD-1** The header shows only the brand and the seal, with no links of its own between them (page-skeleton.md HD-2).
 
 ## Page
 
@@ -57,7 +53,7 @@
 
 ## More from
 
-- **MORE-1** More from's heading names the case's section. It reads **More from Mars Workbench** on a product case's page, **More projects** on a project's and **More from my work** on a work case's.
+- **MORE-1** More from's heading names the case's section. It reads **More from Mars Workbench** on a product case's page, **More from my projects** on a project's and **More from my work** on a work case's.
 - **MORE-2** Under its heading, more from shows every other case of the case's section, in the order the section shows them. Each has its drawing, its box name, its title and its description:
   - **MORE-2-1** desktop: side by side in one row, each a third of the column's width. Their drawings sit in frames of one height, so their box names line up. With two cases, the last third stays empty;
   - **MORE-2-2** phone: one under the other, each a row with a small drawing on the left and its words beside it.
@@ -65,9 +61,7 @@
 
 ## Fireworks
 
-- **FW-1** Fireworks go off in the background, as on the home page (home.md FW-1, FW-3, FW-5, FW-6, MO-9 and MO-10). Where they go off:
-  - **FW-1-1** desktop: only in the margins on either side of the sheet;
-  - **FW-1-2** phone: never on the head, the hero, more from or the header, neither where a firework bursts nor along the trail it rises on.
+- **FW-1** On a phone, fireworks never go off on the head, the hero or more from (page-skeleton.md FW-7-2).
 
 ## Actions
 
@@ -76,7 +70,7 @@
 | A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (display-box.md BOX-8-1, ADDR-1) |
 | A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (home.md SEC-9-3) |
 | A3 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
-| A4 | Go to the home page | click the brand | the home page opens at its top (HD-2-1) |
+| A4 | Go to the home page | click the brand | the home page opens at its top (page-skeleton.md HD-2-1) |
 
 ## Rules
 
@@ -91,7 +85,7 @@
   - **J1-2** scroll to the end: **More from Mars Workbench** shows the other three cases (MORE-2)
   - **J1-3** click **Where should the app go?** (A3): its page opens at its top
   - **J1-4** click the way back above the head (A2): the home page opens at the spot left in J1-1, though J1-3 went to another case (R1)
-  - **J1-5** scroll to Projects and click View more on the Diary to Paint box (A1): `/details/diary-to-paint` opens; **More projects** shows the other three projects
+  - **J1-5** scroll to Projects and click View more on the Diary to Paint box (A1): `/details/diary-to-paint` opens; **More from my projects** shows the other three projects
   - **J1-6** click the way back at the page's end (A2): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the Systems box (A1): `/details/email-v2` opens; **More from my work** shows the other two cases
   - **J1-7** click the brand (A4): the home page opens at its top
   - **J1-8** open `/details/risk-dashboard` from its address and click the way back (A2): the home page opens with Work's title just below the header

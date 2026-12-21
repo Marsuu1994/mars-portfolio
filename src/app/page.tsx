@@ -1,7 +1,4 @@
-import {Fireworks} from '@/components/ui/fireworks/Fireworks';
-import {PageChrome} from '@/components/site/page-shell/PageChrome';
 import {ProjectsSection} from '@/components/site/projects-section/ProjectsSection';
-import {Sheet} from '@/components/ui/page-frame/Sheet';
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
@@ -91,13 +88,8 @@ export default function HomePage() {
     <>
       {/* The browser's Back restoring the page forgets the spot left */}
       <ForgetSpotOnRestore />
-      <Fireworks />
-      <PageChrome sections={SECTIONS}>
-        <Sheet>
-          {/* The one Coming soon banner every display box on the page shares */}
-          <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
-        </Sheet>
-      </PageChrome>
+      {/* The one Coming soon banner every display box on the page shares */}
+      <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
       {/* Back from a detail page: open where the reader left, before the
           first paint; it comes last so the page above it is laid out */}
       <OpenAtSpotLeft />

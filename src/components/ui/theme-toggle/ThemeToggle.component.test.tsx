@@ -1,4 +1,4 @@
-// Spec: design/specs/home.md
+// Spec: design/specs/common/page-skeleton.md
 import {describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -57,7 +57,7 @@ const expectTheme = async (theme: Theme) => {
 };
 
 describe('ThemeToggle', () => {
-  it('home:ST-1 home:ST-1-1 home:ST-1-2 home:TH-1 the page opens in the system theme, and the seal shows 墨 in paper and 纸 in ink', async () => {
+  it('page-skeleton:ST-1 page-skeleton:ST-1-1 page-skeleton:ST-1-2 page-skeleton:TH-1 the page opens in the system theme, and the seal shows 墨 in paper and 纸 in ink', async () => {
     for (const theme of [Theme.Paper, Theme.Ink]) {
       await commands.emulateMedia({colorScheme: SCHEME[theme]});
       const {unmount} = await renderSeal();
@@ -68,7 +68,7 @@ describe('ThemeToggle', () => {
     }
   });
 
-  it('home:ST-2 until the seal is pressed, the page follows a change of the system setting', async () => {
+  it('page-skeleton:ST-2 until the seal is pressed, the page follows a change of the system setting', async () => {
     await renderSeal();
     await expectTheme(Theme.Paper);
     await commands.emulateMedia({colorScheme: 'dark'});
@@ -77,7 +77,7 @@ describe('ThemeToggle', () => {
     await expectTheme(Theme.Paper);
   });
 
-  it('home:ST-3 home:TH-2 pressing the seal switches the page to the other theme, which stays when the system setting changes', async () => {
+  it('page-skeleton:ST-3 page-skeleton:TH-2 pressing the seal switches the page to the other theme, which stays when the system setting changes', async () => {
     await renderSeal();
     await userEvent.click(seal());
     await expectTheme(Theme.Ink);
@@ -90,7 +90,7 @@ describe('ThemeToggle', () => {
     await expectTheme(Theme.Paper);
   });
 
-  it('home:TH-3 home:TH-3-1 home:TH-3-2 home:A6 home:MO-4 home:MO-4-1 home:MO-4-2 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {
+  it('page-skeleton:TH-3 page-skeleton:TH-3-1 page-skeleton:TH-3-2 page-skeleton:A2 page-skeleton:MO-4 page-skeleton:MO-4-1 page-skeleton:MO-4-2 pointing at the seal shows its hint with no wait, and turns and grows the seal a little over about 0.25 s, then back when the pointer leaves, on desktop; a phone shows neither', async () => {
     await renderSeal();
     const atRest = sealPose();
     const {scale: scaleAtRest, turn: turnAtRest} = atRest;
@@ -127,7 +127,7 @@ describe('ThemeToggle', () => {
     await expect.poll(sealPose).toEqual(atRest);
   });
 
-  it("home:TH-3 home:TH-3-1 home:TH-3-2 the seal's hint shows when the seal has keyboard focus, on desktop; never on a phone", async () => {
+  it("page-skeleton:TH-3 page-skeleton:TH-3-1 page-skeleton:TH-3-2 the seal's hint shows when the seal has keyboard focus, on desktop; never on a phone", async () => {
     await renderSeal();
     await userEvent.tab();
     expect(document.activeElement).toBe(seal().element());
@@ -135,7 +135,7 @@ describe('ThemeToggle', () => {
     expect(hintShown()).toBe(!isPhone());
   });
 
-  it('home:MO-4 home:MO-4-3 on both screens, the seal shrinks a little while pressed, and is back as it was once let go', async () => {
+  it('page-skeleton:MO-4 page-skeleton:MO-4-3 on both screens, the seal shrinks a little while pressed, and is back as it was once let go', async () => {
     await renderSeal();
     const atRest = sealPose();
     await commands.holdPointer('button');
@@ -146,7 +146,7 @@ describe('ThemeToggle', () => {
     await expect.poll(sealPose, {timeout: 2000}).toEqual(atRest);
   });
 
-  it("home:MO-6 the seal's hint fades in over about 0.2 s, and out the same way, on desktop", async () => {
+  it("page-skeleton:MO-6 the seal's hint fades in over about 0.2 s, and out the same way, on desktop", async () => {
     if (isPhone()) return;
     await renderSeal();
     await userEvent.hover(seal());
@@ -159,7 +159,7 @@ describe('ThemeToggle', () => {
     await expectMotion(() => hint, {name: 'tooltip-out', duration: 200});
   });
 
-  it('home:MO-3 home:A4 pressing the seal plays a stamp of about 0.4 s, then the seal is back as it was', async () => {
+  it('page-skeleton:MO-3 page-skeleton:A1 pressing the seal plays a stamp of about 0.4 s, then the seal is back as it was', async () => {
     await renderSeal();
     const atRest = transformOf(face());
     await userEvent.click(seal());
@@ -169,7 +169,7 @@ describe('ThemeToggle', () => {
     expect(transformOf(face())).toBe(atRest);
   });
 
-  it('home:MO-3-1 home:MO-4-4 home:MO-6-1 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
+  it('page-skeleton:MO-3-1 page-skeleton:MO-4-4 page-skeleton:MO-6-1 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderSeal();
     const {scale: scaleAtRest, turn: turnAtRest} = sealPose();

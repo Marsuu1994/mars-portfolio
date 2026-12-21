@@ -128,9 +128,9 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
       'Painting what I wrote down',
     );
     spot = await spotLeft(page);
-    await expect(moreFrom(page, 'More projects').getByRole('link')).toHaveCount(
-      3,
-    );
+    await expect(
+      moreFrom(page, 'More from my projects').getByRole('link'),
+    ).toHaveCount(3);
   });
 
   await test.step('details-page:A2 details-page:A1 click the way back at the page’s end: the home page opens at the spot left; then View more on the Systems box: its page opens, with the other two cases', async () => {

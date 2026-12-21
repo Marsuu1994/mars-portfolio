@@ -58,7 +58,7 @@ export const DETAIL_GROUPS: readonly DetailGroup[] = [
   {
     section: SectionId.Projects,
     backLabel: 'Projects',
-    moreHeading: 'More projects',
+    moreHeading: 'More from my projects',
     entries: entriesOf(PROJECTS),
   },
   {

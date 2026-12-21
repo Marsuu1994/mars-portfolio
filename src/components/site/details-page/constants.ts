@@ -1,8 +1,5 @@
 import {classNames} from '@/components/ui/classNames';
 
-/** The brand's accessible name on a detail page, where it leads to the home page */
-export const DETAILS_BRAND_LABEL = 'Mars, home page';
-
 /** Who wrote every detail page, and the letter on their avatar */
 export const AUTHOR_NAME = 'Mars Chu';
 export const AUTHOR_INITIAL = 'M';

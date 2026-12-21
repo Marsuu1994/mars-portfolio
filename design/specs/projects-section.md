@@ -2,7 +2,7 @@
 
 ## Context
 
-- Projects section: the third section of the home page, titled **Projects**. Its link in the header reads **Projects**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
+- Projects section: the third section of the home page, titled **Projects**. Its link in the header reads **Projects**. The page around it, with its header and its rail on the right on desktop, is in [home.md](./home.md); its sheet, fireworks and themes are in [common/page-skeleton.md](./common/page-skeleton.md).
 - Section - parts, from top to bottom:
   - Title line: the title, **Projects**, with View all at its right end once there are more than four projects.
   - Tagline: one line under the title, in the section's content file.

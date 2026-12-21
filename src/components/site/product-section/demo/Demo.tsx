@@ -8,7 +8,7 @@ interface DemoProps {
 
 /**
  * The demo video, with its caption under it, in small mono text (spec
- * CAP-1). On a phone, fireworks keep off it (home spec FW-7).
+ * CAP-1). On a phone, fireworks keep off it (home spec FW-8).
  */
 export const Demo = ({demo: {videos, caption}}: DemoProps) => (
   <figure {...FIREWORKS_AVOID_PROPS} className="m-0 flex flex-col gap-2">

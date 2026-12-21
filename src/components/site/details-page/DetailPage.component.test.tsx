@@ -1,4 +1,5 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/common/page-skeleton.md
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -22,6 +23,7 @@ import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {ViewMore} from '@/components/ui/display-box/ViewMore';
 import {RETURN_KEY, SPOT_KEY} from '@/components/ui/spot-left/constants';
 import {DetailPage} from './DetailPage';
+import {PageSkeleton} from '@/components/site/page-shell/PageSkeleton';
 import {BACK_TO} from './constants';
 import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
@@ -38,7 +40,7 @@ const PAGES = [
     slug: 'diary-to-paint',
     back: 'Projects',
     sectionHref: '/#projects',
-    moreHeading: 'More projects',
+    moreHeading: 'More from my projects',
   },
   {
     slug: 'email-v2',
@@ -65,9 +67,13 @@ const ALL_SLUGS = SECTION_SLUGS.flat();
 /** A desktop window too short for a drawing as wide as the column */
 const SHORT_DESKTOP = {width: 1280, height: 520};
 
-/** A detail page, as its route renders it */
+/** A detail page, as its route renders it, on the page skeleton */
 const renderDetailPage = (slug: string) =>
-  render(<DetailPage {...detailPageOf(slug)!} />);
+  render(
+    <PageSkeleton isHome={false}>
+      <DetailPage {...detailPageOf(slug)!} />
+    </PageSkeleton>,
+  );
 
 const content = (slug: string) => detailPageOf(slug)!;
 
@@ -119,7 +125,7 @@ const expectHeroCapped = async () => {
 };
 
 describe('detail page', () => {
-  it('details-page:HD-1 details-page:HD-2 details-page:HD-2-1 the header stays at the top while scrolling, and shows the brand, leading home, with Mars beside its red dot on desktop and only the dot on a phone', async () => {
+  it('details-page:HD-1 page-skeleton:HD-1 page-skeleton:HD-2-1 the header shows only the brand, leading home, and the seal, and stays at the top while scrolling; the brand has Mars beside its red dot on desktop and only the dot on a phone', async () => {
     await renderDetailPage(PROJECT_PAGE.slug);
     const brand = page.getByRole('link', {name: 'Mars, home page'}).element();
     expect(brand.getAttribute('href')).toBe('/');
@@ -251,7 +257,7 @@ describe('detail page', () => {
     });
   });
 
-  it('details-page:HD-2-3 pressing the seal switches the whole page to the other theme', async () => {
+  it('page-skeleton:TH-2 pressing the seal switches the whole detail page to the other theme', async () => {
     await renderDetailPage(WORK_PAGE.slug);
     expect(pageIsInk()).toBe(false);
     await userEvent.click(seal());
@@ -414,7 +420,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:FW-1 details-page:FW-1-1 details-page:FW-1-2 fireworks go off only beside the sheet on desktop, and never on the head, the hero, more from or the header on a phone', async () => {
+  it('details-page:FW-1 page-skeleton:FW-7-1 page-skeleton:FW-7-2 fireworks go off only beside the sheet on desktop, and on a phone never on the head, the hero, more from or the header', async () => {
     await renderDetailPage(PROJECT_PAGE.slug);
     if (isPhone()) await scrollToInstantly(maxScroll());
     await expect.poll(() => drawnPixels(), {timeout: 5000}).toBeGreaterThan(0);
