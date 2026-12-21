@@ -288,3 +288,13 @@ Status: awaiting owner review
   - `AGENTS.md › Merge` 改成「owner 同意合并」时合并。同意可以是「合并」、"merge" 或意思相同的话，session 自己判断，拿不准就问。
   - 再加一句例外：owner 要 handoff，就是同意合并 design PR。
   - `design-handoff` 第 2 步：不等 owner 同意就合 design PR，照 `Merge` 的第 1 到 3 步做，跳过第 4 步，不归档。
+- **issue**（› 重复或矛盾 › 8，以及 `Version Control` 里关于 issue 的两处）：
+  - 一个想法一个 issue，像 epic。design PR、spike PR、build PR 都挂在它下面。
+  - 每个 PR 都写它涉及的 issue：做完的写 `Closes #n`，只做了一部分的写 `Refs #n`。
+  - 写 `Refs #n` 的 PR 合并后，session 查这个 issue 是否都做完了。做完了就关掉，没做完就在 issue 上写还剩什么。
+  - 改 harness 照旧先问 owner，`Version Control › A harness change` 不动。
+- **label**：
+  - 只留五个：`idea`（以后的想法，还没排期）、`design`（正在做的想法，从设计到建好）、`enhancement`、`harness`、`bug`。
+  - `question` 改名成 `idea`。一个想法开始做时，它的 issue 从 `idea` 换成 `design`。
+  - 删掉 `feature-spec`、`feature-implement`、`accessibility`、`doc-growth`，以及 GitHub 自带、从没用过的六个。
+  - 改 label 的同时，开一个 `idea` issue：把 /details 做成 gallery，用数据库和后台页面动态添加 portfolio 的 display box。
