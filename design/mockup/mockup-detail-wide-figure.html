@@ -128,6 +128,8 @@ th{font-weight:600;color:var(--ink-soft)}
 .crumb{color:var(--ink-soft)}
 .slash{color:var(--ink-faint)}
 .chip{position:absolute;top:10px;left:10px;z-index:1;font-size:13px;color:var(--ink-soft);background:var(--sheet);border:1px solid var(--hairline);border-radius:999px;padding:3px 10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
 .gide{position:absolute;top:0;bottom:0;border-left:1px dashed var(--accent);opacity:.35;pointer-events:none}
 
 /* the drawing, redrawn */
@@ -144,9 +146,9 @@ th{font-weight:600;color:var(--ink-soft)}
 
 <!-- ======================= 设计 ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">详情页 · 宽屏下的图 · round 3</div>
-  <h1>图在最上面，返回放哪</h1>
-  <p class="lede">图放在最上面（round 2），宽度和首页一样。Round 2 的三种返回（桌面左边、桌面半高、纸的左边）都不好看，这一轮查了别人在这种情况下把返回放哪，画了三种。每种都配了手机。红线标的是图框的实际宽度。</p>
+  <div class="kicker">详情页 · 宽屏下的图 · round 4</div>
+  <h1>图最大多宽</h1>
+  <p class="lede">返回用 R3-a（在顶栏里）。这一轮只看图的最大宽度，三种并排：1 跟着纸变宽，2 最多 1200，3 最多 1000。纸的内容区比上限窄的时候，三种一样宽，所以 1440 宽时看不出区别；到 1680 宽，3 开始变窄；超过 1968，2 也开始停住。可以切换窗口宽，2560 是大显示器。</p>
   <div class="bar">
     <span class="kicker">窗口宽</span>
     <div class="pill" id="wins"></div>
@@ -214,12 +216,20 @@ th{font-weight:600;color:var(--ink-soft)}
 <section class="pane" id="p-decisions">
   <div class="kicker">决策</div>
   <h1>决策记录</h1>
+  <h2>Round 4 · 2026-12-21 · 图最大多宽</h2>
+  <p>Mars：「r3-a 没问题，返回就这样，然后我想这个大图也不要过于大了，你再给我看看 side by side 1. 页面 width 2. 1200px，3. 1000px，我看看效果」</p>
+  <ul>
+    <li><b>选了</b>：R3-a，返回在顶栏里（● Mars ｜ ← Work）。</li>
+    <li><b>画了三种图宽并排</b>：1 纸的内容区宽，没有上限；2 最多 1200；3 最多 1000。图停住时在纸上居中。</li>
+    <li><b>注意</b>：纸是窗口的 2/3，内容区再减 112px。窗口 1968 时内容区正好 1200，所以 1 和 2 在 1968 以下完全一样；3 从大约 1668 宽开始比另外两个窄。</li>
+    <li><b>还没定</b>：选哪个上限。首页同一张图没有上限，选 2 或 3 的话，在大屏上详情页的图会比首页小。</li>
+  </ul>
   <h2>Round 3 · 2026-12-21 · 返回放哪</h2>
   <p>Mars：「返回这么看好丑，你再 search 一下看看还有没有什么返回的设计，在这种情况怎么放」</p>
   <ul>
     <li><b>去掉</b>：round 2 的 R2-a（桌面左边、对齐图顶）、R2-c（桌面左边、窗口半高）、R2-b（纸的左边、图上面）都不好看。</li>
     <li><b>画了三种</b>：R3-a 放进顶栏（● Mars ｜ ← Work，推荐）；R3-b 并进图下面的 eyebrow，变成面包屑 ← Work / Platform - Commerce Center；R3-c 压在图框左上角。</li>
-    <li><b>推荐 R3-a</b>：顶栏本来就在，返回进去不多占纸上的地方，纸上第一样东西就是图；滚到哪里都能返回；手机上的顶栏本来也要显示返回（#158 定过）。代价：#159 定的「顶栏和首页一样只有品牌」要改。</li>
+    <li><b>结果</b>：Mars 选了 R3-a（round 4）。<b>推荐 R3-a</b>：顶栏本来就在，返回进去不多占纸上的地方，纸上第一样东西就是图；滚到哪里都能返回；手机上的顶栏本来也要显示返回（#158 定过）。代价：#159 定的「顶栏和首页一样只有品牌」要改。</li>
     <li><b>不变</b>：页尾的 ← Back to Work；返回仍然回到首页离开时的位置。</li>
   </ul>
   <h2>Round 2 · 2026-12-21 · 图放最上面</h2>
@@ -290,25 +300,29 @@ const rest=(option)=>`<div class="col" style="margin-top:36px">${head(option)}</
 <div class="col body"><div class="note">以后的正文（这里用灰线代替）</div>${lines(4,62)}</div>
 <div class="col more">More from my work</div><div class="col back" style="margin-top:26px">${ARROW} Back to Work</div>`;
 const topBar=(option,padding,height)=>`<div class="top" style="padding:0 ${padding}px;height:${height}px"><span class="brand"><i></i>Mars${option==='header'?`<span class="bar-sep"></span><span class="bar-back">${ARROW} Work</span>`:''}</span><span class="sealmark">纸</span></div>`;
-const page=(option,win,windowHeight)=>{
-  const sheet=sheetWidth(win), hero=heroWidth('C',win);
-  return `<div class="win" style="width:${win}px">${topBar(option,(win-sheet)/2+24,56)}
-<div class="pg" style="width:${sheet}px">${heroBlock(option,hero,windowHeight)}${rest(option)}</div></div>`};
-const phone=option=>`<div class="win ph" style="width:390px">${topBar(option,16,50)}
-<div class="pg" style="width:390px">${heroBlock(option,0,0)}${rest(option)}</div></div>`;
+/* round 4: the way back in the header (R3-a, picked); how wide the drawing gets at most */
+const CAPS={sheet:Infinity,'1200':1200,'1000':1000};
+const figureWidth=(cap,win)=>Math.min(CAPS[cap],sheetWidth(win)-SHEET_PAD*2);
+const page=(cap,win,windowHeight)=>{
+  const sheet=sheetWidth(win), hero=figureWidth(cap,win);
+  return `<div class="win" style="width:${win}px">${topBar('header',(win-sheet)/2+24,56)}
+<div class="pg" style="width:${sheet}px"><div style="display:flex;justify-content:center">${heroBlock('header',hero,windowHeight)}</div>${rest('header')}</div></div>`};
+const phone=()=>`<div class="win ph" style="width:390px">${topBar('header',16,50)}
+<div class="pg" style="width:390px">${heroBlock('header',0,0)}${rest('header')}</div></div>`;
 
 const OPTIONS=[
-  ['header','返回放进顶栏',true,'返回放在顶栏里，Mars 的右边，中间一条细竖线：<b>● Mars ｜ ← Work</b>。纸上第一样东西就是图。顶栏一直在，所以滚到哪里都能返回。这是 Apple 的做法：导航栏左边放返回，写的是上一页的名字。'],
-  ['crumb','返回并进 eyebrow（面包屑）',false,'图下面那行 eyebrow 变成一条面包屑：<b>← Work / Platform - Commerce Center</b>，Work 可以点。不多加任何东西，原来的红点让给了箭头。返回贴着标题，是 Smashing 说的「挨着主标题」的位置。'],
-  ['corner','返回压在图的左上角',false,'返回做成一个小标签，压在图框的左上角（像看图时左上角的返回）。最显眼，但像是图的一部分，不像页面的返回。Smashing 也提到放在大图上会让人以为它属于那张图。'],
+  ['sheet','1 · 纸的内容区宽','图跟着纸变宽，纸宽减两边 56px，没有上限。'],
+  ['1200','2 · 最多 1200px','纸比 1200 宽时，图停在 1200，居中。'],
+  ['1000','3 · 最多 1000px','纸比 1000 宽时，图停在 1000，居中。'],
 ];
-const WINDOWS=[[1280,800],[1440,900],[1968,1100]];
+const WINDOWS=[[1440,900],[1680,1000],[1968,1100],[2560,1400]];
 let current=2;
 
 const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
 const render=()=>{const [win,height]=WINDOWS[current];
-  document.getElementById('opts').innerHTML=OPTIONS.map(([key,name,recommended,text],index)=>`<article class="opt${recommended?' rec':''}"><header><h3>R3-${'abc'[index]} · ${name}</h3><span class="tag${recommended?' red':''}">${recommended?'推荐 · ':''}第 ${index+1}</span></header><p>${text}</p>
-  <div class="widths">${frame(`桌面 · ${win}×${height} 窗口 · 图框 ${Math.round(heroWidth('C',win))}px · 正文 680px`,win,page(key,win,height))}${frame('手机 · 390',390,phone(key))}</div></article>`).join('');
+  document.getElementById('opts').innerHTML=`<div class="three">${OPTIONS.map(([key,name,text])=>`<article class="opt"><header><h3>${name}</h3></header><p>${text}</p>${frame(`${win}×${height} · 图框 ${Math.round(figureWidth(key,win))}px`,win,page(key,win,height))}</article>`).join('')}</div>
+  <article class="opt"><header><h3>每个窗口宽下，图框多宽</h3></header><table><tr><th>窗口</th><th>纸的内容区</th><th>1 · 纸宽</th><th>2 · 最多 1200</th><th>3 · 最多 1000</th><th>首页同一张图</th></tr>${WINDOWS.map(([w])=>`<tr><td>${w}</td><td>${Math.round(sheetWidth(w)-SHEET_PAD*2)}</td>${OPTIONS.map(([key])=>`<td>${Math.round(figureWidth(key,w))}</td>`).join('')}<td>${Math.round(sheetWidth(w)-SHEET_PAD*2)}</td></tr>`).join('')}</table><p>手机上三种一样：屏幕宽减两边 16px。</p></article>
+  <article class="opt"><header><h3>手机 · 390</h3></header><div style="max-width:300px">${frame('三种一样',390,phone())}</div></article>`;
   fit()};
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
   const scale=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${scale})`;fr.style.height=fw.offsetHeight*scale+'px'});
