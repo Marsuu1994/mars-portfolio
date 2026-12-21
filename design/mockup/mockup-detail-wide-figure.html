@@ -130,6 +130,9 @@ th{font-weight:600;color:var(--ink-soft)}
 .chip{position:absolute;top:10px;left:10px;z-index:1;font-size:13px;color:var(--ink-soft);background:var(--sheet);border:1px solid var(--hairline);border-radius:999px;padding:3px 10px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.stand{display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--tint) 9px 10px);font:500 12px 'Geist Mono',monospace;color:var(--ink-faint);letter-spacing:.06em}
 .gide{position:absolute;top:0;bottom:0;border-left:1px dashed var(--accent);opacity:.35;pointer-events:none}
 
 /* the drawing, redrawn */
@@ -146,9 +149,9 @@ th{font-weight:600;color:var(--ink-soft)}
 
 <!-- ======================= 设计 ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">详情页 · 宽屏下的图 · round 4</div>
-  <h1>图最大多宽</h1>
-  <p class="lede">返回用 R3-a（在顶栏里）。这一轮只看图的最大宽度，三种并排：1 跟着纸变宽，2 最多 1200，3 最多 1000。纸的内容区比上限窄的时候，三种一样宽，所以 1440 宽时看不出区别；到 1680 宽，3 开始变窄；超过 1968，2 也开始停住。可以切换窗口宽，2560 是大显示器。</p>
+  <div class="kicker">详情页 · 宽屏下的图 · round 5</div>
+  <h1>图宽：跟首页，但夹在正文和 1.5 倍正文之间</h1>
+  <p class="lede">Mars 的规则：图尽量和首页上一样大；首页上比正文小的，就和正文同宽；比正文大的，保持首页大小，但最多到正文的 1.5 倍（680 × 1.5 = 1020）。下面四张图是首页上大小不同的几种，返回都在顶栏里（R3-a）。除了 Commerce Center 是画出来的，其他三张用同样比例的斜线框代替；四页的标题都借用 Commerce Center 的文字，只为看比例。可以切换窗口宽。</p>
   <div class="bar">
     <span class="kicker">窗口宽</span>
     <div class="pill" id="wins"></div>
@@ -204,7 +207,7 @@ th{font-weight:600;color:var(--ink-soft)}
     <li><b>PG-1</b>（改）：纸上从上到下：hero、head、正文、more from、最后的 way back。上面的 way back 不在纸上，在顶栏里。</li>
     <li><b>HD-1</b>（改）：详情页的顶栏是品牌、一条细竖线、way back（← 区块名），然后是印章；桌面和手机一样。</li>
     <li><b>PG-2</b>（改）：head、more from 在同一栏（column）里，左右边缘一致；hero 不在这一栏里。</li>
-    <li><b>PG-4</b>（改）：hero 桌面上和纸一样宽（Sheet's width），也就是和首页同一张图一样大；窗口变宽它跟着变宽；正文那一栏不变。</li>
+    <li><b>PG-4</b>（改）：hero 桌面上和它在首页上一样大，但不比这一栏窄，也不比这一栏的一倍半宽。</li>
     <li><b>PG-4-1</b>（不变）：桌面上不高于窗口约七成；碰到上限时按高度缩小、居中。</li>
     <li><b>PG-4-2</b>（不变）：手机上和这一栏一样宽，不高于屏幕约六成。</li>
   </ul>
@@ -216,13 +219,22 @@ th{font-weight:600;color:var(--ink-soft)}
 <section class="pane" id="p-decisions">
   <div class="kicker">决策</div>
   <h1>决策记录</h1>
+  <h2>Round 5 · 2026-12-21 · 图宽跟着首页和正文</h2>
+  <p>Mars：「我觉得是这样，图的宽度应该是这样，如果主页比较小，那么应该跟字同宽，但是 work 这种，主页比较大，比 680px 要大的，那么尽量维持主页宽度但是最大不超过正文 1.5 倍」</p>
+  <ul>
+    <li><b>规则</b>：详情页图框 = 首页大小，但不小于正文、不大于正文的 1.5 倍（也不超过纸）。</li>
+    <li><b>去掉</b>：round 4 的三种固定上限（纸宽 / 1200 / 1000）。</li>
+    <li><b>画了</b>：Product 卡片图、Risk Dashboard、Email v2、Commerce Center，五种窗口宽。</li>
+    <li><b>注意</b>：首页上的图会随窗口变大，所以同一张图在大屏上可能跨过 680 或 1020。比如 Product 的卡片图在 1968 时和正文同宽，到 2560 就比正文宽（828）。</li>
+    <li><b>还没定</b>：这个规则是否就是最终的。</li>
+  </ul>
   <h2>Round 4 · 2026-12-21 · 图最大多宽</h2>
   <p>Mars：「r3-a 没问题，返回就这样，然后我想这个大图也不要过于大了，你再给我看看 side by side 1. 页面 width 2. 1200px，3. 1000px，我看看效果」</p>
   <ul>
     <li><b>选了</b>：R3-a，返回在顶栏里（● Mars ｜ ← Work）。</li>
     <li><b>画了三种图宽并排</b>：1 纸的内容区宽，没有上限；2 最多 1200；3 最多 1000。图停住时在纸上居中。</li>
     <li><b>注意</b>：纸是窗口的 2/3，内容区再减 112px。窗口 1968 时内容区正好 1200，所以 1 和 2 在 1968 以下完全一样；3 从大约 1668 宽开始比另外两个窄。</li>
-    <li><b>还没定</b>：选哪个上限。首页同一张图没有上限，选 2 或 3 的话，在大屏上详情页的图会比首页小。</li>
+    <li><b>结果</b>：三种都不要，Mars 给了一条规则（round 5）。</li>
   </ul>
   <h2>Round 3 · 2026-12-21 · 返回放哪</h2>
   <p>Mars：「返回这么看好丑，你再 search 一下看看还有没有什么返回的设计，在这种情况怎么放」</p>
@@ -300,29 +312,39 @@ const rest=(option)=>`<div class="col" style="margin-top:36px">${head(option)}</
 <div class="col body"><div class="note">以后的正文（这里用灰线代替）</div>${lines(4,62)}</div>
 <div class="col more">More from my work</div><div class="col back" style="margin-top:26px">${ARROW} Back to Work</div>`;
 const topBar=(option,padding,height)=>`<div class="top" style="padding:0 ${padding}px;height:${height}px"><span class="brand"><i></i>Mars${option==='header'?`<span class="bar-sep"></span><span class="bar-back">${ARROW} Work</span>`:''}</span><span class="sealmark">纸</span></div>`;
-/* round 4: the way back in the header (R3-a, picked); how wide the drawing gets at most */
-const CAPS={sheet:Infinity,'1200':1200,'1000':1000};
-const figureWidth=(cap,win)=>Math.min(CAPS[cap],sheetWidth(win)-SHEET_PAD*2);
-const page=(cap,win,windowHeight)=>{
-  const sheet=sheetWidth(win), hero=figureWidth(cap,win);
-  return `<div class="win" style="width:${win}px">${topBar('header',(win-sheet)/2+24,56)}
-<div class="pg" style="width:${sheet}px"><div style="display:flex;justify-content:center">${heroBlock('header',hero,windowHeight)}</div>${rest('header')}</div></div>`};
-const phone=()=>`<div class="win ph" style="width:390px">${topBar('header',16,50)}
-<div class="pg" style="width:390px">${heroBlock('header',0,0)}${rest('header')}</div></div>`;
-
-const OPTIONS=[
-  ['sheet','1 · 纸的内容区宽','图跟着纸变宽，纸宽减两边 56px，没有上限。'],
-  ['1200','2 · 最多 1200px','纸比 1200 宽时，图停在 1200，居中。'],
-  ['1000','3 · 最多 1000px','纸比 1000 宽时，图停在 1000，居中。'],
+/* round 5 (Mars): the drawing as wide as on the home page, but never narrower than the text
+   and never wider than one and a half times the text; the way back in the header (R3-a) */
+const FRAME_PAD=40; /* the hero frame's 20px padding each side */
+const HOME={ /* each drawing's width on the home page, measured at each window (px) */
+  product:{1280:739,1440:415,1680:495,1968:591,2560:788},
+  risk:{1280:487,1440:558,1680:663,1968:790,2560:1050},
+  email:{1280:591,1440:676,1680:804,1968:958,2560:1274},
+  commerce:{1280:739,1440:846,1680:1006,1968:1198,2560:1593},
+};
+const FIGURES=[
+  ['product','Product · Agentic Workflow（Product / Projects 的卡片图都是这个大小）',444/333],
+  ['risk','Work · Risk Dashboard',640/344],
+  ['email','Work · Email v2',640/344],
+  ['commerce','Work · Commerce Center',640/344],
 ];
-const WINDOWS=[[1440,900],[1680,1000],[1968,1100],[2560,1400]];
-let current=2;
+const columnWidth=win=>Math.min(COLUMN,sheetWidth(win)-SHEET_PAD*2);
+const figureFrame=(key,win)=>{const column=columnWidth(win);
+  return Math.min(Math.max(HOME[key][win]+FRAME_PAD,column),column*1.5,sheetWidth(win)-SHEET_PAD*2)};
+const stand=(key,ratio)=>key==='commerce'?drawing():`<div class="stand" style="aspect-ratio:${ratio}"><span>${FIGURES.find(([k])=>k===key)[1].split('（')[0]} · 画在这里</span></div>`;
+const page=(key,ratio,win)=>{
+  const sheet=sheetWidth(win), frame=figureFrame(key,win);
+  return `<div class="win" style="width:${win}px">${topBar('header',(win-sheet)/2+24,56)}
+<div class="pg" style="width:${sheet}px;padding-bottom:28px"><div style="display:flex;justify-content:center"><div class="hero" style="width:${frame}px;margin:0"><div class="meas">${Math.round(frame)}px</div>${stand(key,ratio)}</div></div>
+<div class="col" style="margin-top:36px">${head('header')}</div><div class="col body"><div class="note">正文 · ${columnWidth(win)}px</div>${lines(3,62)}</div></div></div>`};
+const WINDOWS=[[1280,800],[1440,900],[1680,1000],[1968,1100],[2560,1400]];
+let current=3;
 
 const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
-const render=()=>{const [win,height]=WINDOWS[current];
-  document.getElementById('opts').innerHTML=`<div class="three">${OPTIONS.map(([key,name,text])=>`<article class="opt"><header><h3>${name}</h3></header><p>${text}</p>${frame(`${win}×${height} · 图框 ${Math.round(figureWidth(key,win))}px`,win,page(key,win,height))}</article>`).join('')}</div>
-  <article class="opt"><header><h3>每个窗口宽下，图框多宽</h3></header><table><tr><th>窗口</th><th>纸的内容区</th><th>1 · 纸宽</th><th>2 · 最多 1200</th><th>3 · 最多 1000</th><th>首页同一张图</th></tr>${WINDOWS.map(([w])=>`<tr><td>${w}</td><td>${Math.round(sheetWidth(w)-SHEET_PAD*2)}</td>${OPTIONS.map(([key])=>`<td>${Math.round(figureWidth(key,w))}</td>`).join('')}<td>${Math.round(sheetWidth(w)-SHEET_PAD*2)}</td></tr>`).join('')}</table><p>手机上三种一样：屏幕宽减两边 16px。</p></article>
-  <article class="opt"><header><h3>手机 · 390</h3></header><div style="max-width:300px">${frame('三种一样',390,phone())}</div></article>`;
+const rule=(key,win)=>{const home=HOME[key][win]+FRAME_PAD, column=columnWidth(win), out=figureFrame(key,win);
+  return out===column&&home<column?'比正文窄 → 和正文同宽':out<home?'比正文 1.5 倍宽 → 停在 1.5 倍':'保持首页大小'};
+const render=()=>{const [win]=WINDOWS[current];
+  document.getElementById('opts').innerHTML=`<div class="two">${FIGURES.map(([key,name,ratio])=>`<article class="opt"><header><h3>${name}</h3></header><p>首页 ${HOME[key][win]+FRAME_PAD}px → 详情页 <b>${Math.round(figureFrame(key,win))}px</b>（${rule(key,win)}）</p>${frame(`窗口 ${win}`,win,page(key,ratio,win))}</article>`).join('')}</div>
+  <article class="opt"><header><h3>每个窗口宽下的图框（首页 → 详情页），正文 680，1.5 倍 = 1020</h3></header><table><tr><th>窗口</th>${FIGURES.map(([,name])=>`<th>${name.split('（')[0]}</th>`).join('')}</tr>${WINDOWS.map(([w])=>`<tr><td>${w}</td>${FIGURES.map(([key])=>`<td>${HOME[key][w]+FRAME_PAD} → <b>${Math.round(figureFrame(key,w))}</b></td>`).join('')}</tr>`).join('')}</table><p>首页的宽度是在首页量出来的（图本身加上详情页图框的 40px 内边距）。手机上所有图都和正文同宽。</p></article>`;
   fit()};
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
   const scale=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${scale})`;fr.style.height=fw.offsetHeight*scale+'px'});
