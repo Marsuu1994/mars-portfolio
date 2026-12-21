@@ -1,6 +1,6 @@
 # Rule docs review: AGENTS.md, agents, skills
 
-Status: awaiting owner review
+Status: decided · awaiting the fix PRs
 
 > 语言：叙述用中文；文件名、命令、标题和原文引用保持英文，和仓库一一对应。
 
@@ -19,7 +19,7 @@ Status: awaiting owner review
 3. **同一条规则写在几处**：reviewer 的 brief、mockup 规则、新 UI 的三步顺序、字体、图。
 4. **流程空档**：被改错的旧条目（touched item）和 *(bug)* 条目，没有 skill 负责。
 
-修复分五个 PR（› 修复 PR）。开之前，要先等你答 › 待你决定 里的 13 道题。
+修复分四个 PR（› 修复 PR）。13 道题都已回答，答案和讨论中新定的事都在 › 已定。
 
 ## 发现：错的
 
@@ -204,6 +204,8 @@ Status: awaiting owner review
 
 ## 和 `.claude/rules/` 的关系
 
+这一节这次不做：规则先留在 `AGENTS.md` 和各 README，编 ID 记在 #162（› 已定 › 规则 ID）。
+
 - **reviewer 按规则 ID 判**：`doc-style.md` › JOB-11 已经定了。`doc-reviewer` 已经这样做，两个 spec reviewer 还没有。
 - **`write-spec-reviewer` 的标准**：`design/specs/README.md`，约 2,700 词，没有 ID。要搬成 `.claude/rules/specs.md`，每条加 ID。
 - **`implement-spec-reviewer` 的标准**：散在五处，`test/README.md`、`AGENTS.md` › Page structure、› Coding Conventions、› UI Workflow、`design-language/README.md`，都没有 ID。
@@ -213,15 +215,39 @@ Status: awaiting owner review
 
 ## 修复 PR
 
-都在 #22 下面做，每个 PR 改到规则文书时要过 `doc-reviewer`。
+四个 PR 依次做，前一个合并后再开下一个，都写 `Refs #22`，改到规则文书时都过 `doc-reviewer`。分支用 › 已定 › 分支名 的前缀。
 
-1. **改错和矛盾**（小）：› 错的 › 1–8；› 重复或矛盾 › 2–6；› Workbench 残留 里 `ui-design` 的两处。
-2. **每条规则一个家**：› 重复或矛盾 › 1、7–10；› 空档 › 3；8 个文件头。三份 description 压到 600 字符以下。
-3. **spec 规则加 ID**：`design/specs/README.md` 的规则搬进 `.claude/rules/specs.md`，`write-spec-reviewer` 改成按 ID 判。
-4. **测试和代码规则加 ID**（大，可再拆）：`test/README.md` 的规则搬进 `.claude/rules/tests.md`，`implement-spec-reviewer` 改成按 ID 判。`AGENTS.md` 的代码规则也搬进 `.claude/rules/code.md`（第 11 题）。
-5. **补空档**：› 空档 › 1、2、4、5，以及 6 如果要改；CI 核对索引表和各规则文件的 `paths:`（第 12 题）。
+1. **`harness/pr-flow`：工作怎么流转**
+   - 分支前缀表写进 `AGENTS.md` › Branch names；handoff 不再设系统提示里的分支（› 错的 › 1）。
+   - PR 的形状写进 `UI Workflow`；`write-spec` 删掉「spec 可以放在 design PR」半句（› 错的 › 4）。
+   - `change-spec` 改名 `spec-and-build`，12 个文件里的 25 处引用跟着改。
+   - 两个 spec reviewer：删掉 `Subagents` 末句；提醒 hook 只在编辑时提醒，文字跟着改（› 重复或矛盾 › 4，› 空档 › 6）。
+   - 合并：owner 同意才合并，handoff 是例外，`design-handoff` 第 2 步跟着改；`Merge` 第 1 步改成 GitHub 拒绝就停（› 重复或矛盾 › 5）。
+   - 删掉 "Never commit or push to `main`" 和 "A PR does one thing"。
+2. **`harness/issues-labels`：issue 和 label**
+   - `AGENTS.md` › Issues：一个想法一个 issue，`Closes` 和 `Refs`，合并后查 issue（› 重复或矛盾 › 8）。
+   - 合并后在 GitHub 上改 label，并开 /details gallery 的 `idea` issue。
+3. **`harness/skills-agents`：skill 和 agent**
+   - `ui-verifier` 的触发条件、例子和 setup（› 错的 › 2、3）。
+   - `spec-and-build` 的「四组」，`implement-spec-reviewer` 的已跑检查清单（› 错的 › 5、6）。
+   - `reviewerCommands.mjs` 标 `Workaround (Claude Code):`，`write-spec-reviewer` 加进只读名单（› 错的 › 8，› 空档 › 4）。
+   - brief 只写在 agent › The brief，三份 description 压到 600 字符以下（› 重复或矛盾 › 1）。
+   - write-spec 最多三轮，并找被改错的旧条目；`design/specs/README.md` 那句改写（› 重复或矛盾 › 6，› 空档 › 1）。
+   - handoff 不再重述 Remote sessions；删掉 audit 模式；`ui-design` › 2 的 Workbench 部件名（› 重复或矛盾 › 10，› 空档 › 5）。
+4. **`harness/one-home`：AGENTS.md 和各 README**
+   - 新建 `scripts/README.md`，收下 ESLint 清单和 Destructure；`Tooling` 缩短；加 `npm run check`；`Commands` 只留五条（› 错的 › 7）。
+   - `Before every push`：第 2 步指向 `README.md` 里的注释，第 3 步改写，第 4 步缩成一句（› 重复或矛盾 › 2）。
+   - "Act on submitted reviews only" 搬进 `reviews/AGENTS.md`；删掉 `design/README.md` › App README（› 空档 › 3）。
+   - `Spike first` 加「先问 owner」，spike README 删掉清单；`UI Workflow` 瘦身，mockup 规则改成指针（› 重复或矛盾 › 3、7）。
+   - Project Structure 的树、`design/README.md` 的表、图和字体两句（› 重复或矛盾 › 9）；`doc-style.md` 加「文件夹的 AGENTS.md」一行。
+   - component 和 workaround 两条改写。
+   - 删掉 `AGENTS.md` 开头的引用块，和其余 26 个文件里的 "Adapted from `mars-workbench`@…"。
+
+不在这四个 PR 里：删 `design/brainstorm/` 另开 thread；规则编 ID 在 #162；design language 在 #165；spike skill 在 #164；公用 harness 在 #166。
 
 ## 待你决定
+
+都已回答，答案见 › 已定。
 
 已经定了：reviewer 的 brief 放在 agent 正文 › The brief。
 
@@ -357,3 +383,5 @@ Status: awaiting owner review
   >   - A new one goes under For Mars to confirm in the PR description, with what the session tried first.
   >   - Its comment opens with `Workaround (<whose>):`, says what breaks without it, and links the upstream issue if there is one.
   >   - Before upgrading a dependency, the session searches for `Workaround (<its name>` and deletes the ones the new version doesn't need.
+- **`Merge` 第 4 步**（`AGENTS.md` › 6.1）：不改。GitHub 会自动删掉合并后的分支，session 不用删。
+- **"A PR does one thing"**（`AGENTS.md` › 6.3）：整条删掉。PR 多大由 PR 的形状管，`implement-spec` 的「超过 30 条先问」留在 skill 里。
