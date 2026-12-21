@@ -298,3 +298,8 @@ Status: awaiting owner review
   - `question` 改名成 `idea`。一个想法开始做时，它的 issue 从 `idea` 换成 `design`。
   - 删掉 `feature-spec`、`feature-implement`、`accessibility`、`doc-growth`，以及 GitHub 自带、从没用过的六个。
   - 改 label 的同时，开一个 `idea` issue：把 /details 做成 gallery，用数据库和后台页面动态添加 portfolio 的 display box。
+- **`ui-verifier`**（› 错的 › 2、3）：留着，它已经在很多 PR 里用过。
+  - description 的触发条件改成和 `UI Workflow` 一致，再加上动效、过渡、返回和滚动这类 spec 管不住的行为。例子换成站点的。
+  - setup 第 1 步改成指向 `AGENTS.md › Session start`。
+  - 不加「设备上的问题先请 owner 截图」这条。
+  - 按 design language 的规则 ID 来判，记在 #165，等 design language 成形再做。
