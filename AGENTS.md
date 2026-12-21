@@ -68,16 +68,16 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 ### Issues
 
-Open work lives in GitHub issues, never in a file. An issue is opened only when the owner approves it; an agent proposes one and waits, and never opens one on its own. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
+Open work lives in GitHub issues, never in a file. An agent proposes an issue and waits, and opens it only once the owner approves. Read an issue with `gh issue view <n>` on the owner's machine, or the GitHub tools in a cloud session.
 
-- **One idea, one issue.** An idea keeps one issue from its first design to its last build: its design, spike and build PRs all name it. A spike or a mockup is linked from it.
+- **An idea keeps one issue** from its first design to its last build. A spike or a mockup is linked from it.
 - **Every PR names its issue**: `Closes #n` when the PR finishes the issue, `Refs #n` when work on it is left.
 - **After a `Refs #n` PR merges**, the session checks the issue. When everything it asks for is done, the session closes it; otherwise it comments what is left.
-- **Open questions** a PR leaves go on the issue, where the next PR's session reads them. A design handoff's PRs carry them in their descriptions instead.
+- **Open questions** a PR leaves go on the issue, where the next PR's session reads them. A design handoff's PRs (UI Workflow) carry them in their descriptions instead.
 
 Each issue carries one label:
 
-- `idea`: an idea for later, not scheduled yet. Its issue moves to `design` when work on it starts.
+- `idea`: an idea for later, not scheduled yet. When work on the idea starts, the session moves its issue to `design`.
 - `design`: an idea being worked on, from its design to its last build. The owner decides the design fully.
 - `enhancement`: a small improvement that needs no design.
 - `bug`: something built that is wrong.
@@ -201,7 +201,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **Merge**: when the owner approves the merge in a remote session, the session:
   1. merges its open PR with a merge commit. If GitHub refuses, it says why and stops;
   2. stops watching the PR;
-  3. reports the merge in one line;
+  3. checks the PR's issue when the PR names it with `Refs #n` (Workflow › Issues), then reports the merge in one line;
   4. archives itself. GitHub deletes the merged branch.
 - **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. The owner asking for a design handoff approves the merge of the design PR too.
 - **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its own, without asking the owner. The kinds:
