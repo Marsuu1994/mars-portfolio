@@ -338,4 +338,6 @@ Status: awaiting owner review
   - `AGENTS.md` › Spike first 加一句：owner 没说要开 spike 时，session 先问 owner 要不要写。
   - `design/spike/README.md` 开头删掉自己那份清单，不加指针。
 - **`*(bug)*` 条目**（› 空档 › 2）：现在什么都不加（第 8 题 b）。标记留着，等出现第一个 *(bug)* 条目再定归哪个 skill。
-- **ratchet 不会自动改写**（› 空档 › 1）：修复 PR 顺手把 `design/specs/README.md` › Items and IDs 里 "A change edits, too, …" 那句改成："When a change makes a built item wrong or narrower, the change edits that item too, even though nobody asked for it. For example, an item says a motion never stops, and the change pauses the motion."
+- **ratchet 不会自动改写**（› 空档 › 1）：修复 PR 顺手改写 `design/specs/README.md` › Items and IDs 里 "A change edits, too, …" 那句。
+  - After："When a change makes a built item wrong or narrower, the change edits that item too, even though nobody asked for it."
+  - 接着一句："For example, an item says a motion never stops, and the change pauses the motion."
