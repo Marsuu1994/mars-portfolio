@@ -139,9 +139,9 @@ th{font-weight:600;color:var(--ink-soft)}
 
 <!-- ======================= 设计 ======================= -->
 <section class="pane on" id="p-design">
-  <div class="kicker">详情页 · 宽屏下的图 · round 1</div>
-  <h1>正文窄，图怎么办</h1>
-  <p class="lede">现在详情页一切都在 680px 一栏里，Commerce Center 的图在首页 1968 宽的窗口里是 <b>1198px</b>，进了详情页只剩 <b>638px</b>。四个选项都保留正文 680px 两边留白，只改图的宽度。图按真实像素画，缩小放进框里；红线标的是图框的实际宽度。</p>
+  <div class="kicker">详情页 · 宽屏下的图 · round 2</div>
+  <h1>图放最上面，返回挪到左边</h1>
+  <p class="lede">Round 1 的四个都是「短（标题）— 长（图）— 短（正文）」，看起来不平衡。这一轮按 Mars 说的：<b>图放在最上面</b>，标题和正文在它下面，<b>返回挪到左边</b>。“返回在中间 desk 最左边”我按三种意思都画了：a 在桌面最左边、和图顶边对齐；c 在桌面最左边、窗口半高（滚动时不动）；b 在纸上内容区的最左边。图的宽度用 round 1 的 C（和首页一样大）。图按真实像素画，红线标的是图框的实际宽度。</p>
   <div class="bar">
     <span class="kicker">窗口宽</span>
     <div class="pill" id="wins"></div>
@@ -182,12 +182,13 @@ th{font-weight:600;color:var(--ink-soft)}
 <!-- ======================= spec 大纲 ======================= -->
 <section class="pane" id="p-outline">
   <div class="kicker">spec 大纲</div>
-  <h1>details-page.md 要改的地方（以选项 C 为例）</h1>
+  <h1>details-page.md 要改的地方（以 round 2 为例，返回的位置待定）</h1>
   <h2>Context</h2>
   <ul><li>Column：正文那一栏，桌面上 680px，在纸的中间。</li><li>Sheet's width：纸去掉左右边距之后的宽度，首页的图也是这么宽。</li></ul>
   <h2>Page</h2>
   <ul>
-    <li><b>PG-2</b>（改）：way back、head、more from 在同一栏（column）里，左右边缘一致；hero 不再在这一栏里。</li>
+    <li><b>PG-1</b>（改）：从上到下：hero、head、正文、more from、最后的 way back。上面的 way back 在桌面最左边（或纸的最左边，待定）。</li>
+    <li><b>PG-2</b>（改）：head、more from 在同一栏（column）里，左右边缘一致；hero 不在这一栏里。</li>
     <li><b>PG-4</b>（改）：hero 桌面上和纸一样宽（Sheet's width），也就是和首页同一张图一样大；窗口变宽它跟着变宽；正文那一栏不变。</li>
     <li><b>PG-4-1</b>（不变）：桌面上不高于窗口约七成；碰到上限时按高度缩小、居中。</li>
     <li><b>PG-4-2</b>（不变）：手机上和这一栏一样宽，不高于屏幕约六成。</li>
@@ -200,6 +201,14 @@ th{font-weight:600;color:var(--ink-soft)}
 <section class="pane" id="p-decisions">
   <div class="kicker">决策</div>
   <h1>决策记录</h1>
+  <h2>Round 2 · 2026-12-21 · 图放最上面</h2>
+  <p>Mars：「每个都好丑，我觉得主要是短长短给一种视觉不平衡，你试试把图放在最上面，返回的下面，然后返回在中间 desk 最左边我看看效果」</p>
+  <ul>
+    <li><b>去掉</b>：round 1 的 A/B/C/D 四种都不要（问题不只在图多宽，而在标题—图—正文这个顺序造成的短长短）。</li>
+    <li><b>改了</b>：顺序变成 图 → 标题、描述、byline → 正文；图用 C 的宽度（纸的内容区，= 首页大小）。</li>
+    <li><b>返回的位置画了三种</b>：R2-a 桌面最左边、和图顶边对齐；R2-c 桌面最左边、窗口半高、滚动不动；R2-b 纸内容区最左边、图的上面。“中间 desk 最左边”我拿不准是哪一种，所以都画了。</li>
+    <li><b>还没定</b>：返回放哪；桌面上的返回滚动时要不要一直停在左边（sticky）；手机上没有桌面，返回留在图上面。</li>
+  </ul>
   <h2>Round 1 · 2026-12-21 · 首版</h2>
   <p>起因：宽屏下详情页的图被正文那一栏（680px）限住，Commerce Center 的图在首页 1198px、详情页 638px。Mars 喜欢正文两边留白，问图怎么处理。</p>
   <table>
@@ -209,7 +218,7 @@ th{font-weight:600;color:var(--ink-soft)}
     <tr><td><b>C 满纸</b>（推荐）</td><td>图和纸的内容区同宽，= 首页大小</td><td>同一张图哪里都一样大；Apple 默认做法</td><td>很宽时图和正文宽度差很多</td></tr>
     <tr><td><b>D 出血</b></td><td>图跨出纸到窗口边</td><td>最有冲击力</td><td>打破纸和桌面的结构</td></tr>
   </table>
-  <p><b>还没定</b>：选哪个。</p>
+  <p><b>结果</b>：四个都没选（见 round 2）。</p>
 </section>
 
 <nav class="pill tabs" role="tablist" aria-label="Tabs">
@@ -245,40 +254,46 @@ const sheetWidth=win=>Math.max(560,win*2/3);
 const heroWidth=(option,win)=>{const inner=sheetWidth(win)-SHEET_PAD*2;
   switch(option){case 'A':return Math.min(COLUMN,inner);case 'B':return Math.min(WIDE,inner);case 'C':return inner;case 'D':return win-48;default:throw new Error(option)}};
 const lines=(count,last)=>Array.from({length:count},(_,index)=>`<div class="ln" style="width:${index===count-1?last:100}%"></div>`).join('');
-const head=()=>`<div class="back">← Work</div><div class="eb"><i></i>Platform - Commerce Center</div>
+const back=()=>`<div class="back">← Work</div>`;
+const head=()=>`<div class="eb"><i></i>Platform - Commerce Center</div>
 <h2 class="ttl">The groundwork behind a 0 → 1 platform</h2>
 <p class="dsc">Owned multiple critical parts during the initial build, delivering foundations that later teams relied on. Brought the portal from inception to its first live merchant in production.</p>
 <div class="by"><b>M</b>Mars Chu <span>·</span><span>Updated Dec 20, 2026</span></div>`;
-const page=(option,win,windowHeight)=>{
-  const sheet=sheetWidth(win), hero=heroWidth(option,win);
+/* round 2: the drawing first, as wide as the sheet's content (round 1's C), then the head and the text in the 680 column */
+const heroBlock=(width,windowHeight)=>{
   /* PG-4-1: never taller than 70% of the window; the drawing is 640×344 inside 20px padding */
   const capWidth=(windowHeight*0.7-40)*640/344+40;
-  const shown=Math.min(hero,capWidth);
-  const heroStyle=option==='D'?`width:${hero}px;margin-left:calc(50% - ${hero/2}px)`:`width:${hero}px;margin-left:calc(50% - ${hero/2}px)`;
-  const svgStyle=shown<hero?`max-width:${shown-40}px`:'';
-  return `<div class="win" style="width:${win}px"><div class="top" style="padding:0 ${(win-sheet)/2+24}px"><span class="brand"><i></i>Mars</span><span class="sealmark">纸</span></div>
-<div class="pg" style="width:${sheet}px">
-<div class="col">${head()}</div>
-<div class="hero" style="${heroStyle}"><div class="meas">${Math.round(hero)}px</div>${drawing().replace('<svg ',`<svg style="${svgStyle}" `)}</div>
+  const svgStyle=capWidth<width?`max-width:${capWidth-40}px`:'';
+  return `<div class="hero" style="width:${width}px;margin:0"><div class="meas">${Math.round(width)}px</div>${drawing().replace('<svg ',`<svg style="${svgStyle}" `)}</div>`};
+const rest=()=>`<div class="col" style="margin-top:36px">${head()}</div>
 <div class="col body"><div class="note">以后的正文（这里用灰线代替）</div>${lines(4,62)}</div>
-<div class="col more">More from my work</div>
+<div class="col more">More from my work</div><div class="col back" style="margin-top:26px">← Back to Work</div>`;
+const page=(option,win,windowHeight)=>{
+  const sheet=sheetWidth(win), hero=heroWidth('C',win);
+  const onDesk=option!=='sheet';
+  const backTop=option==='mid'?windowHeight/2:56+66;
+  return `<div class="win" style="width:${win}px"><div class="top" style="padding:0 ${(win-sheet)/2+24}px"><span class="brand"><i></i>Mars</span><span class="sealmark">纸</span></div>
+${onDesk?`<div class="back" style="position:absolute;left:24px;top:${backTop}px;margin:0">← Work</div>`:''}
+<div class="pg" style="width:${sheet}px">
+${onDesk?'':back()}
+${heroBlock(hero,windowHeight)}
+${rest()}
 </div></div>`};
 const phone=()=>`<div class="win ph" style="width:390px"><div class="top" style="padding:0 16px;height:50px"><span class="brand"><i></i>Mars</span><span class="sealmark">纸</span></div>
-<div class="pg" style="width:390px"><div class="col">${head()}</div><div class="hero"><div class="meas">${390-32}px</div>${drawing()}</div><div class="col body"><div class="note">以后的正文</div>${lines(4,62)}</div></div></div>`;
+<div class="pg" style="width:390px">${back()}<div class="hero" style="margin:0"><div class="meas">${390-32}px</div>${drawing()}</div>${rest()}</div></div>`;
 
 const OPTIONS=[
-  ['C','满纸 · 和首页一样大',true,'图伸到纸的左右边距为止（纸宽减两边 56px），正文和 head 仍是 680。同一张图在首页和详情页一样大。Apple News 的默认做法：伸到文档边，不到屏幕边。'],
-  ['B','宽一档 · 最多 1000',false,'图最多 1000px（正文两边各多出 160），纸不够宽时就到纸的边。比现在大很多，又不离正文太远；但在很宽的窗口里仍比首页小。'],
-  ['A','现状 · 和正文同宽',false,'一切都在 680 一栏里（PG-2）。最整齐，但这就是 Mars 看到的问题：宽屏下图被缩小。'],
-  ['D','出血 · 到窗口边',false,'图跨出纸，盖到两边的桌面上（Medium full width / alignfull）。最有冲击力，但打破了纸放在桌面上的结构，线稿也不需要满屏。'],
+  ['R2-a','返回在桌面最左边',false,'返回放到纸外面，桌面的最左边（离窗口左边 24px），和图的顶边对齐。纸上第一样东西就是图，和纸内容区一样宽（= 首页大小）；下面是标题、描述、byline 和正文，在 680 一栏里。'],
+  ['R2-c','返回在桌面最左边、窗口的半高',false,'第三种理解：“中间”是上下的中间。返回在桌面最左边，停在窗口一半的高度，滚动时一直在那里（像相册左右翻页的箭头）。其余和 R2-a 一样。'],
+  ['R2-b','返回在纸的最左边',false,'另一种理解：返回还在纸上，但移到纸内容区的最左边，和图的左边对齐，图在它下面。其余和 R2-a 一样。'],
 ];
 const WINDOWS=[[1280,800],[1440,900],[1968,1100]];
 let current=2;
 
 const frame=(cap,w,html)=>`<div><div class="cap">${cap}</div><div class="fr"><div class="fw" style="width:${w}px">${html}</div></div></div>`;
 const render=()=>{const [win,height]=WINDOWS[current];
-  document.getElementById('opts').innerHTML=OPTIONS.map(([key,name,recommended,text],index)=>`<article class="opt${recommended?' rec':''}"><header><h3>${key} · ${name}</h3><span class="tag${recommended?' red':''}">${recommended?'推荐 · ':''}第 ${index+1}</span></header><p>${text}</p>
-  ${(desktop=>recommended?`<div class="widths">${desktop}${frame('手机 · 390 · 四个选项一样',390,phone())}</div>`:desktop)(frame(`桌面 · ${win}×${height} 窗口 · 图框 ${Math.round(heroWidth(key,win))}px · 正文 680px`,win,page(key,win,height)))}</article>`).join('');
+  document.getElementById('opts').innerHTML=OPTIONS.map(([key,name,recommended,text],index)=>`<article class="opt${recommended?' rec':''}"><header><h3>${key} · ${name}</h3><span class="tag">第 ${index+1}</span></header><p>${text}</p>
+  ${(desktop=>index===0?`<div class="widths">${desktop}${frame('手机 · 390 · 两种一样（手机没有桌面）',390,phone())}</div>`:desktop)(frame(`桌面 · ${win}×${height} 窗口 · 图框 ${Math.round(heroWidth('C',win))}px · 正文 680px`,win,page({'R2-a':'desk','R2-b':'sheet','R2-c':'mid'}[key],win,height)))}</article>`).join('');
   fit()};
 const fit=()=>document.querySelectorAll('.fr').forEach(fr=>{const fw=fr.firstElementChild;const w=parseFloat(fw.style.width);
   const scale=Math.min(1,fr.clientWidth/w);fw.style.transform=`scale(${scale})`;fr.style.height=fw.offsetHeight*scale+'px'});
