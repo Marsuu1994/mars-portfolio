@@ -325,3 +325,9 @@ Status: awaiting owner review
   - `AGENTS.md`、`design/specs/README.md`、`test/README.md` 的规则编 ID，跟拆分 AGENTS.md 一起，记在 #162。
   - 同一处还记了：两个 spec reviewer 的报告每个判定写出规则 ID，并引用判的那一行原文，像 `doc-reviewer` 一样。
   - design language 的 ID 在 #165。
+- **目录结构**（› 重复或矛盾 › 9，`AGENTS.md` › Project Structure）：
+  - `design/` 有哪些子目录，只写在 `design/README.md` 的表里，表里补上 `common/`。`AGENTS.md` 的树里 `design/` 只留一行指针。
+  - `scripts/` 等 `scripts/README.md` 建好后也只留一行指针。`.claude/` 那行只写职责，不列 skill 的名字。`src/` 保持展开。
+  - 文件夹默认只有一个 README，人和 agent 都读。只有 README 的读者用不着 agent 规则时，才另拆一份 AGENTS.md，比如 `reviews/`。`doc-style.md` 的文档类型表补上「文件夹的 AGENTS.md」一行。
+  - 图和字体：按建议，删掉 `AGENTS.md` › Page structure 里那两句。
+  - `design/brainstorm/` 整个删掉，另开 thread 做。
