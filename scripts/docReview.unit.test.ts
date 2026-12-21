@@ -20,12 +20,11 @@ describe('isRuleDoc', () => {
     }
   });
 
-  it('leaves out a page spec, a spike, a review log, the brainstorm and code', () => {
+  it('leaves out a page spec, a spike, a review log and code', () => {
     for (const path of [
       'design/specs/home.md',
       'design/spike/doc-style-ratchet.md',
       'reviews/pr-149.md',
-      'design/brainstorm/README.md',
       'scripts/docStyle.mts',
     ]) {
       expect(isRuleDoc(path), path).toBe(false);

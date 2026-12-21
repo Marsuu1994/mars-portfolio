@@ -21,7 +21,7 @@ const RULE_DOCS = [
 ];
 
 /** Docs a README pattern would name, but the reviewer leaves alone */
-const NOT_RULE_DOCS = [/^design\/brainstorm\//, /(^|\/)node_modules\//];
+const NOT_RULE_DOCS = [/(^|\/)node_modules\//];
 
 export const isRuleDoc = (path: string) =>
   RULE_DOCS.some(pattern => pattern.test(path)) &&

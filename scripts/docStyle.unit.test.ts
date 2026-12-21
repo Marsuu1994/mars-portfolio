@@ -361,7 +361,6 @@ describe('isCheckedDoc', () => {
     expect(isCheckedDoc('AGENTS.md')).toBe(true);
     expect(isCheckedDoc('design/spike/doc-style-ratchet.md')).toBe(true);
     expect(isCheckedDoc('reviews/pr-138.md')).toBe(false);
-    expect(isCheckedDoc('design/brainstorm/AGENTS.md')).toBe(false);
     expect(isCheckedDoc('design/spike/archived/site-scaffold.md')).toBe(false);
     expect(isCheckedDoc('src/app/page.tsx')).toBe(false);
   });
