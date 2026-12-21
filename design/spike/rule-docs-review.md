@@ -283,3 +283,8 @@ Status: awaiting owner review
   - 设计到定档是一个 design PR。spike 是一个 spike PR。
   - spec outline 不超过 20 行，新功能或改已有的都算：一个 PR，spec 和代码一起做。这个 skill 叫 `spec-and-build`，取代 `change-spec`，分支前缀用 `build/`。
   - outline 超过 20 行：handoff，spec PR 和 implement PR 各一个。
+- **两个 spec reviewer**（› 重复或矛盾 › 4）：删掉 `AGENTS.md › Subagents` 的末句，上面两条已经管住了。`spec/` 只跑 `write-spec-reviewer`，`implement/` 只跑 `implement-spec-reviewer`，`build/` 两个都跑。提醒 hook 的文字跟着改。
+- **合并**（› 重复或矛盾 › 5）：
+  - `AGENTS.md › Merge` 改成「owner 同意合并」时合并。同意可以是「合并」、"merge" 或意思相同的话，session 自己判断，拿不准就问。
+  - 再加一句例外：owner 要 handoff，就是同意合并 design PR。
+  - `design-handoff` 第 2 步：不等 owner 同意就合 design PR，照 `Merge` 的第 1 到 3 步做，跳过第 4 步，不归档。
