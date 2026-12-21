@@ -265,3 +265,16 @@ Status: awaiting owner review
 13. **只有一类文件需要的规则搬去哪**
     - a. 直接进 `.claude/rules/`，带 `paths:` 和 ID。推荐，免得先搬进 README、以后再搬一次。
     - b. 先进对应的 README，等那个 README 整体迁移时再一起搬。
+
+## 已定
+
+- **总方向**：规则暂时都留在 `AGENTS.md` 和各自的 README，不搬进 `.claude/rules/`，拆分以后再谈。所以第 11、13 题暂时不做，第 12 题跟着搁置。
+- **› 错的 › 5、6、8**：按建议改。
+- **› 重复或矛盾 › 2**：推送前跑哪些检查，以 `Before every push` 为准（第 3 题 a）。
+- **› 重复或矛盾 › 6**：write-spec 也最多三轮（第 6 题 a）。
+- **› 重复或矛盾 › 7、10**：按建议，用指针代替重复。
+- **› 空档 › 1**：write-spec 也找被改错的旧条目（第 7 题 a）。
+- **› 空档 › 4**：`write-spec-reviewer` 加只读 hook（第 9 题 a）。
+- **› 空档 › 5**：删掉 audit 模式（第 10 题 a）。
+- **拷贝来源**：删掉所有文件头的 "Adapted from `mars-workbench`@…"，以及 `AGENTS.md` 开头要求写它的引用块。
+- **spike README 的 Workbench 例子**：不改。
