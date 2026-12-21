@@ -333,3 +333,9 @@ Status: awaiting owner review
   - `design/brainstorm/` 整个删掉，另开 thread 做。
   - `e2e/` 留在根目录，不搬进 `test/`。
 - **UI Workflow 放哪**：不做成 skill，留在 `AGENTS.md`。只留它独有的规则：先设计、后 spec、再实现的顺序，PR 的形状，浏览器检查是例外，按 mockup 一模一样地做。skill 和 `design/README.md` 已经写过的步骤改成指针。要不要挪去 `.claude/rules/`，由 #162 决定。
+- **complex task**（› 重复或矛盾 › 3）：
+  - 判断标准只留在 `AGENTS.md` › Spike first，因为 session 要先判断，才知道去不去 spike README。清单用站点版。
+  - `AGENTS.md` › Spike first 加一句：owner 没说要开 spike 时，session 先问 owner 要不要写。
+  - `design/spike/README.md` 开头删掉自己那份清单，不加指针。
+- **`*(bug)*` 条目**（› 空档 › 2）：现在什么都不加（第 8 题 b）。标记留着，等出现第一个 *(bug)* 条目再定归哪个 skill。
+- **ratchet 不会自动改写**（› 空档 › 1）：修复 PR 顺手把 `design/specs/README.md` › Items and IDs 里 "A change edits, too, …" 那句改成："When a change makes a built item wrong or narrower, the change edits that item too, even though nobody asked for it. For example, an item says a motion never stops, and the change pauses the motion."
