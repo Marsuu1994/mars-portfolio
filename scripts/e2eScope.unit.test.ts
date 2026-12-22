@@ -45,7 +45,7 @@ describe('findE2eScope', () => {
           'design/specs/home.md',
           'reviews/146.md',
           'README.md',
-          '.claude/skills/change-spec/SKILL.md',
+          '.claude/skills/spec-and-build/SKILL.md',
           'src/components/ui/motion.unit.test.ts',
           'src/app/HomePage.component.test.tsx',
           'test/component/setup.ts',
