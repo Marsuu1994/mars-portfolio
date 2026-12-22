@@ -11,7 +11,7 @@ This skill covers the design: one design PR, from the first draft to the round t
 
 ## 1. Rules
 
-Read AGENTS.md › UI Workflow, then `design/README.md` › Mockups (how a mockup is drawn, hosted and reviewed), then `design/design-language/README.md` › Principles. The Principles are what the owner judges a design by: check every option against them before showing it.
+Read `AGENTS.md › UI Workflow`, then `design/README.md › Mockups` (how a mockup is drawn, hosted and reviewed), then `design/design-language/README.md › Principles`. The Principles are what the owner judges a design by: check every option against them before showing it.
 
 ## 2. What exists
 
@@ -21,11 +21,14 @@ Read AGENTS.md › UI Workflow, then `design/README.md` › Mockups (how a mocku
 
 ## 3. Research
 
-Before drawing, find how other products solve the same problem — what the research screen needs is in `design/README.md` › Mockups. A subagent can do the reading so the pages stay out of this session; ask it for patterns rather than products, each with its source and its fit for this design, not the page contents. Start with Apple — its HIG and its own apps are the owner's reference for how a thing should feel.
+Before drawing, find how other products solve the same problem. What the research screen needs is in `design/README.md › Mockups`.
+
+- A subagent can do the reading, so the pages stay out of this session. Ask it for patterns rather than products, each with its source and its fit for this design, not the page contents.
+- Start with Apple: its HIG and its own apps are the owner's reference for how a thing should feel.
 
 ## 4. Options
 
-Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says:
+Draw `design/mockup/mockup-<area>.html` as `design/README.md › Mockups` says:
 
 - Options side by side, ranked by the Principles, with your recommendation.
 - Real data, not one tidy case. Show the combinations the owner will actually meet.
@@ -33,13 +36,16 @@ Draw `design/mockup/mockup-<area>.html` as `design/README.md` › Mockups says:
 - A design with several parts: one module per tab, then one final tab that puts them together.
 - Its decisions, notes and spec outline, kept in step with the drawing every round: each round adds its choices and trade-offs to the top of the decisions tab.
 
-Before pushing, check it renders: every screen, every theme, no console errors. After pushing, give the owner the mockup's link in your reply (AGENTS.md › UI Workflow).
+Before pushing, check it renders: every screen, every theme, no console errors. After pushing, give the owner the mockup's link in your reply (`AGENTS.md › UI Workflow`).
 
-Update the design's issue to say what the design does, and link the mockup from it (AGENTS.md › Issues). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md` › Mockups) and the owner's open questions under it.
+Update the design's issue to say what the design does, and link the mockup from it (`AGENTS.md › Issues`). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md › Mockups`) and the owner's open questions under it.
 
 ## 5. Review rounds
 
-The owner answers on the PR or in a local session, and often decides on seeing — "draw it and let me look", "take it out and let me see" — so answer a doubt with a drawing, not an argument. Each round: change the mockup, push, give the owner its link, answer each point, and log the round in `reviews/pr-<NNN>.md` (`reviews/AGENTS.md`; local-session rounds too). A pick is not approval: only the owner's explicit approval makes a design or a module decided (`design/README.md` › Mockups); then the design's issue says decided.
+The owner answers on the PR or in a local session, and often decides on seeing: "draw it and let me look", "take it out and let me see". So answer a doubt with a drawing, not an argument.
+
+- Each round: change the mockup, push, give the owner its link, answer each point, and log the round in `reviews/pr-<NNN>.md` (`reviews/AGENTS.md`; local-session rounds too).
+- A pick is not approval: only the owner's explicit approval makes a design or a module decided (`design/README.md › Mockups`). Then the design's issue says decided.
 
 ## 6. Handoff
 
@@ -47,4 +53,4 @@ The decided mockup and the review log are the handoff: together they say what wa
 
 ## After the design is decided
 
-What comes next depends on the decided mockup's spec outline: AGENTS.md › UI Workflow names the skill for each length.
+What comes next depends on the decided mockup's spec outline: `AGENTS.md › UI Workflow` names the skill for each length.

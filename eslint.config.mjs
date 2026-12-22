@@ -18,7 +18,7 @@ const eslintConfig = defineConfig([
       'no-console': ['error', {allow: ['error', 'warn']}],
     },
   },
-  // Code style for production code (AGENTS.md → Tooling).
+  // Code style for production code (`AGENTS.md › Tooling`).
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {
@@ -44,9 +44,9 @@ const eslintConfig = defineConfig([
     },
   },
   // Rules that read types, everywhere the repository has TypeScript: the
-  // site's own destructuring rule (AGENTS.md → Coding Conventions), and every
-  // promise awaited, since a Vitest userEvent or expect.poll that isn't does
-  // nothing and lets its test pass whatever the code does.
+  // site's own destructuring rule (`AGENTS.md › Coding Conventions`), and
+  // every promise awaited, since a Vitest userEvent or expect.poll that isn't
+  // does nothing and lets its test pass whatever the code does.
   {
     files: ['**/*.{ts,tsx,mts}'],
     languageOptions: {
@@ -64,8 +64,8 @@ const eslintConfig = defineConfig([
     },
   },
   // A drawing's firm line colour is written only in firmPen(...), which
-  // gives the line its gold halo (src/components/site/drawings/README.md ›
-  // Lines).
+  // gives the line its gold halo
+  // (`src/components/site/drawings/README.md › Lines`).
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {'site/firm-pen': 'error'},

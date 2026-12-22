@@ -4,7 +4,7 @@ import {Drawing} from './drawings';
 /**
  * The product section of the home page, Mars Workbench: its tagline, the demo
  * video with its caption, and its four section cards, each holding its cases
- * (design/specs/product-section.md).
+ * (`design/specs/product-section.md`).
  */
 
 export enum SectionCardId {

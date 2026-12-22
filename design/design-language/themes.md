@@ -1,6 +1,6 @@
 # Themes
 
-The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`; the rest of the visual language is in [README.md](./README.md).
+The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`; the rest of the visual language is in `design/design-language/README.md`.
 
 ## How a theme works
 
@@ -19,9 +19,9 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--ink-soft` | `#3d3b37` | 10.7 / 9.1 | `#cfccc5` | 9.9 / 11.0 | a card's name on its seal strip, its arrows, a figure's words |
 | `--ink-muted` | `#6b665e` | 5.5 / 4.7 | `#9b968e` | 5.4 / 6.0 | links, notes, a hollow dot's ring, a patch of the grey wash through About's critical thinker |
 | `--ink-faint` | `#a9a49b` | 2.4 / 2.0 | `#5f5c57` | 2.4 / 2.6 | a figure's quiet lines, and the bars between About's role words; never text that has to be read, except as two soft patches of the grey wash, which fade critical thinker's ink letters in places but leave them readable |
-| `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (Drawing lines) |
+| `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (`› Drawing lines`) |
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
-| `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (The halo); never a line or text |
+| `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (`› The halo`); never a line or text |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
@@ -66,7 +66,7 @@ A firm line is a line, an outline or a solid shape in a drawing that isn't a wor
 ### The halo
 
 - What it looks like: the gold of `--line-halo` fading from the line's edge out, as two CSS `drop-shadow()`s blurred by 1.2 and 3.5 in the drawing's units would draw it, the first at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
-- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last. A filter would draw it too, but it ran an iPhone out of memory (`src/components/site/drawings/README.md` › Lines).
+- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last. A filter would draw it too, but it ran an iPhone out of memory (`src/components/site/drawings/README.md › Lines`).
 - Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
 - How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 

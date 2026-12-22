@@ -1,7 +1,7 @@
 // Spec: design/specs/work-section.md
 //
 // The Work section's journey, on the home page. Everything else is held by
-// the component tests (test/README.md › Which layer).
+// the component tests (`test/README.md › Which layer`).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
 import {

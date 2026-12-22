@@ -6,7 +6,8 @@ import {Shape} from './Shape';
  * The pen the complexity figures are drawn with: the theme's variables,
  * Geist and Geist Mono. Indigo marks a direction, umber the messy side, and
  * everything else is ink: the words in the page's ink, the firm lines in the
- * line colour with the gold halo (drawings README › Lines). Each entry styles
+ * line colour with the gold halo
+ * (`src/components/site/drawings/README.md › Lines`). Each entry styles
  * one kind of SVG shape or word.
  */
 export const PEN = {

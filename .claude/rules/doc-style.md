@@ -8,9 +8,9 @@ paths:
 
 The rules every doc in this repository follows. Docs are written for the owner to read; agents read them too.
 
-- A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (AGENTS.md › Subagents).
+- A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (`AGENTS.md › Subagents`).
 - Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it, and a test of that script names the rule's ID at the start of its title (`it('PLAIN-1: passes a sentence of the longest length, …')`). (llm): `doc-reviewer` judges it.
-- IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md` › Items and IDs). A Bad or Good example under a rule has no ID of its own.
+- IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md › Items and IDs`). A Bad or Good example under a rule has no ID of its own.
 
 ## Each kind of doc
 
@@ -35,9 +35,12 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 
 ## One home
 
-- **HOME-1** (llm) Every rule has one home. Every other doc points to it and never restates it. The table above and AGENTS.md › Where the rules live name the homes.
-- **HOME-2** (script) A pointer reads `File › Heading`, `File › Heading › bold label` or `File › ID`, and finds what it names.
-- **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/doc-style.md` › EDIT-1.
+- **HOME-1** (llm) Every rule has one home. Every other doc points to it and never restates it. The table above and `AGENTS.md › Where the rules live` name the homes.
+- **HOME-2** (script) A pointer, whole in backticks, finds what it names: a doc, then a heading, bold label or ID per `›`.
+  - The doc is a path from the root, or a skill's or agent's name: `AGENTS.md › Issues`. A link into the repository becomes its path.
+  - In its own doc, a pointer can start at `›`: `› One home`.
+- **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/doc-style.md › EDIT-1`.
+- **HOME-4** (llm) A pointer sits in parentheses, unless it is part of the sentence.
 
 ## What is true now
 
@@ -54,7 +57,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 - **EDIT-4** (llm) A rewrite changes as few words as it can and keeps the old sentence's structure, so its meaning doesn't drift. Every fact and rule the old text held stays, as sharp as it was. A block may still change shape to meet SHAPE.
   - Bad: "ask the owner, who approves the growth" rewritten as "the owner decides, and approves the growth", which drops who asks (BUDGET-2 in its first draft).
   - Good: "the session asks the owner, who approves the growth".
-- **EDIT-5** (llm) When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md` › The rule docs), its description says why in a `Doc growth:` line.
+- **EDIT-5** (llm) When a PR adds words to a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`), its description says why in a `Doc growth:` line.
 - **EDIT-6** (llm) When a change points to a section that breaks these rules, the session reports it to the owner. The owner decides whether to rewrite it now, in later PRs, or not at all.
   - The report gives the file and section, and the rules it breaks.
   - The report quotes the sentences that would change, as they read now, and what they would become.

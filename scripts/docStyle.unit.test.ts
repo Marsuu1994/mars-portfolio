@@ -278,29 +278,34 @@ describe('findPointerProblems', () => {
     expect(
       problemsIn(
         'docs/a.md',
-        'See AGENTS.md › Version Control › Before every push, and `test/README.md` › Every test › See it fail.',
+        'See `AGENTS.md › Version Control › Before every push`, and `test/README.md › Every test › See it fail`.',
       ),
     ).toEqual([]);
   });
 
-  it("finds a skill's step by the skill's name, and a link to a doc", () => {
-    expect(
-      problemsIn(
-        'docs/a.md',
-        'As `write-spec` › 2. Write says, and [the guide](../AGENTS.md) › Adding a rule.',
-      ),
-    ).toEqual([]);
-  });
-
-  it('reads a bare pointer in the doc last named, or in this one', () => {
-    expect(
-      problemsIn(
-        'docs/a.md',
-        'By test/README.md › Every test (› See it fail).',
-      ),
-    ).toEqual([]);
-    expect(problemsIn('docs/a.md', '# A\n## Here\n\nAs › Here says.')).toEqual(
+  it("HOME-2: finds a skill's step by the skill's name", () => {
+    expect(problemsIn('docs/a.md', 'As `write-spec › 2. Write` says.')).toEqual(
       [],
+    );
+  });
+
+  it('HOME-2: reads a pointer that starts at › in its own doc only', () => {
+    const doc = '# A\n## Here\n### Deeper\n\n';
+    expect(
+      problemsIn('docs/a.md', `${doc}As \`› Here › Deeper\` says.`),
+    ).toEqual([]);
+    expect(
+      problemsIn(
+        'docs/a.md',
+        `${doc}By \`test/README.md › Every test\` (\`› See it fail\`).`,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('HOME-2: fails a pointer that starts at a heading instead of a doc or ›', () => {
+    const doc = '# A\n## Here\n### Deeper\n\n';
+    expect(problemsIn('docs/a.md', `${doc}As \`Here › Deeper\` says.`)).toEqual(
+      [expect.stringContaining('`› Here › Deeper`')],
     );
   });
 
@@ -308,26 +313,84 @@ describe('findPointerProblems', () => {
     expect(
       problemsIn(
         'docs/a.md',
-        'As `design/specs/home.md` › ROLE-1 says, and design/specs/home.md › A1 and › A2.',
+        'As `design/specs/home.md › ROLE-1` says, and `design/specs/home.md › A1` and `design/specs/home.md › A2`.',
       ),
     ).toEqual([]);
-    expect(problemsIn('docs/a.md', 'design/specs/home.md › A3.')).toHaveLength(
+    expect(
+      problemsIn('docs/a.md', '`design/specs/home.md › A3`.'),
+    ).toHaveLength(1);
+  });
+
+  it('HOME-2: fails a heading the doc lacks, a doc that is not there, and words past the heading', () => {
+    expect(problemsIn('docs/a.md', '`AGENTS.md › Layers`.')).toHaveLength(1);
+    expect(problemsIn('docs/a.md', '`gone.md › Anything`.')).toHaveLength(1);
+    expect(
+      problemsIn('docs/a.md', '`AGENTS.md › Version Control says`.'),
+    ).toHaveLength(1);
+  });
+
+  it('HOME-2: fails a pointer that is not whole in one pair of backticks', () => {
+    expect(
+      problemsIn('docs/a.md', 'AGENTS.md › Version Control.'),
+    ).toHaveLength(1);
+    expect(
+      problemsIn('docs/a.md', '`AGENTS.md` › Version Control.'),
+    ).toHaveLength(1);
+    expect(
+      problemsIn('docs/a.md', '[the guide](../AGENTS.md) › Adding a rule.'),
+    ).toEqual([
+      expect.stringContaining('whole in one pair of backticks'),
+      expect.stringContaining('a link to a doc or folder in the repository'),
+    ]);
+  });
+
+  it('HOME-2: reads a whole-doc pointer, the path alone, and fails one that finds no doc', () => {
+    expect(problemsIn('docs/a.md', 'Read `test/README.md` first.')).toEqual([]);
+    expect(problemsIn('docs/a.md', 'Read `gone/README.md` first.')).toEqual([
+      expect.stringContaining('no doc at gone/README.md'),
+    ]);
+    expect(problemsIn('design/specs/about.md', 'See `home.md`.')).toEqual([
+      expect.stringContaining('design/specs/home.md'),
+    ]);
+  });
+
+  it('HOME-2: fails a link to a doc or folder in the repository, and leaves web links and pictures alone', () => {
+    expect(
+      problemsIn('docs/a.md', 'See [the tests](../test/README.md).'),
+    ).toEqual([expect.stringContaining('(../test/README.md)')]);
+    expect(problemsIn('docs/a.md', 'See [mockups](./mockup/).')).toHaveLength(
       1,
     );
+    expect(
+      problemsIn(
+        'docs/a.md',
+        'See [the issue](https://github.com/owner/repo/issues/1) and ![a shot](./shot.png).',
+      ),
+    ).toEqual([]);
   });
 
-  it('HOME-2: fails a heading the doc lacks, and a doc that is not there', () => {
-    expect(problemsIn('docs/a.md', 'AGENTS.md › Layers.')).toHaveLength(1);
-    expect(problemsIn('docs/a.md', 'gone.md › Anything.')).toHaveLength(1);
+  it("HOME-2: fails a doc's path from the pointing doc's own folder, and names the path from the root", () => {
+    expect(problemsIn('design/specs/about.md', '`home.md › ROLE-1`.')).toEqual([
+      expect.stringContaining('design/specs/home.md'),
+    ]);
   });
 
-  it("ignores a pointer's form in inline code, and every pointer in a spike", () => {
-    expect(problemsIn('docs/a.md', 'Write `File › Heading` to point.')).toEqual(
-      [],
-    );
+  it("ignores every pointer in a spike but the folder's README, and the pointers of a block exempted from them", () => {
     expect(problemsIn('design/spike/old.md', 'AGENTS.md › Layers.')).toEqual(
       [],
     );
+    expect(
+      problemsIn('design/spike/README.md', 'AGENTS.md › Layers.'),
+    ).toHaveLength(1);
+    expect(
+      problemsIn(
+        'docs/a.md',
+        '<!-- doc-style: allow pointer — the form, not a pointer -->\nWrite `File › Heading` to point.',
+      ),
+    ).toEqual([]);
+    expect(
+      problemsIn('docs/a.md', 'Write `File › Heading` to point.'),
+    ).toHaveLength(1);
   });
 });
 

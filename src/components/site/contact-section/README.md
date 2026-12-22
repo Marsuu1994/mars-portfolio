@@ -1,6 +1,6 @@
 # Contact section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in [`design/specs/contact-section.md`](../../../../design/specs/contact-section.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in `design/specs/contact-section.md`; this file only says where things are.
 
 ## Where the section comes from
 

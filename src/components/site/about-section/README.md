@@ -1,6 +1,6 @@
 # About section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content, its fonts and its tests live. What the section shows and does is in [`design/specs/about-section.md`](../../../../design/specs/about-section.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way. It says which component draws which part of the section, and where its content, its fonts and its tests live. What the section shows and does is in `design/specs/about-section.md`; this file only says where things are.
 
 ## Where the section comes from
 

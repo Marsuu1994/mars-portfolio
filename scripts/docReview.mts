@@ -1,6 +1,6 @@
 /**
  * Whether a pull request's rule docs passed `doc-reviewer`, as pure
- * functions (AGENTS.md › Subagents). scripts/checkDocReview.mts runs them.
+ * functions (`AGENTS.md › Subagents`). scripts/checkDocReview.mts runs them.
  *
  * Once the reviewer passes a change, the PR description says
  * `Doc review: PASS at <commit>`. The check fails when a PR changes a rule
@@ -9,7 +9,7 @@
  */
 
 /**
- * The rule docs, as `.claude/agents/doc-reviewer.md` › The rule docs lists
+ * The rule docs, as `.claude/agents/doc-reviewer.md › The rule docs` lists
  * them. A page's spec, a spike and a review log are not among them.
  */
 const RULE_DOCS = [

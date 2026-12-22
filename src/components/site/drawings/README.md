@@ -1,6 +1,8 @@
 # Drawings
 
-Every drawing on the site lives here, whichever section shows it: a product case's drawing, a project's picture and a Work case's complexity figure. A section's content names a drawing by its key in `Drawing` (`src/content/drawings.ts`), and the section shows it with `DrawingFigure`, which finds the component that draws it. What a drawing's shape is, 4 wide to 3 tall unless the owner asks for another, is `design/design-language/README.md` › Drawings.
+Every drawing on the site lives here, whichever section shows it: a product case's drawing, a project's picture and a Work case's complexity figure. A section's content names a drawing by its key in `Drawing` (`src/content/drawings.ts`), and the section shows it with `DrawingFigure`, which finds the component that draws it.
+
+What a drawing's shape is, 4 wide to 3 tall unless the owner asks for another, is `design/design-language/README.md › Drawings`.
 
 ## Where things are
 
@@ -26,7 +28,7 @@ A drawing that moves plays on the browser's compositor, at the screen's own rate
 
 ## Lines
 
-Every firm line in a drawing carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md` › Drawing lines. How the lines look is checked by eye on the preview, not by a spec item or a test (`design/specs/README.md` › Displayed objects).
+Every firm line in a drawing carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md › Drawing lines`. How the lines look is checked by eye on the preview, not by a spec item or a test (`design/specs/README.md › Displayed objects`).
 
 ### What is a firm line
 

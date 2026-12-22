@@ -32,7 +32,7 @@ const withoutFireworks = () => {
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
- * (test/README.md › e2e). In WebKit, the page opens without its fireworks
+ * (`test/README.md › e2e`). In WebKit, the page opens without its fireworks
  * (`withoutFireworks`).
  */
 export const test = base.extend<{pageChecks: void}>({
@@ -74,8 +74,8 @@ export const isPhone = (page: Page) =>
 
 /**
  * Resize a desktop project's page, in either engine, to the wide desktop,
- * 1440 px wide, for a journey step whose item differs there (test/README.md ›
- * Wide desktop). The page keeps that size for the rest of its test.
+ * 1440 px wide, for a journey step whose item differs there
+ * (`test/README.md › Wide desktop`). The page keeps that size for the rest of its test.
  */
 export const resizeToWideDesktop = async (page: Page) => {
   if (isPhone(page)) {

@@ -27,7 +27,7 @@ interface TooltipProps {
   children: ReactNode;
 }
 
-/** Slide in from the side the tooltip opens on (globals.css › tooltip-in). */
+/** Slide in from the side the tooltip opens on (`src/app/globals.css › tooltip-in`). */
 const SHIFT_BY_SIDE: Record<TooltipSide, string> = {
   [TooltipSide.Left]: '[--tooltip-shift-x:4px]',
   [TooltipSide.Bottom]: '[--tooltip-shift-y:-4px]',
