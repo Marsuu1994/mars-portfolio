@@ -31,9 +31,9 @@
   "descriptionCharacters": 600,
   "baseline": {
     "AGENTS.md": 3035,
-    "test/README.md": 2146,
-    "design/specs/README.md": 2732,
-    "design/design-language/README.md": 3190,
+    "test/README.md": 2152,
+    "design/specs/README.md": 2745,
+    "design/design-language/README.md": 3197,
     ".claude/skills/design-handoff/SKILL.md": 1162,
     ".claude/skills/implement-spec/SKILL.md": 986,
     ".claude/agents/implement-spec-reviewer.md": 894
