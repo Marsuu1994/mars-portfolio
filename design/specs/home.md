@@ -57,7 +57,7 @@
 ## Body - sections
 
 - **SEC-11** Five sections, in this order:
-  - **SEC-11-1** **About**: its content, which `design/specs/about-section.md` describes (LAY-1);
+  - **SEC-11-1** **About**: its content, which `design/specs/about-section.md` describes (`design/specs/about-section.md › LAY-1`);
   - **SEC-11-2** **Mars Workbench**: its title and its content, which `design/specs/product-section.md` describes;
   - **SEC-11-3** **Projects**: its title and its content, which `design/specs/projects-section.md` describes;
   - **SEC-11-4** **Work**: its title and its content, which `design/specs/work-section.md` describes;

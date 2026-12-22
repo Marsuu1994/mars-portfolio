@@ -4,7 +4,7 @@
 
 Point-in-time proposals for open questions. Two kinds of work start here, not with code, a chat log or a premature refactor:
 
-- a complex task: several PRs, a data-model change, a new tool surface, or a choice with real tradeoffs;
+- a complex task (`AGENTS.md › Spike first for complex tasks`);
 - a design or tooling question with no owner decision yet.
 
 Spikes are not living docs: once decided they are frozen, and once implemented they move to `design/spike/archived/`.

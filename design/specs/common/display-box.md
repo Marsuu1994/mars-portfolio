@@ -2,10 +2,10 @@
 
 ## Context
 
-- Display box: the same kind of box that several sections of the home page show, each box telling about one thing or more, its cases. The sections that show it:
-  - Mars Workbench, whose section cards are display boxes (`design/specs/product-section.md`);
-  - Projects, whose projects are (`design/specs/projects-section.md`);
-  - Work, whose cases are (`design/specs/work-section.md`).
+- Display box: the same kind of box that several sections of the home page show, each box telling about one thing or more, its cases. The sections that show it, and what each shows as display boxes:
+  - Mars Workbench: its section cards (`design/specs/product-section.md`);
+  - Projects: its projects (`design/specs/projects-section.md`);
+  - Work: its cases (`design/specs/work-section.md`).
 
   A section's spec says what it puts in its boxes, how many there are, how they are laid out, and what it adds to them. This spec says what every display box is.
 - Box - parts, from top to bottom:

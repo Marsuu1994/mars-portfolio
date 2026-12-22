@@ -79,9 +79,9 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two together.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (`› UI Workflow`). A `spec-and-build` PR closes the last two together.
 
-The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
+The open questions a step leaves travel on the next step's issue. A design handoff (`› UI Workflow`) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Talking with the owner
 
@@ -123,7 +123,7 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md › Mockups`). The `ui-design` skill walks it.
-  - Mockup link: after every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply. It doesn't send the mockup's file into the conversation. With that link, the owner can open the newest round with a tap in the Claude app on a phone.
+  - Mockup link: after every push that changes a mockup, a cloud session gives its raw.githack link in its reply (`design/README.md › Mockups`). The reply has it so the owner can open the newest round with a tap in the Claude app on a phone. It doesn't send the mockup's file into the conversation.
   - Spec and build, when the decided mockup's spec outline (`design/README.md › Mockups`) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
   - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
 - **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
@@ -191,7 +191,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md › Lines`).
 - **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
   - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md › e2e`).
-  - Run all but Playwright before pushing (Version Control).
+  - Run all but Playwright before pushing (`› Version Control`).
 
 ## Version Control
 

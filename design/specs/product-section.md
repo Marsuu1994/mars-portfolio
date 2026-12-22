@@ -16,7 +16,7 @@
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.
 - Section card: a display box (`design/specs/common/display-box.md`) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
-- Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
+- Case (`design/specs/common/display-box.md`): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's detail page (`design/specs/common/display-box.md`).
 - Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner (`design/specs/common/display-box.md`) stands in for it.
 - Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in `design/specs/drawings/spec-bound-autonomy-drawing.md`.

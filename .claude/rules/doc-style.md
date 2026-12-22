@@ -36,7 +36,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 ## One home
 
 - **HOME-1** (llm) Every rule has one home. Every other doc points to it and never restates it. The table above and `AGENTS.md › Where the rules live` name the homes.
-- **HOME-2** (script) A pointer, whole in backticks, finds what it names: a doc, then a heading, bold label or ID per `›`.
+- **HOME-2** (script) A pointer, whole in backticks, finds what it names: a doc, then a heading, bold label or ID after each `›`.
   - The doc is a path from the root, or a skill's or agent's name: `AGENTS.md › Issues`. A link into the repository becomes its path.
   - In its own doc, a pointer can start at `›`: `› One home`.
 - **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/doc-style.md › EDIT-1`.
@@ -44,7 +44,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 
 ## What is true now
 
-- **NOW-1** (llm) README Current State and everything under `design/` say what the site is now.
+- **NOW-1** (llm) `README.md › Current State` and everything under `design/` say what the site is now.
 - **NOW-2** (llm) What's still open lives in the issues.
 - **NOW-3** (llm) No work record, no quoted messages, no dates.
 - **NOW-4** (llm) Where a rule came from lives in its spike and the PR's review log. The full story lives in the PR and the git history.

@@ -630,7 +630,20 @@ export const findPointerProblems = (
   const problemAt = (line: number, message: string) =>
     problems.push({path, line, rule: DOC_RULE.Pointer, message});
 
-  for (const {exemption, text, startLine} of parseDoc(markdown).blocks) {
+  // A table's rows are no blocks, but they hold pointers too: each row is
+  // read as a block of its own.
+  let inFence = false;
+  const tableRows = markdown.split('\n').flatMap((line, index) => {
+    if (line.trimStart().startsWith('```')) inFence = !inFence;
+    return !inFence && line.trimStart().startsWith('|')
+      ? [{exemption: null, text: line, startLine: index + 1}]
+      : [];
+  });
+
+  for (const {exemption, text, startLine} of [
+    ...parseDoc(markdown).blocks,
+    ...tableRows,
+  ]) {
     if (isPointerExemption(exemption)) continue;
 
     const outside = text.replace(CODE_SPAN, match => ' '.repeat(match.length));

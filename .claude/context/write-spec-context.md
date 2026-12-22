@@ -8,7 +8,7 @@ This file points to where each rule lives (`AGENTS.md › Adding a rule`) and sa
 
 ## The standard
 
-- `design/specs/README.md`, in full. A spec change from a design is written and checked against its Spec v2 sections, Items and IDs, Content, Writing items from a design, and What a spec doesn't say.
+- `design/specs/README.md`, in full. A spec change from a design is written and checked against `design/specs/README.md › Spec v2`, `design/specs/README.md › Items and IDs`, `design/specs/README.md › Content`, `design/specs/README.md › Writing items from a design` and `design/specs/README.md › What a spec doesn't say`.
 - `.claude/rules/doc-style.md`, for how the items read.
 
 ## The inputs

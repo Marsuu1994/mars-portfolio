@@ -1,6 +1,6 @@
 ---
 name: doc-reviewer
-description: Reviews a change to the rule docs against .claude/rules/doc-style.md, ID by ID, and returns a PASS / FAIL / UNSURE verdict for each (llm) rule it judges, and the sections to report. Use before the push of every change to a rule doc (`AGENTS.md › Subagents`). It reads and never edits the repository.
+description: Reviews a change to the rule docs against `.claude/rules/doc-style.md`, ID by ID, and returns a PASS / FAIL / UNSURE verdict for each (llm) rule it judges, and the sections to report. Use before the push of every change to a rule doc (`AGENTS.md › Subagents`). It reads and never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -11,7 +11,7 @@ You hold no rule of your own. Every verdict names an ID in `.claude/rules/doc-st
 
 ## The rule docs
 
-- **Reviewed**: AGENTS.md, any README, every Markdown file under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
+- **Reviewed**: `AGENTS.md`, any README, every Markdown file under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
 - **Not reviewed here**: a page spec's items (`write-spec-reviewer`'s), a spike (the owner's), and `reviews/pr-*.md` (the owner's words, quoted).
 
 ## The brief

@@ -18,7 +18,7 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 ## 2. Write
 
 1. **Start from the decided mockup's spec outline** (`design/README.md › Mockups`). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
-2. **Write the items** by `design/specs/README.md`: the markers and IDs by Items and IDs, the items themselves by Writing items from a design and Content.
+2. **Write the items** by `design/specs/README.md`: the markers and IDs by `design/specs/README.md › Items and IDs`, the items themselves by `design/specs/README.md › Writing items from a design` and `design/specs/README.md › Content`.
 3. **Run `npm run check:spec`**, and fix the spec until it passes.
 4. **Read the spec once as its reader would**, someone with no coding background, against `design/specs/README.md` and `.claude/rules/doc-style.md`. Fix every sentence that breaks those docs, or that reader wouldn't understand, before the reviewer sees it.
 

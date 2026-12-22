@@ -21,7 +21,7 @@ Read `AGENTS.md › UI Workflow`, then `design/README.md › Mockups` (how a moc
 
 ## 3. Research
 
-Before drawing, find how other products solve the same problem. What the research screen needs is in `design/README.md › Mockups`.
+Before drawing, find how other products solve the same problem. What the research needs is in `design/README.md › Mockups`.
 
 - A subagent can do the reading, so the pages stay out of this session. Ask it for patterns rather than products, each with its source and its fit for this design, not the page contents.
 - Start with Apple: its HIG and its own apps are the owner's reference for how a thing should feel.

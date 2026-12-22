@@ -21,7 +21,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
   - Two cases still reach the owner, through a message to the main session. They are a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn. The session carries on with the rest meanwhile.
 - **Branches**: the spec session works on `spec/<feature>` and the build session on `implement/<feature>` (`AGENTS.md › Version Control › Branch names`). Each `create_session` call passes no `outcome_branch`, so each child creates the branch its brief names.
 - **Issues**: a handoff opens no issue unless the owner asks for one. When the design has an issue, both PRs name it, and the build PR closes it (`Closes #n`).
-- **Each child session owns its PR**, as any cloud session does (`AGENTS.md › Version Control › Remote sessions`). It subscribes to the PR's activity, gets CI green, and handles the owner's reviews and logs them by `reviews/AGENTS.md`.
+- **Each child session owns its PR**, as any cloud session does (`AGENTS.md › Version Control › Remote sessions`), and logs the owner's reviews by `reviews/AGENTS.md`.
 - **Only the owner merges the spec and build PRs**, the spec PR first.
 - **Reports go to the main session**, by `send_message` to the session ID in the brief: when the PR is open and green, after each review round the session handles, and when its part is done.
 

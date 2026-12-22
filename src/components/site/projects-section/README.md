@@ -6,7 +6,7 @@ A map of this folder, for a person or an agent finding their way: which componen
 
 `src/app/page.tsx` renders `ProjectsSection` for the Projects section, and hands it its content from `src/content/projectsSection.ts`: the tagline, and the projects with their names, titles, descriptions, which drawing each shows and what it shows.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), `design/specs/home.md › SEC-6`, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 

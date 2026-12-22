@@ -354,6 +354,22 @@ describe('findPointerProblems', () => {
     ]);
   });
 
+  it("HOME-2: reads the pointers in a table's rows", () => {
+    const table = '| Before you edit | Read first |\n| --- | --- |\n';
+    expect(
+      problemsIn(
+        'docs/a.md',
+        `${table}| a test | \`test/README.md › Every test\` |`,
+      ),
+    ).toEqual([]);
+    expect(
+      problemsIn(
+        'docs/a.md',
+        `${table}| a test | \`test/README.md\` › Every test |`,
+      ),
+    ).toHaveLength(1);
+  });
+
   it('HOME-2: fails a link to a doc or folder in the repository, and leaves web links and pictures alone', () => {
     expect(
       problemsIn('docs/a.md', 'See [the tests](../test/README.md).'),

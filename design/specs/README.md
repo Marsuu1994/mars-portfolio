@@ -1,6 +1,6 @@
 # Specs
 
-> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (Items and IDs) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
+> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (`› Items and IDs`) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
 
 One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section. The page's spec points to it instead of holding its items. A drawing that moves gets one too, such as the Engineering card's Spec-Bound Autonomy drawing:
 
@@ -22,7 +22,7 @@ This file is the one home of the rules for writing a spec. The `write-spec` skil
 
 Sections, in order:
 
-- **Context** — the page's structure, as a list with one sentence per area: `Header: …`, `Rail: …`, `Body - sections:` with a sub-list for its parts. Context gives each term the spec uses its meaning, and states no behaviour: behaviour lives in the items. Each part points to one thing:
+- **Context** — the page's structure, as a list with one sentence per area: `Header: …`, `Rail: …`, `Body - sections:` with a sub-list for its parts. Context gives each term the spec uses its meaning, and states no behaviour: behaviour lives in the items. What each part points to:
   - a part not built yet: a link to its issue;
   - a built part: its doc;
   - a section with a spec of its own: that spec.
