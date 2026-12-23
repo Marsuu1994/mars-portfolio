@@ -558,7 +558,7 @@ describe('About section', () => {
       });
       const paper = colours();
       await userEvent.click(seal());
-      // The name fades with the rest of the page (page-skeleton.md MO-5)
+      // The name fades with the rest of the page (common/page-skeleton.md › MO-5)
       expect(
         aboutName()
           .getAnimations()

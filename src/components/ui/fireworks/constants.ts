@@ -86,7 +86,7 @@ export const CANVAS_COUNT = 2;
 export const MAX_FRAMES_PER_SECOND = 60;
 export const FRAME_MS = 1000 / MAX_FRAMES_PER_SECOND;
 
-/** Marks an element fireworks never go off on, on a phone, such as the demo or a display box (spec FW-7). */
+/** Marks an element fireworks never go off on, on a phone, such as the demo or a display box (spec FW-7-2). */
 export const FIREWORKS_AVOID_PROPS = {'data-fireworks-avoid': ''};
 /** Marks the sheet, whose margins hold the fireworks on desktop. */
 export const FIREWORKS_SHEET_PROPS = {'data-fireworks-sheet': ''};

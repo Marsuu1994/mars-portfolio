@@ -3,7 +3,7 @@
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
-import {detailPageOf} from '@/content/details';
+import {DETAIL_GROUPS, detailPageOf} from '@/content/details';
 import {
   boxOf,
   drawnPixels,
@@ -28,25 +28,28 @@ import {BACK_TO} from './constants';
 import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
 
+/** The three sections' detail pages, in the order the home page shows them */
+const [WORKBENCH_GROUP, PROJECTS_GROUP, WORK_GROUP] = DETAIL_GROUPS;
+
 /** One page from each section, as the spec names their slugs, with the section the way back names and the heading over more from (BACK-2, MORE-1) */
 const PAGES = [
   {
     slug: 'spec-bound-autonomy',
     back: 'Mars Workbench',
     sectionHref: '/#workbench',
-    moreHeading: 'More from Mars Workbench',
+    moreHeading: WORKBENCH_GROUP.moreHeading,
   },
   {
     slug: 'diary-to-paint',
     back: 'Projects',
     sectionHref: '/#projects',
-    moreHeading: 'More from my projects',
+    moreHeading: PROJECTS_GROUP.moreHeading,
   },
   {
     slug: 'email-v2',
     back: 'Work',
     sectionHref: '/#work',
-    moreHeading: 'More from my work',
+    moreHeading: WORK_GROUP.moreHeading,
   },
 ];
 const [WORKBENCH_PAGE, PROJECT_PAGE, WORK_PAGE] = PAGES;

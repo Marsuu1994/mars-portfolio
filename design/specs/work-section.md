@@ -24,7 +24,7 @@
 ## Section
 
 - **SEC-8** The section shows, from top to bottom: its title, the employer label (EMP-1), the tagline (TAG-1), the stages (STG-1), and Earlier with the earlier jobs (ERL-1). Nothing sits between the title and the employer label.
-- **SEC-9** Each box's seal strip shows only its case's name (display-box.md BOX-3). Nothing shows at the right end of a seal strip.
+- **SEC-9** Each box's seal strip shows only its case's name (common/display-box.md › BOX-3). Nothing shows at the right end of a seal strip.
 - **SEC-10** Each stage is wider than the one above it, and the last stage is as wide as the section's content. A stage's head, its bio and its box are all as wide as the stage.
   - **SEC-10-1** desktop: all three stages line up on the left; the first is about two thirds of that width, and the second about four fifths;
   - **SEC-10-2** phone: all three are centred; the first is about seven tenths of that width, and the second a little under nine tenths.
@@ -74,7 +74,7 @@
 
 ## View more
 
-- **SEC-5** View more on each of the three boxes opens its case's detail page (display-box.md BOX-8-1, details-page.md ADDR-1).
+- **SEC-5** View more on each of the three boxes opens its case's detail page (common/display-box.md › BOX-8-1, details-page.md › ADDR-1).
 
 ## Motion
 
@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: display-box.md A1. View more opens the case's detail page (SEC-5, details-page.md A1). | | |
+| A1 | Open a case: common/display-box.md › A1. View more opens the case's detail page (SEC-5, details-page.md › A1). | | |
 
 ## Rules
 

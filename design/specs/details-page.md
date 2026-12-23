@@ -31,7 +31,7 @@
 
 ## Header
 
-- **HD-1** The header shows only the brand and the seal, with no links of its own between them (page-skeleton.md HD-2).
+- **HD-1** The header shows only the brand and the seal, with no links of its own between them (common/page-skeleton.md › HD-2).
 
 ## Page
 
@@ -53,7 +53,7 @@
 
 ## More from
 
-- **MORE-1** More from's heading names the case's section. It reads **More from Mars Workbench** on a product case's page, **More from my projects** on a project's and **More from my work** on a work case's.
+- **MORE-1** More from's heading names the case's section, so a product case's page, a project's and a work case's each show their own.
 - **MORE-2** Under its heading, more from shows every other case of the case's section, in the order the section shows them. Each has its drawing, its box name, its title and its description:
   - **MORE-2-1** desktop: side by side in one row, each a third of the column's width. Their drawings sit in frames of one height, so their box names line up. With two cases, the last third stays empty;
   - **MORE-2-2** phone: one under the other, each a row with a small drawing on the left and its words beside it.
@@ -61,16 +61,16 @@
 
 ## Fireworks
 
-- **FW-1** On a phone, fireworks never go off on the head, the hero or more from (page-skeleton.md FW-7-2).
+- **FW-1** On a phone, fireworks never go off on the head, the hero or more from (common/page-skeleton.md › FW-7-2).
 
 ## Actions
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (display-box.md BOX-8-1, ADDR-1) |
-| A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (home.md SEC-9-3) |
+| A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (common/display-box.md › BOX-8-1, ADDR-1) |
+| A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (home.md › SEC-9-3) |
 | A3 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
-| A4 | Go to the home page | click the brand (page-skeleton.md HD-2-1) | the home page opens at its top |
+| A4 | Go to the home page | click the brand (common/page-skeleton.md › HD-2-1) | the home page opens at its top |
 
 ## Rules
 
@@ -82,11 +82,11 @@
 
 - **J1 Reading the cases - desktop**:
   - **J1-1** open the home page, scroll to Mars Workbench and click View more on the Engineering card (A1): `/details/spec-bound-autonomy` opens at its top, with its head and its hero
-  - **J1-2** scroll to the end: **More from Mars Workbench** shows the other three cases (MORE-2)
-  - **J1-3** click **Where should the app go?** (A3): its page opens at its top
+  - **J1-2** scroll to the end: More from shows the other three cases, under its heading for Mars Workbench (MORE-1, MORE-2)
+  - **J1-3** click the last case in More from (A3): its page opens at its top
   - **J1-4** click the way back above the head (A2): the home page opens at the spot left in J1-1, though J1-3 went to another case (R1)
-  - **J1-5** scroll to Projects and click View more on the Diary to Paint box (A1): `/details/diary-to-paint` opens; **More from my projects** shows the other three projects
-  - **J1-6** click the way back at the page's end (A2): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the Systems box (A1): `/details/email-v2` opens; **More from my work** shows the other two cases
+  - **J1-5** scroll to Projects and click View more on the Diary to Paint box (A1): `/details/diary-to-paint` opens; More from shows the other three projects, under its heading for Projects
+  - **J1-6** click the way back at the page's end (A2): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the Systems box (A1): `/details/email-v2` opens; More from shows the other two cases, under its heading for Work
   - **J1-7** click the brand (A4): the home page opens at its top
   - **J1-8** open `/details/risk-dashboard` from its address and click the way back (A2): the home page opens with Work's title just below the header
 - **J2 Reading the cases - mobile**: J1 on a phone, with the same steps.

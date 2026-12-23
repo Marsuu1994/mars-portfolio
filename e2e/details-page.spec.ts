@@ -9,9 +9,11 @@ import {type Page, expect} from '@playwright/test';
 import {SECTIONS, type Section} from '../src/content/sections';
 import {SPOT_KEY} from '../src/components/ui/spot-left/constants';
 import {BACK_TO} from '../src/components/site/details-page/constants';
+import {DETAIL_GROUPS} from '../src/content/details';
 import {HOME_PATH, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, WORKBENCH, PROJECTS, WORK] = SECTIONS;
+const [WORKBENCH_GROUP, PROJECTS_GROUP, WORK_GROUP] = DETAIL_GROUPS;
 
 const box = (page: Page, name: string) =>
   page.getByRole('region', {name, exact: true});
@@ -50,9 +52,10 @@ const expectOpenedAtTop = async (page: Page, path: string, title: string) => {
 };
 
 /**
- * Wait until React has taken over the page, so a way back clicked now goes to
- * the spot left; a click before that follows the link to the section. The
- * page shows no sign of it, so this reads the marker React leaves on a link.
+ * Wait until React has taken over the page, so a click now runs its script: a
+ * way back goes to the spot left, View more keeps the spot, the seal picks a
+ * theme. A click before that only follows a link, or does nothing. The page
+ * shows no sign of it, so this reads the marker React leaves on a link.
  */
 const waitUntilRunning = (page: Page) =>
   page.waitForFunction(() => {
@@ -63,7 +66,13 @@ const waitUntilRunning = (page: Page) =>
     );
   });
 
-/** Wait until a section's title sits just below the header (home.md SEC-9-3) */
+/** Open the home page, and wait until React runs it */
+const openRunningHomePage = async (page: Page) => {
+  await openHomePage(page);
+  await waitUntilRunning(page);
+};
+
+/** Wait until a section's title sits just below the header (home.md › SEC-9-3) */
 const expectSectionBelowHeader = async (page: Page, section: Section) => {
   await expect(page).toHaveURL(`${HOME_PATH}#${section.id}`);
   await expect
@@ -85,7 +94,7 @@ const openFromBox = async (page: Page, section: Section, name: string) => {
 test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 details-page:J1-4 details-page:J1-5 details-page:J1-6 details-page:J1-7 details-page:J1-8 details-page:J2 reading the cases: from a box to its page, across its section, and back to where you left', async ({
   page,
 }) => {
-  await openHomePage(page);
+  await openRunningHomePage(page);
   let spot = 0;
 
   await test.step('details-page:A1 click View more on the Engineering card: its page opens at its top', async () => {
@@ -99,20 +108,22 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     expect(spot).toBeGreaterThan(0);
   });
 
-  await test.step('scroll to the end: More from Mars Workbench shows the other three cases', async () => {
-    const more = moreFrom(page, 'More from Mars Workbench');
+  await test.step('scroll to the end: More from shows the other three cases, under its heading for Mars Workbench', async () => {
+    const more = moreFrom(page, WORKBENCH_GROUP.moreHeading);
     await more.scrollIntoViewIfNeeded();
     await expect(more.getByRole('link')).toHaveCount(3);
   });
 
-  await test.step('details-page:A3 click Where should the app go?: its page opens at its top', async () => {
-    await moreFrom(page, 'More from Mars Workbench')
-      .getByRole('link', {name: /Where should the app go\?/})
+  await test.step('details-page:A3 click the last case in More from: its page opens at its top', async () => {
+    const {displayCase} = WORKBENCH_GROUP.entries.at(-1)!;
+    await moreFrom(page, WORKBENCH_GROUP.moreHeading)
+      .getByRole('link')
+      .last()
       .click();
     await expectOpenedAtTop(
       page,
       '/details/future-directions',
-      'Where should the app go?',
+      displayCase.title,
     );
   });
 
@@ -130,7 +141,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     );
     spot = await spotLeft(page);
     await expect(
-      moreFrom(page, 'More from my projects').getByRole('link'),
+      moreFrom(page, PROJECTS_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(3);
   });
 
@@ -144,7 +155,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
       'From side quest to migration',
     );
     await expect(
-      moreFrom(page, 'More from my work').getByRole('link'),
+      moreFrom(page, WORK_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(2);
   });
 
@@ -170,7 +181,7 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   page,
   context,
 }) => {
-  await openHomePage(page);
+  await openRunningHomePage(page);
   await openFromBox(page, WORK, 'Systems - Email V2');
   await expectOpenedAtTop(
     page,
@@ -195,7 +206,7 @@ test.describe('the theme picked, before React runs', () => {
     page,
   }) => {
     await page.emulateMedia({colorScheme: 'light'});
-    await openHomePage(page);
+    await openRunningHomePage(page);
     await page.getByRole('banner').getByRole('button').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
 
@@ -239,7 +250,7 @@ test.describe('the home page before React runs', () => {
   test('details-page:A2 the way back opens the home page at the spot left at once, before React’s scripts run', async ({
     page,
   }) => {
-    await openHomePage(page);
+    await openRunningHomePage(page);
     await openFromBox(page, PROJECTS, 'Diary to Paint');
     await expectOpenedAtTop(
       page,

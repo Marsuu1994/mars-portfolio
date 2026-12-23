@@ -22,7 +22,7 @@ The main session sends:
 - **The rule docs the change touches**, by path.
 - **Why the change is made**: the issue's number, or the owner's words, each message quoted.
 - **The output of `npm run check:docs` and `npm run check:doc-growth`**.
-- **The PR description's `Doc growth:` line**, or that it has none.
+- **The PR description's `Doc growth:` lines**, or that it has none.
 - **The old blocks the change rewrites**, by doc and line.
 
 ## Read
@@ -39,7 +39,7 @@ For each doc in the brief, take the IDs in `.claude/rules/doc-style.md` in order
 - **A (llm) rule**: hold the blocks the change adds or edits against the rule's words. Give PASS, FAIL or UNSURE, with the evidence: the line, and what in it meets or breaks the rule.
 - **A rule the change gives nothing to judge**: leave it out of the report.
 - **A FAIL** quotes the line and says what would meet the rule.
-- **A section a changed block points to** (`.claude/rules/doc-style.md` › EDIT-6): if it breaks a rule, list it under Sections to report. Give the rules it breaks, and about how many sentences would change.
+- **A section a changed block points to** (`.claude/rules/doc-style.md` › EDIT-6): if it breaks a rule, list it under Sections to report. Give the rules it breaks, and quote the sentences that would change, as they read now and as you would rewrite them.
 
 ## The report
 
@@ -54,8 +54,10 @@ Docs:
    … every (llm) rule judged, in the order of .claude/rules/doc-style.md
 2. …
 Sections to report:
-- <file › section>: <the rules it breaks>, about <n> sentences to change
-  (or: none)
+- <file › section>: <the rules it breaks>
+    Now: "<the exact sentences>"
+    After: "<what they would become>"
+(or: none)
 ```
 
 The verdict is FAIL when any rule fails for any doc, or when a script fails. It is UNSURE when nothing fails but a rule is unsure, and PASS otherwise.

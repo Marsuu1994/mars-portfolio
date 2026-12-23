@@ -306,7 +306,7 @@ describe('home page', () => {
         'contact',
       ]);
       const [about, workbench, projects, work, contact] = sections;
-      // About: its name, punchline and role words (about-section.md LAY-1), and no title
+      // About: its name, punchline and role words (about-section.md › LAY-1), and no title
       expect(about.querySelector('h2')).toBeNull();
       expect(about.querySelector('h1')?.textContent).toBe(ABOUT_NAME);
       expect(about.textContent).toContain(ABOUT_PUNCHLINE);

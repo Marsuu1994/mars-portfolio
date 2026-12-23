@@ -7,7 +7,7 @@ One spec per page. A section of a page that has content of its own gets a spec o
 A part that several sections show the same way, such as the display box that the product section and the Work section both use, gets one spec of its own in `common/` (`common/display-box.md`), named for the part as a reader would call it:
 
 - The common spec holds what the part is wherever it shows: its parts, how it looks, what pressing it does. A section's spec says only what that section puts in it, how many, how they are laid out, and what the section adds on top, such as the product section's carousel.
-- The section's spec names the part in its Context and links the common spec there; an item that needs one of the part's facts points to its ID (`display-box.md BOX-3`) instead of saying it again.
+- The section's spec names the part in its Context and links the common spec there. An item that needs one of the part's facts points to its ID (`common/display-box.md › BOX-3`) instead of saying it again.
 - A part gets a common spec once a second section shows it. Until then its items stay in the one section's spec.
 - A test of the part names the common spec on its first line (`// Spec: design/specs/common/display-box.md`); a test file that holds items of both names both specs, a line each, and names every item by its full ID (`test/README.md` › Spec IDs). `npm run check:spec -- --list common/display-box` lists its items.
 
@@ -48,6 +48,22 @@ Sections, in order:
 - A change to an item that's already built: when the spec and the code change in the same PR, edit the item and its test together. When the spec is merged first, mark the old item *(removing)*, say "replaced by" and the new ID, and give the new behaviour a new ID marked *(pending)*. It gets a new ID, rather than the old one marked as changing, so the implementation PR can't pass `check:spec` without deleting the old test and writing the new one.
 - A change edits, too, every built item whose words it makes wrong or narrower, though nothing asked for that item: one saying a motion never stops, when the change pauses it. Its test is read again against the new words, and broken once to see it fail (`test/README.md` › Every test).
 - A section kept as it stands until a redesign is marked `> As is.` and has no IDs.
+
+### Content
+
+The words and facts a part shows live in the mockup until the design is built, and in the content file under `src/content/` after. So a copy edit changes no spec.
+
+- **Name the part, never quote it**: an item never writes out the site's copy or a content fact. That means names, roles, years, taglines, titles, descriptions, and counts that come from the content. The item names the part instead: "the case's name", "the employer label's years".
+- **Fixed UI words stay**: an item may quote words that don't change when the content does. They are of two kinds:
+  - a section's title, with or without its rail dot's number, and its link in the header, all from `src/content/sections.ts`;
+  - the words a component holds for its own control or banner, such as **View more** and **Coming soon**.
+- **Tests read the words from the content file**: `test/README.md` › Copy.
+- **`check:spec` holds it**: `check:spec` flags an item with a bold phrase that is a string from a file under `src/content/`, or that holds one as whole words. `sections.ts` is left out.
+  - Content an item quotes without bold slips past the check. The `write-spec-reviewer` agent catches it.
+  - The items that quoted content when the check began are listed in `scripts/specContentBaseline.json`. The check fails on any other item that quotes content, and on a listed item that no longer does, so the list only shrinks.
+  - A listed item drops its content when a change next edits it, and leaves the list in the same PR.
+
+Bad: "**SEC-2-1** **Mars Portfolio**" (`projects-section.md`). Good: "**SEC-9** Each box's seal strip shows only its case's name." (`work-section.md`)
 
 ### Writing items from a design
 
@@ -99,7 +115,8 @@ What it shows gets no item and no test: its parts and where they sit within it, 
 ### What a spec doesn't say
 
 - **Which test holds an item** — the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `test/README.md` › Which layer.
-- **Copy, pixels, colours, positions** — the mockup before the design is built, the page after.
+- **Content** — the mockup before the design is built, the content file after (› Content).
+- **Pixels, colours, positions** — the mockup before the design is built, the page after.
 - **How a motion looks** — its curve and how far things move: `design/design-language/README.md` › Motion and the code.
 - **What a displayed object shows** — its parts, words, colours and frames: the owner's eye on the preview (› Displayed objects).
 - **Behaviour only the mockup's code has** — it isn't part of the design (`design/README.md` › Mockups). Ask the owner instead.
