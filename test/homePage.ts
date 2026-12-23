@@ -10,6 +10,7 @@ import {
   RAIL_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
+import {DETAIL_GROUPS} from '../src/content/details';
 import {SECTIONS, type Section} from '../src/content/sections';
 import {WIDE_DESKTOP_SCREEN, isPhoneWidth} from './widths';
 
@@ -210,3 +211,9 @@ export const expectAtBottom = (page: Page) =>
       ),
     )
     .toBeLessThan(2);
+
+/** The case a box on the home page shows, read from the content by the box's name */
+export const caseOfBox = (name: string) =>
+  DETAIL_GROUPS.flatMap(({entries}) => entries).find(
+    ({boxName}) => boxName === name,
+  )!.displayCase;

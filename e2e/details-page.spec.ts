@@ -210,8 +210,11 @@ test.describe('the theme picked, before React runs', () => {
   }) => {
     await page.emulateMedia({colorScheme: 'light'});
     await openRunningHomePage(page);
-    await page.getByRole('banner').getByRole('button').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+
+    await test.step('page-skeleton:A1 click the seal: the page is in ink', async () => {
+      await page.getByRole('banner').getByRole('button').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+    });
 
     // From here on React's script files never reach the browser: only the
     // page's own head script can set its theme. The script below stores, in
@@ -230,18 +233,24 @@ test.describe('the theme picked, before React runs', () => {
       return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
     };
 
-    await box(page, SECOND_WORK_CASE.boxName)
-      .getByRole('link', {name: 'View more'})
-      .click();
-    await expect(page).toHaveURL(detailHref(SECOND_WORK_CASE.displayCase.slug));
-    expect(await themeWhenRead()).toBe('ink');
+    await test.step('details-page:A1 click View more on the second Work box: its case’s page is in ink from its first paint', async () => {
+      await openFromBox(page, WORK, SECOND_WORK_CASE.boxName);
+      await expect(page).toHaveURL(
+        detailHref(SECOND_WORK_CASE.displayCase.slug),
+      );
+      expect(await themeWhenRead()).toBe('ink');
+    });
 
-    await wayBack(page, 'Work').click();
-    await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
-    expect(await themeWhenRead()).toBe('ink');
+    await test.step('details-page:A2 click the way back above the head: the home page is in ink', async () => {
+      await wayBack(page, 'Work').click();
+      await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
+      expect(await themeWhenRead()).toBe('ink');
+    });
 
-    await page.reload();
-    expect(await themeWhenRead()).toBe('system');
+    await test.step('reload: the page follows the system again', async () => {
+      await page.reload();
+      expect(await themeWhenRead()).toBe('system');
+    });
   });
 });
 

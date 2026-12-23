@@ -8,8 +8,15 @@ import {
   PREVIOUS_CASE_LABEL,
 } from '../src/components/ui/display-box/constants';
 import {DemoVersion, PRODUCT_DEMO} from '../src/content/productSection';
+import {detailHref} from '../src/content/details';
 import {SECTIONS} from '../src/content/sections';
-import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
+import {
+  caseOfBox,
+  isPhone,
+  openHomePage,
+  sectionTitle,
+  test,
+} from '../test/homePage';
 
 const [, WORKBENCH] = SECTIONS;
 
@@ -68,13 +75,14 @@ test('product-section:J5 product-section:J5-1 product-section:J5-2 product-secti
     }
   });
 
-  await test.step('product-section:A8 click View more on the Engineering card: its detail page opens', async () => {
+  await test.step('product-section:A8 click View more on the second card: its case’s detail page opens', async () => {
+    const {slug, title} = caseOfBox(ENGINEERING);
     await card(page, ENGINEERING)
       .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page).toHaveURL('/details/spec-bound-autonomy');
+    await expect(page).toHaveURL(detailHref(slug));
     await expect(
-      page.getByRole('heading', {level: 1, name: 'Spec-Bound Autonomy'}),
+      page.getByRole('heading', {level: 1, name: title}),
     ).toBeVisible();
   });
 });
