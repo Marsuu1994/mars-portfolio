@@ -49,13 +49,13 @@ A fresh checkout runs `npm install`. Every machine runs the npm that `package.js
 
 ### Where the rules live
 
-The rules every session needs are in the files in `.claude/rules/` with no `paths:`. Claude Code loads them when the session starts:
+`paths:` at the top of a file in `.claude/rules/` lists the files its rules are for. The rules every session needs are in the files there with no `paths:`. Claude Code loads them when the session starts:
 
 - `.claude/rules/owner.md`: how a session talks with the owner
 - `.claude/rules/issues-and-prs.md`: issues, branches, pushes, merges and PR descriptions
 - `.claude/rules/workflow.md`: when to write a spike, how UI is made, and when each subagent runs
 
-A rule that only one kind of file needs lives in a file in `.claude/rules/` with `paths:`, or in a doc beside those files. Read it before you edit:
+A rule that only one kind of file needs lives in a file in `.claude/rules/` with `paths:`, or in a doc beside that kind of file. Read it before you edit:
 
 | Before you edit… | Read first |
 | --- | --- |
