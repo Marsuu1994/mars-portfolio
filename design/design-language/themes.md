@@ -47,9 +47,18 @@ There are two themes, **paper** (light) and **ink** (dark). How a page shows the
 | `--rainbow-blue` | `#1c7ed6` | 4.0 / 3.4 | `#4dabf7` | 6.4 / 7.1 | …blue… |
 | `--rainbow-violet` | `#7048e8` | 5.3 / 4.5 | `#b197fc` | 6.6 / 7.3 | …to violet |
 
-Indigo and umber are the two tints of 浅绛, used by the Work section's complexity figures. The red in ink, `--accent`, is 3.6:1 on the sheet, and 3.5:1 on a card: it is only for dots, lines and fills, never text. Red text, such as a display box's View more at 12px, is `--accent-text`: the same red in paper, and in ink `#e8695a`, the same red made lighter, at 5.0:1 on the sheet and 4.8:1 on a card. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
+Indigo and umber are the two tints of 浅绛, used by the Work section's complexity figures.
 
-The gold and the rainbow are About's two touches of colour, on its role words only (perfectionist's guide lines are the accent's red, faded, not a colour of their own), which the Colour rules allow ("details may be refined, such as the role words in About"). Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`). In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet; in ink they are v1's.
+- `--accent`, the red in ink: 3.6:1 on the sheet and 3.5:1 on a card, so it is only for dots, lines and fills, never text.
+- `--accent-text`: red text, such as a display box's View more at 12px. It is the same red in paper. In ink it is `#e8695a`, the same red made lighter, at 5.0:1 on the sheet and 4.8:1 on a card.
+- On a card: `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
+
+The gold and the rainbow are About's two touches of colour, on its role words only:
+
+- The Colour rules allow them ("a design may refine a detail, such as the role words in About").
+- The guide lines under the role word perfectionist are the accent's red, faded, not a colour of their own.
+- Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`).
+- In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet. In ink they are v1's.
 
 ## Colours outside the variables
 
@@ -61,25 +70,24 @@ Three things take colours that don't come from these variables:
 
 ## Drawing lines
 
-A firm line is a line, an outline or a solid shape in a drawing that isn't a word.
+Which shapes in a drawing are firm lines: `src/components/site/drawings/README.md › What is a firm line`.
 
 ### Colours
 
 - Firm lines: `--line`, or `--line-strong` where the drawing drew them in `--ink`.
-- Words: `--ink` and `--ink-soft`, so they neither change nor glow.
+- Words: `--ink` and `--ink-soft`, so they keep the page's colours and don't glow.
 - Quiet lines: `--ink-muted` and `--ink-faint`.
 
 ### The halo
 
-- What it looks like: the gold of `--line-halo` fading from the line's edge out, as two CSS `drop-shadow()`s blurred by 1.2 and 3.5 in the drawing's units would draw it, the first at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
-- How it is drawn: eight strokes of `--line-halo` under each firm line, each wider and fainter than the last. A filter would draw it too, but it ran an iPhone out of memory (`src/components/site/drawings/README.md › Lines`).
-- Where it goes: on each firm line, never on a group or the whole drawing, which would make the words glow too.
+- What it looks like: the gold of `--line-halo`, fading out from the line's edge. It looks as two CSS `drop-shadow()`s would draw it, blurred by 1.2 and 3.5 in the drawing's units. The first is at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
+- How it is drawn, and why on each firm line alone: `src/components/site/drawings/README.md › How the halo is drawn`.
 - How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 
 ### In each theme
 
 - Ink: the line is white gold, and the gold is only in its halo.
-- Paper: the line is a warm ink with a fainter gold halo, since the same light on pale paper would only blur the line.
+- Paper: the line is a warm ink with a fainter gold halo, so the halo doesn't blur the line on pale paper, as the ink theme's light would.
 
 ### Contrast on a card
 

@@ -1,6 +1,6 @@
 # Scripts
 
-The repository's checks: what each one checks, where CI runs it, and where the rules it checks live. Each is an npm script in `package.json`.
+The repository's checks: what each one checks, where CI runs it, and where the rules it checks live. One more command writes a brief for `doc-reviewer`. Each is an npm script in `package.json`.
 
 ## Before a push
 
@@ -20,13 +20,17 @@ CI runs each of these as a job of `.github/workflows/ci.yml`, on every push:
 
 These run in workflows of their own, when a pull request opens, gets a push or has its description edited:
 
-- `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows.
+- `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows. After a `PASS once replaced`, only the replacements the description lists may follow (`.claude/agents/doc-reviewer.md › The report`).
 - `check:doc-growth` (`doc-growth.yml`): a doc past main's budget (`docBudgets.json`) has the owner's approval line in the PR description.
 - `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, with the freshness script (`design/README.md › Mockups`).
 
 `check:review-log` (`review-log.yml`) runs on every push and on each review the owner submits. Every review of the owner's has its entry in `reviews/` (`reviews/AGENTS.md`).
 
 Run locally, `check:doc-review` and `check:doc-growth` read the PR description from `PR_BODY`. `check:mockup-links` and `check:review-log` need `GITHUB_REPOSITORY` and `PR_NUMBER`.
+
+## The brief for doc-reviewer
+
+`npm run brief:doc-review` prints the brief for a `doc-reviewer` round, with a blank for each part only the session knows (`.claude/agents/doc-reviewer.md › The brief`). With `-- --since <commit>`, it lists only the lines the branch changed after that commit.
 
 ## Tests
 

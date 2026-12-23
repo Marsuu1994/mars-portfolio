@@ -10,20 +10,24 @@ Every page and every theme follows these rules:
 - Black and white are the background and the text, each the other's contrast.
 - Red is the accent.
 - Every other colour is only a small touch.
-- The lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold (`design/design-language/themes.md › Drawing lines`).
-- Details may be refined, such as the role words in About, but the body stays simple and keeps visual consistency.
+- The firm lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold (`design/design-language/themes.md › Drawing lines`).
+- A design may refine a detail, such as the role words in About, but the body stays simple and looks the same throughout.
 
 What "black and white" means:
 
 - Black and white name the contrast between the background and the text, not the page's literal colours.
-- The sections sit on paper, above all on desktop, in v1's two layers: the desk at the sides is the warmer, darker paper, and the sheet in the middle is the brighter one.
+- The sections sit on paper, above all on desktop, in v1's two layers. The desk at the sides is the warmer, darker paper, and the sheet in the middle is the brighter one.
 - A phone has no sides, so the whole page is the sheet, with no contrast between layers.
 
 ## Widths
 
 Every page is built and tested at two widths: desktop, a window 1280 px wide, and phone, a window 390 px wide.
 
-A third width, wide desktop, is a window 1440 px wide or wider, where some sections sit two to a row: the product section's cards and the Projects section's boxes. Only the items that differ there are specced and tested at 1440 as well. Such an item gives the wide desktop a bullet of its own, and its desktop bullet then means a desktop window narrower than 1440. Every other item and test stays on the two widths. Other widths are neither specced nor tested.
+A third width, wide desktop, is a window 1440 px wide or wider, where some sections sit two to a row: the product section's cards and the Projects section's boxes.
+
+- Only the items that differ there are specced and tested at 1440 as well. Such an item gives the wide desktop a bullet of its own, and its desktop bullet then means a desktop window narrower than 1440.
+- Every other item and test stays on the two widths.
+- Other widths are neither specced nor tested.
 
 ## Themes
 
@@ -250,14 +254,14 @@ Motion is small and short.
 ### What moves on its own
 
 - The fireworks in the background.
-- Elsewhere, only where its design calls for it, small and in one place, such as the rainbow flowing through About's raver, or the grey wash drifting through its critical thinker.
+- Elsewhere, a part of the page moves only where its design calls for it, small and in one place. For example, the rainbow flows through About's raver, and the grey wash drifts through its critical thinker.
 - The paper never moves.
 
 ### When it moves
 
 - What moves on its own moves only while it is in the window and the reader is in the page's window.
-- Scrolled away, or with the reader in another window or app, it pauses where it is, and goes on from there when it is back.
-- A drawing that moves plays at the screen's own rate. Its moving parts change only what the browser's compositor can play alone, a move, a turn, a scale or a fade, so the page's main thread does next to nothing while it plays.
+- What moves on its own pauses where it is when it is scrolled away, or when the reader is in another window or app. It goes on from there once it is in view again and the reader is back.
+- A drawing that moves plays at the screen's own rate. How it does so, and which motions its parts can play: `src/components/site/drawings/README.md › Drawings that move`.
 
 ### Transitions
 
@@ -270,8 +274,8 @@ Motion is small and short.
 
 ### Reduced motion
 
-`prefers-reduced-motion` turns every transition and animation off.
+When the reader's system asks for reduced motion (`prefers-reduced-motion`), every transition and animation is off.
 
 ### Where the rest lives
 
-A motion's own length is in its page's spec; how motion is chosen beyond this is open (#4).
+A motion's own length is in its page's spec. How motion is chosen beyond this is open, in issue #4.
