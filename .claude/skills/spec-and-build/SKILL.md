@@ -24,8 +24,8 @@ Before writing anything, start from the decided mockup's spec outline, line by l
 
 - **Added**: the behaviour no item holds yet. Each gets a new ID (`design/specs/README.md › Items and IDs`).
 - **Edited and deleted**: the built items the source changes or takes away. Spec and code land together, so they are edited in place, with no marker (`design/specs/README.md › Items and IDs`, a change to an item that's already built).
-- **Touched**: the built items the source doesn't name, but the change makes wrong or narrower (`design/specs/README.md › Items and IDs`). An example is an item saying a motion never stops, when the change pauses it.
-  - They are edited too. They are listed apart because nothing asked for them, so only a search finds them, and their tests are the ones left behind.
+- **Touched**: the built items the source doesn't name, but the change makes wrong or narrower (`design/specs/README.md › Items and IDs`).
+  - Nothing asked for them, so only a search finds them, and their tests are the ones left behind. So they are listed apart.
   - Search the page's spec, and the spec of every page the changed components show on, for the behaviour the change reaches: a motion, a state, a part that goes.
 - **Not an item**: a number a reader can't notice, such as a frame rate, goes to the design language or the code (`design/specs/README.md › What a spec doesn't say`).
 
@@ -33,7 +33,7 @@ With more than 30 items, ask the owner whether to split the change first (`imple
 
 ## 3. Write the spec, and review it
 
-1. Write the items by `write-spec › 2. Write`, points 2 to 4, the edited and touched ones included. Drop quoted content (`design/specs/README.md › Content`).
+1. Write the items by `write-spec › 2. Write`, points 3 to 5, the edited and touched ones included. Drop quoted content (`design/specs/README.md › Content`).
 2. Spawn the `write-spec-reviewer` agent with its brief (`.claude/agents/write-spec-reviewer.md › The brief`). Act on its report as `write-spec › 3. Review` says.
 
 The spec is reviewed before the code, so the tests are written from the words that stand.

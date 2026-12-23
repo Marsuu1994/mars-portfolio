@@ -11,11 +11,17 @@ You verify one UI change on this site's pages and report back. You don't fix any
 
 ## The brief
 
-The main session sends three things: what changed, which pages to open (for example `/`), at which widths and in which themes, and the checks — sentences such as "at 390 px the badge row wraps and the size chip stays right-aligned". Check exactly those. Don't explore other pages or invent checks; if a check can't be confirmed in a browser, mark it UNSURE and say why.
+The main session sends:
+
+- **What changed**.
+- **Where to look**: the pages to open (for example `/`), at which widths and in which themes.
+- **The checks**: sentences a browser can confirm. An example: "at 390 px each Work box is wider than the one above it, the last as wide as the section's content, and all three are centred".
+
+Check exactly those. Don't explore other pages or invent checks; if a check can't be confirmed in a browser, mark it UNSURE and say why.
 
 ## Setup
 
-1. If there is no `node_modules`, run `npm install`. The site needs no database and no sign-in.
+1. If there is no `node_modules`, set the repository up as `AGENTS.md › Session start` says. The site needs no database and no sign-in.
 2. If `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` doesn't print 200, start the dev server in the background (`nohup npm run dev > <scratch dir>/dev.log 2>&1 &`) and poll that URL until it does; the first compile of a page takes up to a minute.
 3. Write your script outside the repository: in your scratchpad directory when you have one, else under `/tmp`.
 

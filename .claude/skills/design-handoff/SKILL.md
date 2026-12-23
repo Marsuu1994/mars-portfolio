@@ -39,7 +39,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
    - Its questions for the owner are decided (`› No questions`).
    - Its report to the owner becomes the PR description and the report to the main session.
    - Where the skill sends open questions to an issue, the spec PR's description holds the decisions instead.
-2. **Open the spec PR** against `main`, ready for review. At the top, the decided mockup's raw.githack link on `main`. Then the items added and marked *(removing)*, by ID; the reviewer's verdict; and `For Mars to confirm`. Subscribe to it and get CI green.
+2. **Open the spec PR** against `main`, ready for review. At the top, the decided mockup's raw.githack link on `main`. Then the items added and marked *(removing)*, by ID; the reviewer's verdict; and `For Mars to confirm`.
 3. **Start the build session** with `create_session`: `source_url` the repository, `source_revision` `spec/<feature>`, a title naming the feature, and the build brief below, filled in. Without a `create_session` tool, send the filled brief to the main session, which starts it.
 4. **Report** to the main session: the spec PR, the build session's ID, and the decisions.
 5. **Keep the build in step.** After the build session has started, every push to the spec branch, such as a review fix, is followed by a message to the build session to merge the spec branch in. When the owner merges the spec PR, tell the build session too.
@@ -49,7 +49,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 1. **Build the spec.** On the brief's branch, run the `implement-spec` skill, all five steps, including the browser check `AGENTS.md › UI Workflow` calls for and `npm run test:e2e`.
    - The questions the spec left open are in the spec PR's `For Mars to confirm` and its review log.
    - The build is one PR whatever the number of items. With more than 30, say so at the top of the description, with the split the skill would have proposed, so the owner can ask for it.
-2. **Open the build PR** against the spec branch, ready for review, so its diff is the build alone. At the top: that it is stacked on the spec PR (link it) and merges after it. Then what the skill's step 5 puts in a PR description, with `For Mars to confirm`. Subscribe to it and get CI green.
+2. **Open the build PR** against the spec branch, ready for review, so its diff is the build alone. At the top: that it is stacked on the spec PR (link it) and merges after it. Then what the skill's step 5 puts in a PR description, with `For Mars to confirm`.
 3. **Follow the spec branch.** When the spec session says the spec branch moved, merge it in and push. When the spec PR merges, point the build PR at `main` (`gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -f base=main`), merge `main` in, and push.
 4. **Report** to the main session: the build PR, its Vercel preview, and what the owner should look at.
 

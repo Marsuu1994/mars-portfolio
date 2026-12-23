@@ -16,13 +16,17 @@ The first round's brief sends:
 - **The spec**: its path.
 - **The IDs to review**: from the `implement-spec` skill, the ones the change built (their *(pending)* marker dropped) and removed (their *(removing)* item deleted). From the `spec-and-build` skill, which leaves no markers, the ones it added, edited, deleted and touched, a group each.
 - **The source**: the decided mockup's path or, with no mockup, the owner's words, each message quoted.
+- **The design's issue**: the questions it left open that the review log doesn't hold. The hook doesn't let you read the issue, so the main session quotes them.
 - **The base** to diff against.
 - **The checks** the main session ran by `AGENTS.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
 A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
 
-A later round is narrow. When the main session continues you with a message, it names the IDs that failed or were unsure and the fixes it made: review those IDs again, against the diff since the commit you last reviewed, with what you already read. When it starts a fresh reviewer instead, the brief names the same IDs and that commit: read what those IDs need, not the whole spec. Review only the IDs it names: the others stand as the earlier round found them, so don't check them again.
+A later round is narrow. Review only the IDs the main session names, and don't check the others again: they stand as the earlier round found them.
+
+- **A message**: the main session continues you, naming the IDs that failed or were unsure and its fixes. Review those IDs against the diff since the commit you last reviewed, with what you already read.
+- **A fresh reviewer**: its brief names the same IDs and that commit. Read what those IDs need, not the whole spec.
 
 ## Read
 

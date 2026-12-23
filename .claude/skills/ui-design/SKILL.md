@@ -15,9 +15,9 @@ Read `AGENTS.md › UI Workflow`, then `design/README.md › Mockups` (how a moc
 
 ## 2. What exists
 
-- The current spec (`design/specs/<feature>.md`): where it covers the area, design within it; where it doesn't yet — the spec may come after the mockup — the owner's prompt is the requirement. Either way, list what the spec will need to say as a question on the PR, for the spec to write.
+- The current spec (`design/specs/<page>.md`): where it covers the area, design within it; where it doesn't yet — the spec may come after the mockup — the owner's prompt is the requirement. Either way, list what the spec will need to say as a question on the PR, for the spec to write.
 - The page as it is today (`npm run dev`), at both widths and in both themes.
-- The components the change touches: their structure and tokens. Draw Before from them exactly, and grow After out of the same parts — the same card faces, kind colours and signals — rather than new ones.
+- The components the change touches: their structure and tokens. Draw Before from them exactly, and grow After out of the same parts — the same sections, display boxes and drawings — rather than new ones.
 
 ## 3. Research
 
