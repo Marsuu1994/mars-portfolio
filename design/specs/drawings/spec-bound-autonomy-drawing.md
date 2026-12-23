@@ -7,6 +7,7 @@
   - Claude builds from it in the harness;
   - four gates test the build, and a failing gate sends it back to be redone;
   - the build ships into the app once all four pass.
+- Detail pages: the drawing also shows on its case's detail page and in more from on the other product cases' pages (`design/specs/details-page.md`). It plays there as it does in its section.
 
 ## Motion
 

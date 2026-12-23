@@ -1,0 +1,38 @@
+# Detail pages
+
+A map of this folder, for a person or an agent finding their way. It says which component draws which part of a detail page, and where its content and its tests live. What a detail page shows and does is in `design/specs/details-page.md`; this file only says where things are.
+
+## Where a page comes from
+
+`src/app/details/[slug]/page.tsx` builds one page for each slug ahead of time, and shows Not found for any other. It looks the slug up in `src/content/details.ts`, which groups the cases of the product section, Projects and Work by section. Each case's slug sits in its section's content file, beside its title.
+
+## Components
+
+Each line is a component, then the part of the page it draws. Indentation says what sits inside what.
+
+```text
+DetailPage                         the page on the page skeleton
+├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
+│   └── BackLink                   the way back, in the header and again at the end
+└── DetailBody                     what the sheet shows
+    ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
+    ├── DetailHead                 the box name, the title, the description and the byline
+    ├── MoreDetails                more from: the section's other cases
+    └── BackLink
+```
+
+The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server.
+
+## The other files
+
+- `heroWidth.ts`: how wide the hero's drawing is on the home page, as the CSS variables its width reads.
+- `updatedLabel.ts`: the byline's date, from the day the page was last updated.
+- `constants.ts`: the byline's author, the room above the hero, the hero's width and height, and more from's frames.
+- `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
+
+## Tests
+
+- `DetailPage.component.test.tsx`: the spec's items on a desktop and a phone screen, and the page skeleton's on a detail page.
+- `src/content/details.unit.test.ts`: the addresses and the slugs.
+- `updatedLabel.unit.test.ts`: the byline's date.
+- `e2e/details-page.spec.ts`: the Not found page, the tab's title, and where the way back and the brand land.

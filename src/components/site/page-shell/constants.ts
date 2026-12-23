@@ -13,6 +13,11 @@ export const RAIL_LABEL_OFFSET = 2;
 /** The brand's accessible name */
 export const BRAND_LABEL = 'Mars, back to top';
 
+/** The home page's address, where another page's brand leads */
+export const HOME_PATH = '/';
+/** The brand's accessible name on another page, where it leads to the home page */
+export const HOME_LINK_LABEL = 'Mars, home page';
+
 /** The accessible names of the header's links and of the rail */
 export const HEADER_NAV_LABEL = 'Sections';
 export const RAIL_LABEL = 'Page progress';

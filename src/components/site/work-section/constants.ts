@@ -16,6 +16,10 @@ const STAGE_WIDTH_PERCENT: Record<
   [WorkCaseId.Platform]: {desktop: 100, phone: 100},
 };
 
+/** How much of the section's width a stage's box takes on desktop, from 0 to 1 */
+export const stageDesktopShare = (caseId: WorkCaseId) =>
+  STAGE_WIDTH_PERCENT[caseId].desktop / 100;
+
 /**
  * A stage's widths as the CSS variables `--box-width` and
  * `--box-width-phone`: the stage takes them, and so does the level arrow

@@ -486,6 +486,19 @@
   }
 }
 
+/*
+ * Caps how tall the drawings inside get, `drawing-cap-[60svh]`: each drawing
+ * narrows, centred, until it is no taller than the cap. A drawing's frame sets
+ * its own width over height as `--drawing-ratio` (DrawingFrame).
+ */
+@utility drawing-cap-* {
+  --drawing-cap: --value([length]);
+  & [role='img'] {
+    margin-inline: auto;
+    max-width: calc(var(--drawing-cap) * var(--drawing-ratio, 1000));
+  }
+}
+
 /* The fine grain of both papers */
 @utility paper-grain {
   background-image: var(--paper-grain);
