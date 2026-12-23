@@ -12,6 +12,7 @@ import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS, SectionId, type Section} from '../src/content/sections';
 import {WORK_STAGES} from '../src/content/workSection';
 import {BACK_TO} from '../src/components/site/details-page/constants';
+import {VIEW_MORE_LABEL} from '../src/components/ui/display-box/constants';
 import {
   AUTHOR_NAME,
   HOME_LINK_LABEL,
@@ -206,12 +207,16 @@ const expectSectionBelowHeader = async (page: Page, section: Section) => {
     .toBe(true);
 };
 
+/** View more on a box of the home page, by the box's name */
+const viewMoreOf = (page: Page, name: string) =>
+  page
+    .getByRole('region', {name, exact: true})
+    .getByRole('link', {name: VIEW_MORE_LABEL});
+
 /** Scroll to a section and press View more on one of its boxes; returns the spot left */
 const openFromBox = async (page: Page, section: Section, name: string) => {
   await sectionTitle(page, section).scrollIntoViewIfNeeded();
-  const viewMore = page
-    .getByRole('region', {name, exact: true})
-    .getByRole('link', {name: 'View more'});
+  const viewMore = viewMoreOf(page, name);
   await viewMore.scrollIntoViewIfNeeded();
   const spot = await scrollTop(page);
   await viewMore.click();
@@ -409,10 +414,7 @@ test('page-skeleton:ST-4-2 a page opened in a new tab follows the system, though
   await sectionTitle(page, WORK).scrollIntoViewIfNeeded();
   const [newTab] = await Promise.all([
     context.waitForEvent('page'),
-    page
-      .getByRole('region', {name: SECOND_STAGE.name, exact: true})
-      .getByRole('link', {name: 'View more'})
-      .click({modifiers: ['ControlOrMeta']}),
+    viewMoreOf(page, SECOND_STAGE.name).click({modifiers: ['ControlOrMeta']}),
   ]);
   await newTab.emulateMedia({colorScheme: 'light'});
   await expectOpenedAtTop(newTab, SECOND_STAGE.cases[0]);

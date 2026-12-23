@@ -11,7 +11,7 @@ import {
   pageIsInk,
   tooltip,
 } from '../../../../test/component/homePage';
-import {PICKED_THEME_KEY, Theme} from '../theme/currentTheme';
+import {PICKED_THEME_KEY, THEME_ATTRIBUTE, Theme} from '../theme/currentTheme';
 import {ThemeToggle} from './ThemeToggle';
 
 const seal = () => page.getByRole('button');
@@ -106,7 +106,7 @@ describe('ThemeToggle', () => {
     await userEvent.click(seal());
     await expectTheme(Theme.Ink);
     // The same tab shows a page that has no theme set yet
-    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute(THEME_ATTRIBUTE);
     await expectTheme(Theme.Paper);
     window.dispatchEvent(
       new PageTransitionEvent('pageshow', {persisted: true}),
