@@ -7,8 +7,7 @@ The owner's code reviews — on GitHub, or given in a local session's chat — o
 ## Why
 
 - **To see patterns.** A kind of comment that keeps coming back is a rule or a tool missing (`AGENTS.md › Adding a rule`), the same way the page-structure experiment's ten implementations showed which rules were missing.
-<!-- doc-style: allow pointer — a path in mars-workbench -->
-- **As a dataset.** Each entry is a real problem that CI let through and a person caught. That is the ground truth a code review agent is measured against (spike `code-reviewer-agent.md`, PR #82), and a candidate case for the evals repository.
+- **As a dataset.** Each entry is a real problem that CI let through and a person caught. That is the ground truth a code review agent is measured against, and a candidate case for the evals repository.
 
 ## How it is organized
 

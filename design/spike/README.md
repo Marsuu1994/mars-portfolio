@@ -23,5 +23,7 @@ Bad: a decided spike whose last PR landed still sitting here next to open ones. 
 
 - **Self-contained**: the trigger (what prompted it), options with honest pros and cons, and a concrete implementation plan per option. Number the open questions so the owner can answer them one by one.
 - **The owner's words, when a spike quotes them** (its Decision), follow `reviews/AGENTS.md › Rules`, rule 4: verbatim, with only speech-recognition errors put right.
-<!-- doc-style: allow pointer — a path in mars-workbench -->
-- **Written in Chinese with English terms.** The narrative is Chinese; product nouns, states and code identifiers stay in English (habit / project / step / one-off / backlog, `instanceIndex`, `create_plan`), so every term matches the code, the mockups and the issues one-to-one. Say so in a one-line language note under the header. Reference: `mars-workbench`'s `design/spike/archived/week-model-restructure.md`. Bad: "项目步骤的生命周期和临时任务一样" (translated terms) or an all-English spike. Good: "Project step 的生命周期和 one-off（`AD_HOC`）一样".
+- **Written in Chinese with English terms**, so that every term matches the code, the mockups and the issues one-to-one:
+  - The narrative is Chinese. Product nouns, states and code identifiers stay in English, such as habit / project / step / one-off / backlog, `instanceIndex` and `create_plan`.
+  - A one-line language note under the header says so.
+  - Bad: "项目步骤的生命周期和临时任务一样" (translated terms), or an all-English spike. Good: "Project step 的生命周期和 one-off（`AD_HOC`）一样".
