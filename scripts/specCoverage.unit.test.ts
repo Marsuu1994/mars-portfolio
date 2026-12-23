@@ -1,5 +1,3 @@
-// Adapted from mars-workbench@368bed5 scripts/specCoverage.unit.test.ts: no
-// legacy-doc tests, and a test for the docs without IDs instead.
 import {describe, expect, it} from 'vitest';
 import {
   findContentProblems,

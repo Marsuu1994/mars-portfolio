@@ -10,7 +10,8 @@
         "design/spike/README.md",
         "design/design-language/*.md",
         "src/components/site/drawings/README.md",
-        "reviews/AGENTS.md"
+        "reviews/AGENTS.md",
+        "scripts/README.md"
       ],
       "words": 1500
     },
@@ -30,12 +31,12 @@
   ],
   "descriptionCharacters": 600,
   "baseline": {
-    "AGENTS.md": 3035,
-    "test/README.md": 2152,
-    "design/specs/README.md": 2745,
+    "AGENTS.md": 2867,
+    "test/README.md": 2123,
+    "design/specs/README.md": 2673,
     "design/design-language/README.md": 3190,
-    ".claude/skills/design-handoff/SKILL.md": 1162,
-    ".claude/skills/implement-spec/SKILL.md": 986,
-    ".claude/agents/implement-spec-reviewer.md": 908
+    ".claude/skills/design-handoff/SKILL.md": 1134,
+    ".claude/skills/implement-spec/SKILL.md": 950,
+    ".claude/agents/implement-spec-reviewer.md": 869
   }
 }

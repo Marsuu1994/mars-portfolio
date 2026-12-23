@@ -24,6 +24,7 @@
     "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run knip && npm run check:themes && npm run check:spec && npm run check:docs",
     "check:themes": "node scripts/check-theme-vars.mjs",
     "check:review-log": "node scripts/check-review-log.mjs",
     "check:mockup-links": "node scripts/check-mockup-links.mjs",

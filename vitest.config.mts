@@ -1,5 +1,3 @@
-// Adapted from mars-workbench@368bed5 vitest.config.mts: unit and component
-// tests only; the site has no database, so no integration layer.
 import {fileURLToPath} from 'node:url';
 import {playwright} from '@vitest/browser-playwright';
 import {defineConfig} from 'vitest/config';

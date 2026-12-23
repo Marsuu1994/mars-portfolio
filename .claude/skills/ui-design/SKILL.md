@@ -3,8 +3,6 @@ name: ui-design
 description: Designing UI in this repository — a mockup of a new screen, state, layout or interaction, researched, drawn as options side by side, reviewed by the owner round by round until decided. Use whenever the owner asks for a mockup, a design, 设计, 画个 mockup, a new screen or a changed layout or interaction that isn't built yet — before any component code. Not for copy, colour or spacing tweaks the owner described exactly, and not for building a design that is already decided.
 ---
 
-> Adapted from `mars-workbench`@`3f741cc`; the site has no Design Console and no data layer.
-
 # UI design — from idea to a decided mockup
 
 This skill covers the design: one design PR, from the first draft to the round the owner calls decided. The rules each step follows live in the docs it points to; read them at the step, not up front.
@@ -36,7 +34,7 @@ Draw `design/mockup/mockup-<area>.html` as `design/README.md › Mockups` says:
 - A design with several parts: one module per tab, then one final tab that puts them together.
 - Its decisions, notes and spec outline, kept in step with the drawing every round: each round adds its choices and trade-offs to the top of the decisions tab.
 
-Before pushing, check it renders: every screen, every theme, no console errors. After pushing, give the owner the mockup's link in your reply (`AGENTS.md › UI Workflow`).
+Before pushing, check it renders: every screen, every theme, no console errors. After pushing, give the owner the mockup's link in your reply (`design/README.md › Mockups`).
 
 Update the design's issue to say what the design does, and link the mockup from it (`AGENTS.md › Issues`). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md › Mockups`) and the owner's open questions under it.
 

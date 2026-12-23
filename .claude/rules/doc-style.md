@@ -20,6 +20,7 @@ Each kind of doc has one job, and its own rules live where the last column says.
 | --- | --- | --- | --- |
 | JOB-1 | AGENTS.md | The rules every task needs, and an index of where the rest live | Here |
 | JOB-2 | A folder's README | The rules for one kind of file, or a map of the folder | Here |
+| JOB-12 | A folder's AGENTS.md | The rules for agents, split from the folder's README only when its readers don't need them, as in `reviews/` | Here |
 | JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `design/specs/README.md` |
 | JOB-4 | A spike | One open question: the options, and what the owner decided | `design/spike/README.md` |
 | JOB-5 | A skill | The steps of one workflow that sessions repeat | Here |

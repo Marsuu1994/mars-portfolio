@@ -1,8 +1,8 @@
 /**
  * The site's own ESLint rule for
- * `AGENTS.md › Coding Conventions › General › Destructure`: when two or more
- * properties of one of the site's own data objects are read, the reads are
- * destructured instead of repeating `item.a`, `item.b`.
+ * `scripts/README.md › ESLint › Destructure`.
+ * When two or more properties of one of the site's own data objects are
+ * read, the reads are destructured instead of repeating `item.a`, `item.b`.
  *
  * An object counts as the site's own when its type is declared in the
  * repository: an interface or type of ours, or an object literal we wrote.
@@ -113,7 +113,7 @@ export const destructureData: Rule.RuleModule = {
     schema: [],
     messages: {
       destructure:
-        '`{{name}}` is read for {{properties}}: destructure them (`AGENTS.md › Coding Conventions › General`).',
+        '`{{name}}` is read for {{properties}}: destructure them (`scripts/README.md › ESLint`).',
     },
   },
   create: context => {

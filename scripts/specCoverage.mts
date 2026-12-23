@@ -1,6 +1,3 @@
-// Adapted from mars-workbench@368bed5 scripts/specCoverage.ts: the legacy-doc
-// checks are left out, since every spec here is spec v2.
-
 /**
  * Spec coverage as pure text checks, so it can be tested without touching
  * files: which items a spec v2 doc has (design/specs/README.md), which IDs

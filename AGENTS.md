@@ -2,8 +2,6 @@
 
 The shared rulebook every agent session loads (Claude Code imports it through `CLAUDE.md`). It holds the rules every task needs, plus an index of where the rest live (`› Workflow › Where the rules live`).
 
-> Adapted from `mars-workbench`@`3f741cc` `AGENTS.md`. The site is front-end only: the product's Layers, Data & State and i18n rules are left out, and come back from there if the site ever gets data. Every file copied from `mars-workbench` says so at its top, naming the commit it came from; `package.json`, `tsconfig.json`, `.prettierrc.json` and `.nvmrc`, which can't hold a comment, are copied too. When the product's harness improves, port what applies here and update the commit the file names.
-
 ## Project Overview
 
 Mars Chu's personal site and portfolio: a few case studies, each a problem, what made it hard, and how it was solved, plus the product Mars Workbench. A static Next.js site, deployed on Vercel.
@@ -28,14 +26,10 @@ src/
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
 test/                              # Test conventions (README) and helpers
-scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
+scripts/                           # Repo checks and the site's own ESLint rules — map in scripts/README.md
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, spec-and-build, write-spec, implement-spec, design-handoff), subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
-design/                            # Design docs — index in design/README.md
-├── design-language/               # The two themes, type, motifs, and the owner's Principles
-├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
-├── spike/                         # Spikes for open questions; archived/ = implemented
-└── mockup/                        # Self-contained HTML mockups of designs not yet built
+.claude/                           # Claude Code skills, subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
+design/                            # Design docs — what each folder holds is in design/README.md
 ```
 
 ## Workflow
@@ -64,6 +58,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
+| a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
 ### Issues
@@ -104,7 +99,14 @@ Every rule has one home, and everything else points to it (`.claude/rules/doc-st
 
 ### Spike first for complex tasks
 
-A complex task — several PRs, a new kind of page or content, a new dependency, or a choice with real tradeoffs — starts with a spike in `design/spike/`, not code. Lifecycle and shape: `design/spike/README.md`.
+A complex task starts with a spike in `design/spike/`, not code. A task is complex when it has:
+
+- several PRs;
+- a new kind of page or content;
+- a new dependency;
+- a choice with real tradeoffs.
+
+When the owner hasn't asked for a spike, the session asks the owner whether to write one before it starts. Lifecycle and shape: `design/spike/README.md`.
 
 ### Subagents
 
@@ -127,14 +129,13 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
   - a change to a motion, a transition, the browser's Back button or scrolling;
   - the owner's request for one.
 - **New UI goes design, spec, implementation.**
-  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md › Mockups`). The `ui-design` skill walks it.
-  - Mockup link: after every push that changes a mockup, a cloud session gives its raw.githack link in its reply (`design/README.md › Mockups`). The reply has it so the owner can open the newest round with a tap in the Claude app on a phone. It doesn't send the mockup's file into the conversation.
+  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided. The `ui-design` skill walks it, and `design/README.md › Mockups` says how a mockup is drawn, linked and deleted.
   - Spec and build, when the decided mockup's spec outline (`design/README.md › Mockups`) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
-  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
+  - Spec and build, with more than 20 lines: once the owner asks for a design handoff, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
 - **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
   - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
   - any other task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
-- **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
+- **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first.
 
 ## Documentation Style
 
@@ -145,7 +146,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.** Content (a case's text, its metadata, its figure) lives in files under `src/`, not in components; a page component takes it as props. Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
 - **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type. A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
-- **Figures are React SVG components**, not files in `public/`: drawn in the theme's variables and fonts, they follow the theme; a photo or a painting a drawing shows comes from `public/` and looks the same in both themes. Content names a drawing by its key, and `site/drawings/` draws it. `public/` holds photos, recordings, share images and the fonts (`public/fonts/`, each with its licence).
+- **Figures are React SVG components**, not files in `public/`. They are drawn in the theme's variables and fonts, so they follow the theme. A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
 - **If the site ever needs data**, it brings back `mars-workbench`'s Layers (actions → services → DAL) through a spike first.
 
 ## Coding Conventions
@@ -153,11 +154,14 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 ### General
 
 - **DRY — one definition per piece of logic, markup or type.** Markup that repeats with only data or colour differences becomes one parameterized sub-component; a colour difference comes from a `Record<Key, string>` of literal Tailwind classes (never `` `bg-${accent}` `` — Tailwind can't see it). Identical type shapes collapse to one, and shapes sharing a core extend a base.
-- **Components that belong together share a kebab-case folder** named for the group, each in a file named after it (one component per file is linted; a one-off block that needs the parent's scope is a render function instead).
+- Each component has a file of its own, named after it (ESLint checks one component per file). Components that belong together go in one kebab-case folder, named for the group. A small block that needs its parent's variables is a render function inside the parent, not a component.
 - Props are explicitly typed, preferably with an `interface`.
-- **Destructure** when two or more properties of one of the site's own data objects are read, instead of repeating `obj.a`, `obj.b`; linted, with what it leaves alone (library and live objects, enums, constant groups) in `scripts/eslint/destructureData.mts`.
 - **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does; a variable or parameter — callback parameters included — says what it holds. Full words only: `id` and `prev` (setState updater) are fine, single letters are linted (allowed ones in `eslint.config.mjs`).
-- **A workaround is fine, but marked.** Code that exists only to get around someone else's bug or quirk opens its comment with `Workaround (<whose>):`, says what goes wrong without it, and links the upstream issue when there is one.
+- **A workaround is the last resort**: code that only gets around someone else's bug.
+  - Before writing one, the session tries a fix in its own code or a newer version of the dependency.
+  - A new one goes under For Mars to confirm in the PR description, with what the session tried first.
+  - Its comment opens with `Workaround (<whose>):`, says what breaks without it, and links the upstream issue if there is one.
+  - Before upgrading a dependency, the session searches for `Workaround (<its name>` and deletes the ones the new version doesn't need.
 
 ### Enums
 
@@ -184,19 +188,9 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 ## Tooling
 
-- **Prettier owns formatting** (`.prettierrc.json`; code only — Markdown and `design/` are ignored).
-- **ESLint owns correctness**; the site's own rules live in `scripts/eslint/`:
-  - no `any`;
-  - no `console.log` (`console.error` / `warn` allowed);
-  - named exports and `const` arrow components (Next.js convention files excepted);
-  - one component per file;
-  - no single-letter names;
-  - every promise awaited;
-  - destructuring (`› Coding Conventions › General`);
-  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md › Lines`).
-- **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
-  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md › e2e`).
-  - Run all but Playwright before pushing (`› Version Control`).
+- Prettier owns formatting (`.prettierrc.json`), and ESLint owns correctness (`eslint.config.mjs`, with the site's own rules in `scripts/eslint/`).
+- What each check and each lint rule checks, and where CI runs it: `scripts/README.md`.
+- Which checks to run before a push: `› Version Control › Before every push`.
 
 ## Version Control
 
@@ -222,33 +216,21 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **Before every push**:
   1. The issues: the PR names its issue (`› Workflow › Issues`). When the change alters an issue's plan, the session says so on that issue.
   2. `README.md › Current State`: update it as the comment under its heading says.
-  3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
-  4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
+  3. If the change alters a rule or what a folder holds, update the doc that says so: AGENTS.md or that folder's README.
+  4. Run `npm run format`, then `npm run check` and `npm test`, and `npm run test:e2e` when a page changed.
 - **The PR description** lets the owner decide without opening the diff:
   - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
   - Everything the owner must decide sits under one `For Mars to confirm` heading (`› Workflow › Talking with the owner`). Each decision under it gives its options and the one the session recommends.
   - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.
-- **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Commands
 
 ```bash
 npm run dev          # Start the dev server
 npm run build        # Production build
-npm run lint         # ESLint (CI)
-npm run typecheck    # tsc --noEmit (CI)
-npm run knip         # Unused files, exports and dependencies (CI)
-npm run format       # Format all code with Prettier
-npm run format:check # Verify formatting (CI)
-npm run check:themes # Both themes declare the same CSS variables (CI)
-npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
-npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
-npm run check:spec   # Every item in a spec is held by a test that names it, and no item outside `scripts/specContentBaseline.json` quotes content (CI); `-- --list <page>` lists each item's tests
-npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget, and a test naming each rule a doc-style script checks (CI)
-npm run check:doc-review  # A PR that changes a rule doc says doc-reviewer passed it, at a commit no rule doc change follows (CI; PR_BODY locally)
-npm run check:doc-growth  # A doc past main's budget has the owner's approval line in the PR description (CI; PR_BODY locally)
+npm run check        # The seven static checks to run before a push
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
-npm run test:unit    # Unit tests only
-npm run test:component  # Component tests only
 npm run test:e2e     # Playwright: every page, both widths, both themes, in Chromium and WebKit (CI); reuses a running dev server
 ```
+
+Every other command, and what each check does: `scripts/README.md`. The test commands: `test/README.md › Commands`.

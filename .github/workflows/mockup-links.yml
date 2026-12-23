@@ -1,4 +1,3 @@
-# Copied from mars-workbench@c7f594e .github/workflows/mockup-links.yml.
 name: Mockup links
 
 # Every mockup a PR adds or changes is linked from its description
