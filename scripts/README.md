@@ -28,6 +28,10 @@ These run in workflows of their own, when a pull request opens, gets a push or h
 
 Run locally, `check:doc-review` and `check:doc-growth` read the PR description from `PR_BODY`. `check:mockup-links` and `check:review-log` need `GITHUB_REPOSITORY` and `PR_NUMBER`.
 
+## The brief for doc-reviewer
+
+`npm run brief:doc-review` prints the brief for a `doc-reviewer` round, with a blank for each part only the session knows (`.claude/agents/doc-reviewer.md › The brief`). With `-- --since <commit>`, it lists only the lines the branch changed after that commit.
+
 ## Tests
 
 How a test is written, which layer tests what, and what each test command runs: `test/README.md`.

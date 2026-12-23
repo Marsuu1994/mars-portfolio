@@ -26,6 +26,8 @@ A later round is narrow. Review only the IDs the main session names, and don't c
 - **A message**: the main session continues you, naming the IDs that failed or were unsure and its fixes. Review those IDs against the diff since the commit you last reviewed, with what you already read.
 - **A fresh reviewer**: its brief names the same IDs and that commit. Read what those IDs need, not the whole spec.
 
+**Check the brief first.** If an item for this round is missing or blank, reply only `Brief missing: <the items>`, and don't review. An item the change doesn't have reads "none".
+
 ## Read
 
 `.claude/context/implement-spec-context.md`, and everything it points to: the standard and the inputs. Start from `git diff --stat <base>` and read each file that matters to an item; `npm run check:spec -- --list <page>` gives each item's tests.
@@ -68,4 +70,4 @@ Checks to run: none | <each UNSURE's check: the line to break, the test that sho
 check:spec: pass | <the failure, one line>
 ```
 
-The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict: the main session fixes each rule finding without another round, and reports what is unspecified to the owner (the `implement-spec` skill). Each call is one review: report and stop. Whether you are called again, after the main session's fixes, is the main session's to decide.
+The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict. Each call is one review: report and stop. What follows: `implement-spec › 4. Review`.

@@ -117,7 +117,7 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 - `ui-verifier`: the browser check (`› UI Workflow`).
 - `write-spec-reviewer`: every change that adds, edits, marks or deletes a spec's items, whether a skill made it (`write-spec`, `spec-and-build`) or not, a harness change included. A build that only drops *(pending)* markers or deletes *(removing)* items doesn't need it.
 - `implement-spec-reviewer`: every change that builds, edits or deletes a spec's items in the code, or the tests that hold them. It runs before the push, whether a skill made the change (`implement-spec`, `spec-and-build`) or not.
-- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md › The rule docs`. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
+- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md › The rule docs`. The session fixes every finding before the next round. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description.
 
 ## UI Workflow
 
