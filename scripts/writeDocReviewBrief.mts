@@ -8,6 +8,8 @@
  *
  * It reads commits, not the working tree, because a PASS names a commit. So
  * it stops when a rule doc has changes that aren't committed.
+ *
+ * It stops too when a check fails, because the round would only fail with it.
  */
 import {execFileSync, spawnSync} from 'node:child_process';
 import {parseArgs} from 'node:util';
@@ -108,7 +110,9 @@ const checks: CheckResult[] = CHECKS.map(({name, script}) => {
   const {status, stdout, stderr} = spawnSync(process.execPath, [script], {
     encoding: 'utf8',
   });
-  return {name, passed: status === 0, output: `${stdout}${stderr}`};
+  const output = `${stdout}${stderr}`;
+  if (status !== 0) stop(`${name} fails; fix it before the review.\n${output}`);
+  return {name, output};
 });
 
 console.log(formatBrief({base, commit, lastReviewedCommit, docs, checks}));

@@ -59,9 +59,9 @@ export interface ChangedRuleDoc {
   ranges: ChangedRange[];
 }
 
+/** A check that passed: the command writes no brief while one fails */
 export interface CheckResult {
   name: string;
-  passed: boolean;
   output: string;
 }
 
@@ -110,8 +110,8 @@ export const formatBrief = ({
     `Rule docs changed, with "before" at ${lastReviewedCommit ?? base}:`,
     ...docs.flatMap(formatDoc),
     '',
-    ...checks.flatMap(({name, passed, output}) => [
-      `${name}: ${passed ? 'pass' : 'fail'}`,
+    ...checks.flatMap(({name, output}) => [
+      `${name}: pass`,
       '```text',
       output.trim(),
       '```',

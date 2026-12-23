@@ -62,8 +62,8 @@ describe('formatBrief', () => {
       },
     ],
     checks: [
-      {name: 'check:docs', passed: true, output: 'read 40 docs\n'},
-      {name: 'check:doc-growth', passed: false, output: 'over budget\n'},
+      {name: 'check:docs', output: 'read 40 docs\n'},
+      {name: 'check:doc-growth', output: 'no doc grows\n'},
     ],
   };
 
@@ -80,7 +80,7 @@ describe('formatBrief', () => {
     );
     expect(brief).toContain('check:docs: pass\n```text\nread 40 docs\n```');
     expect(brief).toContain(
-      'check:doc-growth: fail\n```text\nover budget\n```',
+      'check:doc-growth: pass\n```text\nno doc grows\n```',
     );
   });
 
