@@ -2,7 +2,7 @@
 
 ## Context
 
-- Page skeleton: what every page of the site is built on, the same on each. It is the header at the top, the sheet the page's content sits on, and the fireworks behind it.
+- Page skeleton: the frame a page of the site is built on, the same on each page that shows it. It is the header at the top, the sheet the page's content sits on, and the fireworks behind it.
 - Pages that show it: the home page (`design/specs/home.md`). A page's spec says what it puts in the header, and which of its parts the fireworks keep off.
 - Header: a bar at the top of the page with the brand, the page's own links when it has any, and the seal.
 - Brand: the red dot and **Mars** at the header's left. Where it leads is the page's own: its spec says.

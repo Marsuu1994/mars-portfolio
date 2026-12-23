@@ -2,7 +2,7 @@
 
 ## Context
 
-- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares (`design/specs/common/page-skeleton.md`). On the home page, the header also holds the five section links.
+- Page skeleton: what the home page is built on, the header, the sheet, the fireworks, the themes and the seal (`design/specs/common/page-skeleton.md`). On the home page, the header also holds the five section links.
 - Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, `design/specs/about-section.md`.

@@ -84,7 +84,7 @@ const renderSection = (section: Section) => {
 
 export default function HomePage() {
   return (
-    <PageSkeleton>
+    <PageSkeleton sections={SECTIONS}>
       {/* The one Coming soon banner every display box on the page shares */}
       <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
     </PageSkeleton>
