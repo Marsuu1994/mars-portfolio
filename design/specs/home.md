@@ -12,7 +12,7 @@
   - Contact (#13): the last section. What it shows is in its own spec, `design/specs/contact-section.md`.
 - Current section: the section you're reading (R1).
 - Address: the page is at `/`, the site's home.
-- Spot you left: how far down the page you were when you clicked View more on a box. A detail page's way back returns to it (`design/specs/details-page.md › A1`).
+- Spot you left: how far down the page you were when you clicked View more on a box. A detail page's way back uses it (`design/specs/details-page.md › A1`).
 
 ## Header
 
@@ -88,8 +88,8 @@
 - **R1** A section becomes the current one when it reaches the upper half of the window. At the bottom of the page, the last section is current.
 - **R2** The page only scrolls up and down, never sideways.
 - **R3** The page stops wherever you stop scrolling. It never pulls you to the start of a section.
-- **R4** Clicking View more on a box keeps the spot you left, in place of any older one.
-- **R5** The spot you left is forgotten whenever the page opens again in that tab, whether a way back opened it or not.
+- **R4** Clicking View more on a box whose thing has a page of its own (`design/specs/common/display-box.md › A1`) keeps the spot you left.
+- **R5** The spot you left is forgotten whenever the page opens again in the tab you left it in, whether a way back opened it or not.
 
 ## Journeys
 

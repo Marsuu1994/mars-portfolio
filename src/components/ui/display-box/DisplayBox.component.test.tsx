@@ -394,9 +394,8 @@ describe('display box', () => {
       ]);
     });
 
-    it('home:R4 clicking View more keeps how far down the page was, in place of the spot kept before', async () => {
+    it('home:R4 clicking View more on a box with a page of its own keeps how far down the page was', async () => {
       await renderBoxes();
-      sessionStorage.setItem(SPOT_KEY, '1');
       // Room above the boxes, so View more sits well down the page
       document.body.style.paddingTop = `${window.innerHeight}px`;
       try {

@@ -166,7 +166,6 @@ const expectOpenedAtTop = async (
   await expect(page).toHaveURL(detailHref(slug));
   const heading = page.getByRole('heading', {level: 1, name: title});
   await expect(heading).toBeVisible();
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   // The hero above the head, once the page is laid out
   const hero = page.getByRole('main').getByRole('figure').first();
   await expect
@@ -176,7 +175,10 @@ const expectOpenedAtTop = async (
       return heroBox!.y + heroBox!.height <= headBox!.y;
     })
     .toBe(true);
+  // At its top once React runs too, so a scroll its scripts make shows
   await waitUntilRunning(page);
+  await settle(page);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 };
 
 /** Wait until the home page is open at the spot left */
@@ -217,7 +219,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
 }) => {
   await openRunningHomePage(page);
   let spot = 0;
-  await test.step('details-page:PG-5 click View more on the second card: its case’s page opens at its top, the hero above the head', async () => {
+  await test.step('details-page:PG-5 details-page:PG-5-1 click View more on the second card: its case’s page opens at its top, the hero above the head', async () => {
     spot = await openFromBox(page, WORKBENCH, SECOND_CARD.name);
     expect(spot).toBeGreaterThan(0);
     await expectOpenedAtTop(page, SECOND_CARD.cases[0]);
@@ -227,7 +229,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await more.scrollIntoViewIfNeeded();
     await expect(more.getByRole('link')).toHaveCount(SECTION_CARDS.length - 1);
   });
-  await test.step('details-page:A2 details-page:PG-5 click the last case under more from: its page opens at its top', async () => {
+  await test.step('details-page:A2 details-page:PG-5 details-page:PG-5-2 click the last case under more from: its page opens at its top', async () => {
     await moreFrom(page, WORKBENCH_GROUP.moreHeading)
       .getByRole('link')
       .last()

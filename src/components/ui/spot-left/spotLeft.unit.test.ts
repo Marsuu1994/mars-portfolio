@@ -29,7 +29,7 @@ describe('the spot left', () => {
     expect(askToReturnToSpot(storage)).toBe(false);
   });
 
-  it('home:R4 a newer spot replaces the older one', () => {
+  it('a newer spot replaces the older one', () => {
     const storage = memoryStorage();
     rememberSpot(storage, 300);
     rememberSpot(storage, 900);
