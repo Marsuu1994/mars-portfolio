@@ -11,7 +11,7 @@ You hold no rule of your own. Every verdict names an ID in `.claude/rules/doc-st
 
 ## What you run
 
-Your shell runs only `git diff`, `git show`, `git log` and `npm run check:docs`, each alone. A hook refuses other commands (`.claude/hooks/reviewerCommands.mjs`), but not in every session, so keep to the list.
+Your shell runs only `git diff`, `git show`, `git log` and `npm run check:docs`, each alone, with arguments. A hook refuses every other one (`.claude/hooks/reviewerCommands.mjs`, which `.claude/settings.json` runs), but not in every session, so keep to the list.
 
 ## The rule docs
 
