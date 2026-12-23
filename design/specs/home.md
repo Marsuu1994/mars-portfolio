@@ -2,7 +2,7 @@
 
 ## Context
 
-- Header: a bar at the top of the page with the brand, the five section links and the seal.
+- Page skeleton: what the home page is built on, the header, the sheet, the fireworks, the themes and the seal (`design/specs/common/page-skeleton.md`). On the home page, the header also holds the five section links.
 - Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
   - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, `design/specs/about-section.md`.
@@ -10,31 +10,12 @@
   - Projects (#11): the third section, with four projects. What it shows is in its own spec, `design/specs/projects-section.md`.
   - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, `design/specs/work-section.md`.
   - Contact (#13): the last section. What it shows is in its own spec, `design/specs/contact-section.md`.
-- Fireworks: small pencil fireworks that go off in the background.
-- Themes: `paper` (light) and `ink` (dark).
-- Seal: the red stamp in the header that switches the theme.
-- Sheet: on desktop, the lighter paper in the middle that the sections sit on, with darker paper on either side.
 - Current section: the section you're reading (R1).
 - Address: the page is at `/`, the site's home.
 
-## States
-
-- **ST-1** The page opens in the system's theme, and the seal shows it (TH-1):
-  - **ST-1-1** system set to light: `paper`;
-  - **ST-1-2** system set to dark: `ink`.
-- **ST-2** Until you press the seal, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
-- **ST-3** Once you press the seal, the page stays on the theme you picked, even if the system's setting changes.
-- **ST-4** A theme you pick lasts for this visit only. Reloading opens the page in the system's theme again.
-
 ## Header
 
-- **HD-1** The header stays at the top while you scroll.
-- **HD-2** The header shows, from left to right:
-  - **HD-2-1** the brand:
-    - desktop: a red dot and **Mars**;
-    - phone: only the red dot;
-  - **HD-2-2** five links: **About**, **Product**, **Projects**, **Work**, **Contact**;
-  - **HD-2-3** the seal.
+- **HD-5** Between the brand and the seal, the header shows five links: **About**, **Product**, **Projects**, **Work**, **Contact** (`design/specs/common/page-skeleton.md › HD-2-2`).
 - **HD-3** The current section's link has darker text and a red underline. Only that link has the underline.
 - **HD-4** Pointing at a link:
   - **HD-4-1** desktop: its text darkens;
@@ -74,50 +55,18 @@
   - **SEC-9-2** `#contact`: the bottom of the page, with Contact's title in the lower half of the window;
   - **SEC-9-3** any other: the section's title just below the header.
 
-## Theme
-
-- **TH-1** The seal shows 墨 in `paper` and 纸 in `ink`, from the moment the page appears.
-- **TH-2** Pressing the seal switches the whole page to the other theme.
-- **TH-3** The seal's hint, **Switch paper and ink**:
-  - **TH-3-1** desktop: it shows as soon as you point at the seal, with no wait, or when the seal has keyboard focus;
-  - **TH-3-2** phone: no hint shows.
-
 ## Fireworks
 
-- **FW-1** Fireworks go off in the background, behind the content. They never block a click.
-- **FW-7** Where they go off:
-  - **FW-7-1** desktop: only in the margins on either side of the sheet;
-  - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on what FW-8 lists.
-- **FW-8** On a phone, fireworks never go off on the following, neither where a firework bursts nor along the trail it rises on:
-  - **FW-8-1** the demo: the video with its caption (`design/specs/product-section.md`);
-  - **FW-8-2** a display box (`design/specs/common/display-box.md`);
-  - **FW-8-3** anything that can be tapped, such as Contact's addresses (`design/specs/contact-section.md › CT-4`);
-  - **FW-8-4** the header.
-- **FW-3** The most on screen at once:
-  - **FW-3-1** desktop: 22;
-  - **FW-3-2** phone: 12.
-- **FW-5** Fireworks scroll with the page.
-- **FW-6** Two fireworks never burst on top of each other.
+- **FW-1** On a phone, fireworks go off on About's name, punchline and role words, and on every section's title and tagline. They never go off on the following (`design/specs/common/page-skeleton.md › FW-7-2`):
+  - **FW-1-1** the demo: the video with its caption (`design/specs/product-section.md`);
+  - **FW-1-2** a display box (`design/specs/common/display-box.md`).
 
 ## Motion
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
   - **MO-1-1** Reduced motion: the page jumps there at once.
-- **MO-9** Each firework lasts about 1.3 seconds, then it's gone. New ones keep going off, up to the most on screen (FW-3).
-  - **MO-9-1** Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
-- **MO-10** While the reader is in another window or app, the fireworks stand still, and still scroll with the page (FW-5). When the reader comes back, they carry on from where they stopped.
-- **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
-  - **MO-3-1** Reduced motion: no stamp.
-- **MO-4** Pointing at and pressing the seal:
-  - **MO-4-1** desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
-  - **MO-4-2** phone: pointing does nothing;
-  - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
-  - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
-- **MO-5** Pressing the seal fades every colour on the page, the fireworks aside, to the new theme together, over about 0.45 seconds.
-  - **MO-5-1** Reduced motion: the theme switches at once.
-  - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
-- **MO-6** A dot's name (RL-5) and the seal's hint (TH-3) fade in over about 0.2 seconds, and fade out the same way when they go.
-  - **MO-6-1** Reduced motion: they show and go at once.
+- **MO-6** A dot's name (RL-5) fades in over about 0.2 seconds, and fades out the same way when it goes.
+  - **MO-6-1** Reduced motion: it shows and goes at once.
 - **MO-7** A header link's text darkens or lightens over about 0.2 seconds: when you point at it (HD-4), and when its section becomes or stops being the current one (HD-3).
   - **MO-7-1** Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
@@ -130,9 +79,7 @@
 | A1 | Go to a section | click a section link in the header | the page scrolls to that section (MO-1), and it becomes the current section (HD-3, and on desktop RL-4) |
 | A2 | Back to the top | click the brand in the header | the page scrolls to About (MO-1), and on desktop the fill is empty (RL-2) |
 | A3 | Go to a section | click a dot on the rail, on desktop | the same as A1 |
-| A4 | Switch the theme | click the seal in the header | the page switches theme (TH-2, MO-5), and the seal plays its stamp (MO-3) |
 | A5 | See a dot's name | point at a dot on the rail, on desktop | its name shows (RL-5) |
-| A6 | See what the seal does | point at the seal, on desktop | its hint shows (TH-3), and it turns and grows a little (MO-4) |
 | A7 | Read on | scroll the page | the current section (R1) follows, and on desktop the fill (RL-2) |
 
 ## Rules
@@ -144,15 +91,15 @@
 ## Journeys
 
 - **J1 Reading the page - desktop**, with the system set to light:
-  - **J1-1** open the page (ST-1): it's in `paper`, About is current, and the fill is empty
+  - **J1-1** open the page (`design/specs/common/page-skeleton.md › ST-1`): it's in `paper`, About is current, and the fill is empty
   - **J1-2** scroll down one window (A7): Mars Workbench is current, so **Product** is underlined, and the first dot is passed
   - **J1-3** click **Projects** in the header (A1): Projects is at the top and current
   - **J1-4** point at the fourth dot (A5): it shows **04 Work**
   - **J1-5** click the fourth dot (A3): Work is at the top and current
-  - **J1-6** click the seal (A4): the page is in `ink`, and the seal shows 纸
+  - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, and the seal shows 纸
   - **J1-7** click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
   - **J1-8** click the brand (A2): About is at the top, and the fill is empty
-  - **J1-9** reload: the page is in `paper` again (ST-4)
+  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4`)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - **J2-2** open the page: the brand is only its red dot

@@ -1,4 +1,5 @@
 // Spec: design/specs/home.md
+// Spec: design/specs/common/page-skeleton.md
 //
 // The page's journeys, plus what only a real page load shows: the page as the
 // server sends it, before any script runs, and an address opened afresh.
@@ -113,7 +114,7 @@ test('home:J1 home:J1-1 home:J1-2 home:J1-3 home:J1-4 home:J1-5 home:J1-6 home:J
     });
   }
 
-  await test.step('home:A4 click the seal: the page is in ink, and the seal shows 纸', async () => {
+  await test.step('page-skeleton:A1 click the seal: the page is in ink, and the seal shows 纸', async () => {
     await seal(page).click();
     await expectTheme(page, Theme.Ink);
   });
@@ -132,13 +133,13 @@ test('home:J1 home:J1-1 home:J1-2 home:J1-3 home:J1-4 home:J1-5 home:J1-6 home:J
     if (desktop) await expect.poll(() => fillShare(page)).toBe(0);
   });
 
-  await test.step('home:ST-4 reload: the page is in paper again', async () => {
+  await test.step('page-skeleton:ST-4 reload: the page is in paper again', async () => {
     await page.reload();
     await expectTheme(page, Theme.Paper);
   });
 });
 
-test('home:ST-1 home:ST-1-1 home:ST-1-2 home:TH-1 before any script runs, the page and the seal already show the system theme', async ({
+test('page-skeleton:ST-1 page-skeleton:ST-1-1 page-skeleton:ST-1-2 page-skeleton:TH-1 before any script runs, the page and the seal already show the system theme', async ({
   browser,
   page,
 }) => {

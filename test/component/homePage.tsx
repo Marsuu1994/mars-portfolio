@@ -194,6 +194,35 @@ export const transitionsOnPage = () =>
     .filter(animation => animation instanceof CSSTransition)
     .map(motionOf);
 
+/**
+ * The transitions that play while `action` runs, on `element` and inside it,
+ * gathered every frame: a slow click can outlast a short fade, so the
+ * transitions still playing once it returns can miss some. With `during`,
+ * only the frames it holds for are gathered.
+ */
+export const transitionsStartedBy = async (
+  action: () => Promise<void>,
+  element: Element = document.documentElement,
+  during: () => boolean = () => true,
+) => {
+  const seen = new Set<Animation>();
+  let gathering = true;
+  const gather = () => {
+    if (during()) {
+      element
+        .getAnimations({subtree: true})
+        .filter(animation => animation instanceof CSSTransition)
+        .forEach(transition => seen.add(transition));
+    }
+    if (gathering) requestAnimationFrame(gather);
+  };
+  gather();
+  await action();
+  await nextFrames();
+  gathering = false;
+  return [...seen].map(motionOf);
+};
+
 const motionOf = (animation: Animation) => ({
   name:
     animation instanceof CSSTransition
