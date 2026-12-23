@@ -147,7 +147,6 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
 - **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type. A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
 - **Figures are React SVG components**, not files in `public/`. They are drawn in the theme's variables and fonts, so they follow the theme. A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
-- **If the site ever needs data**, it brings back `mars-workbench`'s Layers (actions → services → DAL) through a spike first.
 
 ## Coding Conventions
 

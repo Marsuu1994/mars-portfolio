@@ -24,7 +24,7 @@ A mockup has four tabs, floating at the bottom of the screen. Each tab is a whol
 
 The rules for every mockup:
 
-- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes; link it from its spike and its issue.
+- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes. Link it from its spike and its issue.
 - Link it in its PR's description, rendered through raw.githack. The repository is public, so the link needs no sign-in. The link reads `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`.
   - The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
   - A cloud session gives that link in its reply after each push that changes the mockup, so the owner can open the newest round with a tap. The owner reads the reply in the Claude app on a phone.
@@ -41,4 +41,4 @@ The rules for every mockup:
   - The owner reviews it together with the drawing. Once the design is decided, `spec-and-build` or `write-spec` turns each line into an item (`AGENTS.md › UI Workflow`).
 - Write the narrative (notes, labels, research) in Chinese with English terms, like the spikes; the site's own copy on the drawn pages stays English.
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
-- Once a design is fully built, its mockup is deleted: the site's pages are its source of truth from then on.
+- Once a design is fully built, the session that builds it deletes its mockup: the site's pages are the design's source of truth from then on.
