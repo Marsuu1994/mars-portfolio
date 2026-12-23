@@ -5,7 +5,7 @@
  * title names it, no title names an item that isn't there, and every doc in
  * design/specs has IDs (`.claude/rules/specs.md › Items and IDs`). No item
  * quotes the site's content, but those in scripts/specContentBaseline.json,
- * a list that only shrinks (`.claude/rules/specs.md › Content`).
+ * a list that only shrinks (`.claude/rules/project-specs.md › Content files`).
  *
  * `npm run check:spec -- --list home` prints home.md's items, each with where
  * it stands and the tests holding it; `--list common/display-box` does the

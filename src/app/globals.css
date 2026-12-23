@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Two themes, one variable contract (`.claude/rules/site-code.md › Themes`; `npm run check:themes`).
+ * Two themes, one variable contract (`.claude/rules/project-code.md › Themes`; `npm run check:themes`).
  * paper is the light page, ink the dark one; with no data-theme on <html> the
  * page follows the system. The values, their roles and their contrast are in
  * `design/design-language/themes.md`.

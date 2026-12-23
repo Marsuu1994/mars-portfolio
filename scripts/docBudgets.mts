@@ -1,7 +1,7 @@
 /**
  * Each doc's word budget, as pure functions
- * (`AGENTS.md › Documentation Style`; the plan is in
- * `design/spike/doc-style-ratchet.md › 预算`).
+ * (`.claude/rules/doc-style.md › Budget`; the plan is in
+ * mars-portfolio's `design/spike/doc-style-ratchet.md › 预算`).
  *
  * The table is scripts/docBudgets.json:
  *

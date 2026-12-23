@@ -16,7 +16,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
 ## Rules for every session
 
 - **No questions to the owner.** The owner isn't watching until the end.
-  - Where a skill or a rule sends a question to the owner, the session decides it by that rule's own guidance and the Principles (`design/design-language/README.md`).
+  - Where a skill or a rule sends a question to the owner, the session decides it by that rule's own guidance and the Principles (`design/design-language/principles.md`).
   - The session lists each decision in its PR description under `For Mars to confirm` (`.claude/rules/issues-and-prs.md › Version Control › The PR description`), for the owner to keep or turn down when accepting.
   - Two cases still reach the owner, through a message to the main session. They are a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn. The session carries on with the rest meanwhile.
 - **Branches**: the spec session works on `spec/<feature>` and the build session on `implement/<feature>` (`.claude/rules/issues-and-prs.md › Version Control › Branch names`). Each `create_session` call passes no `outcome_branch`, so each child creates the branch its brief names.

@@ -7,7 +7,7 @@ paths:
 
 # Tests
 
-How a test is written in any project. What only this site's tests follow is in `.claude/rules/site-tests.md`.
+How a test is written in any project. What only this project's tests follow, the layers it adds included, is in `.claude/rules/project-tests.md`.
 
 These two files are the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md › HOME-1`).
 
@@ -16,7 +16,7 @@ These two files are the one home of the rules for writing a test. The `implement
 A behaviour is tested in the layer its logic lives in:
 
 - a derivation in a pure helper: unit;
-- what a component or a page shows, and what it does when the reader acts on it: component. That covers its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion. A displayed object is held only as `.claude/rules/site-tests.md › Displayed objects` says;
+- what a component or a page shows, and what it does when the reader acts on it: component. That covers its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion. A displayed object is held only as `.claude/rules/project-tests.md › Displayed objects` says;
 - a journey: e2e.
 
 What a unit or component test can hold is held there, never by e2e alone. e2e is the high-level check, and holds only two things:
@@ -29,7 +29,7 @@ What a unit or component test can hold is held there, never by e2e alone. e2e is
 
 A journey step may assert more as it passes, but it holds nothing a lower layer could. A break that only e2e catches is a lower-layer test missing.
 
-The session decides each item's layer before it builds the item. When none of the three fits an item, the session stops and raises it with the owner, who decides whether a new layer comes first.
+The session decides each item's layer before it builds the item. When no layer fits an item, the session stops and raises it with the owner, who decides whether a new layer comes first.
 
 ## Every test
 
@@ -46,7 +46,7 @@ The session decides each item's layer before it builds the item. When none of th
 
 ## Copy
 
-- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`.claude/rules/specs.md › Content`), such as a dot's number and title, is the exception: the test writes it as the spec does.
+- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`.claude/rules/specs.md › Content`), such as a section's title, is the exception: the test writes it as the spec does.
 
 ## Spec IDs
 

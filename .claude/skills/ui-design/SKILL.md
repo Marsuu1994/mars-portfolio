@@ -9,13 +9,13 @@ This skill covers the design: one design PR, from the first draft to the round t
 
 ## 1. Rules
 
-Read `.claude/rules/workflow.md › UI Workflow`, then `.claude/rules/mockups.md` (how a mockup is drawn, hosted and reviewed), then `design/design-language/README.md › Principles`. The Principles are what the owner judges a design by: check every option against them before showing it.
+Read `.claude/rules/workflow.md › UI Workflow`, then `.claude/rules/mockups.md` (how a mockup is drawn, hosted and reviewed), then `design/design-language/principles.md`. The Principles are what the owner judges a design by: check every option against them before showing it.
 
 ## 2. What exists
 
 - The current spec (`design/specs/<page>.md`): where it covers the area, design within it; where it doesn't yet — the spec may come after the mockup — the owner's prompt is the requirement. Either way, list what the spec will need to say as a question on the PR, for the spec to write.
-- The page as it is today (`npm run dev`), at both widths and in both themes.
-- The components the change touches: their structure and tokens. Draw Before from them exactly, and grow After out of the same parts — the same sections, display boxes and drawings — rather than new ones.
+- The page as it is today (`AGENTS.md › Where built UI shows`), at both widths and in every theme.
+- The components the change touches: their structure and tokens. Draw Before from them exactly, and grow After out of the same parts — the same sections, cards and drawings — rather than new ones.
 
 ## 3. Research
 

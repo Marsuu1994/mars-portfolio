@@ -29,7 +29,7 @@
   "descriptionCharacters": 600,
   "baseline": {
     ".claude/rules/specs.md": 2670,
-    "design/design-language/README.md": 3206,
+    "design/design-language/principles.md": 2126,
     ".claude/skills/design-handoff/SKILL.md": 1134,
     ".claude/skills/implement-spec/SKILL.md": 950,
     ".claude/agents/implement-spec-reviewer.md": 876

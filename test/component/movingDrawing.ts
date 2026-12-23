@@ -2,7 +2,7 @@
  * Helpers for any drawing that moves (`DrawingPlayer`): find the playing
  * drawing and its still frame, scroll it in and out of the window, and read
  * how it is playing. They read the drawing's clock, never what it shows
- * (`.claude/rules/site-tests.md › Displayed objects`). A drawing's test calls
+ * (`.claude/rules/project-tests.md › Displayed objects`). A drawing's test calls
  * `movingDrawing` with the element the drawing sits in.
  *
  * A playing drawing's moving parts are Web Animations, all of one length

@@ -19,6 +19,8 @@ concurrency:
 jobs:
   review-log:
     name: Review log
+    # mars-harness holds this file for the projects, and has nothing to check.
+    if: github.event.repository.name != 'mars-harness'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

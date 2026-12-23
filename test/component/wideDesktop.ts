@@ -1,5 +1,5 @@
 /**
- * The wide desktop for a component test (`.claude/rules/site-tests.md › Wide desktop`): a
+ * The wide desktop for a component test (`.claude/rules/project-tests.md › Wide desktop`): a
  * test in `component-desktop` resizes its window to 1440 px wide, or back to
  * the desktop screen, for an item that differs at that width. Every test
  * starts at its project's own screen again (`setup.ts`).

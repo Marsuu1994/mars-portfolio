@@ -10,7 +10,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
-- Interactive components: Radix Primitives (`.claude/rules/site-code.md › Styling`)
+- Interactive components: Radix Primitives (`.claude/rules/project-code.md › Styling`)
 - Tests: Vitest (unit, and component in Chromium's browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes, in Chromium and WebKit)
 - Language: TypeScript
 
@@ -22,7 +22,7 @@ Directory responsibilities only — for concrete file and component names, read 
 src/
 ├── app/                           # Routes, the root layout, globals.css (the two themes)
 ├── content/                       # The site's content: each section's text and metadata, and which figure each case shows
-└── components/                    # Two layers (Component placement in .claude/rules/site-code.md)
+└── components/                    # Two layers (Component placement in .claude/rules/project-code.md)
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
@@ -59,22 +59,30 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 
 | Before you edit… | Read first |
 | --- | --- |
-| code (`.ts`, `.tsx`, `.mts`, `.mjs`, `.css`) | `.claude/rules/code-style.md` and `.claude/rules/site-code.md` |
-| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `.claude/rules/tests.md` and `.claude/rules/site-tests.md` |
-| a spec (`design/specs/`) | `.claude/rules/specs.md` |
+| code (`.ts`, `.tsx`, `.mts`, `.mjs`, `.css`) | `.claude/rules/code-style.md` and `.claude/rules/project-code.md` |
+| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `.claude/rules/tests.md` and `.claude/rules/project-tests.md` |
+| a spec (`design/specs/`) | `.claude/rules/specs.md` and `.claude/rules/project-specs.md` |
 | a spike (`design/spike/`) | `.claude/rules/spikes.md` |
 | a mockup (`design/mockup/`) | `.claude/rules/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/reviews.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
-| visual patterns, how copy reads | `design/design-language/README.md` |
+| visual patterns, how copy reads | `design/design-language/README.md`, `design/design-language/principles.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
 | a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | a rule, to add or change one | `.claude/rules/adding-a-rule.md` |
 | any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
+### Where built UI shows
+
+The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no sign-in. `colorScheme` sets the theme: `light` is paper, `dark` ink.
+
+### Shared harness
+
+`mars-harness` holds the files projects share, at the same paths. `.claude/harness-version` names the last synced commit. The site's facts go here or in `.claude/rules/project-*.md`, never in a shared file. For 「同步 harness」, follow [its README](https://github.com/Marsuu1994/mars-harness#readme).
+
 ## Documentation Style
 
-Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them a script checks.
+Every doc follows `.claude/rules/doc-style.md`.
 
 ## Commands
 
@@ -86,4 +94,4 @@ npm test             # Unit tests in UTC and Los Angeles time, and component tes
 npm run test:e2e     # Playwright: every page, both widths, both themes, in Chromium and WebKit (CI); reuses a running dev server
 ```
 
-Every other command, and what each check does: `scripts/README.md`. The test commands: `test/README.md › Commands`.
+Every other command: `scripts/README.md`. The test commands: `test/README.md › Commands`.
