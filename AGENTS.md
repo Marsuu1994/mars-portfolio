@@ -124,7 +124,7 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 - **A browser check is the exception.** The session delegates it to the `ui-verifier` subagent with a brief. The session reads its verdict, and opens a screenshot only when it says UNSURE. A change gets one browser check when it has:
   - a layout change: wrapping, overflow, breakpoints;
   - a new figure;
-  - a change to a motion, a transition, going back or scrolling;
+  - a change to a motion, a transition, the browser's Back button or scrolling;
   - the owner's request for one.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md › Mockups`). The `ui-design` skill walks it.

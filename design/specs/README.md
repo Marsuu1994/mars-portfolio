@@ -55,7 +55,6 @@ Sections, in order:
 - An implementation PR is done when the items its design marked *(pending)* or *(removing)* have no marker left and `check:spec` passes.
 - A change to an item that's already built: when the spec and the code change in the same PR, edit the item and its test together. When the spec is merged first, mark the old item *(removing)*, say "replaced by" and the new ID, and give the new behaviour a new ID marked *(pending)*. It gets a new ID, rather than the old one marked as changing, so the implementation PR can't pass `check:spec` without deleting the old test and writing the new one.
 - When a change makes a built item wrong or narrower, the change edits that item too, even though nobody asked for it. For example, an item says a motion never stops, and the change pauses the motion.
-  - When the code changes in the same PR, the session reads that item's test again against the new words. It breaks the test once to see it fail (`test/README.md › Every test`).
 - A section kept as it stands until a redesign is marked `> As is.` and has no IDs.
 
 ### Content

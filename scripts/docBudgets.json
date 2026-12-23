@@ -32,7 +32,7 @@
   "baseline": {
     "AGENTS.md": 3035,
     "test/README.md": 2152,
-    "design/specs/README.md": 2759,
+    "design/specs/README.md": 2745,
     "design/design-language/README.md": 3190,
     ".claude/skills/design-handoff/SKILL.md": 1162,
     ".claude/skills/implement-spec/SKILL.md": 986,
