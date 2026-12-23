@@ -1,4 +1,4 @@
-// Spec: design/specs/details-page.md
+// Spec: design/specs/home.md
 import {afterEach, describe, expect, it} from 'vitest';
 import {renderHomePage} from '../../../../test/component/homePage';
 import {RETURN_KEY, SPOT_KEY} from './constants';
@@ -7,7 +7,7 @@ import {askToReturnToSpot, rememberSpot} from './spotLeft';
 describe('the spot left, on the home page', () => {
   afterEach(() => sessionStorage.clear());
 
-  it('details-page:R3 the browser’s Back bringing the home page back from its cache forgets the spot, as a visit does', async () => {
+  it('home:R5 the browser’s Back bringing the home page back from its cache forgets the spot, as a visit does', async () => {
     rememberSpot(sessionStorage, 1200);
     askToReturnToSpot(sessionStorage);
     await renderHomePage();

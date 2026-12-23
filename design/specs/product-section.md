@@ -73,7 +73,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A8 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (TXT-6, `design/specs/details-page.md › A4`). | | |
+| A8 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (TXT-6). | | |
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
