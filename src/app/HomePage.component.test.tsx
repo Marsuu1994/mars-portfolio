@@ -1,4 +1,6 @@
 // Spec: design/specs/home.md
+// Spec: design/specs/common/page-skeleton.md
+import {THEME_FADING_CLASS} from '@/components/ui/theme-toggle/constants';
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
@@ -44,6 +46,7 @@ import {
   sectionTitle,
   tooltip,
   transitionsOnPage,
+  transitionsStartedBy,
 } from '../../test/component/homePage';
 
 const [ABOUT, WORKBENCH, PROJECTS, WORK, CONTACT] = SECTIONS;
@@ -84,14 +87,14 @@ describe('home page', () => {
       await renderHomePage();
     });
 
-    it('home:HD-1 the header stays at the top while you scroll', async () => {
+    it('page-skeleton:HD-1 the header stays at the top while you scroll', async () => {
       expect(header().getBoundingClientRect().top).toBe(0);
       await scrollSectionTo(PROJECTS, 0.3);
       expect(window.scrollY).toBeGreaterThan(1000);
       expect(header().getBoundingClientRect().top).toBe(0);
     });
 
-    it('home:HD-2 home:HD-2-1 home:HD-2-2 home:HD-2-3 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
+    it('page-skeleton:HD-2 page-skeleton:HD-2-1 page-skeleton:HD-2-2 page-skeleton:HD-2-3 home:HD-5 the header shows the brand, the five links and the seal, left to right; a phone shows only the brand red dot', async () => {
       // Left to right on screen, whatever their order in the page's markup
       const links = headerLinks()
         .elements()
@@ -456,11 +459,15 @@ describe('home page', () => {
       expect(scrollsSmoothly(toTop, 0)).toBe(true);
     });
 
-    it('home:MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
-      await userEvent.click(seal());
-      const fades = motionsOnPage().filter(
-        ({name}) => name === 'background-color' || name === 'color',
-      );
+    it('page-skeleton:MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
+      // Only while the page fades: a dot of the rail changes on its own time
+      const fades = (
+        await transitionsStartedBy(
+          () => userEvent.click(seal()),
+          document.documentElement,
+          () => document.documentElement.classList.contains(THEME_FADING_CLASS),
+        )
+      ).filter(({name}) => name === 'background-color' || name === 'color');
       expect(fades.length).toBeGreaterThan(5);
       expect(new Set(fades.map(({duration}) => duration))).toEqual(
         new Set([450]),
@@ -468,7 +475,7 @@ describe('home page', () => {
       await expect.poll(pageIsInk).toBe(true);
     });
 
-    it('home:MO-5-2 a change of the system setting switches every colour at once, with no fade', async () => {
+    it('page-skeleton:MO-5-2 a change of the system setting switches every colour at once, with no fade', async () => {
       await commands.emulateMedia({colorScheme: 'dark'});
       await expect.poll(pageIsInk).toBe(true);
       await nextFrames();
@@ -525,7 +532,7 @@ describe('home page', () => {
       }
     });
 
-    it('home:TH-2 home:MO-5-1 pressing the seal switches the whole page at once', async () => {
+    it('page-skeleton:TH-2 page-skeleton:MO-5-1 pressing the seal switches the whole page at once', async () => {
       await userEvent.click(seal());
       expect(motionsOnPage()).toEqual([]);
       expect(pageIsInk()).toBe(true);

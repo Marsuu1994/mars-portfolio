@@ -27,6 +27,7 @@ import {
   scrollToInstantly,
   seal,
   sectionTitle,
+  transitionsStartedBy,
 } from '../../../../test/component/homePage';
 import {wait} from '../../../../test/component/productSection';
 import {
@@ -557,13 +558,12 @@ describe('About section', () => {
         washLetters: getComputedStyle(roleWord(WASHED)).backgroundColor,
       });
       const paper = colours();
-      await userEvent.click(seal());
-      // The name fades with the rest of the page (`design/specs/home.md › MO-5`)
-      expect(
-        aboutName()
-          .getAnimations()
-          .map(animation => (animation as CSSTransition).transitionProperty),
-      ).toContain('color');
+      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`)
+      const nameFades = await transitionsStartedBy(
+        () => userEvent.click(seal()),
+        aboutName(),
+      );
+      expect(nameFades.map(({name}) => name)).toContain('color');
       await expect.poll(pageIsInk).toBe(true);
       await wait(600);
       const ink = colours();
@@ -599,7 +599,8 @@ describe('About section', () => {
         expect(aboutLook()).toEqual(before);
       }
       // Keys that move the page itself, such as the space bar, are the page's, not About's
-      for (const key of ['{Tab}', '{Enter}', '{Escape}', 'a']) {
+      // Tab last: it moves focus past About, onto a link that Enter would follow
+      for (const key of ['{Enter}', '{Escape}', 'a', '{Tab}']) {
         await userEvent.keyboard(key);
         await nextFrames(3);
         expect(aboutSection().contains(document.activeElement)).toBe(false);

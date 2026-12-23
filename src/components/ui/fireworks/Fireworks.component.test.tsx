@@ -1,3 +1,4 @@
+// Spec: design/specs/common/page-skeleton.md
 // Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
 import {commands, page} from 'vitest/browser';
@@ -155,7 +156,7 @@ const sheetColumn = () => {
 
 describe('Fireworks', () => {
   describe('with motion allowed', () => {
-    it('home:FW-1 the fireworks go off behind the content and never block a click', async () => {
+    it('page-skeleton:FW-1 the fireworks go off behind the content and never block a click', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       // A phone has no rail
@@ -182,7 +183,7 @@ describe('Fireworks', () => {
     });
 
     it(
-      "home:FW-7 home:FW-7-1 home:FW-8 home:FW-8-1 home:FW-8-2 home:FW-8-3 home:FW-8-4 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header",
+      "page-skeleton:FW-7 page-skeleton:FW-7-1 page-skeleton:FW-7-2 home:FW-1 home:FW-1-1 home:FW-1-2 desktop: fireworks go off only in the margins beside the sheet; phone: never on the demo, a display box, Contact's addresses or the header",
       async () => {
         await renderHomePage();
         await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -210,7 +211,7 @@ describe('Fireworks', () => {
     );
 
     it(
-      "home:FW-8 home:FW-8-1 home:FW-8-2 home:FW-8-3 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts",
+      "page-skeleton:FW-7-2 home:FW-1-1 home:FW-1-2 on a phone, fireworks still keep off the demo, a display box and Contact's addresses after the page's content shifts",
       async () => {
         if (!isPhone()) return;
         await renderHomePage();
@@ -223,7 +224,7 @@ describe('Fireworks', () => {
     );
 
     it(
-      "home:FW-7-2 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
+      "home:FW-1 on a phone, fireworks go off on About's name, punchline and role words, and on a section's title and tagline",
       async () => {
         if (!isPhone()) return;
         await renderHomePage();
@@ -235,7 +236,7 @@ describe('Fireworks', () => {
       WHOLE_PAGE_TIMEOUT_MS,
     );
 
-    it('home:MO-9 fireworks keep going off, and new ones follow', async () => {
+    it('page-skeleton:MO-9 fireworks keep going off, and new ones follow', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       const first = Array.from(await fireworksPixels());
@@ -246,7 +247,7 @@ describe('Fireworks', () => {
       expect(await drawnPixels()).toBeGreaterThan(0);
     });
 
-    it('home:MO-10 home:FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
+    it('page-skeleton:MO-10 page-skeleton:FW-5 while the window is unfocused the fireworks stand still and scroll with the page; focused again, they carry on from where they stopped', async () => {
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
       // Some fireworks have burst
@@ -281,7 +282,7 @@ describe('Fireworks', () => {
   });
 
   describe('under reduced motion', () => {
-    it('home:MO-9-1 home:FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
+    it('page-skeleton:MO-9-1 page-skeleton:FW-5 the fireworks stand still, drawn down the whole page, and scroll with it', async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
@@ -308,7 +309,7 @@ describe('Fireworks', () => {
       }
     });
 
-    it("home:FW-7-1 home:FW-8 home:MO-9-1 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
+    it("page-skeleton:FW-7-1 page-skeleton:FW-7-2 page-skeleton:MO-9-1 home:FW-1-1 home:FW-1-2 still fireworks keep to the margins on desktop, and on a phone off the demo, the display boxes, Contact's addresses and the header", async () => {
       await commands.emulateMedia({reducedMotion: 'reduce'});
       await renderHomePage();
       await expect.poll(() => drawnPixels()).toBeGreaterThan(0);
