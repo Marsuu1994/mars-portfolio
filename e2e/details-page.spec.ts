@@ -9,11 +9,15 @@ import {type Page, expect} from '@playwright/test';
 import {SECTIONS, type Section} from '../src/content/sections';
 import {SPOT_KEY} from '../src/components/ui/spot-left/constants';
 import {BACK_TO} from '../src/components/site/details-page/constants';
-import {DETAIL_GROUPS} from '../src/content/details';
+import {DETAIL_GROUPS, detailHref} from '../src/content/details';
 import {HOME_PATH, openHomePage, sectionTitle, test} from '../test/homePage';
 
 const [, WORKBENCH, PROJECTS, WORK] = SECTIONS;
 const [WORKBENCH_GROUP, PROJECTS_GROUP, WORK_GROUP] = DETAIL_GROUPS;
+/** The cases the journeys open, by where their boxes sit in their sections */
+const [, SECOND_PRODUCT_CASE] = WORKBENCH_GROUP.entries;
+const [, SECOND_PROJECT] = PROJECTS_GROUP.entries;
+const [FIRST_WORK_CASE, SECOND_WORK_CASE] = WORK_GROUP.entries;
 
 const box = (page: Page, name: string) =>
   page.getByRole('region', {name, exact: true});
@@ -97,12 +101,12 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   await openRunningHomePage(page);
   let spot = 0;
 
-  await test.step('details-page:A1 click View more on the Engineering card: its page opens at its top', async () => {
-    await openFromBox(page, WORKBENCH, 'Engineering');
+  await test.step('details-page:A1 click View more on the second card: its case’s page opens at its top', async () => {
+    await openFromBox(page, WORKBENCH, SECOND_PRODUCT_CASE.boxName);
     await expectOpenedAtTop(
       page,
-      '/details/spec-bound-autonomy',
-      'Spec-Bound Autonomy',
+      detailHref(SECOND_PRODUCT_CASE.displayCase.slug),
+      SECOND_PRODUCT_CASE.displayCase.title,
     );
     spot = await spotLeft(page);
     expect(spot).toBeGreaterThan(0);
@@ -115,16 +119,14 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   });
 
   await test.step('details-page:A3 click the last case in More from: its page opens at its top', async () => {
-    const {displayCase} = WORKBENCH_GROUP.entries.at(-1)!;
+    const {
+      displayCase: {slug, title},
+    } = WORKBENCH_GROUP.entries.at(-1)!;
     await moreFrom(page, WORKBENCH_GROUP.moreHeading)
       .getByRole('link')
       .last()
       .click();
-    await expectOpenedAtTop(
-      page,
-      '/details/future-directions',
-      displayCase.title,
-    );
+    await expectOpenedAtTop(page, detailHref(slug), title);
   });
 
   await test.step('details-page:A2 details-page:R1 click the way back above the head: the home page opens at the spot left, though another case came between', async () => {
@@ -132,12 +134,12 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await expectAtSpot(page, spot);
   });
 
-  await test.step('details-page:A1 click View more on the Diary to Paint box: its page opens, with the other three projects', async () => {
-    await openFromBox(page, PROJECTS, 'Diary to Paint');
+  await test.step('details-page:A1 click View more on the second project’s box: its page opens, with the other three projects', async () => {
+    await openFromBox(page, PROJECTS, SECOND_PROJECT.boxName);
     await expectOpenedAtTop(
       page,
-      '/details/diary-to-paint',
-      'Painting what I wrote down',
+      detailHref(SECOND_PROJECT.displayCase.slug),
+      SECOND_PROJECT.displayCase.title,
     );
     spot = await spotLeft(page);
     await expect(
@@ -145,14 +147,14 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     ).toHaveCount(3);
   });
 
-  await test.step('details-page:A2 details-page:A1 click the way back at the page’s end: the home page opens at the spot left; then View more on the Systems box: its page opens, with the other two cases', async () => {
+  await test.step('details-page:A2 details-page:A1 click the way back at the page’s end: the home page opens at the spot left; then View more on the second work case’s box: its page opens, with the other two cases', async () => {
     await wayBackAtEnd(page, 'Projects').click();
     await expectAtSpot(page, spot);
-    await openFromBox(page, WORK, 'Systems - Email V2');
+    await openFromBox(page, WORK, SECOND_WORK_CASE.boxName);
     await expectOpenedAtTop(
       page,
-      '/details/email-v2',
-      'From side quest to migration',
+      detailHref(SECOND_WORK_CASE.displayCase.slug),
+      SECOND_WORK_CASE.displayCase.title,
     );
     await expect(
       moreFrom(page, WORK_GROUP.moreHeading).getByRole('link'),
@@ -163,14 +165,14 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await page.getByRole('link', {name: 'Mars, home page'}).click();
     await expect(page).toHaveURL(HOME_PATH);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    // The home page forgets the spot from the Systems box as it opens
+    // The home page forgets the spot from the second work case's box as it opens
     await expect
       .poll(() => page.evaluate(key => sessionStorage.getItem(key), SPOT_KEY))
       .toBeNull();
   });
 
   await test.step('details-page:A2 open a case’s page from its address and click the way back: the home page opens at Work', async () => {
-    await page.goto('/details/risk-dashboard');
+    await page.goto(detailHref(FIRST_WORK_CASE.displayCase.slug));
     await waitUntilRunning(page);
     await wayBack(page, 'Work').click();
     await expectSectionBelowHeader(page, WORK);
@@ -182,25 +184,26 @@ test('details-page:R2 a detail page opened in another tab has no spot left: its 
   context,
 }) => {
   await openRunningHomePage(page);
-  await openFromBox(page, WORK, 'Systems - Email V2');
+  await openFromBox(page, WORK, SECOND_WORK_CASE.boxName);
   await expectOpenedAtTop(
     page,
-    '/details/email-v2',
-    'From side quest to migration',
+    detailHref(SECOND_WORK_CASE.displayCase.slug),
+    SECOND_WORK_CASE.displayCase.title,
   );
   expect(await spotLeft(page)).toBeGreaterThan(0);
 
   const otherTab = await context.newPage();
-  await otherTab.goto('/details/email-v2');
+  await otherTab.goto(detailHref(SECOND_WORK_CASE.displayCase.slug));
   await waitUntilRunning(otherTab);
   await wayBack(otherTab, 'Work').click();
   await expectSectionBelowHeader(otherTab, WORK);
 });
 
 test.describe('the theme picked, before React runs', () => {
-  // The test refuses React's script files, so the browser logs each refusal
-  // in the console, and this test checks the theme instead
-  test.use({expectedConsoleErrors: [/Failed to load resource/]});
+  // The test refuses React's script files, the fireworks' worker among them,
+  // so the browser logs each refusal in the console, and this test checks the
+  // theme instead
+  test.use({expectedConsoleErrors: [/Failed to load resource|importScripts/]});
 
   test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
     page,
@@ -227,10 +230,10 @@ test.describe('the theme picked, before React runs', () => {
       return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
     };
 
-    await box(page, 'Systems - Email V2')
+    await box(page, SECOND_WORK_CASE.boxName)
       .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page).toHaveURL('/details/email-v2');
+    await expect(page).toHaveURL(detailHref(SECOND_WORK_CASE.displayCase.slug));
     expect(await themeWhenRead()).toBe('ink');
 
     await wayBack(page, 'Work').click();
@@ -243,19 +246,20 @@ test.describe('the theme picked, before React runs', () => {
 });
 
 test.describe('the home page before React runs', () => {
-  // The test refuses React's script files, so the browser logs each refusal
-  // in the console, and this test checks the spot instead
-  test.use({expectedConsoleErrors: [/Failed to load resource/]});
+  // The test refuses React's script files, the fireworks' worker among them,
+  // so the browser logs each refusal in the console, and this test checks the
+  // spot instead
+  test.use({expectedConsoleErrors: [/Failed to load resource|importScripts/]});
 
   test('details-page:A2 the way back opens the home page at the spot left at once, before React’s scripts run', async ({
     page,
   }) => {
     await openRunningHomePage(page);
-    await openFromBox(page, PROJECTS, 'Diary to Paint');
+    await openFromBox(page, PROJECTS, SECOND_PROJECT.boxName);
     await expectOpenedAtTop(
       page,
-      '/details/diary-to-paint',
-      'Painting what I wrote down',
+      detailHref(SECOND_PROJECT.displayCase.slug),
+      SECOND_PROJECT.displayCase.title,
     );
     const spot = await spotLeft(page);
     expect(spot).toBeGreaterThan(0);
@@ -296,6 +300,8 @@ test.describe('a missing page', () => {
 test('details-page:ADDR-4 a detail page’s tab shows the case’s title followed by · Mars Chu', async ({
   page,
 }) => {
-  await page.goto('/details/risk-dashboard');
-  await expect(page).toHaveTitle('Legacy, revived · Mars Chu');
+  await page.goto(detailHref(FIRST_WORK_CASE.displayCase.slug));
+  await expect(page).toHaveTitle(
+    `${FIRST_WORK_CASE.displayCase.title} · Mars Chu`,
+  );
 });

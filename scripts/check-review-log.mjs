@@ -1,7 +1,7 @@
 // Copied from mars-workbench@3f741cc scripts/check-review-log.mjs.
 /**
  * Review log — run by the Review log workflow on every push and every
- * submitted review (reviews/AGENTS.md).
+ * submitted review (`reviews/AGENTS.md`).
  *
  * Every review the repository owner submits on a pull request, and every
  * review comment they leave, must have an entry in reviews/pr-<NNN>.md that
@@ -86,7 +86,7 @@ if (missing.length > 0) {
     );
   }
   console.error(
-    `${logPath}: ${missing.length} of ${expected.length} owner review items have no entry (reviews/AGENTS.md).`,
+    `${logPath}: ${missing.length} of ${expected.length} owner review items have no entry (\`reviews/AGENTS.md\`).`,
   );
   process.exit(1);
 }

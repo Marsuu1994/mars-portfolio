@@ -1,12 +1,12 @@
 # Projects section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in [`design/specs/projects-section.md`](../../../../design/specs/projects-section.md), and what every display box is in [`design/specs/common/display-box.md`](../../../../design/specs/common/display-box.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in `design/specs/projects-section.md`, and what every display box is in `design/specs/common/display-box.md`; this file only says where things are.
 
 ## Where the section comes from
 
 `src/app/page.tsx` renders `ProjectsSection` for the Projects section, and hands it its content from `src/content/projectsSection.ts`: the tagline, and the projects with their names, titles, descriptions, which drawing each shows and what it shows.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), `design/specs/home.md › SEC-6`, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 
@@ -34,7 +34,7 @@ Every component here renders on the server, except View more and View all, the d
 
 ## Tests
 
-- `ProjectsSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, and at 1440 for the layout (test/README.md › Wide desktop).
+- `ProjectsSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, and at 1440 for the layout (`test/README.md › Wide desktop`).
 - `shownProjects.unit.test.ts`: which projects show.
 - `e2e/projects-section.spec.ts`: the two journeys.
 - `src/components/ui/display-box/DisplayBox.component.test.tsx`: the display box's own items.

@@ -2,7 +2,7 @@
 
 ## Context
 
-- Detail page: one page for each case a display box shows in the product section ([product-section.md](./product-section.md)), Projects ([projects-section.md](./projects-section.md)) and Work ([work-section.md](./work-section.md)), eleven in all. Its text isn't written yet (#14): for now each page shows its head, its hero and more from its section.
+- Detail page: one page for each case a display box shows in the product section (`design/specs/product-section.md`), Projects (`design/specs/projects-section.md`) and Work (`design/specs/work-section.md`), eleven in all. Its text isn't written yet (#14): for now each page shows its head, its hero and more from its section.
 - Slug: the last part of a detail page's address. It comes from the name of the case's box, or of the case itself on a product section card, never from the case's title. The eleven are:
   - product section: `agentic-workflow`, `spec-bound-autonomy`, `mcp-planner` and `future-directions`;
   - Projects: `mars-portfolio`, `diary-to-paint`, `ideas-library` and `lets-cook`;
@@ -11,14 +11,14 @@
 - The case's section: the section of the home page whose box shows the case.
 - Way back: a link from a detail page back to the home page, named after the case's section.
 - Spot you left: how far down the home page was scrolled when you clicked View more there.
-- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares ([common/page-skeleton.md](./common/page-skeleton.md)).
+- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares (`design/specs/common/page-skeleton.md`).
 - Box name: the name on the case's box's seal strip, without a project's stage, such as **Engineering**, **Diary to Paint** or **App - Risk Dashboard**.
 - Page - parts, from top to bottom:
   - Way back, above the head.
   - Head: the box name, the case's title, its description and the byline.
-  - Title and description: the ones the case's box shows ([display-box.md](./common/display-box.md)); the description is the line under the title.
+  - Title and description: the ones the case's box shows (`design/specs/common/display-box.md`); the description is the line under the title.
   - Byline: who wrote the page, and when it was last updated.
-  - Hero: the case's drawing, the one its box shows. The Spec-Bound Autonomy and Ideas Library drawings move, here and in more from, as their own specs say ([drawings/spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md), [drawings/idea-library-drawing.md](./drawings/idea-library-drawing.md)).
+  - Hero: the case's drawing, the one its box shows. The Spec-Bound Autonomy and Ideas Library drawings move, here and in more from, as their own specs say (`design/specs/drawings/spec-bound-autonomy-drawing.md`, `design/specs/drawings/idea-library-drawing.md`).
   - More from: the other cases of the case's section, each leading to its own page.
   - Way back again, at the page's end.
 
@@ -31,7 +31,7 @@
 
 ## Header
 
-- **HD-1** The header shows only the brand and the seal, with no links of its own between them (common/page-skeleton.md › HD-2).
+- **HD-1** The header shows only the brand and the seal, with no links of its own between them (`design/specs/common/page-skeleton.md › HD-2`).
 
 ## Page
 
@@ -61,16 +61,16 @@
 
 ## Fireworks
 
-- **FW-1** On a phone, fireworks never go off on the head, the hero or more from (common/page-skeleton.md › FW-7-2).
+- **FW-1** On a phone, fireworks never go off on the head, the hero or more from (`design/specs/common/page-skeleton.md › FW-7-2`).
 
 ## Actions
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (common/display-box.md › BOX-8-1, ADDR-1) |
-| A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (home.md › SEC-9-3) |
+| A1 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (`design/specs/common/display-box.md › BOX-8-1`, ADDR-1) |
+| A2 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (`design/specs/home.md › SEC-9-3`) |
 | A3 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
-| A4 | Go to the home page | click the brand (common/page-skeleton.md › HD-2-1) | the home page opens at its top |
+| A4 | Go to the home page | click the brand (`design/specs/common/page-skeleton.md › HD-2-1`) | the home page opens at its top |
 
 ## Rules
 
@@ -81,12 +81,12 @@
 ## Journeys
 
 - **J1 Reading the cases - desktop**:
-  - **J1-1** open the home page, scroll to Mars Workbench and click View more on the Engineering card (A1): `/details/spec-bound-autonomy` opens at its top, with its head and its hero
+  - **J1-1** open the home page, scroll to Mars Workbench and click View more on the second card (A1). Its case's detail page opens at its top, with its head and its hero
   - **J1-2** scroll to the end: More from shows the other three cases, under its heading for Mars Workbench (MORE-1, MORE-2)
   - **J1-3** click the last case in More from (A3): its page opens at its top
   - **J1-4** click the way back above the head (A2): the home page opens at the spot left in J1-1, though J1-3 went to another case (R1)
-  - **J1-5** scroll to Projects and click View more on the Diary to Paint box (A1): `/details/diary-to-paint` opens; More from shows the other three projects, under its heading for Projects
-  - **J1-6** click the way back at the page's end (A2): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the Systems box (A1): `/details/email-v2` opens; More from shows the other two cases, under its heading for Work
+  - **J1-5** scroll to Projects and click View more on the second project's box (A1): its detail page opens; More from shows the other three projects, under its heading for Projects
+  - **J1-6** click the way back at the page's end (A2): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the second box (A1): its case's detail page opens; More from shows the other two cases, under its heading for Work
   - **J1-7** click the brand (A4): the home page opens at its top
-  - **J1-8** open `/details/risk-dashboard` from its address and click the way back (A2): the home page opens with Work's title just below the header
+  - **J1-8** open a Work case's detail page from its address and click the way back (A2): the home page opens with Work's title just below the header
 - **J2 Reading the cases - mobile**: J1 on a phone, with the same steps.

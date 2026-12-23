@@ -2,20 +2,20 @@
 
 ## Context
 
-- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares ([common/page-skeleton.md](./common/page-skeleton.md)). On the home page, the header also holds the five section links.
+- Page skeleton: the header, the sheet, the fireworks, the themes and the seal, which every page shares (`design/specs/common/page-skeleton.md`). On the home page, the header also holds the five section links.
 - Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
-  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
-  - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
-  - Projects (#11): the third section, with four projects. What it shows is in its own spec, [projects-section.md](./projects-section.md).
-  - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, [work-section.md](./work-section.md).
-  - Contact (#13): the last section. What it shows is in its own spec, [contact-section.md](./contact-section.md).
+  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, `design/specs/about-section.md`.
+  - Mars Workbench (#10): the product section. What it shows is in its own spec, `design/specs/product-section.md`.
+  - Projects (#11): the third section, with four projects. What it shows is in its own spec, `design/specs/projects-section.md`.
+  - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, `design/specs/work-section.md`.
+  - Contact (#13): the last section. What it shows is in its own spec, `design/specs/contact-section.md`.
 - Current section: the section you're reading (R1).
 - Address: the page is at `/`, the site's home.
 
 ## Header
 
-- **HD-5** Between the brand and the seal, the header shows five links: **About**, **Product**, **Projects**, **Work**, **Contact** (common/page-skeleton.md › HD-2-2).
+- **HD-5** Between the brand and the seal, the header shows five links: **About**, **Product**, **Projects**, **Work**, **Contact** (`design/specs/common/page-skeleton.md › HD-2-2`).
 - **HD-3** The current section's link has darker text and a red underline. Only that link has the underline.
 - **HD-4** Pointing at a link:
   - **HD-4-1** desktop: its text darkens;
@@ -38,12 +38,12 @@
 ## Body - sections
 
 - **SEC-11** Five sections, in this order:
-  - **SEC-11-1** **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
-  - **SEC-11-2** **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **SEC-11-3** **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
-  - **SEC-11-4** **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
-  - **SEC-11-5** **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) › LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) › CT-3 gives.
+  - **SEC-11-1** **About**: its content, which `design/specs/about-section.md` describes (`design/specs/about-section.md › LAY-1`);
+  - **SEC-11-2** **Mars Workbench**: its title and its content, which `design/specs/product-section.md` describes;
+  - **SEC-11-3** **Projects**: its title and its content, which `design/specs/projects-section.md` describes;
+  - **SEC-11-4** **Work**: its title and its content, which `design/specs/work-section.md` describes;
+  - **SEC-11-5** **Contact**: its title and its content, which `design/specs/contact-section.md` describes.
+- **SEC-12** Each section is as tall as its content, except About, whose height `design/specs/about-section.md › LAY-2` gives, and Contact, whose height `design/specs/contact-section.md › CT-3` gives.
 - **SEC-3** Where the sections sit:
   - **SEC-3-1** desktop: on the sheet;
   - **SEC-3-2** phone: across the full width, on one paper.
@@ -57,9 +57,9 @@
 
 ## Fireworks
 
-- **FW-1** On a phone, fireworks go off on About's name, punchline and role words, and on every section's title and tagline. They never go off on the following (common/page-skeleton.md › FW-7-2):
-  - **FW-1-1** the demo: the video with its caption ([product-section.md](./product-section.md));
-  - **FW-1-2** a display box ([common/display-box.md](./common/display-box.md)).
+- **FW-1** On a phone, fireworks go off on About's name, punchline and role words, and on every section's title and tagline. They never go off on the following (`design/specs/common/page-skeleton.md › FW-7-2`):
+  - **FW-1-1** the demo: the video with its caption (`design/specs/product-section.md`);
+  - **FW-1-2** a display box (`design/specs/common/display-box.md`).
 
 ## Motion
 
@@ -91,15 +91,15 @@
 ## Journeys
 
 - **J1 Reading the page - desktop**, with the system set to light:
-  - **J1-1** open the page (common/page-skeleton.md › ST-1): it's in `paper`, About is current, and the fill is empty
+  - **J1-1** open the page (`design/specs/common/page-skeleton.md › ST-1`): it's in `paper`, About is current, and the fill is empty
   - **J1-2** scroll down one window (A7): Mars Workbench is current, so **Product** is underlined, and the first dot is passed
   - **J1-3** click **Projects** in the header (A1): Projects is at the top and current
   - **J1-4** point at the fourth dot (A5): it shows **04 Work**
   - **J1-5** click the fourth dot (A3): Work is at the top and current
-  - **J1-6** click the seal (common/page-skeleton.md › A1): the page is in `ink`, and the seal shows 纸
+  - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, and the seal shows 纸
   - **J1-7** click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
   - **J1-8** click the brand (A2): About is at the top, and the fill is empty
-  - **J1-9** reload: the page is in `paper` again (common/page-skeleton.md › ST-4-2)
+  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - **J2-2** open the page: the brand is only its red dot

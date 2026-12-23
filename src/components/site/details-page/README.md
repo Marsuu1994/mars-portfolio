@@ -1,6 +1,6 @@
 # Detail pages
 
-A map of this folder, for a person or an agent finding their way. It says which component draws which part of a detail page, and where its content and its tests live. What a detail page shows and does is in [`design/specs/details-page.md`](../../../../design/specs/details-page.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way. It says which component draws which part of a detail page, and where its content and its tests live. What a detail page shows and does is in `design/specs/details-page.md`; this file only says where things are.
 
 ## Where a page comes from
 
@@ -31,7 +31,7 @@ Every component here renders on the server, except `BackLink`, which runs in the
 
 ## Tests
 
-- `DetailPage.component.test.tsx`: the spec's items, and `common/page-skeleton.md`'s on a detail page, on a desktop and a phone screen.
+- `DetailPage.component.test.tsx`: the spec's items, and those of `design/specs/common/page-skeleton.md` on a detail page, on a desktop and a phone screen.
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
 - `updatedLabel.unit.test.ts`: the byline's date.
 - `../../ui/spot-left/spotLeft.unit.test.ts`: when the home page returns to the spot left.

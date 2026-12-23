@@ -1,8 +1,8 @@
 // Copied from mars-workbench@368bed5 scripts/check-mockup-links.mjs.
 /**
  * Mockup links — run by the Mockup links workflow whenever a pull request is
- * opened, pushed to or has its description edited (design/README.md ›
- * Mockups).
+ * opened, pushed to or has its description edited
+ * (`design/README.md › Mockups`).
  *
  * Every mockup a pull request adds or changes under design/mockup/ must be
  * linked from its description, rendered through raw.githack on the PR's
@@ -42,7 +42,7 @@ const stale = mockups.filter(
 
 for (const path of stale) {
   console.log(
-    `::error file=${path}::No freshness script. Copy the ${FRESHNESS_SCRIPT} block of any current mockup into its <head> (design/README.md › Mockups).`,
+    `::error file=${path}::No freshness script. Copy the ${FRESHNESS_SCRIPT} block of any current mockup into its <head> (\`design/README.md › Mockups\`).`,
   );
 }
 
@@ -53,13 +53,13 @@ if (unlinked.length > 0) {
     );
   }
   console.error(
-    `PR #${pullNumber}: ${unlinked.length} of ${mockups.length} mockups are not linked from the description (design/README.md › Mockups).`,
+    `PR #${pullNumber}: ${unlinked.length} of ${mockups.length} mockups are not linked from the description (\`design/README.md › Mockups\`).`,
   );
   process.exit(1);
 }
 if (stale.length > 0) {
   console.error(
-    `PR #${pullNumber}: ${stale.length} of ${mockups.length} mockups lack the freshness script (design/README.md › Mockups).`,
+    `PR #${pullNumber}: ${stale.length} of ${mockups.length} mockups lack the freshness script (\`design/README.md › Mockups\`).`,
   );
   process.exit(1);
 }

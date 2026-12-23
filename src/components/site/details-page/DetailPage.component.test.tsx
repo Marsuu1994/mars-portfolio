@@ -173,6 +173,10 @@ describe('detail page', () => {
       );
       await unmount();
     }
+    // Each section's pages show a heading of their own
+    expect(new Set(PAGES.map(({moreHeading}) => moreHeading)).size).toBe(
+      PAGES.length,
+    );
   });
 
   describe('going back', () => {

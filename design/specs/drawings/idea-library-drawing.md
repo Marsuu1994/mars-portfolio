@@ -2,8 +2,11 @@
 
 ## Context
 
-- Ideas Library drawing: the picture in the Ideas Library box, in Projects ([projects-section.md](../projects-section.md)). It tells how a passing idea is caught, filed and found again: the idea folds into a paper plane, lands in the inbox, Claude files it on the bookcase, and when Mars searches for it, it is pulled out and comes back. What it shows is checked by eye; this spec says how it plays ([README.md](../README.md) › Displayed objects).
-- Detail pages: the drawing also shows on its case's detail page and in more from on the other projects' pages ([details-page.md](../details-page.md)). It plays there as it does in its section.
+- Ideas Library drawing: the picture in the Ideas Library box, in Projects (`design/specs/projects-section.md`). What it shows is checked by eye; this spec says how it plays (`design/specs/README.md › Displayed objects`). The drawing tells how a passing idea is caught, filed and found again:
+  - the idea folds into a paper plane and lands in the inbox;
+  - Claude files it on the bookcase;
+  - when Mars searches for it, it is pulled out and comes back.
+- Detail pages: the drawing also shows on its case's detail page and in more from on the other projects' pages (`design/specs/details-page.md`). It plays there as it does in its section.
 
 ## Motion
 

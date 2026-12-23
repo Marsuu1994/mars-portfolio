@@ -10,8 +10,8 @@
  *   too long, a sentence that is too long, a list nested too deep, a run of
  *   paragraphs with no list or heading between them. Old blocks no change
  *   touches are left as they are.
- * - Structure, on every file: the heading levels, and every `File › Heading`
- *   pointer finding its heading.
+ * - Structure, on every file: the heading levels, and every pointer: whole
+ *   in backticks, and finding its heading (`AGENTS.md › Workflow › Issues`).
  */
 
 /** The longest block, in width: a CJK character counts 2, any other 1. */
@@ -64,9 +64,10 @@ const SKIPPED_PATHS = [
 
 /**
  * Docs whose pointers aren't checked: a spike is a point-in-time proposal,
- * which quotes pointers as they stood, broken ones included.
+ * which quotes pointers as they stood, broken ones included. The folder's
+ * README is a rule doc, so its pointers are checked.
  */
-const POINTERS_SKIPPED_PATHS = [/^design\/spike\//];
+const POINTERS_SKIPPED_PATHS = [/^design\/spike\/(?!README\.md$)/];
 
 /** Whether the doc style checks read this Markdown file at all. */
 export const isCheckedDoc = (path: string) =>
@@ -514,51 +515,56 @@ const normalized = (text: string) =>
     .toLowerCase();
 
 /**
- * A pointer: a doc's path, or a skill's or an agent's name, then `›` and a
- * heading, any number of times. A bare `› Heading` points into the doc last
- * named, or this one.
+ * A pointer sits whole in one pair of backticks: a doc, then `›` and a
+ * heading, any number of times (`AGENTS.md › Workflow › Issues`). The doc is
+ * its path from the repository's root, or a skill's or an agent's name.
+ * Within its own doc, a pointer can leave the doc out and start at `›`
+ * (`› Workflow › Issues`).
  */
-const POINTER_START =
-  /(?:([\w./-]+\.md|\bREADME)|`?([a-z]+(?:-[a-z]+)+)`?)?\s*›/g;
+const CODE_SPAN = /`([^`]*)`/g;
 
-/** Where a pointer's heading text ends, at the latest */
-const SEGMENT_END = /[()[\];,"]|\s—\s|$/;
+/** A skill's or an agent's name: lower-case words joined by hyphens. */
+const SKILL_OR_AGENT_NAME = /^[a-z]+(?:-[a-z]+)+$/;
 
-/**
- * The names a pointer can use for a doc: its path from the repository's
- * root, and a skill's or an agent's bare name.
- */
-const docByName = (
-  targets: PointerTarget[],
+/** A doc's path, or the doc's own name in its folder (`README`). */
+const DOC_PATH = /^[\w./-]+\.md$|^README$/;
+
+/** A pointer to a whole doc: a code span that holds only a doc's path. */
+const WHOLE_DOC_PATH = /^[\w./-]+\.md$/;
+
+/** A Markdown link to a file or folder in the repository, not a web page. */
+const REPOSITORY_LINK = /(?<!!)\[[^\]]*\]\((?![a-z]+:|#)([^)\s]+)\)/g;
+
+/** How far around a stray `›` a problem quotes, in characters. */
+const QUOTED_CONTEXT = 30;
+
+/** The doc a skill's or an agent's name stands for, or null. */
+const docBySkillOrAgentName = (
+  byPath: ReadonlyMap<string, PointerTarget>,
   name: string,
-  fromPath: string,
-) => {
-  const byPath = new Map(targets.map(target => [target.path, target]));
+) =>
+  byPath.get(`.claude/skills/${name}/SKILL.md`) ??
+  byPath.get(`.claude/agents/${name}.md`) ??
+  null;
+
+/** The path a doc's path would be from the doc's own folder, when it isn't from the root. */
+const pathFromFolder = (name: string, fromPath: string) => {
   const directory = fromPath.includes('/')
     ? fromPath.slice(0, fromPath.lastIndexOf('/') + 1)
     : '';
-  return (
-    byPath.get(name) ??
-    byPath.get(`${directory}${name}`) ??
-    byPath.get(name === 'README' ? `${directory}README.md` : '') ??
-    byPath.get(`.claude/skills/${name}/SKILL.md`) ??
-    byPath.get(`.claude/agents/${name}.md`) ??
-    null
-  );
+  return name === 'README' ? `${directory}README.md` : `${directory}${name}`;
 };
 
 /**
- * Whether this step names a heading or a label of the doc: some words at
- * its start are one, or the whole step is the start of one (`› No
- * questions` for the label **No questions to the owner.**).
+ * Whether a step names a heading, a bold label or an ID of the doc: the
+ * whole step is one, or the start of one (`› No questions` for the label
+ * **No questions to the owner.**).
  */
-const findsSection = (names: ReadonlySet<string>, text: string) => {
-  const words = text.trim().split(/\s+/);
-  for (let count = words.length; count > 0; count--) {
-    if (names.has(normalized(words.slice(0, count).join(' ')))) return true;
-  }
-  const whole = normalized(text);
-  return [...names].some(name => name.startsWith(`${whole} `));
+const findsSection = (names: ReadonlySet<string>, step: string) => {
+  const whole = normalized(step);
+  return (
+    names.has(whole) || [...names].some(name => name.startsWith(`${whole} `))
+  );
 };
 
 /**
@@ -573,28 +579,6 @@ const tableIds = (markdown: string) =>
     return id ? [id] : [];
   });
 
-/** A path made from a doc's folder and a relative link: `a/b/../c.md` is `a/c.md`. */
-const resolvePath = (fromPath: string, link: string) => {
-  const parts = fromPath.split('/').slice(0, -1);
-  for (const part of link.split('#')[0].split('/')) {
-    if (part === '..') parts.pop();
-    else if (part !== '.' && part !== '') parts.push(part);
-  }
-  return parts.join('/');
-};
-
-/** A pointer's text: a link to a doc reads as the doc's path, and code marks go. */
-const pointerText = (fromPath: string, text: string) =>
-  text
-    .replace(/\[[^\]]*\]\(([^)\s]+\.md)(?:#[^)]*)?\)/g, (_, link: string) =>
-      /^https?:/.test(link) ? link : resolvePath(fromPath, link),
-    )
-    // Inline code that shows a pointer's form without naming a doc
-    // (`File › Heading`) is no pointer; any other inline code is read as text.
-    .replace(/`([^`]*)`/g, (_, code: string) =>
-      code.includes('›') && !code.includes('.md') ? 'code' : code,
-    );
-
 /** Whether a block's exemption lets its pointers through: the rule, and a reason. */
 const isPointerExemption = (exemption: Exemption | null) => {
   if (!exemption) return false;
@@ -602,11 +586,19 @@ const isPointerExemption = (exemption: Exemption | null) => {
   return rule === DOC_RULE.Pointer && reason !== '';
 };
 
+/** A `›` outside backticks, quoted with the text around it. */
+const strayArrowQuote = (text: string, index: number) =>
+  text
+    .slice(Math.max(0, index - QUOTED_CONTEXT), index + QUOTED_CONTEXT)
+    .trim();
+
 /**
- * Every `File › Heading` pointer in a doc that finds no heading, no bold
- * label and no table ID in the doc it names. Each step after `›` is looked for in the whole
- * doc, so `AGENTS.md › Version Control › Before every push` is found by its
- * section and its bold label.
+ * Every pointer in a doc that isn't whole in one pair of backticks, names a
+ * doc by a path that isn't from the repository's root, starts at a heading
+ * instead of a doc or `›`, or finds no heading, no bold label and no table ID
+ * in the doc it names. Each step after `›` is
+ * looked for in the whole doc, so `AGENTS.md › Version Control › Before every
+ * push` is found by its section and its bold label.
  */
 export const findPointerProblems = (
   path: string,
@@ -614,6 +606,7 @@ export const findPointerProblems = (
   targets: PointerTarget[],
 ): DocProblem[] => {
   if (!arePointersChecked(path)) return [];
+  const byPath = new Map(targets.map(target => [target.path, target]));
   const sectionNames = new Map<string, ReadonlySet<string>>();
   const namesOf = ({
     path: targetPath,
@@ -632,65 +625,93 @@ export const findPointerProblems = (
     return names;
   };
 
-  const self = targets.find(target => target.path === path) ?? {
-    path,
-    markdown,
-  };
+  const self = byPath.get(path) ?? {path, markdown};
   const problems: DocProblem[] = [];
-  let lastNamed: PointerTarget | null = null;
+  const problemAt = (line: number, message: string) =>
+    problems.push({path, line, rule: DOC_RULE.Pointer, message});
 
-  for (const {exemption, text: blockText, startLine} of parseDoc(markdown)
-    .blocks) {
+  // A table's rows are no blocks, but they hold pointers too: each row is
+  // read as a block of its own.
+  let inFence = false;
+  const tableRows = markdown.split('\n').flatMap((line, index) => {
+    if (line.trimStart().startsWith('```')) inFence = !inFence;
+    return !inFence && line.trimStart().startsWith('|')
+      ? [{exemption: null, text: line, startLine: index + 1}]
+      : [];
+  });
+
+  for (const {exemption, text, startLine} of [
+    ...parseDoc(markdown).blocks,
+    ...tableRows,
+  ]) {
     if (isPointerExemption(exemption)) continue;
-    const text = pointerText(path, blockText);
-    for (const match of text.matchAll(POINTER_START)) {
-      const [whole, docPath, skillName] = match;
-      const name = docPath ?? skillName;
-      let target: PointerTarget | null = null;
-      if (name) {
-        target = docByName(targets, name, path);
-        if (!target && docPath) {
-          problems.push({
-            path,
-            line: startLine,
-            rule: DOC_RULE.Pointer,
-            message: `${name} › …: no doc at ${name}.`,
-          });
+
+    const outside = text.replace(CODE_SPAN, match => ' '.repeat(match.length));
+    const strayIndex = outside.indexOf('›');
+    if (strayIndex >= 0) {
+      problemAt(
+        startLine,
+        `"${strayArrowQuote(text, strayIndex)}": a pointer goes whole in one pair of backticks, from its doc to its last heading.`,
+      );
+    }
+
+    for (const [, link] of outside.matchAll(REPOSITORY_LINK)) {
+      problemAt(
+        startLine,
+        `(${link}): a link to a doc or folder in the repository is a pointer, its path from the root in backticks.`,
+      );
+    }
+
+    for (const [, code] of text.matchAll(CODE_SPAN)) {
+      if (!code.includes('›')) {
+        if (WHOLE_DOC_PATH.test(code) && !byPath.has(code)) {
+          const fromFolder = byPath.get(pathFromFolder(code, path));
+          problemAt(
+            startLine,
+            fromFolder
+              ? `${code}: write the doc's path from the repository's root, ${fromFolder.path}.`
+              : `${code}: no doc at ${code}.`,
+          );
+        }
+        continue;
+      }
+      const [head, ...steps] = code.split('›').map(part => part.trim());
+      let target: PointerTarget | null;
+      if (head === '') {
+        target = self;
+      } else if (DOC_PATH.test(head)) {
+        target = byPath.get(head) ?? null;
+        if (!target) {
+          const fromFolder = byPath.get(pathFromFolder(head, path));
+          problemAt(
+            startLine,
+            fromFolder
+              ? `${head} › …: write the doc's path from the repository's root, ${fromFolder.path}.`
+              : `${head} › …: no doc at ${head}.`,
+          );
           continue;
         }
-        // A name that is neither a doc nor a skill nor an agent is a word
-        // before a bare pointer: read it as one.
-        if (!target) target = null;
-      }
-      const candidates: PointerTarget[] = target
-        ? [target]
-        : [lastNamed, self].filter(
-            (candidate): candidate is PointerTarget => candidate !== null,
+      } else {
+        target = SKILL_OR_AGENT_NAME.test(head)
+          ? docBySkillOrAgentName(byPath, head)
+          : null;
+        if (!target) {
+          problemAt(
+            startLine,
+            `${code}: "${head}" is no doc, skill or agent. A pointer within its own doc starts at ›: \`› ${code.trim()}\`.`,
           );
-      if (target) lastNamed = target;
-
-      const rest = text.slice((match.index ?? 0) + whole.length);
-      const steps = rest.split('›');
-      const stepTexts: string[] = [];
-      for (const step of steps) {
-        const end = step.search(SEGMENT_END);
-        stepTexts.push(step.slice(0, end));
-        if (end < step.length) break;
-      }
-      for (const stepText of stepTexts) {
-        if (stepText.trim() === '') continue;
-        const found = candidates.some(candidate =>
-          findsSection(namesOf(candidate), stepText),
-        );
-        if (!found) {
-          problems.push({
-            path,
-            line: startLine,
-            rule: DOC_RULE.Pointer,
-            message: `${name ?? ''} › ${stepText.trim().replace(/[.:]$/, '')}: no heading or bold label by that name in ${candidates.map(candidate => candidate.path).join(' or ')}.`,
-          });
-          break;
+          continue;
         }
+      }
+
+      for (const step of steps) {
+        if (step === '') continue;
+        if (findsSection(namesOf(target), step)) continue;
+        problemAt(
+          startLine,
+          `${code}: no heading, bold label or ID "${step}" in ${target.path}.`,
+        );
+        break;
       }
     }
   }

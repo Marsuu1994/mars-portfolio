@@ -2,23 +2,24 @@
 
 ## Context
 
-- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header and its rail on the right on desktop, is in [home.md](./home.md); its sheet, fireworks and themes are in [common/page-skeleton.md](./common/page-skeleton.md).
+- Product section: the second section of the home page, titled **Mars Workbench**. Its link in the header reads **Product**. The page around it, with its header and its rail on the right on desktop, is in `design/specs/home.md`; its sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
 - Section - parts, from top to bottom:
   - Title: **Mars Workbench**.
   - Tagline: one line under the title.
   - Demo (#10): the demo video, with its caption under it.
   - Section cards: four cards, **Design**, **Engineering**, **Product** and **Future**. They look and work the same, and differ only in what they hold.
-- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and then uses it day to day. The video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays ([README.md](./README.md) › Displayed objects). It comes in two versions:
+- Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and uses it day to day. The video comes in two versions:
   - desktop version: a laptop and a phone side by side;
   - mobile version: the phone alone.
+- The demo video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays (`design/specs/README.md › Displayed objects`).
 - Poster: the picture the demo video shows before it plays. It is the moment the plan lands on the board, on every device in the video.
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.
-- Section card: a display box ([common/display-box.md](./common/display-box.md)) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
-- Case (display-box.md): each card holds one for now. A case's title, description and drawing are the owner's to write.
-- View more: the link to a case's detail page ([display-box.md](./common/display-box.md)).
-- Detail page: a case's own page ([details-page.md](./details-page.md)).
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in [spec-bound-autonomy-drawing.md](./drawings/spec-bound-autonomy-drawing.md).
+- Section card: a display box (`design/specs/common/display-box.md`) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
+- Case (`design/specs/common/display-box.md`): each card holds one for now. A case's title, description and drawing are the owner's to write.
+- View more: the link to a case's detail page (`design/specs/common/display-box.md`).
+- Detail page: a case's own page (`design/specs/details-page.md`).
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in `design/specs/drawings/spec-bound-autonomy-drawing.md`.
 
 ## Section
 
@@ -53,14 +54,14 @@
 ## Section card
 
 - **CARD-6** A card is the same height whichever case it shows:
-  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs. That can be taller than common/display-box.md › BOX-24 alone makes it;
-  - **CARD-6-2** desktop and phone: the height common/display-box.md › BOX-24 gives it.
+  - **CARD-6-1** wide desktop: the two cards in a row are the same height, the height that the case with the tallest text in either card needs. That can be taller than `design/specs/common/display-box.md › BOX-24` alone makes it;
+  - **CARD-6-2** desktop and phone: the height `design/specs/common/display-box.md › BOX-24` gives it.
 
-- **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (drawings/spec-bound-autonomy-drawing.md › MO-1); every other case's drawing stays still.
+- **CARD-7** The Spec-Bound Autonomy drawing is the only drawing in the section that moves (`design/specs/drawings/spec-bound-autonomy-drawing.md › MO-1`); every other case's drawing stays still.
 
 ### Text
 
-- **TXT-6** View more on every card opens its case's detail page (common/display-box.md › BOX-8-1, details-page.md › ADDR-1).
+- **TXT-6** View more on every card opens its case's detail page (`design/specs/common/display-box.md › BOX-8-1`, `design/specs/details-page.md › ADDR-1`).
 
 ## Motion
 
@@ -72,14 +73,14 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A8 | Open a case: common/display-box.md › A1. View more opens the case's detail page (TXT-6, details-page.md › A1). | | |
+| A8 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (TXT-6, `design/specs/details-page.md › A1`). | | |
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
 
 ## Rules
 
-- **R6** A card holds at most three cases. A card with one case shows it as common/display-box.md › BOX-13 says.
+- **R6** A card holds at most three cases. A card with one case shows it as `design/specs/common/display-box.md › BOX-13` says.
 
 ## Journeys
 

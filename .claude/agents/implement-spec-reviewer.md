@@ -1,6 +1,6 @@
 ---
 name: implement-spec-reviewer
-description: Reviews a change that builds, edits or deletes a page's spec items in the code, or the tests that hold them: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks. Use before pushing any such change, whether the implement-spec or spec-and-build skill made it or not. The session sends it the brief that `.claude/agents/implement-spec-reviewer.md` › The brief lists. It reads, and runs no test: it never edits the repository.
+description: Reviews a change that builds, edits or deletes a page's spec items in the code, or the tests that hold them: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks. Use before pushing any such change, whether the implement-spec or spec-and-build skill made it or not. The session sends it the brief that `.claude/agents/implement-spec-reviewer.md › The brief` lists. It reads, and runs no test: it never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -17,10 +17,10 @@ The first round's brief sends:
 - **The IDs to review**: from the `implement-spec` skill, the ones the change built (their *(pending)* marker dropped) and removed (their *(removing)* item deleted). From the `spec-and-build` skill, which leaves no markers, the ones it added, edited, deleted and touched, a group each.
 - **The source**: the decided mockup's path or, with no mockup, the owner's words, each message quoted.
 - **The base** to diff against.
-- **The checks** the main session ran by AGENTS.md › Version Control › Before every push, with their results.
+- **The checks** the main session ran by `AGENTS.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
-A touched item is one whose words the change made wrong or narrower (`design/specs/README.md` › Items and IDs): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
+A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
 
 A later round is narrow. When the main session continues you with a message, it names the IDs that failed or were unsure and the fixes it made: review those IDs again, against the diff since the commit you last reviewed, with what you already read. When it starts a fresh reviewer instead, the brief names the same IDs and that commit: read what those IDs need, not the whole spec. Review only the IDs it names: the others stand as the earlier round found them, so don't check them again.
 
@@ -30,7 +30,11 @@ A later round is narrow. When the main session continues you with a message, it 
 
 ## What you run
 
-You read. A hook holds your shell to the commands that show the change and the spec, and refuses every other one (`.claude/hooks/reviewerCommands.mjs` lists them, and `.claude/settings.json` runs it). You run no test, no build and no browser, and you don't break code to see a test fail: the main session has done that, and its brief lists each break (`test/README.md` › Every test › See it fail).
+You read.
+
+- A hook holds your shell to the commands that show the change and the spec, and refuses every other one (`.claude/hooks/reviewerCommands.mjs` lists them, and `.claude/settings.json` runs it).
+- You run no test, no build and no browser.
+- You don't break code to see a test fail: the main session has done that, and its brief lists each break (`test/README.md › Every test › See it fail`).
 
 When reading can't settle whether an assertion can fail, mark the item UNSURE and name the check under Checks to run: the line to break, and the test that should turn red. The main session runs it.
 

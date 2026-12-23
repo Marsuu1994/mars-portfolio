@@ -1,12 +1,12 @@
 # Product section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content, its state and its tests live. What the section shows and does is in [`design/specs/product-section.md`](../../../../design/specs/product-section.md), and what every display box is in [`design/specs/common/display-box.md`](../../../../design/specs/common/display-box.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way. It says which component draws which part of the section, and where its content, its state and its tests live. What the section shows and does is in `design/specs/product-section.md`, and what every display box is in `design/specs/common/display-box.md`; this file only says where things are.
 
 ## Where the section comes from
 
 `src/app/page.tsx` renders `ProductSection` for the Mars Workbench section, and hands it its content from `src/content/productSection.ts`: the tagline, the demo (its two videos with their posters, and its caption), and the four cards with their cases. The videos and their posters are files in `public/`, copied from a release of the private `mars-video` repository; `config.demoVideoRelease` in `package.json` names which one.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), `design/specs/home.md › SEC-6`, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 
@@ -46,9 +46,9 @@ What runs where:
 
 ## Tests
 
-- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there. A card with more than one case, CARD-6's and the carousel's, is tested on `test/component/carouselCards.tsx`: the four cards, each given two test cases.
+- `ProductSection.component.test.tsx`: the spec's items, on a desktop and a phone screen, but the demo video's. What the card has as a display box is held by `src/components/ui/display-box/DisplayBox.component.test.tsx`, and its carousel by `BoxCarousel.component.test.tsx` there. A card with more than one case, which `design/specs/product-section.md › CARD-6` and the carousel's items need, is tested on `test/component/carouselCards.tsx`: the four cards, each given two test cases.
 - `demo/Demo.component.test.tsx`: the demo video's items, on both screens.
-- `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and CARD-7, on both screens.
+- `../drawings/spec-bound-autonomy/SpecBoundAutonomyDrawing.component.test.tsx`: the Spec-Bound Autonomy drawing's items (its own spec, `design/specs/drawings/spec-bound-autonomy-drawing.md`) and `design/specs/product-section.md › CARD-7`, on both screens.
 - `e2e/spec-bound-autonomy-drawing.spec.ts`: the Spec-Bound Autonomy drawing's journeys.
 - `e2e/product-section.spec.ts`: the journeys.
 - `test/component/productSection.ts`: the helpers that find and measure the parts of a card with more than one case, which the carousel's tests use too.

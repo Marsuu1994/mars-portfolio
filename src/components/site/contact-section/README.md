@@ -1,12 +1,12 @@
 # Contact section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in [`design/specs/contact-section.md`](../../../../design/specs/contact-section.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content and its tests live. What the section shows and does is in `design/specs/contact-section.md`; this file only says where things are.
 
 ## Where the section comes from
 
 `src/app/page.tsx` renders `ContactSection` for the Contact section, and hands it its content from `src/content/contactSection.ts`: the tagline, and the three contact lines with their names, addresses and where each one leads.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), `design/specs/home.md › SEC-6`, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 

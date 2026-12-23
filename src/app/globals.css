@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 /*
- * Two themes, one variable contract (AGENTS.md › Themes; `npm run check:themes`).
+ * Two themes, one variable contract (`AGENTS.md › Themes`; `npm run check:themes`).
  * paper is the light page, ink the dark one; with no data-theme on <html> the
  * page follows the system. The values, their roles and their contrast are in
- * design/design-language/themes.md.
+ * `design/design-language/themes.md`.
  */
 :root,
 [data-theme='paper'] {
@@ -20,7 +20,7 @@
   --ink-muted: #6b665e;
   --ink-faint: #a9a49b;
   --wash: #e3dfd6;
-  /* the drawings' firm lines, a warm ink, and the gold of their faint halo (themes.md › Drawing lines) */
+  /* the drawings' firm lines, a warm ink, and the gold of their faint halo (`design/design-language/themes.md › Drawing lines`) */
   --line: #45392a;
   --line-strong: #3a3020;
   --line-halo: #d6b260;
@@ -188,7 +188,7 @@
   /*
    * The Play and Replay buttons over the demo video: a dark veil with white
    * words, the same in both themes, since the video under them is
-   * (design/design-language/themes.md).
+   * (`design/design-language/themes.md`).
    */
   --color-video-veil: rgba(20, 18, 16, 0.62);
   --color-video-veil-strong: rgba(20, 18, 16, 0.8);

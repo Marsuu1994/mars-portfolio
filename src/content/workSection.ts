@@ -4,7 +4,7 @@ import {Drawing} from './drawings';
 /**
  * The Work section of the home page: the employer label, the tagline under
  * it, the three stages at WePay and JPMorgan Chase, each holding one case,
- * and the two earlier jobs (design/specs/work-section.md).
+ * and the two earlier jobs (`design/specs/work-section.md`).
  *
  * The bios, the boxes' titles and descriptions, and the earlier jobs'
  * descriptions are the owner's own words. The words drawn in each figure

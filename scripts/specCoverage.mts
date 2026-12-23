@@ -157,7 +157,7 @@ export const findDocsWithoutIds = (docs: SpecDoc[]): string[] =>
     .filter(({markdown}) => parseSpecItems(markdown).length === 0)
     .map(
       ({name}) =>
-        `design/specs/${name} has no IDs: every spec is written in spec v2 (design/specs/README.md › Spec v2).`,
+        `design/specs/${name} has no IDs: every spec is written in spec v2 (\`design/specs/README.md › Spec v2\`).`,
     );
 
 /** Every item in a spec, in order, with its markers. */
@@ -475,8 +475,8 @@ export interface ContentQuote {
 }
 
 /**
- * Every item that quotes the site's content (design/specs/README.md ›
- * Content): a bold phrase that is, or holds as whole words, a string from a
+ * Every item that quotes the site's content
+ * (`design/specs/README.md › Content`): a bold phrase that is, or holds as whole words, a string from a
  * content file. A fixed UI word is let through: a phrase that is one of
  * `frameWords` (a section's title or its header link), with a rail dot's
  * number before it or not. Words a component holds, such as **View more**,
@@ -542,7 +542,7 @@ export const findContentProblems = (
       .map(({phrase, contentPath}) => `**${phrase}** (${contentPath})`)
       .join(', ');
     problems.push(
-      `${specPath}: ${id} quotes the site's content: ${phraseList} — name the part instead, and let its test read the words from the content file (design/specs/README.md › Content).`,
+      `${specPath}: ${id} quotes the site's content: ${phraseList} — name the part instead, and let its test read the words from the content file (\`design/specs/README.md › Content\`).`,
     );
   }
   for (const [specPath, ids] of Object.entries(baseline)) {

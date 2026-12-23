@@ -2,7 +2,7 @@
 
 > Adapted from `mars-workbench`@`368bed5` `test/README.md`: the site has no database, so no integration layer, no factories and no signed-in users; the component layer runs on two screens, a desktop window and a phone's touch screen.
 
-Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md` › HOME-1).
+Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md › HOME-1`).
 
 | Layer | Runner | Lives in | Talks to |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ npx playwright test --project='webkit-*'                        # every spec in 
 A behaviour is tested in the layer its logic lives in:
 
 - a derivation in a pure helper: unit;
-- what a component or a page shows, and what it does when the reader acts on it — its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion: component, with a displayed object held only as › Displayed objects says;
+- what a component or a page shows, and what it does when the reader acts on it: component. That covers its parts and their look, layout and scrolling, hover, the theme, every motion and reduced motion. A displayed object is held only as `› Displayed objects` says;
 - a journey: e2e.
 
 What a unit or component test can hold is held there, never by e2e alone. e2e is the high-level check, and holds only two things:
@@ -63,11 +63,12 @@ Each item's layer is decided before it is built. When none of the three fits an 
 - **See it fail**: a bug fix starts with a test that fails, in the lowest layer that reproduces it, and a test for behaviour not built yet fails before the code lands. A test for behaviour that already exists is checked by breaking the code once: the test must turn red, then the code goes back.
 - **Await every promise a test starts**: a `userEvent` action, `expect.poll` or `expect.element` that isn't awaited never runs, and the assertion after it passes whatever the code does. `npm run lint` catches one left floating.
 - **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
-- **Never wait for what should already be there**: an item that holds from the moment the page opens (a motion that runs, a state shown first) is asserted straight after the render. A wait for it, in the test or a shared `beforeEach`, passes however late it comes. What the page shows before its script runs is the first state of each client component, which only a real page load shows (› Which layer).
+- **Never wait for what should already be there**: some items hold from the moment the page opens, such as a motion that runs or a state shown first. A test asserts each one straight after the render. A wait for one, in the test or a shared `beforeEach`, passes however late it comes.
+  - What the page shows before its script runs is the first state of each client component, which only a real page load shows (`› Which layer`).
 
 ## Displayed objects
 
-A displayed object (`design/specs/README.md` › Displayed objects: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
+A displayed object (`design/specs/README.md › Displayed objects`: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
 
 - **Behaviour**: whether it plays, read off its clock or its running animations (a moving drawing's Web Animations and their `currentTime`, a video's `paused` and `currentTime`, `getAnimations()`, or whether a canvas's pixels change at all), never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it.
 - **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only (`transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread). Never a measure of main-thread milliseconds, which swings from run to run.
@@ -107,7 +108,7 @@ A displayed object (`design/specs/README.md` › Displayed objects: a drawing, t
 
 ## Wide desktop
 
-A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md` › Widths). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
+A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md › Widths`). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
@@ -115,11 +116,13 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 ## Copy
 
-- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`design/specs/README.md` › Content), such as a dot's number and title, is the exception: the test writes it as the spec does.
+- **Copy comes from the code**: a test reads a string the page shows from the same constant or content file the page does, so a copy edit doesn't break it. A fixed UI word an item quotes (`design/specs/README.md › Content`), such as a dot's number and title, is the exception: the test writes it as the spec does.
 
 ## Spec IDs
 
-A page with a spec (`design/specs/README.md`) has an ID on every item and a sub-ID on every bullet, one level only (`design/specs/README.md` › Items and IDs › Sub-IDs), and a test names the items it holds at the start of its title, each by its full ID: its spec's file name without `.md`, a colon and its ID (`home:RL-4`). Every spec numbers its items from 1, so a short ID (`SEC-1`, `A8`) can stand for an item in several specs; the full ID stands for one, wherever it is written: `it('home:RL-4 home:MO-8 …')`, `test('home:J1 home:J1-1 home:J1-2 …')`, a journey's `test.step('home:A1 …')`.
+A page with a spec (`design/specs/README.md`) has an ID on every item and a sub-ID on every bullet, one level only (`design/specs/README.md › Items and IDs › Sub-IDs`). A test names the items it holds at the start of its title, each by its full ID: its spec's file name without `.md`, a colon and its ID (`home:RL-4`).
+
+Every spec numbers its items from 1, so a short ID (`SEC-1`, `A8`) can stand for an item in several specs. The full ID stands for one, wherever it is written: `it('home:RL-4 home:MO-8 …')`, `test('home:J1 home:J1-1 home:J1-2 …')`, a journey's `test.step('home:A1 …')`.
 
 - **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`. A file that holds items of two specs names both, a line each, and its titles name each item by its full ID, so an ID both specs have (`product-section:A8`, `display-box:A8`) is never in doubt.
 - **Write it from the item's text**: the assertions are the outcomes the item states — its counts, caps, order and what is absent — read off the item, not off the code under test.

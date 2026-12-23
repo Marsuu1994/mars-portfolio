@@ -10,7 +10,7 @@ Every page and every theme follows these rules:
 - Black and white are the background and the text, each the other's contrast.
 - Red is the accent.
 - Every other colour is only a small touch.
-- The lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold ([themes.md](./themes.md) › Drawing lines).
+- The lines in the drawings carry a gold halo, for an elegant feel: a small touch, like About's gold (`design/design-language/themes.md › Drawing lines`).
 - Details may be refined, such as the role words in About, but the body stays simple and keeps visual consistency.
 
 What "black and white" means:
@@ -27,7 +27,10 @@ A third width, wide desktop, is a window 1440 px wide or wider, where some secti
 
 ## Themes
 
-Two themes, **paper** (light) and **ink** (dark), over one variable contract: black and white are the paper and the ink, red is the accent (Colour). Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`. The variables, their values, their contrast and what a colour change touches together are in [themes.md](./themes.md).
+Two themes, **paper** (light) and **ink** (dark), share one variable contract: black and white are the paper and the ink, red is the accent (`› Colour`).
+
+- Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`.
+- The variables, their values, their contrast and what a colour change touches together are in `design/design-language/themes.md`.
 
 ## Type
 
@@ -52,19 +55,16 @@ Every drawing and picture on the site is 4 wide to 3 tall: a section card's case
 
 ## Principles
 
-> Copied as is from `mars-workbench`@`3f741cc` `design/design-language/README.md`. They are the owner's, written on the product: the examples are the product's, and a citation such as `(#115 R14)` points to that repository's `reviews/`. They judge this site's designs the same way.
+> Copied from `mars-workbench`@`3f741cc` `design/design-language/README.md`, with the opening reworded. They are the owner's, written on the product: the examples are the product's, and a citation such as `(#115 R14)` points to that repository's `reviews/`. They judge this site's designs the same way.
 
-How a screen should feel, whatever the theme. An agent checks a design against
-these before proposing it, and ranks its options by them. Each came from a call the
-owner made on a real design — most from PR #109's backlog grouping and PR #115's
-board — and an example's citation says where: `(#115 R14)` is round 14 of
-`reviews/pr-115.md`, which quotes the owner and names the commit that drew it; a PR
-from before the review log is cited by its number alone, `(#58)`; an example with
-nothing to cite is left out. The product's core, in one line: **take resistance away, amplify feedback** —
-the work still to do stays calm and small, the work done is celebrated loudly. Under
-it runs one habit of craft: **one structure, reused** — what reads as the same thing
-is built as the same thing (group 5). The principles fall into six groups; the items
-in a group pull the same way.
+How a screen should feel, whatever the theme. An agent checks a design against these before proposing it, and ranks its options by them.
+
+- Where they came from: each came from a call the owner made on a real design, most from PR #109's backlog grouping and PR #115's board.
+- Citations: an example cites where its call was made, such as `(#115 R14)`. A PR from before the review log is cited by its number alone, `(#58)`, and an example with nothing to cite is left out.
+- The product's core, in one line: **take resistance away, amplify feedback**. The work still to do stays calm and small, and the work done is celebrated loudly.
+- One habit of craft runs under the core: **one structure, reused**. What reads as the same thing is built as the same thing (group 5).
+
+The principles fall into six groups, and the items in a group pull the same way.
 
 ### 1. Minimal — fewer elements, smaller changes, fewer steps
 

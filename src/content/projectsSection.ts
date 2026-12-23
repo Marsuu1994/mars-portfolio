@@ -3,7 +3,7 @@ import {Drawing} from './drawings';
 
 /**
  * The Projects section of the home page: its tagline and its projects, each
- * shown in a display box (design/specs/projects-section.md).
+ * shown in a display box (`design/specs/projects-section.md`).
  *
  * A project's title, description and drawing are the owner's.
  */

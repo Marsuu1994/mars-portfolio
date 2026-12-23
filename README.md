@@ -19,10 +19,10 @@ Vercel imports this repository as a project with the default Next.js settings; t
 
 ## Docs
 
-- [AGENTS.md](./AGENTS.md) — the rules every agent session follows
-- [design/](./design/README.md) — the design: visual language and Principles, specs, spikes, mockups
-- [test/README.md](./test/README.md) — how tests are written
-- [reviews/](./reviews/README.md) — the owner's code reviews
+- `AGENTS.md`: the rules every agent session follows
+- `design/README.md`: the design, which is its visual language and Principles, specs, spikes and mockups
+- `test/README.md`: how tests are written
+- `reviews/README.md`: the owner's code reviews
 
 ## Current State
 

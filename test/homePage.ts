@@ -32,7 +32,7 @@ const withoutFireworks = () => {
 
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
- * (test/README.md › e2e). A test that causes an error on purpose, such as
+ * (`test/README.md › e2e`). A test that causes an error on purpose, such as
  * the browser's note that a missing page answered 404, names the errors it
  * expects in `expectedConsoleErrors`. In WebKit, every tab the test opens
  * shows no fireworks (`withoutFireworks`), the first and any other.
@@ -86,8 +86,8 @@ export const isPhone = (page: Page) =>
 
 /**
  * Resize a desktop project's page, in either engine, to the wide desktop,
- * 1440 px wide, for a journey step whose item differs there (test/README.md ›
- * Wide desktop). The page keeps that size for the rest of its test.
+ * 1440 px wide, for a journey step whose item differs there
+ * (`test/README.md › Wide desktop`). The page keeps that size for the rest of its test.
  */
 export const resizeToWideDesktop = async (page: Page) => {
   if (isPhone(page)) {

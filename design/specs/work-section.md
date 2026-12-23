@@ -2,12 +2,12 @@
 
 ## Context
 
-- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header and its rail on the right on desktop, is in [home.md](./home.md); its sheet, fireworks and themes are in [common/page-skeleton.md](./common/page-skeleton.md).
+- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header and its rail on the right on desktop, is in `design/specs/home.md`; its sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
 - Section - parts, from top to bottom:
   - Title: **Work**.
   - Employer label: the companies the stages below were at, and the years Mars was there.
   - Tagline: one line under the employer label.
-  - Stages: each holding one case in a display box ([common/display-box.md](./common/display-box.md)), with a level arrow between two stages.
+  - Stages: each holding one case in a display box (`design/specs/common/display-box.md`), with a level arrow between two stages.
   - Earlier: a small label, **Earlier**, and under it the earlier jobs.
 - Level arrow: a thin red dashed arrow from one stage to the next, pointing down to the next, bigger level.
 - Section content: every word the section shows, such as the companies, the titles, the years, the tagline, the bios, the boxes' names, titles and descriptions, and the earlier jobs, is the owner's own and lives in the section's content file. This spec says only where each part sits and how it behaves.
@@ -17,14 +17,14 @@
   - Bio: a short paragraph that gives the stage's context.
   - Case: the stage's one case, in its box.
 - Case: one hard problem from Mars's work in a stage, each at a bigger level than the one before. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text.
-- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye ([README.md](./README.md) › Displayed objects). On a phone, each figure's shapes and words are centred on the figure's vertical middle line; on desktop they sit as drawn.
+- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye (`design/specs/README.md › Displayed objects`). On a phone, each figure's shapes and words are centred on the figure's vertical middle line; on desktop they sit as drawn.
 - Earlier job: one of Mars's jobs before the stages, told in words only: the company, the years, the role and a short description.
 - Case page: a case's own page. It isn't designed yet (#14).
 
 ## Section
 
 - **SEC-8** The section shows, from top to bottom: its title, the employer label (EMP-1), the tagline (TAG-1), the stages (STG-1), and Earlier with the earlier jobs (ERL-1). Nothing sits between the title and the employer label.
-- **SEC-9** Each box's seal strip shows only its case's name (common/display-box.md › BOX-3). Nothing shows at the right end of a seal strip.
+- **SEC-9** Each box's seal strip shows only its case's name (`design/specs/common/display-box.md › BOX-3`). Nothing shows at the right end of a seal strip.
 - **SEC-10** Each stage is wider than the one above it, and the last stage is as wide as the section's content. A stage's head, its bio and its box are all as wide as the stage.
   - **SEC-10-1** desktop: all three stages line up on the left; the first is about two thirds of that width, and the second about four fifths;
   - **SEC-10-2** phone: all three are centred; the first is about seven tenths of that width, and the second a little under nine tenths.
@@ -74,7 +74,7 @@
 
 ## View more
 
-- **SEC-5** View more on each of the three boxes opens its case's detail page (common/display-box.md › BOX-8-1, details-page.md › ADDR-1).
+- **SEC-5** View more on each of the three boxes opens its case's detail page (`design/specs/common/display-box.md › BOX-8-1`, `design/specs/details-page.md › ADDR-1`).
 
 ## Motion
 
@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: common/display-box.md › A1. View more opens the case's detail page (SEC-5, details-page.md › A1). | | |
+| A1 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (SEC-5, `design/specs/details-page.md › A1`). | | |
 
 ## Rules
 
