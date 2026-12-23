@@ -7,7 +7,7 @@ paths:
 
 # Project tests
 
-What only this site's tests follow. How a test is written in any project is in `.claude/rules/tests.md`.
+What only this site's tests follow. How a test is written in any project is in `.claude/rules/tests.md`. In every layer, `npm run lint` catches a promise a test doesn't await.
 
 Three layers, each where it pays:
 
@@ -34,7 +34,6 @@ A displayed object (`.claude/rules/project-specs.md › This project's displayed
 ## Unit
 
 - **Both timezones**: every unit project runs once in `UTC` (Vercel) and once in `America/Los_Angeles` (the owner's machine).
-- **Awaited promises**: `npm run lint` catches a promise a test leaves floating.
 
 ## Component
 
