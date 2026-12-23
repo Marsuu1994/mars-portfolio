@@ -314,7 +314,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-3 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar, Mars Chu and the day the page was last updated', async () => {
+  it('details-page:PG-3 details-page:PG-3-1 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar, Mars Chu and the day the page was last updated', async () => {
     for (const slug of ALL_SLUGS) {
       const {unmount} = await renderDetailPage(slug);
       const {

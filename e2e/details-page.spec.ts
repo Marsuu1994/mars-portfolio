@@ -205,7 +205,7 @@ test.describe('the theme picked, before React runs', () => {
   // theme instead
   test.use({expectedConsoleErrors: [/Failed to load resource|importScripts/]});
 
-  test('page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
+  test('details-page:J3 details-page:J3-1 details-page:J3-2 details-page:J3-3 details-page:J3-4 details-page:J4 page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
     page,
   }) => {
     await page.emulateMedia({colorScheme: 'light'});

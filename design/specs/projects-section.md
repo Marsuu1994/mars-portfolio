@@ -13,7 +13,7 @@
 - Ideas Library drawing: the Ideas Library box's picture, which moves. How it plays is in `design/specs/drawings/idea-library-drawing.md`.
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
-- Project page: a project's own page, which View more leads to. It isn't designed yet.
+- Detail page: a project's own page, which View more leads to (`design/specs/details-page.md`).
 
 ## Section
 
@@ -65,5 +65,5 @@
 
 - **J1 Looking at the projects - desktop**, with the four projects of SEC-2:
   - **J1-1** open the home page and scroll to Projects: four boxes, one to a row (SEC-3), and the title line holds only the title (ALL-3)
-  - **J1-2** click View more on the Ideas Library box (A1): the Ideas Library detail page opens (SEC-5)
+  - **J1-2** click View more on the third box (A1): its project's detail page opens (SEC-5)
 - **J2 Looking at the projects - mobile**: J1 on a phone, with the same steps.

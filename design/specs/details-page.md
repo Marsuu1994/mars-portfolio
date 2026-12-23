@@ -24,7 +24,7 @@
 
 ## Addresses
 
-- **ADDR-1** Each case's detail page is at `/details/` followed by its slug, such as `/details/risk-dashboard`.
+- **ADDR-1** Each case's detail page is at `/details/` followed by its slug: `/details/<slug>`.
 - **ADDR-2** A slug holds only lower-case letters, digits and hyphens, and no two cases share one.
 - **ADDR-3** An address under `/details/` that no case has shows the site's Not found page.
 - **ADDR-4** A detail page's tab shows the case's title followed by **· Mars Chu**.
@@ -39,7 +39,8 @@
 - **PG-2** Where the head, the hero and more from sit: in one column of the same width, its left and right edges shared by all three:
   - **PG-2-1** desktop: on the sheet, in its middle, narrower than the sheet;
   - **PG-2-2** phone: across the screen, with the same margin on its left and its right.
-- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the byline. The byline shows a red avatar, **Mars Chu** and the day the page was last updated, such as **Updated Dec 20, 2026**.
+- **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the byline.
+  - **PG-3-1** The byline shows a red avatar, **Mars Chu** and **Updated** followed by the day the page was last updated: the month's short name, the day and the year.
 - **PG-4** The hero is the drawing the case's box shows, framed, as wide as the column unless that makes it too tall:
   - **PG-4-1** desktop: never taller than about seven tenths of the window;
   - **PG-4-2** phone: never taller than about six tenths of the screen.
@@ -90,3 +91,9 @@
   - **J1-7** click the brand (A4): the home page opens at its top
   - **J1-8** open a Work case's detail page from its address and click the way back (A2): the home page opens with Work's title just below the header
 - **J2 Reading the cases - mobile**: J1 on a phone, with the same steps.
+- **J3 Keeping the theme - desktop**, with the system set to light:
+  - **J3-1** on the home page, click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`
+  - **J3-2** scroll to Work and click View more on the second box (A1): its case's detail page opens in `ink` from the moment it appears (`design/specs/common/page-skeleton.md › ST-4-1`)
+  - **J3-3** click the way back above the head (A2): the home page opens in `ink`
+  - **J3-4** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
+- **J4 Keeping the theme - mobile**: J3 on a phone, with the same steps.

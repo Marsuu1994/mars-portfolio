@@ -27,9 +27,9 @@
 - **HD-1** The header stays at the top while you scroll.
 - **HD-2** The header shows, from left to right:
   - **HD-2-1** the brand:
-    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as design/specs/README.md asks, as home.md had it -->
+    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as `design/specs/README.md` asks -->
     - desktop: a red dot and **Mars**;
-    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as design/specs/README.md asks, as home.md had it -->
+    <!-- doc-style: allow list-depth — a width of the brand, a bullet each as `design/specs/README.md` asks -->
     - phone: only the red dot;
   - **HD-2-2** the page's own links, when its spec gives it any;
   - **HD-2-3** the seal.

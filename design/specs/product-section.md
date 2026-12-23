@@ -86,7 +86,7 @@
 
 - **J5 Looking at the cases - desktop**:
   - **J5-1** open the home page and scroll to Mars Workbench: every card shows its one case, its whole drawing with no peek, arrow or position (R6)
-  - **J5-2** click View more on the Engineering card (A8): the Spec-Bound Autonomy detail page opens (TXT-6)
+  - **J5-2** click View more on the second card (A8): its case's detail page opens (TXT-6)
 - **J6 Looking at the cases - mobile**: J5 on a phone, with the same steps.
 - **J3 Watching the demo - desktop**:
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start

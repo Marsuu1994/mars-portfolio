@@ -20,7 +20,7 @@ DetailPage                         the column on the sheet
 
 The fireworks, the header and the sheet `DetailPage` sits on come from `../page-shell/PageSkeleton`, which the root layout puts around every page. Its header picks what it shows by the page's address.
 
-Every component here renders on the server, except `BackLink`, which runs in the browser to go back to the spot left.
+Every component here renders on the server, except `BackLink`, which runs in the browser to go back to the spot left on the home page.
 
 ## The other files
 

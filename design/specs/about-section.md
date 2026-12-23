@@ -75,7 +75,7 @@ About has no actions.
 ## Journeys
 
 - **J1 Opening the page - desktop**, with the system set to light:
-  - **J1-4** open the page (`design/specs/common/page-skeleton.md › ST-1`): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them. The Mars Workbench title shows in full in the window, below About
+  - **J1-4** open the page (`design/specs/common/page-skeleton.md › ST-1`): About shows the name, the punchline on one line and all the role words on one line. The Mars Workbench title shows in full in the window, below About
   - **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
   - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
 - **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
