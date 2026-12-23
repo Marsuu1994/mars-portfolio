@@ -24,7 +24,8 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 ## 3. Review
 
 1. Spawn the `write-spec-reviewer` agent with its brief (`.claude/agents/write-spec-reviewer.md › The brief`).
-2. Fix each FAIL. Run the reviewer again after every change to the spec, however small: a fix, the owner's new answer, a reordering. Run it until its verdict is PASS, three rounds at most (`implement-spec › 4. Review`, step 5). A FAIL you think is wrong goes to the owner with both readings. Don't argue it away.
+2. Fix every FAIL, then run the reviewer again. Any other change to the spec, however small, needs a new run too: the owner's new answer, a reordering. Run the reviewer until its verdict is PASS, three rounds at most (`implement-spec › 4. Review`, step 5).
+3. A FAIL you think is wrong goes to the owner with both readings. Don't argue it away.
 
 ## 4. Report and hand off
 

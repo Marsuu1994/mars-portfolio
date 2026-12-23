@@ -46,7 +46,7 @@ A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once ev
 
 ## 4. Review
 
-1. Run the checks in `AGENTS.md › Before every push`, `npm run test:e2e` when a page changed.
+1. Run the checks in `AGENTS.md › Before every push`.
 2. Check first what reviewers keep finding, each against its rule:
    - Copy an item states is written out in its test (`test/README.md › Copy`).
    - Every assertion was broken once and turned red (`test/README.md › Every test`). Keep a list of the breaks as you make them: the line changed, the test run, and that it turned red. The reviewer reads this list and runs nothing, so a break that isn't on it wasn't made.
