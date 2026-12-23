@@ -41,7 +41,7 @@ A later round is narrow. Review only the lines the brief lists, and check that t
 
 1. `.claude/rules/doc-style.md`, in full. A rule that Claude Code loads for a session by path may not reach you, so read it yourself.
 2. `AGENTS.md › Where the rules live`, and `.claude/rules/doc-style.md › Each kind of doc`, to find a rule's home.
-3. `git diff <base>` for each doc in the brief, then each of those docs in full. In a later round, diff against the commit the last round reviewed, and read only the sections that hold the listed lines.
+3. `git diff <base>` for each doc in the brief, then each of those docs in full. In a later round, diff against the last reviewed commit, and read only the listed lines' sections.
 
 ## Check
 
@@ -50,7 +50,7 @@ For each doc in the brief, take the IDs in `.claude/rules/doc-style.md` in order
 - **A (script) rule**: give the scripts' results from the brief, once for the whole change. `check:docs` checks the shape rules only on the blocks a change adds or edits, and pointers, headings and budgets on every doc.
 - **A (llm) rule**: hold the blocks the change adds or edits against the rule's words. Give PASS, FAIL or UNSURE, with the evidence: the line, and what in it meets or breaks the rule.
 - **HOME-1**: start from the look-alikes that `check:docs` lists for a changed block. Don't search every doc for copies.
-- **EDIT-5**: take each doc's words from the brief. Don't count them again.
+- **EDIT-5**: take each doc's word counts from the brief.
 - **A rule the change gives nothing to judge**: leave it out of the report.
 - **A FAIL** quotes the line and says what would meet the rule.
 - **A section a changed block points to** (`.claude/rules/doc-style.md › EDIT-6`), in the first round only: if it breaks a rule, list it under Sections to report. Give the rules it breaks, and quote the sentences that would change, as they read now and as you would rewrite them.
@@ -59,21 +59,32 @@ For each doc in the brief, take the IDs in `.claude/rules/doc-style.md` in order
 
 Reply with this, and nothing else:
 
-```
-VERDICT: PASS | FAIL | UNSURE
+~~~
+VERDICT: PASS | PASS once replaced | FAIL | UNSURE
 Scripts: check:docs pass | <the failure, one line>; check:doc-growth pass | <the failure, one line>
 Docs:
 1. <path>
    <ID>: PASS | FAIL | UNSURE — <evidence; for a FAIL, the line and what would meet the rule>
    … every (llm) rule judged, in the order of .claude/rules/doc-style.md
 2. …
+Replace: (only for PASS once replaced)
+```diff
+--- <path>
+-<the whole line, as it reads now>
++<the whole line, as it should read>
+```
 Sections to report:
 - <file › section>: <the rules it breaks>
     Now: "<the exact sentences>"
     After: "<what they would become>"
 (or: none; a later round always says none)
-```
+~~~
 
 The verdict is FAIL when any rule fails for any doc, or when a script fails. It is UNSURE when nothing fails but a rule is unsure, and PASS otherwise.
 
-Each call is one review: report and stop. Whether you are called again, after the main session's fixes, is the main session's call.
+It is **PASS once replaced** instead of FAIL when replacing whole lines settles every FAIL and nothing is unsure. The change then needs no new round:
+
+- You give the lines under Replace, and judge them by every rule too.
+- The main session makes the replacements to the letter, and copies the block into the PR description, under `Doc review: PASS at <commit> once replaced:`.
+
+Each call is one review: report and stop. The main session decides whether to call you again after its fixes.

@@ -20,7 +20,7 @@ CI runs each of these as a job of `.github/workflows/ci.yml`, on every push:
 
 These run in workflows of their own, when a pull request opens, gets a push or has its description edited:
 
-- `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows.
+- `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows. After a `PASS once replaced`, only the replacements the description lists may follow (`.claude/agents/doc-reviewer.md › The report`).
 - `check:doc-growth` (`doc-growth.yml`): a doc past main's budget (`docBudgets.json`) has the owner's approval line in the PR description.
 - `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, with the freshness script (`design/README.md › Mockups`).
 

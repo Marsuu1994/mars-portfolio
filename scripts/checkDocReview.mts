@@ -2,16 +2,19 @@
  * `npm run check:doc-review` (the Doc review workflow, on every pull
  * request): a PR that changes a rule doc says in its description that
  * `doc-reviewer` passed it, at a commit no later rule doc change follows
- * (scripts/docReview.mts).
+ * (scripts/docReview.mts). After a `PASS once replaced`, the replacements the
+ * description lists may follow, and nothing else.
  *
  * The workflow passes the description in PR_BODY. Locally, with no
  * description to read, it lists the rule docs the branch changes and passes.
  */
 import {execFileSync} from 'node:child_process';
 import {
+  applyReplacements,
   findReviewProblem,
   findReviewedCommit,
   isRuleDoc,
+  parseReplacements,
 } from './docReview.mts';
 
 const DEFAULT_BASE_BRANCH = 'origin/main';
@@ -26,6 +29,38 @@ const changedRuleDocsSince = (commit: string) =>
   git('diff', '--name-only', commit, 'HEAD')
     .split('\n')
     .filter(path => path !== '' && isRuleDoc(path));
+
+/** A doc at a commit, or null when it isn't there */
+const docAt = (commit: string, path: string) => {
+  try {
+    return git('show', `${commit}:${path}`);
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The rule docs that aren't what the reviewer passed: the docs at that
+ * commit, with the replacements the description lists made in them.
+ */
+const ruleDocsNotAsReviewed = (commit: string, body: string) => {
+  const replacements = parseReplacements(body);
+  const paths = new Set([
+    ...changedRuleDocsSince(commit),
+    ...replacements.map(({path}) => path),
+  ]);
+  return [...paths].filter(path => {
+    const reviewed = docAt(commit, path);
+    const passed =
+      reviewed === null
+        ? null
+        : applyReplacements(
+            reviewed,
+            replacements.filter(replacement => replacement.path === path),
+          );
+    return passed === null || passed !== docAt('HEAD', path);
+  });
+};
 
 const baseName = process.env.DOCS_BASE ?? DEFAULT_BASE_BRANCH;
 let base: string;
@@ -57,7 +92,7 @@ if (reviewedCommit) {
   try {
     git('merge-base', '--is-ancestor', reviewedCommit, 'HEAD');
     isReviewedCommitOnBranch = true;
-    ruleDocsChangedSince = changedRuleDocsSince(reviewedCommit);
+    ruleDocsChangedSince = ruleDocsNotAsReviewed(reviewedCommit, description);
   } catch {
     isReviewedCommitOnBranch = false;
   }
