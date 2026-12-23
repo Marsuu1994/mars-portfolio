@@ -198,21 +198,44 @@ th{font-weight:600;color:var(--ink-soft)}
 
 <!-- ======================= spec 大纲 ======================= -->
 <section class="pane" id="p-outline">
-  <div class="kicker">spec 大纲</div>
-  <h1>details-page.md 要改的地方（以 round 3 的 R3-a 为例）</h1>
+  <div class="kicker">spec 大纲 · round 5</div>
+  <h1>details-page.md 要改的地方</h1>
+  <p>只列要改和新加的条目；没列的不变。和 #159 一样，spec 里不写具体文字和像素，像素以 mockup 为准。</p>
   <h2>Context</h2>
-  <ul><li>Column：正文那一栏，桌面上 680px，在纸的中间。</li><li>Sheet's width：纸去掉左右边距之后的宽度，首页的图也是这么宽。</li></ul>
+  <ul>
+    <li><b>新加</b> 首页上的大小：同一张图在首页上显示的宽度，跟着窗口变。</li>
+    <li><b>改</b> Page - parts：纸上从上到下是 hero、head、more from、页尾的 way back；上面的 way back 在顶栏里。</li>
+  </ul>
+  <h2>Header</h2>
+  <ul>
+    <li><b>HD-1（改）</b>：顶栏从左到右是品牌、一条细竖线、way back、印章（way back 算 page-skeleton.md HD-2-2 的「页面自己的链接」）。桌面和手机一样。</li>
+  </ul>
   <h2>Page</h2>
   <ul>
-    <li><b>PG-1</b>（改）：纸上从上到下：hero、head、正文、more from、最后的 way back。上面的 way back 不在纸上，在顶栏里。</li>
-    <li><b>HD-1</b>（改）：详情页的顶栏是品牌、一条细竖线、way back（← 区块名），然后是印章；桌面和手机一样。</li>
-    <li><b>PG-2</b>（改）：head、more from 在同一栏（column）里，左右边缘一致；hero 不在这一栏里。</li>
-    <li><b>PG-4</b>（改）：hero 桌面上和它在首页上一样大，但不比这一栏窄，也不比这一栏的一倍半宽。</li>
-    <li><b>PG-4-1</b>（不变）：桌面上不高于窗口约七成；碰到上限时按高度缩小、居中。</li>
-    <li><b>PG-4-2</b>（不变）：手机上和这一栏一样宽，不高于屏幕约六成。</li>
+    <li><b>PG-1（改）</b>：纸上从上到下：hero、head、more from，最后是 way back。</li>
+    <li><b>PG-2（改）</b>：head 和 more from 在同一栏里，左右边缘一致；hero 不在这一栏里。PG-2-1、PG-2-2 不变。</li>
+    <li><b>PG-4（改）</b>：hero 是这个 case 的盒子上那张图，有框，在纸上居中，宽度和它在首页上的大小一样，但：
+      <ul>
+        <li><b>PG-4-1（改）</b>：不比这一栏窄（首页上比这一栏小的图，和这一栏同宽）；</li>
+        <li><b>PG-4-2（新）</b>：不比这一栏的一倍半宽，也不超出纸的内容区；</li>
+        <li><b>PG-4-3（原 PG-4-1、PG-4-2）</b>：高度上限不变：桌面不高于窗口约七成，手机不高于屏幕约六成；碰到上限时按高度缩小，仍然居中。</li>
+      </ul>
+    </li>
+  </ul>
+  <h2>Way back</h2>
+  <ul>
+    <li><b>BACK-1-1（改）</b>：第一个 way back 在顶栏里（HD-1），所以页面滚到哪里都看得到。</li>
+    <li>BACK-1-2、BACK-2 不变；A2 和 R1–R3（回到离开时的位置）不变。</li>
+  </ul>
+  <h2>Journeys</h2>
+  <ul>
+    <li><b>J1-1（改）</b>：页面打开在顶部，先是 hero，下面是 head。</li>
+    <li><b>J1-4（改）</b>：点顶栏里的 way back（原来是 head 上面的那个）。</li>
   </ul>
   <h2>留给 spec 的问题</h2>
-  <ul><li>hero 很宽时，head 是否也跟着往外放？（这一轮的建议：不跟，正文和 head 留在 680）</li></ul>
+  <ul>
+    <li>手机 360 宽时，顶栏放「● Mars ｜ ← Mars Workbench」加印章是否放得下：我算过大约 240px，放得下；写 spec 时用最长的 Mars Workbench 在测试里确认。</li>
+  </ul>
 </section>
 
 <!-- ======================= 决策 ======================= -->
@@ -226,7 +249,7 @@ th{font-weight:600;color:var(--ink-soft)}
     <li><b>去掉</b>：round 4 的三种固定上限（纸宽 / 1200 / 1000）。</li>
     <li><b>画了</b>：Product 卡片图、Risk Dashboard、Email v2、Commerce Center，五种窗口宽。</li>
     <li><b>注意</b>：首页上的图会随窗口变大，所以同一张图在大屏上可能跨过 680 或 1020。比如 Product 的卡片图在 1968 时和正文同宽，到 2560 就比正文宽（828）。</li>
-    <li><b>还没定</b>：这个规则是否就是最终的。</li>
+    <li><b>结果</b>：Mars 说「没问题」，规则保留；下一步看 spec 大纲。</li>
   </ul>
   <h2>Round 4 · 2026-12-21 · 图最大多宽</h2>
   <p>Mars：「r3-a 没问题，返回就这样，然后我想这个大图也不要过于大了，你再给我看看 side by side 1. 页面 width 2. 1200px，3. 1000px，我看看效果」</p>
