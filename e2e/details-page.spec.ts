@@ -36,7 +36,7 @@ test.describe('a missing page', () => {
   });
 });
 
-test('details-page:ADDR-4 a detail page’s tab shows the case’s title followed by · Mars Chu', async ({
+test('details-page:ADDR-4 a detail page’s tab shows the case’s title, then a dot and the site’s name', async ({
   page,
 }) => {
   const {slug, title} = FIRST_WORK_CASE.displayCase;
@@ -44,7 +44,7 @@ test('details-page:ADDR-4 a detail page’s tab shows the case’s title followe
   await expect(page).toHaveTitle(`${title} · Mars Chu`);
 });
 
-test('details-page:A2 details-page:A4 either way back opens the home page with the case’s section’s title just below the header, and the brand opens it at its top', async ({
+test('details-page:A1 details-page:A3 either way back opens the home page with the case’s section’s title just below the header, and the brand opens it at its top', async ({
   page,
 }) => {
   const {slug, title} = FIRST_WORK_CASE.displayCase;

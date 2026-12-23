@@ -13,7 +13,7 @@ Each line is a component, then the part of the page it draws. Indentation says w
 ```text
 DetailPage                         the page on the page skeleton
 ├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
-│   └── BackLink                   the way back, in the header and again at the end
+│   └── BackLink                   the way back, a link to the home page, in the header and again at the end
 └── DetailBody                     what the sheet shows
     ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
     ├── DetailHead                 the box name, the title, the description and the byline
@@ -25,7 +25,7 @@ The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the ho
 
 ## The other files
 
-- `heroWidth.ts`: how wide the hero's drawing is on the home page, as the CSS variables its width reads.
+- `heroWidth.ts`: how wide the case's drawing shows on the home page, as the CSS variables the hero's width reads (`HERO_WIDTH` in `constants.ts`).
 - `updatedLabel.ts`: the byline's date, from the day the page was last updated.
 - `constants.ts`: the byline's author, the room above the hero, the hero's width and height, and more from's frames.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.

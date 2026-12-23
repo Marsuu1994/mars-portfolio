@@ -178,7 +178,7 @@ const expectHeroCapped = async () => {
 };
 
 describe('detail page', () => {
-  it('details-page:HD-1 details-page:A4 page-skeleton:HD-1 page-skeleton:HD-2 page-skeleton:HD-2-1 page-skeleton:HD-2-2 the header shows the brand, leading home, a thin upright line, the way back and the seal, left to right, on desktop and on a phone, and stays at the top while scrolling; the brand has Mars beside its red dot on desktop and only the dot on a phone', async () => {
+  it('details-page:HD-1 details-page:A3 page-skeleton:HD-1 page-skeleton:HD-2 page-skeleton:HD-2-1 page-skeleton:HD-2-2 the header shows the brand, leading home, a thin upright line, the way back and the seal, left to right, on desktop and on a phone, and stays at the top while scrolling; the brand has Mars beside its red dot on desktop and only the dot on a phone', async () => {
     await renderDetailPage(PROJECT_PAGE.slug);
     const brand = page.getByRole('link', {name: HOME_LINK_LABEL}).element();
     expect(brand.getAttribute('href')).toBe(HOME_PATH);
@@ -210,7 +210,7 @@ describe('detail page', () => {
     expect(Math.abs(boxOf(header()).top)).toBeLessThan(1);
   });
 
-  it('details-page:BACK-1 details-page:BACK-1-1 details-page:BACK-1-2 details-page:BACK-2 details-page:A2 details-page:MORE-1 the way back shows in the header, wherever the page is scrolled, and again under more from; both name the case’s section, both lead to it on the home page, and more from’s heading names it too', async () => {
+  it('details-page:BACK-1 details-page:BACK-1-1 details-page:BACK-1-2 details-page:BACK-2 details-page:A1 details-page:MORE-1 the way back shows in the header, wherever the page is scrolled, and again under more from; both name the case’s section, both lead to it on the home page, and more from’s heading names it too', async () => {
     for (const {slug, back, sectionHref, moreHeading} of PAGES) {
       const {unmount} = await renderDetailPage(slug);
       const top = headerWayBack(sectionHref);
@@ -326,7 +326,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-4 details-page:PG-4-1 details-page:PG-4-2 the hero is the case’s drawing, framed and centred on the sheet, as wide as on the home page, but never narrower than the column, never wider than one and a half columns or the sheet’s margins; on a phone, as wide as the column', async () => {
+  it('details-page:PG-4 details-page:PG-4-1 details-page:PG-4-2 details-page:PG-4-4 the hero is the case’s drawing, framed and centred on the sheet, as wide as on the home page, but never narrower than the column, never wider than one and a half columns or the sheet’s margins; on a phone, as wide as the column', async () => {
     if (isPhone()) {
       for (const slug of ALL_SLUGS) {
         const {unmount} = await renderDetailPage(slug);
@@ -371,7 +371,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:MORE-2 details-page:MORE-2-1 details-page:MORE-2-2 details-page:MORE-3 details-page:A3 more from shows the section’s other cases in order, each with its drawing, box name, title and description, leading to its page: three across on desktop with their names lined up, one row each on a phone with the drawing on the left', async () => {
+  it('details-page:MORE-2 details-page:MORE-2-1 details-page:MORE-2-2 details-page:MORE-3 details-page:A2 more from shows the section’s other cases in order, each with its drawing, box name, title and description, leading to its page: three across on desktop with their names lined up, one row each on a phone with the drawing on the left', async () => {
     for (const {slug, moreHeading} of PAGES) {
       const {unmount} = await renderDetailPage(slug);
       const {others} = content(slug);
