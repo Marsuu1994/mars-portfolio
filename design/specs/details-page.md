@@ -2,7 +2,7 @@
 
 ## Context
 
-- Detail page: one page for each case a display box shows in the product section (`design/specs/product-section.md`), Projects (`design/specs/projects-section.md`) and Work (`design/specs/work-section.md`), one for each case its box shows. Its text isn't written yet (#14): for now each page shows its hero, its head and more from its section.
+- Detail page: one page for each case a display box shows in the product section (`design/specs/product-section.md`), Projects (`design/specs/projects-section.md`) and Work (`design/specs/work-section.md`). Its text isn't written yet (#14): for now each page shows its hero, its head and more from its section.
 - Slug: the last part of a detail page's address. It comes from the name of the case's box, or of the case itself on a product section card, never from the case's title.
 - Not found page: the page the site shows at an address it doesn't have.
 - The case's section: the section of the home page whose box shows the case.
@@ -24,7 +24,7 @@
 - **ADDR-1** Each case's detail page is at `/details/` followed by its slug: `/details/<slug>`.
 - **ADDR-2** A slug holds only lower-case letters, digits and hyphens, and no two cases share one.
 - **ADDR-3** An address under `/details/` that no case has shows the site's Not found page.
-- **ADDR-4** A detail page's tab shows the case's title, then a dot and the site's name.
+- **ADDR-4** A detail page's tab shows the case's title, then a dot and the author's full name.
 
 ## Header
 

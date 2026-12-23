@@ -10,7 +10,7 @@ describe('detail pages', () => {
     expect(new Set(DETAIL_SLUGS).size).toBe(DETAIL_SLUGS.length);
   });
 
-  it('details-page:ADDR-1 each case has its page at /details/<slug>, and an unknown slug has none', () => {
+  it('a case’s page is found by its slug at /details/<slug>, and an unknown slug finds none', () => {
     for (const slug of DETAIL_SLUGS) {
       expect(detailHref(slug)).toBe(`/details/${slug}`);
       expect(detailPageOf(slug)?.entry.displayCase.slug).toBe(slug);

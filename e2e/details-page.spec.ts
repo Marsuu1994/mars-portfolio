@@ -1,10 +1,14 @@
 // Spec: design/specs/details-page.md
 //
-// What only a real page load shows: an address no case has, the page's tab,
+// What only a real page load shows: each case's address, one no case has, the page's tab,
 // and where the way back and the brand land on the home page. Everything else
 // is held by the component and unit tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
+import {TAB_TITLE_TEMPLATE} from '../src/app/constants';
+import {SECTION_CARDS} from '../src/content/productSection';
+import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS} from '../src/content/sections';
+import {WORK_STAGES} from '../src/content/workSection';
 import {BACK_TO} from '../src/components/site/details-page/constants';
 import {HOME_LINK_LABEL} from '../src/components/site/page-shell/constants';
 import {DETAIL_GROUPS, detailHref} from '../src/content/details';
@@ -15,6 +19,11 @@ const [, , WORK_GROUP] = DETAIL_GROUPS;
 const WORK = SECTIONS.find(({id}) => id === WORK_GROUP.section)!;
 const [FIRST_WORK_CASE] = WORK_GROUP.entries;
 
+/** Every case a display box shows, read off the sections' content */
+const BOX_CASES = [SECTION_CARDS, PROJECTS, WORK_STAGES].flatMap(boxes =>
+  boxes.flatMap(({cases}) => cases),
+);
+
 /** Open a case's detail page, and wait until its title is in place */
 const openDetailPage = async (page: Page, slug: string, title: string) => {
   await page.goto(detailHref(slug));
@@ -22,6 +31,15 @@ const openDetailPage = async (page: Page, slug: string, title: string) => {
     page.getByRole('heading', {level: 1, name: title}),
   ).toBeVisible();
 };
+
+test('details-page:ADDR-1 each case has its page at /details/<slug>', async ({
+  page,
+}) => {
+  for (const {slug, title} of BOX_CASES) {
+    await openDetailPage(page, slug, title);
+    expect(new URL(page.url()).pathname).toBe(`/details/${slug}`);
+  }
+});
 
 test.describe('a missing page', () => {
   // The browser notes the 404 in the console: this test checks it instead
@@ -36,12 +54,12 @@ test.describe('a missing page', () => {
   });
 });
 
-test('details-page:ADDR-4 a detail page’s tab shows the case’s title, then a dot and the site’s name', async ({
+test('details-page:ADDR-4 a detail page’s tab shows the case’s title, then a dot and the author’s full name', async ({
   page,
 }) => {
   const {slug, title} = FIRST_WORK_CASE.displayCase;
   await page.goto(detailHref(slug));
-  await expect(page).toHaveTitle(`${title} · Mars Chu`);
+  await expect(page).toHaveTitle(TAB_TITLE_TEMPLATE.replace('%s', title));
 });
 
 test('details-page:A1 details-page:A3 either way back opens the home page with the case’s section’s title just below the header, and the brand opens it at its top', async ({
@@ -70,5 +88,12 @@ test('details-page:A1 details-page:A3 either way back opens the home page with t
   await openDetailPage(page, slug, title);
   await page.getByRole('link', {name: HOME_LINK_LABEL}).click();
   await expect(page).toHaveURL(HOME_PATH);
+  // Once the home page has loaded its scripts and fonts, and painted twice
+  await page.waitForLoadState('load');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (let frame = 0; frame < 2; frame++)
+      await new Promise(requestAnimationFrame);
+  });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });

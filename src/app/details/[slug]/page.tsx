@@ -12,14 +12,14 @@ export const dynamicParams = false;
 
 export const generateStaticParams = () => DETAIL_SLUGS.map(slug => ({slug}));
 
-/** A detail page is named for its case's title, and described by its description */
+/** A detail page is named for its case's title (the root layout adds the site's name), and described by its description */
 export const generateMetadata = async ({
   params,
 }: DetailRouteProps): Promise<Metadata> => {
   const detailPage = detailPageOf((await params).slug);
   if (!detailPage) return {};
   const {title, description} = detailPage.entry.displayCase;
-  return {title: `${title} · Mars Chu`, description};
+  return {title, description};
 };
 
 export default async function DetailRoute({params}: DetailRouteProps) {

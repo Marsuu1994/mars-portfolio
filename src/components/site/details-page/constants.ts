@@ -41,3 +41,17 @@ export const MORE_FRAME = classNames(
   'h-[136px] p-2 drawing-cap-[120px]',
   'max-phone:h-[88px] max-phone:drawing-cap-[72px]',
 );
+
+/* The home page's layout on desktop, which the hero's width follows (`heroWidth.ts`, spec PG-4) */
+
+/**
+ * The width the home page's sections leave for their boxes on desktop: the
+ * sheet (`sheet-column` in globals.css) less its 56px padding on each side
+ */
+export const SECTION_WIDTH = 'max(560px, 100vw * 2 / 3) - 112px';
+/** The gap between two cards in a row, from 1440px up (`BoxGrid`, `BoxCarousel`) */
+export const CARD_GAP = '14px';
+/** A box's border, 1px on either side of its drawing */
+export const BOX_BORDER = '2px';
+/** The hero's frame around the drawing: 20px of padding and 1px of border on each side */
+export const HERO_FRAME = '42px';

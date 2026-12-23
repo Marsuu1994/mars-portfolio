@@ -4,6 +4,9 @@ import {describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {DETAIL_GROUPS, detailHref, detailPageOf} from '@/content/details';
+import {SECTION_CARDS} from '@/content/productSection';
+import {PROJECTS} from '@/content/projectsSection';
+import {WORK_STAGES} from '@/content/workSection';
 import {
   boxOf,
   drawnPixels,
@@ -40,11 +43,22 @@ const PAGES = DETAIL_GROUPS.map(
 );
 const [, PROJECT_PAGE, WORK_PAGE] = PAGES;
 
-/** Every case's slug, section by section, in the order the home page shows them */
-const SECTION_SLUGS = DETAIL_GROUPS.map(({entries}) =>
-  entries.map(({displayCase: {slug}}) => slug),
+/**
+ * Every case, section by section, in the order the home page shows them, with
+ * its box's name: read off the sections' content, not the detail pages' (PG-3, MORE-2)
+ */
+const SECTION_CASES = [SECTION_CARDS, PROJECTS, WORK_STAGES].map(boxes =>
+  boxes.flatMap(({name, cases}) =>
+    cases.map(displayCase => ({boxName: name, displayCase})),
+  ),
+);
+const SECTION_SLUGS = SECTION_CASES.map(cases =>
+  cases.map(({displayCase: {slug}}) => slug),
 );
 const ALL_SLUGS = SECTION_SLUGS.flat();
+const CASES = new Map(
+  SECTION_CASES.flat().map(boxCase => [boxCase.displayCase.slug, boxCase]),
+);
 
 /** A desktop window too short for a drawing as wide as the column */
 const SHORT_DESKTOP = {width: 1280, height: 520};
@@ -59,8 +73,6 @@ const WIDEST_HERO = COLUMN * 1.5;
 /** A detail page, as its route renders it, on the page skeleton */
 const renderDetailPage = (slug: string) =>
   render(<DetailPage {...detailPageOf(slug)!} />);
-
-const content = (slug: string) => detailPageOf(slug)!;
 
 const head = () => document.querySelector('article > header') as HTMLElement;
 const hero = () => document.querySelector('main figure') as HTMLElement;
@@ -111,6 +123,14 @@ const homeDrawingWidths = async () => {
   return widths;
 };
 
+/** The hero shows the case's drawing, in a frame (PG-4) */
+const expectHeroIsTheDrawing = (slug: string) => {
+  expect(shownDrawing(hero()).getAttribute('aria-label')).toBe(
+    CASES.get(slug)!.displayCase.drawingLabel,
+  );
+  expect(getComputedStyle(hero()).borderTopStyle).toBe('solid');
+};
+
 /** The rule PG-4 gives the hero frame's width, from the drawing's width on the home page */
 const expectedHeroWidth = (homeWidth: number) => {
   const sheetInner = innerWidth(hero().parentElement!);
@@ -128,6 +148,7 @@ const expectHeroWidths = async () => {
   const met = {column: 0, home: 0, widest: 0, sheet: 0};
   for (const slug of ALL_SLUGS) {
     const {unmount} = await renderDetailPage(slug);
+    expectHeroIsTheDrawing(slug);
     const {width: frameWidth, left: frameLeft} = boxOf(hero());
     const expected = expectedHeroWidth(homeWidths.get(slug)!);
     expect(Math.abs(frameWidth - expected)).toBeLessThan(1);
@@ -157,7 +178,7 @@ const expectHeroCapped = async () => {
     const frame = hero();
     const drawing = shownDrawing(frame);
     expect(drawing.getAttribute('aria-label')).toBe(
-      content(slug).entry.displayCase.drawingLabel,
+      CASES.get(slug)!.displayCase.drawingLabel,
     );
     expect(getComputedStyle(frame).borderTopStyle).toBe('solid');
     const {width, height, left} = boxOf(drawing);
@@ -285,15 +306,13 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-3 details-page:PG-3-1 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar, Mars Chu and the day the page was last updated', async () => {
+  it('details-page:PG-3 details-page:PG-3-1 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the byline with a red avatar, the author’s full name and the day the page was last updated', async () => {
     for (const slug of ALL_SLUGS) {
       const {unmount} = await renderDetailPage(slug);
       const {
-        entry: {
-          boxName,
-          displayCase: {title: caseTitle, description, updated},
-        },
-      } = content(slug);
+        boxName,
+        displayCase: {title: caseTitle, description, updated},
+      } = CASES.get(slug)!;
       const [eyebrow, title, line, byline] = Array.from(head().children);
       expect(eyebrow.textContent).toBe(boxName);
       expect(getComputedStyle(eyebrow.firstElementChild!).backgroundColor).toBe(
@@ -326,13 +345,16 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:PG-4 details-page:PG-4-1 details-page:PG-4-2 details-page:PG-4-4 the hero is the case’s drawing, framed and centred on the sheet, as wide as on the home page, but never narrower than the column, never wider than one and a half columns or the sheet’s margins; on a phone, as wide as the column', async () => {
+  it('details-page:PG-4 details-page:PG-4-1 details-page:PG-4-2 details-page:PG-4-4 the hero is the case’s drawing, framed and centred on the sheet, as wide as on the home page, but never narrower than the column, never wider than one and a half columns or the sheet’s margins; on a phone, as wide as the column and in line with it', async () => {
     if (isPhone()) {
       for (const slug of ALL_SLUGS) {
         const {unmount} = await renderDetailPage(slug);
-        expect(
-          Math.abs(boxOf(hero()).width - boxOf(head()).width),
-        ).toBeLessThan(1);
+        expectHeroIsTheDrawing(slug);
+        // As wide as the column, and in line with it
+        const {width: heroWidth, left: heroLeft} = boxOf(hero());
+        const {width: headWidth, left: headLeft} = boxOf(head());
+        expect(Math.abs(heroWidth - headWidth)).toBeLessThan(1);
+        expect(Math.abs(heroLeft - headLeft)).toBeLessThan(1);
         await unmount();
       }
       return;
@@ -374,13 +396,12 @@ describe('detail page', () => {
   it('details-page:MORE-2 details-page:MORE-2-1 details-page:MORE-2-2 details-page:MORE-3 details-page:A2 more from shows the section’s other cases in order, each with its drawing, box name, title and description, leading to its page: three across on desktop with their names lined up, one row each on a phone with the drawing on the left', async () => {
     for (const {slug, moreHeading} of PAGES) {
       const {unmount} = await renderDetailPage(slug);
-      const {others} = content(slug);
       const entries = moreEntries(moreHeading);
-      // Every other case of the section, in the section's order, as the spec lists them
-      const section = SECTION_SLUGS.find(slugs => slugs.includes(slug))!;
-      expect(entries.map(entry => entry.getAttribute('href'))).toEqual(
-        section.filter(other => other !== slug).map(other => detailHref(other)),
-      );
+      // Every other case of the section, in the section's order
+      const others = SECTION_CASES.find(cases =>
+        cases.some(({displayCase}) => displayCase.slug === slug),
+      )!.filter(({displayCase}) => displayCase.slug !== slug);
+      expect(entries).toHaveLength(others.length);
       entries.forEach((entry, index) => {
         const {
           boxName,
@@ -462,9 +483,9 @@ describe('detail page', () => {
   it('details-page:MORE-2-1 drawings of different shapes under more from sit in frames of one height, so their box names line up on desktop', async () => {
     // A project's 4:3 drawing beside a work case's wider figure
     const mixed = [
-      content('diary-to-paint').entry,
-      content('risk-dashboard').entry,
-      content('mcp-planner').entry,
+      CASES.get('diary-to-paint')!,
+      CASES.get('risk-dashboard')!,
+      CASES.get('mcp-planner')!,
     ];
     await render(<MoreDetails heading="More" entries={mixed} />);
     const entries = moreEntries('More');

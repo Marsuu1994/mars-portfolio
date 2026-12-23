@@ -1,18 +1,7 @@
 import type {CSSProperties} from 'react';
 import type {WorkCaseId} from '@/content/workSection';
 import {stageDesktopShare} from '../work-section/constants';
-
-/**
- * The width the home page's sections leave for their boxes on desktop: the
- * sheet (`sheet-column` in globals.css) less its 56px padding on each side
- */
-const SECTION_WIDTH = 'max(560px, 100vw * 2 / 3) - 112px';
-/** The gap between two cards in a row, from 1440px up (`BoxGrid`, `BoxCarousel`) */
-const CARD_GAP = '14px';
-/** A box's border, 1px on either side of its drawing */
-const BOX_BORDER = '2px';
-/** The hero's frame around the drawing: 20px of padding and 1px of border on each side */
-const HERO_FRAME = '42px';
+import {BOX_BORDER, CARD_GAP, HERO_FRAME, SECTION_WIDTH} from './constants';
 
 /**
  * The hero frame's size on the home page, as the CSS variables HERO_WIDTH
