@@ -1,5 +1,3 @@
-// Adapted from mars-workbench@3f741cc eslint.config.mjs: no server-only or
-// read-through-actions boundaries (the site has no data layer).
 import {defineConfig, globalIgnores} from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
@@ -18,7 +16,7 @@ const eslintConfig = defineConfig([
       'no-console': ['error', {allow: ['error', 'warn']}],
     },
   },
-  // Code style for production code (`AGENTS.md › Tooling`).
+  // Code style for production code (`scripts/README.md › ESLint`).
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {
@@ -43,10 +41,12 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // Rules that read types, everywhere the repository has TypeScript: the
-  // site's own destructuring rule (`AGENTS.md › Coding Conventions`), and
-  // every promise awaited, since a Vitest userEvent or expect.poll that isn't
-  // does nothing and lets its test pass whatever the code does.
+  // These rules read types, and run everywhere the repository has
+  // TypeScript. One is the site's own destructuring rule
+  // (`scripts/README.md › ESLint`). The other requires every
+  // promise to be awaited, so each Vitest userEvent and expect.poll runs
+  // before its test ends. One that isn't awaited does nothing, and its
+  // test passes whatever the code does.
   {
     files: ['**/*.{ts,tsx,mts}'],
     languageOptions: {

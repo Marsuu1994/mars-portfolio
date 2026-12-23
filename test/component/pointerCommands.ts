@@ -1,4 +1,3 @@
-// Adapted from mars-workbench@368bed5 test/component/pointerCommands.ts.
 /**
  * Browser commands a component test calls through `commands` from
  * `vitest/browser`, for what `userEvent` can't do: hold the mouse button

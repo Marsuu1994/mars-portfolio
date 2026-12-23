@@ -1,4 +1,3 @@
-// Copied from mars-workbench@368bed5 scripts/check-mockup-links.mjs.
 /**
  * Mockup links — run by the Mockup links workflow whenever a pull request is
  * opened, pushed to or has its description edited

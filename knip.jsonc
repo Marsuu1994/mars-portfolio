@@ -1,4 +1,3 @@
-// Adapted from mars-workbench@3f741cc knip.jsonc.
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
   // An export its own file still uses isn't dead code.

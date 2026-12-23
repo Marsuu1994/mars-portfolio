@@ -1,4 +1,3 @@
-// Copied from mars-workbench@3f741cc scripts/check-review-log.mjs.
 /**
  * Review log — run by the Review log workflow on every push and every
  * submitted review (`reviews/AGENTS.md`).

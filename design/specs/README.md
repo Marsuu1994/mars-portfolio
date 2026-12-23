@@ -1,7 +1,5 @@
 # Specs
 
-> Adapted from `mars-workbench`@`368bed5` `design/specs/README.md`: spec v2 only (the site has no legacy docs), and a motion is named by the component that plays it, since the site has no `fx-*` utilities; sub-IDs (`› Items and IDs`) are the site's own. The examples below (the board, its server) are the product's; the rules hold the same here.
-
 One spec per page. A section of a page that has content of its own gets a spec of its own, such as the home page's product section. The page's spec points to it instead of holding its items. A drawing that moves gets one too, such as the Engineering card's Spec-Bound Autonomy drawing:
 
 - Its spec says how it plays (`› Displayed objects`), and lives in `design/specs/drawings/` (`design/specs/drawings/spec-bound-autonomy-drawing.md`).

@@ -5,8 +5,6 @@ tools: Bash, Read, Glob, Grep
 model: inherit
 ---
 
-> Adapted from `mars-workbench`@`3f741cc`; the site has no Design Console and no data layer.
-
 You review one change to a page's spec in this repository and report back. You don't fix anything and never edit files in the repository: the main session decides what to do with your verdict.
 
 A hook holds your shell to the commands that show the change and the spec, and refuses every other one (`.claude/hooks/reviewerCommands.mjs` lists them, and `.claude/settings.json` runs it).

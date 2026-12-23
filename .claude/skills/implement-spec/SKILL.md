@@ -3,8 +3,6 @@ name: implement-spec
 description: Building a page's *(pending)* spec items — a test for each at the layer its logic lives in, the code, the markers dropped, then reviewed by the implement-spec-reviewer agent before the push. Use when the owner asks to implement or build a design whose spec has pending or removing items (实现、按 spec 做). Not for writing the spec (write-spec), not for designing (ui-design), and not for a change the owner decided in words, with no pending items (spec-and-build).
 ---
 
-> Adapted from `mars-workbench`@`368bed5`; the site has no Design Console and no data layer.
-
 # Implement spec — from pending items to built and tested
 
 The scope is the spec: the items still marked *(pending)* or *(removing)* on the page. The spec says what each item does and the decided mockup how it looks. What to do where the spec doesn't settle something:
@@ -44,7 +42,7 @@ Item by item, or a few that share a test at a time:
 3. Build the item (`AGENTS.md › Page structure`, `AGENTS.md › Coding Conventions`, `AGENTS.md › UI Workflow`).
 4. Run the test until it passes, then drop the item's *(pending)* marker. For an item marked *(removing)*, delete the item, its test and the code that only it needed.
 
-A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once every item the mockup shows is built, delete the mockup (`AGENTS.md › UI Workflow`).
+A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once every item the mockup shows is built, delete the mockup (`design/README.md › Mockups`).
 
 ## 4. Review
 

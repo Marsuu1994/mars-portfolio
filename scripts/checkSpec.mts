@@ -1,6 +1,4 @@
-// Adapted from mars-workbench@368bed5 scripts/checkSpec.ts: no legacy docs to
-// compare with main, so every doc in design/specs is a spec v2 doc and needs
-// no git history. Run by Node itself, which strips the types.
+// Run by Node itself, which strips the types.
 
 /**
  * `npm run check:spec` (CI): every item in a spec is held by a test whose

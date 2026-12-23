@@ -1,5 +1,3 @@
-> Adapted from `mars-workbench`@`368bed5`; the site has no Design Console and no data layer.
-
 # Implementation context
 
 What the `implement-spec` and `spec-and-build` skills and the `implement-spec-reviewer` agent read: the skills to build a page's spec items and their tests, the agent to check them. This file points to where each rule lives (`AGENTS.md › Adding a rule`) and lists the inputs; what the skill and the agent each do is in their own files.
