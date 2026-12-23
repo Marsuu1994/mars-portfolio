@@ -2,7 +2,7 @@ import localFont from 'next/font/local';
 
 /**
  * The two faces Diary to Paint's drawing sets its words in
- * (design/design-language/README.md › Type), each cut down to the words the
+ * (`design/design-language/README.md › Type`), each cut down to the words the
  * drawing writes, so a word added to the drawing needs its letters added to
  * the file too.
  */

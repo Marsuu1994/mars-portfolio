@@ -5,9 +5,9 @@
 /**
  * `npm run check:spec` (CI): every item in a spec is held by a test whose
  * title names it, no title names an item that isn't there, and every doc in
- * design/specs has IDs (design/specs/README.md › Items and IDs). No item
+ * design/specs has IDs (`design/specs/README.md › Items and IDs`). No item
  * quotes the site's content, but those in scripts/specContentBaseline.json,
- * a list that only shrinks (design/specs/README.md › Content).
+ * a list that only shrinks (`design/specs/README.md › Content`).
  *
  * `npm run check:spec -- --list home` prints home.md's items, each with where
  * it stands and the tests holding it; `--list common/display-box` does the

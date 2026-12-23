@@ -2,7 +2,7 @@ import localFont from 'next/font/local';
 
 /**
  * The site's four faces, served from `public/fonts/` with their licences
- * (design/design-language/README.md › Type). Each sets a CSS variable that
+ * (`design/design-language/README.md › Type`). Each sets a CSS variable that
  * `globals.css` names its font utility after. Each file holds the Latin
  * letters only.
  */

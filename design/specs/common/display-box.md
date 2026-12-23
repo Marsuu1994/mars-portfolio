@@ -2,7 +2,12 @@
 
 ## Context
 
-- Display box: the same kind of box that several sections of the home page show, each box telling about one thing or more, its cases. The sections that show it: Mars Workbench, whose section cards are display boxes ([product-section.md](../product-section.md)), Projects, whose projects are ([projects-section.md](../projects-section.md)), and Work, whose cases are ([work-section.md](../work-section.md)). A section's spec says what it puts in its boxes, how many there are, how they are laid out, and what it adds to them; this spec says what every display box is.
+- Display box: the same kind of box that several sections of the home page show, each box telling about one thing or more, its cases. The sections that show it, and what each shows as display boxes:
+  - Mars Workbench: its section cards (`design/specs/product-section.md`);
+  - Projects: its projects (`design/specs/projects-section.md`);
+  - Work: its cases (`design/specs/work-section.md`).
+
+  A section's spec says what it puts in its boxes, how many there are, how they are laid out, and what it adds to them. This spec says what every display box is.
 - Box - parts, from top to bottom:
   - Seal strip: the strip across the top of the box, with the box's name. It isn't the seal in the header.
   - Picture: the middle of the box, which shows the current case's drawing.
@@ -13,7 +18,7 @@
 - Peek: a narrow strip of the next or the previous case's drawing, at one edge of the picture. It is also the button that goes to that case.
 - Position: which case a box shows, written as the case's number and how many the box holds, such as **1 / 3**.
 - View more: the link to the thing's own page.
-- Coming soon banner: a small banner that shows for a moment when a link is pressed and the page it leads to isn't there yet, such as View more on a box whose thing has no page of its own. A section may use it for a link of its own, such as View all in Projects ([projects-section.md](../projects-section.md)).
+- Coming soon banner: a small banner that shows for a moment when a link is pressed and the page it leads to isn't there yet. An example is View more on a box whose thing has no page of its own. A section may use it for a link of its own, such as View all in Projects (`design/specs/projects-section.md`).
 
 ## States
 

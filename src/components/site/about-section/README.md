@@ -1,12 +1,12 @@
 # About section
 
-A map of this folder, for a person or an agent finding their way: which component draws which part of the section, and where its content, its fonts and its tests live. What the section shows and does is in [`design/specs/about-section.md`](../../../../design/specs/about-section.md); this file only says where things are.
+A map of this folder, for a person or an agent finding their way. It says which component draws which part of the section, and where its content, its fonts and its tests live. What the section shows and does is in `design/specs/about-section.md`; this file only says where things are.
 
 ## Where the section comes from
 
 `src/app/page.tsx` renders `AboutSection` for the first section, and hands it its content from `src/content/aboutSection.ts`: the name, the punchline, and the five role words, each in the lettering it is drawn in, or, like pragmatic perfectionist, in parts lettered unlike each other.
 
-Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), the home spec's SEC-6, and `src/app/HomePage.component.test.tsx`.
+Where a section's content sits, on the sheet or across a phone's screen, is the page's, not this folder's: `SectionShell` (`../sections`), `design/specs/home.md › SEC-6`, and `src/app/HomePage.component.test.tsx`.
 
 ## Components
 

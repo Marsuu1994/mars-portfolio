@@ -2,15 +2,15 @@
 
 ## Context
 
-- Projects section: the third section of the home page, titled **Projects**. Its link in the header reads **Projects**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
+- Projects section: the third section of the home page, titled **Projects**. Its link in the header reads **Projects**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in `design/specs/home.md`.
 - Section - parts, from top to bottom:
   - Title line: the title, **Projects**, with View all at its right end once there are more than four projects.
   - Tagline: one line under the title, in the section's content file.
-  - Projects: four, each shown in a display box ([common/display-box.md](./common/display-box.md)) holding one case.
+  - Projects: four, each shown in a display box (`design/specs/common/display-box.md`) holding one case.
 - Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write.
 - Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
-- Picture: a drawing of the project, never a screenshot. What a picture shows is checked by eye ([README.md](./README.md) › Displayed objects).
-- Ideas Library drawing: the Ideas Library box's picture, which moves. How it plays is in [idea-library-drawing.md](./drawings/idea-library-drawing.md).
+- Picture: a drawing of the project, never a screenshot. What a picture shows is checked by eye (`design/specs/README.md › Displayed objects`).
+- Ideas Library drawing: the Ideas Library box's picture, which moves. How it plays is in `design/specs/drawings/idea-library-drawing.md`.
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
 - Project page: a project's own page, which View more leads to. It isn't designed yet.
@@ -18,7 +18,7 @@
 ## Section
 
 - **SEC-1** The section shows, from top to bottom: its title line, the tagline and the projects' boxes.
-- **SEC-2** The four boxes, in this order, each with its project's name on its seal strip (common/display-box.md › BOX-3):
+- **SEC-2** The four boxes, in this order, each with its project's name on its seal strip (`design/specs/common/display-box.md › BOX-3`):
   - **SEC-2-1** **Mars Portfolio**;
   - **SEC-2-5** **Diary to Paint - v0**: its name, then a space, a hyphen, a space and its stage, all in the name's own style;
   - **SEC-2-6** **Ideas Library - design phase**, written the same way as SEC-2-5;
@@ -28,31 +28,31 @@
 - **SEC-3** How the boxes sit, in the order of SEC-2:
   - **SEC-3-1** wide desktop: two to a row, in two rows, all four the same width, left to right and then top to bottom. The two boxes in a row are the same height;
   - **SEC-3-2** desktop and phone: one to a row, from top to bottom.
-- **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (common/display-box.md › BOX-13).
-- **SEC-8** Each box's title and description are the owner's own. On a phone a title fits on one line and a description on two; a longer description is cut there with an ellipsis (common/display-box.md › BOX-5).
+- **SEC-7** A box's picture is its project's drawing, shown as in any box with one case (`design/specs/common/display-box.md › BOX-13`).
+- **SEC-8** Each box's title and description are the owner's own. On a phone a title fits on one line and a description on two; a longer description is cut there with an ellipsis (`design/specs/common/display-box.md › BOX-5`).
 
 ## View all
 
 - **ALL-3** Whether View all shows:
   - **ALL-3-1** four projects or fewer: it doesn't, and the title line holds only the title;
   - **ALL-3-2** more than four: it shows at the right end of the title line. The section still shows only four boxes (R2).
-- **ALL-1** View all looks like View more (common/display-box.md › BOX-6), and changes the same way when you point at it (common/display-box.md › BOX-7).
-- **ALL-2** The projects page doesn't exist yet, so pressing View all shows the Coming soon banner (common/display-box.md › BOX-9, BOX-11), and the page stays where it is. View all and View more share the one banner: pressing either while it shows starts its time again (common/display-box.md › BOX-10).
+- **ALL-1** View all looks like View more (`design/specs/common/display-box.md › BOX-6`), and changes the same way when you point at it (`design/specs/common/display-box.md › BOX-7`).
+- **ALL-2** The projects page doesn't exist yet, so pressing View all shows the Coming soon banner (`design/specs/common/display-box.md › BOX-9`, `design/specs/common/display-box.md › BOX-11`), and the page stays where it is. View all and View more share the one banner: pressing either while it shows starts its time again (`design/specs/common/display-box.md › BOX-10`).
 
 ## View more
 
-- **SEC-5** No project has a project page yet, so View more on each of the four boxes shows the Coming soon banner (common/display-box.md › BOX-8).
+- **SEC-5** No project has a project page yet, so View more on each of the four boxes shows the Coming soon banner (`design/specs/common/display-box.md › BOX-8`).
 
 ## Motion
 
-- **MO-3** The Ideas Library drawing is the only picture in Projects that moves on its own (drawings/idea-library-drawing.md › MO-1). The other three pictures are already there, still, as the section scrolls into view. The Coming soon banner's motion is common/display-box.md › BOX-11.
+- **MO-3** The Ideas Library drawing is the only picture in Projects that moves on its own (`design/specs/drawings/idea-library-drawing.md › MO-1`). The other three pictures are already there, still, as the section scrolls into view. The Coming soon banner's motion is `design/specs/common/display-box.md › BOX-11`.
 - **MO-2** When the window's width crosses 1440 px, such as a browser window dragged narrower, the boxes change between two and one to a row (SEC-3) at once, with no motion.
 
 ## Actions
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a project: common/display-box.md › A1, which isn't built for Projects yet. Until a project has its own page, View more shows the Coming soon banner instead (common/display-box.md › A2, SEC-5). | | |
+| A1 | Open a project: `design/specs/common/display-box.md › A1`, which isn't built for Projects yet. Until a project has its own page, View more shows the Coming soon banner instead (`design/specs/common/display-box.md › A2`, SEC-5). | | |
 | A2 | Look for every project | click View all, once there are more than four projects | the Coming soon banner shows, and the page stays where it is (ALL-2) |
 | A3 | See that View all can be pressed | point at View all, on desktop | it gets an underline (ALL-1) |
 

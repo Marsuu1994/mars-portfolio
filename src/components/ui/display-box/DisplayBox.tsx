@@ -18,7 +18,7 @@ interface DisplayBoxProps {
 
 /**
  * A display box, the same in every section that shows one
- * (design/specs/common/display-box.md). A box with one case shows its whole
+ * (`design/specs/common/display-box.md`). A box with one case shows its whole
  * drawing and its text, and renders on the server; a box with more shows
  * them in a carousel, one at a time.
  */

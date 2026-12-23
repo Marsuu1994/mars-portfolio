@@ -2,7 +2,7 @@
 
 ## Context
 
-- About section: the first section of the home page, right under the header. Its link in the header reads **About**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in [home.md](./home.md).
+- About section: the first section of the home page, right under the header. Its link in the header reads **About**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in `design/specs/home.md`.
 - Section - parts, from top to bottom:
   - Name: **Liangjun (Mars) Chu**, one line of small text.
   - Punchline: one sentence, **Crafting artifacts on an eternal journey of self exploration**.
@@ -10,11 +10,11 @@
 - Rainbow: the colours that run through the word **raver**, side by side.
 - Guide lines: two faint red lines that **perfectionist** sits on, one at the top of its letters and one at their foot, like the lines a type designer draws letters on.
 - Grey wash: a few soft patches of grey that drift through the letters of **critical thinker**.
-- The rainbow and the grey wash are displayed objects: what they show is checked by eye, and their items say how they move ([README.md](./README.md) › Displayed objects).
+- The rainbow and the grey wash are displayed objects: what they show is checked by eye, and their items say how they move (`design/specs/README.md › Displayed objects`).
 
 ## States
 
-About has no states of its own: it looks the same whenever the page is open, in the page's theme ([home.md](./home.md) › States).
+About has no states of its own: it looks the same whenever the page is open, in the page's theme (`design/specs/home.md › States`).
 
 ## Layout
 
@@ -25,7 +25,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - **LAY-3-2** phone: in a window 390 wide and 844 tall.
 - **LAY-4** What About's content is centred in:
   - **LAY-4-1** desktop: the sheet;
-  - **LAY-4-2** phone: the screen, between its margins ([home.md](./home.md) › SEC-6).
+  - **LAY-4-2** phone: the screen, between its margins (`design/specs/home.md › SEC-6`).
 
 ## Name
 
@@ -40,7 +40,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 
 ## Role words
 
-- **ROLE-1** Five role words, in this order, each in its own lettering, in the colour below, and each easy to read in both themes, apart from the rainbow and the grey wash, which are checked by eye (Context):
+- **ROLE-1** Each role word is easy to read in both themes, apart from the rainbow and the grey wash, which are checked by eye (`› Context`). There are five, in this order, each in its own lettering and in the colour below:
   - **ROLE-1-1** **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
   - **ROLE-1-6** **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
     - **pragmatic**: thin plain letters, in dark grey.
@@ -62,7 +62,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
   - **MO-7-1** while the role words are scrolled out of the window;
   - **MO-7-2** while the reader is in another window or app.
 - **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
-- **MO-6** When the theme switches, About's colours change with the rest of the page ([home.md](./home.md) › MO-5), and the rainbow and the grey wash both keep moving.
+- **MO-6** When the theme switches, About's colours change with the rest of the page (`design/specs/home.md › MO-5`), and the rainbow and the grey wash both keep moving.
 
 ## Actions
 
@@ -75,8 +75,8 @@ About has no actions.
 ## Journeys
 
 - **J1 Opening the page - desktop**, with the system set to light:
-  - **J1-4** open the page ([home.md](./home.md) › ST-1): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them. The Mars Workbench title shows in full in the window, below About
+  - **J1-4** open the page (`design/specs/home.md › ST-1`): About shows the name, the punchline on one line and the five role words on one line, **pragmatic perfectionist** and **critical thinker** among them. The Mars Workbench title shows in full in the window, below About
   - **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
-  - **J1-6** click the seal ([home.md](./home.md) › A4): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
+  - **J1-6** click the seal (`design/specs/home.md › A4`): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
 - **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** open the page: the punchline is on two lines, and the role words are one to a line

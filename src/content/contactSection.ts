@@ -1,7 +1,7 @@
 /**
  * The Contact section of the home page: its tagline and the three ways to
- * reach Mars, in the order the section shows them (design/specs/home.md ›
- * Contact).
+ * reach Mars, in the order the section shows them
+ * (`design/specs/contact-section.md › Section`).
  */
 
 /** The line under the section's title */

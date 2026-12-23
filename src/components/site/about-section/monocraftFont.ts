@@ -2,7 +2,7 @@ import localFont from 'next/font/local';
 
 /**
  * Monocraft, a programming font drawn from Minecraft's lettering, for the
- * role word "software engineer" (design/design-language/README.md › Type).
+ * role word "software engineer" (`design/design-language/README.md › Type`).
  * Cut down to that phrase's letters; its licence, the SIL Open Font License
  * 1.1, is `public/fonts/Monocraft-OFL.txt`.
  */
