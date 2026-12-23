@@ -43,7 +43,7 @@ const eslintConfig = defineConfig([
   },
   // These rules read types, and run everywhere the repository has
   // TypeScript. One is the site's own destructuring rule
-  // (`scripts/README.md › ESLint › Destructure`). The other requires every
+  // (`scripts/README.md › ESLint`). The other requires every
   // promise to be awaited, so each Vitest userEvent and expect.poll runs
   // before its test ends. One that isn't awaited does nothing, and its
   // test passes whatever the code does.

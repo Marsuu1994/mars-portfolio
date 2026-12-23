@@ -45,9 +45,7 @@ How a test is written, which layer tests what, and what each test command runs: 
 - one component per file;
 - no single-letter names, except the ones `eslint.config.mjs` allows;
 - every promise awaited;
-- destructuring (below);
+- destructuring: when two or more properties of one of the site's own data objects are read, they are destructured instead of repeating `obj.a`, `obj.b`. What the rule leaves alone (library and live objects, enums, constant groups) is in `scripts/eslint/destructureData.mts`;
 - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md › Lines`).
 
 The last two are the site's own rules, each in `scripts/eslint/` with its unit test.
-
-- **Destructure** when two or more properties of one of the site's own data objects are read, instead of repeating `obj.a`, `obj.b`. What the rule leaves alone (library and live objects, enums, constant groups) is in `scripts/eslint/destructureData.mts`.

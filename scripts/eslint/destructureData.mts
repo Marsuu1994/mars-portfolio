@@ -1,6 +1,6 @@
 /**
  * The site's own ESLint rule for
- * `scripts/README.md › ESLint › Destructure`.
+ * `scripts/README.md › ESLint`.
  * When two or more properties of one of the site's own data objects are
  * read, the reads are destructured instead of repeating `item.a`, `item.b`.
  *
