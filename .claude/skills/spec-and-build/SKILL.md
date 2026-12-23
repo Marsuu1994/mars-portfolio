@@ -50,4 +50,4 @@ The spec is reviewed before the code, so the tests are written from the words th
 
 Follow `implement-spec › 4. Review` and `implement-spec › 5. Report`. The `implement-spec-reviewer` agent's brief is in its file (`.claude/agents/implement-spec-reviewer.md › The brief`): the IDs go in its four groups, added, edited, deleted and touched.
 
-The PR closes the owner's issues, when there are any, and opens none (`AGENTS.md › Issues`). Its description lists the items by the same four groups, and both reviewers' verdicts, round by round.
+The PR names the owner's issue when there is one, and opens none (`AGENTS.md › Issues`). Its description lists the items by the same four groups, and both reviewers' verdicts, round by round.

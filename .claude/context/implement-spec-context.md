@@ -15,5 +15,5 @@ What the `implement-spec` and `spec-and-build` skills and the `implement-spec-re
 
 - **The page's spec**, `design/specs/<page>.md`: its items still marked *(pending)* or *(removing)* are the change's scope; for the `spec-and-build` skill, the IDs it names.
 - **The decided mockup**, `design/mockup/mockup-<area>.html`, for what the spec leaves to it (`design/specs/README.md › What a spec doesn't say`): the layout, the copy, the spacing, the colours, the icons. With no mockup, the owner's words the change came from take its place.
-- **The questions the spec left open**: the `feature-implement` issue, and the review log of the PR that wrote the spec, `reviews/pr-<NNN>.md`.
+- **The questions the spec left open**: the design's issue, and the review log of the PR that wrote the spec, `reviews/pr-<NNN>.md`.
 - **The change**: `git diff <base>`, where the base is usually `main`.

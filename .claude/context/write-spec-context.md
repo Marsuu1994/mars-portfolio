@@ -16,6 +16,6 @@ This file points to where each rule lives (`AGENTS.md › Adding a rule`) and sa
 - **The page's spec**, `design/specs/<page>.md`, and `npm run check:spec -- --list <page>`, which prints each item with where it stands and the tests holding it.
 - **The decided mockup**, `design/mockup/mockup-<area>.html`: its drawing, decisions, notes and spec outline. Strip the HTML tags with a short script instead of reading the whole file. Only the notes and the outline count, not the code (`design/README.md › Mockups`).
 - **Or, with no mockup, the owner's words** (the `spec-and-build` skill): the messages in which the owner decided the change, quoted. They take the decided mockup's place in `design/specs/README.md › Writing items from a design`: the items come from them, and what they leave open is a question.
-- **The design PR's review log**, `reviews/pr-<NNN>.md`, and the design's issue and the `feature-spec` issue: what the owner decided in words that the drawing doesn't show.
+- **The design PR's review log**, `reviews/pr-<NNN>.md`, and the design's issue: what the owner decided in words that the drawing doesn't show.
 - **The owner's answers in the session** that the review log doesn't hold yet, and **the questions still open for the owner**.
 - **The change**: `git diff <base> -- design/specs/<page>.md`, where the base is usually `main`.
