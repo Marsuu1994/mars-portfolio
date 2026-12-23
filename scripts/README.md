@@ -15,16 +15,16 @@ CI runs each of these as a job of `.github/workflows/ci.yml`, on every push:
 - `typecheck`: `tsc --noEmit`.
 - `knip`: no unused files, exports or dependencies, by `knip.jsonc`.
 - `check:themes`: both themes declare the same CSS variables (`design/design-language/themes.md`).
-- `check:spec`: every item in a spec is held by a test that names it (`design/specs/README.md`). No item quotes the site's content, except those in `specContentBaseline.json`. `npm run check:spec -- --list <page>` lists each item's tests.
+- `check:spec`: every item in a spec is held by a test that names it (`.claude/rules/specs.md`). No item quotes the site's content, except those in `specContentBaseline.json`. `npm run check:spec -- --list <page>` lists each item's tests.
 - `check:docs`: every doc follows `.claude/rules/doc-style.md`. It checks the shape of every block a branch changes, and every doc's pointers, headings and budget. It also fails when a rule that a doc-style script checks has no test that names it.
 
 These run in workflows of their own, when a pull request opens, gets a push or has its description edited:
 
 - `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows. After a `PASS once replaced`, only the replacements the description lists may follow (`.claude/agents/doc-reviewer.md › The report`).
 - `check:doc-growth` (`doc-growth.yml`): a doc past main's budget (`docBudgets.json`) has the owner's approval line in the PR description.
-- `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, with the freshness script (`design/README.md › Mockups`).
+- `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, with the freshness script (`.claude/rules/mockups.md`).
 
-`check:review-log` (`review-log.yml`) runs on every push and on each review the owner submits. Every review of the owner's has its entry in `reviews/` (`reviews/AGENTS.md`).
+`check:review-log` (`review-log.yml`) runs on every push and on each review the owner submits. Every review of the owner's has its entry in `reviews/` (`.claude/rules/reviews.md`).
 
 Run locally, `check:doc-review` and `check:doc-growth` read the PR description from `PR_BODY`. `check:mockup-links` and `check:review-log` need `GITHUB_REPOSITORY` and `PR_NUMBER`.
 
@@ -34,10 +34,10 @@ Run locally, `check:doc-review` and `check:doc-growth` read the PR description f
 
 ## Tests
 
-How a test is written, which layer tests what, and what each test command runs: `test/README.md`.
+How a test is written, and which layer tests what: `.claude/rules/tests.md`. What each test command runs: `test/README.md › Commands`.
 
 - CI runs the unit and the component tests as two jobs.
-- On a branch, CI runs only the e2e specs that the branch's changes need (`test/README.md › e2e`).
+- On a branch, CI runs only the e2e specs that the branch's changes need (`.claude/rules/site-tests.md › e2e`).
 
 ## ESLint
 

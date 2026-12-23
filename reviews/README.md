@@ -12,11 +12,12 @@ The owner's code reviews — on GitHub, or given in a local session's chat — o
 ```text
 reviews/
 ├── README.md        # this page
-├── AGENTS.md        # the format, and when an agent writes an entry
 └── pr-<NNN>.md      # one file per reviewed PR, zero-padded number: pr-097.md
 ```
 
 One file per PR rather than per day or one long log: a review belongs to one PR, the PR that addresses it writes its file on its own branch (two PRs never edit the same file), and a file is one self-contained case for a dataset.
+
+The format, and when an agent writes an entry: `.claude/rules/reviews.md`.
 
 ## Where to start
 

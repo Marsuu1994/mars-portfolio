@@ -15,11 +15,11 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 
 ## 2. Write
 
-1. **Start from the decided mockup's spec outline** (`design/README.md › Mockups`). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
-2. **Find the built items the design makes wrong or narrower**, the way `spec-and-build › 2. Sort the change` finds its touched items. Change each one, as `design/specs/README.md › Items and IDs` says when the spec is merged first.
-3. **Write the items** by `design/specs/README.md`: the markers and IDs by `design/specs/README.md › Items and IDs`, the items themselves by `design/specs/README.md › Writing items from a design` and `design/specs/README.md › Content`.
+1. **Start from the decided mockup's spec outline** (`.claude/rules/mockups.md`). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
+2. **Find the built items the design makes wrong or narrower**, the way `spec-and-build › 2. Sort the change` finds its touched items. Change each one, as `.claude/rules/specs.md › Items and IDs` says when the spec is merged first.
+3. **Write the items** by `.claude/rules/specs.md`: the markers and IDs by `.claude/rules/specs.md › Items and IDs`, the items themselves by `.claude/rules/specs.md › Writing items from a design` and `.claude/rules/specs.md › Content`.
 4. **Run `npm run check:spec`**, and fix the spec until it passes.
-5. **Read the spec once as its reader would**, someone with no coding background, against `design/specs/README.md` and `.claude/rules/doc-style.md`. Fix every sentence that breaks those docs, or that reader wouldn't understand, before the reviewer sees it.
+5. **Read the spec once as its reader would**, someone with no coding background, against `.claude/rules/specs.md` and `.claude/rules/doc-style.md`. Fix every sentence that breaks those docs, or that reader wouldn't understand, before the reviewer sees it.
 
 ## 3. Review
 

@@ -15,7 +15,7 @@ Your shell runs only `git diff`, `git show`, `git log` and `npm run check:docs`,
 
 ## The rule docs
 
-- **Reviewed**: `AGENTS.md`, any README, every Markdown file under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
+- **Reviewed**: `AGENTS.md`, any README, every Markdown file under `.claude/`, and `design/design-language/`.
 - **Not reviewed here**: a page spec's items (`write-spec-reviewer`'s), a spike (the owner's), and `reviews/pr-*.md` (the owner's words, quoted).
 
 ## The brief

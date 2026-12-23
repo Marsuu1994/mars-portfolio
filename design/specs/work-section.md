@@ -17,7 +17,7 @@
   - Bio: a short paragraph that gives the stage's context.
   - Case: the stage's one case, in its box.
 - Case: one hard problem from Mars's work in a stage, each at a bigger level than the one before. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text.
-- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye (`design/specs/README.md › Displayed objects`). On a phone, each figure's shapes and words are centred on the figure's vertical middle line; on desktop they sit as drawn.
+- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye (`.claude/rules/specs.md › Displayed objects`). On a phone, each figure's shapes and words are centred on the figure's vertical middle line; on desktop they sit as drawn.
 - Earlier job: one of Mars's jobs before the stages, told in words only: the company, the years, the role and a short description.
 - Case page: a case's own page. It isn't designed yet (#14).
 

@@ -64,10 +64,9 @@ const SKIPPED_PATHS = [
 
 /**
  * Docs whose pointers aren't checked: a spike is a point-in-time proposal,
- * which quotes pointers as they stood, broken ones included. The folder's
- * README is a rule doc, so its pointers are checked.
+ * which quotes pointers as they stood, broken ones included.
  */
-const POINTERS_SKIPPED_PATHS = [/^design\/spike\/(?!README\.md$)/];
+const POINTERS_SKIPPED_PATHS = [/^design\/spike\//];
 
 /** Whether the doc style checks read this Markdown file at all. */
 export const isCheckedDoc = (path: string) =>

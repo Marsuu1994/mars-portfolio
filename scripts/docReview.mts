@@ -31,7 +31,6 @@ const RULE_DOCS = [
   /(^|\/)README\.md$/,
   /^\.claude\/.*\.md$/,
   /^design\/design-language\/.*\.md$/,
-  /^reviews\/AGENTS\.md$/,
 ];
 
 /** Docs a README pattern would name, but the reviewer leaves alone */

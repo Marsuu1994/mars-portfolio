@@ -75,7 +75,7 @@ jobs:
         with:
           install: 'false'
       # Dependency-free script, run by Node: every spec item is held by a test
-      # that names it (`design/specs/README.md › Items and IDs`).
+      # that names it (`.claude/rules/specs.md › Items and IDs`).
       - name: Check spec coverage
         run: npm run check:spec
 

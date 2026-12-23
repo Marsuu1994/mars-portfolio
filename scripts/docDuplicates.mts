@@ -23,7 +23,6 @@ const RULE_DOCS = [
   /(^|\/)README\.md$/,
   /^\.claude\//,
   /^design\/design-language\//,
-  /^reviews\/AGENTS\.md$/,
 ];
 
 /** Docs built from one template, whose likeness to each other is by design */

@@ -19,7 +19,7 @@ The first round's brief sends:
 - **The checks** the main session ran by `.claude/rules/issues-and-prs.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
-A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names. Behaviour the diff adds outside them goes under Unspecified.
+A touched item is one whose words the change made wrong or narrower (`.claude/rules/specs.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names. Behaviour the diff adds outside them goes under Unspecified.
 
 A later round is narrow. Review only the IDs the main session names, and don't check the others again: they stand as the earlier round found them.
 
@@ -37,7 +37,7 @@ Check the brief first, and refuse an incomplete one as `.claude/agents/doc-revie
 You run no test, no build and no browser.
 
 - Your shell runs only `git diff`, `git show`, `git log` and `npm run check:spec`, each alone, with arguments. A hook refuses every other one (`.claude/hooks/reviewerCommands.mjs`, which `.claude/settings.json` runs), but not in every session, so keep to the list.
-- You don't break code to see a test fail: the main session has done that, and its brief lists each break (`test/README.md › Every test › See it fail`).
+- You don't break code to see a test fail: the main session has done that, and its brief lists each break (`.claude/rules/tests.md › Every test › See it fail`).
 
 When reading can't settle whether an assertion can fail, mark the item UNSURE and name the check under Checks to run: the line to break, and the test that should turn red. The main session runs it.
 

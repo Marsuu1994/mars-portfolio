@@ -26,9 +26,9 @@ src/
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
 e2e/                               # Playwright specs, one per spec doc: its journeys
-test/                              # Test conventions (README) and helpers
+test/                              # Test helpers — map in test/README.md
 scripts/                           # Repo checks and the site's own ESLint rules — map in scripts/README.md
-reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
+reviews/                           # The owner's code reviews, one file per PR — README for people, rules in .claude/rules/reviews.md
 .claude/                           # Claude Code skills, subagents and their shared context; rules/ holds the rules sessions follow; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
 design/                            # Design docs — what each folder holds is in design/README.md
 ```
@@ -60,9 +60,11 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | Before you edit… | Read first |
 | --- | --- |
 | code (`.ts`, `.tsx`, `.mts`, `.mjs`, `.css`) | `.claude/rules/code-style.md` and `.claude/rules/site-code.md` |
-| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
-| a mockup (`design/mockup/`) | `design/README.md › Mockups` |
-| `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
+| a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `.claude/rules/tests.md` and `.claude/rules/site-tests.md` |
+| a spec (`design/specs/`) | `.claude/rules/specs.md` |
+| a spike (`design/spike/`) | `.claude/rules/spikes.md` |
+| a mockup (`design/mockup/`) | `.claude/rules/mockups.md` |
+| `reviews/`, or addressing the owner's review on a PR | `.claude/rules/reviews.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |

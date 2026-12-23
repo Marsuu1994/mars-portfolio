@@ -391,13 +391,10 @@ describe('findPointerProblems', () => {
     ]);
   });
 
-  it("ignores every pointer in a spike but the folder's README, and the pointers of a block exempted from them", () => {
+  it('ignores every pointer in a spike, and the pointers of a block exempted from them', () => {
     expect(problemsIn('design/spike/old.md', 'AGENTS.md › Layers.')).toEqual(
       [],
     );
-    expect(
-      problemsIn('design/spike/README.md', 'AGENTS.md › Layers.'),
-    ).toHaveLength(1);
     expect(
       problemsIn(
         'docs/a.md',
