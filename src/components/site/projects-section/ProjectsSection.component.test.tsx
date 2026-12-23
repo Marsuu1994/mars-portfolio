@@ -3,6 +3,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {detailHref} from '@/content/details';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {smilIn} from '../../../../test/component/movingDrawing';
@@ -195,15 +196,12 @@ describe('projects section', () => {
     });
 
     it("projects-section:SEC-5 View more on each of the four boxes leads to its project's detail page", () => {
-      const slugs = [
-        'mars-portfolio',
-        'diary-to-paint',
-        'ideas-library',
-        'lets-cook',
-      ];
+      // Each project's page, by the slug its content gives
+      const slugOf = (name: string) =>
+        PROJECTS.find(project => project.name === name)!.cases[0].slug;
       expect(
         BOX_NAMES.map(name => viewMore(name).getAttribute('href')),
-      ).toEqual(slugs.map(slug => `/details/${slug}`));
+      ).toEqual(BOX_NAMES.map(name => detailHref(slugOf(name))));
     });
 
     it('projects-section:MO-3 the Ideas Library drawing is the only picture in Projects that moves on its own: the other three are already there, still, as the section scrolls into view', async () => {

@@ -72,6 +72,7 @@
 | A2 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
 | A3 | Go to the home page | click the brand (`design/specs/common/page-skeleton.md › HD-2-1`) | the home page opens at its top |
 | A4 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (`design/specs/common/display-box.md › BOX-8-1`, ADDR-1) |
+| A5 | Go back with the browser | press the browser's Back, or swipe back on a phone, on a page View more opened | the home page shows again where it was |
 
 ## Rules
 

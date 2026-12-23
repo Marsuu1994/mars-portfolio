@@ -31,7 +31,7 @@ What runs in the browser:
 
 - Each card holds one case for now; a card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component.
 - `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser.
-- View more is the display box's own client component, a link to the case's detail page that keeps the spot the reader leaves (`../../ui/spot-left`).
+- View more is the display box's own client component, a link to the case's detail page that keeps how far down the page the reader was (`../../ui/spot-left`).
 - Everything else is rendered on the server, the drawings included. The Spec-Bound Autonomy drawing's animations are drawn there too, waiting, and only `DrawingPlayer` around it runs in the browser, to start and pause them.
 
 ## State

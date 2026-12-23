@@ -21,13 +21,16 @@ DetailPage                         the page on the page skeleton
     └── BackLink
 ```
 
-The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it reads the spot the reader left on the home page from the tab (`../../ui/spot-left`). It leads to the home page there, or, with none, to the case's section.
+The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it:
+
+- reads the spot the reader left, how far down the home page was scrolled, from the tab (`../../ui/spot-left`);
+- leads to the home page there, or, with none, to the case's section.
 
 ## The other files
 
 - `heroWidth.ts`: how wide the case's drawing shows on the home page, as the CSS variables the hero's width reads (`HERO_WIDTH` in `constants.ts`).
 - `updatedLabel.ts`: the byline's date, from the day the page was last updated.
-- `constants.ts`: the letter on the byline's avatar, the room above the hero, the hero's width and height and the home page's measures it reads, and more from's frames.
+- `constants.ts`: the letter on the byline's avatar, the room above the hero, the hero's width and height, the home page's measures the hero's width reads, and more from's frames.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 
 ## Tests
@@ -39,4 +42,5 @@ The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the ho
 - `e2e/details-page.spec.ts`: the journeys, and what only a real page load shows:
   - each case's address, the Not found page and the tab's title;
   - where the way back and the brand land;
-  - the spot left in another tab, and before the page's scripts run.
+  - a detail page opened in another tab, which has no spot left;
+  - the home page opening at the spot left before its scripts run.

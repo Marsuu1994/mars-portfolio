@@ -11,7 +11,6 @@ import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS, SectionId, type Section} from '../src/content/sections';
 import {WORK_STAGES} from '../src/content/workSection';
 import {BACK_TO} from '../src/components/site/details-page/constants';
-import {SPOT_KEY} from '../src/components/ui/spot-left/constants';
 import {
   AUTHOR_NAME,
   HOME_LINK_LABEL,
@@ -111,14 +110,8 @@ test('details-page:A1 details-page:A3 with no spot left, either way back opens t
     .toBeGreaterThan(0);
   await page.getByRole('link', {name: HOME_LINK_LABEL}).click();
   await expect(page).toHaveURL(HOME_PATH);
-  // Once the home page has loaded its scripts and fonts, and painted twice
-  await page.waitForLoadState('load');
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    for (let frame = 0; frame < 2; frame++)
-      await new Promise(requestAnimationFrame);
-  });
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await settle(page);
+  expect(await scrollTop(page)).toBe(0);
 });
 
 /** The way back in the header, by its words without the arrow (BACK-1-1) */
@@ -131,9 +124,18 @@ const wayBackAtEnd = (page: Page, label: string) =>
 const moreFrom = (page: Page, heading: string) =>
   page.getByRole('navigation', {name: heading});
 
-/** The spot the home page was left at, as View more kept it */
-const spotLeft = async (page: Page) =>
-  Number(await page.evaluate(key => sessionStorage.getItem(key), SPOT_KEY));
+/** How far down the page is scrolled */
+const scrollTop = (page: Page) => page.evaluate(() => window.scrollY);
+
+/** Wait until a page has loaded its scripts and fonts, and painted twice */
+const settle = async (page: Page) => {
+  await page.waitForLoadState('load');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (let frame = 0; frame < 2; frame++)
+      await new Promise(requestAnimationFrame);
+  });
+};
 
 /**
  * Wait until React has taken over the page, so a click now runs its script: a
@@ -164,13 +166,15 @@ const expectOpenedAtTop = async (
   const heading = page.getByRole('heading', {level: 1, name: title});
   await expect(heading).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  const hero = await page
-    .getByRole('main')
-    .getByRole('figure')
-    .first()
-    .boundingBox();
-  const head = await heading.boundingBox();
-  expect(hero!.y + hero!.height).toBeLessThanOrEqual(head!.y);
+  // The hero above the head, once the page is laid out
+  const hero = page.getByRole('main').getByRole('figure').first();
+  await expect
+    .poll(async () => {
+      const heroBox = await hero.boundingBox();
+      const headBox = await heading.boundingBox();
+      return heroBox!.y + heroBox!.height <= headBox!.y;
+    })
+    .toBe(true);
   await waitUntilRunning(page);
 };
 
@@ -195,13 +199,16 @@ const expectSectionBelowHeader = async (page: Page, section: Section) => {
     .toBe(true);
 };
 
-/** Scroll to a section and press View more on one of its boxes */
+/** Scroll to a section and press View more on one of its boxes; returns the spot left */
 const openFromBox = async (page: Page, section: Section, name: string) => {
   await sectionTitle(page, section).scrollIntoViewIfNeeded();
-  await page
+  const viewMore = page
     .getByRole('region', {name, exact: true})
-    .getByRole('link', {name: 'View more'})
-    .click();
+    .getByRole('link', {name: 'View more'});
+  await viewMore.scrollIntoViewIfNeeded();
+  const spot = await scrollTop(page);
+  await viewMore.click();
+  return spot;
 };
 
 test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 details-page:J1-4 details-page:J1-5 details-page:J1-6 details-page:J1-7 details-page:J1-8 details-page:J2 reading the cases: from a box to its page, across its section, and back to where you left', async ({
@@ -210,10 +217,9 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   await openRunningHomePage(page);
   let spot = 0;
   await test.step('details-page:A4 click View more on the second card: its case’s page opens at its top, the hero above the head', async () => {
-    await openFromBox(page, WORKBENCH, SECOND_CARD.name);
-    await expectOpenedAtTop(page, SECOND_CARD.cases[0]);
-    spot = await spotLeft(page);
+    spot = await openFromBox(page, WORKBENCH, SECOND_CARD.name);
     expect(spot).toBeGreaterThan(0);
+    await expectOpenedAtTop(page, SECOND_CARD.cases[0]);
   });
   await test.step('scroll to the end: more from shows the other three cases, under its heading for the product section', async () => {
     const more = moreFrom(page, WORKBENCH_GROUP.moreHeading);
@@ -233,9 +239,8 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   });
   await test.step('details-page:A4 click View more on the second project’s box: its page opens, with the other three projects', async () => {
     await waitUntilRunning(page);
-    await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
+    spot = await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
     await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
-    spot = await spotLeft(page);
     await expect(
       moreFrom(page, PROJECTS_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(PROJECTS.length - 1);
@@ -250,15 +255,14 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
       moreFrom(page, WORK_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(WORK_STAGES.length - 1);
   });
-  await test.step('details-page:A3 details-page:R3 click the brand: the home page opens at its top, and forgets the spot', async () => {
+  await test.step('details-page:A3 details-page:R3 click the brand: the home page opens at its top', async () => {
     await page.getByRole('link', {name: HOME_LINK_LABEL}).click();
     await expect(page).toHaveURL(HOME_PATH);
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    await expect
-      .poll(() => page.evaluate(key => sessionStorage.getItem(key), SPOT_KEY))
-      .toBeNull();
+    await settle(page);
+    expect(await scrollTop(page)).toBe(0);
   });
-  await test.step('details-page:A1 open a Work case’s page from its address and click the way back: the home page opens with Work’s title just below the header', async () => {
+  // The brand's visit forgot the spot from Work's box (R3), so this way back has none
+  await test.step('details-page:A1 details-page:R3 open a Work case’s page from its address and click the way back: the home page opens with Work’s title just below the header', async () => {
     await page.goto(detailHref(FIRST_STAGE.cases[0].slug));
     await waitUntilRunning(page);
     await wayBack(page, WORK_GROUP.backLabel).click();
@@ -266,19 +270,41 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
   });
 });
 
-test('details-page:R2 a detail page opened in another tab has no spot left: its way back leads to the section', async ({
+test('details-page:R2 a detail page opened in another tab has no spot left, from its address or from a link: its way back leads to the section', async ({
   page,
   context,
 }) => {
   await openRunningHomePage(page);
-  await openFromBox(page, WORK, SECOND_STAGE.name);
+  expect(await openFromBox(page, WORK, SECOND_STAGE.name)).toBeGreaterThan(0);
   await expectOpenedAtTop(page, SECOND_STAGE.cases[0]);
-  expect(await spotLeft(page)).toBeGreaterThan(0);
-  const otherTab = await context.newPage();
-  await otherTab.goto(detailHref(SECOND_STAGE.cases[0].slug));
-  await waitUntilRunning(otherTab);
-  await wayBack(otherTab, WORK_GROUP.backLabel).click();
-  await expectSectionBelowHeader(otherTab, WORK);
+  // From its address
+  const typedTab = await context.newPage();
+  await typedTab.goto(detailHref(SECOND_STAGE.cases[0].slug));
+  await waitUntilRunning(typedTab);
+  await wayBack(typedTab, WORK_GROUP.backLabel).click();
+  await expectSectionBelowHeader(typedTab, WORK);
+  // From a case under more from, opened in a new tab
+  const [linkedTab] = await Promise.all([
+    context.waitForEvent('page'),
+    moreFrom(page, WORK_GROUP.moreHeading)
+      .getByRole('link')
+      .first()
+      .click({modifiers: ['ControlOrMeta']}),
+  ]);
+  await waitUntilRunning(linkedTab);
+  await wayBack(linkedTab, WORK_GROUP.backLabel).click();
+  await expectSectionBelowHeader(linkedTab, WORK);
+});
+
+test('details-page:A5 the browser’s Back on a page View more opened brings the home page back where it was', async ({
+  page,
+}) => {
+  await openRunningHomePage(page);
+  const spot = await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
+  expect(spot).toBeGreaterThan(0);
+  await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
+  await page.goBack();
+  await expectAtSpot(page, spot);
 });
 
 test.describe('the home page before React runs', () => {
@@ -291,10 +317,9 @@ test.describe('the home page before React runs', () => {
     page,
   }) => {
     await openRunningHomePage(page);
-    await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
-    await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
-    const spot = await spotLeft(page);
+    const spot = await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
     expect(spot).toBeGreaterThan(0);
+    await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
     // From here on React's script files never reach the browser: only the
     // page's own inline script can open it at the spot. The script below
     // stores where the page is once the page is read, before any smooth

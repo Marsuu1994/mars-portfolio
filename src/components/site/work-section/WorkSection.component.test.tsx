@@ -1,6 +1,7 @@
 // Spec: design/specs/work-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
+import {detailHref} from '@/content/details';
 import {SECTIONS} from '@/content/sections';
 import {
   EARLIER_JOBS,
@@ -594,9 +595,9 @@ describe('work section', () => {
   });
 
   it("work-section:SEC-5 View more on each of the three boxes leads to its case's detail page", () => {
-    const slugs = ['risk-dashboard', 'email-v2', 'commerce-center'];
+    // Each case's page, by the slug its content gives
     expect(BOX_NAMES.map(name => viewMore(name).getAttribute('href'))).toEqual(
-      slugs.map(slug => `/details/${slug}`),
+      WORK_STAGES.map(({cases: [{slug}]}) => detailHref(slug)),
     );
   });
 
