@@ -1,9 +1,9 @@
 /**
  * This hook holds three reviewer agents to reading: write-spec-reviewer,
  * implement-spec-reviewer and doc-reviewer. `.claude/settings.json`
- * wires this script as a PreToolUse hook: Claude Code runs it before every
+ * wires this script as a PreToolUse hook. Claude Code runs it before every
  * shell command of every session in this repository, with the call as JSON
- * on standard input, and refuses the command when the script exits with 2.
+ * on standard input. It refuses the command when the script exits with 2.
  *
  * The hook lets a command through at once when its caller is none of the
  * three reviewers. A reviewer may run only its own commands in the list
