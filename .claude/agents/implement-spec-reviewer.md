@@ -16,7 +16,7 @@ The first round's brief sends:
 - **The source**: the decided mockup's path or, with no mockup, the owner's words, each message quoted.
 - **The design's issue**: the questions it left open that the review log doesn't hold. Your commands can't read the issue, so the main session quotes them.
 - **The base** to diff against.
-- **The checks** the main session ran by `AGENTS.md › Version Control › Before every push`, with their results.
+- **The checks** the main session ran by `.claude/rules/issues-and-prs.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
 A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names. Behaviour the diff adds outside them goes under Unspecified.

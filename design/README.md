@@ -24,7 +24,7 @@ A mockup has four tabs, floating at the bottom of the screen. Each tab is a whol
 
 The rules for every mockup:
 
-- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes. Link it from its spike, and from its issue (`AGENTS.md › Issues`).
+- Name it `mockup/mockup-<area>.html` from the first draft and keep that name through every round, so its link never changes. Link it from its spike, and from its issue (`.claude/rules/issues-and-prs.md › Issues`).
 - Link it in its PR's description, rendered through raw.githack. The repository is public, so the link needs no sign-in. The link reads `https://raw.githack.com/Marsuu1994/mars-portfolio/<branch>/design/mockup/<file>.html`.
   - The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
   - A cloud session gives that link in its reply after each push that changes the mockup, so the owner can open the newest round with a tap. The owner reads the reply in the Claude app on a phone.
@@ -38,7 +38,7 @@ The rules for every mockup:
 - The decisions tab records what the dropped options were, so they aren't lost when the drawing keeps only the chosen one. The review log in `reviews/` still records each round, as `reviews/AGENTS.md` says.
 - A mockup has a spec outline (spec 大纲), in Chinese with English terms for product and technical words, like the spikes.
   - It lists the spec's Context, then each area's items, one line each. Behaviour the drawing can't show, like an order or an edge case, is decided here.
-  - The owner reviews it together with the drawing. Once the design is decided, `spec-and-build` or `write-spec` turns each line into an item (`AGENTS.md › UI Workflow`).
+  - The owner reviews it together with the drawing. Once the design is decided, `spec-and-build` or `write-spec` turns each line into an item (`.claude/rules/workflow.md › UI Workflow`).
 - Write the narrative (notes, labels, research) in Chinese with English terms, like the spikes; the site's own copy on the drawn pages stays English.
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
-- Once a design is fully built, the session that builds it deletes the mockup, so the site's pages are the design's only source of truth from then on (`AGENTS.md › UI Workflow`).
+- Once a design is fully built, the session that builds it deletes the mockup, so the site's pages are the design's only source of truth from then on (`.claude/rules/workflow.md › UI Workflow`).

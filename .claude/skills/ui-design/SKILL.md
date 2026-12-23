@@ -9,7 +9,7 @@ This skill covers the design: one design PR, from the first draft to the round t
 
 ## 1. Rules
 
-Read `AGENTS.md › UI Workflow`, then `design/README.md › Mockups` (how a mockup is drawn, hosted and reviewed), then `design/design-language/README.md › Principles`. The Principles are what the owner judges a design by: check every option against them before showing it.
+Read `.claude/rules/workflow.md › UI Workflow`, then `design/README.md › Mockups` (how a mockup is drawn, hosted and reviewed), then `design/design-language/README.md › Principles`. The Principles are what the owner judges a design by: check every option against them before showing it.
 
 ## 2. What exists
 
@@ -36,7 +36,7 @@ Draw `design/mockup/mockup-<area>.html` as `design/README.md › Mockups` says:
 
 Before pushing, check it renders: every screen, every theme, no console errors. After pushing, give the owner the mockup's link in your reply (`design/README.md › Mockups`).
 
-Update the design's issue to say what the design does, and link the mockup from it (`AGENTS.md › Issues`). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md › Mockups`) and the owner's open questions under it.
+Update the design's issue to say what the design does, and link the mockup from it (`.claude/rules/issues-and-prs.md › Issues`). When the owner asks for the PR, put the mockup's link at the top of its description (`design/README.md › Mockups`) and the owner's open questions under it.
 
 ## 5. Review rounds
 
@@ -51,4 +51,4 @@ The decided mockup and the review log are the handoff: together they say what wa
 
 ## After the design is decided
 
-What comes next depends on the decided mockup's spec outline: `AGENTS.md › UI Workflow` names the skill for each length.
+What comes next depends on the decided mockup's spec outline: `.claude/rules/workflow.md › UI Workflow` names the skill for each length.

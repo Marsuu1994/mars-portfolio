@@ -1,6 +1,6 @@
 {
   "caps": [
-    {"kind": "the rulebook", "paths": ["AGENTS.md"], "words": 2500},
+    {"kind": "the guide", "paths": ["AGENTS.md"], "words": 600},
     {
       "kind": "a rule README",
       "paths": [
@@ -31,7 +31,6 @@
   ],
   "descriptionCharacters": 600,
   "baseline": {
-    "AGENTS.md": 3021,
     "test/README.md": 2090,
     "design/specs/README.md": 2670,
     "design/design-language/README.md": 3206,

@@ -4,7 +4,7 @@ The repository's checks: what each one checks, where CI runs it, and where the r
 
 ## Before a push
 
-`npm run check` runs the seven static checks in a row and stops at the first that fails: `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec` and `check:docs`. What else a push needs: `AGENTS.md › Version Control › Before every push`.
+`npm run check` runs the seven static checks in a row and stops at the first that fails: `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec` and `check:docs`. What else a push needs: `.claude/rules/issues-and-prs.md › Version Control › Before every push`.
 
 ## The checks
 

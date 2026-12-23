@@ -1,6 +1,6 @@
 ---
 name: doc-reviewer
-description: Reviews a change to the rule docs against `.claude/rules/doc-style.md`, ID by ID, and returns a PASS / FAIL / UNSURE verdict for each (llm) rule it judges, and the sections to report. Use before the push of every change to a rule doc (`AGENTS.md › Subagents`). The session sends it the brief that `npm run brief:doc-review` writes, with every blank filled in. It reads and never edits the repository.
+description: Reviews a change to the rule docs against `.claude/rules/doc-style.md`, ID by ID, and returns a PASS / FAIL / UNSURE verdict for each (llm) rule it judges, and the sections to report. Use before the push of every change to a rule doc (`.claude/rules/workflow.md › Subagents`). The session sends it the brief that `npm run brief:doc-review` writes, with every blank filled in. It reads and never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---

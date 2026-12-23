@@ -4,7 +4,7 @@ The owner's code reviews — on GitHub, or given in a local session's chat — o
 
 ## Why
 
-- **To see patterns.** A kind of comment that keeps coming back is a rule or a tool missing (`AGENTS.md › Adding a rule`).
+- **To see patterns.** A kind of comment that keeps coming back is a rule or a tool missing (`.claude/rules/adding-a-rule.md`).
 - **As a dataset.** Each entry is a real problem that CI let through and a person caught. That is the ground truth a code review agent is measured against, and a candidate case for the evals repository.
 
 ## How it is organized
