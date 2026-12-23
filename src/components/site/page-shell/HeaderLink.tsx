@@ -1,6 +1,6 @@
 import {classNames} from '@/components/ui/classNames';
 import type {Section} from '@/content/sections';
-import {FOCUS_RING} from './constants';
+import {FOCUS_RING} from '@/components/ui/page-frame/constants';
 import {sectionHref} from './sectionNames';
 
 interface HeaderLinkProps {

@@ -1,35 +1,29 @@
-'use client';
-
-import {type ReactNode, useRef} from 'react';
-import type {Section} from '@/content/sections';
-import {ProgressRail} from './ProgressRail';
-import {SiteHeader} from './SiteHeader';
-import {useSectionScroll} from './useSectionScroll';
+import type {ReactNode} from 'react';
+import {SiteHeader} from '@/components/ui/page-frame/SiteHeader';
+import {HOME_PATH, SECTIONS} from '@/content/sections';
+import {HOME_LINK_LABEL} from './constants';
+import {HomeChrome} from './HomeChrome';
 
 interface PageChromeProps {
-  sections: readonly Section[];
-  /** The page's sections, between the header and the rail */
+  /** Whether the page is the home page, which adds its section links and rail */
+  isHome: boolean;
+  /** The sheet, with the page's content on it */
   children: ReactNode;
 }
 
 /**
- * The header and the rail around the page's sections. Both follow the one
- * scroll listener, which tells them which section is current.
+ * The header around a page's sheet. On the home page it links each section,
+ * and the rail follows them; elsewhere it holds only the brand, leading home,
+ * and the seal.
  */
-export const PageChrome = ({sections, children}: PageChromeProps) => {
-  const fillRef = useRef<HTMLDivElement>(null);
-  const {currentIndex, positions} = useSectionScroll(sections, fillRef);
-
+export const PageChrome = ({isHome, children}: PageChromeProps) => {
+  if (isHome) {
+    return <HomeChrome sections={SECTIONS}>{children}</HomeChrome>;
+  }
   return (
     <>
-      <SiteHeader sections={sections} currentIndex={currentIndex} />
+      <SiteHeader brandHref={HOME_PATH} brandLabel={HOME_LINK_LABEL} />
       {children}
-      <ProgressRail
-        sections={sections}
-        currentIndex={currentIndex}
-        positions={positions}
-        fillRef={fillRef}
-      />
     </>
   );
 };

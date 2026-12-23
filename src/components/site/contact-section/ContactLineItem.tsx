@@ -1,4 +1,4 @@
-import {FOCUS_RING} from '@/components/site/page-shell/constants';
+import {FOCUS_RING} from '@/components/ui/page-frame/constants';
 import {classNames} from '@/components/ui/classNames';
 import type {ContactLine} from '@/content/contactSection';
 import {NEW_TAB_PROPS} from './constants';
