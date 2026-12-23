@@ -58,6 +58,7 @@ const EXEMPTABLE_RULES: ReadonlySet<string> = new Set([
 const SKIPPED_PATHS = [
   /^design\/mockup\//,
   /^design\/spike\/archived\//,
+  /^experiments\/[^/]+\/try\d+\//,
   /^reviews\/pr-[^/]+\.md$/,
   /(^|\/)node_modules\//,
 ];

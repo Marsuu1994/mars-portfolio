@@ -6,7 +6,7 @@ A complex task starts with a spike in `design/spike/`, not code. A task is compl
 
 - several PRs;
 - a new kind of page or content;
-- a data-model change, or a new surface for tools;
+- a data-model change, or a new set of tools for agents, such as MCP tools;
 - a new dependency;
 - a choice with real tradeoffs.
 
@@ -26,12 +26,12 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 ## UI Workflow
 
 - **Built UI has one source of truth**, which `AGENTS.md › Where built UI shows` names. The session that builds UI keeps it true to the product.
-- **Verification is CI's and the owner's.** CI runs the tests on every push (`.claude/rules/project-tests.md`). The owner accepts UI on the Vercel preview.
+- **Verification is CI's and the owner's.** CI runs the tests a change needs on every push (`.claude/rules/project-tests.md`). The owner accepts UI on the Vercel preview.
 - **A browser check is the exception.** The session delegates it to the `ui-verifier` subagent with a brief. The session reads its verdict, and opens a screenshot only when it says UNSURE. A change gets one browser check when it has:
   - a layout change: wrapping, overflow, breakpoints;
   - a new figure;
   - a change to a motion, a transition, the browser's Back button or scrolling;
-  - anything else `AGENTS.md › Where built UI shows` lists;
+  - any other change `AGENTS.md › Where built UI shows` says needs one;
   - the owner's request for one.
 - **New UI goes design, spec, implementation.**
   - Design: the session draws a design that isn't built yet as a self-contained HTML mockup in `design/mockup/`, and the owner reviews it until it is decided. The `ui-design` skill holds the steps, and `.claude/rules/mockups.md` says how a mockup is drawn, linked and deleted.

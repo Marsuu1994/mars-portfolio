@@ -20,7 +20,7 @@ Spikes are not living docs: once decided they are frozen, and once implemented t
 4. **Implement** — build what it decided, and update the living docs (`specs/`, `design-language/`, the README) so they stand on their own without the spike.
 5. **Archive** — in the PR that finishes step 4, `git mv` the spike to `archived/` and fix every link to it.
 
-Bad: a decided spike whose last PR landed still sitting in `design/spike/` next to open ones. Good: a spike moved to `design/spike/archived/` in the PR that built what it decided.
+Bad: a decided spike whose last PR landed still sitting in `design/spike/` next to open ones. Good: mars-portfolio's site-scaffold spike, moved to `design/spike/archived/` in the PR that built the skeleton it decided.
 
 ## Shape
 

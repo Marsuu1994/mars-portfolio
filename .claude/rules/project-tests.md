@@ -7,7 +7,7 @@ paths:
 
 # Project tests
 
-What only this site's tests follow, and not the other projects'. How a test is written in any project is in `.claude/rules/tests.md`.
+What only this site's tests follow. How a test is written in any project is in `.claude/rules/tests.md`.
 
 Three layers, each where it pays:
 

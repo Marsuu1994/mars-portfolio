@@ -5,7 +5,7 @@ paths:
 
 # Project code
 
-What only this site's code follows, and not the other projects'. How code is written in any project is in `.claude/rules/code-style.md`.
+What only this site's code follows. How code is written in any project is in `.claude/rules/code-style.md`.
 
 ## Page structure
 
@@ -35,7 +35,7 @@ What only this site's code follows, and not the other projects'. How code is wri
 
 ## Copy
 
-- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/principles.md`. Copy is sentence case; Title Case is for headings only.
+- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/principles.md`.
 
 ## Tooling
 

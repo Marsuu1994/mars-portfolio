@@ -21,7 +21,7 @@ The rules for every mockup:
   - The Mockup links check (`npm run check:mockup-links`) fails while a mockup the PR changes isn't linked, and prints the line to paste.
   - A cloud session gives that link in its reply after each push that changes the mockup, so the owner can open the newest round with a tap. The owner reads the reply in the Claude app on a phone.
   - The session doesn't send the mockup's file into the conversation.
-- Put the freshness script in its `<head>`: the `<script data-mockup-latest>` block of any current mockup, copied as is. With no mockup in the folder, take it from the last one in the history, which `git log --diff-filter=D --name-only -- design/mockup` finds. The Mockup links check fails a changed mockup without the script.
+- Put the freshness script in its `<head>`: the `<script data-mockup-latest>` block of any current mockup, copied as is. With no mockup in the folder, take it from the last one in the history: `git log --diff-filter=D --name-only -- design/mockup` finds it, and `git show <that commit>^:<the file>` prints it. The Mockup links check fails a changed mockup without the script.
 - A branch link on raw.githack can serve a copy minutes old. The freshness script moves the page to the newest commit's link, which never goes stale, so the description's branch link always opens the latest round.
 - When the owner has to choose, draw every option side by side, each at desktop and phone width where the design needs both. Rank them by `design/design-language/principles.md`, and say which you recommend.
 - Back a choice with research: how others solve it, each point with its source.

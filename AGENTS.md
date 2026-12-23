@@ -40,7 +40,7 @@ design/                            # Design docs — what each folder holds is i
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
 - `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
-- `design/design-language/README.md`: colour, type, visual rules, and the Principles
+- `design/design-language/README.md`: colour, type and visual rules; the Principles are in `design/design-language/principles.md`
 - the task's GitHub issue: what is decided and what is still open (`.claude/rules/issues-and-prs.md › Issues`)
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
@@ -74,7 +74,7 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 
 ### Where built UI shows
 
-The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no sign-in. `colorScheme` sets the theme: `light` is paper, `dark` ink.
+The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no database and no sign-in. The theme follows `colorScheme`: `light` is paper, `dark` is ink. No other change needs a browser check than those in `.claude/rules/workflow.md › UI Workflow`.
 
 ### Shared harness
 
@@ -82,7 +82,7 @@ The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`
 
 ## Documentation Style
 
-Every doc follows `.claude/rules/doc-style.md`.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them a script checks.
 
 ## Commands
 
@@ -94,4 +94,4 @@ npm test             # Unit tests in UTC and Los Angeles time, and component tes
 npm run test:e2e     # Playwright: every page, both widths, both themes, in Chromium and WebKit (CI); reuses a running dev server
 ```
 
-Every other command: `scripts/README.md`. The test commands: `test/README.md › Commands`.
+Every other command, and what each check does: `scripts/README.md`. The test commands: `test/README.md › Commands`.
