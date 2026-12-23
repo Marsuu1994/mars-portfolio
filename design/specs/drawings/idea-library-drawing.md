@@ -6,7 +6,6 @@
   - the idea folds into a paper plane and lands in the inbox;
   - Claude files it on the bookcase;
   - when Mars searches for it, it is pulled out and comes back.
-- Detail pages: the drawing also shows on its case's detail page and in more from on the other projects' pages (`design/specs/details-page.md`).
 
 ## Motion
 

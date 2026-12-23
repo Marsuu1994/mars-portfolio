@@ -12,7 +12,7 @@
 - Size on the home page: how wide the case's drawing shows in its box on the home page. It changes with the window.
 - Column: the one column the head and more from share.
 - Page - parts, from top to bottom:
-  - Hero: the case's drawing, the one its box shows (`design/specs/drawings/spec-bound-autonomy-drawing.md`, `design/specs/drawings/idea-library-drawing.md`).
+  - Hero: the same drawing the case's box shows on the home page, at a size of its own (PG-4). A drawing with a spec of its own plays here as that spec says (`design/specs/drawings/spec-bound-autonomy-drawing.md`, `design/specs/drawings/idea-library-drawing.md`).
   - Head: the box name, the case's title, its description and the byline.
   - Title and description: the ones the case's box shows (`design/specs/common/display-box.md`); the description is the line under the title.
   - Byline: who wrote the page, and when it was last updated.
