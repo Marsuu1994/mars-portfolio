@@ -82,7 +82,7 @@ Sections to report:
 
 The verdict is FAIL when any rule fails for any doc, or when a script fails. It is UNSURE when nothing fails but a rule is unsure, and PASS otherwise.
 
-It is **PASS once replaced** instead of FAIL when replacing whole lines settles every FAIL and nothing is unsure. The change then needs no new round:
+The verdict is **PASS once replaced** instead of FAIL when replacing whole lines settles every FAIL and nothing is unsure. The change then needs no new round:
 
 - You give the lines under Replace, and judge them by every rule too.
 - The main session makes the replacements to the letter, and copies the block into the PR description, under `Doc review: PASS at <commit> once replaced:`.
