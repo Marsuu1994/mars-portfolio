@@ -25,7 +25,7 @@ First the size. Count the items to build, the pending ones and the ones to remov
 - With 30 or fewer, the build is one PR.
 - In a design handoff, the build is one PR either way (`design-handoff` skill).
 
-For a harness change the build needs, such as a new test layer, ask the owner where it goes (`AGENTS.md › Version Control`).
+For a harness change the build needs, such as a new test layer, follow `AGENTS.md › Version Control › Harness problems are noted, not fixed on the spot`.
 
 Then, for each item, decide before writing it:
 
