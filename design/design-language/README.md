@@ -55,14 +55,14 @@ Every drawing and picture on the site is 4 wide to 3 tall: a section card's case
 
 ## Principles
 
-> Copied as is from `mars-workbench`@`3f741cc` `design/design-language/README.md`. They are the owner's, written on the product: the examples are the product's, and a citation such as `(#115 R14)` points to that repository's `reviews/`. They judge this site's designs the same way.
+> Copied from `mars-workbench`@`3f741cc` `design/design-language/README.md`, with the opening reworded. They are the owner's, written on the product: the examples are the product's, and a citation such as `(#115 R14)` points to that repository's `reviews/`. They judge this site's designs the same way.
 
 How a screen should feel, whatever the theme. An agent checks a design against these before proposing it, and ranks its options by them.
 
-- Where they came from: each came from a call the owner made on a real design, most of them on PR #109's backlog grouping and PR #115's board.
+- Where they came from: each came from a call the owner made on a real design, most from PR #109's backlog grouping and PR #115's board.
 - Citations: an example cites where its call was made, such as `(#115 R14)`. A PR from before the review log is cited by its number alone, `(#58)`, and an example with nothing to cite is left out.
 - The product's core, in one line: **take resistance away, amplify feedback**. The work still to do stays calm and small, and the work done is celebrated loudly.
-- One habit of craft runs under it: **one structure, reused**. What reads as the same thing is built as the same thing (group 5).
+- One habit of craft runs under the core: **one structure, reused**. What reads as the same thing is built as the same thing (group 5).
 
 The principles fall into six groups, and the items in a group pull the same way.
 

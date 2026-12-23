@@ -1,6 +1,6 @@
 # Reviews
 
-> Copied from `mars-workbench`@`3f741cc`; PR numbers and spikes it cites are that repository's.
+> Copied from `mars-workbench`@`3f741cc`; the experiment it cites is that repository's.
 
 The owner's code reviews — on GitHub, or given in a local session's chat — one file per pull request: which branch and commit was reviewed, every comment left, and what became of it. GitHub keeps the comments too; this log adds what GitHub doesn't — what kind of problem each comment caught and how it ended — and keeps it with the code, where later work can read it.
 
