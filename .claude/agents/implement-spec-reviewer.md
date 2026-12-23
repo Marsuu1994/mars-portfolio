@@ -19,7 +19,7 @@ The first round's brief sends:
 - **The checks** the main session ran by `AGENTS.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
-A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
+A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names. Behaviour the diff adds outside them goes under Unspecified.
 
 A later round is narrow. Review only the IDs the main session names, and don't check the others again: they stand as the earlier round found them.
 
