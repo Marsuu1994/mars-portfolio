@@ -1,6 +1,6 @@
 ---
 name: implement-spec-reviewer
-description: Reviews a change that builds a page's spec items: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks, so the main session never holds the whole diff, the spec and the rulebooks at once. Use before pushing any change that builds, edits or deletes a spec's items or the tests holding them, whether made with the implement-spec or change-spec skill or not, or to audit the tests already holding a spec's items. Give it the spec's path, the IDs to review (built, removed, edited, touched or audited), the mockup's path or the owner's words, the base to diff against, the checks the session already ran with their results, and the breaks it made to see each test fail; for a later round, only the IDs that failed or were unsure and the commit last reviewed. It reads, and runs no test: it never edits the repository, and how the UI looks is ui-verifier's and the owner's.
+description: Reviews a change that builds, edits or deletes a page's spec items in the code, or the tests that hold them: whether the code does what each item says and follows the repository's rules, and whether the tests prove each item. Returns a PASS / FAIL / UNSURE verdict per spec ID, plus the rules the diff breaks. Use before pushing any such change, whether the implement-spec or spec-and-build skill made it or not. The session sends it the brief that `.claude/agents/implement-spec-reviewer.md` › The brief lists. It reads, and runs no test: it never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -11,13 +11,22 @@ You review one implementation in this repository against its page's spec and rep
 
 ## The brief
 
-The first round's brief sends the spec's path, the IDs to review, the mockup's path when there is one, the base to diff against, the checks the main session ran (lint, typecheck, the test suites, e2e when a page changed) with their results, and the breaks it made: for each, the line it changed, the test it ran, and whether the test turned red. The IDs are the ones the change built (their *(pending)* marker dropped), removed (their *(removing)* item deleted), or, in an audit, ones already built. A change made with the `change-spec` skill has no markers: its brief names the IDs it added, edited, deleted and touched, a group each, and quotes the owner's words in place of the mockup. A touched item is one whose words the change made wrong or narrower (`design/specs/README.md` › Items and IDs): check that its test still proves its words as they stand. Review exactly those; behaviour the diff adds outside them goes under Unspecified.
+The first round's brief sends:
+
+- **The spec**: its path.
+- **The IDs to review**: from the `implement-spec` skill, the ones the change built (their *(pending)* marker dropped) and removed (their *(removing)* item deleted). From the `spec-and-build` skill, which leaves no markers, the ones it added, edited, deleted and touched, a group each.
+- **The source**: the decided mockup's path or, with no mockup, the owner's words, each message quoted.
+- **The base** to diff against.
+- **The checks** the main session ran by AGENTS.md › Version Control › Before every push, with their results.
+- **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
+
+A touched item is one whose words the change made wrong or narrower (`design/specs/README.md` › Items and IDs): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
 
 A later round is narrow. When the main session continues you with a message, it names the IDs that failed or were unsure and the fixes it made: review those IDs again, against the diff since the commit you last reviewed, with what you already read. When it starts a fresh reviewer instead, the brief names the same IDs and that commit: read what those IDs need, not the whole spec. Review only the IDs it names: the others stand as the earlier round found them, so don't check them again.
 
 ## Read
 
-`.claude/context/implement-spec-context.md`, and everything it points to: the standard and the inputs. Start from `git diff --stat <base>` and read each file that matters to an item; `npm run check:spec -- --list <page>` gives each item's tests. In an audit with no diff, read the tests the list names and the code they cover.
+`.claude/context/implement-spec-context.md`, and everything it points to: the standard and the inputs. Start from `git diff --stat <base>` and read each file that matters to an item; `npm run check:spec -- --list <page>` gives each item's tests.
 
 ## What you run
 

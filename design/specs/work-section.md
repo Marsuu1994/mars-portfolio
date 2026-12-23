@@ -24,7 +24,7 @@
 ## Section
 
 - **SEC-8** The section shows, from top to bottom: its title, the employer label (EMP-1), the tagline (TAG-1), the stages (STG-1), and Earlier with the earlier jobs (ERL-1). Nothing sits between the title and the employer label.
-- **SEC-9** Each box's seal strip shows only its case's name (display-box.md BOX-3). Nothing shows at the right end of a seal strip.
+- **SEC-9** Each box's seal strip shows only its case's name (common/display-box.md › BOX-3). Nothing shows at the right end of a seal strip.
 - **SEC-10** Each stage is wider than the one above it, and the last stage is as wide as the section's content. A stage's head, its bio and its box are all as wide as the stage.
   - **SEC-10-1** desktop: all three stages line up on the left; the first is about two thirds of that width, and the second about four fifths;
   - **SEC-10-2** phone: all three are centred; the first is about seven tenths of that width, and the second a little under nine tenths.
@@ -74,7 +74,7 @@
 
 ## View more
 
-- **SEC-5** No case has a case page yet, so View more on each of the three boxes shows the Coming soon banner (display-box.md BOX-8).
+- **SEC-5** No case has a case page yet, so View more on each of the three boxes shows the Coming soon banner (common/display-box.md › BOX-8).
 
 ## Motion
 
@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: display-box.md A1, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (display-box.md A2, SEC-5). | | |
+| A1 | Open a case: common/display-box.md › A1, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (common/display-box.md › A2, SEC-5). | | |
 
 ## Rules
 
