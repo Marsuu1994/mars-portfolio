@@ -255,7 +255,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
       moreFrom(page, WORK_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(WORK_STAGES.length - 1);
   });
-  await test.step('details-page:A3 details-page:R3 click the brand: the home page opens at its top', async () => {
+  await test.step('details-page:A3 click the brand: the home page opens at its top', async () => {
     await page.getByRole('link', {name: HOME_LINK_LABEL}).click();
     await expect(page).toHaveURL(HOME_PATH);
     await settle(page);

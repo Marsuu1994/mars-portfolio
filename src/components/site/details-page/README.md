@@ -13,7 +13,7 @@ Each line is a component, then the part of the page it draws. Indentation says w
 ```text
 DetailPage                         the page on the page skeleton
 ├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
-│   └── BackLink                   the way back to the spot left on the home page, in the header and again at the end
+│   └── BackLink                   the way back to how far down the home page the reader was, in the header and again at the end
 └── DetailBody                     what the sheet shows
     ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
     ├── DetailHead                 the box name, the title, the description and the byline
@@ -23,7 +23,7 @@ DetailPage                         the page on the page skeleton
 
 The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it:
 
-- reads the spot the reader left, how far down the home page was scrolled, from the tab (`../../ui/spot-left`);
+- reads the spot left from the tab (`../../ui/spot-left`);
 - leads to the home page there, or, with none, to the case's section.
 
 ## The other files
@@ -39,8 +39,10 @@ The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the ho
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
 - `updatedLabel.unit.test.ts`: the byline's date.
 - `../../ui/spot-left/spotLeft.unit.test.ts`: when the spot left is kept, returned to and forgotten.
+- `../../ui/spot-left/ForgetSpotOnRestore.component.test.tsx`: the browser's Back bringing the home page back from its cache forgets the spot.
 - `e2e/details-page.spec.ts`: the journeys, and what only a real page load shows:
   - each case's address, the Not found page and the tab's title;
   - where the way back and the brand land;
   - a detail page opened in another tab, which has no spot left;
-  - the home page opening at the spot left before its scripts run.
+  - the home page opening at the spot left before its scripts run;
+  - the browser's Back bringing the home page back where it was.
