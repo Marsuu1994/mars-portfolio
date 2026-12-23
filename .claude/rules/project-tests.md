@@ -34,6 +34,7 @@ A displayed object (`.claude/rules/project-specs.md › This project's displayed
 ## Unit
 
 - **Both timezones**: every unit project runs once in `UTC` (Vercel) and once in `America/Los_Angeles` (the owner's machine).
+- **Awaited promises**: `npm run lint` catches a promise a test leaves floating.
 
 ## Component
 
