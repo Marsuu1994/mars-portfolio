@@ -13,7 +13,7 @@ Each line is a component, then the part of the page it draws. Indentation says w
 ```text
 DetailPage                         the page on the page skeleton
 ├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
-│   └── BackLink                   the way back to how far down the home page the reader was, in the header and again at the end
+│   └── BackLink                   the way back to the spot left, how far down the home page the reader was, in the header and again at the end
 └── DetailBody                     what the sheet shows
     ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
     ├── DetailHead                 the box name, the title, the description and the byline
