@@ -28,14 +28,14 @@ A drawing that moves plays on the browser's compositor, at the screen's own rate
 
 ## Lines
 
-Every firm line in a drawing carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md › Drawing lines`. How the lines look is checked by eye on the preview, not by a spec item or a test (`design/specs/README.md › Displayed objects`).
+Every firm line in a drawing (`› What is a firm line`) carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md › Drawing lines`. The owner checks how the lines look by eye on the preview, and no spec item or test does (`design/specs/README.md › Displayed objects`).
 
 ### What is a firm line
 
 - A firm line: a line, an outline or a small solid shape that would otherwise be in the page's ink.
-- Not a firm line, and never with the halo:
-  - words, which keep `--ink` and `--ink-soft`;
-  - quiet lines and notes, which keep `--ink-muted` and `--ink-faint`;
+- Not a firm line, and never with the halo (their colours: `design/design-language/themes.md › Drawing lines › Colours`):
+  - words;
+  - quiet lines and notes;
   - anything in the drawing's other colours: red, green, indigo, umber, an app icon, the paper and the wash.
 
 ### How a pen draws one
@@ -44,15 +44,16 @@ Every firm line in a drawing carries the gold halo. The colours and the halo's v
   - `paint` holds the colour, `stroke-line` or `fill-line`, or `stroke-line-strong` or `fill-line-strong` where the shape would have been `--ink` rather than `--ink-soft`, with the shape's fill;
   - `strokeWidth` is the stroke's width in the drawing's units, 0 for a solid shape with no stroke, and the entry's classes hold no width of their own;
   - `shape` holds what the halo draws the same way as the shape: its dashes, its caps, its opacity.
-- Drawing it: `Shape` (`common/Shape.tsx`), with the SVG element it is as `as` and the entry as `pen`. A firm entry can't be a `className`, and the shared helpers (`drawRect`, `drawPath`) draw through `Shape` too. `Shape` draws any other pen entry as a plain shape with its classes.
+- Drawing it: `Shape` (`common/Shape.tsx`). Its `as` prop names the SVG element to draw, such as `as="path"`, and its `pen` prop takes the entry. A firm entry can't be a `className`. The shared helpers (`drawRect`, `drawPath`) draw through `Shape` too. `Shape` draws any other pen entry as a plain shape with its classes.
 - Where: the shared pens in `common/` (`figurePen.tsx`, `drawingPen.ts`) and a drawing's own pen.
 - Held by: the ESLint rule `site/firm-pen` (`scripts/eslint/firmPen.mts`), which allows the firm colours only in `firmPen(...)`'s first argument.
 
 ### How the halo is drawn
 
-- `Shape` draws each firm shape's halo itself: eight strokes of the same shape in `--line-halo`, under it, each wider and fainter than the last, so the gold fades from the edge out. Its reaches and strengths are in `firmLine.ts`: a thin line, a thick line (1.5 wide or more) and a filled shape each glow by their own strengths.
-- Not a filter: an SVG or CSS filter on each shape made the page run out of memory on an iPhone, since WebKit keeps a picture of each filtered shape. The drawn halo costs about what the drawing does without it.
-- On the shape itself, never on a group or the whole SVG, which would light the words in it too.
+- `Shape` draws each firm shape's halo itself, under the shape: eight strokes of the same shape in `--line-halo`. Each stroke is wider and fainter than the last, so the gold fades from the edge out.
+- Strengths: the halo's reaches and strengths are in `firmLine.ts`. A thin line, a thick line (1.5 wide or more) and a filled shape each glow by their own strengths.
+- Not a filter: WebKit keeps a picture of each filtered shape, so an SVG or CSS filter on each shape made the page run out of memory on an iPhone. The drawn halo costs about what the drawing does without it.
+- Where it goes: `Shape` draws the halo on the shape itself, never on a group or the whole SVG, which would light the words in it too.
 
 ## Before you draw
 

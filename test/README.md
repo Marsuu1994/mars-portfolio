@@ -49,18 +49,25 @@ A behaviour is tested in the layer its logic lives in:
 What a unit or component test can hold is held there, never by e2e alone. e2e is the high-level check, and holds only two things:
 
 - **that a journey is wired end to end**: one test per journey, each action a `test.step` named by its ID, asserting that the action lands and the page shows it;
-- **what only a real page load shows**: the page as the server sends it, before any script runs; an address opened on a new document; what's still there after a reload.
+- **what only a real page load shows**:
+  - the page as the server sends it, before any script runs;
+  - an address opened on a new document;
+  - what's still there after a reload.
 
 A journey step may assert more as it passes, but it holds nothing a lower layer could. A break that only e2e catches is a lower-layer test missing.
 
-Each item's layer is decided before it is built. When none of the three fits an item, stop and raise it with the owner, who decides whether a new layer comes first.
+The session decides each item's layer before it builds the item. When none of the three fits an item, the session stops and raises it with the owner, who decides whether a new layer comes first.
 
 ## Every test
 
 - **Assert the outcome, not how the code reaches it**: what the reader sees — text, roles, computed styles, layout measurements, the canvas's pixels — not class names or internal calls.
-- **See it fail**: a bug fix starts with a test that fails, in the lowest layer that reproduces it, and a test for behaviour not built yet fails before the code lands. A test for behaviour that already exists is checked by breaking the code once: the test must turn red, then the code goes back.
+- **See it fail**:
+  - A bug fix starts with a test that fails, in the lowest layer that reproduces it.
+  - A test for behaviour not built yet fails before the code lands.
+  - The session checks a test for behaviour that already exists by breaking the code once: the test must turn red, then the code goes back.
 - **Await every promise a test starts**: a `userEvent` action, `expect.poll` or `expect.element` that isn't awaited never runs, and the assertion after it passes whatever the code does. `npm run lint` catches one left floating.
-- **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`. This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"): run too early, it passes whether the code works or not.
+- **Wait for the change before asserting**: an assertion runs only once the page has had its chance to change — after a frame, after a transition, with `expect.poll`.
+  - This matters most for an assertion that is already true before anything happens ("it stays", "nothing moves"). When such an assertion runs too early, it passes whether the code works or not.
 - **Never wait for what should already be there**: some items hold from the moment the page opens, such as a motion that runs or a state shown first. A test asserts each one straight after the render. A wait for one, in the test or a shared `beforeEach`, passes however late it comes.
   - What the page shows before its script runs is the first state of each client component, which only a real page load shows (`› Which layer`).
 
@@ -68,9 +75,15 @@ Each item's layer is decided before it is built. When none of the three fits an 
 
 A displayed object (`design/specs/README.md › Displayed objects`: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
 
-- **Behaviour**: whether it plays, read off its clock or its running animations (a moving drawing's Web Animations and their `currentTime`, a video's `paused` and `currentTime`, `getAnimations()`, or whether a canvas's pixels change at all), never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it.
-- **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only (`transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread). Never a measure of main-thread milliseconds, which swings from run to run.
-- **Never its content**: no test reads its parts or where they sit within it, its colours, its words, its pixels (a firework's shape, colour or size), or films it frame by frame, and no helper exists to read them. Where on the page a motion goes off, and how many of it show, is behaviour, and a test may read the canvas's pixels for it. The owner checks those by eye on the Vercel preview.
+- **Behaviour**: whether it plays, read off its clock or its running animations, never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it. The clocks and animations a test reads:
+  - a moving drawing's Web Animations and their `currentTime`;
+  - a video's `paused` and `currentTime`;
+  - `getAnimations()`;
+  - whether a canvas's pixels change at all.
+- **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only. The check is never a measure of main-thread milliseconds, which swings from run to run.
+  - Compositor-only: `transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread.
+- **Never its content**: no test reads what the object shows, as `design/specs/README.md › Displayed objects` lists it, or films it frame by frame. No helper exists to read it. The owner checks those by eye on the Vercel preview.
+  - Where on the page a motion goes off, and how many show at once, is behaviour: a test may read the canvas's pixels for it.
 
 ## Unit
 
@@ -102,7 +115,7 @@ A displayed object (`design/specs/README.md › Displayed objects`: a drawing, t
   - Playwright's `webkit` on Linux, which CI runs, is WebKit's Linux port, not Safari. It draws, plays video and crashes in its own ways, so the session traces a WebKit-only failure to its cause before it scopes the check to one engine.
 - **Any console error fails a test**, and so does a page that scrolls sideways (`test/homePage.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
-- **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).
+- **A step the spec gives for one width only** runs on that width alone, with a comment naming the journey step that leaves it out: `// On a phone there is no rail to look at or point at (J2-1, J2-3)` (`e2e/home.spec.ts`).
 
 ## Wide desktop
 
@@ -110,7 +123,7 @@ A window 1440 px wide or wider is the wide desktop, where some sections sit two 
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
-- **e2e**: a journey step in a desktop project, in either engine, calls `resizeToWideDesktop(page)` (`test/homePage.ts`), and the page stays at 1440 for the rest of its test, so the step comes last.
+- **e2e**: a journey step in a desktop project, in either engine, calls `resizeToWideDesktop(page)` (`test/homePage.ts`). The page then stays at 1440 for the rest of its test, so the step comes last.
 
 ## Copy
 
@@ -122,9 +135,9 @@ A page with a spec (`design/specs/README.md`) has an ID on every item and a sub-
 
 Every spec numbers its items from 1, so a short ID (`SEC-1`, `A8`) can stand for an item in several specs. The full ID stands for one, wherever it is written: `it('home:RL-4 home:MO-8 …')`, `test('home:J1 home:J1-1 home:J1-2 …')`, a journey's `test.step('home:A1 …')`.
 
-- **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`. A file that holds items of two specs names both, a line each, and its titles name each item by its full ID, so an ID both specs have (`product-section:A8`, `display-box:A8`) is never in doubt.
-- **Write it from the item's text**: the assertions are the outcomes the item states — its counts, caps, order and what is absent — read off the item, not off the code under test.
-- **Write tests sparingly**: the IDs one scenario can assert together share one test; split only when the layer differs or the scenario needs its own setup.
+- **Name the spec** on the test file's first line: `// Spec: design/specs/home.md`. A file that holds items of two specs names both, a line each. Its titles name each item by its full ID, so an ID both specs have (`product-section:A8`, `display-box:A8`) is never in doubt.
+- **Write it from the item's text**: the assertions are the outcomes the item states: its counts, caps, order and what is absent. The session reads them off the item, not off the code under test.
+- **Write tests sparingly**: the IDs one scenario can assert together share one test. A test is split only when the layer differs or the scenario needs its own setup.
 - **A title names only what the test proves**: for each ID in its title, the test has an assertion that fails when that item breaks. A journey step that only reaches a state names no ID.
-- **`npm run check:spec`** (CI) fails when an item no test holds, a `(bug)` item no `it.fails` holds, a title naming an ID without its spec, an ID its spec doesn't have, one still pending or a spec its file doesn't name, two specs with the same file name, an item that isn't a `(bug)` held only by an `it.fails`, an ID used twice, a sub-ID more than one level down (`ROLE-1-1-1`, `J1-1-1`) or without its item, or a doc in `design/specs/` with no IDs. A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
+- **`npm run check:spec`** (CI) fails wherever a spec and its tests disagree, and each failure's message says what is wrong (`scripts/specCoverage.mts`). A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
 - **`npm run check:spec -- --list <page>`** prints the page's items, each with where it stands (held, pending, removing, bug) and the tests holding it. CI writes the same list for every spec into the job summary.
