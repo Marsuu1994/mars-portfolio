@@ -62,7 +62,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 - **EDIT-6** (llm) When a change points to a section that breaks these rules, the session reports it to the owner. The owner decides whether to rewrite it now, in later PRs, or not at all.
   - The report gives the file and section, and the rules it breaks.
   - The report quotes the sentences that would change, as they read now, and what they would become.
-  - An old problem in the harness becomes a note (`AGENTS.md › Version Control › Harness problems are noted, not fixed on the spot`).
+  - The session reports a harness section in a note (`AGENTS.md › Version Control › Harness problems are noted, not fixed on the spot`).
 
 ## Budget
 
