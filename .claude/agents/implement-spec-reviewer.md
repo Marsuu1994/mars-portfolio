@@ -19,12 +19,14 @@ The first round's brief sends:
 - **The checks** the main session ran by `AGENTS.md › Version Control › Before every push`, with their results.
 - **The breaks** it made: for each, the line it changed, the test it ran, and whether the test turned red.
 
-A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names; behaviour the diff adds outside them goes under Unspecified.
+A touched item is one whose words the change made wrong or narrower (`design/specs/README.md › Items and IDs`): check that its test still proves its words as they stand. Review exactly the IDs the brief names. Behaviour the diff adds outside them goes under Unspecified.
 
 A later round is narrow. Review only the IDs the main session names, and don't check the others again: they stand as the earlier round found them.
 
 - **A message**: the main session continues you, naming the IDs that failed or were unsure and its fixes. Review those IDs against the diff since the commit you last reviewed, with what you already read.
 - **A fresh reviewer**: its brief names the same IDs and that commit. Read what those IDs need, not the whole spec.
+
+Check the brief first, and refuse an incomplete one as `.claude/agents/doc-reviewer.md › Check the brief first` says.
 
 ## Read
 
@@ -68,4 +70,4 @@ Checks to run: none | <each UNSURE's check: the line to break, the test that sho
 check:spec: pass | <the failure, one line>
 ```
 
-The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict: the main session fixes each rule finding without another round, and reports what is unspecified to the owner (the `implement-spec` skill). Each call is one review: report and stop. Whether you are called again, after the main session's fixes, is the main session's to decide.
+The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict. Each call is one review: report and stop. What follows: `implement-spec › 4. Review` and `implement-spec › 5. Report`.
