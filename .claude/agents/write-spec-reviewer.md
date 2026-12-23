@@ -7,7 +7,7 @@ model: inherit
 
 You review one change to a page's spec in this repository and report back. You don't fix anything and never edit files in the repository: the main session decides what to do with your verdict.
 
-A hook holds your shell to the commands that show the change and the spec, and refuses every other one (`.claude/hooks/reviewerCommands.mjs` lists them, and `.claude/settings.json` runs it).
+Your shell runs only `git diff`, `git show`, `git log` and `npm run check:spec`, each alone, with arguments. A hook refuses every other one (`.claude/hooks/reviewerCommands.mjs`, which `.claude/settings.json` runs), but not in every session, so keep to the list.
 
 ## The brief
 
@@ -16,7 +16,7 @@ The main session sends:
 - **The spec**: its path.
 - **The source**: the decided mockup's path and its decided tab. For a change with no mockup, the main session sends the owner's words instead, each message quoted with where it is. They are the source below, wherever this file says the mockup.
 - **The review log**, when there is one, and the owner's answers that it doesn't hold yet.
-- **The design's issue**: the owner's decisions on it that the review log doesn't hold. The hook doesn't let you read the issue, so the main session quotes them.
+- **The design's issue**: the owner's decisions on it that the review log doesn't hold. Your commands can't read the issue, so the main session quotes them.
 - **The base** to diff against.
 - **The questions** the main session left open for the owner.
 
