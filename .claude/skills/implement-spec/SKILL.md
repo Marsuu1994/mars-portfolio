@@ -29,28 +29,28 @@ For a harness change the build needs, such as a new test layer, follow `.claude/
 
 Then, for each item, decide before writing it:
 
-- the layer, or layers, that hold it (`test/README.md › Which layer`). When no layer fits, stop there and raise it with the owner;
-- which items share a test (`test/README.md › Spec IDs`);
+- the layer, or layers, that hold it (`.claude/rules/tests.md › Which layer`). When no layer fits, stop there and raise it with the owner;
+- which items share a test (`.claude/rules/tests.md › Spec IDs`);
 - the content it needs: a new state usually means new content in `src/content/`.
 
 ## 3. Build
 
 Item by item, or a few that share a test at a time:
 
-1. Write the test from the item's text, before the code (`test/README.md › Spec IDs`).
-2. Run it and see it fail because the item isn't built (`test/README.md › Every test`).
+1. Write the test from the item's text, before the code (`.claude/rules/tests.md › Spec IDs`).
+2. Run it and see it fail because the item isn't built (`.claude/rules/tests.md › Every test`).
 3. Build the item (`.claude/rules/site-code.md`, `.claude/rules/code-style.md`, `.claude/rules/workflow.md › UI Workflow`).
 4. Run the test until it passes, then drop the item's *(pending)* marker. For an item marked *(removing)*, delete the item, its test and the code that only it needed.
 
-A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once every item the mockup shows is built, delete the mockup (`design/README.md › Mockups`).
+A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once every item the mockup shows is built, delete the mockup (`.claude/rules/mockups.md`).
 
 ## 4. Review
 
 1. Run the checks in `.claude/rules/issues-and-prs.md › Before every push`.
 2. Check first what reviewers keep finding, each against its rule:
-   - Copy an item states is written out in its test (`test/README.md › Copy`).
-   - Every assertion was broken once and turned red (`test/README.md › Every test`). Keep a list of the breaks as you make them: the line changed, the test run, and that it turned red. The reviewer reads this list and runs nothing, so a break that isn't on it wasn't made.
-   - Each item is held in its layer (`test/README.md › Which layer`).
+   - Copy an item states is written out in its test (`.claude/rules/tests.md › Copy`).
+   - Every assertion was broken once and turned red (`.claude/rules/tests.md › Every test`). Keep a list of the breaks as you make them: the line changed, the test run, and that it turned red. The reviewer reads this list and runs nothing, so a break that isn't on it wasn't made.
+   - Each item is held in its layer (`.claude/rules/tests.md › Which layer`).
 3. Spawn the `implement-spec-reviewer` agent with its brief (`.claude/agents/implement-spec-reviewer.md › The brief`). Its checks are the ones step 1 ran, and its breaks are the list from step 2.
 4. Act on the report:
    - An item's FAIL: fix it, then search the whole diff for the same mistake and fix every instance, not only the lines the reviewer named.

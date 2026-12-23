@@ -4,13 +4,8 @@
     {
       "kind": "a rule README",
       "paths": [
-        "test/README.md",
-        "design/README.md",
-        "design/specs/README.md",
-        "design/spike/README.md",
         "design/design-language/*.md",
         "src/components/site/drawings/README.md",
-        "reviews/AGENTS.md",
         "scripts/README.md"
       ],
       "words": 1500
@@ -19,6 +14,8 @@
       "kind": "a folder map",
       "paths": [
         "README.md",
+        "test/README.md",
+        "design/README.md",
         "reviews/README.md",
         "src/components/site/*-section/README.md"
       ],
@@ -31,8 +28,7 @@
   ],
   "descriptionCharacters": 600,
   "baseline": {
-    "test/README.md": 2090,
-    "design/specs/README.md": 2670,
+    ".claude/rules/specs.md": 2670,
     "design/design-language/README.md": 3206,
     ".claude/skills/design-handoff/SKILL.md": 1134,
     ".claude/skills/implement-spec/SKILL.md": 950,

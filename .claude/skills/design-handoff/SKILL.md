@@ -21,13 +21,13 @@ Each session reads the rules below, then its own part. The briefs the sessions h
   - Two cases still reach the owner, through a message to the main session. They are a reviewer's FAIL the session thinks is wrong, and a part of the mockup that can't be built as drawn. The session carries on with the rest meanwhile.
 - **Branches**: the spec session works on `spec/<feature>` and the build session on `implement/<feature>` (`.claude/rules/issues-and-prs.md › Version Control › Branch names`). Each `create_session` call passes no `outcome_branch`, so each child creates the branch its brief names.
 - **Issues**: a handoff opens no issue unless the owner asks for one. When the design has an issue, both PRs name it, and the build PR closes it (`Closes #n`).
-- **Each child session owns its PR**, as any cloud session does (`.claude/rules/issues-and-prs.md › Version Control › Remote sessions`), and logs the owner's reviews by `reviews/AGENTS.md`.
+- **Each child session owns its PR**, as any cloud session does (`.claude/rules/issues-and-prs.md › Version Control › Remote sessions`), and logs the owner's reviews by `.claude/rules/reviews.md`.
 - **Only the owner merges the spec and build PRs**, the spec PR first.
 - **Reports go to the main session**, by `send_message` to the session ID in the brief: when the PR is open and green, after each review round the session handles, and when its part is done.
 
 ## Main session
 
-1. **Finish the design PR.** Log the owner's decision (`reviews/AGENTS.md`). The mockup keeps only the chosen design and says `final version · decided <date>` (`design/README.md › Mockups`). What the owner left to the session goes into the mockup's decisions tab and the PR description. Push, and get CI green.
+1. **Finish the design PR.** Log the owner's decision (`.claude/rules/reviews.md`). The mockup keeps only the chosen design and says `final version · decided <date>` (`.claude/rules/mockups.md`). What the owner left to the session goes into the mockup's decisions tab and the PR description. Push, and get CI green.
 2. **Merge the design PR** without asking the owner again (`.claude/rules/issues-and-prs.md › Version Control › The owner approves a merge`), so the spec session starts from `main`. Follow `.claude/rules/issues-and-prs.md › Version Control › Merge`, steps 1 to 3, and skip step 4: this session goes on.
 3. **Start the spec session** with `create_session`: `source_url` the repository, `source_revision` `main`, a title naming the feature, and the spec brief below, filled in, with this session's own ID from `get_session`.
 4. **Watch.** Keep one check-in with `send_later`, about an hour out, until the build session reports done. At each one, read each child's `status_bucket` (`get_session`) and how its last turn ended (`list_events`, kinds `result`). Steer a stalled or failed child with `send_message`, or take its part over. Cancel the check-in when the build is done.

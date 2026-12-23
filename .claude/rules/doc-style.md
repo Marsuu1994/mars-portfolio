@@ -10,7 +10,7 @@ The rules every doc in this repository follows. Docs are written for the owner t
 
 - A session that writes a doc follows these rules, and `doc-reviewer` judges the change by their IDs (`.claude/rules/workflow.md › Subagents`).
 - Each rule says who checks it. (script): `check:docs` or `check:doc-growth` checks it, and a test of that script names the rule's ID at the start of its title (`it('PLAIN-1: passes a sentence of the longest length, …')`). (llm): `doc-reviewer` judges it.
-- IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`design/specs/README.md › Items and IDs`). A Bad or Good example under a rule has no ID of its own.
+- IDs take the form `AREA-n`, and a new ID is one more than the highest in its area (`.claude/rules/specs.md › Items and IDs`). A Bad or Good example under a rule has no ID of its own.
 
 ## Each kind of doc
 
@@ -20,9 +20,8 @@ Each kind of doc has one job, and its own rules live where the last column says.
 | --- | --- | --- | --- |
 | JOB-1 | AGENTS.md | The facts and commands of the site, and where the rules live | Here |
 | JOB-2 | A folder's README | The rules for one kind of file, or a map of the folder | Here |
-| JOB-12 | A folder's AGENTS.md | The rules for agents, split from the folder's README only when its readers don't need them, as in `reviews/` | Here |
-| JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `design/specs/README.md` |
-| JOB-4 | A spike | One open question: the options, and what the owner decided | `design/spike/README.md` |
+| JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `.claude/rules/specs.md` |
+| JOB-4 | A spike | One open question: the options, and what the owner decided | `.claude/rules/spikes.md` |
 | JOB-5 | A skill | The steps of one workflow that sessions repeat | Here |
 | JOB-6 | An agent | Its brief, under the heading The brief; what it reads; and its report | Here |
 | JOB-7 | A context file | What a skill and its reviewer both read: where each rule lives, and the inputs | Here |

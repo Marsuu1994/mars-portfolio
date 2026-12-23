@@ -2,7 +2,7 @@
 // Spec: design/specs/product-section.md
 //
 // The drawing is tested for how it plays only, never for what it shows
-// (`test/README.md › Displayed objects`).
+// (`.claude/rules/site-tests.md › Displayed objects`).
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
