@@ -38,7 +38,7 @@ A displayed object (`.claude/rules/specs.md › Displayed objects`: a drawing, t
 ## Component
 
 - **Two screens**: every component test runs in `component-desktop` (a 1280 × 800 window) and in `component-phone` (390 × 844, a touch screen that can't hover). A test branches on the width where the spec's item does (`isPhone()`), so it is written once.
-- **The real stylesheet**: `test/component/setup.ts` loads `globals.css`. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount. Each test starts with:
+- **The real stylesheet**: `test/component/setup.ts` loads `globals.css`. A test changes the system's setting or reduced motion with `commands.emulateMedia`, before it renders when the component reads it once on mount. `test/component/setup.ts` starts each test with:
   - no theme picked, and the system set to light;
   - motion allowed;
   - the pointer resting in the window's top-left corner;
