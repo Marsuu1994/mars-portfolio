@@ -1,6 +1,6 @@
 # Scripts
 
-The repository's checks: what each one checks, where CI runs it, and where the rules it checks live. Each is an npm script in `package.json`.
+The repository's checks: what each one checks, where CI runs it, and where the rules it checks live. One more command writes a brief for `doc-reviewer`. Each is an npm script in `package.json`.
 
 ## Before a push
 

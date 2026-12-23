@@ -26,7 +26,7 @@ A later round is narrow. Review only the IDs the main session names, and don't c
 - **A message**: the main session continues you, naming the IDs that failed or were unsure and its fixes. Review those IDs against the diff since the commit you last reviewed, with what you already read.
 - **A fresh reviewer**: its brief names the same IDs and that commit. Read what those IDs need, not the whole spec.
 
-**Check the brief first.** If an item for this round is missing or blank, reply only `Brief missing: <the items>`, and don't review. An item the change doesn't have reads "none".
+Check the brief first, and refuse an incomplete one as `.claude/agents/doc-reviewer.md › Check the brief first` says.
 
 ## Read
 
@@ -70,4 +70,4 @@ Checks to run: none | <each UNSURE's check: the line to break, the test that sho
 check:spec: pass | <the failure, one line>
 ```
 
-The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict. Each call is one review: report and stop. What follows: `implement-spec › 4. Review`.
+The verdict is FAIL when any item or `check:spec` fails; UNSURE when none of those but an item is unsure; PASS otherwise. Rules and Unspecified don't change the verdict. Each call is one review: report and stop. What follows: `implement-spec › 4. Review` and `implement-spec › 5. Report`.

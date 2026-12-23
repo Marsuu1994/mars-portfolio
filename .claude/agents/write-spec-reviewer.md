@@ -20,7 +20,7 @@ The main session sends:
 - **The base** to diff against.
 - **The questions** the main session left open for the owner.
 
-**Check the brief first.** If an item for this round is missing or blank, reply only `Brief missing: <the items>`, and don't review. An item the change doesn't have reads "none".
+Check the brief first, and refuse an incomplete one as `.claude/agents/doc-reviewer.md › Check the brief first` says.
 
 Review the items the diff adds, edits or marks, and what the source asks for; leave the rest of the spec alone.
 
