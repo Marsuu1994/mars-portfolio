@@ -1,9 +1,13 @@
 import type {Metadata} from 'next';
+import {
+  AUTHOR_NAME,
+  TAB_TITLE_TEMPLATE,
+} from '@/components/site/page-shell/constants';
 import {cormorant, geistMono, geistSans, sourceSerif} from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mars Chu',
+  title: {default: AUTHOR_NAME, template: TAB_TITLE_TEMPLATE},
   description: 'Full-stack product engineer.',
 };
 
