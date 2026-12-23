@@ -88,7 +88,7 @@ test('details-page:A1 details-page:A3 either way back opens the home page with t
       .toBe(true);
   }
   await openDetailPage(page, slug, title);
-  // Down the page first, so landing at the top is the brand's doing
+  // Down the page first, so a way home that kept the scroll would show
   await page.evaluate(() =>
     window.scrollTo({top: document.body.scrollHeight, behavior: 'instant'}),
   );

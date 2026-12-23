@@ -316,7 +316,7 @@
  * The sheet's measures on desktop, the same in both themes: its width (two
  * thirds of the window, never under 560px, the desk sharing the last third),
  * the room inside it on either side of a section, and the gap between two
- * boxes side by side. A detail page's hero reads them to find a drawing's
+ * boxes, side by side or one above the other. A detail page's hero reads them to find a drawing's
  * width on the home page (`src/components/site/details-page/heroWidth.ts`).
  */
 :root {
