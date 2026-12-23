@@ -89,7 +89,7 @@ A design's items come from its decided mockup (what counts as decided: `design/R
   - Bad: "The current section is the last one whose start has passed a line 45% of the way down the window."
   - Good: "A section becomes the current one when it reaches the upper half of the window; at the bottom of the page, the last section is current."
 - **Each layout**: when desktop and mobile differ, the item gives each one a bullet saying what it does.
-- **No accessibility yet**: until the owner sets the site's accessibility rules, a spec says nothing about screen readers, accessible names, roles or landmarks.
+- **No accessibility yet**: until the owner sets the accessibility rules (#181), a spec says nothing about screen readers, accessible names, roles or landmarks.
 - **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the seal's stamp) and states:
   - what sets it off, and which element it plays on;
   - how long it lasts, in seconds, where a reader notices it (the stamp's 0.4 seconds);
