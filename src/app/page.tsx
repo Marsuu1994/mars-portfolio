@@ -5,6 +5,8 @@ import {WorkSection} from '@/components/site/work-section/WorkSection';
 import {HomeChrome} from '@/components/site/page-shell/HomeChrome';
 import {PageSkeleton} from '@/components/site/page-shell/PageSkeleton';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {ForgetSpotOnRestore} from '@/components/ui/spot-left/ForgetSpotOnRestore';
+import {OpenAtSpotLeft} from '@/components/ui/spot-left/OpenAtSpotLeft';
 import {
   EARLIER_JOBS,
   EARLIER_LABEL,
@@ -90,8 +92,13 @@ export default function HomePage() {
         <HomeChrome sections={SECTIONS}>{sheet}</HomeChrome>
       )}
     >
+      {/* The browser's Back restoring the page forgets the spot left */}
+      <ForgetSpotOnRestore />
       {/* The one Coming soon banner every display box on the page shares */}
       <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
+      {/* Back from a detail page: open where the reader left, before the
+          first paint; it comes last so the page above it is laid out */}
+      <OpenAtSpotLeft />
     </PageSkeleton>
   );
 }

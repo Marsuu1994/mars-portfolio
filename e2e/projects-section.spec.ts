@@ -3,8 +3,10 @@
 // The Projects section's journeys, on the home page. Everything else is held
 // by the component and unit tests (`test/README.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
+import {detailHref} from '../src/content/details';
 import {SECTIONS} from '../src/content/sections';
 import {
+  caseOfBox,
   isPhone,
   openHomePage,
   resizeToWideDesktop,
@@ -46,15 +48,23 @@ test('projects-section:J1 projects-section:J1-1 projects-section:J1-2 projects-s
     await expect(page.getByRole('button', {name: 'View all'})).toHaveCount(0);
   });
 
-  await test.step('projects-section:A1 click View more on the Ideas Library box: the Coming soon banner shows', async () => {
+  await test.step('projects-section:A1 click View more on the third box: its project’s detail page opens', async () => {
+    const {slug, title} = caseOfBox(IDEA_LIBRARY);
     await box(page, IDEA_LIBRARY)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL(detailHref(slug));
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: title,
+      }),
+    ).toBeVisible();
   });
 
   // The wide desktop, last: the page stays at 1440 for the checks every test ends with
   if (isPhone(page)) return;
+  await page.goBack();
   await test.step('in a window 1440 px wide, the boxes sit two to a row', async () => {
     await resizeToWideDesktop(page);
     await expect

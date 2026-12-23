@@ -23,7 +23,7 @@ export const DetailHeader = ({sectionHref, backLabel}: DetailHeaderProps) => (
           aria-hidden="true"
           className="mr-1 ml-1.5 h-4 w-px shrink-0 bg-hairline"
         />
-        <BackLink href={sectionHref} className="text-[14px]">
+        <BackLink sectionHref={sectionHref} className="text-[14px]">
           {backLabel}
         </BackLink>
       </>

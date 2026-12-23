@@ -13,7 +13,7 @@ Each line is a component, then the part of the page it draws. Indentation says w
 ```text
 DetailPage                         the page on the page skeleton
 ├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
-│   └── BackLink                   the way back, a link to the home page, in the header and again at the end
+│   └── BackLink                   the way back to the spot left on the home page, in the header and again at the end
 └── DetailBody                     what the sheet shows
     ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
     ├── DetailHead                 the box name, the title, the description and the byline
@@ -21,13 +21,13 @@ DetailPage                         the page on the page skeleton
     └── BackLink
 ```
 
-The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server.
+The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it reads the spot the reader left on the home page from the tab (`../../ui/spot-left`). It leads to the home page there, or, with none, to the case's section.
 
 ## The other files
 
 - `heroWidth.ts`: how wide the case's drawing shows on the home page, as the CSS variables the hero's width reads (`HERO_WIDTH` in `constants.ts`).
 - `updatedLabel.ts`: the byline's date, from the day the page was last updated.
-- `constants.ts`: the byline's author, the room above the hero, the hero's width and height, and more from's frames.
+- `constants.ts`: the letter on the byline's avatar, the room above the hero, the hero's width and height and the home page's measures it reads, and more from's frames.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 
 ## Tests
@@ -35,4 +35,8 @@ The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the ho
 - `DetailPage.component.test.tsx`: the spec's items on a desktop and a phone screen, and the page skeleton's on a detail page.
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
 - `updatedLabel.unit.test.ts`: the byline's date.
-- `e2e/details-page.spec.ts`: the Not found page, the tab's title, and where the way back and the brand land.
+- `../../ui/spot-left/spotLeft.unit.test.ts`: when the spot left is kept, returned to and forgotten.
+- `e2e/details-page.spec.ts`: the journeys, and what only a real page load shows:
+  - each case's address, the Not found page and the tab's title;
+  - where the way back and the brand land;
+  - the spot left in another tab, and before the page's scripts run.

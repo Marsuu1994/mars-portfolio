@@ -24,7 +24,10 @@ ProjectsSection                    the section: title line, tagline, the project
 │           └── BoxText            ../../ui/display-box: the title, View more and the description
 ```
 
-Every component here renders on the server. View more and View all are the display box's own client component, and show the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections.
+Every component here renders on the server. View more and View all are the display box's own client component:
+
+- View more is a link to the project's detail page that keeps the spot the reader leaves (`../../ui/spot-left`).
+- View all shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections.
 
 ## The other files
 

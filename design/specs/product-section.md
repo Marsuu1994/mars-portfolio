@@ -18,7 +18,7 @@
 - Section card: a display box (`design/specs/common/display-box.md`) holding up to three cases (R6). The case, the carousel, the peek and the position are the display box's terms.
 - Case (`design/specs/common/display-box.md`): each card holds one for now. A case's title, description and drawing are the owner's to write.
 - View more: the link to a case's detail page (`design/specs/common/display-box.md`).
-- Detail page: a case's own page. It isn't designed yet (#14), so the Coming soon banner (`design/specs/common/display-box.md`) stands in for it.
+- Detail page: a case's own page (`design/specs/details-page.md`).
 - Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, which moves. How it plays is in `design/specs/drawings/spec-bound-autonomy-drawing.md`.
 
 ## Section
@@ -61,7 +61,7 @@
 
 ### Text
 
-- **TXT-6** No case has a detail page yet, so View more on every card shows the Coming soon banner (`design/specs/common/display-box.md › BOX-8`).
+- **TXT-6** View more on every card opens its case's detail page (`design/specs/common/display-box.md › BOX-8-1`, `design/specs/details-page.md › ADDR-1`).
 
 ## Motion
 
@@ -73,7 +73,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A8 | Open a case: `design/specs/common/display-box.md › A1`, which isn't built for the product section yet. Until a case has its own detail page, View more shows the Coming soon banner instead (`design/specs/common/display-box.md › A2`, TXT-6). | | |
+| A8 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (TXT-6, `design/specs/details-page.md › A4`). | | |
 | A9 | Watch the demo | scroll the demo video into the window | the first time half of it is in the window, it plays from the start (DEMO-4). Scrolling it out pauses it, and scrolling it back goes on (DEMO-5) |
 | A10 | Watch the demo again | click the Replay button, once the demo video has ended | the Replay button goes, and the video plays again from the start. When it ends, the Replay button shows again (DEMO-6) |
 | A11 | Start the demo when the system asks for reduced motion | click the Play button | the Play button goes, and the video plays from the start. When it ends, the Replay button shows (DEMO-6) |
@@ -86,7 +86,7 @@
 
 - **J5 Looking at the cases - desktop**:
   - **J5-1** open the home page and scroll to Mars Workbench: every card shows its one case, its whole drawing with no peek, arrow or position (R6)
-  - **J5-2** click View more on the Engineering card (A8): the Coming soon banner shows (TXT-6)
+  - **J5-2** click View more on the second card (A8): its case's detail page opens (TXT-6)
 - **J6 Looking at the cases - mobile**: J5 on a phone, with the same steps.
 - **J3 Watching the demo - desktop**:
   - **J3-1** open the home page and scroll to Mars Workbench, until the demo video is in the window (A9): the desktop version plays from the start

@@ -21,7 +21,7 @@ import {
   banners,
   boxParts,
   displayBox,
-  pressViewMore,
+  viewMore,
 } from '../../../../test/component/displayBox';
 import {mostMotionsDuring} from '../../../../test/component/productSection';
 import {resizeToWideDesktop} from '../../../../test/component/wideDesktop';
@@ -593,12 +593,11 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {
-    for (const name of BOX_NAMES) {
-      pressViewMore(name);
-      await expect.poll(() => banners().length).toBe(1);
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-    }
+  it("work-section:SEC-5 View more on each of the three boxes leads to its case's detail page", () => {
+    const slugs = ['risk-dashboard', 'email-v2', 'commerce-center'];
+    expect(BOX_NAMES.map(name => viewMore(name).getAttribute('href'))).toEqual(
+      slugs.map(slug => `/details/${slug}`),
+    );
   });
 
   it('work-section:MO-3 nothing in Work moves on its own: the employer label, the stages, the level arrows, the figures and the earlier jobs are already there as the section scrolls into view', async () => {
