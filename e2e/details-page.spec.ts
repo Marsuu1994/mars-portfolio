@@ -386,7 +386,7 @@ test.describe('the theme picked, before React runs', () => {
       await page.waitForLoadState('domcontentloaded');
       return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
     };
-    await test.step('details-page:A4 click View more on Work’s second box: its case’s page is in ink from its first paint', async () => {
+    await test.step('page-skeleton:ST-4-1 click View more on Work’s second box: its case’s page is in ink from its first paint', async () => {
       await openFromBox(page, WORK, SECOND_STAGE.name);
       await expect(page).toHaveURL(detailHref(SECOND_STAGE.cases[0].slug));
       expect(await themeWhenRead()).toBe('ink');
