@@ -45,6 +45,7 @@ import {
   sectionTitle,
   tooltip,
   transitionsOnPage,
+  transitionsStartedBy,
 } from '../../test/component/homePage';
 
 const [ABOUT, WORKBENCH, PROJECTS, WORK, CONTACT] = SECTIONS;
@@ -458,10 +459,12 @@ describe('home page', () => {
     });
 
     it('page-skeleton:MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
-      await userEvent.click(seal());
-      const fades = motionsOnPage().filter(
-        ({name}) => name === 'background-color' || name === 'color',
-      );
+      // Pointed at first, so the seal's own change on pointing has played out
+      await userEvent.hover(seal());
+      await expect.poll(transitionsOnPage).toEqual([]);
+      const fades = (
+        await transitionsStartedBy(() => userEvent.click(seal()))
+      ).filter(({name}) => name === 'background-color' || name === 'color');
       expect(fades.length).toBeGreaterThan(5);
       expect(new Set(fades.map(({duration}) => duration))).toEqual(
         new Set([450]),

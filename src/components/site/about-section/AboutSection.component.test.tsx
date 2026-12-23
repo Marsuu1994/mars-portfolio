@@ -27,6 +27,7 @@ import {
   scrollToInstantly,
   seal,
   sectionTitle,
+  transitionsStartedBy,
 } from '../../../../test/component/homePage';
 import {wait} from '../../../../test/component/productSection';
 import {
@@ -557,16 +558,12 @@ describe('About section', () => {
         washLetters: getComputedStyle(roleWord(WASHED)).backgroundColor,
       });
       const paper = colours();
-      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`).
-      // Its transitions are counted as they start, as a slow click can
-      // outlast the fade itself.
-      const fadedProperties: string[] = [];
-      (aboutName() as HTMLElement).addEventListener(
-        'transitionrun',
-        ({propertyName}) => fadedProperties.push(propertyName),
+      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`)
+      const nameFades = await transitionsStartedBy(
+        () => userEvent.click(seal()),
+        aboutName(),
       );
-      await userEvent.click(seal());
-      await expect.poll(() => fadedProperties).toContain('color');
+      expect(nameFades.map(({name}) => name)).toContain('color');
       await expect.poll(pageIsInk).toBe(true);
       await wait(600);
       const ink = colours();
