@@ -557,13 +557,16 @@ describe('About section', () => {
         washLetters: getComputedStyle(roleWord(WASHED)).backgroundColor,
       });
       const paper = colours();
+      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`).
+      // Its transitions are counted as they start, as a slow click can
+      // outlast the fade itself.
+      const fadedProperties: string[] = [];
+      (aboutName() as HTMLElement).addEventListener(
+        'transitionrun',
+        ({propertyName}) => fadedProperties.push(propertyName),
+      );
       await userEvent.click(seal());
-      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`)
-      expect(
-        aboutName()
-          .getAnimations()
-          .map(animation => (animation as CSSTransition).transitionProperty),
-      ).toContain('color');
+      await expect.poll(() => fadedProperties).toContain('color');
       await expect.poll(pageIsInk).toBe(true);
       await wait(600);
       const ink = colours();
