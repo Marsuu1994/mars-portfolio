@@ -1,4 +1,5 @@
 // Spec: design/specs/common/display-box.md
+// Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -30,6 +31,7 @@ import {
   mostMotionsDuring,
   wait,
 } from '../../../../test/component/productSection';
+import {SPOT_KEY} from '../spot-left/constants';
 import {ComingSoonBanner} from './ComingSoonBanner';
 import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 import {DisplayBox} from './DisplayBox';
@@ -390,6 +392,27 @@ describe('display box', () => {
       expect(page.getByRole('link', {name: 'View more'}).elements()).toEqual([
         viewMore(WITH_PAGE),
       ]);
+    });
+
+    it('home:R4 clicking View more on a box with a page of its own keeps how far down the page was', async () => {
+      await renderBoxes();
+      // Room above the boxes, so View more sits well down the page
+      document.body.style.paddingTop = `${window.innerHeight}px`;
+      try {
+        viewMore(WITH_PAGE).scrollIntoView({
+          block: 'center',
+          behavior: 'instant',
+        });
+        await nextFrames(2);
+        const spot = window.scrollY;
+        expect(spot).toBeGreaterThan(0);
+
+        await userEvent.click(viewMore(WITH_PAGE));
+        expect(sessionStorage.getItem(SPOT_KEY)).toBe(String(Math.round(spot)));
+      } finally {
+        document.body.style.paddingTop = '';
+        sessionStorage.removeItem(SPOT_KEY);
+      }
     });
   });
 

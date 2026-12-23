@@ -1,11 +1,12 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/home.md
 import {describe, expect, it} from 'vitest';
 import {RETURN_KEY, SPOT_KEY} from './constants';
 import {askToReturnToSpot, rememberSpot, takeSpotToReturnTo} from './spotLeft';
 import {memoryStorage} from '../../../../test/memoryStorage';
 
 describe('the spot left', () => {
-  it('details-page:A1 details-page:R3 the home page opens at the spot left only when a way back asked for it, and once', () => {
+  it('details-page:A1 home:R5 the home page opens at the spot left only when a way back asked for it, and once', () => {
     const storage = memoryStorage();
     // No spot: the way back goes to the section instead
     expect(askToReturnToSpot(storage)).toBe(false);
@@ -20,7 +21,7 @@ describe('the spot left', () => {
     expect(askToReturnToSpot(storage)).toBe(false);
   });
 
-  it('details-page:R3 a visit to the home page no way back asked for opens as usual, and forgets the spot', () => {
+  it('home:R5 a visit to the home page no way back asked for opens as usual, and forgets the spot', () => {
     const storage = memoryStorage();
     rememberSpot(storage, 500);
     expect(takeSpotToReturnTo(storage, SPOT_KEY, RETURN_KEY)).toBeNull();
@@ -28,7 +29,7 @@ describe('the spot left', () => {
     expect(askToReturnToSpot(storage)).toBe(false);
   });
 
-  it('details-page:A1 a newer spot replaces the older one', () => {
+  it('a newer spot replaces the older one', () => {
     const storage = memoryStorage();
     rememberSpot(storage, 300);
     rememberSpot(storage, 900);

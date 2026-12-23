@@ -7,7 +7,7 @@
 - Not found page: the page the site shows at an address it doesn't have.
 - The case's section: the section of the home page whose box shows the case.
 - Way back: a link from a detail page back to the home page, named after the case's section.
-- Spot you left: how far down the home page was scrolled when you clicked View more there.
+- Spot you left: how far down the home page you were when you left it from View more (`design/specs/home.md › R4`).
 - Page skeleton: what a detail page is built on, the header, the sheet, the fireworks, the themes and the seal (`design/specs/common/page-skeleton.md`).
 - Box name: the name on the case's box's seal strip, without a project's stage.
 - Size on the home page: how wide the case's drawing shows in its box on the home page. It changes with the window.
@@ -44,6 +44,9 @@
   - **PG-4-2** never wider than one and a half columns, and never past the sheet's margins;
   - **PG-4-3** never taller than about seven tenths of the window on desktop, or six tenths of the screen on a phone. A drawing that reaches that height narrows to keep it, and stays centred;
   - **PG-4-4** on a phone, as wide as the column.
+- **PG-5** A detail page opens at its top:
+  - **PG-5-1** from View more on its box on the home page (`design/specs/common/display-box.md › A1`);
+  - **PG-5-2** from more from on another detail page (A2).
 
 ## Way back
 
@@ -69,26 +72,24 @@
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
 | A1 | Go back to the home page | click either way back (BACK-1) | the home page opens at the spot you left, at once, with no scrolling. With no spot left, as when the page was opened from a link in a new tab, the case's section's title sits just below the header (`design/specs/home.md › SEC-9-3`) |
-| A2 | Read another case | click a case under more from | its page opens at its top (MORE-3) |
+| A2 | Read another case | click a case under more from | its page opens (MORE-3), at its top (PG-5-2) |
 | A3 | Go to the home page | click the brand (`design/specs/common/page-skeleton.md › HD-2-1`) | the home page opens at its top |
-| A4 | Open a case's page | click View more on its box on the home page | its detail page opens at its top (`design/specs/common/display-box.md › BOX-8-1`, ADDR-1) |
 | A5 | Go back with the browser | press the browser's Back, or swipe back on a phone, on a page View more opened | the home page shows again where it was |
 
 ## Rules
 
 - **R1** Going from case to case under more from keeps the spot you left: either way back still leads to it.
 - **R2** The spot you left is kept only in the tab you left it in: a detail page opened in another tab has none.
-- **R3** The spot you left is forgotten whenever the home page opens again in that tab, whether a way back opened it or not.
 
 ## Journeys
 
 - **J1 Reading the cases - desktop**:
-  - **J1-1** open the home page, scroll to the product section and click View more on the second card (A4). Its case's detail page opens at its top, with the hero, then the head below it
+  - **J1-1** open the home page, scroll to the product section and click View more on the second card (`design/specs/product-section.md › A8`). Its case's detail page opens at its top (PG-5-1), with the hero, then the head below it
   - **J1-2** scroll to the end: more from shows the section's other three cases, under its heading for the product section (MORE-1, MORE-2)
-  - **J1-3** click the last case under more from (A2): its page opens at its top
+  - **J1-3** click the last case under more from (A2): its page opens at its top (PG-5-2)
   - **J1-4** click the way back in the header (A1): the home page opens at the spot left in J1-1, though J1-3 went to another case (R1)
-  - **J1-5** scroll to Projects and click View more on the second project's box (A4): its detail page opens. More from shows the other three projects under its heading for Projects
-  - **J1-6** click the way back at the page's end (A1): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the second box (A4): its case's detail page opens, and more from shows Work's other two cases under its heading for Work
+  - **J1-5** scroll to Projects and click View more on the second project's box (`design/specs/projects-section.md › A1`): its detail page opens. More from shows the other three projects under its heading for Projects
+  - **J1-6** click the way back at the page's end (A1): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the second box (`design/specs/work-section.md › A1`): its case's detail page opens, and more from shows Work's other two cases under its heading for Work
   - **J1-7** click the brand (A3): the home page opens at its top
   - **J1-8** open a Work case's detail page from its address and click the way back (A1): the home page opens with Work's title just below the header
 - **J2 Reading the cases - mobile**: J1 on a phone, with the same steps.

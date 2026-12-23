@@ -1,5 +1,6 @@
 // Spec: design/specs/details-page.md
 // Spec: design/specs/common/page-skeleton.md
+// Spec: design/specs/home.md
 //
 // The detail pages' journeys, plus what only a real page load shows: each
 // case's address, one no case has, the page's tab, where the way back and the
@@ -173,7 +174,6 @@ const expectOpenedAtTop = async (
   await expect(page).toHaveURL(detailHref(slug));
   const heading = page.getByRole('heading', {level: 1, name: title});
   await expect(heading).toBeVisible();
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   // The hero above the head, once the page is laid out
   const hero = page.getByRole('main').getByRole('figure').first();
   await expect
@@ -183,7 +183,10 @@ const expectOpenedAtTop = async (
       return heroBox!.y + heroBox!.height <= headBox!.y;
     })
     .toBe(true);
+  // At its top once React runs too, so a scroll its scripts make shows
   await waitUntilRunning(page);
+  await settle(page);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 };
 
 /** Wait until the home page is open at the spot left */
@@ -228,7 +231,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
 }) => {
   await openRunningHomePage(page);
   let spot = 0;
-  await test.step('details-page:A4 click View more on the second card: its case’s page opens at its top, the hero above the head', async () => {
+  await test.step('details-page:PG-5 details-page:PG-5-1 click View more on the second card: its case’s page opens at its top, the hero above the head', async () => {
     spot = await openFromBox(page, WORKBENCH, SECOND_CARD.name);
     expect(spot).toBeGreaterThan(0);
     await expectOpenedAtTop(page, SECOND_CARD.cases[0]);
@@ -238,7 +241,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await more.scrollIntoViewIfNeeded();
     await expect(more.getByRole('link')).toHaveCount(SECTION_CARDS.length - 1);
   });
-  await test.step('details-page:A2 click the last case under more from: its page opens at its top', async () => {
+  await test.step('details-page:A2 details-page:PG-5 details-page:PG-5-2 click the last case under more from: its page opens at its top', async () => {
     await moreFrom(page, WORKBENCH_GROUP.moreHeading)
       .getByRole('link')
       .last()
@@ -249,7 +252,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await wayBack(page, WORKBENCH_GROUP.backLabel).click();
     await expectAtSpot(page, spot);
   });
-  await test.step('details-page:A4 click View more on the second project’s box: its page opens, with the other three projects', async () => {
+  await test.step('click View more on the second project’s box: its page opens, with the other three projects', async () => {
     await waitUntilRunning(page);
     spot = await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
     await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
@@ -257,7 +260,7 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
       moreFrom(page, PROJECTS_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(PROJECTS.length - 1);
   });
-  await test.step('details-page:A1 details-page:A4 click the way back at the page’s end: the home page opens at the spot left; then View more on Work’s second box: its page opens, with Work’s other two cases', async () => {
+  await test.step('details-page:A1 click the way back at the page’s end: the home page opens at the spot left; then View more on Work’s second box: its page opens, with Work’s other two cases', async () => {
     await wayBackAtEnd(page, PROJECTS_GROUP.backLabel).click();
     await expectAtSpot(page, spot);
     await waitUntilRunning(page);
@@ -273,8 +276,8 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await settle(page);
     expect(await scrollTop(page)).toBe(0);
   });
-  // The brand's visit forgot the spot from Work's box (R3), so this way back has none
-  await test.step('details-page:A1 details-page:R3 open a Work case’s page from its address and click the way back: the home page opens with Work’s title just below the header', async () => {
+  // The brand's visit forgot the spot from Work's box (home:R5), so this way back has none
+  await test.step('details-page:A1 home:R5 open a Work case’s page from its address and click the way back: the home page opens with Work’s title just below the header', async () => {
     await page.goto(detailHref(FIRST_STAGE.cases[0].slug));
     await waitUntilRunning(page);
     await wayBack(page, WORK_GROUP.backLabel).click();

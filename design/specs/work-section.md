@@ -84,7 +84,7 @@
 
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
-| A1 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (SEC-5, `design/specs/details-page.md › A4`). | | |
+| A1 | Open a case: `design/specs/common/display-box.md › A1`. View more opens the case's detail page (SEC-5). | | |
 
 ## Rules
 
