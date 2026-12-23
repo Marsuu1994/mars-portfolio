@@ -25,7 +25,7 @@ Sections, in order:
   - a built part: its doc;
   - a section with a spec of its own: that spec.
 - **States**: the page's states, and what the screen shows in each.
-- **One section per area of the screen**, named as Context names it — what it shows: its parts and what each one marks. Every number says what it counts, every list its order.
+- **One section per area of the screen**, named as Context names it. It says what the area shows: its parts and what each one marks. Every number says what it counts, every list its order.
 - **Actions**: a table of `ID · Action · Where & how · Result`. Where & how is a verb and a place: "click a section link in the header".
 - **Rules**: the limits on the actions.
 - **Journeys**: how the page is used day to day, as a chain of action IDs, on the usual path only, where nothing goes wrong.

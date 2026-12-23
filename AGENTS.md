@@ -21,7 +21,7 @@ Directory responsibilities only — for concrete file and component names, read 
 ```text
 src/
 ├── app/                           # Routes, the root layout, globals.css (the two themes)
-├── content/                       # The site's content: each section's text, metadata and figures
+├── content/                       # The site's content: each section's text and metadata, and which figure each case shows
 └── components/                    # Two layers (Component placement)
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
@@ -145,7 +145,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 ## Page structure
 
 - **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.**
-  - Content (a case's text, its metadata, its figure) lives in files in `src/content/`, not in components. A page component takes it as props.
+  - Content (a case's text, its metadata, which figure it shows) lives in files in `src/content/`, not in components. A page component takes it as props.
   - Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
 - **Component placement**: `src/components/` has two layers, decided by imports.
@@ -166,7 +166,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - Identical type shapes collapse to one, and shapes sharing a core extend a base.
 - Each component has a file of its own, named after it (ESLint checks one component per file). Components that belong together go in one kebab-case folder, named for the group. A small block that needs its parent's variables is a render function inside the parent, not a component.
 - Props are explicitly typed, preferably with an `interface`.
-- **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does; a variable or parameter — callback parameters included — says what it holds. Full words only: `id` and `prev` (setState updater) are fine, single letters are linted (allowed ones in `eslint.config.mjs`).
+- **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does. A variable or parameter, callback parameters included, says what it holds. Full words only: `id` and `prev` (setState updater) are fine. ESLint flags single letters, except those `eslint.config.mjs` allows.
 - **A workaround is the last resort**: code that only gets around someone else's bug.
   - Before writing one, the session tries a fix in its own code or a newer version of the dependency.
   - A new one goes under For Mars to confirm in the PR description, with what the session tried first.

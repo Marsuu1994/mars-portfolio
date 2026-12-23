@@ -41,11 +41,16 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--rainbow-blue` | `#1c7ed6` | 4.0 / 3.4 | `#4dabf7` | 6.4 / 7.1 | …blue… |
 | `--rainbow-violet` | `#7048e8` | 5.3 / 4.5 | `#b197fc` | 6.6 / 7.3 | …to violet |
 
-Indigo and umber are the two tints of 浅绛, used by the Work section's complexity figures. The red in ink, `--accent`, is 3.6:1 on the sheet, and 3.5:1 on a card: it is only for dots, lines and fills, never text. Red text, such as a display box's View more at 12px, is `--accent-text`: the same red in paper, and in ink `#e8695a`, the same red made lighter, at 5.0:1 on the sheet and 4.8:1 on a card. On a card, `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
+Indigo and umber are the two tints of 浅绛, used by the Work section's complexity figures.
+
+- `--accent`, the red in ink: 3.6:1 on the sheet and 3.5:1 on a card, so it is only for dots, lines and fills, never text.
+- `--accent-text`: red text, such as a display box's View more at 12px. It is the same red in paper. In ink it is `#e8695a`, the same red made lighter, at 5.0:1 on the sheet and 4.8:1 on a card.
+- On a card: `--ink` is 17.0:1 in paper and 12.6:1 in ink, `--ink-soft` 10.9:1 and 9.6:1, and `--ink-muted` 5.6:1 and 5.2:1.
 
 The gold and the rainbow are About's two touches of colour, on its role words only:
 
-- The Colour rules allow them ("a design may refine a detail, such as the role words in About"). The role word perfectionist's guide lines are the accent's red, faded, not a colour of their own.
+- The Colour rules allow them ("a design may refine a detail, such as the role words in About").
+- The guide lines under the role word perfectionist are the accent's red, faded, not a colour of their own.
 - Both show only through the letters, in gradients (`text-gold`, `text-rainbow` in `globals.css`).
 - In paper they are darker than the v1 mockup drew them, so that each reads at 3.9:1 or more on the sheet. In ink they are v1's.
 

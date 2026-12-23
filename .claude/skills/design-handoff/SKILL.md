@@ -39,7 +39,7 @@ Each session reads the rules below, then its own part. The briefs the sessions h
    - Its questions for the owner are decided (`› No questions`).
    - Its report to the owner becomes the PR description and the report to the main session.
    - Where the skill sends open questions to an issue, the spec PR's description holds the decisions instead.
-2. **Open the spec PR** against `main`, ready for review. At the top, the decided mockup's raw.githack link on `main`. Then the items added and marked *(removing)*, by ID; the reviewer's verdict; and `For Mars to confirm`.
+2. **Open the spec PR** against `main`, ready for review. Its description opens with the decided mockup's raw.githack link on `main`, then lists the items added and marked *(removing)*, by ID, the reviewer's verdict and `For Mars to confirm`.
 3. **Start the build session** with `create_session`: `source_url` the repository, `source_revision` `spec/<feature>`, a title naming the feature, and the build brief below, filled in. Without a `create_session` tool, send the filled brief to the main session, which starts it.
 4. **Report** to the main session: the spec PR, the build session's ID, and the decisions.
 5. **Keep the build in step.** After the build session has started, send it a message after every push to the spec branch, such as a review fix, asking it to merge the spec branch in. When the owner merges the spec PR, tell the build session too.

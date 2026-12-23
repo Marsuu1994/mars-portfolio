@@ -122,7 +122,7 @@ A displayed object (`design/specs/README.md › Displayed objects`: a drawing, t
 A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md › Widths`). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
-- **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back; the setup puts the window back at 1280 after the test.
+- **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back. The setup puts the window back at 1280 after the test.
 - **e2e**: a journey step in a desktop project, in either engine, calls `resizeToWideDesktop(page)` (`test/homePage.ts`). The page then stays at 1440 for the rest of its test, so the step comes last.
 
 ## Copy
@@ -139,5 +139,5 @@ Every spec numbers its items from 1, so a short ID (`SEC-1`, `A8`) can stand for
 - **Write it from the item's text**: the assertions are the outcomes the item states: its counts, caps, order and what is absent. The session reads them off the item, not off the code under test.
 - **Write tests sparingly**: the IDs one scenario can assert together share one test. A test is split only when the layer differs or the scenario needs its own setup.
 - **A title names only what the test proves**: for each ID in its title, the test has an assertion that fails when that item breaks. A journey step that only reaches a state names no ID.
-- **`npm run check:spec`** (CI) fails wherever a spec and its tests disagree, and each failure's message says what is wrong (`scripts/specCoverage.mts`). A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
+- **`npm run check:spec`** (CI) checks every spec and the tests that name its items, and each failure's message says what is wrong (`scripts/specCoverage.mts`). A skipped or commented-out test holds nothing, and a `describe.skip` fails the check, since the tests inside would still count.
 - **`npm run check:spec -- --list <page>`** prints the page's items, each with where it stands (held, pending, removing, bug) and the tests holding it. CI writes the same list for every spec into the job summary.
