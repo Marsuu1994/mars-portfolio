@@ -2,14 +2,21 @@
  * This hook holds three reviewer agents to reading: write-spec-reviewer,
  * implement-spec-reviewer and doc-reviewer. `.claude/settings.json`
  * wires this script as a PreToolUse hook. Claude Code runs it before every
- * shell command of every session in this repository, with the call as JSON
- * on standard input. It refuses the command when the script exits with 2.
+ * shell command of a session opened on this repository alone, with the call
+ * as JSON on standard input. It refuses the command when the script exits
+ * with 2.
  *
  * The hook lets a command through at once when its caller is none of the
  * three reviewers. A reviewer may run only its own commands in the list
  * below, which show the change or run its check. The hook refuses any other
  * command and gives that list as the reason, so the reviewer can't run a
  * test, a build or a browser.
+ *
+ * Claude Code doesn't run this hook in a claude.ai project's cloud thread, or
+ * in a cloud session with several repositories. There, only the reviewer's own
+ * definition in `.claude/agents/` tells it what it may run. So a change to the
+ * list below changes those definitions too.
+ * https://code.claude.com/docs/en/settings#settings-in-cloud-sessions
  *
  * Workaround (Claude Code): the hook lives in the project's settings, not in
  * each reviewer's own frontmatter. In a cloud session, Claude Code never ran

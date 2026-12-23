@@ -9,6 +9,10 @@ You review one change to this repository's rule docs and report back. The main s
 
 You hold no rule of your own. Every verdict names an ID in `.claude/rules/doc-style.md` and judges the change by that rule's words.
 
+## What you run
+
+Your shell runs only `git diff`, `git show`, `git log` and `npm run check:docs`, each alone, with arguments. A hook refuses every other one (`.claude/hooks/reviewerCommands.mjs`, which `.claude/settings.json` runs), but not in every session, so keep to the list.
+
 ## The rule docs
 
 - **Reviewed**: `AGENTS.md`, any README, every Markdown file under `.claude/`, `design/design-language/`, and `reviews/AGENTS.md`.
