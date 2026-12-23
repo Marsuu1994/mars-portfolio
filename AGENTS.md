@@ -222,8 +222,9 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - `implement/`: the implementation PR that follows a spec PR (`implement-spec`).
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
-- **The harness is frozen** until the owner lifts the freeze: the rules, skills, agents, check scripts and CI don't change. A session that finds a problem in the harness comments on the `Harness notes` issue and goes on with its task, without asking the owner.
-  - What a doc says about the code, such as a README's list of test helpers, isn't frozen: it still follows the code.
+- **Harness problems are noted, not fixed on the spot.** The harness is the rules, skills, agents, check scripts and CI. A session that finds a problem in it comments on the `Harness notes` issue and goes on with its task, without asking the owner.
+  - The owner reads the notes when they have time and decides what to change.
+  - What a doc says about the code, such as a README's list of test helpers, is updated with the code, not noted.
   - A note says where the problem is, what happened, the change it suggests, and the PR where the session met it.
   - The session reads the earlier notes first. When one already names the problem, the new note says so, and the session tells the owner in its last report.
   - The session changes the harness on the spot only when the task can't go on without the change, or when the rule would make the work wrong. The owner can also ask for a change.
