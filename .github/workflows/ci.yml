@@ -60,7 +60,7 @@ jobs:
         with:
           install: 'false'
       # Dependency-free script: every theme must declare the same CSS
-      # custom properties (`AGENTS.md › Themes`).
+      # custom properties (`.claude/rules/site-code.md › Themes`).
       - name: Check theme variables
         run: npm run check:themes
 

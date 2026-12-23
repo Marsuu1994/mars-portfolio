@@ -2,7 +2,7 @@
 
 What the `write-spec` and `spec-and-build` skills read to write a spec change, and what the `write-spec-reviewer` agent reads to check it.
 
-This file points to where each rule lives (`AGENTS.md › Adding a rule`) and says how to read the inputs. What the skills and the agent each do is in their own files.
+This file points to where each rule lives (`.claude/rules/adding-a-rule.md`) and says how to read the inputs. What the skills and the agent each do is in their own files.
 
 ## The standard
 

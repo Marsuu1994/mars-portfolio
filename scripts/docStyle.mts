@@ -11,7 +11,7 @@
  *   paragraphs with no list or heading between them. Old blocks no change
  *   touches are left as they are.
  * - Structure, on every file: the heading levels, and every pointer: whole
- *   in backticks, and finding its heading (`AGENTS.md › Workflow › Issues`).
+ *   in backticks, and finding its heading (`AGENTS.md › Workflow › Session start`).
  */
 
 /** The longest block, in width: a CJK character counts 2, any other 1. */
@@ -516,7 +516,7 @@ const normalized = (text: string) =>
 
 /**
  * A pointer sits whole in one pair of backticks: a doc, then `›` and a
- * heading, any number of times (`AGENTS.md › Workflow › Issues`). The doc is
+ * heading, any number of times (`AGENTS.md › Workflow › Session start`). The doc is
  * its path from the repository's root, or a skill's or an agent's name.
  * Within its own doc, a pointer can leave the doc out and start at `›`
  * (`› Workflow › Issues`).
@@ -597,8 +597,9 @@ const strayArrowQuote = (text: string, index: number) =>
  * doc by a path that isn't from the repository's root, starts at a heading
  * instead of a doc or `›`, or finds no heading, no bold label and no table ID
  * in the doc it names. Each step after `›` is
- * looked for in the whole doc, so `AGENTS.md › Version Control › Before every
- * push` is found by its section and its bold label.
+ * looked for in the whole doc, so
+ * `.claude/rules/issues-and-prs.md › Version Control › Before every push` is
+ * found by its section and its bold label.
  */
 export const findPointerProblems = (
   path: string,

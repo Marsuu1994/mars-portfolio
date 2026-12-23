@@ -5,7 +5,7 @@ description: Writing a page's spec items, their code and their tests in one PR, 
 
 # Spec and build — from a small decided mockup or the owner's words to items, code and tests in one PR
 
-The `write-spec` and `implement-spec` skills take a decided mockup whose spec outline has more than 20 lines to a spec PR, then a build PR. This skill takes every other change to a spec's items to one PR (`AGENTS.md › UI Workflow`), so the spec and the code land together and no item carries a marker.
+The `write-spec` and `implement-spec` skills take a decided mockup whose spec outline has more than 20 lines to a spec PR, then a build PR. This skill takes every other change to a spec's items to one PR (`.claude/rules/workflow.md › UI Workflow`), so the spec and the code land together and no item carries a marker.
 
 The source of the change:
 
@@ -50,4 +50,4 @@ The spec is reviewed before the code, so the tests are written from the words th
 
 Follow `implement-spec › 4. Review` and `implement-spec › 5. Report`. The `implement-spec-reviewer` agent's brief is in its file (`.claude/agents/implement-spec-reviewer.md › The brief`): the IDs go in its four groups, added, edited, deleted and touched.
 
-The PR names the owner's issue when there is one, and opens none (`AGENTS.md › Issues`). Its description lists the items by the same four groups, and both reviewers' verdicts, round by round.
+The PR names the owner's issue when there is one, and opens none (`.claude/rules/issues-and-prs.md › Issues`). Its description lists the items by the same four groups, and both reviewers' verdicts, round by round.

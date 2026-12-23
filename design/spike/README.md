@@ -2,14 +2,14 @@
 
 Point-in-time proposals for open questions. Two kinds of work start here, not with code, a chat log or a premature refactor:
 
-- a complex task (`AGENTS.md › Spike first for complex tasks`);
+- a complex task (`.claude/rules/workflow.md › Spike first for complex tasks`);
 - a design or tooling question with no owner decision yet.
 
 Spikes are not living docs: once decided they are frozen, and once implemented they move to `design/spike/archived/`.
 
 ## Lifecycle
 
-1. **Spike** — write a self-contained doc here, headed `Status: awaiting owner review` and linked from the issue it answers (`AGENTS.md › Issues`). An exploration parked until its work is picked up is headed `Status: draft` instead; it moves to awaiting owner review when that work starts.
+1. **Spike** — write a self-contained doc here, headed `Status: awaiting owner review` and linked from the issue it answers (`.claude/rules/issues-and-prs.md › Issues`). An exploration parked until its work is picked up is headed `Status: draft` instead; it moves to awaiting owner review when that work starts.
 2. **Review** — go back and forth with the owner on the spike's PR, editing the spike in place each round.
 3. **Decided** — once every open question is answered, record the answers in a Decision section and mark `Status: decided`. From here the spike is frozen; later decisions land in the issues and the PRs that make them.
 4. **Implement** — build what it decided, and update the living docs (`specs/`, `design-language/`, the README) so they stand on their own without the spike.

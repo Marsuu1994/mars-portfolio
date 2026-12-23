@@ -1,11 +1,11 @@
 # Implementation context
 
-What the `implement-spec` and `spec-and-build` skills and the `implement-spec-reviewer` agent read: the skills to build a page's spec items and their tests, the agent to check them. This file points to where each rule lives (`AGENTS.md › Adding a rule`) and lists the inputs; what the skill and the agent each do is in their own files.
+What the `implement-spec` and `spec-and-build` skills and the `implement-spec-reviewer` agent read: the skills to build a page's spec items and their tests, the agent to check them. This file points to where each rule lives (`.claude/rules/adding-a-rule.md`) and lists the inputs; what the skill and the agent each do is in their own files.
 
 ## The standard
 
 - `test/README.md`, in full: which layer tests an item, how every test is written, and how a test holds a spec ID.
-- `AGENTS.md › Page structure`, `AGENTS.md › Coding Conventions` and `AGENTS.md › UI Workflow`: where the code goes, how it is written, and how a decided mockup is built (exactly).
+- `.claude/rules/site-code.md`, `.claude/rules/code-style.md` and `.claude/rules/workflow.md › UI Workflow`: where the code goes, how it is written, and how a decided mockup is built (exactly).
 - `design/design-language/README.md`, in full: colour, how anything that moves is timed, and how copy reads; and `design/design-language/themes.md` when the change touches a theme or `globals.css`: how a theme's look reaches a component and what a colour change updates with it.
 - `design/specs/README.md › Items and IDs`: what the markers mean, and when an implementation PR is done.
 
