@@ -1,6 +1,7 @@
 // Spec: design/specs/work-section.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
+import {detailHref} from '@/content/details';
 import {SECTIONS} from '@/content/sections';
 import {
   EARLIER_JOBS,
@@ -21,7 +22,7 @@ import {
   banners,
   boxParts,
   displayBox,
-  pressViewMore,
+  viewMore,
 } from '../../../../test/component/displayBox';
 import {mostMotionsDuring} from '../../../../test/component/productSection';
 import {resizeToWideDesktop} from '../../../../test/component/wideDesktop';
@@ -593,12 +594,11 @@ describe('work section', () => {
     }
   });
 
-  it('work-section:SEC-5 View more on each of the three boxes shows the Coming soon banner', async () => {
-    for (const name of BOX_NAMES) {
-      pressViewMore(name);
-      await expect.poll(() => banners().length).toBe(1);
-      await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-    }
+  it("work-section:SEC-5 View more on each of the three boxes leads to its case's detail page", () => {
+    // Each case's page, by the slug its content gives
+    expect(BOX_NAMES.map(name => viewMore(name).getAttribute('href'))).toEqual(
+      WORK_STAGES.map(({cases: [{slug}]}) => detailHref(slug)),
+    );
   });
 
   it('work-section:MO-3 nothing in Work moves on its own: the employer label, the stages, the level arrows, the figures and the earlier jobs are already there as the section scrolls into view', async () => {

@@ -11,7 +11,10 @@ import {
   RAIL_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {railDotLabel} from '../src/components/site/page-shell/sectionNames';
+import {SECTION_CARDS} from '../src/content/productSection';
+import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS, type Section} from '../src/content/sections';
+import {WORK_STAGES} from '../src/content/workSection';
 import {WIDE_DESKTOP_SCREEN, isPhoneWidth} from './widths';
 
 export {HOME_PATH};
@@ -35,8 +38,8 @@ const withoutFireworks = () => {
  * Every test fails on a console error, and on a page that scrolls sideways
  * (`test/README.md › e2e`). A test that causes an error on purpose, such as
  * the browser's note that a missing page answered 404, names the errors it
- * expects in `expectedConsoleErrors`. In WebKit, the page opens without its
- * fireworks (`withoutFireworks`).
+ * expects in `expectedConsoleErrors`. In WebKit, every tab the test opens
+ * shows no fireworks (`withoutFireworks`), the first and any other.
  */
 export const test = base.extend<{
   pageChecks: void;
@@ -45,7 +48,9 @@ export const test = base.extend<{
   expectedConsoleErrors: [[], {option: true}],
   pageChecks: [
     async ({page, browserName, expectedConsoleErrors}, use) => {
-      if (browserName === 'webkit') await page.addInitScript(withoutFireworks);
+      if (browserName === 'webkit') {
+        await page.context().addInitScript(withoutFireworks);
+      }
       const errors: string[] = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
@@ -209,3 +214,8 @@ export const expectAtBottom = (page: Page) =>
       ),
     )
     .toBeLessThan(2);
+
+/** The case a box on the home page shows, read off the sections' content by the box's name */
+export const caseOfBox = (name: string) =>
+  [SECTION_CARDS, PROJECTS, WORK_STAGES].flat().find(box => box.name === name)!
+    .cases[0];

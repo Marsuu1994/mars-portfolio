@@ -3,6 +3,7 @@ import {beforeEach, describe, expect, it} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
+import {detailHref} from '@/content/details';
 import {PROJECTS, PROJECTS_TAGLINE} from '@/content/projectsSection';
 import {SECTIONS} from '@/content/sections';
 import {smilIn} from '../../../../test/component/movingDrawing';
@@ -24,7 +25,6 @@ import {
   boxParts,
   boxTitle,
   displayBox,
-  pressViewMore,
   viewMore,
 } from '../../../../test/component/displayBox';
 import {
@@ -195,14 +195,13 @@ describe('projects section', () => {
       expect(sectionOf(PROJECTS_SECTION).textContent).not.toContain('View all');
     });
 
-    it('projects-section:SEC-5 View more on each of the four boxes shows the Coming soon banner', async () => {
-      for (const name of BOX_NAMES) {
-        const addressAtRest = window.location.href;
-        pressViewMore(name);
-        await expect.poll(() => banners().length).toBe(1);
-        expect(window.location.href).toBe(addressAtRest);
-        await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);
-      }
+    it("projects-section:SEC-5 View more on each of the four boxes leads to its project's detail page", () => {
+      // Each project's page, by the slug its content gives
+      const slugOf = (name: string) =>
+        PROJECTS.find(project => project.name === name)!.cases[0].slug;
+      expect(
+        BOX_NAMES.map(name => viewMore(name).getAttribute('href')),
+      ).toEqual(BOX_NAMES.map(name => detailHref(slugOf(name))));
     });
 
     it('projects-section:MO-3 the Ideas Library drawing is the only picture in Projects that moves on its own: the other three are already there, still, as the section scrolls into view', async () => {
@@ -319,18 +318,14 @@ describe('projects section', () => {
       }
     });
 
-    it('projects-section:ALL-2 projects-section:A2 pressing View all shows the Coming soon banner and the page stays where it is; View all and View more share the one banner, and pressing either while it shows starts its time again', async () => {
+    it('projects-section:ALL-2 projects-section:A2 pressing View all shows the Coming soon banner and the page stays where it is; pressing it again while the banner shows starts its time again', async () => {
       const addressAtRest = window.location.href;
       const scrollAtRest = window.scrollY;
       await userEvent.click(viewAll()[0]);
       await expect.poll(() => banners().length).toBe(1);
       expect(window.location.href).toBe(addressAtRest);
       expect(window.scrollY).toBe(scrollAtRest);
-      await wait(400);
-      pressViewMore(DIARY);
-      await nextFrames(4);
-      expect(banners()).toHaveLength(1);
-      await wait(400);
+      await wait(800);
       viewAll()[0].click();
       const pressedAgainAt = performance.now();
       await nextFrames(4);

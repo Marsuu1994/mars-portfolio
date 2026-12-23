@@ -3,6 +3,7 @@
 // The Work section's journey, on the home page. Everything else is held by
 // the component tests (`test/README.md › Which layer`).
 import {type Locator, type Page, expect} from '@playwright/test';
+import {detailHref} from '../src/content/details';
 import {SECTIONS} from '../src/content/sections';
 import {
   EARLIER_JOBS,
@@ -10,7 +11,13 @@ import {
   WORK_EMPLOYER,
   WORK_STAGES,
 } from '../src/content/workSection';
-import {isPhone, openHomePage, sectionTitle, test} from '../test/homePage';
+import {
+  caseOfBox,
+  isPhone,
+  openHomePage,
+  sectionTitle,
+  test,
+} from '../test/homePage';
 
 const [, , , WORK] = SECTIONS;
 const [, SYSTEMS] = WORK_STAGES;
@@ -93,10 +100,17 @@ test('work-section:J1 work-section:J1-3 work-section:J1-2 work-section:J3 work-s
     }
   });
 
-  await test.step('work-section:A1 click View more on the Systems box: the Coming soon banner shows', async () => {
+  await test.step('work-section:A1 click View more on the second box: its case’s detail page opens', async () => {
+    const {slug, title} = caseOfBox(SYSTEMS.name);
     await box(page, SYSTEMS.name)
-      .getByRole('button', {name: 'View more'})
+      .getByRole('link', {name: 'View more'})
       .click();
-    await expect(page.getByText('Coming soon', {exact: true})).toBeVisible();
+    await expect(page).toHaveURL(detailHref(slug));
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: title,
+      }),
+    ).toBeVisible();
   });
 });

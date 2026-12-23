@@ -44,7 +44,10 @@ export const DetailBody = ({
       </article>
       <div className={classNames(DETAIL_COLUMN, 'mt-16')}>
         <MoreDetails heading={moreHeading} entries={others} />
-        <BackLink href={sectionHref} className="mt-[26px] block text-[13px]">
+        <BackLink
+          sectionHref={sectionHref}
+          className="mt-[26px] block text-[13px]"
+        >
           {BACK_TO} {backLabel}
         </BackLink>
       </div>

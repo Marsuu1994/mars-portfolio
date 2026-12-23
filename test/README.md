@@ -22,8 +22,9 @@ Shared helpers live here in `test/`:
   - `movingDrawing.ts`: scrolls any drawing that moves in and out of the window, and reads whether its clock moves on.
 - `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;
-- `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, which the component tests' swipe command and the e2e journeys both use;
-- `drawingPlayback.ts`: how a drawing that moves is playing in an e2e journey, where its clock stands and whether it moves on;
+- `fingerSwipe.ts`: a finger's sideways swipe on a touch screen, for the component tests' swipe command and the e2e journeys;
+- `drawingPlayback.ts`: in an e2e journey, where a moving drawing's clock stands and whether it moves on;
+- `memoryStorage.ts`: in-memory session storage for unit tests;
 - `preinstalledChromium.ts`: the Chromium a cloud container ships, which Vitest and Playwright launch when it is there.
 
 ## Commands

@@ -35,7 +35,7 @@ WorkSection                        the section, top to bottom
 │   └── EarlierJobs                the Earlier label and the two earlier jobs, in words only
 ```
 
-Every component here renders on the server. View more is the display box's own client component, and shows the page's one Coming soon banner, `ComingSoonBanner` (`../../ui/display-box`), which `src/app/page.tsx` puts around the sections.
+Every component here renders on the server. View more is the display box's own client component, a link to the case's detail page that keeps how far down the page the reader was (`../../ui/spot-left`).
 
 ## The other files
 
