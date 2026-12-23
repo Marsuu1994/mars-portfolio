@@ -1,6 +1,6 @@
 # Spike: 规则搬进 `.claude/rules/`
 
-Status: awaiting owner review
+Status: decided
 
 > 回答 #162。做法跟着 mars-workbench 已定的 [`shared-harness.md`](https://github.com/Marsuu1994/mars-workbench/blob/main/design/spike/shared-harness.md)，这是它的第 3 步。
 >
@@ -11,7 +11,17 @@ Status: awaiting owner review
 - **目标**：每个 session 通用的规则都放进 `.claude/rules/`，不再堆在 `AGENTS.md` 和各个 README 里。
 - **搬完以后**：`AGENTS.md` 从 3,021 词降到约 450 词，只讲这个站点是什么、怎么跑，再加一张规则索引。
 - **不改规则的意思**：脚本逐块比对搬家前后的文字。只有 › 会改的句子 里的几句会变。
-- **和 #162 的清单有四处不同**，原因在 › 要你定的，一共五题。
+- **和 #162 的清单有四处不同**，原因在 › 五道题。
+
+## 已定（Decision）
+
+Mars 的原话："ok按你推荐的走"。五题都选 a：
+
+1. **`AGENTS.md`**：通用的部分全搬走。
+2. **UI Workflow 和 Subagents**：每个 session 都加载。
+3. **代码规则和测试规则**：各分成共享和站点两份。
+4. **mockup、spike、review 的规则**：一起搬。
+5. **Component placement**：放 `site-code.md`，一个字不改，画图那句也留。
 
 ## 为什么要做
 
@@ -60,7 +70,9 @@ Status: awaiting owner review
 - **站点自己的文档**：`design/design-language/`、drawings 的 README、`scripts/README.md`。它们讲的是这个站点，不是 session 怎么干活。
 - **Principles**：`shared-harness.md` 说它要共享，但它和站点的颜色、字体在同一个文件里。拆它留给第 4 步，那一步本来就要改字。
 
-## 要你定的
+## 五道题
+
+都已回答，答案在 › 已定（Decision）。
 
 ### 1. `AGENTS.md` 里通用的部分，搬多少
 
