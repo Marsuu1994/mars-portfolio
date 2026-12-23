@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Writing a page's spec v2 items from a decided mockup — the new behaviour marked *(pending)*, what it replaces marked *(removing)*, what the mockup leaves open listed for the owner — then reviewed by the write-spec-reviewer agent. Use once a design is decided and its spec isn't written yet, or when the owner asks to write or update the spec for a mockup (写 spec). Not for designing (ui-design), not for building the items (implement-spec), and not for a change the owner decided in words with no mockup, whose spec and code land together (change-spec).
+description: Writing a page's spec v2 items from a decided mockup — the new behaviour marked *(pending)*, what it replaces marked *(removing)*, what the mockup leaves open listed for the owner — then reviewed by the write-spec-reviewer agent. Use in a design handoff's spec session, for a decided mockup whose spec outline has more than 20 lines. Use it too when the owner asks for the spec alone (写 spec). Not for designing (ui-design), not for building the items (implement-spec), and not for an outline of 20 lines or fewer or a change decided in words, whose spec and code land together (spec-and-build).
 ---
 
 > Adapted from `mars-workbench`@`3f741cc`; the site has no Design Console and no data layer.
@@ -18,9 +18,9 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 ## 2. Write
 
 1. **Start from the decided mockup's spec outline** (`design/README.md` › Mockups). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
-2. **Write the items** by `design/specs/README.md`: the markers and IDs by Items and IDs, the items themselves by Writing items from a design.
+2. **Write the items** by `design/specs/README.md`: the markers and IDs by Items and IDs, the items themselves by Writing items from a design and Content.
 3. **Run `npm run check:spec`**, and fix the spec until it passes.
-4. **Read the spec once as its reader would**, someone with no coding background, against `design/specs/README.md` and AGENTS.md › Documentation Style, and fix what doesn't read before the reviewer sees it.
+4. **Read the spec once as its reader would**, someone with no coding background, against `design/specs/README.md` and `.claude/rules/doc-style.md`. Fix every sentence that breaks those docs, or that reader wouldn't understand, before the reviewer sees it.
 
 ## 3. Review
 
@@ -30,7 +30,7 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 ## 4. Report and hand off
 
 1. Report to the owner: the items added and marked *(removing)*, by ID, one line each; the reviewer's verdict; and the questions, each with your recommendation.
-2. The spec lands with no code, on the design PR or a spec PR of its own (AGENTS.md › UI Workflow). The spec PR closes the `feature-spec` issue; the questions still open go on the `feature-implement` issue, where the implementing session reads them (AGENTS.md › Issues).
+2. The spec lands with no code, on a spec PR of its own (AGENTS.md › UI Workflow). Which issue it closes, and where the questions still open go: AGENTS.md › Issues.
 3. The implementation starts from `main` with the `implement-spec` skill, from the spec and the mockup, not from this session's context.
 
 In a design handoff, the `design-handoff` skill's Spec session part says where the questions and the implementation go instead.

@@ -30,13 +30,12 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test conventions (README) and helpers
 scripts/                           # Repo checks run in CI: the theme contract, the review log, the mockup links, spec coverage, the doc style, the site's own ESLint rules
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in its AGENTS.md
-.claude/                           # Claude Code skills (ui-design, write-spec, implement-spec, change-spec, design-handoff), subagents and their shared context; settings.json and hooks/ hold a subagent to its job and remind a session how a spec change is made
+.claude/                           # Claude Code skills (ui-design, spec-and-build, write-spec, implement-spec, design-handoff), subagents and their shared context; rules/ holds the doc style; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
 design/                            # Design docs — index in design/README.md
 ├── design-language/               # The two themes, type, motifs, and the owner's Principles
 ├── specs/                         # One spec per page, per section with content of its own, or per drawing that moves (drawings/); common/ for a part several sections share; spec v2
 ├── spike/                         # Spikes for open questions; archived/ = implemented
-├── mockup/                        # Self-contained HTML mockups of designs not yet built
-└── brainstorm/                    # The application brainstorm: not part of the site (design/README.md)
+└── mockup/                        # Self-contained HTML mockups of designs not yet built
 ```
 
 ## Workflow
@@ -51,7 +50,7 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
-A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere: when npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command. `design/brainstorm/` is never read for a site task unless the owner points to it.
+A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere. When npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command.
 
 ### Where the rules live
 
@@ -60,14 +59,12 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | Before you edit… | Read first |
 | --- | --- |
 | a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
-| a spike (`design/spike/`) | `design/spike/README.md` |
-| a spec (`design/specs/`) | `design/specs/README.md` |
 | a mockup (`design/mockup/`) | `design/README.md` › Mockups |
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
-| `design/brainstorm/` | `design/brainstorm/AGENTS.md` |
 | a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
+| any doc (a `.md` file) | `.claude/rules/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
 ### Issues
 
@@ -82,11 +79,28 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two together.
+
+The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
+
+### Talking with the owner
+
+The owner acts only once they understand, so a session answers before it asks for a decision.
+
+- When the owner asks a question, the reply only answers it. It opens with the direct answer, such as yes or no, then explains from the exact point the owner didn't follow.
+- The reply ends with "还有问题吗？", and the session waits. The session moves on only when the owner says they understand or states a decision. The reply never ends with a line that hurries the owner to choose, such as "选哪个？".
+- The session asks for a decision once, in one decision card or one message. Later replies don't repeat it, remind the owner of it or restate it.
+- Each option says what it means, and the owner decides when ready. The session never makes choosing look effortless, such as "全按推荐就行".
+- Before the owner answers a decision the session asked for, the session doesn't push or apply any of its options. Pushing first and then writing "更正：已经推了" still rushes the owner.
 
 ### Adding a rule
 
-Every rule has one home, and everything else points to it: code taste and the rules every task needs live in this file, and a rule only one kind of file needs lives where the table above says. A skill, a subagent or a `.claude/context/` file points to a rule's home and never restates it. A rule a linter or script can check goes into the tool, with at most one line here. A rule that overlaps an existing one rewrites that rule instead of adding a second. Before adding a rule, read the whole doc it goes into for rules it would repeat: move what they share into one place they all point to, or write only what is new and say which rule the rest follows (a sub-ID is an ID for a bullet, and follows the rules for IDs).
+Every rule has one home, and everything else points to it (`.claude/rules/doc-style.md` › One home).
+
+- Code taste and the rules every task needs go in this file.
+- A rule for one kind of file goes in that kind's own doc, listed in the table above or in `.claude/rules/doc-style.md` › Each kind of doc. For example, how to write a test goes in `test/README.md`.
+- A rule a linter or script can check goes into the tool, with at most one line here.
+- Before adding a rule, read the whole doc it goes into for rules it would repeat. Move what they share into one place they all point to, or write only what is new and say which rule the rest follows.
 
 ### Spike first for complex tasks
 
@@ -94,13 +108,14 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 ### Subagents
 
-Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work. Each agent's description says what its brief needs.
+Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
+
+How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 and JOB-11.
 
 - `ui-verifier`: the browser check (UI Workflow).
-- `write-spec-reviewer`: every change to a spec in `design/specs/` that adds, edits, marks or deletes an item, whether a skill made it (`write-spec`, `change-spec`) or not, such as a harness change that rewrites items under a new rule.
-- `implement-spec-reviewer`: every change that builds, edits or deletes spec items or the tests that hold them, whether a skill made it (`implement-spec`, `change-spec`) or not, before the push.
-
-A change that touches a spec's items runs both reviewers before the push, with no exception for a small or harness change.
+- `write-spec-reviewer`: every change that adds, edits, marks or deletes a spec's items, whether a skill made it (`write-spec`, `spec-and-build`) or not, a harness change included. A build that only drops *(pending)* markers or deletes *(removing)* items doesn't need it.
+- `implement-spec-reviewer`: every change that builds, edits or deletes a spec's items in the code, or the tests that hold them. It runs before the push, whether a skill made the change (`implement-spec`, `spec-and-build`) or not.
+- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
 
 ## UI Workflow
 
@@ -108,52 +123,16 @@ A change that touches a spec's items runs both reviewers before the push, with n
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
-  - Spec: the `write-spec` skill writes the design's items into the page's spec, marked *(pending)* (`design/specs/README.md`), and the `write-spec-reviewer` agent checks them.
-  - Implementation: the `implement-spec` skill builds the items and their tests, and the `implement-spec-reviewer` agent checks them before the push.
-  - Handoff: when the owner calls a design decided and asks for it, the `design-handoff` skill hands the spec and the implementation to two cloud child sessions in a row, and the owner accepts both PRs at the end.
-- **A change decided in words goes in one PR.** When the owner changes what a built page does, adds a small behaviour that needs no design, or takes part of a page away, and says so in words, the `change-spec` skill writes the spec items, the code and the tests together, and both spec reviewers check them. The same skill runs whenever any other task changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
+  - Spec and build, when the decided mockup's spec outline (`design/README.md` › Mockups) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
+  - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
+- **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
+  - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
+  - any other task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
 - **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first. Once the design is fully built, delete its mockup.
 
 ## Documentation Style
 
-Docs are written for the owner to read; agents read them too.
-
-- **Each doc has one job**:
-  - AGENTS.md: the rules every task needs, and the index of where the rest live.
-  - A directory's README: the rules for its kind of file, or a map of the folder.
-  - A spec: what a page does.
-  - A skill: its steps.
-  - An agent: its brief and its verdict.
-  - A context file: pointers only.
-  - Content that isn't this doc's job moves to the doc whose job it is.
-- **Say what is true now**:
-  - README Current State and everything under `design/` say what the site is now.
-  - What's still open lives in the issues.
-  - No work record, no quoted messages, no dates.
-  - Where a rule came from lives in its spike and the PR's review log; the full story lives in the PR and the git history.
-- **Rewrite, don't append**:
-  - Change the sentence that is now wrong, and delete what no longer applies.
-  - A new rule rewrites the one it overlaps (› Adding a rule).
-  - Length doesn't grow with the diff.
-- **Headings and bullets**:
-  - One heading per topic.
-  - One bullet per point, `name: description` when it has a name.
-  - Two list levels at most, and no more than two paragraphs in a row.
-- **Plain words**:
-  - Short sentences, one idea each.
-  - Say who does what and when.
-  - Give a term its meaning the first time it appears.
-  - Code comments follow this too.
-- **One home per rule.** Elsewhere, point to it: `File › Heading`, or `File › Heading › bold label`.
-- **Bad and good from this repo**, one pair per rule at most.
-- **Each doc has a word budget** (`scripts/docBudgets.json`):
-  - Never squeeze a change to fit it.
-  - If it can't be cut without losing a fact, ask the owner, who approves the growth with the `doc-growth` label.
-- **`npm run check:docs` holds the shape**:
-  - It checks every block a change adds or edits, every doc's pointers, heading levels and budget, and a skill's or agent's description at 600 characters (CI).
-  - A block it can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
-
-Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137). Good: a bullet per helper, nested under `component/`.
+Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and which of them a script checks.
 
 ## Page structure
 
@@ -217,22 +196,32 @@ Bad: one bullet listing seven test helpers with what each does (`test/README.md`
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
 - **Remote sessions** (cloud containers):
-  - Push: the session commits and pushes with `git push -u origin <branch>` without asking.
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (Workflow › Talking with the owner).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
-  - Merge: when the owner says **合并** (or "merge") in the session, the session:
-    1. merges its open PR with a merge commit, once CI is green on the PR's head and there is no conflict; otherwise it says what blocks the merge and stops;
-    2. stops watching the PR;
-    3. reports the merge in one line;
-    4. archives itself. GitHub deletes the merged branch.
-- Never commit or push to `main`; changes land through pull requests.
-- **Branch names say what the PR does**: `claude/<feature>-<change>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its branch for what the PR does, without asking the owner.
-- **A PR does one thing, small enough to review in one sitting.** Whether a large spec is built in one PR or several is the owner's choice, which the `implement-spec` skill asks for.
+- **Merge**: when the owner approves the merge in a remote session, the session:
+  1. merges its open PR with a merge commit. If GitHub refuses, it says why and stops;
+  2. stops watching the PR;
+  3. reports the merge in one line;
+  4. archives itself. GitHub deletes the merged branch.
+- **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. The owner asking for a design handoff approves the merge of the design PR too.
+- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its own, without asking the owner. The kinds:
+  - `design/`: a design (`ui-design`).
+  - `spike/`: a spike.
+  - `build/`: spec items with their code and tests (`spec-and-build`).
+  - `spec/`: a spec PR with no code (`write-spec`).
+  - `implement/`: the implementation PR that follows a spec PR (`implement-spec`).
+  - `harness/`: the rules, skills, agents, hooks or CI checks.
+  - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
-  2. README Current State: it stays one line and one table, high level only — each part, its content and its status in a few words; the detail lives in the specs and the PRs. Change a part's row only when what it says is no longer true: a part is added or removed, its content changes, or its status moves (such as `v0 done - pending details` to `v0 done`). Change the status line when a version moves. A spec written but not built, a layout or style change, or a fix leaves both as they are.
+  2. `README.md` › Current State: update it as the comment under its heading says.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
+- **The PR description** lets the owner decide without opening the diff:
+  - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
+  - Everything the owner must decide sits under one `For Mars to confirm` heading (Workflow › Talking with the owner). Each decision under it gives its options and the one the session recommends.
+  - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Commands
@@ -248,9 +237,10 @@ npm run format:check # Verify formatting (CI)
 npm run check:themes # Both themes declare the same CSS variables (CI)
 npm run check:review-log  # Every owner review on a PR has its entry in reviews/ (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
 npm run check:mockup-links  # Every mockup a PR changes is linked from its description, with the freshness script (CI; same env)
-npm run check:spec   # Every item in a spec is held by a test that names it (CI); `-- --list <page>` lists each item's tests
-npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget (CI)
-npm run check:doc-growth  # A doc past main's budget has the owner's doc-growth label (CI; GITHUB_REPOSITORY and PR_NUMBER locally)
+npm run check:spec   # Every item in a spec is held by a test that names it, and no item outside `scripts/specContentBaseline.json` quotes content (CI); `-- --list <page>` lists each item's tests
+npm run check:docs   # The doc style: the shape of every changed block, every doc's pointers, headings and budget, and a test naming each rule a doc-style script checks (CI)
+npm run check:doc-review  # A PR that changes a rule doc says doc-reviewer passed it, at a commit no rule doc change follows (CI; PR_BODY locally)
+npm run check:doc-growth  # A doc past main's budget has the owner's approval line in the PR description (CI; PR_BODY locally)
 npm test             # Unit tests in UTC and Los Angeles time, and component tests in Chromium on both screens (CI)
 npm run test:unit    # Unit tests only
 npm run test:component  # Component tests only
