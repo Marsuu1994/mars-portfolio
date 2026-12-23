@@ -20,7 +20,7 @@
 - **ST-3** Once you pick a theme with the seal, the page stays on it, even if the system's setting changes.
 - **ST-4** A theme you pick stays with you in the tab until you reload:
   - **ST-4-1** a page you open from a link, or go back to, opens in the theme you picked, from the moment it appears;
-  - **ST-4-2** reloading a page opens it in the system's theme again.
+  - **ST-4-2** reloading a page, or opening one in a new tab, opens it in the system's theme again.
 
 ## Header
 

@@ -43,7 +43,7 @@ export const pickTheme = (theme: Theme) => {
  */
 export const restorePickedTheme = (
   storage: Storage,
-  navigationType: string,
+  navigationType: NavigationTimingType,
   root: Pick<Element, 'setAttribute' | 'removeAttribute'>,
   storageKey: string,
   attribute: string,

@@ -22,7 +22,7 @@ const pageRoot = () => {
   };
 };
 
-const restore = (storage: Storage, navigationType: string) => {
+const restore = (storage: Storage, navigationType: NavigationTimingType) => {
   const root = pageRoot();
   restorePickedTheme(
     storage,

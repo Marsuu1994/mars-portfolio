@@ -101,6 +101,20 @@ describe('ThemeToggle', () => {
     await expectTheme(Theme.Ink);
   });
 
+  it('page-skeleton:ST-4 page-skeleton:ST-4-1 the theme picked with the seal stays with the tab: a page shown again takes it', async () => {
+    await renderSeal();
+    await userEvent.click(seal());
+    await expectTheme(Theme.Ink);
+    // The same tab shows a page that has no theme set yet
+    document.documentElement.removeAttribute('data-theme');
+    await expectTheme(Theme.Paper);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
+    await expectTheme(Theme.Ink);
+    expect(sessionStorage.getItem(PICKED_THEME_KEY)).toBe(Theme.Ink);
+  });
+
   it('page-skeleton:ST-4-2 a page the browser’s Back brings back as it was after a reload follows the system again', async () => {
     await renderSeal();
     await userEvent.click(seal());

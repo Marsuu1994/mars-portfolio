@@ -4,13 +4,13 @@ The two themes' variables, what each is for, and how they are measured. Read it 
 
 ## How a theme works
 
-Two themes, **paper** (light) and **ink** (dark):
+There are two themes, **paper** (light) and **ink** (dark). How a page shows them:
 
-- One theme per page: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system.
-- The seal in the header sets it, and the tab keeps it for the pages it opens next, until a reload (`design/specs/common/page-skeleton.md › ST-4`).
+- A page has one theme: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system.
+- The seal in the header sets the theme, and the tab keeps it as `design/specs/common/page-skeleton.md › ST-4` says.
 - Both themes declare the same custom properties in `globals.css`, and so does the system-dark default; a new variable lands in all three in the same change, named by role (`npm run check:themes`).
 - Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`.
-- A component that must look different in ink, such as the seal's character, uses the `ink:` variant, so the first paint is right before any script runs.
+- A component that must look different in ink, such as the seal's character, uses the `ink:` variant, so the first paint is right before React's scripts run.
 
 ## Variables
 

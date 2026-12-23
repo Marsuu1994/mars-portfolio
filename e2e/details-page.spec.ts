@@ -1,4 +1,5 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/common/page-skeleton.md
 //
 // The detail pages' journeys, plus what only a real page load shows: each
 // case's address, one no case has, the page's tab, where the way back and the
@@ -16,7 +17,13 @@ import {
   HOME_LINK_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {DETAIL_GROUPS, detailHref} from '../src/content/details';
-import {HOME_PATH, openHomePage, sectionTitle, test} from '../test/homePage';
+import {
+  HOME_PATH,
+  openHomePage,
+  pageIsInk,
+  sectionTitle,
+  test,
+} from '../test/homePage';
 
 /** Work's detail pages, and the section the way back leads to */
 const [, , WORK_GROUP] = DETAIL_GROUPS;
@@ -375,15 +382,39 @@ test.describe('the theme picked, before React runs', () => {
       await openFromBox(page, WORK, SECOND_STAGE.name);
       await expect(page).toHaveURL(detailHref(SECOND_STAGE.cases[0].slug));
       expect(await themeWhenRead()).toBe('ink');
+      expect(await pageIsInk(page)).toBe(true);
     });
     await test.step('details-page:A1 click the way back in the header: the home page is in ink', async () => {
       await wayBack(page, WORK_GROUP.backLabel).click();
       await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
       expect(await themeWhenRead()).toBe('ink');
+      expect(await pageIsInk(page)).toBe(true);
     });
     await test.step('reload: the page follows the system again', async () => {
       await page.reload();
       expect(await themeWhenRead()).toBe('system');
+      expect(await pageIsInk(page)).toBe(false);
     });
   });
+});
+
+test('page-skeleton:ST-4-2 a page opened in a new tab follows the system, though a theme was picked in the tab it came from', async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  await openRunningHomePage(page);
+  await page.getByRole('banner').getByRole('button').click();
+  await expect.poll(() => pageIsInk(page)).toBe(true);
+  await sectionTitle(page, WORK).scrollIntoViewIfNeeded();
+  const [newTab] = await Promise.all([
+    context.waitForEvent('page'),
+    page
+      .getByRole('region', {name: SECOND_STAGE.name, exact: true})
+      .getByRole('link', {name: 'View more'})
+      .click({modifiers: ['ControlOrMeta']}),
+  ]);
+  await newTab.emulateMedia({colorScheme: 'light'});
+  await expectOpenedAtTop(newTab, SECOND_STAGE.cases[0]);
+  expect(await pageIsInk(newTab)).toBe(false);
 });
