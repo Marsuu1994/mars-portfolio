@@ -339,3 +339,51 @@ test.describe('the home page before React runs', () => {
     expect(scrollWhenRead).toBeCloseTo(spot, -1);
   });
 });
+
+test.describe('the theme picked, before React runs', () => {
+  // The test refuses React's script files, the fireworks' worker among them,
+  // so the browser logs each refusal in the console, and this test checks the
+  // theme instead
+  test.use({expectedConsoleErrors: [/Failed to load resource|importScripts/]});
+
+  test('details-page:J3 details-page:J3-1 details-page:J3-2 details-page:J3-3 details-page:J3-4 details-page:J4 page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
+    page,
+  }) => {
+    await page.emulateMedia({colorScheme: 'light'});
+    await openRunningHomePage(page);
+    await test.step('page-skeleton:A1 click the seal: the page is in ink', async () => {
+      await page.getByRole('banner').getByRole('button').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+    });
+    // From here on React's script files never reach the browser: only the
+    // page's own head script can set its theme. The script below stores, in
+    // the tab's session storage, the theme each page has once the page is read.
+    await page.route('**/_next/static/**/*.js', route => route.abort());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        sessionStorage.setItem(
+          'theme-when-read',
+          document.documentElement.getAttribute('data-theme') ?? 'system',
+        );
+      });
+    });
+    const themeWhenRead = async () => {
+      await page.waitForLoadState('domcontentloaded');
+      return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
+    };
+    await test.step('details-page:A4 click View more on Work’s second box: its case’s page is in ink from its first paint', async () => {
+      await openFromBox(page, WORK, SECOND_STAGE.name);
+      await expect(page).toHaveURL(detailHref(SECOND_STAGE.cases[0].slug));
+      expect(await themeWhenRead()).toBe('ink');
+    });
+    await test.step('details-page:A1 click the way back in the header: the home page is in ink', async () => {
+      await wayBack(page, WORK_GROUP.backLabel).click();
+      await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
+      expect(await themeWhenRead()).toBe('ink');
+    });
+    await test.step('reload: the page follows the system again', async () => {
+      await page.reload();
+      expect(await themeWhenRead()).toBe('system');
+    });
+  });
+});

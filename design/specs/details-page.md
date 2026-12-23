@@ -92,3 +92,9 @@
   - **J1-7** click the brand (A3): the home page opens at its top
   - **J1-8** open a Work case's detail page from its address and click the way back (A1): the home page opens with Work's title just below the header
 - **J2 Reading the cases - mobile**: J1 on a phone, with the same steps.
+- **J3 Keeping the theme - desktop**, with the system set to light:
+  - **J3-1** on the home page, click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`
+  - **J3-2** scroll to Work and click View more on the second box (A4): its case's detail page opens in `ink` from the moment it appears (`design/specs/common/page-skeleton.md › ST-4-1`)
+  - **J3-3** click the way back in the header (A1): the home page opens in `ink`
+  - **J3-4** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
+- **J4 Keeping the theme - mobile**: J3 on a phone, with the same steps.
