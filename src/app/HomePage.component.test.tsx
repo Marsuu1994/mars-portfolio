@@ -1,5 +1,6 @@
 // Spec: design/specs/home.md
 // Spec: design/specs/common/page-skeleton.md
+import {THEME_FADING_CLASS} from '@/components/ui/theme-toggle/constants';
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {CURRENT_SECTION_LINE} from '@/components/site/page-shell/constants';
@@ -459,11 +460,13 @@ describe('home page', () => {
     });
 
     it('page-skeleton:MO-5 pressing the seal fades every colour to the new theme together over about 0.45 s', async () => {
-      // Pointed at first, so the seal's own change on pointing has played out
-      await userEvent.hover(seal());
-      await expect.poll(transitionsOnPage).toEqual([]);
+      // Only while the page fades: a dot of the rail changes on its own time
       const fades = (
-        await transitionsStartedBy(() => userEvent.click(seal()))
+        await transitionsStartedBy(
+          () => userEvent.click(seal()),
+          document.documentElement,
+          () => document.documentElement.classList.contains(THEME_FADING_CLASS),
+        )
       ).filter(({name}) => name === 'background-color' || name === 'color');
       expect(fades.length).toBeGreaterThan(5);
       expect(new Set(fades.map(({duration}) => duration))).toEqual(
