@@ -1,6 +1,7 @@
 import {classNames} from '@/components/ui/classNames';
 import {FIREWORKS_AVOID_PROPS} from '@/components/ui/fireworks/constants';
-import {AUTHOR_INITIAL, AUTHOR_NAME} from './constants';
+import {AUTHOR_NAME} from '../page-shell/constants';
+import {AUTHOR_INITIAL} from './constants';
 import {updatedLabel} from './updatedLabel';
 
 interface DetailHeadProps {

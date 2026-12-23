@@ -1,7 +1,6 @@
 import {classNames} from '@/components/ui/classNames';
 
-/** Who wrote every detail page, and the letter on their avatar */
-export const AUTHOR_NAME = 'Mars Chu';
+/** The letter on the author's avatar, in the byline */
 export const AUTHOR_INITIAL = 'M';
 
 /** How tall the hero drawing gets at most: on a phone, and on desktop (spec PG-4-3) */
@@ -44,13 +43,10 @@ export const MORE_FRAME = classNames(
 
 /* The home page's layout on desktop, which the hero's width follows (`heroWidth.ts`, spec PG-4) */
 
-/**
- * The width the home page's sections leave for their boxes on desktop: the
- * sheet (`sheet-column` in globals.css) less its 56px padding on each side
- */
-export const SECTION_WIDTH = 'max(560px, 100vw * 2 / 3) - 112px';
-/** The gap between two cards in a row, from 1440px up (`BoxGrid`, `BoxCarousel`) */
-export const CARD_GAP = '14px';
+/** The width the home page's sections leave for their boxes on desktop: the sheet less the room on either side (globals.css) */
+export const SECTION_WIDTH = 'var(--sheet-width) - 2 * var(--sheet-padding)';
+/** The gap between two cards in a row, from 1440px up (`--box-gap` in globals.css, `BoxGrid`) */
+export const CARD_GAP = 'var(--box-gap)';
 /** A box's border, 1px on either side of its drawing */
 export const BOX_BORDER = '2px';
 /** The hero's frame around the drawing: 20px of padding and 1px of border on each side */

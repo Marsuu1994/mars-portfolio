@@ -23,12 +23,13 @@ import {
 import {resizeWindow} from '../../../../test/component/resizeWindow';
 import {resizeToDesktop} from '../../../../test/component/wideDesktop';
 import {
+  AUTHOR_NAME,
   HOME_LINK_LABEL,
   HOME_PATH,
 } from '@/components/site/page-shell/constants';
 import {BRAND_NAME} from '@/components/ui/page-frame/constants';
 import {DetailPage} from './DetailPage';
-import {AUTHOR_NAME, BACK_TO} from './constants';
+import {BACK_TO} from './constants';
 import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
 

@@ -313,13 +313,23 @@
 }
 
 /*
- * The sheet's width on desktop: two thirds of the window, never under 560px,
- * the desk sharing the last third. Below it, the full width.
+ * The sheet's measures on desktop, the same in both themes: its width (two
+ * thirds of the window, never under 560px, the desk sharing the last third),
+ * the room inside it on either side of a section, and the gap between two
+ * boxes side by side. A detail page's hero reads them to find a drawing's
+ * width on the home page (`src/components/site/details-page/heroWidth.ts`).
  */
+:root {
+  --sheet-width: max(560px, calc(100vw * 2 / 3));
+  --sheet-padding: 56px;
+  --box-gap: 14px;
+}
+
+/* The sheet's width on desktop; below it, the full width. */
 @utility sheet-column {
   width: 100%;
   @variant sheet {
-    width: max(560px, calc(100vw * 2 / 3));
+    width: var(--sheet-width);
   }
 }
 

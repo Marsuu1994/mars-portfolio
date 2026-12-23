@@ -4,13 +4,15 @@
 // and where the way back and the brand land on the home page. Everything else
 // is held by the component and unit tests (test/README.md › Which layer).
 import {type Page, expect} from '@playwright/test';
-import {TAB_TITLE_TEMPLATE} from '../src/app/constants';
 import {SECTION_CARDS} from '../src/content/productSection';
 import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS} from '../src/content/sections';
 import {WORK_STAGES} from '../src/content/workSection';
 import {BACK_TO} from '../src/components/site/details-page/constants';
-import {HOME_LINK_LABEL} from '../src/components/site/page-shell/constants';
+import {
+  AUTHOR_NAME,
+  HOME_LINK_LABEL,
+} from '../src/components/site/page-shell/constants';
 import {DETAIL_GROUPS, detailHref} from '../src/content/details';
 import {HOME_PATH, sectionTitle, test} from '../test/homePage';
 
@@ -59,7 +61,7 @@ test('details-page:ADDR-4 a detail page’s tab shows the case’s title, then a
 }) => {
   const {slug, title} = FIRST_WORK_CASE.displayCase;
   await page.goto(detailHref(slug));
-  await expect(page).toHaveTitle(TAB_TITLE_TEMPLATE.replace('%s', title));
+  await expect(page).toHaveTitle(`${title} · ${AUTHOR_NAME}`);
 });
 
 test('details-page:A1 details-page:A3 either way back opens the home page with the case’s section’s title just below the header, and the brand opens it at its top', async ({
@@ -86,6 +88,13 @@ test('details-page:A1 details-page:A3 either way back opens the home page with t
       .toBe(true);
   }
   await openDetailPage(page, slug, title);
+  // Down the page first, so landing at the top is the brand's doing
+  await page.evaluate(() =>
+    window.scrollTo({top: document.body.scrollHeight, behavior: 'instant'}),
+  );
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
   await page.getByRole('link', {name: HOME_LINK_LABEL}).click();
   await expect(page).toHaveURL(HOME_PATH);
   // Once the home page has loaded its scripts and fonts, and painted twice

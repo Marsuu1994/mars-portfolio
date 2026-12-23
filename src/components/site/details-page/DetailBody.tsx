@@ -26,7 +26,9 @@ export const DetailBody = ({
   const {title, description, updated, drawing, drawingLabel} = displayCase;
   // Room for the header above, and margins at the sides
   return (
-    <div className={classNames(DETAIL_ROOM, 'gutter-4 sheet:px-14')}>
+    <div
+      className={classNames(DETAIL_ROOM, 'gutter-4 sheet:px-(--sheet-padding)')}
+    >
       <DetailFigure
         drawing={drawing}
         drawingLabel={drawingLabel}

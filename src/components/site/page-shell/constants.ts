@@ -10,6 +10,11 @@ export const BOTTOM_SLACK_PX = 2;
 /** The gap between a dot and its name, in pixels */
 export const RAIL_LABEL_OFFSET = 2;
 
+/** The author's full name: the home page's tab, the end of every other page's, and a detail page's byline */
+export const AUTHOR_NAME = 'Mars Chu';
+/** A page's tab: its own title, then a dot and the author's full name (`%s` is the title) */
+export const TAB_TITLE_TEMPLATE = `%s · ${AUTHOR_NAME}`;
+
 /** The brand's accessible name */
 export const BRAND_LABEL = 'Mars, back to top';
 
