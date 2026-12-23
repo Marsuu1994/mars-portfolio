@@ -41,4 +41,4 @@ The rules for every mockup:
   - The owner reviews it together with the drawing. Once the design is decided, `spec-and-build` or `write-spec` turns each line into an item (`AGENTS.md › UI Workflow`).
 - Write the narrative (notes, labels, research) in Chinese with English terms, like the spikes; the site's own copy on the drawn pages stays English.
 - Once the owner picks, the mockup keeps only the chosen design — the rest stay in its history. A pick is not approval: a design is decided — `final version · decided <date>` at the top — only after the owner approves it in so many words.
-- The site's pages are a built design's source of truth, so once a design is fully built, the session that builds it deletes the mockup.
+- Once a design is fully built, the session that builds it deletes the mockup, so the site's pages are the design's only source of truth from then on (`AGENTS.md › UI Workflow`).
