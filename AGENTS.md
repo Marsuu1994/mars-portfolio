@@ -21,6 +21,7 @@ Directory responsibilities only — for concrete file and component names, read 
 ```text
 src/
 ├── app/                           # Routes, the root layout, globals.css (the two themes)
+├── content/                       # The site's content: each section's text and metadata, and which figure each case shows
 └── components/                    # Two layers (Component placement)
     ├── ui/                        # Primitives that know nothing of the site's content
     └── site/                      # Blocks that take the site's content
@@ -121,21 +122,21 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 
 ## UI Workflow
 
-- **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
-- **Verification is CI's and the owner's.** CI runs the component and e2e suites on every push, at both widths, with every page's journeys in both themes. The owner accepts UI on the Vercel preview.
+- **The pages are the source of truth for built UI.** `npm run dev` shows every page as it is.
+- **Verification is CI's and the owner's.** CI runs the component suite, and the e2e specs a change needs, on every push, at both widths and in both themes (`test/README.md › e2e`). The owner accepts UI on the Vercel preview.
 - **A browser check is the exception.** The session delegates it to the `ui-verifier` subagent with a brief. The session reads its verdict, and opens a screenshot only when it says UNSURE. A change gets one browser check when it has:
   - a layout change: wrapping, overflow, breakpoints;
   - a new figure;
   - a change to a motion, a transition, the browser's Back button or scrolling;
   - the owner's request for one.
 - **New UI goes design, spec, implementation.**
-  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided. The `ui-design` skill walks it, and `design/README.md › Mockups` says how a mockup is drawn, linked and deleted.
+  - Design: the session draws a design that isn't built yet as a self-contained HTML mockup in `design/mockup/`, and the owner reviews it until it is decided. The `ui-design` skill holds the steps, and `design/README.md › Mockups` says how a mockup is drawn, linked and deleted.
   - Spec and build, when the decided mockup's spec outline (`design/README.md › Mockups`) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
   - Spec and build, with more than 20 lines: once the owner asks for a design handoff, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
 - **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
   - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
   - any other task that changes a spec's items with no decided mockup behind it, such as a rule change that rewrites or removes items and their tests.
-- **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states); if something can't be built as-is, raise it and update the mockup first.
+- **Build it exactly.** Implement the approved mockup exactly (layout, spacing, text, colours, figures, states). If something can't be built as-is, raise it and update the mockup first.
 
 ## Documentation Style
 
@@ -143,19 +144,29 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 ## Page structure
 
-- **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.** Content (a case's text, its metadata, its figure) lives in files under `src/`, not in components; a page component takes it as props. Whatever is derived runs on every render and never becomes state.
+- **A route reads its content, shapes it with a pure function when the page needs one, and renders the page.**
+  - Content (a case's text, its metadata, which figure it shows) lives in files in `src/content/`, not in components. A page component takes it as props.
+  - Whatever is derived runs on every render and never becomes state.
 - **Server Components by default**; add `'use client'` only when interactivity requires it, on the smallest component that needs it.
-- **Component placement** — `src/components/` has two layers, decided by imports: a component that imports a content type is **site** → `site/`; everything else — primitives reusable on any site — is **ui**. Hard rule: nothing in `ui/` imports a content type. A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
-- **Figures are React SVG components**, not files in `public/`. They are drawn in the theme's variables and fonts, so they follow the theme. A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes. `public/` holds photos, recordings and share images.
+- **Component placement**: `src/components/` has two layers, decided by imports.
+  - A component that imports a content type is **site**, and goes in `site/`.
+  - Everything else, the primitives reusable on any site, is **ui**. Hard rule: nothing in `ui/` imports a content type.
+  - A drawing draws the site's own content, so every drawing lives in `site/drawings/`, whatever it imports.
+- **Figures are React SVG components**, not files in `public/`. They are drawn in the theme's variables and fonts, so they follow the theme.
+  - A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
+  - `public/` holds photos, recordings and share images.
 
 ## Coding Conventions
 
 ### General
 
-- **DRY — one definition per piece of logic, markup or type.** Markup that repeats with only data or colour differences becomes one parameterized sub-component; a colour difference comes from a `Record<Key, string>` of literal Tailwind classes (never `` `bg-${accent}` `` — Tailwind can't see it). Identical type shapes collapse to one, and shapes sharing a core extend a base.
+- **DRY — one definition per piece of logic, markup or type.**
+  - Markup that repeats with only data or colour differences becomes one parameterized sub-component.
+  - A colour difference comes from a `Record<Key, string>` of literal Tailwind classes, never a class built from a variable (`` `bg-${accent}` ``), so Tailwind can see every class.
+  - Identical type shapes collapse to one, and shapes sharing a core extend a base.
 - Each component has a file of its own, named after it (ESLint checks one component per file). Components that belong together go in one kebab-case folder, named for the group. A small block that needs its parent's variables is a render function inside the parent, not a component.
 - Props are explicitly typed, preferably with an `interface`.
-- **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does; a variable or parameter — callback parameters included — says what it holds. Full words only: `id` and `prev` (setState updater) are fine, single letters are linted (allowed ones in `eslint.config.mjs`).
+- **Name things plainly — clear and boring beats short or clever.** A function says what it returns or does. A variable or parameter, callback parameters included, says what it holds. Full words only: `id` and `prev` (setState updater) are fine. ESLint flags single letters, except those `eslint.config.mjs` allows.
 - **A workaround is the last resort**: code that only gets around someone else's bug.
   - Before writing one, the session tries a fix in its own code or a newer version of the dependency.
   - A new one goes under For Mars to confirm in the PR description, with what the session tried first.
@@ -169,11 +180,11 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 ### Styling
 
-- Tailwind utility classes, no inline styles — `style` only carries dynamic values (a CSS variable, a computed width).
+- Style with Tailwind utility classes, never inline styles. `style` carries only dynamic values, such as a CSS variable or a computed width.
 - **A long class list reads by purpose**: it goes through `classNames` (`src/components/ui/classNames.ts`), one group of classes a line, each with a comment saying what it does. A value used in more than one place, or too long to read in a class name, becomes a theme token or an `@utility` in `globals.css` (`shadow-sheet`, `gutter-*`).
-- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`; the variables and what each is for are in `design/design-language/themes.md`.
-- **Interactive components use Radix Primitives**, styled with the site's variables; no hand-rolled dialog, menu, toggle or tooltip. Each primitive is a package of its own, added by the change that first uses it.
-- Icons, when the site needs them, come from one icon package chosen in a spike; brand marks and figures draw their own SVG.
+- Colours come from the theme's variables, named by role, never hardcoded colours like `text-gray-600`. The variables and what each is for are in `design/design-language/themes.md`.
+- **Interactive components use Radix Primitives**, styled with the site's variables. No dialog, menu, toggle or tooltip is written by hand. Each primitive is a package of its own, added by the change that first uses it.
+- Icons, when the site needs them, come from one icon package chosen in a spike. Brand marks and figures draw their own SVG.
 
 ### Themes
 
@@ -193,17 +204,17 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 ## Version Control
 
-- **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
+- **Local sessions** (on the owner's machine): the session makes and stages the changes, summarizes them, and waits for approval. It commits, pushes or takes another outward-facing VCS action only with the owner's explicit permission.
 - **Remote sessions** (cloud containers):
-  - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (`› Workflow › Talking with the owner`).
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking. The one exception is a change that applies one option of a decision the owner hasn't answered yet (`› Workflow › Talking with the owner`).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
 - **Merge**: when the owner approves the merge in a remote session, the session:
-  1. merges its open PR with a merge commit. If GitHub refuses, it says why and stops;
+  1. merges its open PR with a merge commit. If GitHub refuses, the session says why and stops;
   2. stops watching the PR;
   3. checks the PR's issue when the PR names it with `Refs #n` (`› Workflow › Issues`), then reports the merge in one line;
   4. archives itself. GitHub deletes the merged branch.
 - **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. The owner asking for a design handoff approves the merge of the design PR too.
-- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session never uses the branch name its system prompt fixes: it names its own, without asking the owner. The kinds:
+- **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session names its own branch, without asking the owner, instead of the one its system prompt fixes. The kinds:
   - `design/`: a design (`ui-design`).
   - `spike/`: a spike.
   - `build/`: spec items with their code and tests (`spec-and-build`).
@@ -211,7 +222,9 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - `implement/`: the implementation PR that follows a spec PR (`implement-spec`).
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
-- **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
+- **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session asks the owner where to make it, and says which place it recommends.
+  - The two places: the current PR, or an issue for it to be done later.
+  - When the owner has already said where, the session doesn't ask.
 - **Before every push**:
   1. The issues: the PR names its issue (`› Workflow › Issues`). When the change alters an issue's plan, the session says so on that issue.
   2. `README.md › Current State`: update it as the comment under its heading says.
