@@ -2,8 +2,8 @@
 //
 // About's journeys, plus what only a real page load shows: the punchline's
 // lines, which depend on the fonts the build serves (component tests get only
-// their fallbacks, test/README.md › Component). Everything else is held by
-// the component tests (test/README.md › Which layer).
+// their fallbacks, `test/README.md › Component`). Everything else is held by
+// the component tests (`test/README.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
 import {ROLE_WORDS_LABEL} from '../src/components/site/about-section/constants';
 import {SECTIONS} from '../src/content/sections';

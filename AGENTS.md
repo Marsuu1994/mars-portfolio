@@ -1,6 +1,6 @@
 # Mars Chu Site Agent Guide
 
-The shared rulebook every agent session loads (Claude Code imports it through `CLAUDE.md`). It holds the rules every task needs, plus an index of where the rest live (Workflow › Where the rules live).
+The shared rulebook every agent session loads (Claude Code imports it through `CLAUDE.md`). It holds the rules every task needs, plus an index of where the rest live (`› Workflow › Where the rules live`).
 
 > Adapted from `mars-workbench`@`3f741cc` `AGENTS.md`. The site is front-end only: the product's Layers, Data & State and i18n rules are left out, and come back from there if the site ever gets data. Every file copied from `mars-workbench` says so at its top, naming the commit it came from; `package.json`, `tsconfig.json`, `.prettierrc.json` and `.nvmrc`, which can't hold a comment, are copied too. When the product's harness improves, port what applies here and update the commit the file names.
 
@@ -12,7 +12,7 @@ Mars Chu's personal site and portfolio: a few case studies, each a problem, what
 
 - Framework: Next.js 16 (App Router), React Compiler on; every page static
 - UI: React 19, Tailwind CSS 4 over the site's own theme variables (`design/design-language/`)
-- Interactive components: Radix Primitives (Styling)
+- Interactive components: Radix Primitives (`› Styling`)
 - Tests: Vitest (unit, and component in Chromium's browser mode on a desktop and a phone screen) + Playwright (e2e: the journeys, both widths, both themes, in Chromium and WebKit)
 - Language: TypeScript
 
@@ -46,7 +46,7 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 - `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
 - `design/design-language/README.md`: colour, type, visual rules, and the Principles
-- the task's GitHub issue: what is decided and what is still open (Workflow › Issues)
+- the task's GitHub issue: what is decided and what is still open (`› Workflow › Issues`)
 
 Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
@@ -59,7 +59,7 @@ A rule that only one kind of file needs lives with that file. Read it before you
 | Before you edit… | Read first |
 | --- | --- |
 | a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `test/README.md` |
-| a mockup (`design/mockup/`) | `design/README.md` › Mockups |
+| a mockup (`design/mockup/`) | `design/README.md › Mockups` |
 | `reviews/`, or addressing the owner's review on a PR | `reviews/AGENTS.md` |
 | a theme, a colour, `globals.css` | `design/design-language/themes.md` |
 | visual patterns, how copy reads | `design/design-language/README.md` |
@@ -79,9 +79,9 @@ Each issue carries one label:
 - `question`: an open question for the owner.
 - `harness`: a change to how the work is done: the rules, skills, agents, CI checks.
 
-New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (UI Workflow). A `spec-and-build` PR closes the last two together.
+New UI runs through three issues in order, each closed by its own PR: `design`, then `feature-spec`, then `feature-implement` (`› UI Workflow`). A `spec-and-build` PR closes the last two together.
 
-The open questions a step leaves travel on the next step's issue. A design handoff (UI Workflow) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
+The open questions a step leaves travel on the next step's issue. A design handoff (`› UI Workflow`) opens the spec and implementation issues only when the owner asks, and its PRs carry the open questions instead.
 
 ### Talking with the owner
 
@@ -95,10 +95,10 @@ The owner acts only once they understand, so a session answers before it asks fo
 
 ### Adding a rule
 
-Every rule has one home, and everything else points to it (`.claude/rules/doc-style.md` › One home).
+Every rule has one home, and everything else points to it (`.claude/rules/doc-style.md › One home`).
 
 - Code taste and the rules every task needs go in this file.
-- A rule for one kind of file goes in that kind's own doc, listed in the table above or in `.claude/rules/doc-style.md` › Each kind of doc. For example, how to write a test goes in `test/README.md`.
+- A rule for one kind of file goes in that kind's own doc, listed in the table above or in `.claude/rules/doc-style.md › Each kind of doc`. For example, how to write a test goes in `test/README.md`.
 - A rule a linter or script can check goes into the tool, with at most one line here.
 - Before adding a rule, read the whole doc it goes into for rules it would repeat. Move what they share into one place they all point to, or write only what is new and say which rule the rest follows.
 
@@ -110,20 +110,21 @@ A complex task — several PRs, a new kind of page or content, a new dependency,
 
 Delegate to a subagent only work whose tool output would outgrow the brief and the report, or, for a reviewer, a read that isn't anchored on the session's own work.
 
-How an agent's file is written: `.claude/rules/doc-style.md` › JOB-6, JOB-10 and JOB-11.
+How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude/rules/doc-style.md › JOB-10` and `.claude/rules/doc-style.md › JOB-11`.
 
-- `ui-verifier`: the browser check (UI Workflow).
+- `ui-verifier`: the browser check (`› UI Workflow`).
 - `write-spec-reviewer`: every change that adds, edits, marks or deletes a spec's items, whether a skill made it (`write-spec`, `spec-and-build`) or not, a harness change included. A build that only drops *(pending)* markers or deletes *(removing)* items doesn't need it.
 - `implement-spec-reviewer`: every change that builds, edits or deletes a spec's items in the code, or the tests that hold them. It runs before the push, whether a skill made the change (`implement-spec`, `spec-and-build`) or not.
-- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md` › The rule docs. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
+- `doc-reviewer`: every change to a rule doc, before the push. Which docs are rule docs: `.claude/agents/doc-reviewer.md › The rule docs`. Once `doc-reviewer` passes, the session writes `Doc review: PASS at <commit>` in the PR description. `check:doc-review` (CI) fails when a rule doc changed after that commit.
 
 ## UI Workflow
 
 - **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
 - **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
 - **New UI goes design, spec, implementation.**
-  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md` › Mockups). The `ui-design` skill walks it. After every push that changes a mockup, a cloud session links it in the PR description and gives the same raw.githack link in its reply, so the owner can open the newest round with a tap in the Claude app on a phone; it doesn't send the mockup's file into the conversation.
-  - Spec and build, when the decided mockup's spec outline (`design/README.md` › Mockups) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
+  - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md › Mockups`). The `ui-design` skill walks it.
+  - Mockup link: after every push that changes a mockup, a cloud session gives its raw.githack link in its reply (`design/README.md › Mockups`). The reply has it so the owner can open the newest round with a tap in the Claude app on a phone. It doesn't send the mockup's file into the conversation.
+  - Spec and build, when the decided mockup's spec outline (`design/README.md › Mockups`) has 20 lines or fewer: the `spec-and-build` skill writes the items, the code and the tests in one PR.
   - Spec and build, with more than 20 lines: once the owner asks for it, the `design-handoff` skill hands them to two cloud child sessions in a row. One opens the spec PR (`write-spec`), the other the implementation PR (`implement-spec`), and the owner accepts both at the end.
 - **A change decided in words goes in one PR**, through the `spec-and-build` skill: spec items, code and tests together, checked by both spec reviewers. The skill covers:
   - a change the owner decides in words: what a built page does, a small behaviour that needs no design, or a part of a page taken away;
@@ -174,7 +175,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 
 - **Keep the return statement an outline.** Conditional or complex JSX becomes a named render function with access to the component's scope; reusable pieces become sub-components.
 - **No magic literals.** Fixed, non-user-facing literals — routes, numbers, durations, style tokens — go into an exported constant in a `constants.ts` next to the component. Copy that a test also reads (a page's heading) lives in a constant or the content file, so the test reads the same string.
-- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/README.md` › Principles. Copy is sentence case; Title Case is for headings only.
+- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/README.md › Principles`. Copy is sentence case; Title Case is for headings only.
 
 ## Tooling
 
@@ -186,17 +187,17 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - one component per file;
   - no single-letter names;
   - every promise awaited;
-  - destructuring (Coding Conventions › General);
-  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md` › Lines).
+  - destructuring (`› Coding Conventions › General`);
+  - a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md › Lines`).
 - **CI runs** `format:check`, `lint`, `typecheck`, `knip`, `check:themes`, `check:spec`, `check:docs`, the Vitest suite and the Playwright suite:
-  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md` › e2e).
-  - Run all but Playwright before pushing (Version Control).
+  - On a branch, Playwright runs only the e2e specs its changes need (`test/README.md › e2e`).
+  - Run all but Playwright before pushing (`› Version Control`).
 
 ## Version Control
 
 - **Local sessions** (on the owner's machine): never commit, push or take another outward-facing VCS action without explicit permission — make and stage the changes, summarize them, and wait for approval.
 - **Remote sessions** (cloud containers):
-  - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (Workflow › Talking with the owner).
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking, except an option of a decision the owner hasn't answered yet (`› Workflow › Talking with the owner`).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
 - **Merge**: when the owner approves the merge in a remote session, the session:
   1. merges its open PR with a merge commit. If GitHub refuses, it says why and stops;
@@ -215,12 +216,12 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
 - **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session always asks the owner whether to make it in the current PR or to open an issue for it to be done later, and says which it recommends, unless the owner has already said where.
 - **Before every push**:
   1. The issues: the PR names the issue it closes, and an issue whose plan the change alters says so.
-  2. `README.md` › Current State: update it as the comment under its heading says.
+  2. `README.md › Current State`: update it as the comment under its heading says.
   3. AGENTS.md, or a README it indexes: only when a rule or a directory's responsibility changed.
   4. Run `npm run format`, then `lint`, `typecheck`, `knip`, `check:spec`, `check:docs`, `npm test` (and `check:themes` when CSS variables changed); run `npm run test:e2e` when a page changed.
 - **The PR description** lets the owner decide without opening the diff:
   - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
-  - Everything the owner must decide sits under one `For Mars to confirm` heading (Workflow › Talking with the owner). Each decision under it gives its options and the one the session recommends.
+  - Everything the owner must decide sits under one `For Mars to confirm` heading (`› Workflow › Talking with the owner`). Each decision under it gives its options and the one the session recommends.
   - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.
 - **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 

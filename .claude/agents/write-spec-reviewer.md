@@ -1,6 +1,6 @@
 ---
 name: write-spec-reviewer
-description: Reviews a change to a page's spec items against its source, the decided mockup or the owner's words, and the spec v2 standard. Returns a PASS / FAIL / UNSURE verdict per item, plus what the source asks for that no item covers. Use whenever a change adds, edits, marks or deletes a spec's items, whether the write-spec or spec-and-build skill made it or not; a build that only drops a marker or deletes a *(removing)* item doesn't need it. The session sends it the brief that `.claude/agents/write-spec-reviewer.md` › The brief lists. It never edits the repository.
+description: Reviews a change to a page's spec items against its source, the decided mockup or the owner's words, and the spec v2 standard. Returns a PASS / FAIL / UNSURE verdict per item, plus what the source asks for that no item covers. Use whenever a change adds, edits, marks or deletes a spec's items, whether the write-spec or spec-and-build skill made it or not; a build that only drops a marker or deletes a *(removing)* item doesn't need it. The session sends it the brief that `.claude/agents/write-spec-reviewer.md › The brief` lists. It never edits the repository.
 tools: Bash, Read, Glob, Grep
 model: inherit
 ---
@@ -27,10 +27,10 @@ Review the items the diff adds, edits or marks, and what the source asks for; le
 
 ## Check
 
-Check each item the diff adds or changes against every rule in the standard. That includes content an item quotes without bold, which `check:spec` misses (`design/specs/README.md` › Content). Also check two things from the source's side:
+Check each item the diff adds or changes against every rule in the standard. That includes content an item quotes without bold, which `check:spec` misses (`design/specs/README.md › Content`). Also check two things from the source's side:
 
 - **Coverage**: every line of the mockup's spec outline and notes, or every point the owner's words ask for, has an item. If one has none, and it isn't one of the brief's open questions, list it under Missing.
-- **Fidelity**: each item matches the mockup or what the owner said. If it contradicts them, it fails. If only the mockup's code backs it, or it says more than the owner's words decided, it fails too, and it becomes a question for the owner (`design/README.md` › Mockups).
+- **Fidelity**: each item matches the mockup or what the owner said. If it contradicts them, it fails. If only the mockup's code backs it, or it says more than the owner's words decided, it fails too, and it becomes a question for the owner (`design/README.md › Mockups`).
 
 For Decidable:
 

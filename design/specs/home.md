@@ -5,11 +5,11 @@
 - Header: a bar at the top of the page with the brand, the five section links and the seal.
 - Rail: on desktop, a line down the right side, with one dot for each section.
 - Body - sections:
-  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, [about-section.md](./about-section.md).
-  - Mars Workbench (#10): the product section. What it shows is in its own spec, [product-section.md](./product-section.md).
-  - Projects (#11): the third section, with four projects. What it shows is in its own spec, [projects-section.md](./projects-section.md).
-  - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, [work-section.md](./work-section.md).
-  - Contact (#13): the last section. What it shows is in its own spec, [contact-section.md](./contact-section.md).
+  - About (#9): the first section, with the name, the punchline and the role words. What it shows is in its own spec, `design/specs/about-section.md`.
+  - Mars Workbench (#10): the product section. What it shows is in its own spec, `design/specs/product-section.md`.
+  - Projects (#11): the third section, with four projects. What it shows is in its own spec, `design/specs/projects-section.md`.
+  - Work (#12): the fourth section, with three cases from Mars's work. What it shows is in its own spec, `design/specs/work-section.md`.
+  - Contact (#13): the last section. What it shows is in its own spec, `design/specs/contact-section.md`.
 - Fireworks: small pencil fireworks that go off in the background.
 - Themes: `paper` (light) and `ink` (dark).
 - Seal: the red stamp in the header that switches the theme.
@@ -57,12 +57,12 @@
 ## Body - sections
 
 - **SEC-11** Five sections, in this order:
-  - **SEC-11-1** **About**: its content, which [about-section.md](./about-section.md) describes (LAY-1);
-  - **SEC-11-2** **Mars Workbench**: its title and its content, which [product-section.md](./product-section.md) describes;
-  - **SEC-11-3** **Projects**: its title and its content, which [projects-section.md](./projects-section.md) describes;
-  - **SEC-11-4** **Work**: its title and its content, which [work-section.md](./work-section.md) describes;
-  - **SEC-11-5** **Contact**: its title and its content, which [contact-section.md](./contact-section.md) describes.
-- **SEC-12** Each section is as tall as its content, except About, whose height [about-section.md](./about-section.md) › LAY-2 gives, and Contact, whose height [contact-section.md](./contact-section.md) › CT-3 gives.
+  - **SEC-11-1** **About**: its content, which `design/specs/about-section.md` describes (`design/specs/about-section.md › LAY-1`);
+  - **SEC-11-2** **Mars Workbench**: its title and its content, which `design/specs/product-section.md` describes;
+  - **SEC-11-3** **Projects**: its title and its content, which `design/specs/projects-section.md` describes;
+  - **SEC-11-4** **Work**: its title and its content, which `design/specs/work-section.md` describes;
+  - **SEC-11-5** **Contact**: its title and its content, which `design/specs/contact-section.md` describes.
+- **SEC-12** Each section is as tall as its content, except About, whose height `design/specs/about-section.md › LAY-2` gives, and Contact, whose height `design/specs/contact-section.md › CT-3` gives.
 - **SEC-3** Where the sections sit:
   - **SEC-3-1** desktop: on the sheet;
   - **SEC-3-2** phone: across the full width, on one paper.
@@ -89,9 +89,9 @@
   - **FW-7-1** desktop: only in the margins on either side of the sheet;
   - **FW-7-2** phone: anywhere, About's name, punchline and role words, and every section's title and tagline included, but never on what FW-8 lists.
 - **FW-8** On a phone, fireworks never go off on the following, neither where a firework bursts nor along the trail it rises on:
-  - **FW-8-1** the demo: the video with its caption ([product-section.md](./product-section.md));
-  - **FW-8-2** a display box ([common/display-box.md](./common/display-box.md));
-  - **FW-8-3** anything that can be tapped, such as Contact's addresses ([contact-section.md](./contact-section.md) › CT-4);
+  - **FW-8-1** the demo: the video with its caption (`design/specs/product-section.md`);
+  - **FW-8-2** a display box (`design/specs/common/display-box.md`);
+  - **FW-8-3** anything that can be tapped, such as Contact's addresses (`design/specs/contact-section.md › CT-4`);
   - **FW-8-4** the header.
 - **FW-3** The most on screen at once:
   - **FW-3-1** desktop: 22;

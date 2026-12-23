@@ -1,6 +1,6 @@
 /**
  * The About section's copy: the name, the punchline and the role words
- * (design/specs/about-section.md).
+ * (`design/specs/about-section.md`).
  */
 
 /** The name at the top of About, and the page's heading */

@@ -1,7 +1,8 @@
 import {firmPen} from './firmLine';
 /**
  * The pen the drawings are drawn with: the ink of the page, its firm lines
- * in the line colour with the gold halo (drawings README › Lines), flat
+ * in the line colour with the gold halo
+ * (`src/components/site/drawings/README.md › Lines`), flat
  * washes, the one red accent, and indigo and umber as small touches. Each
  * entry styles one kind of SVG shape.
  */

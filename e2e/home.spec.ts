@@ -2,8 +2,8 @@
 //
 // The page's journeys, plus what only a real page load shows: the page as the
 // server sends it, before any script runs, and an address opened afresh.
-// Everything else is held by the component and unit tests (test/README.md ›
-// Which layer).
+// Everything else is held by the component and unit tests
+// (`test/README.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
 import {Theme} from '../src/components/ui/theme/currentTheme';
 import {SECTIONS} from '../src/content/sections';

@@ -81,6 +81,18 @@ const docs = trackedDocs.map(path => ({
   markdown: readFileSync(path, 'utf8'),
 }));
 
+// A pointer may name any doc in the repository, a frozen spike included,
+// though only the checked docs are read for their own pointers.
+const pointerTargets = [
+  ...new Set(
+    git('ls-files', '--cached', '--others', '--exclude-standard', '*.md').split(
+      '\n',
+    ),
+  ),
+]
+  .filter(path => path !== '' && !path.includes('node_modules/'))
+  .map(path => ({path, markdown: readFileSync(path, 'utf8')}));
+
 const changedLines = parseChangedLines(
   git('diff', '--unified=0', '--no-color', '--no-renames', base, '--', '*.md'),
 );
@@ -106,7 +118,7 @@ const problems: DocProblem[] = docs.flatMap(({path, markdown}) => {
   return [
     ...findShapeProblems(path, markdown, lines),
     ...findHeadingProblems(path, markdown),
-    ...findPointerProblems(path, markdown, docs),
+    ...findPointerProblems(path, markdown, pointerTargets),
     ...findDescriptionProblems(
       path,
       markdown,

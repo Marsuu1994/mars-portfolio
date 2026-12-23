@@ -17,8 +17,8 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 
 ## 2. Write
 
-1. **Start from the decided mockup's spec outline** (`design/README.md` › Mockups). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
-2. **Write the items** by `design/specs/README.md`: the markers and IDs by Items and IDs, the items themselves by Writing items from a design and Content.
+1. **Start from the decided mockup's spec outline** (`design/README.md › Mockups`). Each line becomes a new item, a change to an existing one, or a question for the owner. If the drawing or the notes show something the outline leaves out, ask the owner about it.
+2. **Write the items** by `design/specs/README.md`: the markers and IDs by `design/specs/README.md › Items and IDs`, the items themselves by `design/specs/README.md › Writing items from a design` and `design/specs/README.md › Content`.
 3. **Run `npm run check:spec`**, and fix the spec until it passes.
 4. **Read the spec once as its reader would**, someone with no coding background, against `design/specs/README.md` and `.claude/rules/doc-style.md`. Fix every sentence that breaks those docs, or that reader wouldn't understand, before the reviewer sees it.
 
@@ -30,7 +30,7 @@ When the decided mockup leaves out a case the items need — a state it doesn't 
 ## 4. Report and hand off
 
 1. Report to the owner: the items added and marked *(removing)*, by ID, one line each; the reviewer's verdict; and the questions, each with your recommendation.
-2. The spec lands with no code, on a spec PR of its own (AGENTS.md › UI Workflow). Which issue it closes, and where the questions still open go: AGENTS.md › Issues.
+2. The spec lands with no code, on a spec PR of its own (`AGENTS.md › UI Workflow`). Which issue it closes, and where the questions still open go: `AGENTS.md › Issues`.
 3. The implementation starts from `main` with the `implement-spec` skill, from the spec and the mockup, not from this session's context.
 
-In a design handoff, the `design-handoff` skill's Spec session part says where the questions and the implementation go instead.
+In a design handoff, `design-handoff › Spec session` says where the questions and the implementation go instead.

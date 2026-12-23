@@ -1,7 +1,7 @@
 // Spec: design/specs/projects-section.md
 //
 // The Projects section's journeys, on the home page. Everything else is held
-// by the component and unit tests (test/README.md › Which layer).
+// by the component and unit tests (`test/README.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
 import {SECTIONS} from '../src/content/sections';
 import {

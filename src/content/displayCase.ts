@@ -2,7 +2,7 @@ import type {Drawing} from './drawings';
 
 /**
  * One thing a display box tells about: its drawing, its title and its
- * description (design/specs/common/display-box.md). A box holds one case or
+ * description (`design/specs/common/display-box.md`). A box holds one case or
  * more.
  */
 export interface DisplayCase {

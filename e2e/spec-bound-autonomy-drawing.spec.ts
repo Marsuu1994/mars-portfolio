@@ -1,7 +1,7 @@
 // Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 //
 // The Spec-Bound Autonomy drawing's journeys, on the home page. Everything
-// else is held by the component tests (test/README.md › Which layer).
+// else is held by the component tests (`test/README.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
 import {playback} from '../test/drawingPlayback';
 import {openHomePage, test} from '../test/homePage';

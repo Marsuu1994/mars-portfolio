@@ -1,6 +1,6 @@
 /**
- * How a drawing's firm lines are drawn, with their gold halo (drawings
- * README › Lines). A firm line's pen entry is a `FirmPen`, made with
+ * How a drawing's firm lines are drawn, with their gold halo
+ * (`src/components/site/drawings/README.md › Lines`). A firm line's pen entry is a `FirmPen`, made with
  * `firmPen`; `Shape` draws it, the halo first and the shape over it. A
  * `FirmPen` isn't a string, so it can't be given as a `className`, and
  * `Shape` is the one place that reads its paint.
@@ -73,8 +73,9 @@ const HALO_REACHES = [0.25, 0.6, 1, 1.5, 2.2, 3, 4.2, 6] as const;
  * How strongly each of the eight strokes is drawn, by the kind of shape:
  * together they fade from the edge out as the blurred gold of two CSS
  * `drop-shadow()`s did (1.2 and 3.5 in the drawing's units, in
- * themes.md › Drawing lines). A filled shape glows more than a thin line,
- * since a blur of its whole area is brighter at its edge.
+ * `design/design-language/themes.md › Drawing lines`). A filled shape glows
+ * more than a thin line, since a blur of its whole area is brighter at its
+ * edge.
  */
 const HALO_OPACITIES: Record<HaloKind, readonly number[]> = {
   [HaloKind.ThinLine]: [0.025, 0.035, 0.039, 0.038, 0.024, 0.012, 0.008, 0.009],
