@@ -53,13 +53,17 @@ A journey's e2e test runs with `npx playwright test e2e/<page>.spec.ts`. Once ev
    - Copy an item states is written out in its test (`test/README.md › Copy`).
    - Every assertion was broken once and turned red (`test/README.md › Every test`). Keep a list of the breaks as you make them: the line changed, the test run, and that it turned red. The reviewer reads this list and runs nothing, so a break that isn't on it wasn't made.
    - Each item is held in its layer (`test/README.md › Which layer`).
-3. Spawn the `implement-spec-reviewer` agent with its brief: the spec's path, the IDs this change built and removed, the mockup's path, the base to diff against, the checks step 1 ran with their results, and the list of breaks from step 2.
+3. Spawn the `implement-spec-reviewer` agent with its brief (`.claude/agents/implement-spec-reviewer.md › The brief`). Its checks are the ones step 1 ran, and its breaks are the list from step 2.
 4. Act on the report:
    - An item's FAIL: fix it, then search the whole diff for the same mistake and fix every instance, not only the lines the reviewer named.
    - An UNSURE: run the check it names yourself (break the line it names, see the test it names turn red), then put the code back. A test that turned red settles it; one that didn't is fixed like a FAIL.
    - A rule finding: fix it everywhere the pattern appears in the diff, and show it gone with `npm run lint` or a search. It needs no new round.
    - A FAIL you think is wrong: it goes to the owner with both readings.
-5. When an item failed, or an UNSURE's check showed a test that can't fail, review again, narrowly: continue the same reviewer agent with a message (its agent ID, through `SendMessage`) naming those IDs and the fixes. Where it can't be continued, spawn a fresh one whose brief names only those IDs and the commit last reviewed. A change gets three rounds at most, counted from its first; rebuilding its tests doesn't start the count again. What still fails after the third goes into the report.
+5. When an item failed, or an UNSURE's check showed a test that can't fail, review again, narrowly, with a later round's brief (`.claude/agents/implement-spec-reviewer.md › The brief`):
+   - Continue the same reviewer agent with a message, through `SendMessage` and its agent ID.
+   - Where it can't be continued, spawn a fresh one.
+   - A change gets three rounds at most, counted from its first. Rebuilding its tests doesn't start the count again.
+   - What still fails after the third goes into the report.
 6. When `AGENTS.md › UI Workflow` calls for a browser check, spawn `ui-verifier` with its own brief. The two reviews stay separate.
 
 ## 5. Report

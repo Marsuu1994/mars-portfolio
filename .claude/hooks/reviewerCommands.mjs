@@ -1,18 +1,20 @@
 /**
- * Holds the reviewer agents that only read, implement-spec-reviewer and
- * doc-reviewer, to reading. `.claude/settings.json`
- * wires this script as a PreToolUse hook: Claude Code runs it before every
+ * This hook holds three reviewer agents to reading: write-spec-reviewer,
+ * implement-spec-reviewer and doc-reviewer. `.claude/settings.json`
+ * wires this script as a PreToolUse hook. Claude Code runs it before every
  * shell command of every session in this repository, with the call as JSON
- * on standard input, and refuses the command when the script exits with 2.
+ * on standard input. It refuses the command when the script exits with 2.
  *
- * Every caller but the reviewer is let through at once. The reviewer may run
- * only the commands that show the change and the spec; anything else is
- * refused, with the list below as the reason, so it can't run a test, a
- * build or a browser.
+ * The hook lets a command through at once when its caller is none of the
+ * three reviewers. A reviewer may run only its own commands in the list
+ * below, which show the change or run its check. The hook refuses any other
+ * command and gives that list as the reason, so the reviewer can't run a
+ * test, a build or a browser.
  *
- * The hook lives in the project's settings, not in the reviewer's own
- * frontmatter: in a cloud session, Claude Code 2.1.333 never ran a hook
- * declared there.
+ * Workaround (Claude Code): the hook lives in the project's settings, not in
+ * each reviewer's own frontmatter. In a cloud session, Claude Code never ran
+ * a hook declared there, on 2.1.333 and again on 2.1.353, so a reviewer could
+ * run any command.
  */
 import {readFileSync} from 'node:fs';
 
@@ -24,6 +26,7 @@ const READ_GIT = ['git diff', 'git show', 'git log'];
  * what each may run, each command on its own, with any arguments.
  */
 const ALLOWED_COMMANDS_BY_AGENT = {
+  'write-spec-reviewer': [...READ_GIT, 'npm run check:spec'],
   'implement-spec-reviewer': [...READ_GIT, 'npm run check:spec'],
   'doc-reviewer': [...READ_GIT, 'npm run check:docs'],
 };

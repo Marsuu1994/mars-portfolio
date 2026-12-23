@@ -120,7 +120,12 @@ How an agent's file is written: `.claude/rules/doc-style.md › JOB-6`, `.claude
 ## UI Workflow
 
 - **The pages are the source of truth for built UI.** There is no separate console: `npm run dev` shows every page as it is.
-- **Verification is CI's and the owner's; a browser check is the exception.** CI runs the component and e2e suites on every push — both widths, and every page's journeys in both themes — and the owner accepts UI on the Vercel preview. A layout change (wrapping, overflow, breakpoints), a new figure, or the owner's request gets one browser check, delegated to the `ui-verifier` subagent with a brief; read its verdict, and open a screenshot only when it says UNSURE.
+- **Verification is CI's and the owner's.** CI runs the component and e2e suites on every push, at both widths, with every page's journeys in both themes. The owner accepts UI on the Vercel preview.
+- **A browser check is the exception.** The session delegates it to the `ui-verifier` subagent with a brief. The session reads its verdict, and opens a screenshot only when it says UNSURE. A change gets one browser check when it has:
+  - a layout change: wrapping, overflow, breakpoints;
+  - a new figure;
+  - a change to a motion, a transition, the browser's Back button or scrolling;
+  - the owner's request for one.
 - **New UI goes design, spec, implementation.**
   - Design: a design that isn't built yet is drawn as a self-contained HTML mockup in `design/mockup/` and reviewed by the owner until it is decided (`design/README.md › Mockups`). The `ui-design` skill walks it.
   - Mockup link: after every push that changes a mockup, a cloud session gives its raw.githack link in its reply (`design/README.md › Mockups`). The reply has it so the owner can open the newest round with a tap in the Claude app on a phone. It doesn't send the mockup's file into the conversation.
