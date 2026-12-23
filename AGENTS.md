@@ -222,9 +222,12 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - `implement/`: the implementation PR that follows a spec PR (`implement-spec`).
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
-- **A harness change** (the rules, skills, agents, CI checks) that a task calls for: the session asks the owner where to make it, and says which place it recommends.
-  - The two places: the current PR, or an issue for it to be done later.
-  - When the owner has already said where, the session doesn't ask.
+- **The harness is frozen** until the owner lifts the freeze: the rules, skills, agents, check scripts and CI don't change. A session that finds a problem in the harness comments on the `Harness notes` issue and goes on with its task, without asking the owner.
+  - What a doc says about the code, such as a README's list of test helpers, isn't frozen: it still follows the code.
+  - A note says where the problem is, what happened, the change it suggests, and the PR where the session met it.
+  - The session reads the earlier notes first. When one already names the problem, the new note says so, and the session tells the owner in its last report.
+  - The session changes the harness on the spot only when the task can't go on without it, the rule would make the work wrong, or the owner asks.
+  - Such a change is the smallest one that works, and the PR description says what it is and why.
 - **Before every push**:
   1. The issues: the PR names its issue (`› Workflow › Issues`). When the change alters an issue's plan, the session says so on that issue.
   2. `README.md › Current State`: update it as the comment under its heading says.
