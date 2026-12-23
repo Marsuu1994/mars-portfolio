@@ -4,7 +4,7 @@ The two themes' variables, what each is for, and how they are measured. Read it 
 
 ## How a theme works
 
-There are two themes, **paper** (light) and **ink** (dark). How a page shows them:
+There are two themes, **paper** (light) and **ink** (dark).
 
 - A page has one theme: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system.
 - The seal in the header sets the theme, and the tab keeps it as `design/specs/common/page-skeleton.md › ST-4` says.
