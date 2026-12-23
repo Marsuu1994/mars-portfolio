@@ -1,6 +1,5 @@
 import type {Metadata} from 'next';
 import {cormorant, geistMono, geistSans, sourceSerif} from './fonts';
-import {PageSkeleton} from '@/components/site/page-shell/PageSkeleton';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -16,10 +15,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${cormorant.variable}`}
     >
-      <body className="font-sans antialiased">
-        {/* Every page sits on the same skeleton: fireworks, header, sheet */}
-        <PageSkeleton>{children}</PageSkeleton>
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

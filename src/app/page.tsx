@@ -2,6 +2,7 @@ import {ProjectsSection} from '@/components/site/projects-section/ProjectsSectio
 import {ProductSection} from '@/components/site/product-section/ProductSection';
 import {ContactSection} from '@/components/site/contact-section/ContactSection';
 import {WorkSection} from '@/components/site/work-section/WorkSection';
+import {PageSkeleton} from '@/components/site/page-shell/PageSkeleton';
 import {ComingSoonBanner} from '@/components/ui/display-box/ComingSoonBanner';
 import {
   EARLIER_JOBS,
@@ -83,7 +84,9 @@ const renderSection = (section: Section) => {
 
 export default function HomePage() {
   return (
-    // The one Coming soon banner every display box on the page shares
-    <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
+    <PageSkeleton>
+      {/* The one Coming soon banner every display box on the page shares */}
+      <ComingSoonBanner>{SECTIONS.map(renderSection)}</ComingSoonBanner>
+    </PageSkeleton>
   );
 }

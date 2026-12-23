@@ -1,6 +1,3 @@
-/** The home page's address, where every other page's brand leads */
-export const HOME_PATH = '/';
-
 /** The home page's five sections, in the order the page shows them. */
 export enum SectionId {
   About = 'about',

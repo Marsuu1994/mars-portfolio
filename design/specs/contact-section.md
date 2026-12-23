@@ -2,7 +2,7 @@
 
 ## Context
 
-- Contact section: the last section of the home page. Its link in the header reads **Contact**. The page around it, with its header and its rail on the right on desktop, is in `design/specs/home.md`; its sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
+- Contact section: the last section of the home page. Its link in the header reads **Contact**. The page around it, with its header's section links and its rail on the right on desktop, is in `design/specs/home.md`; its header, sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
 - Section - parts, from top to bottom:
   - Title: **Contact**.
   - Tagline: **Write me a letter.**, one line under the title.

@@ -2,7 +2,7 @@
 
 ## Context
 
-- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header, its rail on the right on desktop, its sheet, fireworks and themes, is in `design/specs/home.md`.
+- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header's section links and its rail on the right on desktop, is in `design/specs/home.md`; its header, sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
 - Section - parts, from top to bottom:
   - Title: **Work**.
   - Employer label: the companies the stages below were at, and the years Mars was there.

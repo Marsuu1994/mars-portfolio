@@ -16,6 +16,3 @@ export const BRAND_LABEL = 'Mars, back to top';
 /** The accessible names of the header's links and of the rail */
 export const HEADER_NAV_LABEL = 'Sections';
 export const RAIL_LABEL = 'Page progress';
-
-/** The brand's accessible name on any other page, where it leads to the home page */
-export const HOME_LINK_LABEL = 'Mars, home page';

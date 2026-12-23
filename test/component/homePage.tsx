@@ -7,7 +7,6 @@ import {expect} from 'vitest';
 import {page} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import HomePage from '@/app/page';
-import {PageSkeleton} from '@/components/site/page-shell/PageSkeleton';
 import {MOTION_DATA_ATTRIBUTE} from '@/components/site/drawings/constants';
 import {
   BRAND_LABEL,
@@ -19,13 +18,7 @@ import {readFireworksFrames} from '@/components/ui/fireworks/fireworksHost';
 import {type Section} from '@/content/sections';
 import {isPhoneWidth} from '../widths';
 
-/** The home page, as its route renders it, on the page skeleton */
-export const renderHomePage = () =>
-  render(
-    <PageSkeleton isHome>
-      <HomePage />
-    </PageSkeleton>,
-  );
+export const renderHomePage = () => render(<HomePage />);
 
 export const isPhone = () => isPhoneWidth(window.innerWidth);
 
