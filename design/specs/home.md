@@ -102,7 +102,7 @@
   - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, and the seal shows 纸
   - **J1-7** click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
   - **J1-8** click the brand (A2): About is at the top, and the fill is empty
-  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4`)
+  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - **J2-2** open the page: the brand is only its red dot

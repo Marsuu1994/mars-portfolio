@@ -133,7 +133,7 @@ test('home:J1 home:J1-1 home:J1-2 home:J1-3 home:J1-4 home:J1-5 home:J1-6 home:J
     if (desktop) await expect.poll(() => fillShare(page)).toBe(0);
   });
 
-  await test.step('page-skeleton:ST-4 reload: the page is in paper again', async () => {
+  await test.step('page-skeleton:ST-4-2 reload: the page is in paper again', async () => {
     await page.reload();
     await expectTheme(page, Theme.Paper);
   });

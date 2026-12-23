@@ -123,7 +123,7 @@
 /*
  * `ink:` styles an element while the page shows the ink theme: picked with the
  * seal, or followed from a dark system before any pick. It lets the first
- * paint show the right theme without a script.
+ * paint show the right theme before React's scripts run.
  */
 @custom-variant ink {
   &:where([data-theme='ink'], [data-theme='ink'] *) {

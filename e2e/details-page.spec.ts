@@ -1,4 +1,5 @@
 // Spec: design/specs/details-page.md
+// Spec: design/specs/common/page-skeleton.md
 // Spec: design/specs/home.md
 //
 // The detail pages' journeys, plus what only a real page load shows: each
@@ -12,12 +13,19 @@ import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS, SectionId, type Section} from '../src/content/sections';
 import {WORK_STAGES} from '../src/content/workSection';
 import {BACK_TO} from '../src/components/site/details-page/constants';
+import {VIEW_MORE_LABEL} from '../src/components/ui/display-box/constants';
 import {
   AUTHOR_NAME,
   HOME_LINK_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {DETAIL_GROUPS, detailHref} from '../src/content/details';
-import {HOME_PATH, openHomePage, sectionTitle, test} from '../test/homePage';
+import {
+  HOME_PATH,
+  openHomePage,
+  pageIsInk,
+  sectionTitle,
+  test,
+} from '../test/homePage';
 
 /** Work's detail pages, and the section the way back leads to */
 const [, , WORK_GROUP] = DETAIL_GROUPS;
@@ -202,12 +210,16 @@ const expectSectionBelowHeader = async (page: Page, section: Section) => {
     .toBe(true);
 };
 
+/** View more on a box of the home page, by the box's name */
+const viewMoreOf = (page: Page, name: string) =>
+  page
+    .getByRole('region', {name, exact: true})
+    .getByRole('link', {name: VIEW_MORE_LABEL});
+
 /** Scroll to a section and press View more on one of its boxes; returns the spot left */
 const openFromBox = async (page: Page, section: Section, name: string) => {
   await sectionTitle(page, section).scrollIntoViewIfNeeded();
-  const viewMore = page
-    .getByRole('region', {name, exact: true})
-    .getByRole('link', {name: 'View more'});
+  const viewMore = viewMoreOf(page, name);
   await viewMore.scrollIntoViewIfNeeded();
   const spot = await scrollTop(page);
   await viewMore.click();
@@ -341,4 +353,73 @@ test.describe('the home page before React runs', () => {
     );
     expect(scrollWhenRead).toBeCloseTo(spot, -1);
   });
+});
+
+test.describe('the theme picked, before React runs', () => {
+  // The test refuses React's script files, the fireworks' worker among them,
+  // so the browser logs each refusal in the console, and this test checks the
+  // theme instead
+  test.use({expectedConsoleErrors: [/Failed to load resource|importScripts/]});
+
+  test('details-page:J3 details-page:J3-1 details-page:J3-2 details-page:J3-3 details-page:J3-4 details-page:J4 page-skeleton:ST-4 page-skeleton:ST-4-1 page-skeleton:ST-4-2 a theme picked on the home page stays on the pages the tab opens next, from their first paint, until a reload', async ({
+    page,
+  }) => {
+    await page.emulateMedia({colorScheme: 'light'});
+    await openRunningHomePage(page);
+    await test.step('page-skeleton:A1 click the seal: the page is in ink', async () => {
+      await page.getByRole('banner').getByRole('button').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'ink');
+    });
+    // From here on React's script files never reach the browser: only the
+    // page's own head script can set its theme. The script below stores, in
+    // the tab's session storage, the theme each page has once the page is read.
+    await page.route('**/_next/static/**/*.js', route => route.abort());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        sessionStorage.setItem(
+          'theme-when-read',
+          document.documentElement.getAttribute('data-theme') ?? 'system',
+        );
+      });
+    });
+    const themeWhenRead = async () => {
+      await page.waitForLoadState('domcontentloaded');
+      return page.evaluate(() => sessionStorage.getItem('theme-when-read'));
+    };
+    await test.step('page-skeleton:ST-4-1 click View more on Work’s second box: its case’s page is in ink from its first paint', async () => {
+      await openFromBox(page, WORK, SECOND_STAGE.name);
+      await expect(page).toHaveURL(detailHref(SECOND_STAGE.cases[0].slug));
+      expect(await themeWhenRead()).toBe('ink');
+      expect(await pageIsInk(page)).toBe(true);
+    });
+    await test.step('details-page:A1 click the way back in the header: the home page is in ink', async () => {
+      await wayBack(page, WORK_GROUP.backLabel).click();
+      await expect(page).toHaveURL(`${HOME_PATH}#${WORK.id}`);
+      expect(await themeWhenRead()).toBe('ink');
+      expect(await pageIsInk(page)).toBe(true);
+    });
+    await test.step('reload: the page follows the system again', async () => {
+      await page.reload();
+      expect(await themeWhenRead()).toBe('system');
+      expect(await pageIsInk(page)).toBe(false);
+    });
+  });
+});
+
+test('page-skeleton:ST-4-2 a page opened in a new tab follows the system, though a theme was picked in the tab it came from', async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  await openRunningHomePage(page);
+  await page.getByRole('banner').getByRole('button').click();
+  await expect.poll(() => pageIsInk(page)).toBe(true);
+  await sectionTitle(page, WORK).scrollIntoViewIfNeeded();
+  const [newTab] = await Promise.all([
+    context.waitForEvent('page'),
+    viewMoreOf(page, SECOND_STAGE.name).click({modifiers: ['ControlOrMeta']}),
+  ]);
+  await newTab.emulateMedia({colorScheme: 'light'});
+  await expectOpenedAtTop(newTab, SECOND_STAGE.cases[0]);
+  expect(await pageIsInk(newTab)).toBe(false);
 });

@@ -11,7 +11,7 @@ import {
   pageIsInk,
   tooltip,
 } from '../../../../test/component/homePage';
-import {Theme} from '../theme/currentTheme';
+import {PICKED_THEME_KEY, THEME_ATTRIBUTE, Theme} from '../theme/currentTheme';
 import {ThemeToggle} from './ThemeToggle';
 
 const seal = () => page.getByRole('button');
@@ -87,6 +87,43 @@ describe('ThemeToggle', () => {
       await expectTheme(Theme.Ink);
     }
     await userEvent.click(seal());
+    await expectTheme(Theme.Paper);
+  });
+
+  it('page-skeleton:ST-4-1 a page the browser’s Back brings back as it was takes the theme picked in the tab since', async () => {
+    await renderSeal();
+    await expectTheme(Theme.Paper);
+    // Picked on a later page of the tab, then Back to this one
+    sessionStorage.setItem(PICKED_THEME_KEY, Theme.Ink);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
+    await expectTheme(Theme.Ink);
+  });
+
+  it('page-skeleton:ST-4 page-skeleton:ST-4-1 the theme picked with the seal stays with the tab: a page shown again takes it', async () => {
+    await renderSeal();
+    await userEvent.click(seal());
+    await expectTheme(Theme.Ink);
+    // The same tab shows a page that has no theme set yet
+    document.documentElement.removeAttribute(THEME_ATTRIBUTE);
+    await expectTheme(Theme.Paper);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
+    await expectTheme(Theme.Ink);
+    expect(sessionStorage.getItem(PICKED_THEME_KEY)).toBe(Theme.Ink);
+  });
+
+  it('page-skeleton:ST-4-2 a page the browser’s Back brings back as it was after a reload follows the system again', async () => {
+    await renderSeal();
+    await userEvent.click(seal());
+    await expectTheme(Theme.Ink);
+    // A later page of the tab was reloaded, which forgets the theme picked
+    sessionStorage.removeItem(PICKED_THEME_KEY);
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', {persisted: true}),
+    );
     await expectTheme(Theme.Paper);
   });
 
