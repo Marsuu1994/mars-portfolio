@@ -4,7 +4,11 @@ A map of this folder, for a person or an agent finding their way. It says which 
 
 ## Where a page comes from
 
-`src/app/details/[slug]/page.tsx` builds one page for each slug ahead of time, and shows Not found for any other. It looks the slug up in `src/content/details.ts`, which groups the cases of the product section, Projects and Work by section. Each case's slug sits in its section's content file, beside its title.
+A case's slug is the last part of its page's address: `agentic-workflow` in `/details/agentic-workflow`.
+
+- `src/app/details/[slug]/page.tsx` builds one page ahead of time for each case's slug, and shows Not found for any other.
+- It looks the slug up in `src/content/details.ts`, which groups the cases of the product section, Projects and Work by section.
+- Each case's slug sits in its section's content file, beside its title.
 
 ## Components
 
@@ -15,7 +19,7 @@ DetailPage                         the page on the page skeleton
 ├── DetailHeader                   the header: the brand, a thin line, the way back, the seal
 │   └── BackLink                   the way back to the spot left, how far down the home page the reader was, in the header and again at the end
 └── DetailBody                     what the sheet shows
-    ├── DetailFigure               the hero: the case's drawing, framed, its width and height held
+    ├── DetailFigure               the hero: the case's drawing, framed, about as wide as on the home page and never taller than most of the window
     ├── DetailHead                 the box name, the title, the description and the byline
     ├── MoreDetails                more from: the section's other cases
     └── BackLink
@@ -24,7 +28,7 @@ DetailPage                         the page on the page skeleton
 The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it:
 
 - reads the spot left from the tab (`../../ui/spot-left`);
-- leads to the home page there, or, with none, to the case's section.
+- leads where `design/specs/details-page.md › A1` says.
 
 ## The other files
 
