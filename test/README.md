@@ -1,7 +1,5 @@
 # Tests
 
-> Adapted from `mars-workbench`@`368bed5` `test/README.md`: the site has no database, so no integration layer, no factories and no signed-in users; the component layer runs on two screens, a desktop window and a phone's touch screen.
-
 Three layers, each where it pays. This file is the one home of the rules for writing a test. The `implement-spec` skill and the `implement-spec-reviewer` agent point here rather than restate them (`.claude/rules/doc-style.md › HOME-1`).
 
 | Layer | Runner | Lives in | Talks to |
@@ -101,7 +99,7 @@ A displayed object (`design/specs/README.md › Displayed objects`: a drawing, t
 - **A check one engine can't hold runs in the other alone**:
   - It sits behind `browserName`, with a `Workaround (<whose>):` comment saying what goes wrong.
   - Its item stays held in Chromium and in the lower layers, and the test's title keeps naming it, since the Chromium projects prove it.
-  - Playwright's `webkit` on Linux, which CI runs, is WebKit's Linux port, not Safari: it draws, plays video and crashes in its own ways, so a WebKit-only failure is traced to its cause before it is scoped.
+  - Playwright's `webkit` on Linux, which CI runs, is WebKit's Linux port, not Safari. It draws, plays video and crashes in its own ways, so the session traces a WebKit-only failure to its cause before it scopes the check to one engine.
 - **Any console error fails a test**, and so does a page that scrolls sideways (`test/homePage.ts`).
 - **Locate by role and visible text**, the way a reader finds things.
 - **A step the spec gives for one width only** runs on that width alone, quoting the journey (J2 leaves out pointing at a dot).

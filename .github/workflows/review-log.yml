@@ -1,4 +1,3 @@
-# Copied from mars-workbench@3f741cc .github/workflows/review-log.yml.
 name: Review log
 
 # Every review the owner submits on a PR has an entry in reviews/pr-<NNN>.md

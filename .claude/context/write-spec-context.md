@@ -1,5 +1,3 @@
-> Adapted from `mars-workbench`@`3f741cc`; the site has no Design Console and no data layer.
-
 # Write spec context
 
 What the `write-spec` and `spec-and-build` skills read to write a spec change, and what the `write-spec-reviewer` agent reads to check it.

@@ -1,12 +1,10 @@
 # Reviews
 
-> Copied from `mars-workbench`@`3f741cc`; the experiment this page cites is that repository's.
-
 The owner's code reviews — on GitHub, or given in a local session's chat — one file per pull request: which branch and commit was reviewed, every comment left, and what became of it. GitHub keeps the comments too; this log adds what GitHub doesn't — what kind of problem each comment caught and how it ended — and keeps it with the code, where later work can read it.
 
 ## Why
 
-- **To see patterns.** A kind of comment that keeps coming back is a rule or a tool missing (`AGENTS.md › Adding a rule`), the same way the page-structure experiment's ten implementations showed which rules were missing.
+- **To see patterns.** A kind of comment that keeps coming back is a rule or a tool missing (`AGENTS.md › Adding a rule`).
 - **As a dataset.** Each entry is a real problem that CI let through and a person caught. That is the ground truth a code review agent is measured against, and a candidate case for the evals repository.
 
 ## How it is organized

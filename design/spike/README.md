@@ -1,7 +1,5 @@
 # Spikes
 
-> Adapted from `mars-workbench`@`3f741cc` `design/spike/README.md`; its examples about habits and projects are that product's.
-
 Point-in-time proposals for open questions. Two kinds of work start here, not with code, a chat log or a premature refactor:
 
 - a complex task (`AGENTS.md › Spike first for complex tasks`);

@@ -1,5 +1,3 @@
-// Adapted from mars-workbench@3f741cc playwright.config.ts: no local stack, no
-// sign-in, no Design Console project.
 import {defineConfig, devices} from '@playwright/test';
 import {preinstalledChromiumPath} from './test/preinstalledChromium';
 

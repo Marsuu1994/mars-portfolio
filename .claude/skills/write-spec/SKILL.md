@@ -3,8 +3,6 @@ name: write-spec
 description: Writing a page's spec v2 items from a decided mockup — the new behaviour marked *(pending)*, what it replaces marked *(removing)*, what the mockup leaves open listed for the owner — then reviewed by the write-spec-reviewer agent. Use in a design handoff's spec session, for a decided mockup whose spec outline has more than 20 lines. Use it too when the owner asks for the spec alone (写 spec). Not for designing (ui-design), not for building the items (implement-spec), and not for an outline of 20 lines or fewer or a change decided in words, whose spec and code land together (spec-and-build).
 ---
 
-> Adapted from `mars-workbench`@`3f741cc`; the site has no Design Console and no data layer.
-
 # Write spec — from a decided mockup to pending items
 
 The spec is what the implementation is built and tested against, and the session that builds it works from the spec alone. The owner decides the design; this skill writes down what the design decided, and asks about the rest.

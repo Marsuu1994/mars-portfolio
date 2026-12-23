@@ -1,4 +1,3 @@
-// Copied from mars-workbench@3f741cc scripts/githubApi.mjs.
 /**
  * The GitHub REST helpers the repo checks share (check-review-log,
  * check-mockup-links): the repository from GITHUB_REPOSITORY, the token from

@@ -1,7 +1,5 @@
 # Reviews — rules for agents
 
-> Copied from `mars-workbench`@`3f741cc`; PR numbers and spikes it cites are that repository's.
-
 `README.md` here says what this log is for.
 
 ## Rules
@@ -13,6 +11,7 @@
 4. Quote each comment verbatim, in its original language. Don't summarize it. The owner often dictates, so put right what speech recognition misheard (`join` for `drawing`, `dog` for `doc`, `Cloud` for `Claude`), and change nothing else.
 5. Every comment ends with an outcome: fixed (the commit), decided (what, after discussion), won't fix (why), or open (waiting on whom). Update it when that changes.
 6. Kind is one of: `bug` (wrong behavior), `rule` (breaks or is missing a written rule), `docs` (a doc is wrong, stale or at the wrong altitude), `design` (the approach itself), `scope` (too much or too little in the PR), `question` (asks why, no change asked).
+7. **Act on submitted reviews only.** A pending review can still change: don't reply to, resolve or push for its comments.
 
 ## Template
 
