@@ -226,7 +226,7 @@ Every doc follows `.claude/rules/doc-style.md`: the rules, each with an ID, and 
   - What a doc says about the code, such as a README's list of test helpers, isn't frozen: it still follows the code.
   - A note says where the problem is, what happened, the change it suggests, and the PR where the session met it.
   - The session reads the earlier notes first. When one already names the problem, the new note says so, and the session tells the owner in its last report.
-  - The session changes the harness on the spot only when the task can't go on without it, the rule would make the work wrong, or the owner asks.
+  - The session changes the harness on the spot only when the task can't go on without the change, or when the rule would make the work wrong. The owner can also ask for a change.
   - Such a change is the smallest one that works, and the PR description says what it is and why.
 - **Before every push**:
   1. The issues: the PR names its issue (`› Workflow › Issues`). When the change alters an issue's plan, the session says so on that issue.
