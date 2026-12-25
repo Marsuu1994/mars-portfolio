@@ -1,7 +1,7 @@
 // Spec: design/specs/contact-section.md
 //
 // The Contact section's journey, on the home page. Everything else is held
-// by the component tests (`.claude/rules/tests.md › Which layer`).
+// by the component tests (`.claude/rules/common/tests.md › Which layer`).
 import {expect} from '@playwright/test';
 import {
   HOME_PATH,

@@ -7,7 +7,7 @@ import {Shape} from './Shape';
  * Geist and Geist Mono. Indigo marks a direction, umber the messy side, and
  * everything else is ink: the words in the page's ink, the firm lines in the
  * line colour with the gold halo
- * (`src/components/site/drawings/README.md › Lines`). Each entry styles
+ * (`.claude/rules/project/drawings.md › Lines`). Each entry styles
  * one kind of SVG shape or word.
  */
 export const PEN = {

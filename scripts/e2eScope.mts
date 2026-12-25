@@ -1,6 +1,6 @@
 /**
  * Which e2e specs a change needs, read off the paths it changes. A branch
- * runs only these, and main runs every spec (`.claude/rules/site-tests.md › e2e`). The
+ * runs only these, and main runs every spec (`.claude/rules/project/tests.md › e2e`). The
  * command is scripts/affectedE2e.mts.
  *
  * The site is one page, so every spec opens all of it, and a change can only

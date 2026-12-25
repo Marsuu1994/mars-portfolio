@@ -1,7 +1,7 @@
 // Spec: design/specs/product-section.md
 //
 // The product section's journeys, on the home page. Everything else is held
-// by the component and unit tests (`.claude/rules/tests.md › Which layer`).
+// by the component and unit tests (`.claude/rules/common/tests.md › Which layer`).
 import {type Locator, type Page, expect} from '@playwright/test';
 import {
   NEXT_CASE_LABEL,

@@ -1,6 +1,6 @@
 /**
  * How a drawing's firm lines are drawn, with their gold halo
- * (`src/components/site/drawings/README.md › Lines`). A firm line's pen entry is a `FirmPen`, made with
+ * (`.claude/rules/project/drawings.md › Lines`). A firm line's pen entry is a `FirmPen`, made with
  * `firmPen`; `Shape` draws it, the halo first and the shape over it. A
  * `FirmPen` isn't a string, so it can't be given as a `className`, and
  * `Shape` is the one place that reads its paint.

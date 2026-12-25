@@ -1,7 +1,7 @@
 // Spec: design/specs/drawings/idea-library-drawing.md
 //
 // The drawing is tested for how it plays only, never for what it shows
-// (`.claude/rules/site-tests.md › Displayed objects`).
+// (`.claude/rules/project/tests.md › Displayed objects`).
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands} from 'vitest/browser';
 import {CutEdge} from '../../../../../test/component/demoVideo';

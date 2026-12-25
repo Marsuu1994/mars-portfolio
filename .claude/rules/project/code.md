@@ -5,7 +5,7 @@ paths:
 
 # Site code
 
-What only this site's code follows. How code is written in any project is in `.claude/rules/code-style.md`.
+What only this site's code follows. How code is written in any project is in `.claude/rules/common/code-style.md`.
 
 ## Page structure
 
@@ -20,6 +20,10 @@ What only this site's code follows. How code is written in any project is in `.c
 - **Figures are React SVG components**, not files in `public/`. They are drawn in the theme's variables and fonts, so they follow the theme.
   - A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
   - `public/` holds photos, recordings and share images.
+
+## Next.js
+
+Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
 ## Styling
 
@@ -41,4 +45,4 @@ What only this site's code follows. How code is written in any project is in `.c
 
 - Prettier owns formatting (`.prettierrc.json`), and ESLint owns correctness (`eslint.config.mjs`, with the site's own rules in `scripts/eslint/`).
 - What each check and each lint rule checks, and where CI runs it: `scripts/README.md`.
-- Which checks to run before a push: `.claude/rules/issues-and-prs.md › Version Control › Before every push`.
+- Which checks to run before a push: `.claude/rules/common/issues-and-prs.md › Version Control › Before every push`.

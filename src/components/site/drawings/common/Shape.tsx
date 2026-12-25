@@ -19,7 +19,7 @@ interface ShapeProps extends Omit<SVGProps<SVGElement>, 'className' | 'ref'> {
  * wider and fainter than the last, so the gold fades from its edge out. The
  * halo is drawn rather than blurred, since an SVG filter on each shape
  * keeps a picture of it in memory in WebKit, and on an iPhone the page ran
- * out of memory (`src/components/site/drawings/README.md › Lines`).
+ * out of memory (`.claude/rules/project/drawings.md › Lines`).
  */
 export const Shape = ({as: Tag, pen, ...geometry}: ShapeProps) => {
   if (typeof pen === 'string') return <Tag className={pen} {...geometry} />;

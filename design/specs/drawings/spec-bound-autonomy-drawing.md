@@ -2,7 +2,7 @@
 
 ## Context
 
-- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, in the product section (`design/specs/product-section.md`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/specs.md › Displayed objects`). The drawing shows how a change goes from the spec to prod:
+- Spec-Bound Autonomy drawing: the drawing of the Engineering card's case, in the product section (`design/specs/product-section.md`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/common/specs.md › Displayed objects`). The drawing shows how a change goes from the spec to prod:
   - the owner writes the spec;
   - Claude builds from it in the harness;
   - four gates test the build, and a failing gate sends it back to be redone;

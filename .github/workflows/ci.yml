@@ -60,7 +60,7 @@ jobs:
         with:
           install: 'false'
       # Dependency-free script: every theme must declare the same CSS
-      # custom properties (`.claude/rules/site-code.md › Themes`).
+      # custom properties (`.claude/rules/project/code.md › Themes`).
       - name: Check theme variables
         run: npm run check:themes
 
@@ -75,7 +75,7 @@ jobs:
         with:
           install: 'false'
       # Dependency-free script, run by Node: every spec item is held by a test
-      # that names it (`.claude/rules/specs.md › Items and IDs`).
+      # that names it (`.claude/rules/common/specs.md › Items and IDs`).
       - name: Check spec coverage
         run: npm run check:spec
 
@@ -94,7 +94,7 @@ jobs:
           install: 'false'
       # Dependency-free script, run by Node: the shape of every block this
       # branch changes, and every doc's pointers and headings
-      # (`.claude/rules/doc-style.md`).
+      # (`.claude/rules/common/doc-style.md`).
       - name: Check the doc style
         run: npm run check:docs
 
