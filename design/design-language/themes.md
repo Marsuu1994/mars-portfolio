@@ -1,6 +1,6 @@
 # Themes
 
-The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`; the rest of the visual language is in `.claude/rules/project/design.md` and `design/design-language/README.md`.
+The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`. The rest of the visual language: `.claude/rules/project/design.md` and `design/design-language/README.md`.
 
 ## How a theme works
 
