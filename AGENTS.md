@@ -66,7 +66,7 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | a mockup (`design/mockup/`) | `.claude/rules/common/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/common/reviews.md` |
 | a theme, a colour, `globals.css` | `.claude/rules/project/design.md` and `design/design-language/themes.md` |
-| visual patterns, how copy reads | `.claude/rules/project/design.md` and `.claude/rules/common/principles.md` |
+| visual patterns, how copy reads | `.claude/rules/project/design.md`, `design/design-language/README.md` and `.claude/rules/common/principles.md` |
 | a drawing (`src/components/site/drawings/`) | `.claude/rules/project/drawings.md` |
 | a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | a rule, to add or change one | `.claude/rules/common/adding-a-rule.md` |
