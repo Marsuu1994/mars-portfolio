@@ -60,7 +60,7 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | --- | --- |
 | code (`.ts`, `.tsx`, `.mts`, `.mjs`, `.css`) | `.claude/rules/common/code-style.md` and `.claude/rules/project/code.md` |
 | a test (`*.unit.test.ts`, `*.component.test.tsx`, `e2e/`, `test/`) | `.claude/rules/common/tests.md` and `.claude/rules/project/tests.md` |
-| a spec (`design/specs/`) | `.claude/rules/common/specs.md` |
+| a spec (`design/specs/`) | `.claude/rules/common/specs.md` and `.claude/rules/project/specs.md` |
 | a spike (`design/spike/`) | `.claude/rules/common/spikes.md` |
 | a mockup (`design/mockup/`) | `.claude/rules/common/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/common/reviews.md` |
@@ -74,6 +74,10 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 ## Documentation Style
 
 Every doc follows `.claude/rules/common/doc-style.md`: the rules, each with an ID, and which of them a script checks.
+
+### Where built UI shows
+
+The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no database and no sign-in. The theme follows `colorScheme`: `light` is paper, `dark` is ink. No other change needs a browser check than those in `.claude/rules/common/workflow.md › UI Workflow`.
 
 ## Commands
 

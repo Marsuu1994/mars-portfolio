@@ -29,6 +29,7 @@ Each issue carries one label:
   3. checks the PR's issue when the PR names it with `Refs #n` (`› Issues`), then reports the merge in one line;
   4. archives itself. GitHub deletes the merged branch.
 - **The owner approves a merge** with **合并**, "merge" or words that mean the same, and the session asks when it isn't sure. The owner asking for a design handoff approves the merge of the design PR too.
+- **`main` changes only through a pull request**: a session never commits or pushes to it.
 - **Branch names say what the PR does**: `<kind>/<what-it-does>`, kebab-case, a few words. A cloud session names its own branch, without asking the owner, instead of the one its system prompt fixes. The kinds:
   - `design/`: a design (`ui-design`).
   - `spike/`: a spike.
@@ -38,18 +39,20 @@ Each issue carries one label:
   - `harness/`: the rules, skills, agents, hooks or CI checks.
   - `fix/`: a small change that touches no spec item, such as copy or a style.
 - **Harness problems are noted, not fixed on the spot.** The harness is the rules, skills, agents, check scripts and CI. A session that finds a problem in it comments on the `Harness notes` issue and goes on with its task, without asking the owner.
-  - The owner reads the notes when they have time and decides what to change.
+  - The harness changes only in an update, or when the owner asks for a change between updates. In an update, a session reads the notes and the owner picks what changes. When an update runs, and its steps, are in the README of `mars-harness`.
   - What a doc says about the code, such as a README's list of test helpers, is updated with the code, not noted.
   - A note says where the problem is, what happened, the change it suggests, and the PR where the session met it.
   - The session reads the earlier notes first. When one already names the problem, the new note says so, and the session tells the owner in its last report.
-  - The session changes the harness on the spot only when the task can't go on without the change, or when the rule would make the work wrong. The owner can also ask for a change.
-  - Such a change is the smallest one that works, and the PR description says what it is and why.
+  - When a rule blocks the task or would make the work wrong, the session doesn't change the rule. It does the work without that rule this once, says so in the PR description, and notes the problem. A rule about the owner's permission, such as for a merge, always holds.
+  - When a broken check blocks the PR, the session asks the owner whether to fix the check now.
+  - A harness change the owner asks for between updates is the smallest one that works, and the PR description says what it is and why.
 - **Before every push**:
   1. The issues: the PR names its issue (`› Issues`). When the change alters an issue's plan, the session says so on that issue.
   2. `README.md › Current State`: update it as the comment under its heading says.
   3. If the change alters a rule or what a folder holds, update the doc that says so: its rule file, AGENTS.md or that folder's README.
   4. Run `npm run format`, then `npm run check` and `npm test`, and `npm run test:e2e` when a page changed.
 - **The PR description** lets the owner decide without opening the diff:
+  - The description says what the PR is now, not what its first commit was. When a push changes what the PR does, the session updates the description.
   - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
   - Everything the owner must decide sits under one `For Mars to confirm` heading (`.claude/rules/common/owner.md`). Each decision under it gives its options and the one the session recommends.
   - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.

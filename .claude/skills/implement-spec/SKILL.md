@@ -7,7 +7,7 @@ description: Building a page's *(pending)* spec items — a test for each at the
 
 The scope is the spec: the items still marked *(pending)* or *(removing)* on the page. The spec says what each item does and the decided mockup how it looks. What to do where the spec doesn't settle something:
 
-- Behaviour no item states: decide, build the smallest thing that fits the design, and report the decision at the end (step 5). Ask the owner first only when the decision would reach another page or go against an item.
+- Behaviour no item states: decide, build the smallest thing that fits the design, and report the decision at the end (step 5). Ask the owner first only when it would reach another page, go against an item, or change data or a server rule.
 - A question the spec left open (the inputs say where to find them): stop on the items it touches and raise it with the owner. A spec is settled before it is built, so an open question means the step before this one isn't finished.
 - A part of the mockup that can't be built as drawn: raise it first (`.claude/rules/common/workflow.md › UI Workflow`).
 
@@ -20,7 +20,7 @@ The scope is the spec: the items still marked *(pending)* or *(removing)* on the
 First the size. Count the items to build, the pending ones and the ones to remove:
 
 - With more than 30, stop before writing anything and ask the owner whether to split the build:
-  - Put a proposed split in the question: which areas go into which PR (the theme, the header, a figure), in what order. The journeys cross every area, so they go in the last PR.
+  - Put a proposed split in the question: which areas go into which PR (the data layer, the header, a figure), in what order. The journeys cross every area, so they go in the last PR.
   - Then build what the owner chooses: one PR or several.
 - With 30 or fewer, the build is one PR.
 - In a design handoff, the build is one PR either way (`design-handoff` skill).
@@ -31,7 +31,7 @@ Then, for each item, decide before writing it:
 
 - the layer, or layers, that hold it (`.claude/rules/common/tests.md › Which layer`). When no layer fits, stop there and raise it with the owner;
 - which items share a test (`.claude/rules/common/tests.md › Spec IDs`);
-- the content it needs: a new state usually means new content in `src/content/`.
+- the content it needs: a new state usually means new content or a fixture.
 
 ## 3. Build
 

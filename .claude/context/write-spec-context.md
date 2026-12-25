@@ -7,6 +7,7 @@ This file points to where each rule lives (`.claude/rules/common/adding-a-rule.m
 ## The standard
 
 - `.claude/rules/common/specs.md`, in full. A spec change from a design is written and checked against `.claude/rules/common/specs.md › Spec v2`, `.claude/rules/common/specs.md › Items and IDs`, `.claude/rules/common/specs.md › Content`, `.claude/rules/common/specs.md › Writing items from a design` and `.claude/rules/common/specs.md › What a spec doesn't say`.
+- `.claude/rules/project/specs.md`, in full: what only this project's specs follow.
 - `.claude/rules/common/doc-style.md`, for how the items read.
 
 ## The inputs
