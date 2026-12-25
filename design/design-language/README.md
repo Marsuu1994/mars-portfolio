@@ -1,6 +1,6 @@
 # Design Language
 
-The site's visual language: two themes over one variable contract, its type and its few motifs. The rules a design follows are in `.claude/rules/project/design.md`. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette below is v1's.
+The site's visual language: two themes over one variable contract, its type and its few motifs. Implemented in `src/app/globals.css`. The page it serves is the v1 mockup (`design/spike/archived/page-skeleton.md`), and the palette is v1's. The rules a design follows are in `.claude/rules/project/design.md`.
 
 The skeleton is set in Geist and Geist Mono throughout, section titles included, and so is the product section's text; each later section's fonts are decided when it is designed.
 

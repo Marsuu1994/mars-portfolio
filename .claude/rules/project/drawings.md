@@ -5,7 +5,7 @@ paths:
 
 # Project drawings
 
-How a drawing on this site is drawn. Which file holds what is in `src/components/site/drawings/README.md`.
+How a drawing on this site is drawn. Which file holds what is in `src/components/site/drawings/README.md`. In this file, `common/` is `src/components/site/drawings/common/`.
 
 ## Shape
 

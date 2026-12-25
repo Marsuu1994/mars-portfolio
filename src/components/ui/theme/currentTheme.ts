@@ -1,5 +1,5 @@
 /**
- * The page's theme lives only on `<html data-theme>` (`.claude/rules/project/code.md › Themes`).
+ * The page's theme lives only on `<html data-theme>` (`.claude/rules/project/design.md › Themes`).
  * With no attribute the page follows the system's light or dark setting; the
  * seal sets the attribute, for this visit only. The seal and the fireworks
  * both read the theme from here.
