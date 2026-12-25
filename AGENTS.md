@@ -41,7 +41,8 @@ Read the design docs only when the task involves a page's content, layout or beh
 
 - `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
 - `.claude/rules/project/design.md`: colour, widths, themes and motion
-- `design/design-language/README.md`: type, motifs and the Principles
+- `design/design-language/README.md`: type and motifs
+- `.claude/rules/common/principles.md`: what every design is judged by
 - the task's GitHub issue: what is decided and what is still open (`.claude/rules/common/issues-and-prs.md › Issues`)
 
 A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere. When npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command.
@@ -54,7 +55,7 @@ A fresh checkout runs `npm install`. Every machine runs the npm that `package.js
 - `.claude/rules/common/issues-and-prs.md`: issues, branches, pushes, merges and PR descriptions
 - `.claude/rules/common/workflow.md`: when to write a spike, how UI is made, and when each subagent runs
 
-A rule that only one kind of file needs lives in a file in `.claude/rules/` with `paths:`, or in a doc beside that kind of file. Read it before you edit:
+A rule that only one kind of file needs lives in a file in `.claude/rules/` with `paths:`. Read it before you edit:
 
 | Before you edit… | Read first |
 | --- | --- |
@@ -65,19 +66,19 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | a mockup (`design/mockup/`) | `.claude/rules/common/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/common/reviews.md` |
 | a theme, a colour, `globals.css` | `.claude/rules/project/design.md` and `design/design-language/themes.md` |
-| visual patterns, how copy reads | `.claude/rules/project/design.md` and `design/design-language/README.md` |
+| visual patterns, how copy reads | `.claude/rules/project/design.md` and `.claude/rules/common/principles.md` |
 | a drawing (`src/components/site/drawings/`) | `.claude/rules/project/drawings.md` |
 | a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | a rule, to add or change one | `.claude/rules/common/adding-a-rule.md` |
 | any doc (a `.md` file) | `.claude/rules/common/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |
 
-## Documentation Style
-
-Every doc follows `.claude/rules/common/doc-style.md`: the rules, each with an ID, and which of them a script checks.
-
 ### Where built UI shows
 
 The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no database and no sign-in. The theme follows `colorScheme`: `light` is paper, `dark` is ink. No other change needs a browser check than those in `.claude/rules/common/workflow.md › UI Workflow`.
+
+## Documentation Style
+
+Every doc follows `.claude/rules/common/doc-style.md`: the rules, each with an ID, and which of them a script checks.
 
 ## Commands
 
