@@ -5,7 +5,7 @@ paths:
 
 # Project code
 
-What only this site's code follows. How code is written in any project is in `.claude/rules/code-style.md`.
+What only this site's code follows. How code is written in any project is in `.claude/rules/common/code-style.md`.
 
 ## Page structure
 
@@ -21,6 +21,10 @@ What only this site's code follows. How code is written in any project is in `.c
   - A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
   - `public/` holds photos, recordings and share images.
 
+## Next.js
+
+Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
+
 ## Styling
 
 - Style with Tailwind utility classes, never inline styles. `style` carries only dynamic values, such as a CSS variable or a computed width.
@@ -31,14 +35,14 @@ What only this site's code follows. How code is written in any project is in `.c
 
 ## Themes
 
-- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/themes.md`.
+- How a theme is declared, and what a colour change updates: `.claude/rules/project/design.md › Themes`.
 
 ## Copy
 
-- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/principles.md`.
+- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `.claude/rules/common/principles.md`.
 
 ## Tooling
 
 - Prettier owns formatting (`.prettierrc.json`), and ESLint owns correctness (`eslint.config.mjs`, with the site's own rules in `scripts/eslint/`).
 - What each check and each lint rule checks, and where CI runs it: `scripts/README.md`.
-- Which checks to run before a push: `.claude/rules/issues-and-prs.md › Version Control › Before every push`.
+- Which checks to run before a push: `.claude/rules/common/issues-and-prs.md › Version Control › Before every push`.

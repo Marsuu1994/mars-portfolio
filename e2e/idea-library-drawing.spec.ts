@@ -1,7 +1,7 @@
 // Spec: design/specs/drawings/idea-library-drawing.md
 //
 // The Ideas Library drawing's journeys, on the home page. Everything else is
-// held by the component tests (`.claude/rules/tests.md › Which layer`).
+// held by the component tests (`.claude/rules/common/tests.md › Which layer`).
 import {type Page, expect} from '@playwright/test';
 import {playback} from '../test/drawingPlayback';
 import {openHomePage, test} from '../test/homePage';

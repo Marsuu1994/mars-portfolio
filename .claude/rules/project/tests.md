@@ -7,7 +7,7 @@ paths:
 
 # Project tests
 
-What only this site's tests follow. How a test is written in any project is in `.claude/rules/tests.md`. In every layer, `npm run lint` catches a promise a test doesn't await.
+What only this site's tests follow. How a test is written in any project is in `.claude/rules/common/tests.md`. In every layer, `npm run lint` catches a promise a test doesn't await.
 
 Three layers, each where it pays:
 
@@ -19,7 +19,7 @@ Three layers, each where it pays:
 
 ## Displayed objects
 
-A displayed object (`.claude/rules/project-specs.md › This project's displayed objects`) is tested for its behaviour and its performance only.
+A displayed object (`.claude/rules/project/specs.md › This project's displayed objects`) is tested for its behaviour and its performance only.
 
 - **Behaviour**: whether it plays, read off its clock or its running animations, never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it. The clocks and animations a test reads:
   - a moving drawing's Web Animations and their `currentTime`;
@@ -28,7 +28,7 @@ A displayed object (`.claude/rules/project-specs.md › This project's displayed
   - whether a canvas's pixels change at all.
 - **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only. The check is never a measure of main-thread milliseconds, which swings from run to run.
   - Compositor-only: `transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread.
-- **Never its content**: no test reads what the object shows, as `.claude/rules/specs.md › Displayed objects` lists it, or films it frame by frame. No helper exists to read it. The owner checks those by eye on the Vercel preview.
+- **Never its content**: no test reads what the object shows, as `.claude/rules/common/specs.md › Displayed objects` lists it, or films it frame by frame. No helper exists to read it. The owner checks those by eye on the Vercel preview.
   - Where on the page a motion goes off, and how many show at once, is behaviour: a test may read the canvas's pixels for it.
 
 ## Unit
@@ -69,7 +69,7 @@ A displayed object (`.claude/rules/project-specs.md › This project's displayed
 
 ## Wide desktop
 
-A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`design/design-language/README.md › Widths`). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
+A window 1440 px wide or wider is the wide desktop, where some sections sit two to a row (`.claude/rules/project/design.md › Widths`). It isn't a screen or a project of its own: every test keeps running on the two component screens and in the eight e2e projects.
 
 - **Only an item that differs at 1440 is tested there**: one whose spec gives the wide desktop a bullet of its own. Its test runs on the two screens as every test does, and on the desktop screen it also resizes the window to 1440 and asserts the wide desktop's bullet. Every other test stays as it is.
 - **Component**: a test in `component-desktop` calls `resizeToWideDesktop()` (`test/component/wideDesktop.ts`), and `resizeToDesktop()` to cross back. The setup puts the window back at 1280 after the test.

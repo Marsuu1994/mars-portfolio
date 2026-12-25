@@ -5,13 +5,13 @@ paths:
 
 # Project specs
 
-What only this site's specs follow. How a spec is written in any project is in `.claude/rules/specs.md`.
+What only this site's specs follow. How a spec is written in any project is in `.claude/rules/common/specs.md`.
 
 ## Drawings
 
 A drawing that moves gets a spec of its own, such as the Engineering card's Spec-Bound Autonomy drawing:
 
-- Its spec says how it plays (`.claude/rules/specs.md › Displayed objects`), and lives in `design/specs/drawings/` (`design/specs/drawings/spec-bound-autonomy-drawing.md`).
+- Its spec says how it plays (`.claude/rules/common/specs.md › Displayed objects`), and lives in `design/specs/drawings/` (`design/specs/drawings/spec-bound-autonomy-drawing.md`).
 - The section's spec names the drawing in its Context and points to the drawing's spec there.
 
 ## Content files

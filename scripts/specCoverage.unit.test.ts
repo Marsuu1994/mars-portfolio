@@ -551,7 +551,7 @@ describe('findDocsWithoutIds', () => {
 
   it('reports a doc with no IDs', () => {
     expect(findDocsWithoutIds([BOARD_DOC, NOTES_DOC])).toEqual([
-      'design/specs/notes.md has no IDs: every spec is written in spec v2 (`.claude/rules/specs.md › Spec v2`).',
+      'design/specs/notes.md has no IDs: every spec is written in spec v2 (`.claude/rules/common/specs.md › Spec v2`).',
     ]);
   });
 });
@@ -745,7 +745,7 @@ describe('findContentProblems', () => {
 
   it('reports an item that quotes content and is not in the baseline', () => {
     expect(findContentProblems([quote('SEC-2-1')], {})).toEqual([
-      `${WORK_PATH}: SEC-2-1 quotes the site's content: **App - Jarvis** (${CONTENT_PATH}) — name the part instead, and let its test read the words from the content file (\`.claude/rules/specs.md › Content\`).`,
+      `${WORK_PATH}: SEC-2-1 quotes the site's content: **App - Jarvis** (${CONTENT_PATH}) — name the part instead, and let its test read the words from the content file (\`.claude/rules/common/specs.md › Content\`).`,
     ]);
   });
 

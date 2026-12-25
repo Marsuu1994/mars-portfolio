@@ -2,7 +2,7 @@
 
 ## Context
 
-- Ideas Library drawing: the picture in the Ideas Library box, in Projects (`design/specs/projects-section.md`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/specs.md › Displayed objects`). The drawing tells how a passing idea is caught, filed and found again:
+- Ideas Library drawing: the picture in the Ideas Library box, in Projects (`design/specs/projects-section.md`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/common/specs.md › Displayed objects`). The drawing tells how a passing idea is caught, filed and found again:
   - the idea folds into a paper plane and lands in the inbox;
   - Claude files it on the bookcase;
   - when Mars searches for it, it is pulled out and comes back.

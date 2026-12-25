@@ -65,7 +65,7 @@ const eslintConfig = defineConfig([
   },
   // A drawing's firm line colour is written only in firmPen(...), which
   // gives the line its gold halo
-  // (`src/components/site/drawings/README.md › Lines`).
+  // (`.claude/rules/project/drawings.md › Lines`).
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {'site/firm-pen': 'error'},

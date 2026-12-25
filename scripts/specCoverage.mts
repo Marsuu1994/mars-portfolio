@@ -1,6 +1,6 @@
 /**
  * Spec coverage as pure text checks, so it can be tested without touching
- * files: which items a spec v2 doc has (.claude/rules/specs.md), which IDs
+ * files: which items a spec v2 doc has (.claude/rules/common/specs.md), which IDs
  * each test's title names, what's wrong between the two, and the list of
  * every item with the tests holding it. The command (`npm run check:spec`)
  * is scripts/checkSpec.mts.
@@ -154,7 +154,7 @@ export const findDocsWithoutIds = (docs: SpecDoc[]): string[] =>
     .filter(({markdown}) => parseSpecItems(markdown).length === 0)
     .map(
       ({name}) =>
-        `design/specs/${name} has no IDs: every spec is written in spec v2 (\`.claude/rules/specs.md › Spec v2\`).`,
+        `design/specs/${name} has no IDs: every spec is written in spec v2 (\`.claude/rules/common/specs.md › Spec v2\`).`,
     );
 
 /** Every item in a spec, in order, with its markers. */
@@ -473,7 +473,7 @@ export interface ContentQuote {
 
 /**
  * Every item that quotes the site's content
- * (`.claude/rules/specs.md › Content`): a bold phrase that is, or holds as whole words, a string from a
+ * (`.claude/rules/common/specs.md › Content`): a bold phrase that is, or holds as whole words, a string from a
  * content file. A fixed UI word is let through: a phrase that is one of
  * `frameWords` (a section's title or its header link), with a rail dot's
  * number before it or not. Words a component holds, such as **View more**,
@@ -539,7 +539,7 @@ export const findContentProblems = (
       .map(({phrase, contentPath}) => `**${phrase}** (${contentPath})`)
       .join(', ');
     problems.push(
-      `${specPath}: ${id} quotes the site's content: ${phraseList} — name the part instead, and let its test read the words from the content file (\`.claude/rules/specs.md › Content\`).`,
+      `${specPath}: ${id} quotes the site's content: ${phraseList} — name the part instead, and let its test read the words from the content file (\`.claude/rules/common/specs.md › Content\`).`,
     );
   }
   for (const [specPath, ids] of Object.entries(baseline)) {
