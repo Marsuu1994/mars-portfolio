@@ -7,7 +7,7 @@ Open work lives in GitHub issues, never in a file. An agent proposes an issue an
 - **An idea keeps one issue** from its first design to its last build. The session that makes a spike or a mockup links to it from the issue.
 - **Every PR names its issue**: `Closes #n` when the PR finishes the issue, `Refs #n` when work on it is left.
 - **After a `Refs #n` PR merges**, the session checks the issue. When everything it asks for is done, the session closes it; otherwise it comments what is left.
-- **Open questions** a PR leaves go on the issue, where the next PR's session reads them. A design handoff's PRs (`.claude/rules/workflow.md › UI Workflow`) carry them in their descriptions instead.
+- **Open questions** a PR leaves go on the issue, where the next PR's session reads them. A design handoff's PRs (`.claude/rules/common/workflow.md › UI Workflow`) carry them in their descriptions instead.
 
 Each issue carries one label:
 
@@ -21,7 +21,7 @@ Each issue carries one label:
 
 - **Local sessions** (on the owner's machine): the session makes and stages the changes, summarizes them, and waits for approval. It commits, pushes or takes another outward-facing VCS action only with the owner's explicit permission.
 - **Remote sessions** (cloud containers):
-  - Push: the session commits and pushes with `git push -u origin <branch>` without asking. The one exception is a change that applies one option of a decision the owner hasn't answered yet (`.claude/rules/owner.md`).
+  - Push: the session commits and pushes with `git push -u origin <branch>` without asking. The one exception is a change that applies one option of a decision the owner hasn't answered yet (`.claude/rules/common/owner.md`).
   - Open PR: once a PR is open, the session subscribes to its activity and sees it through: red CI and review comments are the session's to fix.
 - **Merge**: when the owner approves the merge in a remote session, the session:
   1. merges its open PR with a merge commit. If GitHub refuses, the session says why and stops;
@@ -51,5 +51,5 @@ Each issue carries one label:
   4. Run `npm run format`, then `npm run check` and `npm test`, and `npm run test:e2e` when a page changed.
 - **The PR description** lets the owner decide without opening the diff:
   - The description quotes every line the owner is asked to confirm, and every line a rule change rewrites, with its file and section. It quotes each line under `Now:` and `After:`.
-  - Everything the owner must decide sits under one `For Mars to confirm` heading (`.claude/rules/owner.md`). Each decision under it gives its options and the one the session recommends.
+  - Everything the owner must decide sits under one `For Mars to confirm` heading (`.claude/rules/common/owner.md`). Each decision under it gives its options and the one the session recommends.
   - Once the owner answers, the session adds `Done in <commit>: <what changed>` under the decision. It never deletes the decision.

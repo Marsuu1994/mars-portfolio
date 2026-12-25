@@ -11,7 +11,7 @@
 - Demo video: a short video of Mars Workbench in use. The owner opens an empty board, plans the week with Claude in the Claude app, goes back to find the plan on the board, and uses it day to day. The video comes in two versions:
   - desktop version: a laptop and a phone side by side;
   - mobile version: the phone alone.
-- The demo video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays (`.claude/rules/specs.md › Displayed objects`).
+- The demo video is made in a repository of its own, which also decides what happens inside it. This spec only says how the section shows it and how it plays (`.claude/rules/common/specs.md › Displayed objects`).
 - Poster: the picture the demo video shows before it plays. It is the moment the plan lands on the board, on every device in the video.
 - Play button and Replay button: the two buttons that can show in the middle of the demo video. They read **Play** and **Replay**.
 - Caption: a line of small text under the demo video, saying how the video was made.

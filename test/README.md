@@ -1,6 +1,6 @@
 # Tests
 
-The helpers the tests share, and the commands that run them. How a test is written: `.claude/rules/tests.md` and `.claude/rules/site-tests.md`.
+The helpers the tests share, and the commands that run them. How a test is written: `.claude/rules/common/tests.md` and `.claude/rules/project/tests.md`.
 
 Shared helpers live here in `test/`:
 

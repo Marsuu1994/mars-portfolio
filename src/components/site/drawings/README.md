@@ -28,7 +28,7 @@ A drawing that moves plays on the browser's compositor, at the screen's own rate
 
 ## Lines
 
-Every firm line in a drawing (`› What is a firm line`) carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md › Drawing lines`. The owner checks how the lines look by eye on the preview, and no spec item or test does (`.claude/rules/specs.md › Displayed objects`).
+Every firm line in a drawing (`› What is a firm line`) carries the gold halo. The colours and the halo's values are in `design/design-language/themes.md › Drawing lines`. The owner checks how the lines look by eye on the preview, and no spec item or test does (`.claude/rules/common/specs.md › Displayed objects`).
 
 ### What is a firm line
 

@@ -7,7 +7,7 @@ paths:
 
 # Site tests
 
-What only this site's tests follow. How a test is written in any project is in `.claude/rules/tests.md`.
+What only this site's tests follow. How a test is written in any project is in `.claude/rules/common/tests.md`.
 
 Three layers, each where it pays:
 
@@ -19,7 +19,7 @@ Three layers, each where it pays:
 
 ## Displayed objects
 
-A displayed object (`.claude/rules/specs.md › Displayed objects`: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
+A displayed object (`.claude/rules/common/specs.md › Displayed objects`: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
 
 - **Behaviour**: whether it plays, read off its clock or its running animations, never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it. The clocks and animations a test reads:
   - a moving drawing's Web Animations and their `currentTime`;
@@ -28,7 +28,7 @@ A displayed object (`.claude/rules/specs.md › Displayed objects`: a drawing, t
   - whether a canvas's pixels change at all.
 - **Performance**: a check CI holds steadily on any machine, such as that a moving drawing's animations are compositor-only. The check is never a measure of main-thread milliseconds, which swings from run to run.
   - Compositor-only: `transform` and `opacity` on HTML elements, with no SMIL and no frame loop on the main thread.
-- **Never its content**: no test reads what the object shows, as `.claude/rules/specs.md › Displayed objects` lists it, or films it frame by frame. No helper exists to read it. The owner checks those by eye on the Vercel preview.
+- **Never its content**: no test reads what the object shows, as `.claude/rules/common/specs.md › Displayed objects` lists it, or films it frame by frame. No helper exists to read it. The owner checks those by eye on the Vercel preview.
   - Where on the page a motion goes off, and how many show at once, is behaviour: a test may read the canvas's pixels for it.
 
 ## Unit

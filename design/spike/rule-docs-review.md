@@ -7,7 +7,7 @@ Status: decided · awaiting the fix PRs
 ## 起因
 
 - **范围**：每个 session、每个子 agent 都会加载的文书：`AGENTS.md`、`.claude/agents/`、`.claude/skills/`、`.claude/context/`、`.claude/hooks/`。
-- **查什么**：规则对不对、放的位置对不对。文风由 `.claude/rules/doc-style.md` 和 `doc-reviewer` 管，这里不查。
+- **查什么**：规则对不对、放的位置对不对。文风由 `.claude/rules/common/doc-style.md` 和 `doc-reviewer` 管，这里不查。
 - **基准**：`main`@`2b40ed0`。下面每一条都对照这个版本核实过，已经解决的不再列出。
 
 ## 摘要
@@ -207,7 +207,7 @@ Status: decided · awaiting the fix PRs
 这一节这次不做：规则先留在 `AGENTS.md` 和各 README，编 ID 记在 #162（› 已定 › 规则 ID）。
 
 - **reviewer 按规则 ID 判**：`doc-style.md` › JOB-11 已经定了。`doc-reviewer` 已经这样做，两个 spec reviewer 还没有。
-- **`write-spec-reviewer` 的标准**：`design/specs/README.md`，约 2,700 词，没有 ID。要搬成 `.claude/rules/specs.md`，每条加 ID。
+- **`write-spec-reviewer` 的标准**：`design/specs/README.md`，约 2,700 词，没有 ID。要搬成 `.claude/rules/common/specs.md`，每条加 ID。
 - **`implement-spec-reviewer` 的标准**：散在五处，`test/README.md`、`AGENTS.md` › Page structure、› Coding Conventions、› UI Workflow、`design-language/README.md`，都没有 ID。
   - agent › Check 里它「自己查」的四条规则，也要加 ID，搬进 tests 规则。
 - **自动加载靠不住**：子 agent 不一定加载 `.claude/rules/`，所以 reviewer 的 › Read 要把规则文件一份份列出来。

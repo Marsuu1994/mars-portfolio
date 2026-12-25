@@ -10,7 +10,7 @@
 - Rainbow: the colours that run through the word **raver**, side by side.
 - Guide lines: two faint red lines that **perfectionist** sits on, one at the top of its letters and one at their foot, like the lines a type designer draws letters on.
 - Grey wash: a few soft patches of grey that drift through the letters of **critical thinker**.
-- The rainbow and the grey wash are displayed objects: what they show is checked by eye, and their items say how they move (`.claude/rules/specs.md › Displayed objects`).
+- The rainbow and the grey wash are displayed objects: what they show is checked by eye, and their items say how they move (`.claude/rules/common/specs.md › Displayed objects`).
 
 ## States
 

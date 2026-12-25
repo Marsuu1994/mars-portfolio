@@ -10,6 +10,6 @@ export const isPhoneWidth = (width: number) => width < SHEET_WIDTH;
  * The wide desktop (`design/design-language/README.md › Widths`): at this width and up, some
  * sections sit two to a row. The same width as `wide:`
  * (`--breakpoint-wide` in globals.css). Only a test for an item that differs
- * there resizes its window to it (`.claude/rules/site-tests.md › Wide desktop`).
+ * there resizes its window to it (`.claude/rules/project/tests.md › Wide desktop`).
  */
 export const WIDE_DESKTOP_SCREEN = {width: 1440, height: 900};

@@ -5,7 +5,7 @@ paths:
 
 # Site code
 
-What only this site's code follows. How code is written in any project is in `.claude/rules/code-style.md`.
+What only this site's code follows. How code is written in any project is in `.claude/rules/common/code-style.md`.
 
 ## Page structure
 
@@ -41,4 +41,4 @@ What only this site's code follows. How code is written in any project is in `.c
 
 - Prettier owns formatting (`.prettierrc.json`), and ESLint owns correctness (`eslint.config.mjs`, with the site's own rules in `scripts/eslint/`).
 - What each check and each lint rule checks, and where CI runs it: `scripts/README.md`.
-- Which checks to run before a push: `.claude/rules/issues-and-prs.md › Version Control › Before every push`.
+- Which checks to run before a push: `.claude/rules/common/issues-and-prs.md › Version Control › Before every push`.

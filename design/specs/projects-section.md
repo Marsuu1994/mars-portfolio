@@ -9,7 +9,7 @@
   - Projects: four, each shown in a display box (`design/specs/common/display-box.md`) holding one case.
 - Project: one thing Mars has made. Each project's box has its name on the seal strip, and holds one case: its picture, and a title and a description in its text. A project's title, description and drawing are the owner's to write.
 - Stage: how far a project has come, such as **design phase** or **v0**. The owner names it for some projects.
-- Picture: a drawing of the project, never a screenshot. What a picture shows is checked by eye (`.claude/rules/specs.md › Displayed objects`).
+- Picture: a drawing of the project, never a screenshot. What a picture shows is checked by eye (`.claude/rules/common/specs.md › Displayed objects`).
 - Ideas Library drawing: the Ideas Library box's picture, which moves. How it plays is in `design/specs/drawings/idea-library-drawing.md`.
 - View all: the link to the projects page.
 - Projects page: a page of every project. It isn't designed yet.
