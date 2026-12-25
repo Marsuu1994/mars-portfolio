@@ -141,9 +141,9 @@ The owner checks those by eye on the Vercel preview. A section's spec still says
 - **Which test holds an item**: the test's title does, and `npm run check:spec -- --list <page>` lists them. Which layer tests it: `.claude/rules/common/tests.md › Which layer`.
 - **Content**: the mockup before the design is built, the content file after (`› Content`).
 - **Pixels, colours, positions**: the mockup before the design is built, the page after.
-- **How a motion looks**: its curve and how far things move are in `design/design-language/README.md › Motion` and the code.
+- **How a motion looks**: its curve and how far things move are in `.claude/rules/project/design.md › Motion` and the code.
 - **What a displayed object shows**: its parts, words, colours and frames are for the owner's eye on the preview (`› Displayed objects`).
 - **Behaviour only the mockup's code has**: it isn't part of the design (`.claude/rules/common/mockups.md`). Ask the owner instead.
 - **Anything a reader can't see on the page**: elements and their attributes, the names given to them, how a value is computed, thresholds and tuning values. These live in the code and the component's constants. A spec states the page's behaviour at the level a reader with no coding background can follow.
-- **Site-wide conventions**: the widths a page is built and tested at, the themes, the rules for motion: `design/design-language/README.md`. A spec applies them without restating them.
+- **Site-wide conventions**: the widths a page is built and tested at, the themes, the rules for motion: `.claude/rules/project/design.md`. A spec applies them without restating them.
 - **Decisions and their reasons**: the spike.

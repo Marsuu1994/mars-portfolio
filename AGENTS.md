@@ -40,10 +40,9 @@ design/                            # Design docs — what each folder holds is i
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
 - `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
-- `design/design-language/README.md`: colour, type, visual rules, and the Principles
+- `.claude/rules/project/design.md`: colour, widths, themes and motion
+- `design/design-language/README.md`: type, motifs and the Principles
 - the task's GitHub issue: what is decided and what is still open (`.claude/rules/common/issues-and-prs.md › Issues`)
-
-Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
 
 A fresh checkout runs `npm install`. Every machine runs the npm that `package.json` pins (`devEngines`), the one CI and Vercel install before anything else (`.github/actions/setup`, `vercel.json`), so the lockfile reads the same everywhere. When npm stops with `EBADDEVENGINES`, run `npm install -g npm@<that version>`, then rerun the command.
 
@@ -65,9 +64,9 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | a spike (`design/spike/`) | `.claude/rules/common/spikes.md` |
 | a mockup (`design/mockup/`) | `.claude/rules/common/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/common/reviews.md` |
-| a theme, a colour, `globals.css` | `design/design-language/themes.md` |
-| visual patterns, how copy reads | `design/design-language/README.md` |
-| a drawing (`src/components/site/drawings/`) | `src/components/site/drawings/README.md` |
+| a theme, a colour, `globals.css` | `.claude/rules/project/design.md` and `design/design-language/themes.md` |
+| visual patterns, how copy reads | `.claude/rules/project/design.md` and `design/design-language/README.md` |
+| a drawing (`src/components/site/drawings/`) | `.claude/rules/project/drawings.md` |
 | a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | a rule, to add or change one | `.claude/rules/common/adding-a-rule.md` |
 | any doc (a `.md` file) | `.claude/rules/common/doc-style.md`: Claude Code loads it on its own only when a session edits a doc or reads one in a subfolder, so read it before writing a doc |

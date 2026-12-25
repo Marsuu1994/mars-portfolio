@@ -50,6 +50,6 @@ How a test is written, and which layer tests what: `.claude/rules/common/tests.m
 - no single-letter names, except the ones `eslint.config.mjs` allows;
 - every promise awaited;
 - destructuring: when two or more properties of one of the site's own data objects are read, they are destructured instead of repeating `obj.a`, `obj.b`. What the rule leaves alone (library and live objects, enums, constant groups) is in `scripts/eslint/destructureData.mts`;
-- a drawing's firm line colours only in `firmPen(...)` (`src/components/site/drawings/README.md › Lines`).
+- a drawing's firm line colours only in `firmPen(...)` (`.claude/rules/project/drawings.md › Lines`).
 
 The last two are the site's own rules, each in `scripts/eslint/` with its unit test.

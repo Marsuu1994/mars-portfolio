@@ -1,6 +1,6 @@
 # Themes
 
-The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`; the rest of the visual language is in `design/design-language/README.md`.
+The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`; the rest of the visual language is in `.claude/rules/project/design.md` and `design/design-language/README.md`.
 
 ## How a theme works
 
@@ -25,7 +25,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
-| `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (`design/design-language/README.md › Colour`), and, at 50%, the guide lines under About's perfectionist |
+| `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (`.claude/rules/project/design.md › Colour`), and, at 50%, the guide lines under About's perfectionist |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
 | `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships |
@@ -64,7 +64,7 @@ Three things take colours that don't come from these variables:
 
 ## Drawing lines
 
-Which shapes in a drawing are firm lines: `src/components/site/drawings/README.md › What is a firm line`.
+Which shapes in a drawing are firm lines: `.claude/rules/project/drawings.md › What is a firm line`.
 
 ### Colours
 
@@ -75,7 +75,7 @@ Which shapes in a drawing are firm lines: `src/components/site/drawings/README.m
 ### The halo
 
 - What it looks like: the gold of `--line-halo`, fading out from the line's edge. It looks as two CSS `drop-shadow()`s would draw it, blurred by 1.2 and 3.5 in the drawing's units. The first is at 50% in paper and 55% in ink, the second at 22% in paper and 18% in ink.
-- How it is drawn, and why on each firm line alone: `src/components/site/drawings/README.md › How the halo is drawn`.
+- How it is drawn, and why on each firm line alone: `.claude/rules/project/drawings.md › How the halo is drawn`.
 - How it scales: its reach is in the drawing's own units, so the halo grows and shrinks with the drawing.
 
 ### In each theme

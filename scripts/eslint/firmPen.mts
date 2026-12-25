@@ -1,6 +1,6 @@
 /**
  * The site's own ESLint rule for a drawing's firm lines
- * (`src/components/site/drawings/README.md › Lines`): the firm line's colour classes, `stroke-line`, `fill-line` and
+ * (`.claude/rules/project/drawings.md › Lines`): the firm line's colour classes, `stroke-line`, `fill-line` and
  * their `-strong` forms, are written only as the first argument of
  * `firmPen(...)`. A pen entry made that way is a `FirmPen`, which isn't a
  * string and so can't be given as a `className`: it is drawn with `Shape`,
@@ -53,7 +53,7 @@ export const firmPen: Rule.RuleModule = {
     },
     messages: {
       firmPen:
-        "{{classes}}: a firm line's colour goes only in firmPen(...) as its first argument, so Shape draws it with the gold halo (`src/components/site/drawings/README.md › Lines`).",
+        "{{classes}}: a firm line's colour goes only in firmPen(...) as its first argument, so Shape draws it with the gold halo (`.claude/rules/project/drawings.md › Lines`).",
     },
     schema: [],
   },

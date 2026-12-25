@@ -21,6 +21,10 @@ What only this site's code follows. How code is written in any project is in `.c
   - A photo or a painting a drawing shows comes from `public/`, and looks the same in both themes.
   - `public/` holds photos, recordings and share images.
 
+## Next.js
+
+Next.js APIs outrun training data: before using a routing, rendering or `next.config` API you haven't checked for this version, read its page in `node_modules/next/dist/docs/`, the docs of the installed version.
+
 ## Styling
 
 - Style with Tailwind utility classes, never inline styles. `style` carries only dynamic values, such as a CSS variable or a computed width.
