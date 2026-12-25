@@ -5,7 +5,7 @@
  * (`.claude/rules/common/doc-style.md › HOME-1`). On the repo's docs, this ranking put
  * five of six known duplicates first and the sixth second, where no single
  * score threshold could tell them from noise
- * (`design/spike/doc-style-ratchet.md › 重复检测：数据`).
+ * (mars-portfolio's `design/spike/doc-style-ratchet.md › 重复检测：数据`).
  */
 
 /** How many look-alikes to list for each changed block */
@@ -26,9 +26,7 @@ const RULE_DOCS = [
 ];
 
 /** Docs built from one template, whose likeness to each other is by design */
-const TEMPLATE_GROUPS = [
-  /^src\/components\/site\/[a-z-]+-section\/README\.md$/,
-];
+const TEMPLATE_GROUPS = [/(^|\/)[a-z-]+-section\/README\.md$/];
 
 export const isRuleDoc = (path: string) =>
   RULE_DOCS.some(pattern => pattern.test(path));

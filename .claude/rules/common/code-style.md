@@ -5,7 +5,7 @@ paths:
 
 # Code style
 
-How code is written in any project. What only this site's code follows is in `.claude/rules/project/code.md`.
+How code is written in any project. What only this project's code follows is in `.claude/rules/project/code.md`.
 
 ## General
 
@@ -30,4 +30,4 @@ How code is written in any project. What only this site's code follows is in `.c
 ## JSX & components
 
 - **Keep the return statement an outline.** Conditional or complex JSX becomes a named render function with access to the component's scope; reusable pieces become sub-components.
-- **No magic literals.** Fixed, non-user-facing literals — routes, numbers, durations, style tokens — go into an exported constant in a `constants.ts` next to the component. Copy that a test also reads (a page's heading) lives in a constant or the content file, so the test reads the same string.
+- **No magic literals.** Fixed, non-user-facing literals — routes, numbers, durations, style tokens — go into an exported constant in a `constants.ts` next to the component. Copy that a test also reads (a page's heading) lives in a constant or a content file, so the test reads the same string.

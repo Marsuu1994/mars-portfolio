@@ -9,7 +9,7 @@ import {
 /**
  * Rule-doc blocks as they stood on main before the doc style began: five
  * pairs that say the same thing twice, the duplicates the spike measured
- * (design/spike/doc-style-ratchet.md › 重复检测：数据), and blocks on other
+ * (mars-portfolio's design/spike/doc-style-ratchet.md › 重复检测：数据), and blocks on other
  * subjects around them.
  *
  * Two of the spike's six pairs aren't held here. One is an agent's

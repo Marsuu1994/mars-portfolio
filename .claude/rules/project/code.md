@@ -39,7 +39,7 @@ Next.js APIs outrun training data: before using a routing, rendering or `next.co
 
 ## Copy
 
-- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `design/design-language/README.md › Principles`. Copy is sentence case; Title Case is for headings only.
+- **The site is in English only**, with no i18n library; its copy comes from the decided mockup and reads by `.claude/rules/common/principles.md`.
 
 ## Tooling
 

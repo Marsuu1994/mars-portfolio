@@ -14,6 +14,7 @@
       "kind": "a folder map",
       "paths": [
         "README.md",
+        ".claude/README.md",
         "test/README.md",
         "design/README.md",
         "reviews/README.md",
@@ -29,7 +30,7 @@
   "descriptionCharacters": 600,
   "baseline": {
     ".claude/rules/common/specs.md": 2670,
-    "design/design-language/README.md": 2510,
+    ".claude/rules/common/principles.md": 2135,
     ".claude/skills/design-handoff/SKILL.md": 1134,
     ".claude/skills/implement-spec/SKILL.md": 950,
     ".claude/agents/implement-spec-reviewer.md": 876

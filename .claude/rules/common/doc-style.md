@@ -18,9 +18,9 @@ Each kind of doc has one job, and its own rules live where the last column says.
 
 | ID | Kind | Its job | Its rules |
 | --- | --- | --- | --- |
-| JOB-1 | AGENTS.md | The facts and commands of the site, and where the rules live | Here |
-| JOB-2 | A folder's README | The rules for one kind of file, or a map of the folder | Here |
-| JOB-3 | A spec | How one module of the site behaves: a page, a section, or a part several sections share | `.claude/rules/common/specs.md` |
+| JOB-1 | AGENTS.md | The facts and commands of the project, and where the rules live | Here |
+| JOB-2 | A folder's README | A map of the folder, or the facts its files share | Here |
+| JOB-3 | A spec | How one module of the project behaves: a page, a section, or a part several sections share | `.claude/rules/common/specs.md` |
 | JOB-4 | A spike | One open question: the options, and what the owner decided | `.claude/rules/common/spikes.md` |
 | JOB-5 | A skill | The steps of one workflow that sessions repeat | Here |
 | JOB-6 | An agent | Its brief, under the heading The brief; what it reads; and its report | Here |
@@ -38,13 +38,13 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 - **HOME-1** (llm) Every rule has one home. Every other doc points to it and never restates it. The table above and `AGENTS.md › Where the rules live` name the homes.
 - **HOME-2** (script) A pointer, whole in backticks, finds what it names: a doc, then a heading, bold label or ID after each `›`.
   - The doc is a path from the root, or a skill's or agent's name: `AGENTS.md › Session start`. A link into the repository becomes its path.
-  - In its own doc, a pointer can start at `›`: `› One home`. An ID in its own doc is written bare, such as "(DEMO-4)" in `design/specs/product-section.md`.
+  - In its own doc, a pointer can start at `›`: `› One home`. An ID in its own doc is written bare, such as "(DEMO-4)".
 - **HOME-3** (llm) A pointer to a rule with an ID names the file and the ID, for example `.claude/rules/common/doc-style.md › EDIT-1`.
 - **HOME-4** (llm) A pointer sits in parentheses, unless it is part of the sentence.
 
 ## What is true now
 
-- **NOW-1** (llm) `README.md › Current State` and everything under `design/` say what the site is now.
+- **NOW-1** (llm) `README.md › Current State` and everything under `design/` say what the project is now.
 - **NOW-2** (llm) What's still open lives in the issues.
 - **NOW-3** (llm) No work record, no quoted messages, no dates.
 - **NOW-4** (llm) Where a rule came from lives in its spike and the PR's review log. The full story lives in the PR and the git history.
@@ -73,7 +73,7 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 - **SHAPE-1** (llm) One heading per topic.
 - **SHAPE-2** (script) One `#` title, and no heading level skipped.
 - **SHAPE-3** (llm) One bullet per point. A bullet that is a full sentence has no label. A bullet that names a thing, such as a file, a term or a helper, reads `name: description`.
-  - Bad: one bullet listing seven test helpers with what each does (`test/README.md` before #137).
+  - Bad: one bullet listing seven test helpers with what each does (`test/README.md` before mars-portfolio#137).
   - Good: a bullet per helper, nested under `component/`.
 - **SHAPE-4** (script) Two list levels at most: a bullet and its sub-bullets, nothing deeper.
 - **SHAPE-5** (script) No more than two paragraphs in a row.
@@ -95,5 +95,5 @@ If a doc holds something that belongs to another kind of doc, move it there and 
 
 ## Examples and exemptions
 
-- **EX-1** (llm) A rule gives at most one bad and one good example, both from this repository.
+- **EX-1** (llm) A rule gives at most one bad and one good example, both from a project that shares these rules.
 - **EX-2** (script) A block `check:docs` can't hold is exempted on the line before it, with the rule and a reason: `<!-- doc-style: allow <rule> — <reason> -->`.
