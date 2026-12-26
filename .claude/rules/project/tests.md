@@ -5,9 +5,9 @@ paths:
   - "test/**"
 ---
 
-# Site tests
+# Project tests
 
-What only this site's tests follow. How a test is written in any project is in `.claude/rules/common/tests.md`.
+What only this site's tests follow. How a test is written in any project is in `.claude/rules/common/tests.md`. In every layer, `npm run lint` catches a promise a test doesn't await.
 
 Three layers, each where it pays:
 
@@ -19,7 +19,7 @@ Three layers, each where it pays:
 
 ## Displayed objects
 
-A displayed object (`.claude/rules/common/specs.md › Displayed objects`: a drawing, the demo video, the fireworks, About's rainbow and grey wash) is tested for its behaviour and its performance only.
+A displayed object (`.claude/rules/project/specs.md › This project's displayed objects`) is tested for its behaviour and its performance only.
 
 - **Behaviour**: whether it plays, read off its clock or its running animations, never off what a frame shows. A test may scroll it, leave and come back to the window, switch the theme, emulate reduced motion, and click it. The clocks and animations a test reads:
   - a moving drawing's Web Animations and their `currentTime`;

@@ -14,8 +14,8 @@ CI runs each of these as a job of `.github/workflows/ci.yml`, on every push:
 - `lint`: ESLint, by `eslint.config.mjs` (`› ESLint`).
 - `typecheck`: `tsc --noEmit`.
 - `knip`: no unused files, exports or dependencies, by `knip.jsonc`.
-- `check:themes`: both themes declare the same CSS variables (`design/design-language/themes.md`).
-- `check:spec`: every item in a spec is held by a test that names it (`.claude/rules/common/specs.md`). No item quotes the site's content, except those in `specContentBaseline.json`. `npm run check:spec -- --list <page>` lists each item's tests.
+- `check:themes`: both themes declare the same CSS variables (`.claude/rules/project/design.md › Themes`).
+- `check:spec`: every item in a spec is held by a test that names it (`.claude/rules/common/specs.md`). No item quotes the site's content (`.claude/rules/project/specs.md › Content files`), except those in `specContentBaseline.json`. `npm run check:spec -- --list <page>` lists each item's tests.
 - `check:docs`: every doc follows `.claude/rules/common/doc-style.md`. It checks the shape of every block a branch changes, and every doc's pointers, headings and budget. It also fails when a rule that a doc-style script checks has no test that names it.
 
 These run in workflows of their own, when a pull request opens, gets a push or has its description edited:

@@ -14,5 +14,3 @@ How a drawing is drawn, its shape, its lines and its motion: `.claude/rules/proj
 - `common/`: what several drawings share, and the place to look first for a reusable element, such as an app icon or a pen. `movingDrawing.ts` holds what every drawing that moves shares: its playing and still kinds, and how its motions are written down. Its pieces are `DrawingLayer` (still parts), `MovingPart` and `MovingGroup` (moving parts, laid out and moved by `movingBox.ts`) and `WipeReveal` (words shown from left to right).
 - `drawingProps.ts`: the props every drawing takes.
 - `constants.ts`: fixed values the drawings use: the canvas sizes, how much of a moving drawing has to be in the window for it to play, and words a test checks too, such as BEFORE and AFTER, so the drawing and its test read the same string.
-
-A drawing's words are part of the drawing, and stay in its file.

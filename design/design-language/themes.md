@@ -1,10 +1,8 @@
 # Themes
 
-The two themes' variables, what each is for, and how they are measured. Read it when you change a theme, a colour or `src/app/globals.css`. The rest of the visual language: `.claude/rules/project/design.md` and `design/design-language/README.md`.
+The two themes' variables, what each is for, and their contrast on each paper. The rules for a theme and a colour are in `.claude/rules/project/design.md › Themes`.
 
-## How a theme works
-
-Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives only on `<html data-theme>`, a `data-theme` scope is never nested, and with none the page follows the system. The seal in the header sets it for the rest of the visit; nothing remembers it. Both themes declare the same custom properties in `globals.css`, and so does the system-dark default; a new variable lands in all three in the same change, named by role (`npm run check:themes`). Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`. A component that must look different in ink, such as the seal's character, uses the `ink:` variant, so the first paint is right before any script runs.
+With no `data-theme` on the page, it follows the system. The seal in the header sets the theme for the rest of the visit, and nothing remembers it.
 
 ## Variables
 
@@ -23,7 +21,7 @@ Two themes, **paper** (light) and **ink** (dark). One theme per page: it lives o
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
 | `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (`› The halo`); never a line or text |
 | `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
-| `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track; never text |
+| `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (`.claude/rules/project/design.md › Colour`), and, at 50%, the guide lines under About's perfectionist |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
@@ -87,11 +85,3 @@ Which shapes in a drawing are firm lines: `.claude/rules/project/drawings.md ›
 
 - `--line`: 13.2:1 in ink, 10.9:1 in paper.
 - `--line-strong`: 12.6:1 in paper.
-
-## Contrast method & bars
-
-Every palette value is measured: the WCAG contrast ratio of each colour on each paper. The ratio informs the choice and isn't a hard bar: text has to read comfortably on both papers, as the owner judges it, and 4.5:1 is the reference a colour below it is checked against. `--hairline` is never text. A palette change re-measures and updates the table above in the same change.
-
-## Sync points
-
-Changing a theme's colours touches, together: `src/app/globals.css` (both theme blocks and the system-dark default), the table above, and `src/app/icon.svg` (the seal's red).

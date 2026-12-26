@@ -7,7 +7,7 @@ paths:
 
 # Project design
 
-How this site looks and moves.
+How this site looks and moves. What every project's designs are judged by is in `.claude/rules/common/principles.md`.
 
 ## Colour
 
@@ -38,10 +38,36 @@ A third width, wide desktop, is a window 1440 px wide or wider, where some secti
 
 ## Themes
 
-Two themes, **paper** (light) and **ink** (dark), share one variable contract: black and white are the paper and the ink, red is the accent (`› Colour`).
+Two themes, **paper** (light) and **ink** (dark), share one variable contract: black and white are the paper and the ink, red is the accent (`› Colour`). The variables, their values and their contrast are in `design/design-language/themes.md`.
 
-- Colour is by role, never by palette: a title is `ink`, a note is `ink-muted`, a rule is `hairline`.
-- The variables, their values, their contrast and what a colour change touches together are in `design/design-language/themes.md`.
+- **One theme per page**: it lives only on `<html data-theme>`, and a `data-theme` scope is never nested.
+- **Colour is by role, never by palette**: a title is `ink`, a note is `ink-muted`, a rule is `hairline`.
+- **Both themes declare the same custom properties** in `globals.css`, and so does the system-dark default. A new variable lands in all three in the same change, named by role (`npm run check:themes`).
+- **A component that must look different in ink**, such as the seal's character, uses the `ink:` variant, so the first paint is right before any script runs.
+
+### Contrast
+
+- Every palette value is measured: the WCAG contrast ratio of each colour on each paper.
+- The ratio informs the choice and isn't a hard bar. Text has to read comfortably on both papers, as the owner judges it, and 4.5:1 is the reference a colour below it is checked against.
+- `--hairline` is never text.
+- A palette change re-measures and updates the table in `design/design-language/themes.md › Variables` in the same change.
+
+### What a colour change updates
+
+Changing a theme's colours touches these together:
+
+- `src/app/globals.css`: both theme blocks and the system-dark default;
+- `design/design-language/themes.md › Variables`;
+- `src/app/icon.svg`: the seal's red.
+
+## Type
+
+Which files the faces are, and About's role words: `design/design-language/README.md › Type`.
+
+- **Source Serif 4** (`font-serif`): questions, stories, headings in later sections.
+- **Geist** (`font-sans`): what was built; body text; the skeleton's header and section titles.
+- **Geist Mono** (`font-mono`): only what is measured or labelled: dates, numbers, roles, kickers, the rail's names, a section card's name and position, a banner.
+- No brush faces. Chinese characters appear only where they mean something (chapter numerals, the seal, words a drawing quotes), set in a Song face.
 
 ## Motion
 

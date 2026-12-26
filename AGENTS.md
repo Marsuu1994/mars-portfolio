@@ -29,8 +29,16 @@ e2e/                               # Playwright specs, one per spec doc: its jou
 test/                              # Test helpers — map in test/README.md
 scripts/                           # Repo checks and the site's own ESLint rules — map in scripts/README.md
 reviews/                           # The owner's code reviews, one file per PR — README for people, rules in .claude/rules/common/reviews.md
-.claude/                           # Claude Code skills, subagents and their shared context; rules/ holds the rules sessions follow; settings.json and hooks/ hold a subagent to its job, remind a session how a spec change is made, and remind it to run doc-reviewer before a push
-design/                            # Design docs — what each folder holds is in design/README.md
+.claude/                           # What a Claude Code session works by — map in .claude/README.md
+├── rules/common/                  # Rules every project shares
+└── rules/project/                 # This site's own rules
+design/                            # What the site looks like and does, and why
+├── design-language/               # The visual language's facts: fonts, motifs, the two themes' variables
+├── specs/                         # One spec per page or section: what it shows and does
+│   ├── common/                    # A part several sections share
+│   └── drawings/                  # A drawing that moves
+├── spike/                         # Open questions and what was decided; archived/ holds the built ones
+└── mockup/                        # HTML mockups of designs not built yet
 ```
 
 ## Workflow
@@ -40,8 +48,7 @@ design/                            # Design docs — what each folder holds is i
 Read the design docs only when the task involves a page's content, layout or behaviour; skip them for a copy or style tweak the owner described exactly.
 
 - `design/specs/<page>.md`: what the page shows and does; a section with content of its own has its own doc, which the page's spec points to
-- `.claude/rules/project/design.md`: colour, widths, themes and motion
-- `design/design-language/README.md`: type and motifs
+- `.claude/rules/project/design.md`: colour, type, widths and motion
 - `.claude/rules/common/principles.md`: what every design is judged by
 - the task's GitHub issue: what is decided and what is still open (`.claude/rules/common/issues-and-prs.md › Issues`)
 
@@ -66,7 +73,7 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 | a mockup (`design/mockup/`) | `.claude/rules/common/mockups.md` |
 | `reviews/`, or addressing the owner's review on a PR | `.claude/rules/common/reviews.md` |
 | a theme, a colour, `globals.css` | `.claude/rules/project/design.md` and `design/design-language/themes.md` |
-| visual patterns, how copy reads | `.claude/rules/project/design.md`, `design/design-language/README.md` and `.claude/rules/common/principles.md` |
+| visual patterns, how copy reads | `.claude/rules/project/design.md` and `.claude/rules/common/principles.md` |
 | a drawing (`src/components/site/drawings/`) | `.claude/rules/project/drawings.md` |
 | a check or a lint rule (`scripts/`) | `scripts/README.md` |
 | a rule, to add or change one | `.claude/rules/common/adding-a-rule.md` |
@@ -76,9 +83,9 @@ A rule that only one kind of file needs lives in a file in `.claude/rules/` with
 
 The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`, with no database and no sign-in. The theme follows `colorScheme`: `light` is paper, `dark` is ink. No other change needs a browser check than those in `.claude/rules/common/workflow.md › UI Workflow`.
 
-## Documentation Style
+### Shared harness
 
-Every doc follows `.claude/rules/common/doc-style.md`: the rules, each with an ID, and which of them a script checks.
+`mars-harness` holds the original of every file the projects share (`.claude/README.md › Shared or this project's own`). `.claude/harness-version` names the commit they match. [Its README](https://github.com/Marsuu1994/mars-harness#updating) says how an update runs.
 
 ## Commands
 

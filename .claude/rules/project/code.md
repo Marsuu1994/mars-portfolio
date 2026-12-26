@@ -3,7 +3,7 @@ paths:
   - "**/*.{ts,tsx,mts,mjs,css}"
 ---
 
-# Site code
+# Project code
 
 What only this site's code follows. How code is written in any project is in `.claude/rules/common/code-style.md`.
 
@@ -35,7 +35,7 @@ Next.js APIs outrun training data: before using a routing, rendering or `next.co
 
 ## Themes
 
-- One theme per page, and one variable contract that every theme declares (`npm run check:themes`, CI): `design/design-language/themes.md`.
+- How a theme is declared, and what a colour change updates: `.claude/rules/project/design.md › Themes`.
 
 ## Copy
 

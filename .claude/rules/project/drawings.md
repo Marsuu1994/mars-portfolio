@@ -14,6 +14,10 @@ Every drawing and picture on the site is 4 wide to 3 tall: a section card's case
 - Work's complexity figures: a wide drawing on desktop, and a narrower, taller one on a phone, each laid out for its width.
 - The product section's demo video: a recording, not a drawing, 16 wide to 10 tall, and 4 wide to 5 tall on a phone.
 
+## Words
+
+A drawing's words are part of the drawing, and stay in its file.
+
 ## Drawings that move
 
 A drawing that moves plays on the browser's compositor, at the screen's own rate, without the page's main thread:
