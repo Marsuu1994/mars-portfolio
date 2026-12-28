@@ -15,8 +15,8 @@ export const Brand = ({href, label}: BrandProps) => (
     aria-label={label}
     className={classNames(
       FOCUS_RING,
-      // Pushed to the left, the dot and the name side by side
-      'mr-auto inline-flex shrink-0 items-center gap-2 max-phone:gap-0',
+      // The dot and the name side by side
+      'inline-flex shrink-0 items-center gap-2 max-phone:gap-0',
       'text-[15px] font-semibold tracking-[0.01em] text-ink no-underline',
     )}
   >

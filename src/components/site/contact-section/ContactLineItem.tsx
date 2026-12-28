@@ -1,7 +1,6 @@
-import {FOCUS_RING} from '@/components/ui/page-frame/constants';
+import {FOCUS_RING, NEW_TAB_PROPS} from '@/components/ui/page-frame/constants';
 import {classNames} from '@/components/ui/classNames';
 import type {ContactLine} from '@/content/contactSection';
-import {NEW_TAB_PROPS} from './constants';
 
 interface ContactLineItemProps {
   line: ContactLine;

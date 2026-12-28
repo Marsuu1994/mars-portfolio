@@ -10,10 +10,12 @@ import '@/app/globals.css';
 import {afterEach, beforeEach} from 'vitest';
 import {commands} from 'vitest/browser';
 import {cleanup} from 'vitest-browser-react';
+import {PICKED_THEME_KEY} from '@/components/ui/theme/currentTheme';
 import {isWideDesktop, resizeToDesktop} from './wideDesktop';
 
 beforeEach(async () => {
   document.documentElement.removeAttribute('data-theme');
+  sessionStorage.removeItem(PICKED_THEME_KEY);
   await commands.emulateMedia({
     colorScheme: 'light',
     reducedMotion: 'no-preference',
@@ -24,6 +26,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await cleanup();
   document.documentElement.removeAttribute('data-theme');
+  sessionStorage.removeItem(PICKED_THEME_KEY);
   window.scrollTo({top: 0, behavior: 'instant'});
   if (isWideDesktop()) await resizeToDesktop();
 });

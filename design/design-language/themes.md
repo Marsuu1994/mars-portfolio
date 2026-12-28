@@ -2,7 +2,7 @@
 
 The two themes' variables, what each is for, and their contrast on each paper. The rules for a theme and a colour are in `.claude/rules/common/design.md` and `.claude/rules/project/design.md`.
 
-With no `data-theme` on the page, it follows the system. The seal in the header sets the theme for the rest of the visit, and nothing remembers it.
+With no `data-theme` on the page, it follows the system. The seal in the header sets the theme, and the tab keeps it as `design/specs/common/page-skeleton.md › ST-4` says.
 
 ## Variables
 

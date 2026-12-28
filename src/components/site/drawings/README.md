@@ -1,6 +1,13 @@
 # Drawings
 
-Every drawing on the site lives here, whichever section shows it: a product case's drawing, a project's picture and a Work case's complexity figure. A section's content names a drawing by its key in `Drawing` (`src/content/drawings.ts`), and the section shows it with `DrawingFigure`, which finds the component that draws it.
+Every drawing on the site lives here, whichever section or article shows it:
+
+- a product case's drawing;
+- a project's picture;
+- a Work case's complexity figure;
+- an article's drawings.
+
+A section's content or an article names a drawing by its key in `Drawing` (`src/content/drawings.ts`). The section or the article shows it with `DrawingFigure`, which finds the component that draws it.
 
 How a drawing is drawn, its shape, its lines and its motion: `.claude/rules/project/drawings.md`.
 

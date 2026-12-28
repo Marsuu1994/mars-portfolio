@@ -1,4 +1,5 @@
 // Spec: design/specs/common/display-box.md
+// Spec: design/specs/home.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -30,16 +31,28 @@ import {
   mostMotionsDuring,
   wait,
 } from '../../../../test/component/productSection';
+import {SPOT_KEY} from '../spot-left/constants';
 import {ComingSoonBanner} from './ComingSoonBanner';
 import {NEXT_CASE_LABEL, PREVIOUS_CASE_LABEL} from './constants';
 import {DisplayBox} from './DisplayBox';
+import {HeaderBar} from '../page-frame/HeaderBar';
 
 /** A product section card and a Work box: the box shows the same in both sections */
-const [{label: DESIGN}, {label: ENGINEERING}] = PRODUCT_BOXES;
-const [{label: APP}, {label: SYSTEMS}] = WORK_BOXES;
+const [{label: DESIGN}] = PRODUCT_BOXES;
+const [{label: APP}] = WORK_BOXES;
 const ONE_OF_EACH = [DESIGN, APP];
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
+
+/** A box whose thing has no page of its own: no box on the home page is one now */
+const WITHOUT_PAGE = 'Without a page';
+/** A case with a short description, and no page of its own */
+const ONE_CASE = {
+  key: 'case',
+  drawing: <svg />,
+  title: 'A title',
+  description: 'A short one',
+};
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 const backgroundOf = (element: Element) =>
@@ -219,9 +232,44 @@ describe('display box', () => {
         expect(window.location.href).toBe(addressAtRest);
       }
     });
+  });
+
+  describe('on its own', () => {
+    /** A box whose thing has a page of its own: here, a place on this page */
+    const PAGE_ADDRESS = '#a-page-of-its-own';
+    const WITH_PAGE = 'With a page';
+    const SHORT = 'Short';
+
+    /** The boxes under a page's header, which the banner shows below */
+    const renderBoxes = () =>
+      render(
+        <ComingSoonBanner>
+          <HeaderBar>
+            <span />
+          </HeaderBar>
+          <DisplayBox
+            name={WITH_PAGE}
+            cases={[
+              {
+                ...ONE_CASE,
+                // Many times what two lines hold, whatever the font and the width
+                description: 'A long description. '.repeat(200),
+                href: PAGE_ADDRESS,
+              },
+            ]}
+          />
+          <DisplayBox name={WITHOUT_PAGE} cases={[ONE_CASE]} />
+          <DisplayBox name={SHORT} cases={[ONE_CASE]} />
+        </ComingSoonBanner>,
+      );
+
+    beforeEach(() => () => {
+      history.replaceState(null, '', window.location.pathname);
+    });
 
     it('display-box:BOX-9 display-box:A2 display-box:BOX-11 pressing View more fades the Coming soon banner in over about 0.2 s, below the header and in the middle of the window, and the page stays where it is; it fades out by itself after about 1.3 s', async () => {
-      for (const label of ONE_OF_EACH) {
+      await renderBoxes();
+      for (const label of [WITHOUT_PAGE, SHORT]) {
         viewMore(label).scrollIntoView({block: 'center', behavior: 'instant'});
         await nextFrames(2);
         const scrollAtRest = window.scrollY;
@@ -256,15 +304,16 @@ describe('display box', () => {
       }
     });
 
-    it('display-box:BOX-10 pressing View more while the banner shows, in the same section or another, keeps the one banner and starts its time again', async () => {
-      pressViewMore(DESIGN);
+    it('display-box:BOX-10 pressing View more while the banner shows, keeps the one banner and starts its time again', async () => {
+      await renderBoxes();
+      pressViewMore(WITHOUT_PAGE);
       await expect.poll(() => banners().length).toBe(1);
       await wait(400);
-      pressViewMore(ENGINEERING);
+      pressViewMore(SHORT);
       await nextFrames(4);
       expect(banners()).toHaveLength(1);
       await wait(400);
-      pressViewMore(SYSTEMS);
+      pressViewMore(WITHOUT_PAGE);
       const pressedAgainAt = performance.now();
       await nextFrames(4);
       expect(banners()).toHaveLength(1);
@@ -279,44 +328,6 @@ describe('display box', () => {
       const shownFor = performance.now() - pressedAgainAt;
       expect(shownFor).toBeGreaterThan(1200);
       expect(shownFor).toBeLessThan(2000);
-    });
-  });
-
-  describe('on its own', () => {
-    /** A box whose thing has a page of its own: here, a place on this page */
-    const PAGE_ADDRESS = '#a-page-of-its-own';
-    const WITH_PAGE = 'With a page';
-    const WITHOUT_PAGE = 'Without a page';
-    const SHORT = 'Short';
-    /** A case with a short description, and no page of its own */
-    const ONE_CASE = {
-      key: 'case',
-      drawing: <svg />,
-      title: 'A title',
-      description: 'A short one',
-    };
-
-    const renderBoxes = () =>
-      render(
-        <ComingSoonBanner>
-          <DisplayBox
-            name={WITH_PAGE}
-            cases={[
-              {
-                ...ONE_CASE,
-                // Many times what two lines hold, whatever the font and the width
-                description: 'A long description. '.repeat(200),
-                href: PAGE_ADDRESS,
-              },
-            ]}
-          />
-          <DisplayBox name={WITHOUT_PAGE} cases={[ONE_CASE]} />
-          <DisplayBox name={SHORT} cases={[ONE_CASE]} />
-        </ComingSoonBanner>,
-      );
-
-    beforeEach(() => () => {
-      history.replaceState(null, '', window.location.pathname);
     });
 
     it('display-box:BOX-5 a description shows on at most two lines: a longer one is cut there with an ellipsis, and a short one shows whole', async () => {
@@ -382,6 +393,27 @@ describe('display box', () => {
         viewMore(WITH_PAGE),
       ]);
     });
+
+    it('home:R4 clicking View more on a box with a page of its own keeps how far down the page was', async () => {
+      await renderBoxes();
+      // Room above the boxes, so View more sits well down the page
+      document.body.style.paddingTop = `${window.innerHeight}px`;
+      try {
+        viewMore(WITH_PAGE).scrollIntoView({
+          block: 'center',
+          behavior: 'instant',
+        });
+        await nextFrames(2);
+        const spot = window.scrollY;
+        expect(spot).toBeGreaterThan(0);
+
+        await userEvent.click(viewMore(WITH_PAGE));
+        expect(sessionStorage.getItem(SPOT_KEY)).toBe(String(Math.round(spot)));
+      } finally {
+        document.body.style.paddingTop = '';
+        sessionStorage.removeItem(SPOT_KEY);
+      }
+    });
   });
 
   describe('under reduced motion', () => {
@@ -391,8 +423,14 @@ describe('display box', () => {
     });
 
     it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
+      // No box on the home page lacks a page now: a box of its own beside it
+      await render(
+        <ComingSoonBanner>
+          <DisplayBox name={WITHOUT_PAGE} cases={[ONE_CASE]} />
+        </ComingSoonBanner>,
+      );
       const motions = mostMotionsDuring(document, 1800);
-      pressViewMore(APP);
+      pressViewMore(WITHOUT_PAGE);
       await expect.poll(() => banners().length).toBe(1);
       expect(opacityOf(bannerBox())).toBe('1');
       await expect.poll(() => banners().length, {timeout: 3000}).toBe(0);

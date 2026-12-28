@@ -25,7 +25,7 @@ Every component here renders on the server: the section has no state, and the on
 
 ## The other files
 
-- `constants.ts`: what makes a link open in a new tab, and the list's accessible name.
+- `constants.ts`: the list's accessible name.
 
 ## Tests
 

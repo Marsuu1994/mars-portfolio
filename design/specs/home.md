@@ -12,6 +12,7 @@
   - Contact (`mars-portfolio-archive#13`): the last section. What it shows is in its own spec, `design/specs/contact-section.md`.
 - Current section: the section you're reading (R1).
 - Address: the page is at `/`, the site's home.
+- Spot you left: how far down the page you were when you clicked View more on a box. A detail page's way back uses it (`design/specs/details-page.md › A1`).
 
 ## Header
 
@@ -87,6 +88,8 @@
 - **R1** A section becomes the current one when it reaches the upper half of the window. At the bottom of the page, the last section is current.
 - **R2** The page only scrolls up and down, never sideways.
 - **R3** The page stops wherever you stop scrolling. It never pulls you to the start of a section.
+- **R4** Clicking View more on a box whose thing has a page of its own (`design/specs/common/display-box.md › A1`) keeps the spot you left.
+- **R5** The spot you left is forgotten whenever the page opens again in the tab you left it in, whether a way back opened it or not.
 
 ## Journeys
 
@@ -99,7 +102,7 @@
   - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, and the seal shows 纸
   - **J1-7** click **Contact** in the header (A1): the page is at the bottom, Contact is current, and the fill is full
   - **J1-8** click the brand (A2): About is at the top, and the fill is empty
-  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4`)
+  - **J1-9** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
 - **J2 Reading the page - mobile**: J1 on a phone, with the same steps, except:
   - **J2-1** a phone has no rail (RL-1), so no step looks at the fill or the rail's dots
   - **J2-2** open the page: the brand is only its red dot

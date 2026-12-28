@@ -1,5 +1,5 @@
 /**
- * Every drawing on the site, by the key a case's content names it with. Each
+ * Every drawing on the site, by the key a case's content or an article names it with. Each
  * key maps to the component that draws it (`src/components/site/drawings/`).
  */
 export enum Drawing {
@@ -14,4 +14,6 @@ export enum Drawing {
   IdeaLibrary = 'idea-library',
   Portfolio = 'portfolio',
   LetsCook = 'lets-cook',
+  JiraMapping = 'jira-mapping',
+  PainPointsAndIdeas = 'pain-points-and-ideas',
 }
