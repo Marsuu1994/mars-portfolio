@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · detail page back</title>
+<script data-mockup-latest>
+/* Mockup freshness (design/README.md › Mockups) — copy as is into every mockup.
+   A branch link on raw.githack can serve a copy minutes old (GitHub raw caches
+   it behind githack; a phone restores the old tab). Opened there, this asks
+   GitHub for the newest commit touching this file on the branch and moves to
+   that commit's link, which never goes stale; #branch= keeps the branch so a
+   refresh keeps checking. Anywhere else (a local file) it does nothing. */
+(async () => {
+  if (location.hostname !== 'raw.githack.com') return;
+  const [owner, repo, ...rest] = location.pathname.slice(1).split('/');
+  const fileStart = rest.indexOf('design');
+  if (fileStart < 1) return;
+  const ref = rest.slice(0, fileStart).join('/');
+  const path = rest.slice(fileStart).join('/');
+  const isCommit = /^[0-9a-f]{40}$/.test(ref);
+  const branch = isCommit ? new URLSearchParams(location.hash.slice(1)).get('branch') : ref;
+  if (!branch) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(path)}&per_page=1`, {cache: 'no-store'});
+    const [latest] = response.ok ? await response.json() : [];
+    if (latest && latest.sha !== ref) {
+      location.replace(`https://raw.githack.com/${owner}/${repo}/${latest.sha}/${path}#branch=${encodeURIComponent(branch)}`);
+    }
+  } catch {
+    // Offline or rate-limited: stay on what loaded
+  }
+})();
+</script>
+<style>
+/* Detail pages: the way back. Its look (round 4: the brand kept in the header, back above the title and at the
+   page's end, muted, the arrow set apart from the words),
+   and where it leads (back to where the reader left the home page), with a page to try it in.
+   COLOUR  themes.md paper / ink variables   TYPE Geist, Geist Mono, a serif for titles */
+:root,[data-theme=paper]{
+--desk:#ece8df;--sheet:#fbfaf6;--card:#fdfcf9;--ink:#1b1a18;--ink-soft:#3d3b37;--ink-muted:#6b665e;--ink-faint:#a9a49b;
+--hairline:rgba(27,26,24,.12);--tint:rgba(27,26,24,.06);--veil:rgba(236,232,223,.82);--accent:#b3262a;--on-accent:#fdfcf9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--veil:rgba(26,25,23,.82);--accent:#d8443f;--on-accent:#fdfcf9;color-scheme:dark}}
+[data-theme=ink]{
+--desk:#1a1917;--sheet:#232220;--card:#262523;--ink:#ebe9e4;--ink-soft:#cfccc5;--ink-muted:#9b968e;--ink-faint:#5f5c57;
+--hairline:rgba(235,233,228,.12);--tint:rgba(235,233,228,.07);--veil:rgba(26,25,23,.82);--accent:#d8443f;--on-accent:#fdfcf9;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:15px/1.6 Geist,'Helvetica Neue',Arial,sans-serif;padding-bottom:96px}
+.page{max-width:1180px;margin:0 auto;background:var(--sheet);min-height:100vh;padding:28px 32px 40px;box-shadow:0 0 24px rgba(40,34,26,.08)}
+@media (max-width:640px){.page{padding:20px 14px 32px}}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:18px;margin:32px 0 6px;font-weight:600}
+.kicker{font:500 11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.lede{color:var(--ink-soft);margin:4px 0 0;max-width:780px}
+code{font:12.5px 'Geist Mono',ui-monospace,monospace;background:var(--tint);padding:1px 4px;border-radius:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.pill{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--hairline);border-radius:999px;background:var(--card)}
+.pill button,.btn{font:inherit;font-size:13px;color:var(--ink-soft);background:none;border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.pill button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.btn{border:1px solid var(--hairline);background:var(--card)}
+.cap{font:500 10.5px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink-muted);text-transform:uppercase;margin-bottom:4px}
+.hint{font-size:12.5px;color:var(--ink-muted);margin:6px 0 0}
+/* options */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:14px}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.opt{border:1px solid var(--hairline);border-radius:10px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;cursor:pointer}
+.opt.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.opt>header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.opt h3{font-size:15px;margin:0;font-weight:600}
+.tag{font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--hairline);color:var(--ink-muted);white-space:nowrap}
+.tag.red{color:var(--accent);border-color:var(--accent)}
+.opt p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.opt ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+/* a header bar, as the site draws it */
+.hb{display:flex;align-items:center;gap:16px;height:50px;padding:0 16px;border:1px solid var(--hairline);border-radius:6px;background:var(--veil);font-size:13px}
+.hb.desk{height:56px;gap:24px;padding:0 24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;margin-right:auto}
+.back{color:var(--ink-muted);font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer;background:none;border:0;font:inherit;font-weight:500;padding:0}
+.back:hover{color:var(--ink)}
+.chev{color:var(--accent);font-size:20px;line-height:0;position:relative;top:1px;margin-right:2px}
+.seal{width:28px;height:28px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:600 14px serif;border-radius:2px;flex-shrink:0}
+/* the device to try it in */
+.trybox{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:14px;align-items:start}
+@media (max-width:860px){.trybox{grid-template-columns:minmax(0,1fr)}}
+.device{border:1px solid var(--hairline);border-radius:14px;background:var(--desk);overflow:hidden;margin:0 auto;width:100%}
+.device.phone{max-width:390px}
+.screen{height:560px;overflow-y:auto;position:relative;background:var(--sheet)}
+.screen .hb{position:sticky;top:0;z-index:2;border-radius:0;border-width:0 0 1px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.content{padding:0 18px 40px}
+.sec{padding-top:28px}
+.sec h4{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}
+.sec .tl{color:var(--ink-muted);font-size:13px;margin:0 0 14px}
+.box{border:1px solid var(--hairline);border-radius:6px;background:var(--card);margin:0 0 16px;overflow:hidden}
+.box .strip{display:flex;align-items:center;gap:6px;font:500 10.5px 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);padding:7px 10px;border-bottom:1px solid var(--hairline)}
+.box .pic{height:120px;background:repeating-linear-gradient(135deg,var(--tint) 0 8px,transparent 8px 16px)}
+.box .txt{padding:9px 12px 12px}
+.box .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.box b{font-size:15px}
+.box .vm{color:var(--accent);font-size:12px;white-space:nowrap;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.box .vm:hover{text-decoration:underline}
+.box p{margin:4px 0 0;font-size:12.5px;color:var(--ink-muted)}
+.dhead{padding-top:26px}
+.dhead .ey{display:flex;align-items:center;gap:6px;font:500 10.5px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.dhead h5{font:600 28px/1.15 Georgia,serif;margin:10px 0 8px}
+.dhead .d{color:var(--ink-muted);font-size:15px;margin:0}
+.byl{display:flex;align-items:center;gap:10px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:10px 0;margin:14px 0 20px;font-size:13px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:600;font-size:12px}
+.hero{height:240px;border:1px solid var(--hairline);border-radius:6px;background:var(--card) repeating-linear-gradient(135deg,var(--tint) 0 8px,transparent 8px 16px)}
+.endback{display:inline-block;margin:26px 0 0;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.endback:hover{color:var(--ink)}
+.toptback{display:inline-block;margin:0 0 21px;color:var(--ink-muted);font-size:13px;font-weight:500;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.toptback:hover{color:var(--ink)}
+/* the arrow sits twice a space's width from the words */
+.arr{margin-right:7px}
+.dhead.with-back{padding-top:10px}
+.more{border-top:1px solid var(--hairline);margin-top:30px;padding-top:18px}
+.more h6{font-size:15px;margin:0 0 10px}
+.more .m{display:flex;gap:10px;margin-bottom:12px;cursor:pointer}
+.more .m .t{width:84px;height:62px;border:1px solid var(--hairline);border-radius:5px;flex-shrink:0;background:var(--card) repeating-linear-gradient(135deg,var(--tint) 0 6px,transparent 6px 12px)}
+.more .m b{font-size:13.5px;display:block}
+.more .m span{font-size:12px;color:var(--ink-muted)}
+.log{font:12px/1.5 'Geist Mono',monospace;color:var(--ink-soft);background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:12px;min-height:120px}
+.log div{padding:3px 0;border-bottom:1px dashed var(--hairline)}
+.log .ok{color:#2f6b3a} [data-theme=ink] .log .ok{color:#7fb48a}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+/* docs */
+.doc{max-width:840px}
+.doc h2{border-top:1px solid var(--hairline);padding-top:20px}
+.doc li{margin:3px 0}
+.doc table{border-collapse:collapse;font-size:13.5px;width:100%}
+.doc th,.doc td{border-bottom:1px solid var(--hairline);text-align:left;padding:6px 8px;vertical-align:top}
+.round{border-left:3px solid var(--accent);padding-left:14px}
+.pane{display:none}.pane.on{display:block}
+.tabs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.16);flex-wrap:nowrap;white-space:nowrap}
+.tabs button{font-size:14px;padding:7px 14px}
+@media (max-width:640px){.tabs button{font-size:13px;padding:6px 10px}}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ======================= DESIGN ======================= -->
+<section class="pane on" id="p-design">
+  <div class="kicker">Detail pages · 返回 · final version · decided 2026-12-20</div>
+  <h1>详情页的「返回」：长什么样，回到哪里</h1>
+  <p class="lede"><b>长什么样</b>（第 5 轮，按你定的）：保留品牌，顶栏和首页一样；返回在标题上方，暗色，离顶栏 10px，离标题 21px，箭头和字之间 7px。文末照旧「← Back to Projects」。<b>回到哪里</b>：①，回到离开首页时滚到的地方。</p>
+
+  <div class="bar">
+    <button class="btn" id="theme">主题：跟随系统</button>
+  </div>
+
+  <h2>试一下</h2>
+  <p class="lede">在首页往下滚，点任意盒子的 View more，再点返回。右边记着每一步的滚动位置。可以切「现在 (#158)」对比：现在回到的是区块顶部。</p>
+  <div class="bar">
+  </div>
+  <div class="bar">
+    <span class="pill" id="pickWidth"><button aria-pressed="true" data-v="phone">手机</button><button aria-pressed="false" data-v="desk">桌面</button></span>
+    <span class="pill" id="pickWhere"><button aria-pressed="true" data-v="spot">① 回到离开的位置（定了）</button><button aria-pressed="false" data-v="top">现在 (#158)：区块顶部</button></span>
+  </div>
+  <div class="trybox">
+    <div class="device phone" id="device"><div class="screen" id="screen"></div></div>
+    <div><div class="cap">发生了什么</div><div class="log" id="log"></div>
+      <p class="hint">从 More from 跳过几篇再返回，仍回首页离开的地方。</p></div>
+  </div>
+
+  <h2>返回长什么样</h2>
+  <p class="lede">桌面和手机的顶栏、标题上方那一块，和文末那一行。上面试的页面就是这一版。</p>
+  <div class="grid" id="looks"></div>
+</section>
+
+<!-- ======================= DECISIONS ======================= -->
+<section class="pane" id="p-decisions">
+ <div class="doc">
+  <div class="kicker">决策</div>
+  <h1>每一轮定了什么</h1>
+  <div class="round">
+   <h2 style="border:0;padding-top:0">定稿 · 2026-12-20</h2>
+   <p>你说可以定稿了。spec 大纲只写行为和布局，文案和间距（px）都不写，看这份 mockup。</p>
+  </div>
+  <div class="round">
+   <h2>Round 5 · 拉开标题，选 ①</h2>
+   <p><b>你这一轮定的</b>：</p>
+   <ul>
+    <li>返回和标题之间的距离拉大 1.5 倍：14px 变 21px。</li>
+    <li>回到哪里选 ①：回到离开首页时滚到的地方。从 More from 跳过之后也一样。</li>
+   </ul>
+   <p><b>照推荐画、你没反对的</b>：直接打开详情页（别人发的链接）时没有离开的位置，返回落在区块顶部。</p>
+  </div>
+  <div class="round">
+   <h2>Round 4 · 定版式，调距离</h2>
+   <p><b>你这一轮定的</b>：</p>
+   <ul>
+    <li>保留品牌：顶栏和首页一样，返回在标题上方。左上角、没有品牌那版不要了。</li>
+    <li>箭头用暗色，不标红。</li>
+    <li>返回离顶栏太远：标题区上面的留白从 26px 收到 10px。</li>
+    <li>箭头和字之间的距离加一倍：从一个空格（约 3.5px）变成 7px。标题上方、文末的返回都一样。</li>
+   </ul>
+  </div>
+  <div class="round">
+   <h2>Round 3 · 保留品牌的一版，和红箭头</h2>
+   <p><b>你这一轮说的</b>：</p>
+   <ul>
+    <li>第 2 轮那版留着。</li>
+    <li>再做一版保留品牌的：顶栏和首页一样有红点和 Mars，返回放到标题上方。</li>
+    <li>加一个选项：只把返回的箭头标红，看看效果。</li>
+   </ul>
+   <p><b>这一稿请你挑的</b>：</p>
+   <ul>
+    <li>两版里选一版：<b>保留品牌、返回在标题上方（推荐）</b>，还是左上角返回、没有品牌。推荐前者，因为品牌留着、顶栏和首页一样；代价是读下去后顶上的返回会滚走，读完靠文末那个。</li>
+    <li>箭头：暗色还是红色。两版都能切。</li>
+    <li>回到哪里：① 回到离开的位置（推荐）还是 ② 浏览器后退，仍然没挑。</li>
+   </ul>
+  </div>
+  <div class="round">
+   <h2>Round 2 · 左上角暗色返回 + 文末返回</h2>
+   <p><b>你这一轮定的</b>：</p>
+   <ul>
+    <li>位置往 B 走：返回在顶栏左上角。</li>
+    <li>样子用 A 的：暗色文字加 ←，不用 B 的红色 ‹。</li>
+    <li>去掉红点。</li>
+    <li>加上 C：文末 More from 下面再放「← Back to Projects」。</li>
+   </ul>
+   <p><b>这样画带出来的</b>，你看一眼：</p>
+   <ul>
+    <li>红点去掉后，详情页顶栏上没有品牌了，桌面也是；回首页顶部只能先返回再往上滚。我按这样画了；要留 Mars 两个字（比如放到右边印章旁）你说。</li>
+    <li>两个返回去同一个地方，做法一样（看下一条）。</li>
+   </ul>
+   <p><b>还没挑的</b>：回到哪里，① 回到离开的位置（推荐）还是 ② 浏览器后退。直接打开详情页时没有离开的位置，返回落在区块顶部。</p>
+  </div>
+  <div class="round">
+   <h2>Round 1 · 第一稿</h2>
+   <p><b>你已经定的</b>（项目 thread 里）：</p>
+   <ul>
+    <li>返回要回到<b>离开首页时滚到的地方</b>，不是区块顶部（#158 现在回的是区块顶部）。</li>
+    <li>手机顶栏要露出返回。#158 其实已经露出了「← Projects」，只是品牌名 Mars 在手机上藏起来、只剩红点；这一稿把手机顶栏画全，你看是不是你要的样子。</li>
+   </ul>
+   <p><b>这一稿请你挑的</b>：</p>
+   <ul>
+    <li>回到哪里：<b>① 回到离开的位置（推荐）</b> 还是 ② 浏览器后退。只在「从 More from 跳过」之后不一样。① 永远回首页你离开的地方；② 一步一步退，会先退回上一篇详情页。</li>
+    <li>长什么样：<b>A 现在的文字返回（推荐）</b>、B 左上角 iOS 式「‹ Projects」、C 在 A 之外文末再放一个返回。</li>
+   </ul>
+   <p><b>还没定的</b>：直接打开详情页（比如别人发给你的链接）时，没有「离开的位置」，返回落在区块顶部；这一稿按这样画，你没意见就照此写 spec。</p>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= NOTES ======================= -->
+<section class="pane" id="p-notes">
+ <div class="doc">
+  <div class="kicker">说明 · 调研</div>
+  <h1>这一稿加的行为</h1>
+  <ul>
+   <li><b>记住离开的位置</b>：在首页点 View more 的那一刻，记下首页滚到哪（存在这个标签页的 <code>sessionStorage</code>，关掉标签页就没了）。</li>
+   <li><b>返回</b>：点返回，打开首页，<b>直接</b>落在记下的位置，没有滚动动画；落定后清掉这条记录。</li>
+   <li><b>没记录时</b>（直接打开详情页、换了标签页）：回到区块，标题在顶栏下方，和现在一样。</li>
+   <li><b>从 More from 跳过</b>：① 不改记录，返回仍回首页离开的地方；② 用浏览器的历史，先退回上一篇。</li>
+   <li><b>浏览器自带的后退键</b>：两种方案下都由浏览器自己恢复位置（Next.js 对前进后退本来就会恢复），不用另做。</li>
+   <li><b>保留品牌</b>：顶栏和首页一模一样（红点 + Mars，手机只有红点，印章在右）。返回是正文最上面一行，在 eyebrow 上方，跟着页面滚走。</li>
+   <li>文末的返回：More from 下面一行「<b>← Back to Projects</b>」，同样的颜色，行为和标题上方的返回一模一样。</li>
+   <li>返回的文字跟着详情页所在的区块：<b>← Mars Workbench</b>、<b>← Projects</b>、<b>← Work</b>；暗色（ink-muted），悬停变深；箭头和字之间 7px。</li>
+   <li>标题区上面的留白 10px，返回紧挨着顶栏下方；返回和 eyebrow 之间 21px。</li>
+   <li>没有新的动效。</li>
+  </ul>
+  <h2>别人怎么做</h2>
+  <ul>
+   <li><b>Apple HIG · Navigation bars</b>：返回在导航栏的前缘（左边），用上一屏的标题当文字，标题太长就只写 Back<sup>1</sup>。B 就是这个画法。</li>
+   <li><b>NN/g · Saving scroll position</b>：从列表点进详情再回来，用户预期回到原来看的地方；回到顶部会让人得重新找<sup>2</sup>。这正是你说的问题。</li>
+   <li><b>Baymard</b>：电商测试里，从商品页回到列表时位置丢了，是最常见的挫败之一；返回要「回到同一个地方」<sup>3</sup>。</li>
+   <li><b>GOV.UK Back link</b>：页面上的返回链接放在内容的左上方，文字短，用箭头；它也提醒只在用户确实是从那里来的时候才放<sup>4</sup>。</li>
+  </ul>
+  <h2>来源</h2>
+  <ol style="font-size:13px">
+   <li><a href="https://developer.apple.com/design/human-interface-guidelines/navigation-bars">Apple HIG: Navigation bars</a></li>
+   <li><a href="https://www.nngroup.com/articles/saving-scroll-position/">NN/g: Saving scroll position</a></li>
+   <li><a href="https://baymard.com/blog/return-same-place">Baymard: Return users to the same place</a></li>
+   <li><a href="https://design-system.service.gov.uk/components/back-link/">GOV.UK Design System: Back link</a></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ======================= OUTLINE ======================= -->
+<section class="pane" id="p-outline">
+ <div class="doc">
+  <div class="kicker">spec 大纲 · 只写行为和布局，不写文案和间距</div>
+  <h1>details-page.md 要改的</h1>
+  <h2>Context</h2>
+  <ul>
+   <li>离开的位置（the spot you left）：在首页点 View more 时，首页滚到的地方。</li>
+  </ul>
+  <h2>Header</h2>
+  <ul>
+   <li><b>HD-2</b>（改）顶栏从左到右：品牌、印章，和首页一样。</li>
+   <li><b>HD-2-2</b>（删）顶栏里的返回。</li>
+  </ul>
+  <h2>返回（the way back）</h2>
+  <ul>
+   <li><b>新</b> 标题区最上面、eyebrow 上方有一个返回，写着 case 所在区块的名字，跟着页面滚动。</li>
+   <li><b>新</b> More from 下面再有一个返回，同样写着区块的名字。</li>
+   <li><b>新</b> 两个返回做同一件事（A2）。</li>
+  </ul>
+  <h2>Actions</h2>
+  <table>
+   <tr><th>ID</th><th>动作</th><th>结果</th></tr>
+   <tr><td>A2（改）</td><td>点任一个返回</td><td>首页打开，直接落在离开的位置，没有动画；没有离开的位置时，区块标题在顶栏下方（home.md SEC-9-3）</td></tr>
+  </table>
+  <h2>Rules</h2>
+  <ul>
+   <li>从 More from 跳到别的详情页，离开的位置不变：返回仍回首页离开的地方。</li>
+   <li>离开的位置只在这个标签页里记着；换标签页或关掉再开，就没有了。</li>
+  </ul>
+  <h2>Journeys</h2>
+  <ul>
+   <li><b>J1-4</b>（改）点标题上方的返回：首页落在点 View more 时的位置，不是区块顶部。</li>
+   <li>加一步：从 More from 跳到另一篇，再点文末的返回，仍落在首页离开的位置。</li>
+   <li>加一步：直接打开一篇详情页，点返回，区块标题在顶栏下方。</li>
+   <li><b>J1-7 / A4</b> 不变：点品牌回首页顶部。</li>
+  </ul>
+ </div>
+</section>
+
+<span class="pill tabs" id="tabs"><button aria-pressed="true" data-p="design">设计</button><button aria-pressed="false" data-p="decisions">决策</button><button aria-pressed="false" data-p="notes">说明</button><button aria-pressed="false" data-p="outline">spec 大纲</button></span>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+/* tabs */
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const o of $('#tabs').children) o.setAttribute('aria-pressed', o === b);
+  for (const p of document.querySelectorAll('.pane')) p.classList.toggle('on', p.id === 'p-' + b.dataset.p);
+  scrollTo(0, 0);
+});
+/* theme */
+const themes = [null, 'paper', 'ink'], names = ['跟随系统', '纸', '墨'];
+let ti = 0;
+$('#theme').addEventListener('click', () => {
+  ti = (ti + 1) % 3;
+  if (themes[ti]) document.documentElement.dataset.theme = themes[ti]; else delete document.documentElement.dataset.theme;
+  $('#theme').textContent = '主题：' + names[ti];
+});
+
+/* the site's real boxes, by section */
+const SECTIONS = [
+  {id: 'workbench', title: 'Mars Workbench', tagline: 'A productivity tool and gift I built for myself', more: 'More from Mars Workbench', boxes: [
+    ['Design', 'Autobiographical Agentic Workflow', 'One user, two hats, builder and user, in a loop of iteration and reflection.'],
+    ['Engineering', 'Spec-Bound Autonomy', 'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.'],
+    ['Product', 'MCP-Assisted Weekly Planner and Tracker', 'Bring your own AI, discuss the weekly plan, and track it on the app.'],
+    ['Future', 'Where should the app go?', 'Lots of small ideas and four directions I’m interested in exploring next']]},
+  {id: 'projects', title: 'Projects', tagline: 'The rest of the collection', more: 'More projects', boxes: [
+    ['Mars Portfolio', 'A museum of my own work', 'A digital museum of Mars and his work, where the curator, the artist and the exhibit are one person.'],
+    ['Diary to Paint', 'Painting what I wrote down', 'Pulls the emotions and imagery out of what I wrote, and an image model paints them in my taste.'],
+    ['Ideas Library', 'Catching ideas before they fly', 'I send each passing idea off like a paper plane. An agent sorts them, until the shelves look like me.'],
+    ['Lets Cook', 'Cooking up a life together', 'A private list of dishes, films and plans for us two, and the place my wife writes her first code.']]},
+  {id: 'work', title: 'Work', tagline: 'Three chapters in learning to zoom out.', more: 'More from my work', boxes: [
+    ['App - Risk Dashboard', 'Legacy, revived', 'Untangled a haunted graveyard into something easy to work with.'],
+    ['Systems - Email V2', 'From side quest to migration', 'Turned one async download email into the first production use case of a new platform.'],
+    ['Platform - Commerce Center', 'The groundwork behind a 0 → 1 platform', 'Owned multiple critical parts during the initial build.']]},
+];
+
+const LOOKS = [
+  {key: 'R3', name: '保留品牌，返回在标题上方', rec: true, tag: '第 4 轮',
+   say: '顶栏和首页一样：红点和 Mars 在左（手机只有红点），印章在右。返回不在顶栏里，放在正文最上面、eyebrow 上方一行「← Projects」。文末照旧「← Back to Projects」。',
+   pros: ['顶栏首页和详情页是同一根（原则 1.2），品牌一直在', '返回挨着标题，读的人一进来就看到', '点品牌仍回首页顶部'],
+   cons: ['往下读之后，顶上的返回跟着滚走；要靠文末那个或浏览器后退', '同一个返回出现两次（原则 1.1）']},
+];
+
+let width = 'phone', where = 'spot', look = 'R3';
+/* the simulated tab: a history of pages, and the spot remembered on leaving home */
+let stack = [{page: 'home'}], saved = null;
+
+const backLabel = sec => sec.title;
+const ARROW = '<span class="arr">←</span>';
+const header = (isDesk, page) => {
+  const sec = page.sec;
+  const brandName = isDesk ? ' Mars' : '';
+  const brand = `<span class="brand"><span class="dot"></span>${brandName}</span>`;
+  if (page.page === 'home') {
+    const links = ['About', 'Product', 'Projects', 'Work', 'Contact'].map(name => `<span style="color:var(--ink-muted)">${name}</span>`).join('');
+    return `<div class="hb ${isDesk ? 'desk' : ''}">${brand}<span style="display:flex;gap:${isDesk ? 22 : 10}px;font-size:${isDesk ? 13 : 11.5}px">${links}</span><span class="seal">墨</span></div>`;
+  }
+  if (look === 'R3') return `<div class="hb ${isDesk ? 'desk' : ''}">${brand}<span class="seal">墨</span></div>`;
+  return `<div class="hb ${isDesk ? 'desk' : ''}"><button class="back" data-back style="margin-right:auto">${ARROW}${backLabel(sec)}</button><span class="seal">墨</span></div>`;
+};
+
+const homeHtml = () => SECTIONS.map(s => `<div class="sec" id="s-${s.id}"><h4>${s.title}</h4><p class="tl">${s.tagline}</p>${
+  s.boxes.map(([name, title, desc], i) => `<div class="box"><div class="strip"><span class="dot" style="width:6px;height:6px"></span>${name}</div><div class="pic"></div><div class="txt"><div class="row"><b>${title}</b><button class="vm" data-open="${s.id}:${i}">View more →</button></div><p>${desc}</p></div></div>`).join('')
+}</div>`).join('') + '<div class="sec"><h4>Contact</h4><p class="tl">Email, LinkedIn and GitHub</p></div>';
+
+const detailHtml = (sec, i) => {
+  const [name, title, desc] = sec.boxes[i];
+  const others = sec.boxes.map((b, j) => [b, j]).filter(([, j]) => j !== i);
+  return `<div class="dhead ${look === 'R3' ? 'with-back' : ''}">${look === 'R3' ? `<button class="toptback" data-back>${ARROW}${backLabel(sec)}</button>` : ''}<div class="ey"><span class="dot" style="width:6px;height:6px"></span>${name}</div><h5>${title}</h5><p class="d">${desc}</p>
+  <div class="byl"><span class="av">M</span><b style="font-weight:500">Mars Chu</b><span style="color:var(--ink-faint)">·</span><span style="color:var(--ink-muted)">Updated Dec 20, 2026</span></div></div>
+  <div class="hero"></div>
+  <div class="more"><h6>${sec.more}</h6>${others.map(([[n, t], j]) => `<div class="m" data-open="${sec.id}:${j}"><div class="t"></div><div><span>${n.toUpperCase()}</span><b>${t}</b></div></div>`).join('')}</div>
+  <button class="endback" data-back>${ARROW}Back to ${backLabel(sec)}</button>`;
+};
+
+const screen = $('#screen'), logEl = $('#log');
+const log = (text, ok) => { const d = document.createElement('div'); d.textContent = text; if (ok) d.className = 'ok'; logEl.prepend(d); };
+
+const render = () => {
+  const isDesk = width === 'desk';
+  const page = stack[stack.length - 1];
+  screen.innerHTML = header(isDesk, page) + `<div class="content">${page.page === 'home' ? homeHtml() : detailHtml(page.sec, page.i)}</div>`;
+};
+
+const titleTopOf = id => { const el = screen.querySelector('#s-' + id); return el ? el.offsetTop - 50 + 28 - 16 : 0; };
+
+screen.addEventListener('click', e => {
+  const open = e.target.closest('[data-open]');
+  const back = e.target.closest('[data-back]');
+  const page = stack[stack.length - 1];
+  if (open) {
+    const [id, i] = open.dataset.open.split(':');
+    const sec = SECTIONS.find(s => s.id === id);
+    if (page.page === 'home') { saved = Math.round(screen.scrollTop); log(`在首页 ${saved}px 处点 View more → 记下 ${saved}px`); }
+    else log(`从 More from 跳到「${sec.boxes[i][1]}」，记录不变`);
+    stack.push({page: 'detail', sec, i: +i});
+    render(); screen.scrollTop = 0;
+  }
+  if (back) {
+    const sec = page.sec;
+    let target;
+    if (where === 'browser') {
+      stack.pop();
+      const prev = stack[stack.length - 1];
+      render();
+      if (prev.page === 'home') { target = prev.scroll ?? saved ?? titleTopOf(sec.id); screen.scrollTop = target; log(`浏览器后退：回首页 ${Math.round(screen.scrollTop)}px`, true); }
+      else { screen.scrollTop = 0; log(`浏览器后退：先回到上一篇「${prev.sec.boxes[prev.i][1]}」`); }
+    } else {
+      stack = [{page: 'home'}];
+      render();
+      if (where === 'spot' && saved !== null) { screen.scrollTop = saved; log(`返回：直接落在 ${Math.round(screen.scrollTop)}px，就是离开的地方`, true); saved = null; }
+      else { screen.scrollTop = titleTopOf(sec.id); log(`返回：落在 ${sec.title} 区块顶部 ${Math.round(screen.scrollTop)}px` + (where === 'spot' ? '（没有记录时）' : '')); }
+    }
+    screen.classList.remove('flash'); void screen.offsetWidth; screen.classList.add('flash');
+  }
+});
+screen.addEventListener('scroll', () => { const p = stack[stack.length - 1]; if (p.page === 'home') p.scroll = screen.scrollTop; });
+
+const pick = (el, fn) => el.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const o of el.children) o.setAttribute('aria-pressed', o === b);
+  fn(b.dataset.v);
+});
+pick($('#pickWidth'), v => { width = v; $('#device').classList.toggle('phone', v === 'phone'); const s = screen.scrollTop; render(); screen.scrollTop = s; });
+pick($('#pickWhere'), v => { where = v; stack = [{page: 'home'}]; saved = null; render(); log('— 换成：' + {spot: '① 回到离开的位置', browser: '② 浏览器后退', top: '现在：区块顶部'}[v] + ' —'); });
+
+/* the two looks, and the arrow's colour */
+
+const fakeSec = SECTIONS[1];
+$('#looks').innerHTML = LOOKS.map(l => {
+  const saveLook = look; look = l.key;
+  const page = {page: 'detail', sec: fakeSec, i: 1};
+  const html = `<div class="opt ${l.rec ? 'rec' : ''}" data-look="${l.key}" >
+    <header><h3>${l.name}</h3><span class="tag ${l.rec ? 'red' : ''}">${l.tag}</span></header>
+    <div class="cap">桌面</div>${header(true, page)}
+    <div class="cap">手机</div><div style="max-width:390px">${header(false, page)}</div>
+    ${l.key === 'R3' ? `<div class="cap">正文最上面（标题上方）</div><div class="dhead" style="padding:4px 2px 0"><span class="toptback">${ARROW}Projects</span><div class="ey"><span class="dot" style="width:6px;height:6px"></span>Mars Portfolio</div><h5 style="font-size:22px;margin:6px 0 0">A museum of my own work</h5></div>` : ''}
+    <div class="cap">文末（More from 下面）</div><div style="padding:4px 2px"><span class="endback" style="margin:0">${ARROW}Back to Projects</span></div>
+    <p>${l.say}</p>
+    <ul>${l.pros.map(p => `<li>＋ ${p}</li>`).join('')}${l.cons.map(c => `<li>－ ${c}</li>`).join('')}</ul></div>`;
+  look = saveLook; return html;
+}).join('');
+for (const b of document.querySelectorAll('#looks [data-back]')) b.disabled = true;
+function syncLook() {
+  for (const c of document.querySelectorAll('[data-look]')) c.setAttribute('aria-pressed', c.dataset.look === look);
+}
+$('#looks').addEventListener('click', e => {
+  const card = e.target.closest('[data-look]'); if (!card) return;
+  look = card.dataset.look; syncLook(); render(); log('— 换成：' + LOOKS.find(l => l.key === look).name + ' —');
+});
+syncLook();
+
+render();
+log('首页。往下滚，点一个 View more。');
+</script>
+</body>
+</html>

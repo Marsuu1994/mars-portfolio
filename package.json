@@ -1,0 +1,69 @@
+{
+  "name": "mars-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.19.1",
+      "onFail": "error"
+    }
+  },
+  "config": {
+    "demoVideoRelease": "v1.1.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "knip": "knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run knip && npm run check:themes && npm run check:spec && npm run check:docs",
+    "check:themes": "node scripts/check-theme-vars.mjs",
+    "check:review-log": "node scripts/check-review-log.mjs",
+    "check:mockup-links": "node scripts/check-mockup-links.mjs",
+    "check:spec": "node scripts/checkSpec.mts",
+    "check:docs": "node scripts/checkDocs.mts",
+    "check:doc-growth": "node scripts/checkDocGrowth.mts",
+    "check:doc-review": "node scripts/checkDocReview.mts",
+    "brief:doc-review": "node scripts/writeDocReviewBrief.mts",
+    "test": "vitest run",
+    "test:unit": "vitest run --project 'unit-*'",
+    "test:component": "vitest run --project 'component-*'",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@radix-ui/react-toast": "^1.3.1",
+    "@radix-ui/react-toggle": "^1.2.1",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "next": "^16.4.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "^5.0.5",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "^10.1.8",
+    "knip": "5.88.1",
+    "prettier": "3.9.4",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "5.0.5",
+    "vitest-browser-react": "^2.3.0"
+  },
+  "browserslist": "> 1%"
+}

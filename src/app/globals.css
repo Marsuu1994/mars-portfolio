@@ -1,0 +1,541 @@
+@import 'tailwindcss';
+
+/*
+ * Two themes, one variable contract (`.claude/rules/project/design.md › Themes`; `npm run check:themes`).
+ * paper is the light page, ink the dark one; with no data-theme on <html> the
+ * page follows the system. The values, their roles and their contrast are in
+ * `design/design-language/themes.md`.
+ */
+:root,
+[data-theme='paper'] {
+  /* the papers: the desk at the sides, the sheet in the middle, a card on the sheet */
+  --desk: #ece8df;
+  --sheet: #fbfaf6;
+  --card: #fdfcf9;
+  --desk-veil: rgba(236, 232, 223, 0.74);
+  --sheet-shadow: rgba(40, 34, 26, 0.08);
+  /* the ink, from the darkest to a flat wash */
+  --ink: #1b1a18;
+  --ink-soft: #3d3b37;
+  --ink-muted: #6b665e;
+  --ink-faint: #a9a49b;
+  --wash: #e3dfd6;
+  /* the drawings' firm lines, a warm ink, and the gold of their faint halo (`design/design-language/themes.md › Drawing lines`) */
+  --line: #45392a;
+  --line-strong: #3a3020;
+  --line-halo: #d6b260;
+  /* lines, and the tint of a strip that is pointed at */
+  --hairline: rgba(27, 26, 24, 0.12);
+  --tint: rgba(27, 26, 24, 0.07);
+  /* the red, and what is written on it */
+  --accent: #b3262a;
+  --on-accent: #fbf8f2;
+  /* red text, such as View more: the red itself in paper */
+  --accent-text: #b3262a;
+  --pass: #23803d;
+  /* two tints, for touches in later figures */
+  --indigo: #3d5a6c;
+  --umber: #8a5a3c;
+  /* the role words' two touches in About: a gold, and a rainbow from pink to violet */
+  --gold-dark: #6b4e0e;
+  --gold: #7a5a12;
+  --gold-light: #8f6d16;
+  --rainbow-pink: #d6336c;
+  --rainbow-orange: #c94f0a;
+  --rainbow-yellow: #a87400;
+  --rainbow-green: #23803d;
+  --rainbow-blue: #1c7ed6;
+  --rainbow-violet: #7048e8;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --desk: #1a1917;
+    --sheet: #232220;
+    --card: #262523;
+    --desk-veil: rgba(26, 25, 23, 0.74);
+    --sheet-shadow: rgba(0, 0, 0, 0.3);
+    --ink: #ebe9e4;
+    --ink-soft: #cfccc5;
+    --ink-muted: #9b968e;
+    --ink-faint: #5f5c57;
+    --wash: #33312e;
+    --line: #f5eedb;
+    --line-strong: #f5eedb;
+    --line-halo: #e6cc8a;
+    --hairline: rgba(235, 233, 228, 0.12);
+    --tint: rgba(235, 233, 228, 0.09);
+    --accent: #d8443f;
+    --on-accent: #160f0e;
+    --accent-text: #e8695a;
+    --pass: #69db7c;
+    --indigo: #9dbccd;
+    --umber: #d1a283;
+    --gold-dark: #c49a3c;
+    --gold: #d9b456;
+    --gold-light: #f1d993;
+    --rainbow-pink: #ff6b9a;
+    --rainbow-orange: #ff9a4d;
+    --rainbow-yellow: #ffd43b;
+    --rainbow-green: #69db7c;
+    --rainbow-blue: #4dabf7;
+    --rainbow-violet: #b197fc;
+    color-scheme: dark;
+  }
+}
+
+[data-theme='ink'] {
+  --desk: #1a1917;
+  --sheet: #232220;
+  --card: #262523;
+  --desk-veil: rgba(26, 25, 23, 0.74);
+  --sheet-shadow: rgba(0, 0, 0, 0.3);
+  --ink: #ebe9e4;
+  --ink-soft: #cfccc5;
+  --ink-muted: #9b968e;
+  --ink-faint: #5f5c57;
+  --wash: #33312e;
+  /* the drawings' firm lines, white gold, and their pale gold halo */
+  --line: #f5eedb;
+  --line-strong: #f5eedb;
+  --line-halo: #e6cc8a;
+  --hairline: rgba(235, 233, 228, 0.12);
+  --tint: rgba(235, 233, 228, 0.09);
+  --accent: #d8443f;
+  --on-accent: #160f0e;
+  --accent-text: #e8695a;
+  --pass: #69db7c;
+  --indigo: #9dbccd;
+  --umber: #d1a283;
+  --gold-dark: #c49a3c;
+  --gold: #d9b456;
+  --gold-light: #f1d993;
+  --rainbow-pink: #ff6b9a;
+  --rainbow-orange: #ff9a4d;
+  --rainbow-yellow: #ffd43b;
+  --rainbow-green: #69db7c;
+  --rainbow-blue: #4dabf7;
+  --rainbow-violet: #b197fc;
+  color-scheme: dark;
+}
+
+/*
+ * `ink:` styles an element while the page shows the ink theme: picked with the
+ * seal, or followed from a dark system before any pick. It lets the first
+ * paint show the right theme without a script.
+ */
+@custom-variant ink {
+  &:where([data-theme='ink'], [data-theme='ink'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-desk-veil: var(--desk-veil);
+  --color-sheet-shadow: var(--sheet-shadow);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-wash: var(--wash);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-halo: var(--line-halo);
+  --color-hairline: var(--hairline);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-pass: var(--pass);
+  --color-indigo: var(--indigo);
+  --color-umber: var(--umber);
+  --font-sans:
+    var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  /* Three faces for About's role words alone: pixel letters, an elegant italic and carved capitals */
+  --font-pixel:
+    var(--font-monocraft), var(--font-geist-mono), ui-monospace, monospace;
+  --font-elegant: var(--font-cormorant), Garamond, Georgia, serif;
+  /* Carved Roman capitals, its lower case drawn as small capitals: About's perfectionist */
+  --font-carved: var(--font-cinzel), Georgia, serif;
+  /* The sheet's hairline edge and soft shadow on the desk */
+  --shadow-sheet: 0 0 0 1px var(--hairline), 0 24px 70px var(--sheet-shadow);
+  /* The current rail dot's red ring, a gap of desk inside it */
+  --shadow-current-dot: 0 0 0 4px var(--desk), 0 0 0 5px var(--accent);
+}
+
+/* `current:` styles the link or dot of the section the reader is on. */
+@custom-variant current (&[aria-current='true']);
+
+@theme {
+  /* At 900px and up the sections sit on the sheet; below, the page is one paper. */
+  --breakpoint-sheet: 56.25rem;
+  /* Below 560px the header goes compact. Used as `max-phone:`, and as `phone:` where only wider screens add something. */
+  --breakpoint-phone: 35rem;
+  /* At 1440px and up, the wide desktop, the product section's cards and the Projects section's boxes sit two to a row. */
+  --breakpoint-wide: 90rem;
+
+  /*
+   * The Play and Replay buttons over the demo video: a dark veil with white
+   * words, the same in both themes, since the video under them is
+   * (`design/design-language/themes.md`).
+   */
+  --color-video-veil: rgba(20, 18, 16, 0.62);
+  --color-video-veil-strong: rgba(20, 18, 16, 0.8);
+  --color-on-video: #fff;
+
+  /*
+   * The app icons the drawings show, in their own brand colours, the same in
+   * both themes, as on a phone's home screen
+   */
+  --color-workbench-tile: #11111f;
+  --color-workbench-mark: #9483ee;
+  --color-claude-tile: #d97757;
+  --color-on-claude: #fff;
+  --color-chatgpt-tile: #000;
+  --color-on-chatgpt: #fff;
+  --color-gemini-tile: #fff;
+  --color-gemini-mark: #8e75b2;
+
+  /*
+   * The logos of the companies Work names, in each company's own colours,
+   * the same in both themes: WePay's blue, green and grey, and Chase's blue
+   */
+  --color-wepay-blue: #5b94cb;
+  --color-wepay-green: #35a736;
+  --color-wepay-grey: #a2a7ab;
+  --color-chase-blue: #117aca;
+
+  /* The seal's stamp when it is pressed */
+  --animate-stamp: stamp 0.42s ease;
+  /* A tooltip fades in and out, sliding 4px from the side it opens on */
+  --animate-tooltip-in: tooltip-in 0.2s ease;
+  --animate-tooltip-out: tooltip-out 0.2s ease forwards;
+  /* The rainbow flows through About's raver, one whole rainbow every 2.6s, forever */
+  --animate-rainbow-flow: rainbow-flow 2.6s linear infinite;
+  /*
+   * The grey wash drifts through About's critical thinker: each patch along
+   * the word and back, at a pace of its own, so together they never fall
+   * into step
+   */
+  --animate-grey-wash:
+    grey-wash-first 8.3s ease-in-out infinite alternate,
+    grey-wash-second 11.7s ease-in-out infinite alternate,
+    grey-wash-third 6.1s ease-in-out infinite alternate;
+  /* A toast, or the demo video's Replay button, fades in and out where it sits */
+  --animate-fade-in: fade-in 0.2s ease;
+  --animate-fade-out: fade-out 0.2s ease forwards;
+
+  @keyframes stamp {
+    0% {
+      transform: rotate(-4deg) scale(1);
+    }
+    35% {
+      transform: rotate(-2deg) scale(0.82);
+    }
+    70% {
+      transform: rotate(-5deg) scale(1.08);
+    }
+    100% {
+      transform: rotate(-4deg) scale(1);
+    }
+  }
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+      transform: translate(
+        var(--tooltip-shift-x, 0),
+        var(--tooltip-shift-y, 0)
+      );
+    }
+  }
+  @keyframes tooltip-out {
+    to {
+      opacity: 0;
+      transform: translate(
+        var(--tooltip-shift-x, 0),
+        var(--tooltip-shift-y, 0)
+      );
+    }
+  }
+  @keyframes rainbow-flow {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: var(--rainbow-width) 0;
+    }
+  }
+  @keyframes grey-wash-first {
+    to {
+      --grey-wash-first: 4.4em;
+    }
+  }
+  @keyframes grey-wash-second {
+    to {
+      --grey-wash-second: 4.8em;
+    }
+  }
+  @keyframes grey-wash-third {
+    to {
+      --grey-wash-third: 3.6em;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * The paper's texture, the same in both themes: a fine grain on both papers,
+ * and long fibres on the desk.
+ */
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.28 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/*
+ * The sheet's width on desktop: two thirds of the window, never under 560px,
+ * the desk sharing the last third. Below it, the full width.
+ */
+@utility sheet-column {
+  width: 100%;
+  @variant sheet {
+    width: max(560px, calc(100vw * 2 / 3));
+  }
+}
+
+/*
+ * Room on either side, on the spacing scale (`gutter-6` is 24px), and never
+ * less than a phone's notch or rounded corner takes.
+ */
+@utility gutter-* {
+  padding-left: max(
+    calc(var(--spacing) * --value(integer)),
+    env(safe-area-inset-left, 0px)
+  );
+  padding-right: max(
+    calc(var(--spacing) * --value(integer)),
+    env(safe-area-inset-right, 0px)
+  );
+}
+
+/*
+ * Just below the fixed header, across a gap of 16px: the header is 56px tall,
+ * and 50px on a phone (SiteHeader), under a phone's notch.
+ */
+@utility top-below-header {
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  @variant max-phone {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/*
+ * Text drawn in a gradient: the gradient shows only through the letters.
+ * `text-gold` shades from dark gold to light and back; `text-rainbow` repeats
+ * the rainbow from pink to violet, one rainbow about the width of a short word.
+ */
+@utility text-gold {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold-dark) 0%,
+    var(--gold) 30%,
+    var(--gold-light) 52%,
+    var(--gold) 74%,
+    var(--gold-dark) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@utility text-rainbow {
+  --rainbow-width: 3em;
+  background-image: linear-gradient(
+    90deg,
+    var(--rainbow-pink),
+    var(--rainbow-orange),
+    var(--rainbow-yellow),
+    var(--rainbow-green),
+    var(--rainbow-blue),
+    var(--rainbow-violet),
+    var(--rainbow-pink)
+  );
+  background-size: var(--rainbow-width) 100%;
+  background-repeat: repeat-x;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/*
+ * How far each patch of the grey wash has drifted from where it starts.
+ * Registered as lengths so that an animation can move them.
+ */
+@property --grey-wash-first {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --grey-wash-second {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --grey-wash-third {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * The grey wash: letters in ink, with three soft patches of the paler greys
+ * showing through them, the first and third drifting right, the second left
+ * (`animate-grey-wash`). The greys fade the letters toward the page in both
+ * themes.
+ */
+@utility grey-wash {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(closest-side, var(--ink-faint), transparent),
+    radial-gradient(closest-side, var(--ink-muted), transparent),
+    radial-gradient(closest-side, var(--ink-faint), transparent);
+  background-size:
+    2.4em 1.5em,
+    3em 1.8em,
+    2.1em 1.4em;
+  background-repeat: no-repeat;
+  background-position:
+    calc(0.3em + var(--grey-wash-first)) 0.1em,
+    calc(5.6em - var(--grey-wash-second)) -0.2em,
+    calc(3.2em + var(--grey-wash-third)) 0.15em;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/*
+ * A type designer's guide lines under a word set in Cinzel: two faint red
+ * lines, at the top of its small capitals and at its baseline, reaching a
+ * little past the word at each end, and a small upright tick at each end of
+ * the lower line. The word's letters show over them. Where the lines fall is
+ * measured on Cinzel, in a line 1em tall.
+ */
+@utility guide-lines {
+  --guide-top: 0.2em;
+  --guide-base: 0.8em;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &::before {
+    inset: 0 -0.28em;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 var(--guide-top) / 100%
+        1px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 0 var(--guide-base) / 100%
+        1px no-repeat;
+  }
+  &::after {
+    left: -0.06em;
+    right: -0.06em;
+    top: calc(var(--guide-base) - 0.12em);
+    height: 0.25em;
+    border-inline: 1px solid var(--accent);
+  }
+}
+
+/*
+ * The room above and below a section with content: for the header above its
+ * title, and for the next section below. Narrower below the sheet, and less
+ * above the title where the header goes compact.
+ */
+@utility section-room {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  @variant max-sheet {
+    padding-bottom: 64px;
+  }
+  @variant max-phone {
+    padding-top: 82px;
+  }
+}
+
+/* The fine grain of both papers */
+@utility paper-grain {
+  background-image: var(--paper-grain);
+}
+
+/*
+ * The desk: the grain and long fibres of the paper at the sides. On a phone
+ * the whole page is the sheet's colour, with the same texture.
+ */
+body {
+  background-color: var(--desk);
+  background-image: var(--paper-grain), var(--paper-fibers);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (width < 56.25rem) {
+  body {
+    background-color: var(--sheet);
+  }
+}
+
+/* In-page links scroll smoothly, unless the system asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * A theme picked with the seal fades every colour on the page together. The
+ * seal adds the class only when the system allows motion, and takes it off
+ * once the fade is done (src/components/ui/theme-toggle/constants.ts).
+ */
+:root.theme-fading *,
+:root.theme-fading *::before,
+:root.theme-fading *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
+
+/* Reduced motion: nothing fades, slides or stamps; changes happen at once. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

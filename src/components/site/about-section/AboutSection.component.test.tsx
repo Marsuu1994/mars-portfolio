@@ -1,0 +1,636 @@
+// Spec: design/specs/about-section.md
+import {afterEach, beforeEach, describe, expect, it} from 'vitest';
+import {commands, userEvent} from 'vitest/browser';
+import {SECTIONS} from '@/content/sections';
+import {
+  aboutName,
+  aboutSection,
+  contrast,
+  gradientColours,
+  hsl,
+  lineCount,
+  punchline,
+  roleItems,
+  roleList,
+  roleWord,
+  sheetColour,
+} from '../../../../test/component/aboutSection';
+import {
+  comeBackToWindow,
+  header,
+  isPhone,
+  leaveWindow,
+  nextFrames,
+  pageIsInk,
+  renderHomePage,
+  resolveColour,
+  scrollToInstantly,
+  seal,
+  sectionTitle,
+  transitionsStartedBy,
+} from '../../../../test/component/homePage';
+import {wait} from '../../../../test/component/productSection';
+import {
+  DESKTOP_SCREEN,
+  PHONE_SCREEN,
+} from '../../../../test/component/viewports';
+
+const [, WORKBENCH] = SECTIONS;
+
+/** The role words, in order, as the spec writes them (ROLE-1) */
+const ROLE_WORDS = [
+  'software engineer',
+  'pragmatic perfectionist',
+  'critical thinker',
+  'code artist',
+  'raver',
+];
+const [SOFTWARE, PERFECTIONIST, WASHED, GILDED, RAVER] = [0, 1, 2, 3, 4];
+/** pragmatic perfectionist's two words, each lettered on its own */
+const [PRAGMATIC_PART, PERFECTIONIST_PART] = [0, 1];
+
+/** The least contrast a role word's colours have on the sheet, to read easily */
+const READABLE_CONTRAST = 3.5;
+
+/** An element's text as a screen reader reads it: what isn't hidden from it */
+const spokenText = (element: Element) => {
+  const copy = element.cloneNode(true) as Element;
+  copy.querySelectorAll('[aria-hidden="true"]').forEach(hidden => {
+    hidden.remove();
+  });
+  return copy.textContent;
+};
+
+/** About's three parts, top to bottom */
+const parts = () => [aboutName(), punchline(), roleList()];
+
+const centreX = (element: Element) => {
+  const {left, width} = element.getBoundingClientRect();
+  return left + width / 2;
+};
+
+/** The middle of the room an element gives its content, inside its padding */
+const contentMiddle = (element: Element) => {
+  const {left, width} = element.getBoundingClientRect();
+  const {paddingLeft, paddingRight} = getComputedStyle(element);
+  const start = left + parseFloat(paddingLeft);
+  return (
+    start + (width - parseFloat(paddingLeft) - parseFloat(paddingRight)) / 2
+  );
+};
+
+/** A raver's rainbow: where it is now, sideways, in pixels */
+const rainbowOffset = () =>
+  parseFloat(getComputedStyle(roleWord(RAVER)).backgroundPositionX);
+
+/** Record the rainbow's offset every frame for `durationMs`. */
+const trackRainbow = (durationMs: number) =>
+  new Promise<number[]>(resolve => {
+    const samples = [rainbowOffset()];
+    const start = performance.now();
+    const sample = () => {
+      samples.push(rainbowOffset());
+      if (performance.now() - start < durationMs) {
+        requestAnimationFrame(sample);
+      } else {
+        resolve(samples);
+      }
+    };
+    requestAnimationFrame(sample);
+  });
+
+/** perfectionist, the word that sits on the guide lines */
+const perfectionist = () => roleWord(PERFECTIONIST, PERFECTIONIST_PART);
+
+/**
+ * perfectionist's guide lines and their ticks, in page pixels: each line's
+ * top, where the lines start and end, and the ticks' box
+ */
+const guideLines = () => {
+  const word = perfectionist();
+  const box = word.getBoundingClientRect();
+  const lines = getComputedStyle(word, '::before');
+  const ticks = getComputedStyle(word, '::after');
+  const linesTop = box.top + parseFloat(lines.top);
+  return {
+    lines,
+    ticks,
+    tops: lines.backgroundPositionY
+      .split(',')
+      .map(offset => linesTop + parseFloat(offset)),
+    thicknesses: lines.backgroundSize
+      .split(',')
+      .map(size => parseFloat(size.trim().split(' ')[1])),
+    left: box.left + parseFloat(lines.left),
+    right: box.right - parseFloat(lines.right),
+    ticksLeft: box.left + parseFloat(ticks.left),
+    ticksRight: box.right - parseFloat(ticks.right),
+    ticksMiddle: box.top + parseFloat(ticks.top) + parseFloat(ticks.height) / 2,
+  };
+};
+
+/** The grey wash's patches through critical thinker: where each is now, sideways */
+const washOffsets = () =>
+  getComputedStyle(roleWord(WASHED))
+    .backgroundPositionX.split(',')
+    .map(offset => parseFloat(offset));
+
+/** The rainbow's flow and the grey wash's drifts */
+const roleWordMotions = () =>
+  [roleWord(RAVER), roleWord(WASHED)].flatMap(word => word.getAnimations());
+/** Whether the rainbow and the grey wash all move, or all stand */
+const roleWordsMove = () =>
+  roleWordMotions().every(motion => motion.playState === 'running');
+const roleWordsStand = () =>
+  roleWordMotions().every(motion => motion.playState === 'paused');
+/** Where the rainbow and the grey wash are now */
+const roleWordLooks = () => JSON.stringify([rainbowOffset(), washOffsets()]);
+/** Where the rainbow's flow is in its play, in milliseconds */
+const flowTime = () => Number(roleWord(RAVER).getAnimations()[0].currentTime);
+
+/** Switch the page to ink with the seal, and wait for its fade to end. */
+const switchToInk = async () => {
+  await userEvent.click(seal());
+  await expect.poll(pageIsInk).toBe(true);
+  await wait(600);
+};
+
+/** Where an element sits inside another, in pixels from its top left corner, to a tenth */
+const offsetIn = (element: Element, container: Element) => {
+  const {left, top, width, height} = element.getBoundingClientRect();
+  const {left: containerLeft, top: containerTop} =
+    container.getBoundingClientRect();
+  const tenth = (value: number) => Math.round(value * 10) / 10;
+  return [left - containerLeft, top - containerTop, width, height].map(tenth);
+};
+
+/** How every element in About looks now, as a reader could tell */
+const aboutLook = () =>
+  Array.from(aboutSection().querySelectorAll('*')).map(element => {
+    const style = getComputedStyle(element);
+    return [
+      style.color,
+      style.backgroundColor,
+      style.backgroundImage,
+      style.transform,
+      style.translate,
+      style.rotate,
+      style.scale,
+      style.opacity,
+      style.fontWeight,
+      style.textDecorationLine,
+      style.outlineStyle,
+      // Where it sits in About
+      JSON.stringify(offsetIn(element, aboutSection())),
+    ].join(' ');
+  });
+
+describe('About section', () => {
+  describe('with motion allowed', () => {
+    beforeEach(async () => {
+      await renderHomePage();
+    });
+
+    it('about-section:LAY-1 About shows the name, the punchline and the role words, top to bottom, each centred, with no section title', () => {
+      const [name, line, roles] = parts();
+      expect(name.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        line.getBoundingClientRect().top,
+      );
+      expect(line.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        roles.getBoundingClientRect().top,
+      );
+      // Each centred: on one centre line, the middle of the room About's content has
+      const middle = contentMiddle(name.parentElement!);
+      for (const part of parts()) {
+        expect(Math.abs(centreX(part) - middle)).toBeLessThan(1);
+        expect(getComputedStyle(part).textAlign).toBe('center');
+      }
+      if (isPhone()) {
+        for (const item of roleItems()) {
+          expect(Math.abs(centreX(item) - middle)).toBeLessThan(1);
+        }
+      }
+      // No section title
+      expect(aboutSection().querySelector('h2')).toBeNull();
+      expect(aboutSection().textContent).not.toMatch(/^About/);
+    });
+
+    it('about-section:LAY-2 About is three fifths of the window tall, its content in the middle of the space below the header', () => {
+      const {top, bottom, height} = aboutSection().getBoundingClientRect();
+      expect(top).toBe(0);
+      expect(Math.abs(height - window.innerHeight * 0.6)).toBeLessThanOrEqual(
+        1,
+      );
+      const contentTop = aboutName().getBoundingClientRect().top;
+      const contentBottom = roleList().getBoundingClientRect().bottom;
+      const headerBottom = header().getBoundingClientRect().bottom;
+      expect(
+        Math.abs(
+          (contentTop + contentBottom) / 2 - (headerBottom + bottom) / 2,
+        ),
+      ).toBeLessThan(2);
+    });
+
+    it('about-section:LAY-3 about-section:LAY-3-1 about-section:LAY-3-2 when the page opens, the Mars Workbench title shows in full in the window, below About', () => {
+      expect(window.innerWidth).toBe(
+        (isPhone() ? PHONE_SCREEN : DESKTOP_SCREEN).viewport.width,
+      );
+      const {top, bottom} = sectionTitle(WORKBENCH)
+        .element()
+        .getBoundingClientRect();
+      expect(top).toBeGreaterThanOrEqual(
+        aboutSection().getBoundingClientRect().bottom,
+      );
+      expect(bottom).toBeLessThanOrEqual(window.innerHeight);
+    });
+
+    it("about-section:LAY-4 about-section:LAY-4-1 about-section:LAY-4-2 desktop: About's content is centred on the sheet; phone: on the screen, between its margins", () => {
+      if (isPhone()) {
+        for (const part of parts()) {
+          const {left, right} = part.getBoundingClientRect();
+          expect(left).toBeGreaterThanOrEqual(16);
+          expect(right).toBeLessThanOrEqual(window.innerWidth - 16);
+          expect(Math.abs(centreX(part) - window.innerWidth / 2)).toBeLessThan(
+            1,
+          );
+        }
+      } else {
+        const sheet = document.querySelector('main')!;
+        for (const part of parts()) {
+          expect(Math.abs(centreX(part) - centreX(sheet))).toBeLessThan(1);
+        }
+      }
+    });
+
+    it('about-section:NAME-1 the name is one line of small grey capitals with wide spacing', () => {
+      const name = aboutName();
+      expect(name.textContent).toBe('Liangjun (Mars) Chu');
+      expect(lineCount(name)).toBe(1);
+      const style = getComputedStyle(name);
+      expect(style.textTransform).toBe('uppercase');
+      expect(parseFloat(style.fontSize)).toBeLessThanOrEqual(13);
+      expect(
+        parseFloat(style.letterSpacing) / parseFloat(style.fontSize),
+      ).toBeGreaterThanOrEqual(0.2);
+      const {saturation, lightness} = hsl(style.color);
+      expect(saturation).toBeLessThan(0.15);
+      expect(lightness).toBeGreaterThan(0.25);
+      expect(lightness).toBeLessThan(0.75);
+    });
+
+    it('about-section:PUN-1 the punchline reads its sentence, larger than the name and smaller than the section titles below', () => {
+      const line = punchline();
+      expect(line.textContent).toBe(
+        'Crafting artifacts on an eternal journey of self exploration',
+      );
+      const size = parseFloat(getComputedStyle(line).fontSize);
+      expect(size).toBeGreaterThan(
+        parseFloat(getComputedStyle(aboutName()).fontSize),
+      );
+      expect(size).toBeLessThan(
+        parseFloat(
+          getComputedStyle(sectionTitle(WORKBENCH).element()).fontSize,
+        ),
+      );
+    });
+
+    it('about-section:ROLE-1 about-section:ROLE-1-1 about-section:ROLE-1-4 about-section:ROLE-1-5 about-section:ROLE-1-6 about-section:ROLE-1-7 the five role words, in order, each in its own lettering and colour, easy to read in both themes but for the rainbow and the grey wash', async () => {
+      expect(roleItems().map(spokenText)).toEqual(ROLE_WORDS);
+      const sizeOf = (element: Element) =>
+        parseFloat(getComputedStyle(element).fontSize);
+
+      for (const theme of ['paper', 'ink']) {
+        if (theme === 'ink') await switchToInk();
+        const sheet = sheetColour();
+        const ink = resolveColour('var(--ink)');
+
+        // software engineer: square pixel letters, black in paper and white in ink
+        const software = getComputedStyle(roleWord(SOFTWARE));
+        expect(software.color).toBe(ink);
+        expect(software.fontWeight).toBe('400');
+        expect(sizeOf(roleWord(SOFTWARE))).toBe(18);
+
+        // pragmatic perfectionist: two words, set unlike each other
+        const pragmatic = getComputedStyle(
+          roleWord(PERFECTIONIST, PRAGMATIC_PART),
+        );
+        // pragmatic: thin plain letters, in dark grey
+        expect(pragmatic.fontWeight).toBe('300');
+        expect(pragmatic.fontStyle).toBe('normal');
+        expect(hsl(pragmatic.color).saturation).toBeLessThan(0.15);
+        expect(pragmatic.color).not.toBe(ink);
+        expect(contrast(pragmatic.color, sheet)).toBeGreaterThan(4.5);
+        // perfectionist: Roman capitals of medium weight, black in paper and white in ink
+        const carved = getComputedStyle(perfectionist());
+        expect(carved.fontWeight).toBe('500');
+        expect(carved.fontStyle).toBe('normal');
+        expect(carved.color).toBe(ink);
+        // It sits on two faint red guide lines, one above the other, a letter's height apart
+        const {
+          lines,
+          ticks,
+          tops,
+          thicknesses,
+          left: linesLeft,
+          right: linesRight,
+          ticksLeft,
+          ticksRight,
+          ticksMiddle,
+        } = guideLines();
+        const accent = resolveColour('var(--accent)');
+        expect(lines.content).toBe('""');
+        expect(lines.opacity).toBe('0.5');
+        expect(gradientColours(perfectionist()).length).toBe(0);
+        const lineColours = lines.backgroundImage.match(/rgba?\([^)]*\)/g);
+        expect(new Set(lineColours)).toEqual(new Set([accent]));
+        expect(lines.backgroundImage.match(/linear-gradient/g)).toHaveLength(2);
+        expect(thicknesses).toEqual([1, 1]);
+        const [upper, lower] = tops;
+        const size = sizeOf(perfectionist());
+        expect(lower - upper).toBeGreaterThan(0.4 * size);
+        expect(lower - upper).toBeLessThan(0.8 * size);
+        // The lines reach a little past the word at each end, without touching pragmatic
+        const word = perfectionist().getBoundingClientRect();
+        expect(linesLeft).toBeLessThan(word.left);
+        expect(linesRight).toBeGreaterThan(word.right);
+        expect(word.left - linesLeft).toBeLessThan(0.5 * size);
+        expect(linesRight - word.right).toBeLessThan(0.5 * size);
+        expect(linesLeft).toBeGreaterThan(
+          roleWord(PERFECTIONIST, PRAGMATIC_PART).getBoundingClientRect().right,
+        );
+        // A small upright tick at each end of the lower line, inside the lines' ends
+        expect(ticks.content).toBe('""');
+        expect(ticks.opacity).toBe('0.5');
+        for (const side of ['Left', 'Right'] as const) {
+          expect(ticks[`border${side}Width`]).toBe('1px');
+          expect(ticks[`border${side}Color`]).toBe(accent);
+        }
+        expect(ticks.borderTopWidth).toBe('0px');
+        expect(ticks.borderBottomWidth).toBe('0px');
+        expect(parseFloat(ticks.height)).toBeLessThan(0.4 * size);
+        expect(Math.abs(ticksMiddle - lower)).toBeLessThan(1.5);
+        expect(ticksLeft).toBeGreaterThan(linesLeft);
+        expect(ticksLeft).toBeLessThan(word.left);
+        expect(ticksRight).toBeLessThan(linesRight);
+        expect(ticksRight).toBeGreaterThan(word.right);
+        // Where a line meets a letter, the letter shows over it: the lines are drawn behind the word's letters
+        expect(getComputedStyle(perfectionist()).isolation).toBe('isolate');
+        expect(lines.zIndex).toBe('-1');
+        expect(ticks.zIndex).toBe('-1');
+
+        // critical thinker: plain bold letters, about as bold as raver's, black in paper and white in ink
+        const washed = getComputedStyle(roleWord(WASHED));
+        const raverWeight = Number(
+          getComputedStyle(roleWord(RAVER)).fontWeight,
+        );
+        expect(
+          Math.abs(Number(washed.fontWeight) - raverWeight),
+        ).toBeLessThanOrEqual(100);
+        expect(washed.fontStyle).toBe('normal');
+        expect(washed.fontFamily).toBe(
+          getComputedStyle(roleWord(RAVER)).fontFamily,
+        );
+        expect(washed.backgroundColor).toBe(ink);
+        // Every layer shows only through the letters
+        expect(new Set(washed.backgroundClip.split(', '))).toEqual(
+          new Set(['text']),
+        );
+        expect(washed.webkitTextFillColor).toBe('rgba(0, 0, 0, 0)');
+
+        // code artist: an italic in a gold that shades from dark to light and back
+        const gilded = getComputedStyle(roleWord(GILDED));
+        expect(gilded.fontStyle).toBe('italic');
+        expect(gilded.fontWeight).toBe('600');
+        expect(gilded.backgroundClip).toBe('text');
+        const golds = gradientColours(roleWord(GILDED));
+        expect(golds.length).toBeGreaterThanOrEqual(3);
+        for (const gold of golds) {
+          const {hue, saturation} = hsl(gold);
+          expect(hue).toBeGreaterThan(35);
+          expect(hue).toBeLessThan(55);
+          expect(saturation).toBeGreaterThan(0.4);
+          expect(contrast(gold, sheet)).toBeGreaterThan(READABLE_CONTRAST);
+        }
+        const shades = golds.map(gold => hsl(gold).lightness);
+        // Dark to light, then back to dark: lighter up to the lightest, darker after it
+        const lightest = shades.indexOf(Math.max(...shades));
+        expect(lightest).toBeGreaterThan(0);
+        expect(lightest).toBeLessThan(shades.length - 1);
+        shades.slice(1).forEach((shade, index) => {
+          if (index < lightest) {
+            expect(shade).toBeGreaterThan(shades[index]);
+          } else {
+            expect(shade).toBeLessThan(shades[index]);
+          }
+        });
+        expect(shades[0]).toBe(shades.at(-1));
+
+        // raver: bold spaced letters in the rainbow; the rainbow's colours are checked by eye
+        const raver = getComputedStyle(roleWord(RAVER));
+        expect(raver.fontWeight).toBe('700');
+        expect(
+          parseFloat(raver.letterSpacing) / parseFloat(raver.fontSize),
+        ).toBeGreaterThanOrEqual(0.03);
+        expect(raver.backgroundClip).toBe('text');
+      }
+    });
+
+    it('about-section:ROLE-2 about-section:ROLE-2-1 about-section:ROLE-2-2 desktop: the five role words on one line, a thin upright line between each two; phone: one to a line, with no lines', () => {
+      const items = roleItems();
+      expect(items).toHaveLength(5);
+      const separators = items.map(
+        item => getComputedStyle(item, '::before').content,
+      );
+      if (isPhone()) {
+        expect(separators).toEqual(Array(5).fill('none'));
+        items.slice(1).forEach((item, index) => {
+          expect(item.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+            items[index].getBoundingClientRect().bottom - 1,
+          );
+        });
+        return;
+      }
+      expect(separators).toEqual(['none', ...Array(4).fill('"｜"')]);
+      for (const item of items.slice(1)) {
+        const separator = getComputedStyle(item, '::before');
+        expect(separator.fontWeight).toBe('300');
+        expect(separator.color).toBe(resolveColour('var(--ink-faint)'));
+      }
+      const middles = items.map(item => {
+        const {top, height} = item.getBoundingClientRect();
+        return top + height / 2;
+      });
+      expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(8);
+      items.slice(1).forEach((item, index) => {
+        expect(item.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+          items[index].getBoundingClientRect().right - 1,
+        );
+      });
+    });
+
+    it('about-section:MO-1 the rainbow flows through raver from the moment the page opens, over and over, one whole rainbow about every 2.6 s', async () => {
+      const [flow, ...others] = roleWord(RAVER).getAnimations();
+      expect(others).toEqual([]);
+      const timing = flow.effect!.getComputedTiming();
+      expect(timing.duration).toBe(2600);
+      expect(timing.iterations).toBe(Infinity);
+      expect(flow.playState).toBe('running');
+      const samples = await trackRainbow(500);
+      expect(new Set(samples).size).toBeGreaterThan(1);
+    });
+
+    it('about-section:MO-4 the grey wash drifts through critical thinker from the moment the page opens, without stopping', async () => {
+      const drifts = roleWord(WASHED).getAnimations();
+      expect(drifts.length).toBeGreaterThan(0);
+      for (const drift of drifts) {
+        expect(drift.playState).toBe('running');
+        expect(drift.effect!.getComputedTiming().iterations).toBe(Infinity);
+      }
+      const before = washOffsets();
+      await wait(400);
+      expect(washOffsets()).not.toEqual(before);
+    });
+
+    it('about-section:MO-5 nothing in About moves but the rainbow and the grey wash: nothing comes in when the page opens, and perfectionist and its guide lines stay still', async () => {
+      const moving = [roleWord(RAVER), roleWord(WASHED)];
+      const othersMoving = () =>
+        aboutSection()
+          .getAnimations({subtree: true})
+          .filter(animation => {
+            const target = (animation.effect as KeyframeEffect).target;
+            return !moving.includes(target as HTMLElement);
+          });
+      expect(othersMoving()).toEqual([]);
+      const perfectionistLook = () =>
+        JSON.stringify([perfectionist().getBoundingClientRect(), guideLines()]);
+      const before = perfectionistLook();
+      for (let check = 0; check < 5; check++) {
+        await wait(200);
+        expect(othersMoving()).toEqual([]);
+      }
+      expect(perfectionistLook()).toBe(before);
+    });
+
+    it('about-section:MO-7 about-section:MO-7-1 about-section:MO-7-2 scrolled out of the window, or with the reader in another window or app, the rainbow and the grey wash stand where they are, and go on from there once each is over', async () => {
+      // The rainbow and the grey wash have started, and the page shows where they are
+      await expect.poll(roleWordsMove).toBe(true);
+      await nextFrames(2);
+      // MO-7-1: the role words scrolled out of the window
+      const {bottom} = roleList().getBoundingClientRect();
+      await scrollToInstantly(window.scrollY + bottom + 10);
+      await expect.poll(roleWordsStand).toBe(true);
+      // Their look is read once the page has drawn them standing
+      await nextFrames(2);
+      const scrolledAway = roleWordLooks();
+      const stoodAt = flowTime();
+      await wait(400);
+      expect(roleWordLooks()).toBe(scrolledAway);
+      await scrollToInstantly(0);
+      await expect.poll(roleWordsMove).toBe(true);
+      await wait(200);
+      expect(roleWordLooks()).not.toBe(scrolledAway);
+      expect(flowTime()).toBeGreaterThan(stoodAt);
+      expect(flowTime()).toBeLessThan(stoodAt + 1000);
+
+      // MO-7-2: the reader in another window or app
+      await leaveWindow();
+      await expect.poll(roleWordsStand).toBe(true);
+      await nextFrames(2);
+      const leftFor = roleWordLooks();
+      const leftAt = flowTime();
+      await wait(400);
+      expect(roleWordLooks()).toBe(leftFor);
+      await comeBackToWindow();
+      await expect.poll(roleWordsMove).toBe(true);
+      await wait(200);
+      expect(roleWordLooks()).not.toBe(leftFor);
+      expect(flowTime()).toBeGreaterThan(leftAt);
+      expect(flowTime()).toBeLessThan(leftAt + 1000);
+    });
+
+    it("about-section:MO-6 when the theme switches, About's colours change with the page, and the rainbow and the grey wash both keep moving", async () => {
+      const [flow] = roleWord(RAVER).getAnimations();
+      const drifts = roleWord(WASHED).getAnimations();
+      const colours = () => ({
+        name: getComputedStyle(aboutName()).color,
+        punchline: getComputedStyle(punchline()).color,
+        gold: gradientColours(roleWord(GILDED)).join(),
+        washLetters: getComputedStyle(roleWord(WASHED)).backgroundColor,
+      });
+      const paper = colours();
+      // The name fades with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`)
+      const nameFades = await transitionsStartedBy(
+        () => userEvent.click(seal()),
+        aboutName(),
+      );
+      expect(nameFades.map(({name}) => name)).toContain('color');
+      await expect.poll(pageIsInk).toBe(true);
+      await wait(600);
+      const ink = colours();
+      for (const key of Object.keys(paper) as (keyof typeof paper)[]) {
+        expect(ink[key]).not.toBe(paper[key]);
+      }
+      expect(roleWord(RAVER).getAnimations()).toEqual([flow]);
+      expect(flow.playState).toBe('running');
+      expect(roleWord(WASHED).getAnimations()).toEqual(drifts);
+      for (const drift of drifts) expect(drift.playState).toBe('running');
+      const samples = await trackRainbow(300);
+      expect(new Set(samples).size).toBeGreaterThan(1);
+      const washBefore = washOffsets();
+      await wait(300);
+      expect(washOffsets()).not.toEqual(washBefore);
+    });
+
+    it('about-section:R1 nothing in About responds to the reader: pointing, clicking, tapping or pressing a key changes nothing', async () => {
+      const focusable = aboutSection().querySelectorAll(
+        'a, button, input, select, textarea, [tabindex], [contenteditable]',
+      );
+      expect(focusable).toHaveLength(0);
+      const motions = aboutSection().getAnimations({subtree: true});
+      // The rainbow and the grey wash held still, so the look compares at one moment
+      for (const motion of motions) motion.pause();
+      const before = aboutLook();
+      for (const target of [aboutName(), punchline(), ...roleItems()]) {
+        await userEvent.hover(target);
+        await nextFrames(3);
+        expect(aboutLook()).toEqual(before);
+        await userEvent.click(target);
+        await nextFrames(3);
+        expect(aboutLook()).toEqual(before);
+      }
+      // Keys that move the page itself, such as the space bar, are the page's, not About's
+      // Tab last: it moves focus past About, onto a link that Enter would follow
+      for (const key of ['{Enter}', '{Escape}', 'a', '{Tab}']) {
+        await userEvent.keyboard(key);
+        await nextFrames(3);
+        expect(aboutSection().contains(document.activeElement)).toBe(false);
+        expect(aboutLook()).toEqual(before);
+      }
+      expect(aboutSection().getAnimations({subtree: true})).toEqual(motions);
+    });
+  });
+
+  describe('under reduced motion', () => {
+    beforeEach(async () => {
+      await commands.emulateMedia({reducedMotion: 'reduce'});
+      await renderHomePage();
+    });
+
+    afterEach(async () => {
+      await commands.emulateMedia({reducedMotion: 'no-preference'});
+    });
+
+    it('about-section:MO-1-1 the rainbow stands still', async () => {
+      expect(roleWord(RAVER).getAnimations()).toEqual([]);
+      const samples = await trackRainbow(400);
+      expect(new Set(samples).size).toBe(1);
+    });
+
+    it('about-section:MO-4-1 the grey wash stands still', async () => {
+      expect(roleWord(WASHED).getAnimations()).toEqual([]);
+      const still = washOffsets();
+      await wait(400);
+      expect(washOffsets()).toEqual(still);
+    });
+  });
+});

@@ -1,0 +1,185 @@
+name: CI
+# Every push; and by hand from the Actions tab, to run every e2e spec on a
+# branch.
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  format:
+    name: Prettier (Google style)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Check formatting
+        run: npm run format:check
+
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Lint
+        run: npm run lint
+
+  typecheck:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Typecheck
+        run: npm run typecheck
+
+  knip:
+    name: Unused code (knip)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Find unused files, exports and dependencies
+        run: npm run knip
+
+  themes:
+    name: Theme variable contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+        with:
+          install: 'false'
+      # Dependency-free script: every theme must declare the same CSS
+      # custom properties (`.claude/rules/project/design.md › Themes`).
+      - name: Check theme variables
+        run: npm run check:themes
+
+  spec:
+    name: Spec coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+        with:
+          install: 'false'
+      # Dependency-free script, run by Node: every spec item is held by a test
+      # that names it (`.claude/rules/common/specs.md › Items and IDs`).
+      - name: Check spec coverage
+        run: npm run check:spec
+
+  docs:
+    name: Doc style
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the check finds where this branch left main.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+        with:
+          install: 'false'
+      # Dependency-free script, run by Node: the shape of every block this
+      # branch changes, and every doc's pointers and headings
+      # (`.claude/rules/common/doc-style.md`).
+      - name: Check the doc style
+        run: npm run check:docs
+
+  test:
+    name: Unit tests (Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Run unit tests
+        run: npm run test:unit
+
+  component:
+    name: Component tests (Vitest browser)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      - name: Chromium
+        uses: ./.github/actions/browsers
+      # Each component test renders in Chromium, against the site's CSS, on a
+      # desktop window and on a phone's touch screen.
+      - name: Run component tests
+        run: npm run test:component
+
+  e2e:
+    name: End-to-end tests (Playwright, ${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # One job per engine, side by side, each running that engine's four
+    # projects; each builds the site for itself.
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      # The whole history, to find where a branch left main.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node and dependencies
+        uses: ./.github/actions/setup
+      # main, and a run started by hand, run every spec; a branch runs only
+      # the specs its changes since main need (scripts/e2eScope.mts).
+      - name: Specs this run needs
+        id: scope
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            specs=all
+          else
+            # xargs joins the lines with spaces and trims the last one off.
+            specs=$(node scripts/affectedE2e.mts "$(git merge-base origin/main HEAD)" | xargs)
+          fi
+          echo "Specs: ${specs:-none}"
+          echo "specs=$specs" >> "$GITHUB_OUTPUT"
+      - name: Browser
+        if: steps.scope.outputs.specs != ''
+        uses: ./.github/actions/browsers
+        with:
+          browsers: ${{ matrix.engine }}
+      # Builds and starts production, then runs each spec at both widths and
+      # in both themes, in this job's engine. WebKit draws without a GPU, and
+      # two home pages side by side, each with its fireworks and demo video,
+      # starve it of CPU: its frames stall, so the current section and its
+      # dot change seconds late and the home journey times out. WebKit runs
+      # one test at a time.
+      - name: Run end-to-end tests
+        if: steps.scope.outputs.specs != ''
+        env:
+          SPECS: ${{ steps.scope.outputs.specs }}
+          WORKERS: ${{ matrix.engine == 'webkit' && '--workers=1' || '' }}
+        run: |
+          if [ "$SPECS" = all ]; then SPECS=; fi
+          npm run test:e2e -- --project='${{ matrix.engine }}-*' $WORKERS $SPECS
+      - name: Upload the report and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.engine }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

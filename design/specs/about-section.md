@@ -1,0 +1,82 @@
+# About section (/#about)
+
+## Context
+
+- About section: the first section of the home page, right under the header. Its link in the header reads **About**. The page around it, with its header's section links and its rail on the right on desktop, is in `design/specs/home.md`; its header, sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
+- Section - parts, from top to bottom:
+  - Name: **Liangjun (Mars) Chu**, one line of small text.
+  - Punchline: one sentence, **Crafting artifacts on an eternal journey of self exploration**.
+  - Role words: five short phrases that say who Mars is, each in its own lettering and colour.
+- Rainbow: the colours that run through the word **raver**, side by side.
+- Guide lines: two faint red lines that **perfectionist** sits on, one at the top of its letters and one at their foot, like the lines a type designer draws letters on.
+- Grey wash: a few soft patches of grey that drift through the letters of **critical thinker**.
+- The rainbow and the grey wash are displayed objects: what they show is checked by eye, and their items say how they move (`.claude/rules/common/specs.md › Displayed objects`).
+
+## States
+
+About has no states of its own: it looks the same whenever the page is open, in the page's theme (`design/specs/common/page-skeleton.md › States`).
+
+## Layout
+
+- **LAY-1** About shows, from top to bottom: the name, the punchline and the role words, each centred. It has no section title such as **About**.
+- **LAY-2** About is three fifths of the window tall, and its content sits in the middle of the space below the header.
+- **LAY-3** When the page opens, the Mars Workbench title shows in full in the window, below About:
+  - **LAY-3-1** desktop: in a window 1280 wide and 800 tall;
+  - **LAY-3-2** phone: in a window 390 wide and 844 tall.
+- **LAY-4** What About's content is centred in:
+  - **LAY-4-1** desktop: the sheet;
+  - **LAY-4-2** phone: the screen, between its margins (`design/specs/home.md › SEC-6`).
+
+## Name
+
+- **NAME-1** The name, **Liangjun (Mars) Chu**, is one line of small grey capitals with wide spacing.
+
+## Punchline
+
+- **PUN-1** The punchline reads **Crafting artifacts on an eternal journey of self exploration**, in a serif, larger than the name and smaller than the titles of the sections below.
+- **PUN-2** The punchline's size follows the window's width, so it always takes the same number of lines:
+  - **PUN-2-1** desktop: one line, at any width;
+  - **PUN-2-2** phone: two lines, at any width.
+
+## Role words
+
+- **ROLE-1** Each role word is easy to read in both themes, apart from the rainbow and the grey wash, which are checked by eye (`› Context`). There are five, in this order, each in its own lettering and in the colour below:
+  - **ROLE-1-1** **software engineer**: square pixel letters, like Minecraft's, in a coding font; black in `paper`, white in `ink`.
+  - **ROLE-1-6** **pragmatic perfectionist**, in place of imperfect perfectionist, two words set unlike each other:
+    - **pragmatic**: thin plain letters, in dark grey.
+    - **perfectionist**: carved Roman capitals, like those cut in stone, with small capitals for its lower-case letters, of medium weight, black in `paper` and white in `ink`. It sits on the guide lines, which reach a little past the word at each end without touching **pragmatic**, with a small upright tick at each end of the lower line. Where a line meets a letter, the letter shows over it.
+  - **ROLE-1-7** **critical thinker**, in place of pragmatic thinker: plain bold letters, about as bold as raver's, black in `paper` and white in `ink`, with the grey wash drifting through them.
+  - **ROLE-1-4** **code artist**: an elegant serif italic, in a gold that shades from dark to light and back.
+  - **ROLE-1-5** **raver**: bold letters, spaced out, in the rainbow.
+- **ROLE-2** How the role words sit:
+  - **ROLE-2-1** desktop: all five in one line, with a thin upright line between each two;
+  - **ROLE-2-2** phone: one to a line, with no lines between them.
+
+## Motion
+
+- **MO-1** The rainbow flows through **raver** from the moment the page opens, over and over without stopping, except as MO-7 says: one whole rainbow passes about every 2.6 seconds.
+  - **MO-1-1** Reduced motion: the rainbow stands still.
+- **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens, without stopping, except as MO-7 says.
+  - **MO-4-1** Reduced motion: the grey wash stands still.
+- **MO-7** The rainbow and the grey wash stand where they are in these cases, and go on from there once each is over:
+  - **MO-7-1** while the role words are scrolled out of the window;
+  - **MO-7-2** while the reader is in another window or app.
+- **MO-5** Nothing in About moves but the rainbow (MO-1) and the grey wash (MO-4): nothing comes in when the page opens, and **perfectionist** and its guide lines stay still.
+- **MO-6** When the theme switches, About's colours change with the rest of the page (`design/specs/common/page-skeleton.md › MO-5`), and the rainbow and the grey wash both keep moving.
+
+## Actions
+
+About has no actions.
+
+## Rules
+
+- **R1** Nothing in About responds to the reader: pointing at it, clicking or tapping it, or pressing a key changes nothing.
+
+## Journeys
+
+- **J1 Opening the page - desktop**, with the system set to light:
+  - **J1-4** open the page (`design/specs/common/page-skeleton.md › ST-1`): About shows the name, the punchline on one line and all the role words on one line. The Mars Workbench title shows in full in the window, below About
+  - **J1-5** the rainbow flows through **raver**, and the grey wash drifts through **critical thinker**
+  - **J1-6** click the seal (`design/specs/common/page-skeleton.md › A1`): the page is in `ink`, About's colours change with it, and the rainbow and the grey wash keep moving
+- **J2 Opening the page - mobile**: J1 on a phone, with the same steps, except:
+  - **J2-1** open the page: the punchline is on two lines, and the role words are one to a line

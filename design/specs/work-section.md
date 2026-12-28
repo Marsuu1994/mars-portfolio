@@ -1,0 +1,99 @@
+# Work section (/#work)
+
+## Context
+
+- Work section: the fourth section of the home page, titled **Work**. Its link in the header reads **Work**. The page around it, with its header's section links and its rail on the right on desktop, is in `design/specs/home.md`; its header, sheet, fireworks and themes are in `design/specs/common/page-skeleton.md`.
+- Section - parts, from top to bottom:
+  - Title: **Work**.
+  - Employer label: the companies the stages below were at, and the years Mars was there.
+  - Tagline: one line under the employer label.
+  - Stages: each holding one case in a display box (`design/specs/common/display-box.md`), with a level arrow between two stages.
+  - Earlier: a small label, **Earlier**, and under it the earlier jobs.
+- Level arrow: a thin red dashed arrow from one stage to the next, pointing down to the next, bigger level.
+- Section content: every word the section shows, such as the companies, the titles, the years, the tagline, the bios, the boxes' names, titles and descriptions, and the earlier jobs, is the owner's own and lives in the section's content file. This spec says only where each part sits and how it behaves.
+- Employer label - parts: a logo for each company, a dot between two logos, a company name after the last logo, and the range of years. Each logo is the site's own drawing, in its company's own colours, and looks the same in both themes.
+- Stage - parts:
+  - Head: the stage's title, company and team, then the months the stage ran.
+  - Bio: a short paragraph that gives the stage's context.
+  - Case: the stage's one case, in its box.
+- Case: one hard problem from Mars's work in a stage, each at a bigger level than the one before. Each case's box has its name on the seal strip, its complexity figure as the picture, and a title and a description in its text.
+- Complexity figure: a drawing of how complex a case's work was. It is a concept illustration, never a screenshot. What it shows is checked by eye (`.claude/rules/common/specs.md › Displayed objects`). On a phone, each figure's shapes and words are centred on the figure's vertical middle line; on desktop they sit as drawn.
+- Earlier job: one of Mars's jobs before the stages, told in words only: the company, the years, the role and a short description.
+- Case page: a case's own page. It isn't designed yet (`mars-portfolio-archive#14`).
+
+## Section
+
+- **SEC-8** The section shows, from top to bottom: its title, the employer label (EMP-1), the tagline (TAG-1), the stages (STG-1), and Earlier with the earlier jobs (ERL-1). Nothing sits between the title and the employer label.
+- **SEC-9** Each box's seal strip shows only its case's name (`design/specs/common/display-box.md › BOX-3`). Nothing shows at the right end of a seal strip.
+- **SEC-10** Each stage is wider than the one above it, and the last stage is as wide as the section's content. A stage's head, its bio and its box are all as wide as the stage.
+  - **SEC-10-1** desktop: all three stages line up on the left; the first is about two thirds of that width, and the second about four fifths;
+  - **SEC-10-2** phone: all three are centred; the first is about seven tenths of that width, and the second a little under nine tenths.
+- **SEC-11** Between two stages, a level arrow runs down from the middle of the upper stage's box's bottom edge to the next stage's head, and points down. Nothing else is between two stages.
+  - **SEC-11-1** desktop: the arrow sits under the middle of the upper box, so it moves right a little from one stage to the next as the boxes widen;
+  - **SEC-11-2** phone: the boxes are centred, so the arrow sits in the middle of the section's width.
+
+### Employer label
+
+- **EMP-1** The employer label shows, from left to right: the logos, a dot between each two, a company name, then the years in small type. The name follows the last logo. The dot is a plain round dot, bigger than the dot between two words in small type.
+  - **EMP-1-1** desktop: all on one line, on the left;
+  - **EMP-1-2** phone: two lines, centred: the logos and the name on the first, the years on the second.
+- **EMP-2** The logos are about as tall as the name, and sit on the middle of its line.
+
+### Tagline
+
+- **TAG-1** The tagline sits under the employer label and above the first stage.
+  - **TAG-1-1** desktop: on the left;
+  - **TAG-1-2** phone: centred.
+
+### Stages
+
+- **STG-1** The stages run from top to bottom, the oldest first.
+- **STG-2** Each stage shows, from top to bottom: its head, its bio and its case's box. In the head, the title is in bold, and the company and the team follow in a lighter grey. The months are in small type, on a line of their own under them.
+  - **STG-2-1** desktop: the head and the bio sit on the left; the title, the company and the team share the first line, with a dot between each two;
+  - **STG-2-2** phone: the head is three lines, centred: the title, then the company and the team, then the months, with no dot between the title and the company. The bio is centred too. The box's own text stays on the left, as in every display box.
+- **STG-3** Each stage holds exactly one case, the one the content gives it.
+- **STG-4** A stage's bio is one paragraph whose sentences end with a full stop, never cut short.
+
+### Earlier
+
+- **ERL-1** Under the last stage, after a gap wider than the one between two stages, the small label **Earlier** sits above the earlier jobs.
+  - **ERL-1-1** desktop: on the left;
+  - **ERL-1-2** phone: centred.
+- **ERL-2** The earlier jobs, in the content's order:
+  - **ERL-2-1** wide desktop: two to a row, the same width;
+  - **ERL-2-2** desktop and phone: one to a row, each as wide as the section's content.
+- **ERL-3** Each earlier job shows, from top to bottom: the company's name in bold with its years in small type, its role, and its description. The description is one paragraph, never cut short.
+- **ERL-4** Where the name and its years sit:
+  - **ERL-4-1** desktop: the years follow the name on its line, and the role and the description sit on the left under it;
+  - **ERL-4-2** phone: the name and the years are two lines, and everything in the job is centred.
+- **ERL-5** An earlier job has no box, no picture, no logo and no View more: only its words.
+
+## Complexity figure
+
+- **FIG-1** A box's picture is its case's complexity figure, as wide as the box, with no peek of another drawing.
+
+## View more
+
+- **SEC-5** No case has a case page yet, so View more on each of the three boxes shows the Coming soon banner (`design/specs/common/display-box.md › BOX-8`).
+
+## Motion
+
+- **MO-3** Nothing in Work moves on its own. The employer label, the stages, the level arrows, the figures and the earlier jobs are already there as the section scrolls into view.
+
+## Actions
+
+| ID | Action | Where & how | Result |
+| --- | --- | --- | --- |
+| A1 | Open a case: `design/specs/common/display-box.md › A1`, which isn't built for Work yet. Until a case has its own page, View more shows the Coming soon banner instead (`design/specs/common/display-box.md › A2`, SEC-5). | | |
+
+## Rules
+
+- **R3** Only View more can be pressed in Work. Clicking the employer label or its logos, a stage's head or bio, a level arrow, a figure, or an earlier job does nothing.
+
+## Journeys
+
+- **J1 Looking at the work - desktop**:
+  - **J1-3** open the home page and scroll to Work: the employer label on top, then the stages, each wider than the one above and holding a box. A level arrow sits between each two stages. At the bottom, Earlier shows the earlier jobs, one to a row, in words only (SEC-8, SEC-10, SEC-11, ERL-2)
+  - **J1-2** click View more on the Systems box (A1): the Coming soon banner shows (SEC-5)
+- **J3 Looking at the work - mobile**: J1 on a phone, with the same steps, except:
+  - **J3-2** everything but the boxes' own text is centred, and the level arrow between each two stages sits in the middle (EMP-1-2, SEC-10, STG-2-2, SEC-11, ERL-4-2)
