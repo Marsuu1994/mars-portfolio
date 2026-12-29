@@ -99,7 +99,7 @@ No motion stays on under reduced motion (`.claude/rules/common/design.md › Mot
 
 ### Where the rest lives
 
-A motion's own length is in its page's spec. How motion is chosen beyond this is open, in issue `mars-portfolio-archive#4`.
+A motion's own length is in its page's spec. How motion is chosen beyond this is open, in issue #1.
 
 ## Mockups
 

@@ -34,4 +34,4 @@ The displayed objects are:
 
 ## No accessibility yet
 
-Until the owner sets the accessibility rules (`mars-portfolio-archive#181`), a spec says nothing about screen readers, accessible names, roles or landmarks.
+Until the owner sets the accessibility rules (#18), a spec says nothing about screen readers, accessible names, roles or landmarks.
