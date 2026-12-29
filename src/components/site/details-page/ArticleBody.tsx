@@ -7,7 +7,9 @@ import {
   ArticleBlockKind,
 } from '@/content/article';
 import {DrawingFigure} from '../drawings/DrawingFigure';
+import {ArticleCode} from './ArticleCode';
 import {ArticleFigure} from './ArticleFigure';
+import {ArticleTable} from './ArticleTable';
 import {ArticleText} from './ArticleText';
 import {PICTURE_SIZES, REFERENCES_HEADING} from './constants';
 
@@ -22,9 +24,12 @@ const HEADING_CLASS = classNames(
   'text-[23px] max-phone:text-[20px]',
 );
 
+/** A list, its items one under the other */
+const LIST_CLASS = 'm-0 flex flex-col gap-2';
+
 /**
  * A detail page's article: its blocks from top to bottom, then the sources it
- * cites. Fireworks keep off it on a phone.
+ * cites, if any. Fireworks keep off it on a phone.
  */
 export const ArticleBody = ({
   article: {body, references},
@@ -57,18 +62,46 @@ export const ArticleBody = ({
             <ArticleText text={block.text} />
           </blockquote>
         );
-      case ArticleBlockKind.List:
-        return (
+      case ArticleBlockKind.List: {
+        const items = block.items.map(item => (
+          <li key={item}>
+            <ArticleText text={item} />
+          </li>
+        ));
+        return block.numbered ? (
+          <ol
+            key={index}
+            className={classNames(
+              LIST_CLASS,
+              // Room for the number, in a quieter ink
+              'list-decimal pl-6 marker:text-ink-muted',
+            )}
+          >
+            {items}
+          </ol>
+        ) : (
           <ul
             key={index}
-            className="m-0 flex list-disc flex-col gap-2 pl-5 marker:text-ink-faint"
+            className={classNames(
+              LIST_CLASS,
+              'list-disc pl-5 marker:text-ink-faint',
+            )}
           >
-            {block.items.map(item => (
-              <li key={item}>
-                <ArticleText text={item} />
-              </li>
-            ))}
+            {items}
           </ul>
+        );
+      }
+      case ArticleBlockKind.Code:
+        return (
+          <ArticleCode
+            key={index}
+            code={block.code}
+            highlight={block.highlight}
+          />
+        );
+      case ArticleBlockKind.Table:
+        return (
+          <ArticleTable key={index} columns={block.columns} rows={block.rows} />
         );
       case ArticleBlockKind.Drawing:
         return (
@@ -107,7 +140,9 @@ export const ArticleBody = ({
       )}
     >
       {body.map(renderBlock)}
-      <h2 className={HEADING_CLASS}>{REFERENCES_HEADING}</h2>
+      {references.length > 0 && (
+        <h2 className={HEADING_CLASS}>{REFERENCES_HEADING}</h2>
+      )}
       {references.map(reference => (
         <p
           key={reference}

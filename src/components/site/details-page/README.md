@@ -22,9 +22,11 @@ DetailPage                         the page on the page skeleton
 └── DetailBody                     what the sheet shows
     ├── DetailFigure               the hero: the case's drawing, framed, about as wide as on the home page and never taller than most of the window
     ├── DetailHead                 the box name, the title, the description and the info line: how long the article takes to read, once it is written, and when the page was last updated
-    ├── ArticleBody                the case's article, once it is written: its blocks in order, then its references
-    │   ├── ArticleText            a block's text, its marked words in bold, in italic or as links
-    │   └── ArticleFigure          a drawing or a picture in the article, framed, with its caption
+    ├── ArticleBody                the case's article, once it is written: its blocks in order, then its references, if it cites sources
+    │   ├── ArticleText            a block's text, its marked words in bold, in italic, as code or as links
+    │   ├── ArticleFigure          a drawing or a picture in the article, framed, with its caption
+    │   ├── ArticleCode            a block of code, framed, its long lines scrolling sideways
+    │   └── ArticleTable           a table, as wide as the text
     ├── MoreDetails                more from: the section's other cases
     └── BackLink
 ```
@@ -38,12 +40,12 @@ The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the ho
 
 - `heroWidth.ts`: how wide the case's drawing shows on the home page, as the CSS variables the hero's width reads (`HERO_WIDTH` in `constants.ts`).
 - `updatedLabel.ts`: the info line's date, from the day the page was last updated.
-- `inlineRuns.ts`: an article's text split at its marks: bold, italic, links.
+- `inlineRuns.ts`: an article's text split at its marks: bold, italic, code, links.
 - `readingMinutes.ts`: how long an article takes to read.
 - `readTimeLabel.ts`: how the info line says the time to read.
 - `constants.ts`: fixed values:
   - the room above the hero, the hero's width and height, and the home page's measures the hero's width reads;
-  - the references' heading, and how wide an article's picture shows;
+  - the references' heading, the frame of an article's figures and code, and how wide its pictures show;
   - more from's frames.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 

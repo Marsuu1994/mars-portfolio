@@ -20,13 +20,13 @@ With no `data-theme` on the page, it follows the system. The seal in the header 
 | `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (`› Drawing lines`) |
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
 | `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (`› The halo`); never a line or text |
-| `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
+| `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills, and the patch behind words of code in an article |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (`.claude/rules/project/design.md › Colour`), and, at 50%, the guide lines under About's perfectionist |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
-| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships |
+| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships. In the Spec-Bound Autonomy article, the check mark on each repository that runs on `mars-harness` |
 | `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction: the Work figures' arrows |
 | `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure: the Work figures' tangles and nests |
 | `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |

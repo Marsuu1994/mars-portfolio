@@ -1,6 +1,6 @@
 // Spec: design/specs/details-page.md
 // Spec: design/specs/common/page-skeleton.md
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, onTestFinished} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
 import {ArticleBlockKind} from '@/content/article';
@@ -28,6 +28,7 @@ import {
   HOME_PATH,
 } from '@/components/site/page-shell/constants';
 import {BRAND_NAME} from '@/components/ui/page-frame/constants';
+import {ArticleCode} from './ArticleCode';
 import {DetailPage} from './DetailPage';
 import {BACK_TO, REFERENCES_HEADING} from './constants';
 import {inlineRuns} from './inlineRuns';
@@ -47,9 +48,9 @@ const PAGES = DETAIL_GROUPS.map(
 const [WORKBENCH_PAGE, PROJECT_PAGE, WORK_PAGE] = PAGES;
 /** A page whose article is written, the first of its section */
 const WRITTEN_PAGE = {...WORKBENCH_PAGE, slug: 'agentic-workflow'};
-const {body: BODY, references: REFERENCES} = detailPageOf(
-  WRITTEN_PAGE.slug,
-)!.article!;
+const {body: BODY} = detailPageOf(WRITTEN_PAGE.slug)!.article!;
+/** A page whose article has code, a list of steps and a table, and cites no sources */
+const CODE_PAGE = {...WORKBENCH_PAGE, slug: 'spec-bound-autonomy'};
 
 /**
  * Every case, section by section, in the order the home page shows them, with
@@ -91,6 +92,28 @@ const shownText = (text: string) =>
   inlineRuns(text)
     .map(run => run.text)
     .join('');
+/** The first block of code on the page */
+const codeBlock = () => document.querySelector('pre') as HTMLElement;
+/** Sets the typewriter face, which the root layout loads and a component test has no build step for */
+const setTypewriterFace = () => {
+  const {style} = document.documentElement;
+  style.setProperty('--font-geist-mono', 'monospace');
+  onTestFinished(() => {
+    style.removeProperty('--font-geist-mono');
+  });
+};
+/** Whether an element's face gives every letter one width: a thin one takes as much room as a wide one */
+const isTypewriterFace = (element: Element) => {
+  const widthOf = (letters: string) => {
+    const sample = document.createElement('span');
+    sample.textContent = letters;
+    element.append(sample);
+    const {width} = sample.getBoundingClientRect();
+    sample.remove();
+    return width;
+  };
+  return Math.abs(widthOf('iiii') - widthOf('mmmm')) < 0.1;
+};
 const sheet = () => document.querySelector('main') as HTMLElement;
 /** The way back in the header (BACK-1-1) */
 const headerWayBack = (sectionHref: string) =>
@@ -284,44 +307,54 @@ describe('detail page', () => {
     );
   });
 
-  it('details-page:ART-1 the article shows its blocks in the order they are written, then its references under a heading of their own', async () => {
-    await renderDetailPage(WRITTEN_PAGE.slug);
-    const shown = Array.from(articleBody()!.children);
-    const texts = BODY.flatMap(block => {
-      switch (block.kind) {
-        case ArticleBlockKind.Paragraph:
-        case ArticleBlockKind.Heading:
-        case ArticleBlockKind.Quote:
-          return [shownText(block.text)];
-        case ArticleBlockKind.List:
-          return [block.items.map(shownText).join('')];
-        case ArticleBlockKind.Drawing:
-          return [block.label];
-        case ArticleBlockKind.Picture:
-          return [block.caption];
-        default: {
-          const unhandled: never = block;
-          return unhandled;
+  it('details-page:ART-1 details-page:REF-1 details-page:REF-2 the article shows its blocks in order, then its references under a heading of their own, or no such heading when it cites none', async () => {
+    for (const {slug, cites} of [
+      {slug: WRITTEN_PAGE.slug, cites: true},
+      {slug: CODE_PAGE.slug, cites: false},
+    ]) {
+      const {body, references} = detailPageOf(slug)!.article!;
+      const {unmount} = await renderDetailPage(slug);
+      const shown = Array.from(articleBody()!.children);
+      const texts = body.flatMap(block => {
+        switch (block.kind) {
+          case ArticleBlockKind.Paragraph:
+          case ArticleBlockKind.Heading:
+          case ArticleBlockKind.Quote:
+            return [shownText(block.text)];
+          case ArticleBlockKind.List:
+            return [block.items.map(shownText).join('')];
+          case ArticleBlockKind.Code:
+            return [block.code];
+          case ArticleBlockKind.Table:
+            return [[block.columns, ...block.rows].flat().join('')];
+          case ArticleBlockKind.Drawing:
+            return [block.label];
+          case ArticleBlockKind.Picture:
+            return [block.caption];
+          default: {
+            const unhandled: never = block;
+            return unhandled;
+          }
         }
-      }
-    });
-    // A drawing is told by its label: its own words aren't the article's
-    const textOf = (element: Element) =>
-      element.querySelector('svg')?.getAttribute('aria-label') ??
-      element.textContent;
-    expect(shown.map(textOf)).toEqual([
-      ...texts,
-      REFERENCES_HEADING,
-      ...REFERENCES.map(shownText),
-    ]);
-    // One under the other
-    for (let index = 1; index < shown.length; index++)
-      expect(boxOf(shown[index]).top).toBeGreaterThanOrEqual(
-        shown[index - 1].getBoundingClientRect().bottom,
-      );
+      });
+      // A drawing is told by its label: its own words aren't the article's
+      const textOf = (element: Element) =>
+        element.querySelector('svg')?.getAttribute('aria-label') ??
+        element.textContent;
+      expect(shown.map(textOf)).toEqual([
+        ...texts,
+        ...(cites ? [REFERENCES_HEADING, ...references.map(shownText)] : []),
+      ]);
+      // One under the other
+      for (let index = 1; index < shown.length; index++)
+        expect(boxOf(shown[index]).top).toBeGreaterThanOrEqual(
+          shown[index - 1].getBoundingClientRect().bottom,
+        );
+      await unmount();
+    }
   });
 
-  it('details-page:ART-2 details-page:ART-2-1 details-page:ART-2-2 every figure is framed and as wide as the column; a picture has its caption centred under it, and a drawing has none, is still, and a click on it does nothing', async () => {
+  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 every figure is framed and as wide as the column; a picture has its caption centred under it, a drawing has none, is still and ignores a click', async () => {
     await renderDetailPage(WRITTEN_PAGE.slug);
     const {left: columnLeft, width: columnWidth} = boxOf(head());
     const figures = Array.from(articleBody()!.querySelectorAll('figure'));
@@ -357,7 +390,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:ART-3 details-page:A6 words in the article are bold, italic or an underlined link, which opens another case’s page in the same tab, or a source on another site in a new one', async () => {
+  it('details-page:TEXT-1 details-page:TEXT-3 details-page:A6 words in the article are bold, italic or an underlined link, which opens another case’s page in the same tab, or a source on another site in a new one', async () => {
     await renderDetailPage(WRITTEN_PAGE.slug);
     const bold = articleBody()!.querySelector('strong')!;
     expect(Number(getComputedStyle(bold).fontWeight)).toBeGreaterThan(
@@ -382,6 +415,111 @@ describe('detail page', () => {
         expect(link.relList.contains('noopener')).toBe(true);
       }
     }
+  });
+
+  it('details-page:TEXT-1 details-page:TEXT-2 words of code in the article are in a typewriter face, every letter as wide as the next', async () => {
+    setTypewriterFace();
+    await renderDetailPage(CODE_PAGE.slug);
+    const words = articleBody()!.querySelector('p code')!;
+    expect(isTypewriterFace(words)).toBe(true);
+    // The words around them aren't
+    expect(isTypewriterFace(words.parentElement!)).toBe(false);
+  });
+
+  it('details-page:LIST-1 details-page:LIST-1-1 details-page:LIST-1-2 a list’s items sit one under the other, each after its number, counting from 1, in a list of steps, or after a dot in any other', async () => {
+    for (const {slug, selector, mark} of [
+      {slug: CODE_PAGE.slug, selector: 'ol', mark: 'decimal'},
+      {slug: WRITTEN_PAGE.slug, selector: 'ul', mark: 'disc'},
+    ]) {
+      const {unmount} = await renderDetailPage(slug);
+      const listShown =
+        articleBody()!.querySelector<HTMLOListElement>(selector)!;
+      const items = Array.from(listShown.children);
+      expect(items.length).toBeGreaterThan(1);
+      items.forEach((item, index) => {
+        const {display, listStyleType} = getComputedStyle(item);
+        expect([display, listStyleType]).toEqual(['list-item', mark]);
+        if (index > 0)
+          expect(boxOf(item).top).toBeGreaterThanOrEqual(
+            items[index - 1].getBoundingClientRect().bottom,
+          );
+      });
+      if (selector === 'ol') expect(listShown.start).toBe(1);
+      await unmount();
+    }
+  });
+
+  it('details-page:CODE-1 details-page:CODE-2 details-page:CODE-3 a block of code is framed, as wide as the column and in a typewriter face, and none of its lines wraps', async () => {
+    setTypewriterFace();
+    await renderDetailPage(CODE_PAGE.slug);
+    const {left: columnLeft, width: columnWidth} = boxOf(head());
+    const block = codeBlock();
+    const {left, width} = boxOf(block);
+    expect(Math.abs(left - columnLeft)).toBeLessThan(1);
+    expect(Math.abs(width - columnWidth)).toBeLessThan(1);
+    const {borderTopWidth, paddingTop, paddingBottom, lineHeight} =
+      getComputedStyle(block);
+    expect(parseFloat(borderTopWidth)).toBe(1);
+    expect(isTypewriterFace(block.querySelector('code')!)).toBe(true);
+    // As tall as the lines it is written in, so none has wrapped
+    const linesShown =
+      (block.clientHeight -
+        parseFloat(paddingTop) -
+        parseFloat(paddingBottom)) /
+      parseFloat(lineHeight);
+    expect(Math.round(linesShown)).toBe(block.textContent.split('\n').length);
+  });
+
+  it('details-page:CODE-3 details-page:A7 the part of a line of code too long for its frame is hidden, and scrolling the code sideways moves it inside its frame while the page stays where it is', async () => {
+    const longLine = 'word '.repeat(80).trim();
+    await render(<ArticleCode code={longLine} highlight="none" />);
+    const block = codeBlock();
+    const line = block.querySelector('code')!;
+    expect(boxOf(block).width).toBeLessThanOrEqual(window.innerWidth);
+    expect(boxOf(line).width).toBeGreaterThan(window.innerWidth);
+    const {left: lineBefore} = boxOf(line);
+    const {left, top} = boxOf(block);
+    await userEvent.wheel(block, {delta: {x: 120, y: 0}});
+    await expect.poll(() => boxOf(line).left).toBeLessThan(lineBefore);
+    expect(boxOf(block).left).toBe(left);
+    expect(boxOf(block).top).toBe(top);
+    expect(window.scrollX).toBe(0);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      window.innerWidth,
+    );
+  });
+
+  it('details-page:TBL-1 details-page:TBL-2 details-page:TBL-3 details-page:TBL-4 a table is as wide as the column, its columns side by side under a bolder first row, and long text wraps', async () => {
+    await renderDetailPage(CODE_PAGE.slug);
+    const {left: columnLeft, width: columnWidth} = boxOf(head());
+    const table = articleBody()!.querySelector('table')!;
+    const {left, width} = boxOf(table);
+    expect(Math.abs(left - columnLeft)).toBeLessThan(1);
+    expect(Math.abs(width - columnWidth)).toBeLessThan(1);
+    const [names, ...rows] = Array.from(table.rows, row =>
+      Array.from(row.cells),
+    );
+    const weightOf = (cell: Element) =>
+      Number(getComputedStyle(cell).fontWeight);
+    const lightestName = Math.min(...names.map(weightOf));
+    for (const row of rows) {
+      expect(row).toHaveLength(names.length);
+      row.forEach((cell, index) => {
+        expect(weightOf(cell)).toBeLessThan(lightestName);
+        // In line with its column's name, beside the cell before it
+        expect(
+          Math.abs(boxOf(cell).left - boxOf(names[index]).left),
+        ).toBeLessThan(1);
+        if (index > 0) {
+          expect(boxOf(cell).top).toBe(boxOf(row[index - 1]).top);
+          expect(boxOf(cell).left).toBeGreaterThan(boxOf(row[index - 1]).left);
+        }
+        expect(cell.scrollWidth).toBeLessThanOrEqual(cell.clientWidth);
+      });
+    }
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      window.innerWidth,
+    );
   });
 
   it('page-skeleton:TH-2 pressing the seal switches the whole detail page to the other theme', async () => {

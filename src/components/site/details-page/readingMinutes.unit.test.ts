@@ -18,7 +18,7 @@ describe('readingMinutes', () => {
     expect(readingMinutes([paragraph(words(WORDS_PER_MINUTE + 1))])).toBe(2);
   });
 
-  it('details-page:PG-3-2 counts the words of every block of text, captions included', () => {
+  it('details-page:PG-3-2 counts the words of every block of text, captions and tables included, and leaves out the blocks of code', () => {
     const others = [
       heading('one'),
       quote('one'),
@@ -31,10 +31,20 @@ describe('readingMinutes', () => {
         label: 'not counted',
         caption: 'one',
       } as const,
+      {
+        kind: ArticleBlockKind.Table,
+        columns: ['one'],
+        rows: [['one']],
+      } as const,
+      {
+        kind: ArticleBlockKind.Code,
+        code: 'not counted',
+        highlight: 'not',
+      } as const,
     ];
-    // Five words outside the paragraph: the minute is full, and one more word starts the next
-    const full = paragraph(words(WORDS_PER_MINUTE - 5));
-    const over = paragraph(words(WORDS_PER_MINUTE - 4));
+    // Seven words outside the paragraph: the minute is full, and one more word starts the next
+    const full = paragraph(words(WORDS_PER_MINUTE - 7));
+    const over = paragraph(words(WORDS_PER_MINUTE - 6));
     expect(readingMinutes([full, ...others])).toBe(1);
     expect(readingMinutes([over, ...others])).toBe(2);
   });

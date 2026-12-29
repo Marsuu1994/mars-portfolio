@@ -6,7 +6,7 @@ import {type ArticleBlock, ArticleBlockKind} from '@/content/article';
  */
 export const WORDS_PER_MINUTE = 238;
 
-/** The text a reader reads in one block; a drawing's own words don't count */
+/** The text a reader reads in one block; code and a drawing's own words don't count */
 const textsOf = (block: ArticleBlock): readonly string[] => {
   switch (block.kind) {
     case ArticleBlockKind.Paragraph:
@@ -17,6 +17,9 @@ const textsOf = (block: ArticleBlock): readonly string[] => {
       return block.items;
     case ArticleBlockKind.Picture:
       return [block.caption];
+    case ArticleBlockKind.Table:
+      return [...block.columns, ...block.rows.flat()];
+    case ArticleBlockKind.Code:
     case ArticleBlockKind.Drawing:
       return [];
     default: {

@@ -3,7 +3,8 @@ import type {Drawing} from './drawings';
 /**
  * A detail page's article, as a list of blocks from top to bottom
  * (`design/specs/details-page.md › Article`). A block's text may set words in
- * **bold** or in *italic*, and may hold a link, `[its words](its address)`.
+ * **bold**, in *italic* or as `code`, and may hold a link,
+ * `[its words](its address)`.
  */
 
 export enum ArticleBlockKind {
@@ -11,6 +12,8 @@ export enum ArticleBlockKind {
   Heading = 'heading',
   Quote = 'quote',
   List = 'list',
+  Code = 'code',
+  Table = 'table',
   Drawing = 'drawing',
   Picture = 'picture',
 }
@@ -26,6 +29,24 @@ interface TextBlock {
 interface ListBlock {
   kind: ArticleBlockKind.List;
   items: readonly string[];
+  /** Whether the items are steps, in order, each with its number */
+  numbered: boolean;
+}
+
+/** Lines of code, broken where they are written to */
+interface CodeBlock {
+  kind: ArticleBlockKind.Code;
+  code: string;
+  /** Words of the code to pick out in red */
+  highlight: string;
+}
+
+/** Rows of cells under a row that names their columns */
+export interface TableBlock {
+  kind: ArticleBlockKind.Table;
+  columns: readonly string[];
+  /** Each row's cells, one a column; the first names the row */
+  rows: readonly (readonly string[])[];
 }
 
 /** One of the site's drawings */
@@ -48,11 +69,12 @@ export interface PictureBlock {
   caption: string;
 }
 
-export type ArticleBlock = TextBlock | ListBlock | DrawingBlock | PictureBlock;
+export type ArticleBlock =
+  TextBlock | ListBlock | CodeBlock | TableBlock | DrawingBlock | PictureBlock;
 
 export interface Article {
   body: readonly ArticleBlock[];
-  /** The sources the body cites, in APA style */
+  /** The sources the body cites, in APA style; none when it cites none */
   references: readonly string[];
 }
 
@@ -72,4 +94,11 @@ export const quote = (text: string): ArticleBlock => ({
 export const list = (...items: string[]): ArticleBlock => ({
   kind: ArticleBlockKind.List,
   items,
+  numbered: false,
+});
+/** A list of steps, in order */
+export const steps = (...items: string[]): ArticleBlock => ({
+  kind: ArticleBlockKind.List,
+  items,
+  numbered: true,
 });

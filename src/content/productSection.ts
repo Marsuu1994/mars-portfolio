@@ -83,7 +83,7 @@ const AGENTIC_WORKFLOW_CASE: DisplayCase = {
 /** The Engineering card's case, as the owner decided it */
 const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
   slug: 'spec-bound-autonomy',
-  updated: '2026-12-20',
+  updated: '2026-12-28',
   title: 'Spec-Bound Autonomy',
   description:
     'The spec is the contract between me and the agent, and parallel tests enforce it before anything ships.',

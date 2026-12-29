@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {classNames} from '@/components/ui/classNames';
+import {ARTICLE_FRAME} from './constants';
 
 interface ArticleFigureProps {
   /** The drawing or the picture */
@@ -16,15 +17,7 @@ export const ArticleFigure = ({
   caption,
 }: ArticleFigureProps) => (
   <figure className="m-0 my-2">
-    <div
-      className={classNames(
-        // A frame with a hairline and soft corners, on the card's paper, as the hero's
-        'overflow-hidden rounded-md border border-hairline bg-card',
-        frameClassName,
-      )}
-    >
-      {children}
-    </div>
+    <div className={classNames(ARTICLE_FRAME, frameClassName)}>{children}</div>
     {caption && (
       <figcaption className="mt-3 text-center text-[13px] leading-normal text-ink-muted">
         {caption}

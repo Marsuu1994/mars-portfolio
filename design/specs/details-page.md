@@ -17,8 +17,9 @@
   - Head: the box name, the case's title, its description and the info line.
   - Title and description: the ones the case's box shows (`design/specs/common/display-box.md`); the description is the line under the title.
   - Info line: how long the page's article takes to read, and when the page was last updated.
-  - Article: the case told in full, in paragraphs, headings, lists, quotes and figures. It ends with its references, the sources it cites.
+  - Article: the case told in full, in blocks. A block is a paragraph, a heading, a quote, a list, a block of code, a table or a figure.
   - Figure: a drawing or a picture in the article. A picture is a screenshot or a photo.
+  - References: the sources an article cites.
   - More from: the other cases of the case's section, each leading to its own page.
   - Way back again, at the page's end. The first way back is in the header.
 
@@ -41,7 +42,7 @@
   - **PG-2-2** phone: the column is across the screen, with the same margin on its left and its right.
 - **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the info line.
   - **PG-3-1** The info line, between two thin lines, shows **Updated** followed by the day the page was last updated: the month's short name, the day and the year. It shows no avatar and no author's name.
-  - **PG-3-2** Once the page's article is written, the info line opens with how long it takes to read, as in **5 min read**, then a dot, then what PG-3-1 says. The time is in whole minutes, at least one, and leaves out the references.
+  - **PG-3-2** Once the page's article is written, the info line opens with how long it takes to read, as in **5 min read**, then a dot, then what PG-3-1 says. The time is in whole minutes, at least one, and leaves out the blocks of code and the references.
 - **PG-4** The hero is the drawing the case's box shows, framed, centred on the sheet. On desktop it is as wide as its size on the home page, but:
   - **PG-4-1** never narrower than the column: a drawing smaller than the column on the home page is as wide as the column;
   - **PG-4-2** never wider than one and a half columns, and never past the sheet's margins;
@@ -54,11 +55,45 @@
 
 ## Article
 
-- **ART-1** The article shows its paragraphs, headings, lists, quotes and figures one under the other, in the order they are written. Its references come last, under a heading of their own.
-- **ART-2** A figure is framed and as wide as the column, on desktop and on a phone:
-  - **ART-2-1** a picture has its caption centred under it;
-  - **ART-2-2** a drawing has no caption. It is still, and clicking it does nothing.
-- **ART-3** Words in the article can be bold, italic or a link. A link is underlined (A6).
+- **ART-1** The article shows its blocks one under the other, in the order they are written.
+
+### Text
+
+- **TEXT-1** Words in the article can be bold, italic, code or a link.
+- **TEXT-2** Words of code are in a typewriter face, every letter as wide as the next.
+- **TEXT-3** A link is underlined (A6).
+
+### Lists
+
+- **LIST-1** A list's items sit one under the other, each after a mark:
+  - **LIST-1-1** in a list of steps, its number, counting from 1;
+  - **LIST-1-2** in any other list, a dot.
+
+### Code
+
+- **CODE-1** A block of code is framed and as wide as the column, on desktop and on a phone.
+- **CODE-2** Its lines are in the typewriter face of words of code (TEXT-2).
+- **CODE-3** A line of code never wraps: the part of a line too long for the frame is hidden past its edge until the reader scrolls to it (A7).
+
+### Tables
+
+- **TBL-1** A table is as wide as the column, on desktop and on a phone.
+- **TBL-2** Its own columns sit side by side, on desktop and on a phone.
+- **TBL-3** A table's first row names its columns, in bolder letters than the text in the rows under it.
+- **TBL-4** Text too long for its place in a row goes on to the next line, so the table never scrolls sideways.
+
+### Figures
+
+- **FIG-1** A figure is framed and as wide as the column, on desktop and on a phone.
+- **FIG-2** A picture has its caption centred under it.
+- **FIG-3** A drawing has no caption.
+- **FIG-4** A drawing is still.
+- **FIG-5** Clicking a drawing does nothing.
+
+### References
+
+- **REF-1** An article that cites sources ends with its references, under a heading of their own.
+- **REF-2** An article that cites none has no such heading.
 
 ## Way back
 
@@ -87,7 +122,8 @@
 | A2 | Read another case | click a case under more from | its page opens (MORE-3), at its top (PG-5-2) |
 | A3 | Go to the home page | click the brand (`design/specs/common/page-skeleton.md › HD-2-1`) | the home page opens at its top |
 | A5 | Go back with the browser | press the browser's Back, or swipe back on a phone, on a page View more opened | the home page shows again where it was |
-| A6 | Follow a link in the article | click the link (ART-3) | another case's page opens in the same tab, at its top (PG-5-3). A source on another site opens in a new tab, and the page stays open in its own |
+| A6 | Follow a link in the article | click the link (TEXT-3) | another case's page opens in the same tab, at its top (PG-5-3). A source on another site opens in a new tab, and the page stays open in its own |
+| A7 | Read a long line of code | scroll a block of code sideways (CODE-3) | the code moves inside its frame, and the page stays where it is |
 
 ## Rules
 

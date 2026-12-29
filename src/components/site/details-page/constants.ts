@@ -9,6 +9,9 @@ export const HERO_CAP = 'drawing-cap-[60svh] sheet:drawing-cap-[70vh]';
 export const DETAIL_ROOM = 'section-room pt-[66px]! max-phone:pt-[60px]!';
 /** The words of the way back at the page's end, before the section's name */
 export const BACK_TO = 'Back to';
+/** The frame around a drawing, a picture or a block of code in an article: a hairline and soft corners, on the card's paper, as the hero's */
+export const ARTICLE_FRAME =
+  'overflow-hidden rounded-md border border-hairline bg-card';
 /** The heading over the sources an article cites */
 export const REFERENCES_HEADING = 'Reference';
 /** How wide a picture in an article shows: the column's width, or a phone's screen */

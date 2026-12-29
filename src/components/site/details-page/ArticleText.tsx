@@ -10,7 +10,7 @@ interface ArticleTextProps {
 /** A source's address, on another site; another case's page has a path alone */
 const OTHER_SITE = /^https?:/;
 
-/** A block's text, its marked words in bold, in italic or as links. */
+/** A block's text, its marked words in bold, in italic, as code or as links. */
 export const ArticleText = ({text}: ArticleTextProps) =>
   inlineRuns(text).map((run, index) => {
     const {style, text: runText} = run;
@@ -25,6 +25,20 @@ export const ArticleText = ({text}: ArticleTextProps) =>
         );
       case InlineStyle.Italic:
         return <em key={index}>{runText}</em>;
+      case InlineStyle.Code:
+        return (
+          <code
+            key={index}
+            className={classNames(
+              // The typewriter face, a little smaller, so it sits level with the words around it
+              'font-mono text-[0.88em] text-ink',
+              // On a soft grey patch
+              'rounded-[3px] bg-wash px-[5px] py-[2px]',
+            )}
+          >
+            {runText}
+          </code>
+        );
       case InlineStyle.Link: {
         const {href} = run;
         // A source opens in a tab of its own, as a profile in Contact does

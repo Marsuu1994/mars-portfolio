@@ -16,4 +16,7 @@ export enum Drawing {
   LetsCook = 'lets-cook',
   JiraMapping = 'jira-mapping',
   PainPointsAndIdeas = 'pain-points-and-ideas',
+  SpecMismatch = 'spec-mismatch',
+  FeatureTimeline = 'feature-timeline',
+  SharedHarness = 'shared-harness',
 }
