@@ -22,7 +22,7 @@ These run in workflows of their own, when a pull request opens, gets a push or h
 
 - `check:doc-review` (`doc-review.yml`): a PR that changes a rule doc (`.claude/agents/doc-reviewer.md › The rule docs`) says `doc-reviewer` passed it, at a commit that no rule doc change follows. After a `PASS once replaced`, only the replacements the description lists may follow (`.claude/agents/doc-reviewer.md › The report`).
 - `check:doc-growth` (`doc-growth.yml`): a doc past main's budget (`docBudgets.json`) has the owner's approval line in the PR description.
-- `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, with the freshness script (`.claude/rules/common/mockups.md`).
+- `check:mockup-links` (`mockup-links.yml`): every mockup a PR changes is linked from its description, and its freshness script is the one in `mockup-latest.html` (`.claude/rules/common/mockups.md`).
 
 `check:review-log` (`review-log.yml`) runs on every push and on each review the owner submits. Every review of the owner's has its entry in `reviews/` (`.claude/rules/common/reviews.md`).
 
