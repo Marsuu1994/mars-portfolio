@@ -86,7 +86,7 @@ The site's pages show all built UI: `npm run dev`, then `http://localhost:3000/`
 
 ### Shared harness
 
-`mars-harness` holds the original of every file the projects share (`.claude/README.md › Shared or this project's own`). `.claude/harness-version` names the commit they match. [Its README](https://github.com/Marsuu1994/mars-harness#updating) says how an update runs.
+`mars-harness` holds the original of every file the projects share (`.claude/README.md › Shared or this project's own`). [Its README](https://github.com/Marsuu1994/mars-harness#updating) says how an update runs. `.claude/harness-version` names the commit last copied.
 
 ## Commands
 
