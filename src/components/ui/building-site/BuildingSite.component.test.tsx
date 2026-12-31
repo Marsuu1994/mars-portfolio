@@ -26,15 +26,23 @@ const renderInWindow = async () => {
   await showShareOfBuildingSite(1);
 };
 
-/** The most the clock moves on while a test waits for it to play again, in seconds */
-const PLAYED_SINCE = 5;
+/** How long it stands before it plays again: long enough that a clock which ran on meanwhile shows */
+const PAUSE_MS = 1500;
+/** What the clock may read past the time it has played since, in seconds */
+const SLACK = 0.2;
 
-/** It goes on from where it paused: neither from its beginning nor from where it would be by now */
-const expectGoesOnFrom = async (pausedAt: number) => {
+/** Once `resume` lets it play again, it goes on from where it paused: neither from its beginning nor from where it would be by now */
+const expectGoesOnFrom = async (
+  pausedAt: number,
+  resume: () => Promise<void>,
+) => {
+  await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
+  const resumedAt = performance.now();
+  await resume();
   await expectBuildingSitePlaying();
-  const clock = await readBuildingSiteClock();
-  expect(clock).toBeGreaterThan(pausedAt);
-  expect(clock).toBeLessThan(pausedAt + PLAYED_SINCE);
+  const played = (await readBuildingSiteClock()) - pausedAt;
+  expect(played).toBeGreaterThan(0);
+  expect(played).toBeLessThan((performance.now() - resumedAt) / 1000 + SLACK);
 };
 
 /** Far enough into its play that a start over shows */
@@ -52,8 +60,7 @@ describe('BuildingSite', () => {
     const pausedAt = await expectBuildingSitePaused();
     expect(pausedAt).toBeGreaterThan(WELL_INTO_PLAY);
 
-    await showShareOfBuildingSite(0.1);
-    await expectGoesOnFrom(pausedAt);
+    await expectGoesOnFrom(pausedAt, () => showShareOfBuildingSite(0.1));
   });
 
   it('building-site:MO-2 while the reader is in another window it pauses, and when they come back it goes on from where it paused', async () => {
@@ -65,8 +72,7 @@ describe('BuildingSite', () => {
     const pausedAt = await expectBuildingSitePaused();
     expect(pausedAt).toBeGreaterThan(WELL_INTO_PLAY);
 
-    await comeBackToWindow();
-    await expectGoesOnFrom(pausedAt);
+    await expectGoesOnFrom(pausedAt, comeBackToWindow);
   });
 
   it('building-site:MO-3 it plays over and over: long after it began it still moves', async () => {
@@ -83,7 +89,8 @@ describe('BuildingSite', () => {
     await expectBuildingSitePlaying();
     const before = await readBuildingSiteClock(WELL_INTO_PLAY);
     pickTheme(Theme.Ink);
-    await expectGoesOnFrom(before);
+    await expectBuildingSitePlaying();
+    expect(await readBuildingSiteClock()).toBeGreaterThan(before);
   });
 
   it('building-site:A1 building-site:A2 building-site:MO-1 building-site:MO-2 a click pauses it where it is, and it stays paused out of the window and back, and in another window and back, until a second click plays it on from there', async () => {
@@ -103,8 +110,7 @@ describe('BuildingSite', () => {
     await comeBackToWindow();
     expect(await expectBuildingSitePaused()).toBe(pausedAt);
 
-    await userEvent.click(buildingSite());
-    await expectGoesOnFrom(pausedAt);
+    await expectGoesOnFrom(pausedAt, () => userEvent.click(buildingSite()));
   });
 
   it('building-site:MO-5 under reduced motion it stands still, and a click does nothing', async () => {

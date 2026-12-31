@@ -1,4 +1,5 @@
 import {Theme, readTheme, subscribeToTheme} from '../theme/currentTheme';
+import {canDrawInWorker} from '../workerCanvas';
 import {
   type BuildingSiteClock,
   type SiteMode,
@@ -83,9 +84,10 @@ let current: Worker | undefined;
  * the other. The page draws the lower one, whatever never moves, with the
  * page's fonts. A worker draws the moving parts on the upper one
  * (buildingSite.worker.ts), so no frame runs on the page's main thread.
- * Nothing shows until a mode is set.
+ * Nothing moves until a mode is set. Null when the browser can't draw this way.
  */
 export const startBuildingSite = (layer: HTMLElement) => {
+  if (!canDrawInWorker()) return null;
   const addCanvas = () => {
     const canvas = document.createElement('canvas');
     canvas.className = 'absolute inset-0 size-full';

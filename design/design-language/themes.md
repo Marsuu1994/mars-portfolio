@@ -32,8 +32,8 @@ With no `data-theme` on the page, it follows the system. The seal in the header 
 | `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |
 | `--gold` | `#7a5a12` | 6.1 / 5.2 | `#d9b456` | 8.0 / 8.9 | the gold between its ends and its light |
 | `--gold-light` | `#8f6d16` | 4.6 / 3.9 | `#f1d993` | 11.4 / 12.6 | the light in the middle of the gold |
-| `--builder-gold` | `#e0b24a` | 1.9 / 1.6 | `#d9b456` | 8.0 / 8.9 | a flat fill in the building site: the builders' hard hats and some of their vests; never a line or text |
-| `--builder-blue` | `#7f9db0` | 2.7 / 2.3 | `#6f93a8` | 4.9 / 5.4 | a flat fill in the building site: the other coloured vests; never a line or text |
+| `--builder-gold` | `#e0b24a` | 1.9 / 1.6 | `#d9b456` | 8.0 / 8.9 | a flat fill in the building site (`design/specs/common/building-site.md`): the hard hats of every builder but the foreman, and some vests; never a line or text |
+| `--builder-blue` | `#7f9db0` | 2.7 / 2.3 | `#6f93a8` | 4.9 / 5.4 | a flat fill in the building site: some of the other vests; never a line or text |
 | `--rainbow-pink` | `#d6336c` | 4.4 / 3.8 | `#ff6b9a` | 5.9 / 6.5 | the rainbow through About's raver, from pink… |
 | `--rainbow-orange` | `#c94f0a` | 4.4 / 3.7 | `#ff9a4d` | 7.6 / 8.4 | …orange… |
 | `--rainbow-yellow` | `#a87400` | 3.9 / 3.3 | `#ffd43b` | 11.2 / 12.3 | …yellow… |

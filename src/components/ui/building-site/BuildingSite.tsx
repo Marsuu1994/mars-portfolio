@@ -18,7 +18,7 @@ import {SITE_LABEL} from './constants';
  */
 export const BuildingSite = () => {
   const layerRef = useRef<HTMLSpanElement>(null);
-  const siteRef = useRef<ReturnType<typeof startBuildingSite>>(undefined);
+  const siteRef = useRef<ReturnType<typeof startBuildingSite>>(null);
   const [isPausedByReader, setIsPausedByReader] = useState(false);
   const isStill = useMediaQuery(REDUCED_MOTION_QUERY);
   const isInWindowAndFocused = useInWindowAndFocused(layerRef, 0);
@@ -34,10 +34,10 @@ export const BuildingSite = () => {
   useEffect(() => {
     const site = startBuildingSite(layerRef.current!);
     siteRef.current = site;
-    return site.stop;
+    return site?.stop;
   }, []);
 
-  useEffect(() => siteRef.current!.setMode(mode), [mode]);
+  useEffect(() => siteRef.current?.setMode(mode), [mode]);
 
   return (
     <div className="@container">
