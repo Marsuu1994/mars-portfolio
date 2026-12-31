@@ -20,6 +20,8 @@ export const LONG_DESCRIPTION = 'A longer description of this case. '.repeat(
 
 /** A test case: its number in the card, and its description */
 const testCase = (number: number, description: string): DisplayCase => ({
+  slug: `test-case-${number}`,
+  updated: '2026-12-20',
   title: `Case ${number}`,
   description,
   drawing: number === 2 ? Drawing.Portfolio : Drawing.LetsCook,

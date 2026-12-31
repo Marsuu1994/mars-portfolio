@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import type {DrawingProps} from './drawingProps';
+import {type DrawingProps, drawingRatioStyle} from './drawingProps';
 
 interface MovingDrawingFrameProps extends DrawingProps {
   /** The drawing's canvas, in its own units */
@@ -29,7 +29,10 @@ export const MovingDrawingFrame = ({
       role="img"
       aria-label={label}
       className="relative w-full motion-reduce:hidden"
-      style={{aspectRatio: `${width} / ${height}`}}
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        ...drawingRatioStyle(width, height),
+      }}
     >
       {children}
     </div>
@@ -38,6 +41,7 @@ export const MovingDrawingFrame = ({
       role="img"
       aria-label={label}
       className="hidden h-auto w-full motion-reduce:block"
+      style={drawingRatioStyle(width, height)}
     >
       {still}
     </svg>

@@ -2,7 +2,7 @@
 
 The two themes' variables, what each is for, and their contrast on each paper. The rules for a theme and a colour are in `.claude/rules/common/design.md` and `.claude/rules/project/design.md`.
 
-With no `data-theme` on the page, it follows the system. The seal in the header sets the theme for the rest of the visit, and nothing remembers it.
+With no `data-theme` on the page, it follows the system. The seal in the header sets the theme, and the tab keeps it as `design/specs/common/page-skeleton.md › ST-4` says.
 
 ## Variables
 
@@ -20,18 +20,20 @@ With no `data-theme` on the page, it follows the system. The seal in the header 
 | `--line` | `#45392a` | 10.7 / 9.2 | `#f5eedb` | 13.7 / 15.2 | a drawing's firm lines, outlines and solid shapes: the `--ink-soft` layer of a drawing (`› Drawing lines`) |
 | `--line-strong` | `#3a3020` | 12.4 / 10.6 | `#f5eedb` | 13.7 / 15.2 | the same, in the `--ink` layer of a drawing: a little darker in paper, the same white gold in ink |
 | `--line-halo` | `#d6b260` | — | `#e6cc8a` | — | the gold of the halo around a drawing's firm lines (`› The halo`); never a line or text |
-| `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills |
+| `--wash` | `#e3dfd6` | — | `#33312e` | — | a figure's flat fills, and the patch behind words of code in an article |
 | `--hairline` | `#1b1a18` at 12% | — | `#ebe9e4` at 12% | — | hairlines and the rail's track |
 | `--tint` | `#1b1a18` at 7% | — | `#ebe9e4` at 9% | — | the darkening of a strip that is pointed at |
 | `--accent` | `#b3262a` | 6.2 / 5.3 | `#d8443f` | 3.6 / 4.0 | the red: the accent (`.claude/rules/project/design.md › Colour`), and, at 50%, the guide lines under About's perfectionist |
 | `--accent-text` | `#b3262a` | 6.2 / 5.3 | `#e8695a` | 5.0 / 5.5 | red text, such as View more: the red in paper, a lighter one in ink |
 | `--on-accent` | `#fbf8f2` | 6.1 on the red | `#160f0e` | 4.3 on the red | the seal's character |
-| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships |
+| `--pass` | `#23803d` | 4.8 / 4.1 | `#69db7c` | 9.1 / 10.1 | the green of a test that passed: the open locks in the Spec-Bound Autonomy drawing, and PROD's ring when the build ships. In the Spec-Bound Autonomy article, the check mark on each repository that runs on `mars-harness` |
 | `--indigo` | `#3d5a6c` | 7.0 / 6.0 | `#9dbccd` | 8.0 / 8.8 | a figure's direction: the Work figures' arrows |
 | `--umber` | `#8a5a3c` | 5.6 / 4.8 | `#d1a283` | 7.0 / 7.7 | the messy side of a figure: the Work figures' tangles and nests |
 | `--gold-dark` | `#6b4e0e` | 7.4 / 6.3 | `#c49a3c` | 6.1 / 6.7 | the ends of About's gold, on code artist |
 | `--gold` | `#7a5a12` | 6.1 / 5.2 | `#d9b456` | 8.0 / 8.9 | the gold between its ends and its light |
 | `--gold-light` | `#8f6d16` | 4.6 / 3.9 | `#f1d993` | 11.4 / 12.6 | the light in the middle of the gold |
+| `--builder-gold` | `#e0b24a` | 1.9 / 1.6 | `#d9b456` | 8.0 / 8.9 | a flat fill in the building site (`design/specs/common/building-site.md`): the hard hats of every builder but the foreman, and some vests; never a line or text |
+| `--builder-blue` | `#7f9db0` | 2.7 / 2.3 | `#6f93a8` | 4.9 / 5.4 | a flat fill in the building site: some of the other vests; never a line or text |
 | `--rainbow-pink` | `#d6336c` | 4.4 / 3.8 | `#ff6b9a` | 5.9 / 6.5 | the rainbow through About's raver, from pink… |
 | `--rainbow-orange` | `#c94f0a` | 4.4 / 3.7 | `#ff9a4d` | 7.6 / 8.4 | …orange… |
 | `--rainbow-yellow` | `#a87400` | 3.9 / 3.3 | `#ffd43b` | 11.2 / 12.3 | …yellow… |

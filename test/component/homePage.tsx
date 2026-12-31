@@ -287,9 +287,13 @@ export interface Box {
   height: number;
 }
 
-/** The canvases the fireworks draw on */
+/** The canvases the fireworks draw on, apart from a building site's */
 export const fireworksCanvases = () =>
-  Array.from(document.querySelectorAll('canvas'));
+  Array.from(
+    document.querySelectorAll<HTMLCanvasElement>(
+      '[aria-hidden="true"] > canvas',
+    ),
+  );
 
 /**
  * What the fireworks have drawn across the window now, at the canvases' pixel

@@ -11,7 +11,7 @@ interface BoxGridProps {
  * same height.
  */
 export const BoxGrid = ({children}: BoxGridProps) => (
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-3.5 wide:grid-cols-2">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-(--box-gap) wide:grid-cols-2">
     {children}
   </div>
 );

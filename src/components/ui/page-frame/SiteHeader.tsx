@@ -7,7 +7,9 @@ interface SiteHeaderProps {
   /** Where the brand leads: About on the home page, the home page elsewhere */
   brandHref: string;
   brandLabel: string;
-  /** The page's own links between the brand and the seal, if it has any */
+  /** The page's own link beside the brand, on the left, if it has one */
+  besideBrand?: ReactNode;
+  /** The page's own links before the seal, on the right, if it has any */
   children?: ReactNode;
 }
 
@@ -15,10 +17,15 @@ interface SiteHeaderProps {
 export const SiteHeader = ({
   brandHref,
   brandLabel,
+  besideBrand,
   children,
 }: SiteHeaderProps) => (
   <HeaderBar>
-    <Brand href={brandHref} label={brandLabel} />
+    {/* Pushed to the left: the brand, and what sits beside it */}
+    <div className="mr-auto flex min-w-0 items-center">
+      <Brand href={brandHref} label={brandLabel} />
+      {besideBrand}
+    </div>
     {children}
     <ThemeToggle />
   </HeaderBar>

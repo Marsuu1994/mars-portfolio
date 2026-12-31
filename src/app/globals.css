@@ -40,6 +40,8 @@
   --gold-dark: #6b4e0e;
   --gold: #7a5a12;
   --gold-light: #8f6d16;
+  --builder-gold: #e0b24a;
+  --builder-blue: #7f9db0;
   --rainbow-pink: #d6336c;
   --rainbow-orange: #c94f0a;
   --rainbow-yellow: #a87400;
@@ -75,6 +77,8 @@
     --gold-dark: #c49a3c;
     --gold: #d9b456;
     --gold-light: #f1d993;
+    --builder-gold: #d9b456;
+    --builder-blue: #6f93a8;
     --rainbow-pink: #ff6b9a;
     --rainbow-orange: #ff9a4d;
     --rainbow-yellow: #ffd43b;
@@ -111,6 +115,8 @@
   --gold-dark: #c49a3c;
   --gold: #d9b456;
   --gold-light: #f1d993;
+  --builder-gold: #d9b456;
+  --builder-blue: #6f93a8;
   --rainbow-pink: #ff6b9a;
   --rainbow-orange: #ff9a4d;
   --rainbow-yellow: #ffd43b;
@@ -123,7 +129,7 @@
 /*
  * `ink:` styles an element while the page shows the ink theme: picked with the
  * seal, or followed from a dark system before any pick. It lets the first
- * paint show the right theme without a script.
+ * paint show the right theme before React's scripts run.
  */
 @custom-variant ink {
   &:where([data-theme='ink'], [data-theme='ink'] *) {
@@ -200,6 +206,8 @@
    */
   --color-workbench-tile: #11111f;
   --color-workbench-mark: #9483ee;
+  --color-jira-tile: #0052cc;
+  --color-on-jira: #fff;
   --color-claude-tile: #d97757;
   --color-on-claude: #fff;
   --color-chatgpt-tile: #000;
@@ -313,13 +321,23 @@
 }
 
 /*
- * The sheet's width on desktop: two thirds of the window, never under 560px,
- * the desk sharing the last third. Below it, the full width.
+ * The sheet's measures on desktop, the same in both themes: its width (two
+ * thirds of the window, never under 560px, the desk sharing the last third),
+ * the room inside it on either side of a section, and the gap between two
+ * boxes, side by side or one above the other. A detail page's hero reads them to find a drawing's
+ * width on the home page (`src/components/site/details-page/heroWidth.ts`).
  */
+:root {
+  --sheet-width: max(560px, calc(100vw * 2 / 3));
+  --sheet-padding: 56px;
+  --box-gap: 14px;
+}
+
+/* The sheet's width on desktop; below it, the full width. */
 @utility sheet-column {
   width: 100%;
   @variant sheet {
-    width: max(560px, calc(100vw * 2 / 3));
+    width: var(--sheet-width);
   }
 }
 
@@ -483,6 +501,19 @@
   }
   @variant max-phone {
     padding-top: 82px;
+  }
+}
+
+/*
+ * Caps how tall the drawings inside get, `drawing-cap-[60svh]`: each drawing
+ * narrows, centred, until it is no taller than the cap. A drawing's frame sets
+ * its own width over height as `--drawing-ratio` (DrawingFrame).
+ */
+@utility drawing-cap-* {
+  --drawing-cap: --value([length]);
+  & [role='img'] {
+    margin-inline: auto;
+    max-width: calc(var(--drawing-cap) * var(--drawing-ratio, 1000));
   }
 }
 

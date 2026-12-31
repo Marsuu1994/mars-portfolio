@@ -1,3 +1,5 @@
+import type {CSSProperties} from 'react';
+
 /** What every drawing takes */
 export interface DrawingProps {
   /**
@@ -6,3 +8,10 @@ export interface DrawingProps {
    */
   label: string;
 }
+
+/**
+ * A drawing's width over its height, as the CSS variable a place that caps
+ * its height reads (`drawing-cap-*` in globals.css)
+ */
+export const drawingRatioStyle = (width: number, height: number) =>
+  ({'--drawing-ratio': width / height}) as CSSProperties;

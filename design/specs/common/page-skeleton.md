@@ -3,7 +3,7 @@
 ## Context
 
 - Page skeleton: the frame a page of the site is built on, the same on each page that shows it. It is the header at the top, the sheet the page's content sits on, and the fireworks behind it.
-- Pages that show it: the home page (`design/specs/home.md`). A page's spec says what it puts in the header, and which of its parts the fireworks keep off.
+- Pages that show it: the home page (`design/specs/home.md`) and the detail pages (`design/specs/details-page.md`). A page's spec says what it puts in the header, and which of its parts the fireworks keep off.
 - Header: a bar at the top of the page with the brand, the page's own links when it has any, and the seal.
 - Brand: the red dot and **Mars** at the header's left. Where it leads is the page's own: its spec says.
 - Seal: the red stamp at the header's right that switches the theme.
@@ -13,12 +13,14 @@
 
 ## States
 
-- **ST-1** A page opens in the system's theme, and the seal shows it (TH-1):
+- **ST-1** Until a theme is picked in the tab (ST-4), a page opens in the system's theme, and the seal shows it (TH-1):
   - **ST-1-1** system set to light: `paper`;
   - **ST-1-2** system set to dark: `ink`.
-- **ST-2** Until you press the seal, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
-- **ST-3** Once you press the seal, the page stays on the theme you picked, even if the system's setting changes.
-- **ST-4** A theme you pick lasts for this visit only. Reloading opens the page in the system's theme again.
+- **ST-2** Until you pick a theme in the tab, the page follows the system. If you change the system's light or dark setting while the page is open, the page changes with it.
+- **ST-3** Once you pick a theme with the seal, the page stays on it, even if the system's setting changes.
+- **ST-4** A theme you pick stays with you in the tab until you reload:
+  - **ST-4-1** a page you open from a link, or go back to, opens in the theme you picked, from the moment it appears;
+  - **ST-4-2** reloading a page, or opening one in a new tab, opens it in the system's theme again.
 
 ## Header
 
@@ -64,7 +66,7 @@
   - **MO-4-2** phone: pointing does nothing;
   - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
   - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
-- **MO-5** Pressing the seal fades every colour on the page, the fireworks aside, to the new theme together, over about 0.45 seconds.
+- **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. The fireworks and the building site (`design/specs/common/building-site.md`) don't fade: they change to the new theme's colours at once.
   - **MO-5-1** Reduced motion: the theme switches at once.
   - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
 - **MO-6** The seal's hint (TH-3) fades in over about 0.2 seconds, and fades out the same way when it goes.

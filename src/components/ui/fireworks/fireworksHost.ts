@@ -2,6 +2,7 @@ import {Theme, readTheme, subscribeToTheme} from '../theme/currentTheme';
 import {FIREWORKS_SHEET_SELECTOR, MAX_PIXEL_RATIO} from './constants';
 import {REDUCED_MOTION_QUERY} from '../motion';
 import {DESKTOP_QUERY} from '../screens';
+import {canDrawInWorker} from '../workerCanvas';
 import {canvasPanes} from './fireworkGeometry';
 import {watchFireworksLayout} from './fireworksLayout';
 import {
@@ -111,13 +112,7 @@ const startSession = (
  * theme, and whether the window is focused.
  */
 export const startFireworks = (canvases: HTMLCanvasElement[]) => {
-  if (
-    canvases.length === 0 ||
-    typeof Worker === 'undefined' ||
-    !('transferControlToOffscreen' in canvases[0])
-  ) {
-    return () => {};
-  }
+  if (canvases.length === 0 || !canDrawInWorker()) return () => {};
   const viewport = readViewport();
   placeCanvases(canvases, viewport);
   const layout = watchFireworksLayout();

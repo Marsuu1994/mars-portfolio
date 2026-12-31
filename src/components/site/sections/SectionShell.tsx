@@ -27,7 +27,7 @@ export const SectionShell = ({
     className={classNames(
       className,
       // Margins at the sides, wider on the sheet
-      'gutter-4 sheet:px-14',
+      'gutter-4 sheet:px-(--sheet-padding)',
       // A hairline between sections
       'border-t border-hairline first-of-type:border-t-0',
     )}
