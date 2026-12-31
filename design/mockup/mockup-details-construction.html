@@ -93,6 +93,10 @@ h1.top{font-size:22px;line-height:1.35;margin:0 0 4px;font-weight:600}
 .doc{max-width:800px}.doc h2{font-size:18px;border-top:1px solid var(--hairline);padding-top:20px;margin:28px 0 6px}.doc h2:first-of-type{border:0;padding-top:0}.doc h3{font-size:15px;margin:18px 0 2px}
 .doc li{margin:4px 0}.doc ul{padding-left:20px;margin:6px 0}.doc a{color:inherit;text-underline-offset:3px}
 code{font:12.5px 'Geist Mono',ui-monospace,monospace;background:var(--tint);padding:1px 4px;border-radius:3px}
+.items{list-style:none;margin:8px 0 0;padding:0}.items>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;margin:0;padding:9px 0;border-top:1px solid var(--hairline)}.items>li:first-child{border-top:0}
+.items .n{font-weight:600;color:var(--accent-text);white-space:nowrap}.items code{overflow-wrap:anywhere}
+.was,.now{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;margin-top:6px}.was>span,.now>span{font-size:12px;line-height:25px;color:var(--ink-muted)}.was p,.now p{margin:0}.was p{color:var(--ink-muted)}
+mark{color:inherit;background:none;text-decoration:underline;text-decoration-color:var(--accent-text);text-decoration-thickness:2px;text-underline-offset:4px}
 .pane{display:none}.pane.on{display:block}
 .tabs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.16);white-space:nowrap;display:inline-flex;gap:2px;padding:3px;border:1px solid var(--hairline);border-radius:999px;background:var(--card)}
 .tabs button{font:inherit;font-size:14px;color:var(--ink-soft);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -146,21 +150,39 @@ code{font:12.5px 'Geist Mono',ui-monospace,monospace;background:var(--tint);padd
    <li><b>自动播放超过五秒的动画，要能暂停；一秒内闪烁不超过三次。</b>所以点一下可以暂停，警示灯约 1.25 秒亮一次。<a href="https://web.dev/learn/accessibility/motion?hl=en">来源</a></li>
   </ul>
   <h2>站点里已有的</h2>
-  <ul><li>背景烟花：canvas、铅笔线（一遍实线加一遍淡线）、最多每秒 60 帧，窗口失焦就停。这里用同一种线，B 里放的烟花也照它的画法。</li>
-  <li><code>design/specs/details-page.md › PG-1</code> 现在写的是：文章写完之前，页面只有插图、标题和 More from。</li></ul>
+  <ul><li>背景烟花：canvas、铅笔线（一遍实线加一遍淡线）、最多每秒 60 帧，窗口失焦就停。这里用同一种线，B 里放的烟花也照它的画法。</li></ul>
 </div></section>
 <section class="pane" id="p-outline"><div class="doc">
   <div class="kicker">大纲</div><h1 class="top">Spec 大纲（按推荐的 A 写，选了别的再换）</h1>
   <h2>Context</h2>
-  <ul><li>施工现场（building site）：文章还没写完的详情页上，代替文章的一段动画。</li><li>一次砸桩（hit）：夯锤拉起、落下、桩下沉一截。</li></ul>
-  <h2>什么时候出现</h2>
-  <ul><li>没有文章的详情页显示施工现场，位置在信息行下面、More from 上面，和正文一样宽。</li><li>文章写完的页面不显示。</li></ul>
-  <h2>画面</h2>
-  <ul><li>始终看得到三句话：COMING SOON、UNDER CONSTRUCTION、WORK IN PROGRESS。</li><li>桌面：四人拉绳、两人挖土、两人推车、一个工头，后面有搅拌机和一台吊车。</li><li>手机：三人拉绳、一人挖土、一人推车、一个工头和搅拌机；没有吊车。</li><li>两个主题下颜色跟着页面走，切换主题时画面立刻跟着换。</li></ul>
-  <h2>动作</h2>
-  <ul><li>每 2 秒砸一次桩；砸下去时附近的人跟着一颠，工头喊一声。</li><li>砸满六次，两个人抬来下一根桩，立到上一根上面，约 7 秒，然后继续砸；一轮 19 秒，没有接缝。</li><li>挖土、推车各走各的节奏，不等砸桩。</li></ul>
-  <h2>什么时候动</h2>
-  <ul><li>进到窗口里才动；滚出去、切到别的窗口时停在原地，回来接着动。</li><li>点一下暂停，再点一下继续。</li><li>系统开了减弱动态效果（reduced motion）时，只画一个静止画面，三句话都在。</li><li>读屏软件读到一句话，说明这一页还在写、很快会有。</li></ul>
+  <ul><li>施工现场（building site）：文章还没写完的详情页上，放在文章位置的一段动画。</li><li>砸桩（hit）：夯锤拉起、落下、桩下沉一截，算一次。</li></ul>
+  <h2>新加的</h2>
+  <ol class="items">
+<li><b class="n">新 1</b><div>文章还没写完的详情页显示施工现场，写完的不显示。</div></li>
+<li><b class="n">新 2</b><div>三句话一直都看得到：<b>COMING SOON</b>、<b>UNDER CONSTRUCTION</b>、<b>WORK IN PROGRESS</b>。</div></li>
+<li><b class="n">新 3</b><div>现场有谁、有什么：<ul><li>桌面：四人拉绳、两人挖土、两人推车、一个工头，后面有搅拌机和一台吊车；</li><li>手机：三人拉绳、一人挖土、一人推车、一个工头和搅拌机，没有吊车。</li></ul></div></li>
+<li><b class="n">新 4</b><div>每 2 秒砸一次桩：拉绳的人把夯锤吊起来，松手，锤落下，桩往下沉一截。砸下去时附近的人跟着一颠，工头喊一声。</div></li>
+<li><b class="n">新 5</b><div>砸满六次，两个人从左边抬来下一根桩，立到上一根上面，约 7 秒，然后接着砸。一轮 19 秒，头尾相接，没有停顿。</div></li>
+<li><b class="n">新 6</b><div>挖土、推车、搅拌机和警示灯各走各的节奏，不等砸桩。警示灯约 1.25 秒亮一次。</div></li>
+<li><b class="n">新 7</b><div>施工现场有一部分在窗口里时才动；整个滚出去就停在原地，回来接着动。</div></li>
+<li><b class="n">新 8</b><div>读者切到别的窗口或 app 时停在原地，回来接着动。</div></li>
+<li><b class="n">新 9</b><div>点一下施工现场就暂停，再点一下继续。暂停以后滚走再回来，还是停着。</div></li>
+<li><b class="n">新 10</b><div>减弱动态效果（reduced motion）时只有一个静止画面，三句话都在，点它没有反应。</div></li>
+<li><b class="n">新 11</b><div>读屏软件读到一句：<b>Little builders at work. Work in progress, under construction, coming soon.</b></div></li>
+  </ol>
+  <h2>改原来的</h2>
+  <ol class="items">
+<li><b class="n">改 1</b><div><code>details-page.md › PG-1</code><div class="was"><span>原来</span><p>The page shows, from top to bottom: the hero, the head, <mark>the article once it is written</mark>, more from, then the way back.</p></div><div class="now"><span>改成</span><p>从上到下：hero、head、<mark>文章，还没写完时是施工现场</mark>、more from、way back。</p></div></div></li>
+<li><b class="n">改 2</b><div><code>details-page.md › PG-2</code><div class="was"><span>原来</span><p><mark>The head, the article and more from</mark> sit in the column, their left and right edges shared. The hero isn’t in the column (PG-4):</p></div><div class="now"><span>改成</span><p><mark>head、文章或施工现场、more from</mark> 都在 column 里，左右边对齐；hero 不在 column 里（PG-4）。PG-2-1、PG-2-2 不变。</p></div></div></li>
+<li><b class="n">改 3</b><div><code>details-page.md › FW-1</code><div class="was"><span>原来</span><p>On a phone, fireworks never go off on <mark>the hero, the head, the article or more from</mark> (<code>design/specs/common/page-skeleton.md › FW-7-2</code>).</p></div><div class="now"><span>改成</span><p>手机上，烟花不在 <mark>hero、head、文章、施工现场、more from</mark> 上放。</p></div></div></li>
+<li><b class="n">改 4</b><div><code>common/page-skeleton.md › MO-5</code><div class="was"><span>原来</span><p>Pressing the seal fades every colour on the page, <mark>the fireworks aside</mark>, to the new theme together, over about 0.45 seconds.</p></div><div class="now"><span>改成</span><p>按印章时，整页颜色一起用约 0.45 秒淡到新主题，<mark>烟花和施工现场除外，它们立刻换色</mark>。MO-5-1、MO-5-2 不变。</p></div></div></li>
+<li><b class="n">改 5</b><div><code>details-page.md › J1-5</code><div class="was"><span>原来</span><p>scroll to Projects and click View more on the second project’s box (<code>design/specs/projects-section.md › A1</code>): <mark>its detail page opens</mark>. More from shows the other three projects under its heading for Projects</p></div><div class="now"><span>改成</span><p>滚到 Projects，点第二个项目盒子的 View more：<mark>它的详情页打开，文章的位置是施工现场</mark>。More from 照旧。J2-5 在手机上走同一步。</p></div></div></li>
+  </ol>
+  <h2>不用改</h2>
+  <ul><li><code>details-page.md › PG-3-1</code>、<code>PG-3-2</code>：没有文章时，信息行只写 Updated 和日期，不写阅读时间。</li>
+  <li><code>details-page.md › PG-4</code>：hero 的大小跟有没有文章无关。</li>
+  <li><code>details-page.md › MORE-1</code> 到 <code>MORE-3</code>、<code>BACK-1</code>、<code>BACK-2</code>：没写完的页面一样有 more from 和 way back。</li>
+  <li><code>common/page-skeleton.md › MO-9</code>、<code>MO-10</code>：说的是背景烟花，施工现场自己的停和动在新 7 到新 10。</li></ul>
 </div></section>
 
 </div>
