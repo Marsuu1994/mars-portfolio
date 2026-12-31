@@ -153,22 +153,17 @@ mark{color:inherit;background:none;text-decoration:underline;text-decoration-col
   <ul><li>背景烟花：canvas、铅笔线（一遍实线加一遍淡线）、最多每秒 60 帧，窗口失焦就停。这里用同一种线，B 里放的烟花也照它的画法。</li></ul>
 </div></section>
 <section class="pane" id="p-outline"><div class="doc">
-  <div class="kicker">大纲</div><h1 class="top">Spec 大纲（按推荐的 A 写，选了别的再换）</h1>
+  <div class="kicker">大纲</div><h1 class="top">Spec 大纲（按推荐的 A 写，B、C 也一样）</h1>
   <h2>Context</h2>
-  <ul><li>施工现场（building site）：文章还没写完的详情页上，放在文章位置的一段动画。</li><li>砸桩（hit）：夯锤拉起、落下、桩下沉一截，算一次。</li></ul>
+  <ul><li>施工现场（building site）：文章还没写完的详情页上，放在文章位置的一段动画。它跟插图一样是给人看的画面：里面画了什么、怎么动，看「设计」，这里只写它的行为。</li></ul>
   <h2>新加的</h2>
   <ol class="items">
 <li><b class="n">新 1</b><div>文章还没写完的详情页显示施工现场，写完的不显示。</div></li>
-<li><b class="n">新 2</b><div>三句话一直都看得到：<b>COMING SOON</b>、<b>UNDER CONSTRUCTION</b>、<b>WORK IN PROGRESS</b>。</div></li>
-<li><b class="n">新 3</b><div>现场有谁、有什么：<ul><li>桌面：四人拉绳、两人挖土、两人推车、一个工头，后面有搅拌机和一台吊车；</li><li>手机：三人拉绳、一人挖土、一人推车、一个工头和搅拌机，没有吊车。</li></ul></div></li>
-<li><b class="n">新 4</b><div>每 2 秒砸一次桩：拉绳的人把夯锤吊起来，松手，锤落下，桩往下沉一截。砸下去时附近的人跟着一颠，工头喊一声。</div></li>
-<li><b class="n">新 5</b><div>砸满六次，两个人从左边抬来下一根桩，立到上一根上面，约 7 秒，然后接着砸。一轮 19 秒，头尾相接，没有停顿。</div></li>
-<li><b class="n">新 6</b><div>挖土、推车、搅拌机和警示灯各走各的节奏，不等砸桩。警示灯约 1.25 秒亮一次。</div></li>
-<li><b class="n">新 7</b><div>施工现场有一部分在窗口里时才动；整个滚出去就停在原地，回来接着动。</div></li>
-<li><b class="n">新 8</b><div>读者切到别的窗口或 app 时停在原地，回来接着动。</div></li>
-<li><b class="n">新 9</b><div>点一下施工现场就暂停，再点一下继续。暂停以后滚走再回来，还是停着。</div></li>
-<li><b class="n">新 10</b><div>减弱动态效果（reduced motion）时只有一个静止画面，三句话都在，点它没有反应。</div></li>
-<li><b class="n">新 11</b><div>读屏软件读到一句：<b>Little builders at work. Work in progress, under construction, coming soon.</b></div></li>
+<li><b class="n">新 2</b><div>施工现场有一部分在窗口里时才动，一直循环；整个滚出去就停在原地，回来从停下的地方接着动。</div></li>
+<li><b class="n">新 3</b><div>读者切到别的窗口或 app 时停在原地，回来接着动。</div></li>
+<li><b class="n">新 4</b><div>点一下施工现场就暂停，再点一下继续。暂停以后滚走再回来，还是停着。</div></li>
+<li><b class="n">新 5</b><div>换主题不会让它停下，也不会从头开始。</div></li>
+<li><b class="n">新 6</b><div>减弱动态效果（reduced motion）时它是静止的，点它没有反应。</div></li>
   </ol>
   <h2>改原来的</h2>
   <ol class="items">
@@ -182,7 +177,7 @@ mark{color:inherit;background:none;text-decoration:underline;text-decoration-col
   <ul><li><code>details-page.md › PG-3-1</code>、<code>PG-3-2</code>：没有文章时，信息行只写 Updated 和日期，不写阅读时间。</li>
   <li><code>details-page.md › PG-4</code>：hero 的大小跟有没有文章无关。</li>
   <li><code>details-page.md › MORE-1</code> 到 <code>MORE-3</code>、<code>BACK-1</code>、<code>BACK-2</code>：没写完的页面一样有 more from 和 way back。</li>
-  <li><code>common/page-skeleton.md › MO-9</code>、<code>MO-10</code>：说的是背景烟花，施工现场自己的停和动在新 7 到新 10。</li></ul>
+  <li><code>common/page-skeleton.md › MO-9</code>、<code>MO-10</code>：说的是背景烟花，施工现场自己的停和动在新 2 到新 6。</li></ul>
 </div></section>
 
 </div>
@@ -858,7 +853,8 @@ function closeFull() { full.classList.remove('on'); document.body.style.overflow
 document.querySelectorAll('[data-full]').forEach(b => { b.onclick = () => { openFull(b.dataset.full); full.scrollTop = 0; }; });
 document.getElementById('close').onclick = closeFull;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
-const rebuild = () => { if (innerWidth < 200) return; build(); if (fullP) openFull(fullO); };
+/** Draw every page again, each scene going on from where it was */
+const rebuild = () => { if (innerWidth < 200) return; const was = mounted.map(p => [p.clock, p.paused]), fullWas = fullP && [fullP.clock, fullP.paused]; build(); mounted.forEach((p, i) => { if (was[i]) { [p.clock, p.paused] = was[i]; p.render(); } }); if (fullP) { openFull(fullO); [fullP.clock, fullP.paused] = fullWas; fullP.render(); } };
 const tb = document.getElementById('theme'), themes = ['', 'paper', 'ink'], names = ['跟随系统', '浅色', '深色']; let ti = 0;
 const setTheme = i => { ti = i; if (themes[i]) document.documentElement.dataset.theme = themes[i]; else delete document.documentElement.dataset.theme; tb.textContent = '主题：' + names[i]; rebuild(); };
 tb.onclick = () => setTheme((ti + 1) % 3); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rebuild);
