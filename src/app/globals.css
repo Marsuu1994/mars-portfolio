@@ -40,6 +40,8 @@
   --gold-dark: #6b4e0e;
   --gold: #7a5a12;
   --gold-light: #8f6d16;
+  --builder-gold: #e0b24a;
+  --builder-blue: #7f9db0;
   --rainbow-pink: #d6336c;
   --rainbow-orange: #c94f0a;
   --rainbow-yellow: #a87400;
@@ -75,6 +77,8 @@
     --gold-dark: #c49a3c;
     --gold: #d9b456;
     --gold-light: #f1d993;
+    --builder-gold: #d9b456;
+    --builder-blue: #6f93a8;
     --rainbow-pink: #ff6b9a;
     --rainbow-orange: #ff9a4d;
     --rainbow-yellow: #ffd43b;
@@ -111,6 +115,8 @@
   --gold-dark: #c49a3c;
   --gold: #d9b456;
   --gold-light: #f1d993;
+  --builder-gold: #d9b456;
+  --builder-blue: #6f93a8;
   --rainbow-pink: #ff6b9a;
   --rainbow-orange: #ff9a4d;
   --rainbow-yellow: #ffd43b;

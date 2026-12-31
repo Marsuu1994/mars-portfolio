@@ -18,6 +18,7 @@ import {
   AUTHOR_NAME,
   HOME_LINK_LABEL,
 } from '../src/components/site/page-shell/constants';
+import {SITE_LABEL} from '../src/components/ui/building-site/constants';
 import {DETAIL_GROUPS, detailHref} from '../src/content/details';
 import {
   HOME_PATH,
@@ -263,10 +264,13 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await wayBack(page, WORKBENCH_GROUP.backLabel).click();
     await expectAtSpot(page, spot);
   });
-  await test.step('click View more on the second project’s box: its page opens, with the other three projects', async () => {
+  await test.step('click View more on the second project’s box: its page opens, the building site in the article’s place, with the other three projects', async () => {
     await waitUntilRunning(page);
     spot = await openFromBox(page, PROJECT_SECTION, SECOND_PROJECT.name);
     await expectOpenedAtTop(page, SECOND_PROJECT.cases[0]);
+    await expect(
+      page.getByRole('article').getByRole('button', {name: SITE_LABEL}),
+    ).toBeVisible();
     await expect(
       moreFrom(page, PROJECTS_GROUP.moreHeading).getByRole('link'),
     ).toHaveCount(PROJECTS.length - 1);

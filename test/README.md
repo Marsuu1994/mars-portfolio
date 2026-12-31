@@ -13,6 +13,7 @@ Shared helpers live here in `test/`:
     - `screenCommands.ts`: putting back the page's zoom after a resize.
   - Each page's helpers for finding and measuring its parts.
   - `carouselCards.tsx`: the section cards with three cases each that a box with more than one case is tested on, since no box on the site holds more than one.
+  - `buildingSite.ts`: finds the building site, scrolls it in and out of the window, and reads whether it plays.
   - `movingDrawing.ts`: scrolls any drawing that moves in and out of the window, and reads whether its clock moves on.
 - `homePage.ts`: the home page's e2e fixture and helpers;
 - `widths.ts`: the width below which a page is laid out for a phone, which both layers branch on, and the wide desktop's window;

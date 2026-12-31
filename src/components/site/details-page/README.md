@@ -27,11 +27,14 @@ DetailPage                         the page on the page skeleton
     │   ├── ArticleFigure          a drawing or a picture in the article, framed, with its caption
     │   ├── ArticleCode            a block of code, framed, its long lines scrolling sideways
     │   └── ArticleTable           a table, as wide as the text
+    ├── BuildingSite               a building site, in the article's place until it is written (`../../ui/building-site`)
     ├── MoreDetails                more from: the section's other cases
     └── BackLink
 ```
 
-The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BackLink`. On a click it:
+The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BuildingSite` and `BackLink`.
+
+On a click, `BackLink`:
 
 - reads the spot left from the tab (`../../ui/spot-left`);
 - leads where `design/specs/details-page.md › A1` says.

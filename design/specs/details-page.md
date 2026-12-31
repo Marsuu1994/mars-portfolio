@@ -2,7 +2,7 @@
 
 ## Context
 
-- Detail page: one page for each case a display box shows in the product section (`design/specs/product-section.md`), Projects (`design/specs/projects-section.md`) and Work (`design/specs/work-section.md`). The articles are written one page at a time (`mars-portfolio-archive#14`): until its article is written, a page shows its hero, its head and more from its section.
+- Detail page: one page for each case a display box shows in the product section (`design/specs/product-section.md`), Projects (`design/specs/projects-section.md`) and Work (`design/specs/work-section.md`). The articles are written one page at a time (`mars-portfolio-archive#14`): PG-6 says what a page shows until its article is written.
 - Slug: the last part of a detail page's address. It comes from the name of the case's box, or of the case itself on a product section card, never from the case's title.
 - Not found page: the page the site shows at an address it doesn't have.
 - The case's section: the section of the home page whose box shows the case.
@@ -11,13 +11,14 @@
 - Page skeleton: what a detail page is built on, the header, the sheet, the fireworks, the themes and the seal (`design/specs/common/page-skeleton.md`).
 - Box name: the name on the case's box's seal strip, without a project's stage.
 - Size on the home page: how wide the case's drawing shows in its box on the home page. It changes with the window.
-- Column: the one column the head, the article and more from share.
+- Column: the one column the head, the article or the building site, and more from share.
 - Page - parts, from top to bottom:
   - Hero: the same drawing the case's box shows on the home page, at a size of its own (PG-4). A drawing with a spec of its own plays here as that spec says (`design/specs/drawings/spec-bound-autonomy-drawing.md`, `design/specs/drawings/idea-library-drawing.md`).
   - Head: the box name, the case's title, its description and the info line.
   - Title and description: the ones the case's box shows (`design/specs/common/display-box.md`); the description is the line under the title.
   - Info line: how long the page's article takes to read, and when the page was last updated.
   - Article: the case told in full, in blocks. A block is a paragraph, a heading, a quote, a list, a block of code, a table or a figure.
+  - Building site: a small moving scene of builders at work, in the article's place until the article is written (`design/specs/common/building-site.md`).
   - Figure: a drawing or a picture in the article. A picture is a screenshot or a photo.
   - References: the sources an article cites.
   - More from: the other cases of the case's section, each leading to its own page.
@@ -36,8 +37,9 @@
 
 ## Page
 
-- **PG-1** The page shows, from top to bottom: the hero, the head, the article once it is written, more from, then the way back.
-- **PG-2** The head, the article and more from sit in the column, their left and right edges shared. The hero isn't in the column (PG-4):
+- **PG-1** The page shows, from top to bottom: the hero, the head, the article or the building site (PG-6), more from, then the way back.
+- **PG-6** Until a page's article is written, the building site shows in the article's place. A page whose article is written shows no building site.
+- **PG-2** The head, the article or the building site, and more from sit in the column, their left and right edges shared. The hero isn't in the column (PG-4):
   - **PG-2-1** desktop: the column is on the sheet, in its middle, narrower than the sheet;
   - **PG-2-2** phone: the column is across the screen, with the same margin on its left and its right.
 - **PG-3** The head shows, from top to bottom: the box name after a red dot, then the case's title, the largest text on the page. Under them come the description and the info line.
@@ -112,7 +114,7 @@
 
 ## Fireworks
 
-- **FW-1** On a phone, fireworks never go off on the hero, the head, the article or more from (`design/specs/common/page-skeleton.md › FW-7-2`).
+- **FW-1** On a phone, fireworks never go off on the hero, the head, the article, the building site or more from (`design/specs/common/page-skeleton.md › FW-7-2`).
 
 ## Actions
 
@@ -137,7 +139,7 @@
   - **J1-2** read down the article and click its link to another case (A6): that case's page opens at its top (PG-5-3). Scroll to its end: more from shows the section's other three cases, under its heading for the product section (MORE-1, MORE-2)
   - **J1-3** click the last case under more from (A2): its page opens at its top (PG-5-2)
   - **J1-4** click the way back in the header (A1): the home page opens at the spot left in J1-1, though J1-2 and J1-3 went to other cases (R1)
-  - **J1-5** scroll to Projects and click View more on the second project's box (`design/specs/projects-section.md › A1`): its detail page opens. More from shows the other three projects under its heading for Projects
+  - **J1-5** scroll to Projects and click View more on the second project's box (`design/specs/projects-section.md › A1`): its detail page opens, with the building site in the article's place (PG-6). More from shows the other three projects under its heading for Projects
   - **J1-6** click the way back at the page's end (A1): the home page opens at the spot left in J1-5. Scroll to Work and click View more on the second box (`design/specs/work-section.md › A1`): its case's detail page opens, and more from shows Work's other two cases under its heading for Work
   - **J1-7** click the brand (A3): the home page opens at its top
   - **J1-8** open a Work case's detail page from its address and click the way back (A1): the home page opens with Work's title just below the header
