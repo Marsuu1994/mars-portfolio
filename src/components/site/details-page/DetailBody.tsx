@@ -1,3 +1,4 @@
+import {BuildingSite} from '@/components/ui/building-site/BuildingSite';
 import {classNames} from '@/components/ui/classNames';
 import type {DetailPageContent} from '@/content/details';
 import {ArticleBody} from './ArticleBody';
@@ -15,8 +16,8 @@ interface DetailBodyProps extends DetailPageContent {
 
 /**
  * What a detail page shows on its sheet: the case's drawing on top, then one
- * column with the head, the case's article once it is written, the section's
- * other cases and the way back.
+ * column with the head, the case's article, or a building site until it is
+ * written, the section's other cases and the way back.
  */
 export const DetailBody = ({
   entry: {boxName, displayCase, stage},
@@ -45,7 +46,13 @@ export const DetailBody = ({
           updated={updated}
           minutes={article && readingMinutes(article.body)}
         />
-        {article && <ArticleBody article={article} />}
+        {article ? (
+          <ArticleBody article={article} />
+        ) : (
+          <div className="mt-7">
+            <BuildingSite />
+          </div>
+        )}
       </article>
       <div className={classNames(DETAIL_COLUMN, 'mt-16')}>
         <MoreDetails heading={moreHeading} entries={others} />

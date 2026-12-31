@@ -1,10 +1,5 @@
-import {
-  DRAW_MARGIN,
-  FIREWORK_OPACITY,
-  FIREWORK_SIZE,
-  FRAME_MS,
-} from './constants';
-import {planFrame} from '../frameRate';
+import {DRAW_MARGIN, FIREWORK_OPACITY, FIREWORK_SIZE} from './constants';
+import {FRAME_MS, cancelFrame, planFrame, requestFrame} from '../frameRate';
 import {drawFirework} from './drawFirework';
 import {
   type Firework,
@@ -35,20 +30,6 @@ interface EngineStart {
   /** Asks the page for its layout, which comes back through `layout()` */
   requestLayout: () => void;
 }
-
-/**
- * The frame loop's clock: the screen's frames where the worker has them,
- * else a timer at the most frames a second.
- */
-const requestFrame = (callback: (timestamp: number) => void) =>
-  typeof requestAnimationFrame === 'function'
-    ? requestAnimationFrame(callback)
-    : self.setTimeout(() => callback(performance.now()), FRAME_MS);
-
-const cancelFrame = (frame: number) => {
-  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame);
-  else self.clearTimeout(frame);
-};
 
 /**
  * Runs the pencil fireworks on `canvases`, in the worker that draws them.

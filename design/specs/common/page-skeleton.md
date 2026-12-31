@@ -66,7 +66,7 @@
   - **MO-4-2** phone: pointing does nothing;
   - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
   - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
-- **MO-5** Pressing the seal fades every colour on the page, the fireworks aside, to the new theme together, over about 0.45 seconds.
+- **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. The fireworks and the building site (`design/specs/common/building-site.md`) don't fade: they change to the new theme's colours at once.
   - **MO-5-1** Reduced motion: the theme switches at once.
   - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
 - **MO-6** The seal's hint (TH-3) fades in over about 0.2 seconds, and fades out the same way when it goes.

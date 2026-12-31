@@ -9,10 +9,17 @@ import {SECTION_CARDS} from '@/content/productSection';
 import {PROJECTS} from '@/content/projectsSection';
 import {WORK_STAGES} from '@/content/workSection';
 import {
+  buildingSite,
+  buildingSitePicture,
+  pixelsChanged,
+} from '../../../../test/component/buildingSite';
+import {
   boxOf,
   drawnPixels,
+  fireworksPixels,
   header,
   isPhone,
+  leaveWindow,
   maxScroll,
   nextFrames,
   pageIsInk,
@@ -20,6 +27,7 @@ import {
   resolveColour,
   scrollToInstantly,
   seal,
+  transitionsOnPage,
 } from '../../../../test/component/homePage';
 import {resizeWindow} from '../../../../test/component/resizeWindow';
 import {resizeToDesktop} from '../../../../test/component/wideDesktop';
@@ -85,8 +93,8 @@ const renderDetailPage = (slug: string) =>
 
 const head = () => document.querySelector('article > header') as HTMLElement;
 const hero = () => document.querySelector('main figure') as HTMLElement;
-/** The article, right under the head; none until it is written */
-const articleBody = () => head().nextElementSibling as HTMLElement | null;
+/** The article, right under the head, or what stands in its place until it is written */
+const articleBody = () => head().nextElementSibling as HTMLElement;
 /** A block's text as the page shows it, without its marks */
 const shownText = (text: string) =>
   inlineRuns(text)
@@ -236,6 +244,43 @@ const expectHeroCapped = async () => {
   expect(capped).toBeGreaterThan(0);
 };
 
+/** Fireworks go off beside the sheet on desktop; on a phone never on what the page keeps them off, the article or what stands in its place included (FW-1) */
+const expectFireworksKeepOff = async ({
+  slug,
+  moreHeading,
+}: typeof WRITTEN_PAGE) => {
+  await renderDetailPage(slug);
+  if (isPhone()) await scrollToInstantly(maxScroll());
+  await expect.poll(() => drawnPixels(), {timeout: 5000}).toBeGreaterThan(0);
+  const keptOff = () => [
+    header(),
+    head(),
+    hero(),
+    articleBody(),
+    moreFrom(moreHeading),
+  ];
+  for (const top of [0, maxScroll() / 2, maxScroll()]) {
+    await scrollToInstantly(top);
+    for (let frame = 0; frame < 30; frame++) {
+      await nextFrames(3);
+      if (isPhone()) {
+        for (const part of keptOff())
+          expect(await drawnPixels(boxOf(part))).toBe(0);
+      } else {
+        const {left, width} = boxOf(sheet());
+        expect(
+          await drawnPixels({
+            left,
+            top: 0,
+            width,
+            height: window.innerHeight,
+          }),
+        ).toBe(0);
+      }
+    }
+  }
+};
+
 describe('detail page', () => {
   it('details-page:HD-1 details-page:A3 page-skeleton:HD-1 page-skeleton:HD-2 page-skeleton:HD-2-1 page-skeleton:HD-2-2 the header shows the brand, leading home, a thin upright line, the way back and the seal, left to right, on desktop and on a phone, and stays at the top while scrolling; the brand has Mars beside its red dot on desktop and only the dot on a phone', async () => {
     await renderDetailPage(PROJECT_PAGE.slug);
@@ -314,7 +359,7 @@ describe('detail page', () => {
     ]) {
       const {body, references} = detailPageOf(slug)!.article!;
       const {unmount} = await renderDetailPage(slug);
-      const shown = Array.from(articleBody()!.children);
+      const shown = Array.from(articleBody().children);
       const texts = body.flatMap(block => {
         switch (block.kind) {
           case ArticleBlockKind.Paragraph:
@@ -357,7 +402,7 @@ describe('detail page', () => {
   it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 every figure is framed and as wide as the column; a picture has its caption centred under it, a drawing has none, is still and ignores a click', async () => {
     await renderDetailPage(WRITTEN_PAGE.slug);
     const {left: columnLeft, width: columnWidth} = boxOf(head());
-    const figures = Array.from(articleBody()!.querySelectorAll('figure'));
+    const figures = Array.from(articleBody().querySelectorAll('figure'));
     expect(figures).toHaveLength(
       BODY.filter(({kind}) =>
         [ArticleBlockKind.Drawing, ArticleBlockKind.Picture].includes(kind),
@@ -392,13 +437,13 @@ describe('detail page', () => {
 
   it('details-page:TEXT-1 details-page:TEXT-3 details-page:A6 words in the article are bold, italic or an underlined link, which opens another case’s page in the same tab, or a source on another site in a new one', async () => {
     await renderDetailPage(WRITTEN_PAGE.slug);
-    const bold = articleBody()!.querySelector('strong')!;
+    const bold = articleBody().querySelector('strong')!;
     expect(Number(getComputedStyle(bold).fontWeight)).toBeGreaterThan(
       Number(getComputedStyle(bold.parentElement!).fontWeight),
     );
-    const italic = articleBody()!.querySelector('em')!;
+    const italic = articleBody().querySelector('em')!;
     expect(getComputedStyle(italic).fontStyle).toBe('italic');
-    const links = Array.from(articleBody()!.querySelectorAll('a'));
+    const links = Array.from(articleBody().querySelectorAll('a'));
     // Both kinds are in this article
     expect(new Set(links.map(link => link.target))).toEqual(
       new Set(['', '_blank']),
@@ -420,7 +465,7 @@ describe('detail page', () => {
   it('details-page:TEXT-1 details-page:TEXT-2 words of code in the article are in a typewriter face, every letter as wide as the next', async () => {
     setTypewriterFace();
     await renderDetailPage(CODE_PAGE.slug);
-    const words = articleBody()!.querySelector('p code')!;
+    const words = articleBody().querySelector('p code')!;
     expect(isTypewriterFace(words)).toBe(true);
     // The words around them aren't
     expect(isTypewriterFace(words.parentElement!)).toBe(false);
@@ -433,7 +478,7 @@ describe('detail page', () => {
     ]) {
       const {unmount} = await renderDetailPage(slug);
       const listShown =
-        articleBody()!.querySelector<HTMLOListElement>(selector)!;
+        articleBody().querySelector<HTMLOListElement>(selector)!;
       const items = Array.from(listShown.children);
       expect(items.length).toBeGreaterThan(1);
       items.forEach((item, index) => {
@@ -492,7 +537,7 @@ describe('detail page', () => {
   it('details-page:TBL-1 details-page:TBL-2 details-page:TBL-3 details-page:TBL-4 a table is as wide as the column, its columns side by side under a bolder first row, and long text wraps', async () => {
     await renderDetailPage(CODE_PAGE.slug);
     const {left: columnLeft, width: columnWidth} = boxOf(head());
-    const table = articleBody()!.querySelector('table')!;
+    const table = articleBody().querySelector('table')!;
     const {left, width} = boxOf(table);
     expect(Math.abs(left - columnLeft)).toBeLessThan(1);
     expect(Math.abs(width - columnWidth)).toBeLessThan(1);
@@ -531,43 +576,99 @@ describe('detail page', () => {
     await expect.poll(pageIsInk).toBe(false);
   });
 
-  it('details-page:PG-1 details-page:PG-2 details-page:PG-2-1 details-page:PG-2-2 the hero, the head, the article once it is written, more from and the way back sit top to bottom; the head, the article and more from share one column: on desktop narrower than the sheet, in its middle; on a phone with the same margin on either side', async () => {
-    const {unmount} = await renderDetailPage(PROJECT_PAGE.slug);
-    // Its article isn't written yet
-    expect(articleBody()).toBeNull();
-    await unmount();
-    await renderDetailPage(WRITTEN_PAGE.slug);
-    const end = endWayBack(WRITTEN_PAGE.sectionHref);
-    const parts = [
-      hero(),
-      head(),
-      articleBody()!,
-      moreFrom(WRITTEN_PAGE.moreHeading),
-      end,
-    ].map(part => part.getBoundingClientRect());
-    // Each under the one before
-    for (let index = 1; index < parts.length; index++)
-      expect(parts[index].top).toBeGreaterThanOrEqual(parts[index - 1].bottom);
-    const [, {left: columnLeft, right: columnRight}, article, more, back] =
-      parts;
-    expect(Math.abs(article.left - columnLeft)).toBeLessThan(1);
-    expect(Math.abs(article.right - columnRight)).toBeLessThan(1);
-    expect(Math.abs(more.left - columnLeft)).toBeLessThan(1);
-    expect(Math.abs(more.right - columnRight)).toBeLessThan(1);
-    expect(Math.abs(back.left - columnLeft)).toBeLessThan(1);
-    const rightMargin = window.innerWidth - columnRight;
-    if (isPhone()) {
-      expect(Math.abs(columnLeft - rightMargin)).toBeLessThan(1);
-      expect(columnLeft).toBeGreaterThan(8);
-    } else {
-      const {left: sheetLeft, right: sheetRight} =
-        sheet().getBoundingClientRect();
-      // Narrower than the sheet, with as much room on either side
-      expect(columnLeft - sheetLeft).toBeGreaterThan(50);
-      expect(
-        Math.abs(columnLeft - sheetLeft - (sheetRight - columnRight)),
-      ).toBeLessThan(1);
+  it('details-page:PG-1 details-page:PG-2 details-page:PG-2-1 details-page:PG-2-2 the hero, the head, the article or the building site, more from and the way back sit top to bottom; the head, the article or the building site, and more from share one column: on desktop narrower than the sheet, in its middle; on a phone with the same margin on either side', async () => {
+    const pages = [
+      {detail: WRITTEN_PAGE, body: articleBody},
+      {
+        detail: PROJECT_PAGE,
+        body: () => buildingSite().element() as HTMLElement,
+      },
+    ];
+    for (const {detail, body} of pages) {
+      const {slug, sectionHref, moreHeading} = detail;
+      const {unmount} = await renderDetailPage(slug);
+      const parts = [
+        hero(),
+        head(),
+        body(),
+        moreFrom(moreHeading),
+        endWayBack(sectionHref),
+      ].map(part => part.getBoundingClientRect());
+      // Each under the one before
+      for (let index = 1; index < parts.length; index++)
+        expect(parts[index].top).toBeGreaterThanOrEqual(
+          parts[index - 1].bottom,
+        );
+      const [, {left: columnLeft, right: columnRight}, middle, more, back] =
+        parts;
+      expect(Math.abs(middle.left - columnLeft)).toBeLessThan(1);
+      expect(Math.abs(middle.right - columnRight)).toBeLessThan(1);
+      expect(Math.abs(more.left - columnLeft)).toBeLessThan(1);
+      expect(Math.abs(more.right - columnRight)).toBeLessThan(1);
+      expect(Math.abs(back.left - columnLeft)).toBeLessThan(1);
+      const rightMargin = window.innerWidth - columnRight;
+      if (isPhone()) {
+        expect(Math.abs(columnLeft - rightMargin)).toBeLessThan(1);
+        expect(columnLeft).toBeGreaterThan(8);
+      } else {
+        const {left: sheetLeft, right: sheetRight} =
+          sheet().getBoundingClientRect();
+        // Narrower than the sheet, with as much room on either side
+        expect(columnLeft - sheetLeft).toBeGreaterThan(50);
+        expect(
+          Math.abs(columnLeft - sheetLeft - (sheetRight - columnRight)),
+        ).toBeLessThan(1);
+      }
+      await unmount();
     }
+  });
+
+  it('details-page:PG-6 the building site shows in the article’s place on every page whose article isn’t written, and on none whose article is', async () => {
+    let written = 0;
+    let unwritten = 0;
+    for (const slug of ALL_SLUGS) {
+      const {unmount} = await renderDetailPage(slug);
+      const sites = buildingSite().elements();
+      if (detailPageOf(slug)!.article) {
+        written++;
+        expect(sites).toHaveLength(0);
+      } else {
+        unwritten++;
+        expect(sites).toHaveLength(1);
+        // Right under the head, where the article goes
+        expect(articleBody().contains(sites[0])).toBe(true);
+        expect(boxOf(sites[0]).height).toBeGreaterThan(100);
+      }
+      await unmount();
+    }
+    expect(written).toBeGreaterThan(0);
+    expect(unwritten).toBeGreaterThan(0);
+  });
+
+  it('page-skeleton:MO-5 pressing the seal changes the fireworks and the building site to the new theme’s colours at once, while the rest of the page fades', async () => {
+    await renderDetailPage(PROJECT_PAGE.slug);
+    if (isPhone()) await scrollToInstantly(maxScroll());
+    await expect.poll(() => drawnPixels(), {timeout: 5000}).toBeGreaterThan(0);
+    // Both stand still, so only the theme changes what they show
+    await leaveWindow();
+    await nextFrames(3);
+    const picturesNow = async () => [
+      await fireworksPixels(),
+      buildingSitePicture(),
+    ];
+    const before = await picturesNow();
+    // A click from the page itself: a real one would bring the window its focus back
+    (seal().element() as HTMLElement).click();
+    await nextFrames(4);
+    // The page is still fading
+    expect(transitionsOnPage().length).toBeGreaterThan(0);
+    const atOnce = await picturesNow();
+    await expect.poll(() => transitionsOnPage().length).toBe(0);
+    const after = await picturesNow();
+    before.forEach((picture, index) => {
+      expect(pixelsChanged(picture, atOnce[index])).toBeGreaterThan(0);
+      expect(pixelsChanged(atOnce[index], after[index])).toBe(0);
+    });
   });
 
   it('details-page:PG-3 details-page:PG-3-1 details-page:PG-3-2 the head shows the box name after a red dot, the title as the largest text on the page, the description, and the info line between two thin lines with the day the page was last updated, after how long its article takes to read once it is written, and no author', async () => {
@@ -714,36 +815,11 @@ describe('detail page', () => {
   });
 
   it('details-page:FW-1 page-skeleton:FW-7-1 page-skeleton:FW-7-2 fireworks go off only beside the sheet on desktop, and on a phone never on the hero, the head, the article, more from or the header', async () => {
-    await renderDetailPage(WRITTEN_PAGE.slug);
-    if (isPhone()) await scrollToInstantly(maxScroll());
-    await expect.poll(() => drawnPixels(), {timeout: 5000}).toBeGreaterThan(0);
-    const keptOff = () => [
-      header(),
-      head(),
-      hero(),
-      articleBody()!,
-      moreFrom(WRITTEN_PAGE.moreHeading),
-    ];
-    for (const top of [0, maxScroll() / 2, maxScroll()]) {
-      await scrollToInstantly(top);
-      for (let frame = 0; frame < 30; frame++) {
-        await nextFrames(3);
-        if (isPhone()) {
-          for (const part of keptOff())
-            expect(await drawnPixels(boxOf(part))).toBe(0);
-        } else {
-          const {left, width} = boxOf(document.querySelector('main')!);
-          expect(
-            await drawnPixels({
-              left,
-              top: 0,
-              width,
-              height: window.innerHeight,
-            }),
-          ).toBe(0);
-        }
-      }
-    }
+    await expectFireworksKeepOff(WRITTEN_PAGE);
+  }, 25_000);
+
+  it('details-page:FW-1 on a page whose article isn’t written, fireworks on a phone never go off on the building site either', async () => {
+    await expectFireworksKeepOff(PROJECT_PAGE);
   }, 25_000);
 
   it('details-page:MORE-2-1 drawings of different shapes under more from sit in frames of one height, so their box names line up on desktop', async () => {
