@@ -53,9 +53,6 @@ h1.top{font-size:22px;line-height:1.35;margin:0 0 4px;font-weight:600}
 .btn:active{transform:scale(.97)}
 .opt{margin-top:44px;border-top:1px solid var(--hairline);padding-top:22px}
 .opt h2{font-size:19px;line-height:1.35;margin:0;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.tag{font:500 11px 'Geist Mono','PingFang SC',monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--accent-text);color:var(--accent-text);white-space:nowrap}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);max-width:1000px}
-.pc div{padding-left:18px;position:relative}.pc div::before{content:'+';position:absolute;left:2px;color:var(--ink-muted)}.pc div.con::before{content:'–'}
 .pair{display:flex;gap:28px;margin-top:16px;align-items:flex-start;flex-wrap:wrap}
 .cap{font:500 11px 'Geist Mono','PingFang SC',monospace;letter-spacing:.04em;color:var(--ink-muted);margin-bottom:6px}
 .fit{position:relative;overflow:hidden}
@@ -75,9 +72,6 @@ h1.top{font-size:22px;line-height:1.35;margin:0 0 4px;font-weight:600}
 .dp .scene{margin-top:28px;position:relative}
 .dp canvas{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dp .mo{margin-top:40px;border-top:1px solid var(--hairline);padding:32px 0 26px;font-size:18px;font-weight:600}
-.dp .word{display:inline-block;transform-origin:0 88%}
-.dp .over{position:absolute;left:0;top:0;pointer-events:none}
-.dp .crawl{height:132px}
 /* full page */
 #full{position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--desk);display:none;-webkit-overflow-scrolling:touch}
 #full.on{display:block}
@@ -88,7 +82,7 @@ h1.top{font-size:22px;line-height:1.35;margin:0 0 4px;font-weight:600}
 #full .hd .btn{margin-left:auto}
 #full .hero{width:var(--hw)}
 @media (max-width:900px){#full .sheet{padding:0 16px 90px}#full .hd{height:50px;padding:0 16px}}
-@media (max-width:640px){.wrap{padding:20px 14px 32px}.pc{grid-template-columns:1fr}.pair{gap:18px}.pair .d1{order:2}}
+@media (max-width:640px){.wrap{padding:20px 14px 32px}.pair{gap:18px}.pair .d1{order:2}}
 /* docs */
 .doc{max-width:800px}.doc h2{font-size:18px;border-top:1px solid var(--hairline);padding-top:20px;margin:28px 0 6px}.doc h2:first-of-type{border:0;padding-top:0}.doc h3{font-size:15px;margin:18px 0 2px}
 .doc li{margin:4px 0}.doc ul{padding-left:20px;margin:6px 0}.doc a{color:inherit;text-underline-offset:3px}
@@ -106,33 +100,29 @@ mark{color:inherit;background:none;text-decoration:underline;text-decoration-col
 <body>
 <div class="wrap">
 <section class="pane on" id="p-design">
-  <div class="kicker">Detail pages · 施工现场 · round 1</div>
-  <h1 class="top">没写完的详情页：四种施工现场</h1>
-  <p class="lede">都用 canvas 现画，跟站点的烟花同一支铅笔。点动画可以暂停，点「全屏看」放进整页里看。</p>
-  <div class="bar"><button class="btn" id="theme">主题：跟随系统</button><select class="sel" id="case" aria-label="换一个详情页"></select></div>
-  <article class="opt" id="opt-a"><h2>A · 打桩队<span class="tag">推荐</span><button class="btn" data-full="a">全屏看</button></h2>
-   <p class="lede">一队人拉绳把夯锤吊起来，松手砸下去，桩往下沉一截，地面跟着一震。旁边有人挖坑、推车运土，工头拿喇叭喊号子。桩永远打不完，所以循环没有接缝。</p><div class="pc"><div>最贴你说的「打地基、打桩」，三句话一直都看得见</div><div>每两秒一次砸桩，节奏最强，最热闹</div><div class="con">跟文章本身没有直接关系，是一个通用的工地</div></div>
-   <div class="pair"><div class="d1" style="flex:0 1 762px;min-width:min(100%,560px)"><div class="cap">桌面 · 正文宽 680</div><div class="fit" data-o="a" data-w="desk"><div class="frame desk"></div></div></div><div style="flex:0 1 390px;min-width:min(100%,340px)"><div class="cap">手机 · 390</div><div class="fit" data-o="a" data-w="phone"><div class="frame phone"></div></div></div></div></article>
-  <article class="opt" id="opt-b"><h2>B · 把字盖起来<button class="btn" data-full="b">全屏看</button></h2>
-   <p class="lede">COMING SOON 十个字母一个个运进来：吊车吊、两人抬、推着走，O 是滚进来的。拼好以后刷成红漆，站点的烟花在头顶放起来，然后像骨牌一样倒掉重来。</p><div class="pc"><div>有起承转合，完工时用的就是站点自己的烟花</div><div>字就是建筑，画面最简洁</div><div class="con">一轮 25 秒，大半时间里 COMING SOON 没拼完；下面的警示带先把意思说清</div></div>
-   <div class="pair"><div class="d1" style="flex:0 1 762px;min-width:min(100%,560px)"><div class="cap">桌面 · 正文宽 680</div><div class="fit" data-o="b" data-w="desk"><div class="frame desk"></div></div></div><div style="flex:0 1 390px;min-width:min(100%,340px)"><div class="cap">手机 · 390</div><div class="fit" data-o="b" data-w="phone"><div class="frame phone"></div></div></div></div></article>
-  <article class="opt" id="opt-c"><h2>C · 砌文章<button class="btn" data-full="c">全屏看</button></h2>
-   <p class="lede">在脚手架上盖的就是这篇文章：写标题、一行一行滚出正文、把插图吊上去，最后一枚大印章盖下 COMING SOON，再扫干净重来。</p><div class="pc"><div>跟「文章还没写完」最贴，像在看文章被写出来</div><div>大印章呼应站点右上角的印</div><div class="con">占的高度最多；印章盖下来之前，看不到 COMING SOON</div></div>
-   <div class="pair"><div class="d1" style="flex:0 1 762px;min-width:min(100%,560px)"><div class="cap">桌面 · 正文宽 680</div><div class="fit" data-o="c" data-w="desk"><div class="frame desk"></div></div></div><div style="flex:0 1 390px;min-width:min(100%,340px)"><div class="cap">手机 · 390</div><div class="fit" data-o="c" data-w="phone"><div class="frame phone"></div></div></div></div></article>
-  <article class="opt" id="opt-d"><h2>D · 整页都是工地<button class="btn" data-full="d">全屏看</button></h2>
-   <p class="lede">小人直接在页面真实的元素上干活：站在标题上拉绳，把歪掉的最后一个词拽正，过一会儿又滑下去；信息行底下有人在打桩。标题是真的 HTML，会跟着动。</p><div class="pc"><div>最「直接在 HTML 上」，最出人意料</div><div class="con">会盖住已经写好的标题和说明，读起来受干扰</div><div class="con">九页标题长短不同，每页都要单独对位置，做起来最贵</div></div>
-   <div class="pair"><div class="d1" style="flex:0 1 762px;min-width:min(100%,560px)"><div class="cap">桌面 · 正文宽 680</div><div class="fit" data-o="d" data-w="desk"><div class="frame desk"></div></div></div><div style="flex:0 1 390px;min-width:min(100%,340px)"><div class="cap">手机 · 390</div><div class="fit" data-o="d" data-w="phone"><div class="frame phone"></div></div></div></div></article>
+  <div class="kicker">Detail pages · 施工现场 · final version · decided 2026-12-31</div>
+  <h1 class="top">没写完的详情页：施工现场（打桩队）</h1>
+  <p class="lede">九个没写完的详情页都用这一个，文章写好了就换成文章。点动画可以暂停，点「全屏看」放进整页里看。</p>
+  <div class="bar"><button class="btn" id="theme">主题：跟随系统</button><select class="sel" id="case" aria-label="换一个详情页"></select><button class="btn" data-full>全屏看</button></div>
+  <div class="pair"><div class="d1" style="flex:0 1 762px;min-width:min(100%,560px)"><div class="cap">桌面 · 正文宽 680</div><div class="fit" data-w="desk"><div class="frame desk"></div></div></div><div style="flex:0 1 390px;min-width:min(100%,340px)"><div class="cap">手机 · 390</div><div class="fit" data-w="phone"><div class="frame phone"></div></div></div></div>
 
 </section>
 <section class="pane" id="p-decisions"><div class="doc">
   <div class="kicker">决策</div><h1 class="top">每一轮定了什么</h1>
+  <h2>定档 · 2026-12-31</h2>
+  <p>你说可以定档了。你没有另选模式，所以按推荐的 A 定；其他三个留在这个文件的历史里。</p>
+  <ul><li><b>模式</b>：A · 打桩队。</li>
+  <li><b>九页用同一个</b>：做成一个共用组件，有自己的 spec，详情页直接用它。</li></ul>
+  <h2>Round 2 · 2026-12-31 · 大纲只写行为</h2>
+  <p>动画跟插图一样，里面画了什么、怎么动，不写进大纲；只写暂停、回来接着播这类行为。</p>
   <h2>Round 1 · 2026-12-31 · 四种模式</h2>
-  <p><b>你要的</b>：没写完的详情页放一个施工现场的动画，一群小人匆匆忙忙打地基、打桩；是动画不是图，像烟花那样用 canvas 画；带上 work in progress、under construction、coming soon 三句话。先出几个模式。</p>
-  <h3>等你选</h3>
-  <ul><li><b>用哪一个模式</b>。推荐 A：最贴你的原话，三句话任何时刻都看得见，占的位置也不大。</li>
-  <li><b>九页用同一个，还是换着用</b>。推荐同一个：做一份、测一份；读者一次通常只看一两页，看不出重复。</li></ul>
-  <h3>我先定下、你可以改的</h3>
-  <ul><li>A、B、C 放在正文该在的位置：信息行下面，More from 上面。标题、插图、信息行都不动。</li>
+  <p><b>你要的</b>：没写完的详情页放一个施工现场的动画，一群小人匆匆忙忙打地基、打桩；是动画不是图，像烟花那样用 canvas 画；带上 work in progress、under construction、coming soon 三句话。</p>
+  <h3>没选的三个</h3>
+  <ul><li><b>B · 把字盖起来</b>：COMING SOON 一个字母一个字母运进来，刷漆，放烟花，再倒掉重来。一轮 25 秒，大半时间字没拼完。</li>
+  <li><b>C · 砌文章</b>：在脚手架上写标题、滚正文、吊插图，最后盖章。占的高度最多，盖章之前看不到 COMING SOON。</li>
+  <li><b>D · 整页都是工地</b>：小人在真的标题和信息行上干活。会盖住写好的内容，九页要逐页对位置。</li></ul>
+  <h3>一起定下的</h3>
+  <ul><li>放在正文该在的位置，标题、插图、信息行都不动。</li>
   <li>颜色只用站点自己的：墨线带金边，安全帽是金色，工头和大字是红色，少数背心用一点蓝灰。</li>
   <li>没有声音，没有进度百分比，也不写上线日期：页面不知道的事不说。</li></ul>
   <h3>想过但没画的</h3>
@@ -145,25 +135,29 @@ mark{color:inherit;background:none;text-decoration:underline;text-decoration-col
   <h2>别人怎么做</h2>
   <ul>
    <li><b>挖土小人是老网页的共同记忆。</b>Jason Eppink 收集了 322 个 GeoCities 时代的 under construction GIF，也提到因为太多网站从此没再更新，它后来成了笑话。所以动画要显得真的在干活，而不是挂一块牌子。<a href="https://jasoneppink.com/under-construction/">来源</a></li>
-   <li><b>动效要有目的，不能盖过内容。</b>Apple HIG：Add motion purposefully, supporting the experience without overshadowing it。这是 D 排最后的主要原因。<a href="https://developer.apple.com/design/human-interface-guidelines/motion.md">来源</a></li>
-   <li><b>动效不能是唯一的信息来源。</b>Apple HIG：Make motion optional。所以三句话在静止画面里也读得到，读屏软件读到的是一句文字。<a href="https://developer.apple.com/design/human-interface-guidelines/motion.md">来源</a></li>
+   <li><b>动效要有目的，不能盖过内容。</b>Apple HIG：Add motion purposefully, supporting the experience without overshadowing it。所以动画放在正文的空位里，不碰写好的标题。<a href="https://developer.apple.com/design/human-interface-guidelines/motion.md">来源</a></li>
+   <li><b>动效不能是唯一的信息来源。</b>Apple HIG：Make motion optional。所以三句话在静止画面里也读得到。<a href="https://developer.apple.com/design/human-interface-guidelines/motion.md">来源</a></li>
    <li><b>自动播放超过五秒的动画，要能暂停；一秒内闪烁不超过三次。</b>所以点一下可以暂停，警示灯约 1.25 秒亮一次。<a href="https://web.dev/learn/accessibility/motion?hl=en">来源</a></li>
   </ul>
   <h2>站点里已有的</h2>
-  <ul><li>背景烟花：canvas、铅笔线（一遍实线加一遍淡线）、最多每秒 60 帧，窗口失焦就停。这里用同一种线，B 里放的烟花也照它的画法。</li></ul>
+  <ul><li>背景烟花：canvas、铅笔线（一遍实线加一遍淡线）、最多每秒 60 帧，窗口失焦就停。这里用同一种线。</li></ul>
 </div></section>
 <section class="pane" id="p-outline"><div class="doc">
-  <div class="kicker">大纲</div><h1 class="top">Spec 大纲（按推荐的 A 写，B、C 也一样）</h1>
+  <div class="kicker">大纲</div><h1 class="top">Spec 大纲</h1>
   <h2>Context</h2>
   <ul><li>施工现场（building site）：文章还没写完的详情页上，放在文章位置的一段动画。它跟插图一样是给人看的画面：里面画了什么、怎么动，看「设计」，这里只写它的行为。</li></ul>
   <h2>新加的</h2>
+  <h3>共用组件自己的 spec：<code>common/building-site.md</code></h3>
   <ol class="items">
-<li><b class="n">新 1</b><div>文章还没写完的详情页显示施工现场，写完的不显示。</div></li>
-<li><b class="n">新 2</b><div>施工现场有一部分在窗口里时才动，一直循环；整个滚出去就停在原地，回来从停下的地方接着动。</div></li>
-<li><b class="n">新 3</b><div>读者切到别的窗口或 app 时停在原地，回来接着动。</div></li>
-<li><b class="n">新 4</b><div>点一下施工现场就暂停，再点一下继续。暂停以后滚走再回来，还是停着。</div></li>
-<li><b class="n">新 5</b><div>换主题不会让它停下，也不会从头开始。</div></li>
-<li><b class="n">新 6</b><div>减弱动态效果（reduced motion）时它是静止的，点它没有反应。</div></li>
+<li><b class="n">新 1</b><div>施工现场有一部分在窗口里时才动，一直循环；整个滚出去就停在原地，回来从停下的地方接着动。</div></li>
+<li><b class="n">新 2</b><div>读者切到别的窗口或 app 时停在原地，回来接着动。</div></li>
+<li><b class="n">新 3</b><div>点一下施工现场就暂停，再点一下继续。暂停以后滚走再回来，还是停着。</div></li>
+<li><b class="n">新 4</b><div>换主题不会让它停下，也不会从头开始。</div></li>
+<li><b class="n">新 5</b><div>减弱动态效果（reduced motion）时它是静止的，点它没有反应。</div></li>
+  </ol>
+  <h3>详情页的 spec：<code>details-page.md</code></h3>
+  <ol class="items">
+<li><b class="n">新 6</b><div>文章还没写完的详情页显示施工现场，写完的不显示。</div></li>
   </ol>
   <h2>改原来的</h2>
   <ol class="items">
@@ -177,7 +171,7 @@ mark{color:inherit;background:none;text-decoration:underline;text-decoration-col
   <ul><li><code>details-page.md › PG-3-1</code>、<code>PG-3-2</code>：没有文章时，信息行只写 Updated 和日期，不写阅读时间。</li>
   <li><code>details-page.md › PG-4</code>：hero 的大小跟有没有文章无关。</li>
   <li><code>details-page.md › MORE-1</code> 到 <code>MORE-3</code>、<code>BACK-1</code>、<code>BACK-2</code>：没写完的页面一样有 more from 和 way back。</li>
-  <li><code>common/page-skeleton.md › MO-9</code>、<code>MO-10</code>：说的是背景烟花，施工现场自己的停和动在新 2 到新 6。</li></ul>
+  <li><code>common/page-skeleton.md › MO-9</code>、<code>MO-10</code>：说的是背景烟花，施工现场自己的停和动在新 1 到新 5。</li></ul>
 </div></section>
 
 </div>
@@ -342,19 +336,6 @@ function stripes(pen, x, y, w, h, seed = 1) {
   c.restore();
   pen.rect(x, y, w, h, { seed, w: 1.2 });
 }
-/** A barrier with words on it, standing on gy, and its two lamps */
-function barrier(pen, x, gy, w, words, size = 10) {
-  for (const [lx, s] of [[x + 12, 1], [x + w - 12, 2]]) { pen.line(lx, gy - 34, lx - 5, gy, { seed: s }); pen.line(lx, gy - 34, lx + 5, gy, { seed: s + 4 }); }
-  pen.rect(x, gy - 36, w, 17, { fill: 'card', seed: 3 });
-  pen.text(words, x + w / 2, gy - 24, { font: `600 ${size}px ${MONO}`, space: 0.6 });
-  stripes(pen, x, gy - 16, w, 7, 5);
-}
-function lamps(pen, x, gy, w, t) {
-  [[x + 12, 0], [x + w - 12, 0.5]].forEach(([lx, ph]) => {
-    const on = 0.5 + 0.5 * Math.sin((t * 0.8 + ph) * TAU);
-    pen.circle(lx, gy - 40, 7, { w: 0, fill: 'red', fa: 0.22 * on }); pen.circle(lx, gy - 40, 2.8, { w: 1, fill: 'red', fa: 0.3 + 0.7 * on, halo: false });
-  });
-}
 /** A board on posts */
 function board(pen, x, y, w, h, gy, words, font, colour = 'red', space = 1) {
   for (const px of [x + w * 0.2, x + w * 0.8]) { pen.line(px - 2, y + h, px - 2, gy, { seed: px }); pen.line(px + 2, y + h, px + 2, gy, { seed: px + 1 }); }
@@ -377,24 +358,6 @@ function burst(pen, x, y, age, { n = 9, r = 26, life = 0.5, from = Math.PI, to =
     cx.globalAlpha = base * (1 - u) * 0.8; pen.circle(x + side * d, y - 2 - hash(i) * 7 * out, 2 + 4 * out * hash(seed + i), { w: 1, c: 'muted', halo: false });
   }
   cx.globalAlpha = base;
-}
-/** The site's own pencil firework (src/components/ui/fireworks/), `age` seconds after launch */
-function firework(pen, x, y, age, size, seed, ink) {
-  const rise = 0.42, c = pen.c, hue = hash(seed * 9.7) * 360, dark = hue > 40 && hue < 190;
-  if (age < 0 || age > 1.7) return;
-  const colour = ink ? `hsl(${hue} 65% ${dark ? 60 : 69}%)` : `hsl(${hue} 55% ${dark ? 38 : 47}%)`, base = c.globalAlpha;
-  const o = { c: colour, halo: false, amp: 0.5 };
-  if (age < rise) { const h = easeOut(age / rise), tl = Math.max(0, h - 0.35); pen.line(x + 5 * (1 - tl), y + 46 * (1 - tl), x + 5 * (1 - h), y + 46 * (1 - h), { ...o, w: 1 }); return; }
-  const s = age - rise, open = easeOut(clamp(s / 0.28)), fade = clamp(1 - (s - 0.65) / 0.6), rays = 8 + Math.floor(hash(seed) * 3), turn = hash(seed + 4) * TAU;
-  c.globalAlpha = base * fade;
-  for (let i = 0; i < rays; i++) {
-    const an = turn + (i / rays) * TAU, end = size * (0.82 + hash(seed + i) * 0.18) * open, ca = Math.cos(an), sa = Math.sin(an);
-    pen.line(x + ca * size * 0.26 * open, y + sa * size * 0.26 * open, x + ca * end, y + sa * end, { ...o, w: 1.2, seed: i });
-    if (i % 2) pen.circle(x + ca * size * 1.16 * open, y + sa * size * 1.16 * open, 0.9, { w: 0, fill: colour });
-    const f = easeOut(clamp(s / 0.8)), d = size * (1.1 + (0.5 + hash(seed + i * 2) * 0.5) * f), an2 = an + 0.3;
-    c.globalAlpha = base * fade * (1 - f * 0.5); pen.line(x + Math.cos(an2) * (d - 2.4), y + Math.sin(an2) * (d - 2.4), x + Math.cos(an2) * d, y + Math.sin(an2) * d, { ...o, w: 1, echo: false }); c.globalAlpha = base * fade;
-  }
-  c.globalAlpha = base;
 }
 /** A wheelbarrow and the worker behind it, facing dir */
 function barrow(pen, x, y, { dir, k = 1, dist = 0, load = 1, tip = 0, jolt = 0, vest, hat }) {
@@ -426,16 +389,6 @@ function digger(pen, x, y, t, { dir = 1, k = 1, beat = 1.25, fly = [40, 26], ves
   const f = seg(u, 0.66, 1.0);
   if (f > 0 && f < 1) for (let i = 0; i < 4; i++) { const v = clamp(f * 1.1 - i * 0.03); pen.circle(x + dir * lerp(10, fly[0] + i * 2.5, v), y - 22 * k - fly[1] * 4 * v * (1 - v) + lerp(0, 22 * k + (fly[2] || 0), v), 1.5 - i * 0.2, { w: 0.9, c: 'muted', fill: 'wash', halo: false }); }
 }
-/** Two workers with something long on their shoulders, from x to x + len */
-function carryPair(pen, x, y, len, dist, dir, k, draw, vest = 'card') {
-  const top = y - 21 * k;
-  for (const [i, wx] of [[0, x + len * 0.12], [1, x + len * 0.88]]) { const g = gait((dist + i * 6) / k, 10); man(pen, wx, y, { dir, k, lean: 0.08, feet: g.feet, bob: 0, drop: 0.6, grip: [[wx - 2, top + 1], [wx + dir * 3, top + 1]], vest, hat: 'gold' }); }
-  draw(top);
-}
-function ladder(pen, x, y0, y1, w = 9, seed = 3) {
-  pen.line(x, y0, x, y1, { seed }); pen.line(x + w, y0, x + w, y1, { seed: seed + 1 });
-  for (let y = y0 - 5; y > y1; y -= 7) pen.line(x, y, x + w, y, { w: 1, echo: false, halo: false, seed: y });
-}
 function crane(pen, x, gy, top, tipX, backX) {
   for (let y = gy; y > top + 12; y -= 12) { pen.line(x - 4, y, x + 4, y - 12, { w: 0.8, c: 'muted', halo: false, echo: false }); pen.line(x + 4, y, x - 4, y - 12, { w: 0.8, c: 'muted', halo: false, echo: false }); }
   pen.line(x - 4, gy, x - 4, top, { seed: 1 }); pen.line(x + 4, gy, x + 4, top, { seed: 2 });
@@ -455,7 +408,7 @@ function foreman(pen, x, y, k, beat, dir = 1, shout = 0) {
   }, k);
 }
 
-/* ============ 5. option A: the pile crew ============ */
+/* ============ 5. the building site: the pile crew ============ */
 function sceneFoundation(W, phone) {
   const H = phone ? 336 : 352, gy = H - 118, k = phone ? 1.02 : 1.18;
   const px = phone ? 138 : 318, L = 66, SINK = L / 6, T = 19, top = gy - 176;
@@ -557,227 +510,8 @@ function sceneFoundation(W, phone) {
   };
 }
 
-/* ============ 6. option B: raising the words ============ */
-function sceneWords(W, phone) {
-  const size = phone ? 72 : 78, cap = size * 0.67, slot = phone ? 54 : 58, k = phone ? 0.98 : 1.12;
-  const H = phone ? 366 : 288, gy = H - 44, deck = phone ? gy - 112 : gy, jib = phone ? 40 : 50, T = 25;
-  const rowA = 'COMING', rowB = 'SOON', ax = phone ? (W - 6 * slot) / 2 : 38, bx = phone ? (W - 4 * slot) / 2 : 38 + 6 * slot + 20, mast = W - (phone ? 10 : 16);
-  // [letter, how it comes, when, from which side]
-  const plan = [
-    ['C', 'push', 9.0, -1], ['O', 'roll', 7.2, -1], ['M', 'crane', 4.6, 1], ['I', 'solo', 4.4, -1], ['N', 'pair', 2.2, -1], ['G', 'push', 0.3, -1],
-    ['S', 'crane', 0.2, 1], ['O', 'roll', 3.0, 1], ['O', 'roll', 5.4, 1], ['N', 'push', 7.6, 1],
-  ].map(([ch, how, at, side], i) => ({ ch, how, at, side, i, x: i < 6 ? ax + (i + 0.5) * slot : bx + (i - 5.5) * slot, y: i < 6 ? deck : gy, dur: how === 'crane' ? 3.4 : how === 'solo' ? 2.8 : 3 }));
-  const PAINT = [12.6, 16], PARTY = 16.2, FALL = 21.6;
-  const glyph = (pen, ch, x, y, rot, fill, pivot = 0) => {
-    const c = pen.c, base = c.globalAlpha; c.save(); c.translate(x, y); c.rotate(rot); c.translate(0, pivot);
-    c.font = `700 ${size}px ${SERIF}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
-    c.fillStyle = pen.P.wash; c.fillText(ch, 3, 2.4); c.strokeStyle = pen.P.halo; c.globalAlpha = base * pen.P.haloA * 0.8; c.lineWidth = 5; c.strokeText(ch, 0, 0); c.globalAlpha = base;
-    c.fillStyle = pen.P.card; c.fillText(ch, 0, 0);
-    if (fill > 0) { c.save(); c.beginPath(); c.rect(-60, 4 - (cap + 8) * fill, 120, 200); c.clip(); c.fillStyle = pen.P.red; c.fillText(ch, 0, 0); c.restore(); }
-    c.strokeStyle = pen.P.line; c.lineWidth = 1.5; c.strokeText(ch, 0, 0); c.restore();
-  };
-  return {
-    H, still: 18.4,
-    back(pen) {
-      crane(pen, mast, gy, jib, phone ? 12 : 60, W - 2);
-      pen.line(0, gy, W, gy, { w: 1.7, seed: 5 });
-      if (phone) {
-        pen.line(0, deck, W, deck, { w: 1.6, seed: 6 }); pen.line(0, deck + 5, W, deck + 5, { w: 1, seed: 7 });
-        for (const x of [16, bx - 18, bx + 4 * slot + 18]) { pen.line(x, deck + 5, x, gy, { seed: x }); pen.line(x + 5, deck + 5, x + 5, gy, { seed: x + 1 }); }
-        pen.line(18, gy, bx - 16, deck + 6, { w: 1, c: 'muted', echo: false, halo: false });
-      }
-      // hazard tape along the front
-      const y = gy + 14, c = pen.c; pen.poly([[-4, y], [W * 0.5, y + 3], [W + 4, y], [W + 4, y + 18], [W * 0.5, y + 21], [-4, y + 18]], { fill: 'gold', close: true, w: 1.2, amp: 0.4 });
-      const words = phone ? ['UNDER CONSTRUCTION', 'WORK IN PROGRESS'] : ['UNDER CONSTRUCTION', 'WORK IN PROGRESS', 'UNDER CONSTRUCTION'], cell = W / words.length;
-      words.forEach((s, i) => { pen.text(s, (i + 0.5) * cell, y + 14.5, { font: `600 ${phone ? 10.5 : 12}px ${MONO}`, c: '#1b1a18', space: 0.8 }); if (i) for (const o of [-5, 1]) { c.fillStyle = '#1b1a18'; c.beginPath(); c.moveTo(i * cell + o - 3, y + 17); c.lineTo(i * cell + o, y + 17); c.lineTo(i * cell + o + 6, y + 5); c.lineTo(i * cell + o + 3, y + 5); c.fill(); } });
-    },
-    draw(pen, time, ink) {
-      const t = mod(time, T), c = pen.c;
-      const paint = seg(t, ...PAINT), party = t > PARTY && t < FALL;
-      let trolley = mast - 40, hang = jib + 24;
-      // letters, then who moves them
-      const movers = [];
-      for (const p of plan) {
-        const u = seg(t, p.at, p.at + p.dur), start = p.side < 0 ? -50 : W + 50;
-        if (t < p.at) continue;
-        const falling = t - (FALL + p.i * 0.09), fallen = falling > 0 ? easeIn(clamp(falling / 0.55)) : 0;
-        let x = p.x, y = p.y, rot = 0;
-        if (u < 1 && p.how !== 'crane') x = lerp(start, p.x, u);
-        const dist = Math.abs(x - start), dir = -p.side;
-        if (p.how === 'crane') {
-          const go = ease(seg(u, 0, 0.6)), low = ease(seg(u, 0.6, 0.92)), backAt = seg(t, p.at + p.dur, p.at + p.dur + 1);
-          if (u < 1) { x = lerp(mast - 34, p.x, go); y = lerp(jib + 30 + cap, p.y, low); rot = Math.sin(t * 3.2) * 0.09 * (1 - low); }
-          if (t < p.at + p.dur + 1) { trolley = u < 1 ? x : lerp(p.x, mast - 40, ease(backAt)); hang = u < 1 ? y - cap - 4 : lerp(p.y - cap - 4, jib + 24, easeOut(backAt)); }
-          if (u > 0.5 && u < 1) movers.push(() => man(pen, p.x - 34, p.y, { k, lean: 0.05, hands: [[4, -9 - Math.sin(t * 9) * 2], [8, -7 + Math.sin(t * 9) * 2]], vest: 'card' }));
-        }
-        if (p.how === 'roll' && u < 1) rot = ((x - p.x) / (cap / 2));
-        c.save(); c.globalAlpha = 1 - seg(falling, 0.55, 1);
-        if (fallen < 1 || falling < 1) {
-          if (rot && p.how === 'roll') glyph(pen, p.ch, x, y - cap / 2, rot, 0, cap / 2);
-          else if (fallen) { const w = slot * 0.4; pen.at(x + w, y, fallen * 1.25, 1, () => glyph(pen, p.ch, -w, 0, 0, 1)); }
-          else glyph(pen, p.ch, x, y - (party ? jump(t * 0.6, p.i, 3) : 0) - thump(t - p.at - p.dur, p.how === 'crane' ? -3 : 0), rot, paint);
-        }
-        c.restore();
-        if (falling > 0.45) burst(pen, x + 14, y, falling - 0.45, { n: 4, r: 20, seed: p.i, life: 0.6 });
-        if (u >= 1) burst(pen, x, y, t - p.at - p.dur, { n: 6, r: 28, seed: p.i, life: 0.45 });
-        if (p.how === 'crane') continue;
-        // the ones who brought it walk off the way they came
-        const leave = t - p.at - p.dur - 0.35, away = Math.max(0, leave) * 95, half = slot * 0.44;
-        if (leave > 6) continue;
-        movers.push(() => {
-          const one = (off, i, o) => { const wx = x - dir * off; if (u < 1) man(pen, wx, p.y, o(wx, i)); else if (leave <= 0) man(pen, wx, p.y - jump(t, i, 4), { dir, k, hands: [[-6.5, -9.4], [6.5, -9.4]], vest: i % 2 ? 'gold' : 'card' }); else runner(pen, wx - dir * away, p.y, away + i * 5, { dir: -dir, k, vest: i % 2 ? 'gold' : 'card' }); };
-          const g = gait(dist / k, 9);
-          if (p.how === 'push') [half + 8, half + 24].forEach((off, i) => one(off, i, wx => ({ dir, k, lean: 0.5, drop: 1.5, feet: gait((dist + i * 6) / k, 9).feet.map(([a, b]) => [a - 4, b]), hands: [[7.5, 1], [8.5, 3]], vest: i % 2 ? 'gold' : 'card' })));
-          if (p.how === 'roll') one(half + 9, 1, wx => ({ dir, k, lean: 0.32, feet: g.feet, bob: g.bob, hands: [[8, -2 + g.swing * 3], [8, 2 - g.swing * 3]], vest: 'gold' }));
-          if (p.how === 'solo') one(0, 0, wx => ({ dir, k, lean: 0.02, drop: 2.2 + g.bob, feet: g.feet, hands: [[-4, -3], [5, -3]], vest: 'indigo' }));
-          if (p.how === 'pair') [half - 2, -half + 2].forEach((off, i) => one(off, i, wx => ({ dir, k, lean: i ? -0.1 : 0.15, feet: gait((dist + i * 7) / k, 9).feet, hands: [[4, 7], [i ? -5 : 5, 7]], vest: i ? 'card' : 'gold' })));
-        });
-      }
-      hook(pen, trolley, jib, hang); pen.poly([[trolley - 8, hang + 5], [trolley, hang], [trolley + 8, hang + 5]], { w: 1.2, echo: false });
-      movers.forEach(m => m());
-      // painters with long rollers
-      if (t > PAINT[0] - 0.9 && t < PAINT[1] + 0.2) plan.forEach(p => {
-        if (p.i % 2) return; const come = ease(seg(t, PAINT[0] - 0.9, PAINT[0])), x0 = p.x + slot / 2 + 0, sweep = Math.sin(t * 5 + p.i) * slot * 0.75;
-        const y = p.y, tip = [x0 + sweep, y - cap * paint - 2], hx = x0 + sweep * 0.25; c.save(); c.globalAlpha = come;
-        const h1 = [hx + 2, y - 15 * k], h2 = [lerp(hx, tip[0], 0.2), y - 22 * k]; pen.line(h1[0], h1[1], tip[0], tip[1], { w: 1.3, echo: false }); pen.rect(tip[0] - 7, tip[1] - 3, 14, 5, { fill: 'red', w: 1, echo: false });
-        man(pen, hx, y, { k, dir: sweep > 0 ? 1 : -1, feet: gait((sweep * 0.25) / k, 9).feet, grip: [h1, h2], vest: p.i % 4 ? 'card' : 'gold' }); c.restore();
-      });
-      // done: everybody jumps, and the site's fireworks go up
-      if (t > PARTY && t < FALL + 0.9) {
-        // up onto the letters, and off them when they go
-        plan.forEach((p, i) => { if (phone ? i % 2 : i % 3 === 1) return; const flee = Math.max(0, t - FALL - 0.05), leap = seg(t, PARTY + i * 0.03, PARTY + 0.45 + i * 0.03), topY = p.y - cap - 4, x = p.x + (p.ch === 'N' || p.ch === 'M' ? slot * 0.3 : 0); c.save(); c.globalAlpha = seg(leap, 0, 0.3) * (1 - seg(flee, 0.75, 1.1)); const y = flee ? lerp(topY, p.y, easeIn(clamp(flee / 0.3))) : lerp(p.y, topY, easeOut(leap)) - 14 * Math.sin(leap * Math.PI); if (flee) runner(pen, x + flee * 120, y, flee * 120, { k, vest: i % 4 ? 'card' : 'gold', hands: [[-6, -9], [6, -9]] }); else man(pen, x, y - (leap < 1 ? 0 : jump(t, i, 8)), { k, dir: i % 4 ? 1 : -1, hands: [[-6.5, -9.4], [6.5, -9.4]], vest: i % 4 ? 'card' : 'gold', hat: i === 4 ? 'red' : 'gold' }); c.restore(); });
-        for (let i = 0; i < (phone ? 9 : 14); i++) firework(pen, W * (0.06 + 0.86 * hash(i * 2.3 + 1)), (phone ? 24 : 26) + hash(i * 5.1) * (phone ? 70 : 74), t - PARTY - 0.2 - i * (phone ? 0.42 : 0.28), phone ? 13 : 15, i + 1, ink);
-      }
-    },
-  };
-}
 
-/* ============ 7. option C: building the article ============ */
-function sceneArticle(W, phone) {
-  const H = phone ? 396 : 384, gy = H - 22, k = phone ? 0.98 : 1.12, T = 25, step = phone ? 88 : 88;
-  const x0 = phone ? 24 : 40, x1 = W - x0, decks = [gy - 3 * step - 10, gy - 2 * step - 6, gy - step - 2, gy], w = x1 - x0;
-  const figW = phone ? 128 : 214, figH = 66, figX = x1 - figW, STAMP = 15.6, SWEEP = 21.4;
-  // who writes which lines: [deck, from, to, when the first pass starts]
-  const crew = phone
-    ? [[1, x0, x1, 2.6], [2, x0, figX - 14, 5.2], [3, x0, x1, 7.4]]
-    : [[1, x0, x0 + w * 0.49, 2.2], [1, x0 + w * 0.51, x1, 3.0], [2, x0, figX - 18, 4.4], [3, x0, x0 + w * 0.49, 6.4], [3, x0 + w * 0.51, x1, 7.0]];
-  const HANDS = [-34, -21, -8], pass = phone ? 2.3 : 2.1;
-  return {
-    H, still: 18.6,
-    back(pen) {
-      for (const x of [x0 - 14, x1 + 10]) { pen.line(x, 14, x, gy, { seed: x, w: 1.4 }); pen.line(x + 4, 14, x + 4, gy, { seed: x + 1, w: 1 }); }
-      decks.forEach((y, i) => { pen.line(4, y, W - 4, y, { w: i === 3 ? 1.7 : 1.4, seed: i }); if (i < 3) pen.line(4, y + 4, W - 4, y + 4, { w: 0.9, seed: i + 5, a: 0.8 }); });
-      for (let i = 0; i < 3; i++) { const a = i % 2 ? x1 + 12 : x0 - 12, b = i % 2 ? x1 - 8 : x0 + 12; pen.line(a, decks[i + 1], b, decks[i] + 4, { w: 0.8, c: 'muted', halo: false, echo: false }); }
-    },
-    draw(pen, time) {
-      const t = mod(time, T), c = pen.c, hit = t - STAMP, sweepX = lerp(-30, W + 60, seg(t, SWEEP, SWEEP + 2.4)), swept = t > SWEEP;
-      const visible = draw => { c.save(); if (swept) { c.beginPath(); c.rect(sweepX, 0, W * 2, H); c.clip(); } draw(); c.restore(); };
-      const jolt = i => thump(hit - i * 0.03, 6);
-      // the heading, painted letter by letter
-      const fs = phone ? 29 : 38, words = 'Under construction', headU = seg(t, 0.4, 5.2), hy = decks[0] - 13;
-      visible(() => {
-        c.save(); c.font = `600 ${fs}px ${SERIF}`; const hw = c.measureText(words).width; c.beginPath(); c.rect(x0 - 4, 0, 4 + hw * headU, H); c.clip(); pen.text(words, x0, hy, { font: `600 ${fs}px ${SERIF}`, align: 'left' }); c.restore();
-        this.headX = x0 + hw * headU;
-        // the lines of text
-        crew.forEach(([d, a, b, at], i) => HANDS.forEach((h, n) => { const u = seg(t, at + n * pass, at + (n + 1) * pass), back = n % 2, last = n === 2 ? 0.7 : 1; if (u <= 0) return; const e = a + (b - a) * last, y = decks[d] + h * k; const from = back ? lerp(e, a, u) : a, to = back ? e : lerp(a, e, u); pen.line(from, y, to, y, { w: 4, c: 'faint', halo: false, echo: false, amp: 0.7, seed: i * 3 + n, a: 0.85 }); }));
-        // the figure, hauled up from the ground
-        const fu = ease(seg(t, 6.4, 10.4)), fy = lerp(gy - figH - 4, decks[2] - figH - 7, fu), sw = Math.sin(t * 2.6) * 0.05 * (fu > 0 && fu < 1 ? 1 : 0);
-        if (t > 5.8) {
-          c.save(); c.globalAlpha = seg(t, 5.8, 6.3);
-          if (t < 11) { pen.line(figX + figW / 2, decks[1] + 6, figX + figW / 2, fy - 8, { w: 1, echo: false, amp: 0.1 }); pen.poly([[figX + 14, fy], [figX + figW / 2, fy - 9], [figX + figW - 14, fy]], { w: 1, echo: false }); pen.circle(figX + figW / 2, decks[1] + 8, 4, { fill: 'card', w: 1.2 }); }
-          pen.at(figX + figW / 2, fy, sw, 1, () => { pen.rect(-figW / 2, 0, figW, figH, { fill: 'card', seed: 4 }); pen.poly([[-figW * 0.4, figH - 9], [-figW * 0.18, 24], [-figW * 0.04, 42], [figW * 0.12, 16], [figW * 0.4, figH - 9]], { w: 1.2, seed: 7 }); pen.circle(figW * 0.31, 16, 5, { w: 1.2, c: 'red', halo: false }); }); c.restore();
-        }
-      });
-      // the painters
-      if (t > 0 && t < 6.4) { const x = this.headX + 9, up = Math.sin(t * 13) * 5; const g = gait((x - x0) / k, 8); const out = seg(t, 5.7, 6.4); c.save(); c.globalAlpha = 1 - out; const tip = [this.headX, hy - 9 + up]; pen.line(x + 5, decks[0] - 15 * k, tip[0], tip[1], { w: 1.3, echo: false }); pen.circle(tip[0], tip[1], 2, { fill: 'line', w: 0 }); man(pen, x + 5, decks[0], { dir: -1, k, feet: g.feet, grip: [[x + 5, decks[0] - 15 * k], [x + 1, decks[0] - 17 * k]], vest: 'red', hat: 'gold' }); c.restore(); }
-      crew.forEach(([d, a, b, at], i) => {
-        const y = decks[d], end = at + 3 * pass; if (t < at - 0.8 || t > SWEEP + 0.4) return;
-        if (t < at) { man(pen, a - 2, y, { k, hands: [[3, 5], [6, 3]], vest: i % 2 ? 'gold' : 'card' }); return; }
-        const n = Math.min(2, Math.floor((t - at) / pass)), u = seg(t, at + n * pass, at + (n + 1) * pass), e = a + (b - a) * (n === 2 ? 0.7 : 1), back = n % 2, x = back ? lerp(e, a, u) : lerp(a, e, u), dir = back ? -1 : 1;
-        if (t < end) {
-          const g = gait(Math.abs(x - a) / k, 11), roll = [x, y + HANDS[n] * k], h = [x - dir * 7, y - (n === 2 ? 14 : 17) * k];
-          pen.line(h[0], h[1], roll[0], roll[1], { w: 1.2, echo: false }); pen.rect(x - 2.5, roll[1] - 5, 5, 10, { fill: 'card', w: 1.1, echo: false });
-          man(pen, x - dir * 10, y, { dir, k, lean: n === 2 ? 0.35 : 0.15, feet: g.feet, bob: g.bob, grip: [[h[0] - dir * 1, h[1] + 1], [h[0] + dir * 2, h[1] - 1]], vest: i % 2 ? 'gold' : 'card' });
-        } else { const rest = b - 12 - i * 4, xx = Math.min(rest, e - 10 + Math.max(0, t - end) * 60), moving = xx < rest; if (moving) runner(pen, xx, y, xx, { k, vest: i % 2 ? 'gold' : 'card' }); else man(pen, xx, y - jolt(i) - (hit > 0.7 && hit < 4.6 ? jump(t, i, 6) : 0), { dir: -1, k, hands: hit > 0.7 && hit < 4.6 ? [[-6.5, -9.4], [6.5, -9.4]] : [[-2, 7], [3, 7]], vest: i % 2 ? 'gold' : 'card' }); }
-      });
-      // runners bring letters, bricks for the text
-      if (t < STAMP + 0.2) (phone ? [[1, 0, 'A'], [3, 2.1, 'g']] : [[1, 0, 'A'], [2, 1.2, '&'], [3, 2.4, 'g'], [0, 3.1, 'e']]).forEach(([d, o, ch], i) => {
-        const y = decks[d], far = d === 2 ? figX - 30 : d === 0 ? x0 + 420 : x1 - 6, q = shuttle(t + o + 20, -24, far, phone ? 66 : 96, phone ? 84 : 118, 0.5, 0.3), gg = gait(q.dist / k, 11), full = q.st === 'go' || q.st === 'a';
-        if (d === 0 && t < 6.6) return; c.save(); c.globalAlpha = Math.min(seg(t, 0, 0.5), d === 0 ? seg(t, 6.6, 7.2) : 1) * (1 - seg(t, STAMP - 0.5, STAMP + 0.1));
-        man(pen, q.x, y, { dir: q.dir, k, lean: full ? 0.08 : 0.2, feet: gg.feet, bob: gg.bob, hands: full ? [[-4, -8], [5, -8]] : [[-gg.swing * 6, 6.5], [gg.swing * 6, 6.5]], vest: i % 2 ? 'indigo' : 'gold' });
-        if (full) { const by = y - 44 * k - gg.bob; pen.rect(q.x - 7, by, 14, 14, { fill: 'card', w: 1.2, seed: i }); pen.text(ch, q.x, by + 11, { font: `600 12px ${SERIF}` }); } c.restore();
-      });
-      // two haul the figure's rope
-      if (t > 5.8 && t < 11.4) { const p = ease(seg(t, 6.4, 10.4)) * 26, bx = figX - (phone ? 16 : 24); c.save(); c.globalAlpha = 1 - seg(t, 10.9, 11.4); pen.poly([[figX + figW / 2 - 4, decks[1] + 8], [bx - p + 6, gy - 16 * k], [bx - p - 24, gy - 3]], { w: 1, echo: false }); [0, 1].forEach(i => { const x = bx - p - i * 19, g = gait((p + i * 5) / k, 8); man(pen, x, gy, { k, lean: -0.45, drop: 1.2, feet: g.feet.map(([a, b]) => [a + 4, b]), grip: [[x + 8, gy - (15 - i * 3) * k], [x + 4, gy - (13 - i * 3) * k]], vest: i ? 'indigo' : 'card' }); }); c.restore(); }
-      // the sign on its two strings
-      const sx = phone ? W - 92 : W - 132, sw = Math.sin(t * 1.3) * 0.05 + (hit > 0 && hit < 1.5 ? Math.sin(hit * 14) * 0.12 * (1 - hit / 1.5) : 0);
-      pen.at(sx, phone ? -2 : 6, sw, 1, () => { const bw = phone ? 122 : 146; pen.line(-bw * 0.36, 0, -bw * 0.4, 16, { w: 1, echo: false }); pen.line(bw * 0.36, 0, bw * 0.4, 16, { w: 1, echo: false }); pen.rect(-bw / 2, 16, bw, 20, { fill: 'card' }); pen.text('WORK IN PROGRESS', 0, 30, { font: `600 ${phone ? 10 : 12}px ${MONO}`, space: 0.6 }); });
-      // the stamp: the seal comes down, and leaves COMING SOON
-      const cx = W / 2 - (phone ? 6 : 20), cy = decks[1] + 38, bw = phone ? 214 : 300, bh = phone ? 62 : 82, rot = -0.1;
-      if (hit > 0) visible(() => pen.at(cx, cy, rot, 1, () => { const b = c.globalAlpha; pen.rect(-bw / 2, -bh / 2, bw, bh, { fill: 'card', fa: 0.86, w: 3, c: 'red', halo: false, amp: 1.4 }); pen.rect(-bw / 2 + 5, -bh / 2 + 5, bw - 10, bh - 10, { w: 1, c: 'red', halo: false }); pen.text('COMING SOON', 0, (phone ? 28 : 38) * 0.34, { font: `700 ${phone ? 28 : 38}px ${SERIF}`, c: 'red', space: 1 }); c.globalAlpha = b; }));
-      if (t > STAMP - 1.8 && t < STAMP + 1.2) {
-        const y = hit < 0 ? lerp(-90, cy, t < STAMP - 0.35 ? 0.35 * ease(seg(t, STAMP - 1.8, STAMP - 0.8)) : lerp(0.35, 1, easeIn(seg(t, STAMP - 0.35, STAMP)))) : lerp(cy, -110, easeIn(seg(hit, 0.35, 1.1)));
-        pen.at(cx, y, rot, 1, () => { pen.rect(-bw / 2 - 5, -bh / 2 - 4, bw + 10, bh + 8, { fill: 'red', w: 2, seed: 3 }); pen.rect(-22, -bh / 2 - 34, 44, 30, { fill: 'line', w: 1.4 }); pen.circle(0, -bh / 2 - 40, 14, { fill: 'line' }); });
-        pen.line(cx - bh * 0.05 - 5, 0, cx - bh * 0.05 - 5, y - bh / 2 - 52, { w: 1.4, echo: false, amp: 0.1 });
-      }
-      if (hit > 0) { burst(pen, cx - bw / 2, cy, hit, { n: 7, r: 40, from: Math.PI * 0.6, to: Math.PI * 1.4, c: 'red', puffs: false }); burst(pen, cx + bw / 2, cy, hit, { n: 7, r: 40, from: -Math.PI * 0.4, to: Math.PI * 0.4, c: 'red', puffs: false }); }
-      // the sweepers clear every floor, and it starts again
-      if (swept && sweepX < W + 40) decks.forEach((y, i) => { const x = sweepX - 12 - (i % 2) * 6, g = gait(sweepX / k, 11), s = Math.sin(t * 16 + i) * 3; pen.line(x + 5, y - 17 * k, x + 17 + s, y - 3, { w: 1.3, echo: false }); pen.poly([[x + 13 + s, y - 6], [x + 20 + s, y - 6], [x + 25 + s, y], [x + 13 + s, y]], { fill: 'gold', close: true, w: 1.1 }); man(pen, x, y, { k, lean: 0.3, feet: g.feet, bob: g.bob, grip: [[x + 5, y - 17 * k], [x + 9 + s * 0.4, y - 12 * k]], vest: i % 2 ? 'gold' : 'card' }); burst(pen, x + 24, y, mod(t + i * 0.1, 0.4), { n: 0, r: 14, life: 0.4, seed: Math.floor(t * 2.5) + i }); });
-    },
-  };
-}
-
-/* ============ 8. option D: the page itself is the site ============ */
-/** g: where the page's own parts are, in the canvas's own units */
-function scenePage(W, phone, g) {
-  const k = phone ? 0.98 : 1.12, under = phone ? 132 : 132, gy = g.lineY, H = gy + under, T = 12, SLOT = phone ? 50 : 60;
-  const pileX = [0.1, 0.36, 0.64, 0.9].map(u => g.x0 + (g.x1 - g.x0) * u), blockY = gy + 62;
-  const last = g.word, ropeX = g.x1 - (phone ? 10 : 26), hang = [last.right + 4, last.top + 8];
-  /** The crooked word: hauled straight, holds, slips again */
-  const tilt = time => { const t = mod(time, T); if (t < 5.4) { const heave = Math.floor(t / 0.9), u = t / 0.9 - heave; return 1 - (heave + ease(seg(u, 0.1, 0.6))) / 6; } if (t < 9.6) return 0; const s = t - 9.6; return 1 - Math.exp(-s * 5) * Math.cos(s * 13); };
-  return {
-    H, still: 7.4, tilt,
-    hit: time => mod(time, 1.7) - 1.1,
-    back(pen) {
-      soil(pen, g.x0 - 8, g.x1 + 8, gy, H, 6, (x, y) => (y > blockY - 12 && y < blockY + 46) || pileX.some(p => Math.abs(p - x) < 13));
-      const w = g.x1 - g.x0; pen.rect(g.x0, blockY, w, 38, { fill: 'card', w: 1.5, seed: 4 });
-      pen.text('COMING SOON', (g.x0 + g.x1) / 2, blockY + 27.5, { font: `700 ${phone ? 25 : 27}px ${SERIF}`, c: 'red', space: phone ? 2 : 6 });
-      pen.text('WORK IN PROGRESS', (g.x0 + g.x1) / 2, blockY + 58, { font: `600 11px ${MONO}`, c: 'muted', space: 3 });
-      // ladder up to the title
-      if (!phone) ladder(pen, g.x1 - 12, gy, g.capY + 2, 9);
-      const bw = phone ? 142 : 168; barrier(pen, g.x1 - bw - 26, gy, bw, 'UNDER CONSTRUCTION', phone ? 10 : 11.5);
-    },
-    draw(pen, time) {
-      const t = mod(time, T), c = pen.c, hit = this.hit(time), n = Math.floor(time / 1.7) % 4, jolt = x => thump(hit, 3);
-      // piles under the page, hammered one after another
-      pileX.forEach((x, i) => { const on = i === n, sink = on ? easeOut(seg(hit, 0, 0.1)) * 5 - (1 - seg(mod(time, 1.7), 0, 0.3)) * 0 : 0; pen.rect(x - 6, gy + 20 + sink, 12, blockY - gy - 20 - sink, { fill: 'card', seed: i, w: 1.3 }); });
-      // people working in the crawl space under the line
-      pileX.forEach((x, i) => {
-        const on = i === n, u = mod(time, 1.7), up = on ? ease(seg(u, 0.2, 0.9)) * (1 - easeIn(seg(u, 0.98, 1.1))) : 0, wx = x + (i < 2 ? 17 : -17), dir = i < 2 ? -1 : 1, a = lerp(0.25, -1.1, up);
-        const hx = wx + dir * 7, hyy = blockY - 15 * k, tipX = hx + dir * Math.cos(a) * 13, tipY = hyy + Math.sin(a) * 13; pen.line(hx, hyy, tipX, tipY, { w: 1.5, echo: false }); pen.at(tipX, tipY, dir * (a + Math.PI / 2), 1, () => pen.rect(-6, -3, 12, 6, { fill: 'line', w: 1 }));
-        man(pen, wx, blockY - jolt(x), { dir, k: k * 0.92, lean: 0.15 - up * 0.25, feet: [[-4, 0], [4, 0]], grip: [[hx - dir * 1, hyy + 1], [hx + dir * 3, hyy + Math.sin(a) * 3]], vest: i % 2 ? 'gold' : 'card' });
-        if (on) burst(pen, x, gy + 21, hit, { n: 5, r: 14, c: 'red', puffs: false, seed: i });
-      });
-      // the rope on the crooked word: over a pulley above the title, or beside the word when it has a line to itself
-      const down = tilt(time), wy = last.top + 6 + down * 16, pull = (1 - down) * 18, crew = phone ? 2 : 3;
-      const side = g.x1 - last.right > 190 && last.top > g.capY + 10, base = side ? g.wordBase : g.capY - 1;
-      const topX = side ? last.right + 34 : Math.min(ropeX - 30, last.right + (phone ? 26 : 60)), pulY = side ? g.wordBase - 33 : g.capY - (phone ? 40 : 44), way = side ? -1 : 1;
-      if (side) { pen.line(topX, pulY, topX - 9, base, { w: 1.4 }); pen.line(topX, pulY, topX + 9, base, { w: 1.4 }); } else pen.line(topX, pulY - 12, topX, pulY, { w: 1.3, echo: false });
-      pen.circle(topX, pulY, 5, { fill: 'card' });
-      pen.line(last.right - 2, wy, topX - 4, pulY + (side ? -3 : 2), { w: 1.1, echo: false, amp: 0.2 }); pen.circle(last.right - 2, wy, 2, { fill: 'red', w: 1 });
-      const sx = side ? topX + 38 : Math.min(topX - 40, g.firstRight - 30), px = i => sx - way * (pull + i * 20);
-      const busy = t < 5.4, happy = t > 5.6 && t < 9.4, trip = t > 9.6 && t < 10.6;
-      pen.poly([[topX - way * 4, pulY + (side ? -3 : 2)], [px(0) + way * 9, base - 15 * k], [px(crew), base - 12 * k], [px(crew) - way * 9, base - 1]], { w: 1.1, echo: false });
-      for (let i = 0; i < crew; i++) { const x = px(i), gt = gait((pull + i * 5) / k, 8); man(pen, x, base - (happy ? jump(t, i, 5) : 0) - jolt(x), { dir: way, k, lean: busy ? -0.45 : trip ? 0.5 : 0, drop: busy ? 1.2 : 0, feet: gt.feet.map(([a, b]) => [a + (busy ? 4 : 0), b]), ...(happy ? { hands: [[-6.5, -9.4], [6.5, -9.4]] } : { grip: [[x + way * 8, base - (15 - i) * k], [x + way * 4, base - (14 - i) * k]] }), vest: ['gold', 'card', 'indigo'][i] }); }
-      // one with a plank runs along the info line, and one up and down the ladder
-      const a = g.infoRight + 26, b = g.x1 - (phone ? 184 : 216); if (b - a > 40) { const s = shuttle(time, a, b, 60, 80, 0.8, 0.8), gg = s.dist ? gait(s.dist / k, 11) : {}; const y = gy - jolt(s.x); man(pen, s.x, y, { dir: s.dir, k, ...gg, lean: 0.12, hands: [[-3, -7], [4, -7]], vest: 'gold' }); if (s.st === 'go' || s.st === 'a') pen.rect(s.x - 17, y - 32 * k, 34, 5, { fill: 'card' }); }
-      const climb = gy - g.capY - 6, s = shuttle(time + 2, 0, climb, 34, 46, 1.2, 1), cy = gy - s.x, st = s.dist / 7; if (!phone) man(pen, g.x1 - 8, cy, { dir: -1, k, lean: 0.12, feet: [[2 , -3 - 3 * Math.sin(st * Math.PI)], [2, -3 + 3 * Math.sin(st * Math.PI)]], hands: [[6, -4 + 3 * Math.sin(st * Math.PI)], [6, -4 - 3 * Math.sin(st * Math.PI)]], vest: 'card' });
-      const bw = phone ? 142 : 168; lamps(pen, g.x1 - bw - 26, gy, bw, time);
-    },
-  };
-}
-
-/* ============ 9. the player: a canvas, its clock, and when it plays ============ */
+/* ============ 6. the player: a canvas, its clock, and when it plays ============ */
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 const VARS = { line: '--line', ink: '--ink', muted: '--ink-muted', faint: '--ink-faint', wash: '--wash', card: '--card', red: '--accent', gold: '--gold', indigo: '--indigo', halo: '--line-halo' };
 const isInk = () => { const t = document.documentElement.dataset.theme; return t ? t === 'ink' : matchMedia('(prefers-color-scheme: dark)').matches; };
@@ -786,8 +520,8 @@ let P = null, ink = false;
 const players = new Set();
 const FIXED = new URLSearchParams(location.search).get('t');
 class Player {
-  constructor(canvas, scene, W, after) {
-    this.canvas = canvas; this.scene = scene; this.W = W; this.after = after; this.clock = 0; this.seen = false; this.paused = false; this.last = 0;
+  constructor(canvas, scene, W) {
+    this.canvas = canvas; this.scene = scene; this.W = W; this.clock = 0; this.seen = false; this.paused = false; this.last = 0;
     canvas.style.width = W + 'px'; canvas.style.height = scene.H + 'px';
     this.ratio = Math.min(2, devicePixelRatio || 1); canvas.width = Math.round(W * this.ratio); canvas.height = Math.round(scene.H * this.ratio);
     this.ctx = canvas.getContext('2d'); this.repaint(); players.add(this);
@@ -798,7 +532,7 @@ class Player {
   render() {
     const c = this.ctx, t = FIXED !== null ? +FIXED : REDUCED.matches ? this.scene.still : this.clock;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.canvas.width, this.canvas.height); c.drawImage(this.backdrop, 0, 0); c.scale(this.ratio, this.ratio);
-    this.scene.draw(new Pen(c, P), t, ink); this.fade(); if (this.after) this.after(t);
+    this.scene.draw(new Pen(c, P), t); this.fade();
   }
   /** What comes and goes at the sides fades there instead of being cut */
   fade() { const c = this.ctx, g = c.createLinearGradient(0, 0, this.W, 0), e = 12 / this.W; [[0, 0], [e, 1], [1 - e, 1], [1, 0]].forEach(([at, a]) => g.addColorStop(at, `rgba(0,0,0,${a})`)); c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, this.W, this.scene.H); c.globalCompositeOperation = 'source-over'; }
@@ -812,26 +546,14 @@ const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; wake(); });
 document.addEventListener('visibilitychange', () => { away = document.hidden; wake(); });
 
-/* ============ 10. the page around a scene ============ */
-const SCENES = { a: sceneFoundation, b: sceneWords, c: sceneArticle };
-const LABEL = 'Little builders at work. Work in progress, under construction, coming soon.';
+/* ============ 7. the page around it ============ */
 let slug = 'mcp-planner';
 const heroHTML = phone => { const n = `${slug}-${phone && HEROES[slug + '-phone-light'] ? 'phone' : 'desk'}-${ink ? 'dark' : 'light'}`, [src, w, h] = HEROES[n]; return `<img class="hero" alt="" src="${src}" width="${w}" height="${h}" style="--hw:${w}px">`; };
-/** Fill `box` with the detail page and start its scene */
-function mount(box, opt, W, phone, hero, scale = 1) {
-  const [ey, title, desc, updated, more] = CASES[slug], at = title.lastIndexOf(' ');
-  const head = `${hero ? heroHTML(phone) : '<div class="nohero"></div>'}<p class="ey">${ey}</p><h3>${opt === 'd' ? `${title.slice(0, at)} <span class="word">${title.slice(at + 1)}</span>` : title}</h3><p class="de">${desc}</p><p class="in"><span>${updated}</span></p>`;
-  box.innerHTML = `<div class="dp">${head}${opt === 'd' ? '<div class="crawl"></div><canvas class="over" role="img"></canvas>' : '<div class="scene"><canvas role="img"></canvas></div>'}<div class="mo">${more}</div></div>`;
-  const cv = box.querySelector('canvas'), dp = box.firstChild; cv.setAttribute('aria-label', LABEL);
-  if (opt !== 'd') return new Player(cv, SCENES[opt](W, phone), W);
-  const o = dp.getBoundingClientRect(), rel = r => ({ left: (r.left - o.left) / scale, right: (r.right - o.left) / scale, top: (r.top - o.top) / scale, bottom: (r.bottom - o.top) / scale });
-  const h3 = dp.querySelector('h3'), word = dp.querySelector('.word'), inn = dp.querySelector('.in'), range = document.createRange();
-  range.selectNodeContents(h3); const firstTop = Math.min(...[...range.getClientRects()].map(r => r.top)), first = [...range.getClientRects()].filter(r => r.top < firstTop + 14);
-  const fs = parseFloat(getComputedStyle(h3).fontSize), box1 = rel(h3.getBoundingClientRect()), left = 0;
-  const capY = box1.top + fs * 0.23;
-  range.selectNodeContents(inn.firstChild);
-  const scene = scenePage(W, phone, { x0: left, x1: W, capY, lineY: rel(inn.getBoundingClientRect()).bottom, infoRight: rel(range.getBoundingClientRect()).right, word: rel(word.getBoundingClientRect()), wordBase: rel(word.getBoundingClientRect()).top + fs * 0.92, firstRight: Math.max(...first.map(r => rel(r).right)), descY: 0 });
-  return new Player(cv, scene, W, t => { word.style.transform = `rotate(${scene.tilt(t) * 7}deg)`; h3.style.transform = `translateY(${-thump(scene.hit(t), 2)}px)`; });
+/** Fill `box` with the detail page and start its building site */
+function mount(box, W, phone, hero) {
+  const [ey, title, desc, updated, more] = CASES[slug];
+  box.innerHTML = `<div class="dp">${hero ? heroHTML(phone) : '<div class="nohero"></div>'}<p class="ey">${ey}</p><h3>${title}</h3><p class="de">${desc}</p><p class="in">${updated}</p><div class="scene"><canvas></canvas></div><div class="mo">${more}</div></div>`;
+  return new Player(box.querySelector('canvas'), sceneFoundation(W, phone), W);
 }
 const mounted = [];
 let stale = false;
@@ -843,18 +565,18 @@ function build() {
   document.querySelectorAll('.fit').forEach(fit => {
     const phone = fit.dataset.w === 'phone', inner = phone ? 358 : 680, outer = phone ? 390 : 762, f = fit.firstChild;
     const scale = Math.min(1, fit.parentElement.clientWidth / outer); f.style.transform = scale < 1 ? `scale(${scale})` : '';
-    mounted.push(mount(f, fit.dataset.o, inner, phone, fit.dataset.o === 'd', scale));
+    mounted.push(mount(f, inner, phone, false));
     fit.style.width = outer * scale + 'px'; fit.style.height = f.offsetHeight * scale + 'px';
   });
 }
-const full = document.getElementById('full'); let fullP = null, fullO = '';
-function openFull(o) { fullO = o; if (fullP) fullP.drop(); full.classList.add('on'); document.body.style.overflow = 'hidden'; const box = full.querySelector('.sheet>div'), phone = innerWidth < 640; box.className = phone ? 'phone' : ''; fullP = mount(box, o, Math.min(680, box.clientWidth), phone, true); }
+const full = document.getElementById('full'); let fullP = null;
+function openFull() { if (fullP) fullP.drop(); full.classList.add('on'); document.body.style.overflow = 'hidden'; const box = full.querySelector('.sheet>div'), phone = innerWidth < 640; box.className = phone ? 'phone' : ''; fullP = mount(box, Math.min(680, box.clientWidth), phone, true); }
 function closeFull() { full.classList.remove('on'); document.body.style.overflow = ''; if (fullP) fullP.drop(); fullP = null; }
-document.querySelectorAll('[data-full]').forEach(b => { b.onclick = () => { openFull(b.dataset.full); full.scrollTop = 0; }; });
+document.querySelectorAll('[data-full]').forEach(b => { b.onclick = () => { openFull(); full.scrollTop = 0; }; });
 document.getElementById('close').onclick = closeFull;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
 /** Draw every page again, each scene going on from where it was */
-const rebuild = () => { if (innerWidth < 200) return; const was = mounted.map(p => [p.clock, p.paused]), fullWas = fullP && [fullP.clock, fullP.paused]; build(); mounted.forEach((p, i) => { if (was[i]) { [p.clock, p.paused] = was[i]; p.render(); } }); if (fullP) { openFull(fullO); [fullP.clock, fullP.paused] = fullWas; fullP.render(); } };
+const rebuild = () => { if (innerWidth < 200) return; const was = mounted.map(p => [p.clock, p.paused]), fullWas = fullP && [fullP.clock, fullP.paused]; build(); mounted.forEach((p, i) => { if (was[i]) { [p.clock, p.paused] = was[i]; p.render(); } }); if (fullP) { openFull(); [fullP.clock, fullP.paused] = fullWas; fullP.render(); } };
 const tb = document.getElementById('theme'), themes = ['', 'paper', 'ink'], names = ['跟随系统', '浅色', '深色']; let ti = 0;
 const setTheme = i => { ti = i; if (themes[i]) document.documentElement.dataset.theme = themes[i]; else delete document.documentElement.dataset.theme; tb.textContent = '主题：' + names[i]; rebuild(); };
 tb.onclick = () => setTheme((ti + 1) % 3); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rebuild);
