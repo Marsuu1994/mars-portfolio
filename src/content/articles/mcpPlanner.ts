@@ -77,7 +77,7 @@ export const MCP_PLANNER_ARTICLE: Article = {
       kind: ArticleBlockKind.Drawing,
       drawing: Drawing.PlanningStages,
       label:
-        'Three stages, one under the other, with a red tag under whoever decides. By hand, February: I decide, fill in a form, and it goes on the board. In-app agent, June: it reads last week, decides, and hands me a finished plan to approve or comment on. MCP, October: I decide while I discuss the week with my AI client, which could be Claude, ChatGPT or Gemini, and it puts the plan on the board over MCP.',
+        'Three stages, one under the other, with a red tag under whoever decides. By hand, February: I decide, fill in a form, and the plan goes onto the board in the app. In-app agent, June: it reads last week, decides, and hands me a finished plan to approve or comment on. MCP, October: I decide while I discuss the week with my AI client, which could be Claude, ChatGPT or Gemini, and it puts the plan onto the board in the app over MCP.',
     },
 
     heading('Stage one: by hand'),
@@ -133,6 +133,7 @@ export const MCP_PLANNER_ARTICLE: Article = {
       drawing: Drawing.PlanningContext,
       label:
         'What each one knows. The in-app agent: one small circle, my planning history. The MCP-assisted flow, with Claude, ChatGPT or Gemini: a large circle that holds the same planning history, plus my calendar, its memory and our past chats.',
+      caption: 'Two solutions compared: the context each plans with.',
     },
     paragraph(
       'So instead of building a smarter agent inside the app, I opened the app up. In October, I exposed my planning data through MCP. Ten days later, I removed the in-app agent completely.',
