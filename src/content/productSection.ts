@@ -95,7 +95,7 @@ const SPEC_BOUND_AUTONOMY_CASE: DisplayCase = {
 /** The Product card's case, as the owner decided it */
 const MCP_PLANNER_CASE: DisplayCase = {
   slug: 'mcp-planner',
-  updated: '2026-12-20',
+  updated: '2027-01-01',
   title: 'MCP-Assisted Weekly Planner and Tracker',
   description:
     'Bring your own AI, discuss the weekly plan, and track it on the app.',

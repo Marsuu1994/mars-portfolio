@@ -1,6 +1,4 @@
-import {ChatGptIcon} from './common/ChatGptIcon';
-import {ClaudeIcon} from './common/ClaudeIcon';
-import {GeminiIcon} from './common/GeminiIcon';
+import {AI_CLIENT_WINDOW, AiClientWindow} from './common/AiClientWindow';
 import {MePersona} from './common/MePersona';
 import {DRAWING_PEN} from './common/drawingPen';
 import {WorkbenchIcon} from './common/WorkbenchIcon';
@@ -17,14 +15,6 @@ const PEN = {
     'fill-none stroke-ink-faint stroke-[0.9] [stroke-linecap:round] [stroke-dasharray:3_4]',
   /** A node's name under it: AI CLIENT, USER, APP */
   nodeName: 'fill-ink-muted font-mono text-[7px] font-medium tracking-[0.07em]',
-  /** My message in the chat: a wash bubble, and its line of text */
-  myBubble: 'fill-wash stroke-none',
-  myText:
-    'fill-none stroke-ink-muted stroke-[1.6] [stroke-linecap:round] opacity-60',
-  /** The AI's answer in the chat: an outlined bubble */
-  aiBubble: firmPen('fill-card stroke-line', 0.8, '[stroke-linejoin:round]'),
-  /** A line of quiet text: the AI's answer, a one-off's note on the board */
-  quietText: 'fill-none stroke-ink-faint stroke-[1.6] [stroke-linecap:round]',
   /** The words beside a line, in capitals */
   lineWords:
     'fill-ink-soft font-mono text-[7.5px] font-medium tracking-[0.06em]',
@@ -73,16 +63,8 @@ const PLANNING_X = 111;
 const TRACKING_X = 333;
 const HALF_TITLE_Y = 42;
 
-/** The chat window, at the triangle's top: its top left corner and size */
-const WINDOW = {left: 79, top: 104, width: 64, height: 66};
-/** The window's title bar, and the AI clients' icons on it */
-const TITLE_BAR_Y = WINDOW.top + 15;
-const CLIENT_ICON_SIZE = 9;
-const CLIENT_ICON_TOP = 107;
-/** The left edges of Claude's, ChatGPT's and Gemini's icons */
-const CLAUDE_LEFT = 83;
-const CHATGPT_LEFT = 94;
-const GEMINI_LEFT = 105;
+/** Where the chat window sits, at the triangle's top */
+const WINDOW = {left: PLANNING_X - AI_CLIENT_WINDOW.width / 2, top: 104};
 
 /** The triangle's base: me on the left, the app on the right */
 const BASE_Y = 263;
@@ -269,7 +251,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
       case CardKind.OneOff:
         return (
           <path
-            className={isDone ? PEN.doneTitle : PEN.quietText}
+            className={isDone ? PEN.doneTitle : DRAWING_PEN.quietText}
             d={`M${left + 6} ${rowY}H${left + 6 + NOTE_LENGTH}`}
           />
         );
@@ -345,48 +327,7 @@ export const McpPlannerDrawing = ({label}: DrawingProps) => {
       <text className={PEN.nodeName} x={PLANNING_X} y={97} textAnchor="middle">
         AI CLIENT
       </text>
-      <Shape
-        as="rect"
-        pen={DRAWING_PEN.fineBox}
-        x={WINDOW.left}
-        y={WINDOW.top}
-        width={WINDOW.width}
-        height={WINDOW.height}
-        rx={6}
-      />
-      <Shape
-        as="path"
-        pen={DRAWING_PEN.fineLine}
-        d={`M${WINDOW.left} ${TITLE_BAR_Y}H${WINDOW.left + WINDOW.width}`}
-      />
-      <ClaudeIcon
-        left={CLAUDE_LEFT}
-        top={CLIENT_ICON_TOP}
-        size={CLIENT_ICON_SIZE}
-      />
-      <ChatGptIcon
-        left={CHATGPT_LEFT}
-        top={CLIENT_ICON_TOP}
-        size={CLIENT_ICON_SIZE}
-      />
-      <GeminiIcon
-        left={GEMINI_LEFT}
-        top={CLIENT_ICON_TOP}
-        size={CLIENT_ICON_SIZE}
-      />
-      {/* My message on the right, then the AI's answer on the left */}
-      <path
-        className={PEN.myBubble}
-        d="M109 125H134Q138 125 138 129V134Q138 138 134 138H132L137 142L127 138H109Q105 138 105 134V129Q105 125 109 125Z"
-      />
-      <path className={PEN.myText} d="M110 131.5H123.1" />
-      <Shape
-        as="path"
-        pen={PEN.aiBubble}
-        d="M88 144H120Q124 144 124 148V158Q124 162 120 162H95L85 166L90 162H88Q84 162 84 158V148Q84 144 88 144Z"
-      />
-      <path className={PEN.quietText} d="M89 150.5H119" />
-      <path className={PEN.quietText} d="M89 155.5H107" />
+      <AiClientWindow {...WINDOW} />
 
       {/* Discuss: me and the AI client, both ways */}
       <Shape
