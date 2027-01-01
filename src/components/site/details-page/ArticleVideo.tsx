@@ -22,30 +22,38 @@ export const ArticleVideo = ({youtubeId, label}: ArticleVideoProps) => {
   const covers = youtubeCovers(youtubeId);
   const [coverIndex, setCoverIndex] = useState(0);
 
+  /** YouTube's player, over the whole frame */
+  const renderPlayer = () => (
+    <iframe
+      src={youtubePlayer(youtubeId)}
+      title={label}
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      // The player refuses to start without knowing which site it is on
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="absolute inset-0 size-full border-0"
+    />
+  );
+
+  /** The best cover YouTube has; with none to be had, the frame stays plain */
+  const renderCover = () =>
+    coverIndex < covers.length && (
+      <Image
+        src={covers[coverIndex]}
+        alt={label}
+        fill
+        sizes={PICTURE_SIZES}
+        onError={() => setCoverIndex(coverIndex + 1)}
+        className="object-cover"
+      />
+    );
+
   return (
     <div className="relative aspect-video">
       {playing ? (
-        <iframe
-          src={youtubePlayer(youtubeId)}
-          title={label}
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          // The player refuses to start without knowing which site it is on
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 size-full border-0"
-        />
+        renderPlayer()
       ) : (
         <>
-          {/* With no cover to be had, the frame stays plain, its button on it */}
-          {coverIndex < covers.length && (
-            <Image
-              src={covers[coverIndex]}
-              alt={label}
-              fill
-              sizes={PICTURE_SIZES}
-              onError={() => setCoverIndex(coverIndex + 1)}
-              className="object-cover"
-            />
-          )}
+          {renderCover()}
           <VideoButton
             kind={VideoButtonKind.Play}
             onPress={() => setPlaying(true)}

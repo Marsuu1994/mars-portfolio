@@ -9,10 +9,11 @@ How a drawing on this site is drawn. Which file holds what is in `src/components
 
 ## Shape
 
-Every drawing and picture on the site is 4 wide to 3 tall: a section card's case drawing in the product section, a project's picture, and any new one. A drawing takes another shape only when the owner asks for it, and its spec then says which. Two have their own shape already:
+Every drawing and picture on the site is 4 wide to 3 tall: a section card's case drawing in the product section, a project's picture, and any new one. A drawing takes another shape only when the owner asks for it, and its spec then says which. Three have their own shape already:
 
 - Work's complexity figures: a wide drawing on desktop, and a narrower, taller one on a phone, each laid out for its width.
 - The product section's demo video: a recording, not a drawing, 16 wide to 10 tall, and 4 wide to 5 tall on a phone.
+- The grid of lines tried for the halo (`HaloTrialsDrawing`): as many rows as its cells need, four cells to a row on desktop and two on a phone.
 
 ## Words
 

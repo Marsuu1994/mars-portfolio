@@ -9,6 +9,8 @@ export const HORIZON_Y = 190;
 
 /** The sun, drawn with its centre on the horizon */
 export const SUN = {x: 262, y: HORIZON_Y, radius: 42.5};
+/** How far above the horizon the still frame's sun stands: about to touch the water */
+export const STILL_SUN_RISE = -40;
 /** The sun and the gold around it */
 export const SUN_BOX: Box = {
   x: SUN.x - 100,

@@ -27,6 +27,8 @@ import {DetailPage} from '../../details-page/DetailPage';
 
 /** About how long one time round lasts, in seconds (MO-3) */
 const ROUND_LENGTH = 28;
+/** A moment well into a round, in seconds, which a drawing that starts over falls back from */
+const WELL_INTO_PLAY = 10;
 
 /** The page of the case whose article has the drawing */
 const {article: ARTICLE, ...PAGE} = detailPageOf('mars-portfolio')!;
@@ -75,10 +77,12 @@ describe('the lake sunset drawing', () => {
       await expectPlaying();
       expect(playTime()).toBeLessThan(1);
 
-      // Scrolled on until less than half is in, it pauses
+      // Scrolled on until less than half is in, it pauses where it is, well into its play
+      setPlayTime(WELL_INTO_PLAY);
       await showShareOfDrawing(0.3, CutEdge.Top);
       await expectPaused();
       const pausedAt = playTime();
+      expect(pausedAt).toBeGreaterThanOrEqual(WELL_INTO_PLAY);
       await wait(SETTLE_MS);
       expect(playTime()).toBe(pausedAt);
       // and back, it goes on from where it paused
@@ -91,9 +95,11 @@ describe('the lake sunset drawing', () => {
     it('lake-sunset-drawing:MO-2 while the reader is in another window or app the drawing pauses, and when they come back it goes on from where it paused', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await expectPlaying();
+      setPlayTime(WELL_INTO_PLAY);
       await leaveWindow();
       await expectPaused();
       const pausedAt = playTime();
+      expect(pausedAt).toBeGreaterThanOrEqual(WELL_INTO_PLAY);
       await wait(SETTLE_MS);
       expect(playTime()).toBe(pausedAt);
       await comeBackToWindow();

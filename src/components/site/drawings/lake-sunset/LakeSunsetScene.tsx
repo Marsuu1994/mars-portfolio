@@ -12,6 +12,7 @@ import {
   HOUSE,
   RIPPLES,
   SHORE,
+  STILL_SUN_RISE,
   SUN,
   SUN_BOX,
   WINDOW_PANE,
@@ -43,7 +44,7 @@ const PANE_RADIUS = 1;
 /** Room round a moving part's shapes for their glow */
 const MARGIN = 20;
 
-/** The sun, with its gold, half in the water */
+/** The sun, with its gold, its centre on the horizon */
 const renderSun = () => (
   <>
     <SunGlow />
@@ -113,7 +114,7 @@ export const LakeSunsetScene = ({kind}: LakeSunsetSceneProps) => {
   if (!isPlaying(kind)) {
     return (
       <>
-        {renderSun()}
+        <g transform={`translate(0 ${STILL_SUN_RISE})`}>{renderSun()}</g>
         {renderWater()}
         {RIPPLES.map(ripple => (
           <g key={ripple.y}>{renderRipple(ripple)}</g>

@@ -501,10 +501,10 @@ describe('detail page', () => {
     await play.click();
     const player = articleBody().querySelector('iframe')!;
     expect(frame.contains(player)).toBe(true);
-    expect(player.src).toMatch(
-      /^https:\/\/www\.youtube-nocookie\.com\/embed\//,
-    );
-    expect(player.src).toContain('autoplay=1');
+    // YouTube's own player, started, with nothing of its controls turned off
+    const {host, search} = new URL(player.src);
+    expect(host).toBe('www.youtube-nocookie.com');
+    expect(search).toBe('?autoplay=1');
     expect(frame.querySelector('img')).toBeNull();
     expect(frame.querySelector('button')).toBeNull();
     // In the cover's place: the frame filled, nothing moved

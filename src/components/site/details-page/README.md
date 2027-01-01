@@ -59,7 +59,8 @@ On a click, `BackLink`:
 
 - `DetailPage.component.test.tsx`: the spec's items on a desktop and a phone screen, and the page skeleton's on a detail page.
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
-- `../drawings/lake-sunset/LakeSunsetDrawing.component.test.tsx`: how the lake sunset drawing plays in an article (its own spec, `design/specs/drawings/lake-sunset-drawing.md`); `e2e/lake-sunset-drawing.spec.ts`, its journeys.
+- `../drawings/lake-sunset/LakeSunsetDrawing.component.test.tsx`: how the lake sunset drawing plays in an article (its own spec, `design/specs/drawings/lake-sunset-drawing.md`).
+- `e2e/lake-sunset-drawing.spec.ts`: the lake sunset drawing's journeys.
 - `updatedLabel.unit.test.ts`: the info line's date.
 - `readingMinutes.unit.test.ts`: how the time to read is counted.
 - `inlineRuns.unit.test.ts`: how a marked text is split.

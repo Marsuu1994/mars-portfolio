@@ -18,16 +18,16 @@ AboutSection                       the section: three fifths of the window, its 
 │   ├── the name                   the page's h1, Liangjun (Mars) Chu, a line of AboutSection's own
 │   ├── the punchline              a line of AboutSection's own, sized by the width it has
 │   └── RoleWords                  the five role words: one line on desktop, one to a line on a phone
-│       └── RoleWordText × 5       a word: a span in its own lettering, from its map of letterings;
+│       └── RoleWordText × 5       a word: a span in its own lettering, from RoleWordText's map of letterings;
 │                                  pragmatic perfectionist is two, pragmatic and perfectionist, a space between
 ```
 
 `RoleWordText` letters the role words in a detail page's article too (`../details-page/ArticleRole.tsx`).
 
-Every component here but `RoleWords` is rendered on the server:
+Every component here but `RoleWords` and the `RoleWordText` in it is rendered on the server:
 
-- Nothing in About responds to the reader. The rainbow through raver and the grey wash through critical thinker move by CSS alone, from the moment the page opens.
-- `RoleWords`, with the `RoleWordText` in it, is a client component only to stop them. They stop while the role words are out of the window or the reader is in another window or app (`useInWindowAndFocused`, `../../ui`).
+- Nothing in About responds to the reader. The rainbow through raver and the grey wash through critical thinker move by CSS alone, from the moment the page opens, before `RoleWords` runs.
+- `RoleWords` is a client component only to stop them. They stop while the role words are out of the window or the reader is in another window or app (`useInWindowAndFocused`, `../../ui`).
 
 ## The other files
 

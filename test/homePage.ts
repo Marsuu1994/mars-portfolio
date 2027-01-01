@@ -34,6 +34,10 @@ const withoutFireworks = () => {
   );
 };
 
+/** The cover of an article's YouTube video, through the site's own image address, and the picture that stands in for it, so that no test needs YouTube */
+const YOUTUBE_COVER = /_next\/image\?url=.*ytimg/;
+const COVER_STAND_IN = 'public/workbench-demo-desktop-poster.webp';
+
 /**
  * Every test fails on a console error, and on a page that scrolls sideways
  * (`.claude/rules/project/tests.md › e2e`). A test that causes an error on
@@ -51,6 +55,9 @@ export const test = base.extend<{
       if (browserName === 'webkit') {
         await page.context().addInitScript(withoutFireworks);
       }
+      await page.route(YOUTUBE_COVER, route =>
+        route.fulfill({path: COVER_STAND_IN}),
+      );
       const errors: string[] = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
