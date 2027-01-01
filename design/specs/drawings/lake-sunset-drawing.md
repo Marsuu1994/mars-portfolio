@@ -16,3 +16,10 @@
 | ID | Action | Where & how | Result |
 | --- | --- | --- | --- |
 | A1 | Watch the drawing | scroll to it in the article | it plays over and over while half of it is in the window, and pauses while it isn't (MO-1, MO-3) |
+
+## Journeys
+
+- **J1 Watching the drawing - desktop**:
+  - **J1-1** open the Mars Portfolio case's page and scroll until the drawing is in the window (A1): it plays (MO-1)
+  - **J1-2** scroll away and back: it pauses, then goes on from where it paused (MO-1)
+- **J2 Watching the drawing - mobile**: J1 on a phone, with the same steps.

@@ -68,7 +68,7 @@
 - **TEXT-3** A link is underlined (A6).
 - **TEXT-4** A role in the article is in the same lettering and colour as in About, in the line of its sentence:
   - **TEXT-4-1** a role that moves in About moves here in the same way (`design/specs/about-section.md › MO-1`, `design/specs/about-section.md › MO-4`);
-  - **TEXT-4-2** it stands still, and goes on from there, when About's do (`design/specs/about-section.md › MO-7`).
+  - **TEXT-4-2** it stands still while it is scrolled out of the window, or while the reader is in another window or app, and goes on from there, as in About (`design/specs/about-section.md › MO-7`).
 
 ### Lists
 
@@ -93,7 +93,7 @@
 
 - **FIG-1** A figure is framed and as wide as the column, on desktop and on a phone.
 - **FIG-2** A picture has its caption centred under it.
-- **FIG-3** A drawing that has a caption shows it as a picture does (FIG-2). Most have none.
+- **FIG-3** A drawing shows a caption only when it has one of its own. The caption is centred under it, as a picture's is (FIG-2).
 - **FIG-4** A drawing is still, unless its own spec says it moves.
 - **FIG-5** Clicking a drawing does nothing.
 
@@ -161,3 +161,7 @@
   - **J3-3** click the way back in the header (A1): the home page opens in `ink`
   - **J3-4** reload: the page is in `paper` again (`design/specs/common/page-skeleton.md › ST-4-2`)
 - **J4 Keeping the theme - mobile**: J3 on a phone, with the same steps.
+- **J5 Playing a video in an article - desktop**:
+  - **J5-1** open the page of a case whose article has a video, and scroll to the video: it shows its cover and its Play button (VID-2)
+  - **J5-2** click the Play button (A8): the video plays in the cover's place
+- **J6 Playing a video in an article - mobile**: J5 on a phone, with the same steps.

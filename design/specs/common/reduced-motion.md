@@ -9,4 +9,4 @@
 
 - **RM-1** When the system asks for reduced motion, nothing on the page moves, except where a motion's own spec says otherwise:
   - **RM-1-1** what moves on its own, such as a moving drawing, a small scene or letters with colours running through them, stands still;
-  - **RM-1-2** a change that would fade, slide or scroll happens at once.
+  - **RM-1-2** a change that would take a moment, such as a fade, a slide, a scroll or a change of colour, happens at once.
