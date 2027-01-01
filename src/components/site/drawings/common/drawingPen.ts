@@ -28,6 +28,8 @@ export const DRAWING_PEN = {
   paper: 'fill-card stroke-none',
   /** A quiet line, behind the firm ones */
   quietLine: 'fill-none stroke-ink-faint stroke-1 [stroke-linecap:round]',
+  /** A line of quiet text, such as an answer in a chat or a note on a card */
+  quietText: 'fill-none stroke-ink-faint stroke-[1.6] [stroke-linecap:round]',
   /** Added to a line or an outline to dash it */
   dashed: '[stroke-dasharray:3_4]',
   /** A box on the card's paper, with a firm outline */
