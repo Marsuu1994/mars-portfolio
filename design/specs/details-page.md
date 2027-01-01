@@ -68,7 +68,7 @@
 - **TEXT-3** A link is underlined (A6).
 - **TEXT-4** A role in the article is in the same lettering and colour as in About, in the line of its sentence:
   - **TEXT-4-1** a role that moves in About moves here in the same way (`design/specs/about-section.md › MO-1`, `design/specs/about-section.md › MO-4`);
-  - **TEXT-4-2** it stands still while it is scrolled out of the window, or while the reader is in another window or app, and goes on from there, as in About (`design/specs/about-section.md › MO-7`).
+  - **TEXT-4-2** out of the window, or while the reader is in another window or app, it stands still, then goes on from there (`design/specs/about-section.md › MO-7`).
 
 ### Lists
 

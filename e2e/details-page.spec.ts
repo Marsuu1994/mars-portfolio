@@ -317,7 +317,7 @@ test('details-page:J5 details-page:J5-1 details-page:J5-2 details-page:J6 playin
     route.fulfill({path: 'public/workbench-demo-desktop-poster.webp'}),
   );
   const playerRequests: string[] = [];
-  await page.route('https://www.youtube-nocookie.com/**', route => {
+  await page.route(/youtube-nocookie\.com/, route => {
     playerRequests.push(route.request().url());
     return route.fulfill({contentType: 'text/html', body: PLAYER_STAND_IN});
   });

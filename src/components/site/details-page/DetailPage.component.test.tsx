@@ -438,7 +438,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 details-page:VID-1 every figure and video is framed and as wide as the column; a picture, a video and a drawing with a caption have it centred under them, and no other drawing has one; a drawing is still, unless it is one that moves, and ignores a click', async () => {
+  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 details-page:VID-1 figures and videos are framed, as wide as the column, a caption centred under them', async () => {
     for (const slug of [WRITTEN_PAGE.slug, FIGURES_PAGE.slug]) {
       const {unmount} = await renderDetailPage(slug);
       const {left: columnLeft, width: columnWidth} = boxOf(head());
@@ -492,9 +492,9 @@ describe('detail page', () => {
     await wait(SETTLE_MS);
     expect(articleBody().querySelector('iframe')).toBeNull();
     const frameBox = boxOf(frame);
-    const middleOf = (box: ReturnType<typeof boxOf>) => [
-      Math.round(box.left + box.width / 2),
-      Math.round(box.top + box.height / 2),
+    const middleOf = ({left, width, top, height}: ReturnType<typeof boxOf>) => [
+      Math.round(left + width / 2),
+      Math.round(top + height / 2),
     ];
     expect(middleOf(boxOf(play.element()))).toEqual(middleOf(boxOf(frame)));
 

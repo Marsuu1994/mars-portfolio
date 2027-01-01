@@ -533,7 +533,7 @@ describe('home page', () => {
       }
     });
 
-    it('page-skeleton:TH-2 reduced-motion:RM-1-2 pressing the seal switches the whole page at once', async () => {
+    it('page-skeleton:TH-2 reduced-motion:RM-1 reduced-motion:RM-1-2 pressing the seal switches the whole page at once', async () => {
       await userEvent.click(seal());
       expect(motionsOnPage()).toEqual([]);
       expect(pageIsInk()).toBe(true);

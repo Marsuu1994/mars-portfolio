@@ -16,7 +16,10 @@ A drawing that moves gets a spec of its own, such as the Engineering card's Spec
 
 ## Reduced motion
 
-What every motion does when the system asks for reduced motion is stated once, in `design/specs/common/reduced-motion.md`. So a motion or a displayed object gets an item about it only where it does more than stop or happen at once, such as the demo video, which waits for its Play button. Here this takes the place of the reduced-motion lines in `.claude/rules/common/specs.md › Writing items from a design` and `.claude/rules/common/specs.md › Displayed objects`.
+What every motion does when the system asks for reduced motion is stated once, in `design/specs/common/reduced-motion.md`.
+
+- A motion or a displayed object gets an item about reduced motion only where it does more than stop or happen at once. The demo video does: it waits for its Play button.
+- This takes the place of the reduced-motion lines in `.claude/rules/common/specs.md › Writing items from a design` and `.claude/rules/common/specs.md › Displayed objects`.
 
 ## Content files
 
