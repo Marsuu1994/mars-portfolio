@@ -7,7 +7,7 @@ import {
 } from '../article';
 import {Drawing} from '../drawings';
 
-/** A museum of Mars, as the owner decided its text */
+/** A Museum of Mars, as the owner decided its text */
 export const MARS_PORTFOLIO_ARTICLE: Article = {
   body: [
     paragraph(
