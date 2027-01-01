@@ -16,11 +16,13 @@ const textsOf = (block: ArticleBlock): readonly string[] => {
     case ArticleBlockKind.List:
       return block.items;
     case ArticleBlockKind.Picture:
+    case ArticleBlockKind.Video:
       return [block.caption];
     case ArticleBlockKind.Table:
       return [...block.columns, ...block.rows.flat()];
-    case ArticleBlockKind.Code:
     case ArticleBlockKind.Drawing:
+      return block.caption ? [block.caption] : [];
+    case ArticleBlockKind.Code:
       return [];
     default: {
       const unhandled: never = block;

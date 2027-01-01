@@ -55,3 +55,15 @@ export const CARD_GAP = 'var(--box-gap)';
 export const BOX_BORDER = '2px';
 /** The hero's frame around the drawing: 20px of padding and 1px of border on each side */
 export const HERO_FRAME = '42px';
+
+/* An article's YouTube videos */
+
+const YOUTUBE_COVERS = 'https://i.ytimg.com/vi';
+/** A video's covers, best first: YouTube keeps the large one only for some videos */
+export const youtubeCovers = (id: string) => [
+  `${YOUTUBE_COVERS}/${id}/maxresdefault.jpg`,
+  `${YOUTUBE_COVERS}/${id}/hqdefault.jpg`,
+];
+/** A video's player, which starts playing as soon as it loads, from YouTube's address that keeps no cookies until it plays */
+export const youtubePlayer = (id: string) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;

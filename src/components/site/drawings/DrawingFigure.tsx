@@ -6,10 +6,13 @@ import {CommerceCenterFigure} from './CommerceCenterFigure';
 import {DiaryToPaintDrawing} from './DiaryToPaintDrawing';
 import {EmailFigure} from './EmailFigure';
 import {FeatureTimelineDrawing} from './FeatureTimelineDrawing';
+import {FireworkLifeDrawing} from './firework-life/FireworkLifeDrawing';
 import {FutureDirectionsDrawing} from './FutureDirectionsDrawing';
+import {HaloTrialsDrawing} from './HaloTrialsDrawing';
 import {IdeaLibraryDrawing} from './idea-library/IdeaLibraryDrawing';
 import {JiraMappingDrawing} from './JiraMappingDrawing';
 import {JarvisFigure} from './JarvisFigure';
+import {LakeSunsetDrawing} from './lake-sunset/LakeSunsetDrawing';
 import {LetsCookDrawing} from './LetsCookDrawing';
 import {McpPlannerDrawing} from './McpPlannerDrawing';
 import {PainPointsAndIdeasDrawing} from './PainPointsAndIdeasDrawing';
@@ -40,6 +43,9 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.SharedHarness]: SharedHarnessDrawing,
   [Drawing.PlanningStages]: PlanningStagesDrawing,
   [Drawing.PlanningContext]: PlanningContextDrawing,
+  [Drawing.FireworkLife]: FireworkLifeDrawing,
+  [Drawing.HaloTrials]: HaloTrialsDrawing,
+  [Drawing.LakeSunset]: LakeSunsetDrawing,
 };
 
 interface DrawingFigureProps extends DrawingProps {

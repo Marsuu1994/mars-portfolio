@@ -19,7 +19,8 @@ import {
   HOME_LINK_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {SITE_LABEL} from '../src/components/ui/building-site/constants';
-import {DETAIL_GROUPS, detailHref} from '../src/content/details';
+import {ArticleBlockKind} from '../src/content/article';
+import {DETAIL_GROUPS, detailHref, detailPageOf} from '../src/content/details';
 import {
   HOME_PATH,
   openHomePage,
@@ -48,6 +49,14 @@ const [FIRST_STAGE, SECOND_STAGE] = WORK_STAGES;
 const BOX_CASES = [SECTION_CARDS, PROJECTS, WORK_STAGES].flatMap(boxes =>
   boxes.flatMap(({cases}) => cases),
 );
+
+/** A case whose article has a video, and the video */
+const VIDEO_SLUG = 'mars-portfolio';
+const VIDEO = detailPageOf(VIDEO_SLUG)!.article!.body.find(
+  block => block.kind === ArticleBlockKind.Video,
+)!;
+/** What the page that stands in for YouTube's player says */
+const PLAYER_STAND_IN = 'Playing';
 
 /** Open a case's detail page, and wait until its title is in place */
 const openDetailPage = async (page: Page, slug: string, title: string) => {
@@ -297,6 +306,45 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await waitUntilRunning(page);
     await wayBack(page, WORK_GROUP.backLabel).click();
     await expectSectionBelowHeader(page, WORK);
+  });
+});
+
+test('details-page:J5 details-page:J5-1 details-page:J5-2 details-page:J6 playing a video in an article: it shows its cover until its Play button is clicked, then it plays in the cover’s place', async ({
+  page,
+}) => {
+  // YouTube is stood in for: its covers, which come through the site's own image address, and its player
+  await page.route(/_next\/image\?url=.*ytimg/, route =>
+    route.fulfill({path: 'public/workbench-demo-desktop-poster.webp'}),
+  );
+  const playerRequests: string[] = [];
+  await page.route('https://www.youtube-nocookie.com/**', route => {
+    playerRequests.push(route.request().url());
+    return route.fulfill({contentType: 'text/html', body: PLAYER_STAND_IN});
+  });
+  const play = page.getByRole('button', {name: 'Play', exact: true});
+  const cover = page.getByRole('img', {name: VIDEO.label, exact: true});
+
+  await test.step('details-page:VID-2 open the page and scroll to the video: it shows its cover and its Play button', async () => {
+    await page.goto(detailHref(VIDEO_SLUG));
+    await play.scrollIntoViewIfNeeded();
+    await expect(play).toBeVisible();
+    await expect
+      .poll(() =>
+        cover.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    expect(playerRequests).toEqual([]);
+  });
+
+  await test.step('details-page:A8 click the Play button: the video plays in the cover’s place', async () => {
+    await play.click();
+    await expect(
+      page.frameLocator('iframe').getByText(PLAYER_STAND_IN),
+    ).toBeVisible();
+    await expect(cover).toHaveCount(0);
+    await expect(play).toHaveCount(0);
+    expect(playerRequests).toHaveLength(1);
+    expect(playerRequests[0]).toContain(`/${VIDEO.youtubeId}?autoplay=1`);
   });
 });
 

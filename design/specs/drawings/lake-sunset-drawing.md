@@ -2,7 +2,7 @@
 
 ## Context
 
-- Lake sunset drawing: a figure in the Mars Portfolio case's article (`design/specs/details-page.md › Figures`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/common/specs.md › Displayed objects`). The drawing shows a sun going down over a lake, with a small house on the shore.
+- Lake sunset drawing: a figure in an article (`design/specs/details-page.md › Figures`). What it shows is checked by eye; this spec says how it plays (`.claude/rules/common/specs.md › Displayed objects`). The drawing shows a sun going down over a lake, with a small house on the shore.
 
 ## Motion
 
@@ -20,6 +20,6 @@
 ## Journeys
 
 - **J1 Watching the drawing - desktop**:
-  - **J1-1** open the Mars Portfolio case's page and scroll until the drawing is in the window (A1): it plays (MO-1)
+  - **J1-1** open the page of the case whose article has the drawing, and scroll until the drawing is in the window (A1): it plays (MO-1)
   - **J1-2** scroll away and back: it pauses, then goes on from where it paused (MO-1)
 - **J2 Watching the drawing - mobile**: J1 on a phone, with the same steps.

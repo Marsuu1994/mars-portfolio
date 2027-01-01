@@ -91,12 +91,23 @@ export interface HaloStroke {
   opacity: number;
 }
 
+/** How much further and more strongly than usual a shape glows: 1 is as every firm line does */
+export interface Glow {
+  reach: number;
+  strength: number;
+}
+
+const USUAL_GLOW: Glow = {reach: 1, strength: 1};
+
 /** The strokes that draw a firm pen's halo, from the widest and faintest in */
-export const haloStrokes = ({strokeWidth, kind}: FirmPen): HaloStroke[] => {
+export const haloStrokes = (
+  {strokeWidth, kind}: FirmPen,
+  {reach: reachScale, strength}: Glow = USUAL_GLOW,
+): HaloStroke[] => {
   const opacities = HALO_OPACITIES[kind];
   return HALO_REACHES.map((reach, index) => ({
-    strokeWidth: strokeWidth + 2 * reach,
-    opacity: opacities[index],
+    strokeWidth: strokeWidth + 2 * reach * reachScale,
+    opacity: opacities[index] * strength,
   })).reverse();
 };
 

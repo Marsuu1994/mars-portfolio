@@ -1,5 +1,6 @@
 // Spec: design/specs/common/display-box.md
 // Spec: design/specs/home.md
+// Spec: design/specs/common/reduced-motion.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -422,7 +423,7 @@ describe('display box', () => {
       await renderHomePage();
     });
 
-    it('display-box:BOX-11-1 the banner shows and goes at once', async () => {
+    it('reduced-motion:RM-1-2 the banner shows and goes at once', async () => {
       // No box on the home page lacks a page now: a box of its own beside it
       await render(
         <ComingSoonBanner>

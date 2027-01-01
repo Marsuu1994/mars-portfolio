@@ -20,7 +20,7 @@ export enum SiteMode {
   Playing = 'playing',
   /** It stands where it is, and goes on from there (spec MO-1, MO-2, A1) */
   Paused = 'paused',
-  /** Reduced motion: one picture that never moves (spec MO-5) */
+  /** Reduced motion: one picture that never moves (`design/specs/common/reduced-motion.md › RM-1-1`) */
   Still = 'still',
 }
 

@@ -1,4 +1,5 @@
 // Spec: design/specs/about-section.md
+// Spec: design/specs/common/reduced-motion.md
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {SECTIONS} from '@/content/sections';
@@ -620,13 +621,13 @@ describe('About section', () => {
       await commands.emulateMedia({reducedMotion: 'no-preference'});
     });
 
-    it('about-section:MO-1-1 the rainbow stands still', async () => {
+    it('reduced-motion:RM-1-1 the rainbow stands still', async () => {
       expect(roleWord(RAVER).getAnimations()).toEqual([]);
       const samples = await trackRainbow(400);
       expect(new Set(samples).size).toBe(1);
     });
 
-    it('about-section:MO-4-1 the grey wash stands still', async () => {
+    it('reduced-motion:RM-1-1 the grey wash stands still', async () => {
       expect(roleWord(WASHED).getAnimations()).toEqual([]);
       const still = washOffsets();
       await wait(400);

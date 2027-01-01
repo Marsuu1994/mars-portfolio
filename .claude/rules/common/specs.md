@@ -97,9 +97,8 @@ A design's items come from its decided mockup (what counts as decided: `.claude/
 - **Motion**: a motion goes into an item only as far as a test can hold it. The item names the motion by the component that plays it (the seal's stamp) and states:
   - what sets it off, and which element it plays on;
   - how long it lasts, in seconds, where a reader notices it (the stamp's 0.4 seconds);
-  - that once it has ended the layout is the same as at rest.
-
-  What every motion does when the system asks for reduced motion is stated once, in a common spec. An item says something about it only where a motion does more than stop or happen at once, such as a video that waits for its Play button.
+  - that once it has ended the layout is the same as at rest;
+  - that nothing plays when the system asks for reduced motion.
 
   The motion of a displayed object follows `› Displayed objects` instead.
 - **Only what was decided**: what neither the decided mockup nor the owner's words decide is a question for the owner, not an item. The mockup's options that weren't picked and its research decide nothing. Its Before only draws the page as it is today. An item that needs the owner's answer waits for it.
@@ -120,7 +119,7 @@ A displayed object's items state only:
 - **Its behaviour**:
   - when it plays, pauses and goes on: in the window, out of it, and while the reader is in another window or app;
   - that it plays over and over, and how long one time round lasts, where a reader notices it;
-  - what it does when the system asks for reduced motion, only where that is more than standing still;
+  - what it does when the system asks for reduced motion;
   - that changing the theme doesn't stop it or start it over;
   - what it does when the reader acts on it, such as a click that does nothing;
   - which objects in a section move and which stay still;

@@ -1,4 +1,5 @@
 // Spec: design/specs/drawings/idea-library-drawing.md
+// Spec: design/specs/common/reduced-motion.md
 //
 // The drawing is tested for how it plays only, never for what it shows
 // (`.claude/rules/project/tests.md › Displayed objects`).
@@ -145,7 +146,7 @@ describe('the Ideas Library drawing', () => {
       await renderHomePage();
     });
 
-    it('idea-library-drawing:MO-5 under reduced motion the drawing doesn’t move: in the window it shows its still frame, and its clock never moves on', async () => {
+    it('reduced-motion:RM-1-1 under reduced motion the drawing doesn’t move: in the window it shows its still frame, and its clock never moves on', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await wait(SETTLE_MS);
       expect(isDrawn(stillSvg())).toBe(true);

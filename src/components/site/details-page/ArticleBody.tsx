@@ -11,6 +11,7 @@ import {ArticleCode} from './ArticleCode';
 import {ArticleFigure} from './ArticleFigure';
 import {ArticleTable} from './ArticleTable';
 import {ArticleText} from './ArticleText';
+import {ArticleVideo} from './ArticleVideo';
 import {PICTURE_SIZES, REFERENCES_HEADING} from './constants';
 
 interface ArticleBodyProps {
@@ -105,7 +106,11 @@ export const ArticleBody = ({
         );
       case ArticleBlockKind.Drawing:
         return (
-          <ArticleFigure key={index} frameClassName="px-16 py-5 max-phone:p-2">
+          <ArticleFigure
+            key={index}
+            frameClassName="px-16 py-5 max-phone:p-2"
+            caption={block.caption}
+          >
             <DrawingFigure drawing={block.drawing} label={block.label} />
           </ArticleFigure>
         );
@@ -120,6 +125,12 @@ export const ArticleBody = ({
               sizes={PICTURE_SIZES}
               className="block h-auto w-full"
             />
+          </ArticleFigure>
+        );
+      case ArticleBlockKind.Video:
+        return (
+          <ArticleFigure key={index} caption={block.caption}>
+            <ArticleVideo youtubeId={block.youtubeId} label={block.label} />
           </ArticleFigure>
         );
       default: {

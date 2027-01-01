@@ -21,4 +21,7 @@ export enum Drawing {
   SharedHarness = 'shared-harness',
   PlanningStages = 'planning-stages',
   PlanningContext = 'planning-context',
+  FireworkLife = 'firework-life',
+  HaloTrials = 'halo-trials',
+  LakeSunset = 'lake-sunset',
 }

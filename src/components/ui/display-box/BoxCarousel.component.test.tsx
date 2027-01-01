@@ -1,4 +1,5 @@
 // Spec: design/specs/common/display-box.md
+// Spec: design/specs/common/reduced-motion.md
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {
@@ -432,14 +433,14 @@ describe('display box carousel', () => {
       await renderCarouselCards();
     });
 
-    it('display-box:BOX-21-1 display-box:BOX-22-1 display-box:BOX-23-1 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
+    it('reduced-motion:RM-1-2 a change of case, an arrow going and coming back, and a peek darkening all happen at once', async () => {
       const cardElement = card(DESIGN).element();
       const next = () => nextArrow(DESIGN).element() as HTMLButtonElement;
       const previous = () =>
         previousArrow(DESIGN).element() as HTMLButtonElement;
       const [, second] = drawings(DESIGN);
 
-      // BOX-21-1, and BOX-22-1 for the arrow on the left coming in
+      // The change of case, and the arrow on the left coming in
       let tracking = trackStripScroll(DESIGN, 400);
       let motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -449,7 +450,7 @@ describe('display box carousel', () => {
       expect(opacityOf(caseText(DESIGN))).toBe('1');
       expect(opacityOf(previous())).toBe('1');
 
-      // BOX-22-1 for the chevron on the right going
+      // The chevron on the right going
       tracking = trackStripScroll(DESIGN, 400);
       motions = mostMotionsDuring(cardElement, 400);
       next().click();
@@ -458,7 +459,7 @@ describe('display box carousel', () => {
       expect(positionOf(DESIGN)).toBe('3 / 3');
       expect(opacityOf(next())).toBe('0');
 
-      // BOX-23-1
+      // The peek
       if (!isPhone()) {
         motions = mostMotionsDuring(cardElement, 400);
         await userEvent.hover(previousArrow(DESIGN));

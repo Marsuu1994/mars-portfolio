@@ -1,5 +1,6 @@
 // Spec: design/specs/home.md
 // Spec: design/specs/common/page-skeleton.md
+// Spec: design/specs/common/reduced-motion.md
 import {THEME_FADING_CLASS} from '@/components/ui/theme-toggle/constants';
 import {beforeEach, describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
@@ -518,7 +519,7 @@ describe('home page', () => {
       await renderHomePage();
     });
 
-    it('home:MO-1-1 a header link, the brand and a dot jump to their section at once', async () => {
+    it('reduced-motion:RM-1-2 a header link, the brand and a dot jump to their section at once', async () => {
       // A phone has no rail (RL-1), so it goes to Work by its header link
       const toWork = isPhone() ? headerLinks().nth(3) : railDot(WORK);
       for (const [target, section] of [
@@ -532,13 +533,13 @@ describe('home page', () => {
       }
     });
 
-    it('page-skeleton:TH-2 page-skeleton:MO-5-1 pressing the seal switches the whole page at once', async () => {
+    it('page-skeleton:TH-2 reduced-motion:RM-1-2 pressing the seal switches the whole page at once', async () => {
       await userEvent.click(seal());
       expect(motionsOnPage()).toEqual([]);
       expect(pageIsInk()).toBe(true);
     });
 
-    it('home:MO-6-1 home:MO-7-1 home:MO-8-1 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
+    it('reduced-motion:RM-1-2 a dot name coming and going, a link darkening and a dot change all happen at once', async () => {
       if (!isPhone()) {
         await userEvent.hover(railDot(PROJECTS));
         await expect.element(tooltip(DOT_NAMES[2])).toBeVisible();

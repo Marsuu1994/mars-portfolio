@@ -1,6 +1,6 @@
 import type {SVGProps} from 'react';
 import {classNames} from '@/components/ui/classNames';
-import {HALO_STROKE_CLASS, type Pen, haloStrokes} from './firmLine';
+import {type Glow, HALO_STROKE_CLASS, type Pen, haloStrokes} from './firmLine';
 
 /** The SVG shapes a pen can draw */
 type ShapeTag =
@@ -11,6 +11,8 @@ interface ShapeProps extends Omit<SVGProps<SVGElement>, 'className' | 'ref'> {
   as: ShapeTag;
   /** The pen entry it is drawn with */
   pen: Pen;
+  /** How it glows, when more than a firm line usually does */
+  glow?: Glow;
 }
 
 /**
@@ -21,12 +23,12 @@ interface ShapeProps extends Omit<SVGProps<SVGElement>, 'className' | 'ref'> {
  * keeps a picture of it in memory in WebKit, and on an iPhone the page ran
  * out of memory (`.claude/rules/project/drawings.md › Lines`).
  */
-export const Shape = ({as: Tag, pen, ...geometry}: ShapeProps) => {
+export const Shape = ({as: Tag, pen, glow, ...geometry}: ShapeProps) => {
   if (typeof pen === 'string') return <Tag className={pen} {...geometry} />;
   const {paint, strokeWidth, shape} = pen;
   return (
     <>
-      {haloStrokes(pen).map(({strokeWidth: haloWidth, opacity}) => (
+      {haloStrokes(pen, glow).map(({strokeWidth: haloWidth, opacity}) => (
         <Tag
           key={haloWidth}
           {...geometry}

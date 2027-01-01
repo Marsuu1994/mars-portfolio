@@ -1,4 +1,5 @@
 // Spec: design/specs/common/page-skeleton.md
+// Spec: design/specs/common/reduced-motion.md
 import {describe, expect, it} from 'vitest';
 import {commands, page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -206,7 +207,7 @@ describe('ThemeToggle', () => {
     expect(transformOf(face())).toBe(atRest);
   });
 
-  it('page-skeleton:MO-3-1 page-skeleton:MO-4-4 page-skeleton:MO-6-1 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
+  it('reduced-motion:RM-1-2 page-skeleton:MO-4-4 under reduced motion the seal plays no stamp, its hint shows and goes at once, and it still turns and grows when pointed at on desktop, and shrinks while pressed on both, without the animation', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderSeal();
     const {scale: scaleAtRest, turn: turnAtRest} = sealPose();

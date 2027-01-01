@@ -1,5 +1,6 @@
 import {classNames} from '@/components/ui/classNames';
 import {FOCUS_RING, NEW_TAB_PROPS} from '@/components/ui/page-frame/constants';
+import {ArticleRole} from './ArticleRole';
 import {InlineStyle, inlineRuns} from './inlineRuns';
 
 interface ArticleTextProps {
@@ -10,7 +11,7 @@ interface ArticleTextProps {
 /** A source's address, on another site; another case's page has a path alone */
 const OTHER_SITE = /^https?:/;
 
-/** A block's text, its marked words in bold, in italic, as code or as links. */
+/** A block's text, its marked words in bold, in italic, as code, as links or as About's roles. */
 export const ArticleText = ({text}: ArticleTextProps) =>
   inlineRuns(text).map((run, index) => {
     const {style, text: runText} = run;
@@ -60,6 +61,8 @@ export const ArticleText = ({text}: ArticleTextProps) =>
           </a>
         );
       }
+      case InlineStyle.Role:
+        return <ArticleRole key={index} role={run.role} />;
       default: {
         const unhandled: never = style;
         return unhandled;
