@@ -103,4 +103,5 @@ A motion's own length is in its page's spec. How motion is chosen beyond this is
 
 ## Mockups
 
-The 设计 tab (`.claude/rules/common/mockups.md › The four tabs`) is one page, whatever the number of parts.
+- The 设计 tab (`.claude/rules/common/mockups.md › The four tabs`) is one page, whatever the number of parts.
+- A mockup draws a part of an article as `design/specs/details-page.md › Article` says, unless the design changes that item. For example, a caption is centred under its figure (`design/specs/details-page.md › FIG-2`).
