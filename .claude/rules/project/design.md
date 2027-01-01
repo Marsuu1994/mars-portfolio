@@ -3,6 +3,7 @@ paths:
   - "design/mockup/**"
   - "design/design-language/**"
   - "src/**/*.{tsx,css}"
+  - "src/content/articles/**"
 ---
 
 # Project design
@@ -100,6 +101,16 @@ No motion stays on under reduced motion (`.claude/rules/common/design.md › Mot
 ### Where the rest lives
 
 A motion's own length is in its page's spec. How motion is chosen beyond this is open, in issue #1.
+
+## Captions
+
+A caption is optional, for a drawing and for a picture of the real product alike.
+
+- A figure gets a caption only when the reader needs something the figure and the text around it don't say, such as what the red frames mean in a grid.
+- A caption is short.
+- A video always has a caption, which says whose work it is.
+
+How a caption looks is in `design/specs/details-page.md › Article`.
 
 ## Mockups
 

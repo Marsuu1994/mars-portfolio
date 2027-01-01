@@ -59,7 +59,7 @@ interface DrawingBlock {
   caption?: string;
 }
 
-/** A screenshot or a photo from `public/`, with its caption under it */
+/** A screenshot or a photo from `public/`, with its caption under it when it has one */
 export interface PictureBlock {
   kind: ArticleBlockKind.Picture;
   src: string;
@@ -68,7 +68,7 @@ export interface PictureBlock {
   height: number;
   /** What it shows, for a reader who can't see it */
   label: string;
-  caption: string;
+  caption?: string;
 }
 
 /** A video from YouTube, with its caption under it */
