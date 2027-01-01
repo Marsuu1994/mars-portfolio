@@ -75,13 +75,9 @@ States of a box with more than one case. A box with one case has one state (BOX-
 ## Motion
 
 - **BOX-21** When a box changes case, its picture scrolls smoothly to the new drawing. Its text fades out while the new text fades in, over about 0.25 seconds. Once both have ended, the box is as it is at rest, at the same height (BOX-24).
-  - **BOX-21-1** Reduced motion: the drawing and the text change at once.
 - **BOX-22** An arrow that can no longer be used fades out over about 0.2 seconds, and can't be pressed once it's gone: the arrow on the left when the box reaches its first case, and the chevron on the right when it reaches its last. It fades in the same way when it can be used again.
-  - **BOX-22-1** Reduced motion: it goes and comes back at once.
 - **BOX-23** A peek, or the arrow at a middle case, darkens (BOX-19) over about 0.2 seconds.
-  - **BOX-23-1** Reduced motion: at once.
 - **BOX-11** When the Coming soon banner shows (BOX-8), it fades in over about 0.2 seconds. It fades out when its time is up. Nothing on the page moves aside for it, and once it has gone the page is as it was.
-  - **BOX-11-1** Reduced motion: it shows and goes at once.
 
 ## Actions
 

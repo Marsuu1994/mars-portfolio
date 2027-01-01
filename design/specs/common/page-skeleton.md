@@ -10,6 +10,7 @@
 - Themes: `paper` (light) and `ink` (dark).
 - Sheet: on desktop, the lighter paper in the middle that the page's content sits on, with darker paper on either side. On a phone, the page is one paper.
 - Fireworks: small pencil fireworks that go off in the background.
+- Reduced motion: a setting of the system that asks for less movement. What it does to every motion is in `design/specs/common/reduced-motion.md`.
 
 ## States
 
@@ -60,17 +61,14 @@
   - **MO-9-1** Reduced motion: the fireworks stand still. Still ones are drawn from the top of the page to the bottom, in the places FW-7 allows.
 - **MO-10** While the reader is in another window or app, the fireworks stand still, and still scroll with the page (FW-5). When the reader comes back, they carry on from where they stopped.
 - **MO-3** Pressing the seal plays a quick stamp, about 0.4 seconds. Then the seal is back as it was.
-  - **MO-3-1** Reduced motion: no stamp.
 - **MO-4** Pointing at and pressing the seal:
   - **MO-4-1** desktop: pointed at, it turns a little and grows a little over about 0.25 seconds, and goes back the same way when the pointer leaves;
   - **MO-4-2** phone: pointing does nothing;
   - **MO-4-3** pressed, on both: it shrinks a little while held, and is back as it was once let go;
   - **MO-4-4** reduced motion: on desktop it still turns and grows, and on both it still shrinks while pressed, without the animation.
 - **MO-5** Pressing the seal fades every colour on the page to the new theme together, over about 0.45 seconds. The fireworks and the building site (`design/specs/common/building-site.md`) don't fade: they change to the new theme's colours at once.
-  - **MO-5-1** Reduced motion: the theme switches at once.
   - **MO-5-2** A change of the system's setting (ST-2) switches the page at once, without the fade.
 - **MO-6** The seal's hint (TH-3) fades in over about 0.2 seconds, and fades out the same way when it goes.
-  - **MO-6-1** Reduced motion: it shows and goes at once.
 
 ## Actions
 

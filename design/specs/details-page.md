@@ -17,9 +17,11 @@
   - Head: the box name, the case's title, its description and the info line.
   - Title and description: the ones the case's box shows (`design/specs/common/display-box.md`); the description is the line under the title.
   - Info line: how long the page's article takes to read, and when the page was last updated.
-  - Article: the case told in full, in blocks. A block is a paragraph, a heading, a quote, a list, a block of code, a table or a figure.
+  - Article: the case told in full, in blocks. A block is a paragraph, a heading, a quote, a list, a block of code, a table, a figure or a video.
   - Building site: a small moving scene of builders at work, in the article's place until the article is written (`design/specs/common/building-site.md`).
-  - Figure: a drawing or a picture in the article. A picture is a screenshot or a photo.
+  - Figure: a drawing or a picture in the article. A picture is a screenshot or a photo. A drawing with a spec of its own plays as that spec says (`design/specs/drawings/lake-sunset-drawing.md`).
+  - Video: a video from YouTube in the article. Its cover is the picture that stands for it until it plays.
+  - Role: one of the role words About shows (`design/specs/about-section.md › ROLE-1`), named in the article.
   - References: the sources an article cites.
   - More from: the other cases of the case's section, each leading to its own page.
   - Way back again, at the page's end. The first way back is in the header.
@@ -64,6 +66,9 @@
 - **TEXT-1** Words in the article can be bold, italic, code or a link.
 - **TEXT-2** Words of code are in a typewriter face, every letter as wide as the next.
 - **TEXT-3** A link is underlined (A6).
+- **TEXT-4** A role in the article is in the same lettering and colour as in About, in the line of its sentence:
+  - **TEXT-4-1** a role that moves in About moves here in the same way (`design/specs/about-section.md › MO-1`, `design/specs/about-section.md › MO-4`);
+  - **TEXT-4-2** it stands still, and goes on from there, when About's do (`design/specs/about-section.md › MO-7`).
 
 ### Lists
 
@@ -88,9 +93,14 @@
 
 - **FIG-1** A figure is framed and as wide as the column, on desktop and on a phone.
 - **FIG-2** A picture has its caption centred under it.
-- **FIG-3** A drawing has no caption.
-- **FIG-4** A drawing is still.
+- **FIG-3** A drawing that has a caption shows it as a picture does (FIG-2). Most have none.
+- **FIG-4** A drawing is still, unless its own spec says it moves.
 - **FIG-5** Clicking a drawing does nothing.
+
+### Videos
+
+- **VID-1** A video is framed and as wide as the column, on desktop and on a phone, with its caption centred under it.
+- **VID-2** Until the reader plays it (A8), a video shows its cover, with a **Play** button in the middle. It never starts by itself.
 
 ### References
 
@@ -126,6 +136,7 @@
 | A5 | Go back with the browser | press the browser's Back, or swipe back on a phone, on a page View more opened | the home page shows again where it was |
 | A6 | Follow a link in the article | click the link (TEXT-3) | another case's page opens in the same tab, at its top (PG-5-3). A source on another site opens in a new tab, and the page stays open in its own |
 | A7 | Read a long line of code | scroll a block of code sideways (CODE-3) | the code moves inside its frame, and the page stays where it is |
+| A8 | Play a video | click its Play button (VID-2) | the cover and the button go, and the video plays in their place, with YouTube's own controls |
 
 ## Rules
 

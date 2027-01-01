@@ -65,13 +65,9 @@
 ## Motion
 
 - **MO-1** Clicking a header link, the brand or a dot scrolls smoothly to that section.
-  - **MO-1-1** Reduced motion: the page jumps there at once.
 - **MO-6** A dot's name (RL-5) fades in over about 0.2 seconds, and fades out the same way when it goes.
-  - **MO-6-1** Reduced motion: it shows and goes at once.
 - **MO-7** A header link's text darkens or lightens over about 0.2 seconds: when you point at it (HD-4), and when its section becomes or stops being the current one (HD-3).
-  - **MO-7-1** Reduced motion: at once.
 - **MO-8** Whenever a dot changes how it looks (RL-4), it changes colour and size over about 0.25 seconds.
-  - **MO-8-1** Reduced motion: at once.
 
 ## Actions
 

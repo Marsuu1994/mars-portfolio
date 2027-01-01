@@ -11,7 +11,7 @@
 - **MO-2** While the reader is in another window or app, the building site pauses. When they come back it goes on from where it paused, unless the reader had paused it (A1).
 - **MO-3** It plays over and over.
 - **MO-4** Changing the theme doesn't stop it or start it over.
-- **MO-5** When the system asks for reduced motion, the building site stands still, and clicking it does nothing.
+- **MO-5** When the system asks for reduced motion, clicking the building site does nothing.
 
 ## Actions
 
