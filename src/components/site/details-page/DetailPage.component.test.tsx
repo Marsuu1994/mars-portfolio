@@ -663,7 +663,10 @@ describe('detail page', () => {
     // The page is still fading
     expect(transitionsOnPage().length).toBeGreaterThan(0);
     const atOnce = await picturesNow();
-    await expect.poll(() => transitionsOnPage().length).toBe(0);
+    // Nested words fade one after another, so the whole page takes about a second
+    await expect
+      .poll(() => transitionsOnPage().length, {timeout: 3000})
+      .toBe(0);
     const after = await picturesNow();
     before.forEach((picture, index) => {
       expect(pixelsChanged(picture, atOnce[index])).toBeGreaterThan(0);
