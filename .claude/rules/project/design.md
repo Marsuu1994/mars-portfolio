@@ -108,7 +108,7 @@ A caption is optional, for a drawing and for a picture of the real product alike
 
 - A figure gets a caption only when the reader needs something the figure and the text around it don't say, such as what the red frames mean in a grid.
 - A caption is short.
-- A video always has a caption, which says whose work it is.
+- A video in an article has a caption, which says whose work it is.
 
 How a caption looks is in `design/specs/details-page.md › Article`.
 

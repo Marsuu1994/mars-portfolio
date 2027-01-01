@@ -25,7 +25,7 @@ DetailPage                         the page on the page skeleton
     ├── ArticleBody                the case's article, once it is written: its blocks in order, then its references, if it cites sources
     │   ├── ArticleText            a block's text, its marked words in bold, in italic, as code, as links or as roles
     │   │   └── ArticleRole        client: one of About's role words in a sentence, in About's lettering (`../about-section/RoleWordText`)
-    │   ├── ArticleFigure          a drawing, a picture or a video in the article, framed, with its caption
+    │   ├── ArticleFigure          a drawing, a picture or a video in the article, framed, with its caption when it has one
     │   │   └── ArticleVideo       client: a YouTube video, its cover and Play button (`../../ui/video-button`), then YouTube's player
     │   ├── ArticleCode            a block of code, framed, its long lines scrolling sideways
     │   └── ArticleTable           a table, as wide as the text
