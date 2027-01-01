@@ -43,7 +43,8 @@ export const MARS_PORTFOLIO_ARTICLE: Article = {
       kind: ArticleBlockKind.Video,
       youtubeId: 'z16Yq4X87Hs',
       label: 'Klangkuenstler @ Outworld Secret Rave, Berlin',
-      caption: 'One of his sets, from two years ago',
+      caption:
+        'Klangkuenstler, live set at Outworld Secret Rave, Berlin, June 30, 2024. Video, 1 hr 2 min.',
     },
     paragraph(
       'That night, I thought of *Resonance*, the work by Critical Matter that had drawn me in and never quite let me go. It takes the brainwaves of a meditating Buddhist monk and turns them into rippling water and moving light (Critical Matter, n.d.). And there I was, in the roar of a rave, just as focused, somewhere between the dancing and the thinking. What a strange and beautiful connection: absolute stillness and absolute motion, arriving at the same place.',
@@ -160,5 +161,6 @@ export const MARS_PORTFOLIO_ARTICLE: Article = {
   ],
   references: [
     'Critical Matter. (n.d.). *Resonance*. MIT Media Lab. [https://www.media.mit.edu/projects/resonance_criticalmattergroup/overview/](https://www.media.mit.edu/projects/resonance_criticalmattergroup/overview/)',
+    'KlangKuenstler. (2024, August 20). *Klangkuenstler @ Outworld Secret Rave, Berlin (live set)* [Video]. YouTube. [https://www.youtube.com/watch?v=z16Yq4X87Hs](https://www.youtube.com/watch?v=z16Yq4X87Hs)',
   ],
 };
