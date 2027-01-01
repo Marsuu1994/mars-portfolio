@@ -9,7 +9,9 @@ How a drawing on this site is drawn. Which file holds what is in `src/components
 
 ## Shape
 
-Most drawings and pictures on the site are 4 wide to 3 tall, and a new one is designed at that shape. A few have a special need and take another shape, such as a grid with many cells. A drawing takes another shape only when the owner asks for it, or when the session asks the owner and they agree.
+Most drawings and pictures on the site are 4 wide to 3 tall, and a new one is designed at that shape. A few have a special need and take another shape, such as a grid with many cells.
+
+A drawing takes another shape only when the owner asks for it, or when the session asks the owner and they agree. When the drawing has a spec, the spec says which shape.
 
 ## Words
 
