@@ -13,6 +13,8 @@ import {JarvisFigure} from './JarvisFigure';
 import {LetsCookDrawing} from './LetsCookDrawing';
 import {McpPlannerDrawing} from './McpPlannerDrawing';
 import {PainPointsAndIdeasDrawing} from './PainPointsAndIdeasDrawing';
+import {PlanningContextDrawing} from './PlanningContextDrawing';
+import {PlanningStagesDrawing} from './PlanningStagesDrawing';
 import {PortfolioDrawing} from './PortfolioDrawing';
 import {SharedHarnessDrawing} from './SharedHarnessDrawing';
 import {SpecBoundAutonomyDrawing} from './spec-bound-autonomy/SpecBoundAutonomyDrawing';
@@ -36,6 +38,8 @@ const DRAWING_OF: Record<Drawing, ComponentType<DrawingProps>> = {
   [Drawing.SpecMismatch]: SpecMismatchDrawing,
   [Drawing.FeatureTimeline]: FeatureTimelineDrawing,
   [Drawing.SharedHarness]: SharedHarnessDrawing,
+  [Drawing.PlanningStages]: PlanningStagesDrawing,
+  [Drawing.PlanningContext]: PlanningContextDrawing,
 };
 
 interface DrawingFigureProps extends DrawingProps {

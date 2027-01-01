@@ -1,5 +1,6 @@
 import type {Article} from './article';
 import {AGENTIC_WORKFLOW_ARTICLE} from './articles/agenticWorkflow';
+import {MCP_PLANNER_ARTICLE} from './articles/mcpPlanner';
 import {SPEC_BOUND_AUTONOMY_ARTICLE} from './articles/specBoundAutonomy';
 
 /**
@@ -9,6 +10,7 @@ import {SPEC_BOUND_AUTONOMY_ARTICLE} from './articles/specBoundAutonomy';
 const ARTICLES: ReadonlyMap<string, Article> = new Map([
   ['agentic-workflow', AGENTIC_WORKFLOW_ARTICLE],
   ['spec-bound-autonomy', SPEC_BOUND_AUTONOMY_ARTICLE],
+  ['mcp-planner', MCP_PLANNER_ARTICLE],
 ]);
 
 /** A case's article, once it is written */

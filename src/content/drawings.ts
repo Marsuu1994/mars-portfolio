@@ -19,4 +19,6 @@ export enum Drawing {
   SpecMismatch = 'spec-mismatch',
   FeatureTimeline = 'feature-timeline',
   SharedHarness = 'shared-harness',
+  PlanningStages = 'planning-stages',
+  PlanningContext = 'planning-context',
 }
