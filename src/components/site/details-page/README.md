@@ -23,8 +23,10 @@ DetailPage                         the page on the page skeleton
     ├── DetailFigure               the hero: the case's drawing, framed, about as wide as on the home page and never taller than most of the window
     ├── DetailHead                 the box name, the title, the description and the info line: how long the article takes to read, once it is written, and when the page was last updated
     ├── ArticleBody                the case's article, once it is written: its blocks in order, then its references, if it cites sources
-    │   ├── ArticleText            a block's text, its marked words in bold, in italic, as code or as links
-    │   ├── ArticleFigure          a drawing or a picture in the article, framed, with its caption
+    │   ├── ArticleText            a block's text, its marked words in bold, in italic, as code, as links or as roles
+    │   │   └── ArticleRole        client: one of About's role words in a sentence, in About's lettering (`../about-section/RoleWordText`)
+    │   ├── ArticleFigure          a drawing, a picture or a video in the article, framed, with its caption when it has one
+    │   │   └── ArticleVideo       client: a YouTube video, its cover and Play button (`../../ui/video-button`), then YouTube's player
     │   ├── ArticleCode            a block of code, framed, its long lines scrolling sideways
     │   └── ArticleTable           a table, as wide as the text
     ├── BuildingSite               a building site, in the article's place until it is written (`../../ui/building-site`)
@@ -32,7 +34,7 @@ DetailPage                         the page on the page skeleton
     └── BackLink
 ```
 
-The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BuildingSite` and `BackLink`.
+The fireworks and the sheet come from `../page-shell/PageSkeleton`, which the home page is built on too. Every component here renders on the server, except `BuildingSite`, `BackLink`, `ArticleRole`, `ArticleVideo` and the `DrawingPlayer` around a drawing that moves (`../drawings`).
 
 On a click, `BackLink`:
 
@@ -43,12 +45,13 @@ On a click, `BackLink`:
 
 - `heroWidth.ts`: how wide the case's drawing shows on the home page, as the CSS variables the hero's width reads (`HERO_WIDTH` in `constants.ts`).
 - `updatedLabel.ts`: the info line's date, from the day the page was last updated.
-- `inlineRuns.ts`: an article's text split at its marks: bold, italic, code, links.
+- `inlineRuns.ts`: an article's text split at its marks: bold, italic, code, links, roles.
 - `readingMinutes.ts`: how long an article takes to read.
 - `readTimeLabel.ts`: how the info line says the time to read.
 - `constants.ts`: fixed values:
   - the room above the hero, the hero's width and height, and the home page's measures the hero's width reads;
   - the references' heading, the frame of an article's figures and code, and how wide its pictures show;
+  - where a YouTube video's covers and its player are;
   - more from's frames.
 - `drawing-cap-*` in `src/app/globals.css`: caps a drawing's height by narrowing it, reading the width over height each drawing's frame sets.
 
@@ -56,6 +59,8 @@ On a click, `BackLink`:
 
 - `DetailPage.component.test.tsx`: the spec's items on a desktop and a phone screen, and the page skeleton's on a detail page.
 - `src/content/details.unit.test.ts`: the addresses and the slugs.
+- `../drawings/lake-sunset/LakeSunsetDrawing.component.test.tsx`: how the lake sunset drawing plays in an article (its own spec, `design/specs/drawings/lake-sunset-drawing.md`).
+- `e2e/lake-sunset-drawing.spec.ts`: the lake sunset drawing's journeys.
 - `updatedLabel.unit.test.ts`: the info line's date.
 - `readingMinutes.unit.test.ts`: how the time to read is counted.
 - `inlineRuns.unit.test.ts`: how a marked text is split.

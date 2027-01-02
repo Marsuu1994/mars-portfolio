@@ -20,7 +20,7 @@ ProductSection                     the section: title, tagline, demo, cards
 │   ├── Demo                       demo/: the demo video, with its caption under it
 │   │   └── DemoVideo              demo/, client: the frame, the poster under it, and the version this width plays
 │   │       └── DemoPlayer         demo/: one version's video, playing while half of it is in the window and the window has focus
-│   │           └── DemoButton     demo/: the Play or the Replay button, in the video's middle
+│   │           └── VideoButton    ../../ui/video-button: the Play or the Replay button, in the video's middle
 │   └── SectionCards               the four cards, in a BoxGrid (../../ui/display-box): one to a row, two on a wide desktop
 │       └── DisplayBox × 4         ../../ui/display-box: one card; with more than one case, a BoxCarousel
 │           └── DrawingFigure      ../drawings: each case's drawing, the one its `drawing` names (../sections/boxCases.tsx)
@@ -30,7 +30,7 @@ ProductSection                     the section: title, tagline, demo, cards
 What runs in the browser:
 
 - Each card holds one case for now; a card with more would show them in the display box's carousel (`BoxCarousel`, `../../ui/display-box`), a client component.
-- `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `DemoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser.
+- `DemoVideo` is this folder's client component; it renders `DemoPlayer` and `VideoButton`, so those run in the browser too. On the server, and until the page hydrates, `DemoVideo` shows only the poster: which version to play is known only in the browser.
 - View more is the display box's own client component, a link to the case's detail page that keeps how far down the page the reader was (`../../ui/spot-left`).
 - Everything else is rendered on the server, the drawings included. The Spec-Bound Autonomy drawing's animations are drawn there too, waiting, and only `DrawingPlayer` around it runs in the browser, to start and pause them.
 

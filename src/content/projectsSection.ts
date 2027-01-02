@@ -35,8 +35,8 @@ export const PROJECTS: readonly Project[] = [
     cases: [
       {
         slug: 'mars-portfolio',
-        updated: '2026-12-20',
-        title: 'A museum of my own work',
+        updated: '2027-01-01',
+        title: 'A Museum of Mars',
         description:
           'A digital museum of Mars and his work, where the curator, the artist and the exhibit are one person.',
         drawing: Drawing.Portfolio,

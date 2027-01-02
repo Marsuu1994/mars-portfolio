@@ -1,4 +1,5 @@
 // Spec: design/specs/product-section.md
+// Spec: design/specs/common/reduced-motion.md
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {commands, page} from 'vitest/browser';
 import {cleanup, render} from 'vitest-browser-react';
@@ -241,7 +242,7 @@ describe('the demo video', () => {
       await renderHomePage();
     });
 
-    it('product-section:DEMO-7 product-section:A11 product-section:DEMO-5-1 product-section:MO-5-1 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
+    it('product-section:DEMO-7 product-section:A11 product-section:DEMO-5-1 reduced-motion:RM-1-2 the demo video does not start by itself: its poster shows with the Play button in its middle until Play is pressed; then it plays from the start, pauses and goes on with the window, and at its end Replay shows at once', async () => {
       const video = demoVideo();
       await showShareOfDemo(1, CutEdge.Bottom);
       await wait(SETTLE_MS);

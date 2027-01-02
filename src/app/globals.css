@@ -472,7 +472,9 @@
     pointer-events: none;
   }
   &::before {
-    inset: 0 -0.28em;
+    /* How far past the word the lines reach: less in a sentence */
+    inset: 0 calc(-1 * var(--guide-reach-right, 0.28em)) 0
+      calc(-1 * var(--guide-reach-left, 0.28em));
     background:
       linear-gradient(var(--accent), var(--accent)) 0 var(--guide-top) / 100%
         1px no-repeat,

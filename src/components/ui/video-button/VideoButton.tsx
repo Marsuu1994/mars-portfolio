@@ -1,42 +1,42 @@
-import {classNames} from '@/components/ui/classNames';
+import {classNames} from '../classNames';
 
-/** The two buttons that can show in the middle of the demo video */
-export enum DemoButtonKind {
-  /** Under reduced motion, before the video has played (spec DEMO-7) */
+/** The buttons that can show in the middle of a video */
+export enum VideoButtonKind {
+  /** Before a video that waits for the reader has played */
   Play = 'play',
-  /** Once the video has ended (spec DEMO-6) */
+  /** Once the video has ended */
   Replay = 'replay',
 }
 
-/** What each button reads (spec Context) */
-const LABEL: Record<DemoButtonKind, string> = {
-  [DemoButtonKind.Play]: 'Play',
-  [DemoButtonKind.Replay]: 'Replay',
+/** What each button reads */
+const LABEL: Record<VideoButtonKind, string> = {
+  [VideoButtonKind.Play]: 'Play',
+  [VideoButtonKind.Replay]: 'Replay',
 };
 
 /** Each button's icon, on a 24 × 24 grid: a filled triangle, and an arrow coming round */
-const ICON_PATHS: Record<DemoButtonKind, string[]> = {
-  [DemoButtonKind.Play]: ['M7 4.5v15l12-7.5z'],
-  [DemoButtonKind.Replay]: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'],
+const ICON_PATHS: Record<VideoButtonKind, string[]> = {
+  [VideoButtonKind.Play]: ['M7 4.5v15l12-7.5z'],
+  [VideoButtonKind.Replay]: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'],
 };
 
 /** The play triangle is filled; the replay arrow is drawn as a line. */
-const ICON_LOOK: Record<DemoButtonKind, string> = {
-  [DemoButtonKind.Play]: 'fill-current stroke-none',
-  [DemoButtonKind.Replay]: 'fill-none stroke-current stroke-2',
+const ICON_LOOK: Record<VideoButtonKind, string> = {
+  [VideoButtonKind.Play]: 'fill-current stroke-none',
+  [VideoButtonKind.Replay]: 'fill-none stroke-current stroke-2',
 };
 
-interface DemoButtonProps {
-  kind: DemoButtonKind;
+interface VideoButtonProps {
+  kind: VideoButtonKind;
   onPress: () => void;
 }
 
 /**
  * The Play or the Replay button: a dark, blurred pill with an icon and a
- * word, in the middle of the demo video. It lies over the video, so nothing
+ * word, in the middle of a video. It lies over the video, so nothing
  * around it moves when it shows.
  */
-export const DemoButton = ({kind, onPress}: DemoButtonProps) => (
+export const VideoButton = ({kind, onPress}: VideoButtonProps) => (
   <button
     type="button"
     onClick={onPress}
@@ -49,7 +49,7 @@ export const DemoButton = ({kind, onPress}: DemoButtonProps) => (
       'bg-video-veil backdrop-blur-[8px] hover:bg-video-veil-strong',
       // Its word, white
       'font-sans text-[13px] leading-none font-medium text-on-video',
-      // Fades in over 0.2 s when it shows (spec MO-5)
+      // Fades in over 0.2 s when it shows
       'animate-fade-in',
       // A red ring under keyboard focus
       'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',

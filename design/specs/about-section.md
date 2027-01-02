@@ -55,9 +55,7 @@ About has no states of its own: it looks the same whenever the page is open, in 
 ## Motion
 
 - **MO-1** The rainbow flows through **raver** from the moment the page opens, over and over without stopping, except as MO-7 says: one whole rainbow passes about every 2.6 seconds.
-  - **MO-1-1** Reduced motion: the rainbow stands still.
 - **MO-4** The grey wash drifts through **critical thinker** from the moment the page opens, without stopping, except as MO-7 says.
-  - **MO-4-1** Reduced motion: the grey wash stands still.
 - **MO-7** The rainbow and the grey wash stand where they are in these cases, and go on from there once each is over:
   - **MO-7-1** while the role words are scrolled out of the window;
   - **MO-7-2** while the reader is in another window or app.

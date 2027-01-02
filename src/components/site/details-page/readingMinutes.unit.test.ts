@@ -7,6 +7,7 @@ import {
   paragraph,
   quote,
 } from '@/content/article';
+import {Drawing} from '@/content/drawings';
 import {WORDS_PER_MINUTE, readingMinutes} from './readingMinutes';
 
 const words = (count: number) => Array(count).fill('word').join(' ');
@@ -32,6 +33,18 @@ describe('readingMinutes', () => {
         caption: 'one',
       } as const,
       {
+        kind: ArticleBlockKind.Video,
+        youtubeId: '',
+        label: 'not counted',
+        caption: 'one',
+      } as const,
+      {
+        kind: ArticleBlockKind.Drawing,
+        drawing: Drawing.Portfolio,
+        label: 'not counted',
+        caption: 'one',
+      } as const,
+      {
         kind: ArticleBlockKind.Table,
         columns: ['one'],
         rows: [['one']],
@@ -42,9 +55,9 @@ describe('readingMinutes', () => {
         highlight: 'not',
       } as const,
     ];
-    // Seven words outside the paragraph: the minute is full, and one more word starts the next
-    const full = paragraph(words(WORDS_PER_MINUTE - 7));
-    const over = paragraph(words(WORDS_PER_MINUTE - 6));
+    // Nine words outside the paragraph: the minute is full, and one more word starts the next
+    const full = paragraph(words(WORDS_PER_MINUTE - 9));
+    const over = paragraph(words(WORDS_PER_MINUTE - 8));
     expect(readingMinutes([full, ...others])).toBe(1);
     expect(readingMinutes([over, ...others])).toBe(2);
   });

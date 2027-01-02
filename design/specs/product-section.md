@@ -67,7 +67,6 @@
 
 - **MO-6** When the window's width crosses 1440 px, such as a browser window dragged narrower, the cards change between two and one to a row (SEC-5) at once, with no motion.
 - **MO-5** When the Replay button shows (DEMO-6), it fades in over about 0.2 seconds. It lies over the demo video, so nothing around it moves.
-  - **MO-5-1** Reduced motion: it shows at once.
 
 ## Actions
 

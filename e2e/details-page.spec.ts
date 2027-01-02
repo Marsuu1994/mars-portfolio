@@ -7,7 +7,7 @@
 // brand land on the home page, the spot left in another tab, and the home page
 // opening at the spot left before React's scripts run. Everything else is held
 // by the component and unit tests (.claude/rules/common/tests.md › Which layer).
-import {type Page, expect} from '@playwright/test';
+import {type Locator, type Page, expect} from '@playwright/test';
 import {SECTION_CARDS} from '../src/content/productSection';
 import {PROJECTS} from '../src/content/projectsSection';
 import {SECTIONS, SectionId, type Section} from '../src/content/sections';
@@ -19,7 +19,10 @@ import {
   HOME_LINK_LABEL,
 } from '../src/components/site/page-shell/constants';
 import {SITE_LABEL} from '../src/components/ui/building-site/constants';
-import {DETAIL_GROUPS, detailHref} from '../src/content/details';
+import {ROLE_WORDS} from '../src/content/aboutSection';
+import {ROLE_WORDS_LABEL} from '../src/components/site/about-section/constants';
+import {ArticleBlockKind} from '../src/content/article';
+import {DETAIL_GROUPS, detailHref, detailPageOf} from '../src/content/details';
 import {
   HOME_PATH,
   openHomePage,
@@ -48,6 +51,16 @@ const [FIRST_STAGE, SECOND_STAGE] = WORK_STAGES;
 const BOX_CASES = [SECTION_CARDS, PROJECTS, WORK_STAGES].flatMap(boxes =>
   boxes.flatMap(({cases}) => cases),
 );
+
+/** A case whose article names About's roles */
+const ROLES_SLUG = 'mars-portfolio';
+/** A case whose article has a video, and the video */
+const VIDEO_SLUG = 'mars-portfolio';
+const VIDEO = detailPageOf(VIDEO_SLUG)!.article!.body.find(
+  block => block.kind === ArticleBlockKind.Video,
+)!;
+/** What the page that stands in for YouTube's player says */
+const PLAYER_STAND_IN = 'Playing';
 
 /** Open a case's detail page, and wait until its title is in place */
 const openDetailPage = async (page: Page, slug: string, title: string) => {
@@ -298,6 +311,77 @@ test('details-page:J1 details-page:J1-1 details-page:J1-2 details-page:J1-3 deta
     await wayBack(page, WORK_GROUP.backLabel).click();
     await expectSectionBelowHeader(page, WORK);
   });
+});
+
+test('details-page:J5 details-page:J5-1 details-page:J5-2 details-page:J6 playing a video in an article: it shows its cover until its Play button is clicked, then it plays in the cover’s place', async ({
+  page,
+}) => {
+  // YouTube's player is stood in for here, its covers in every test (`test/homePage.ts`)
+  const playerRequests: string[] = [];
+  await page.route(/youtube-nocookie\.com/, route => {
+    playerRequests.push(route.request().url());
+    return route.fulfill({contentType: 'text/html', body: PLAYER_STAND_IN});
+  });
+  const play = page.getByRole('button', {name: 'Play', exact: true});
+  const cover = page.getByRole('img', {name: VIDEO.label, exact: true});
+
+  await test.step('details-page:VID-2 open the page and scroll to the video: it shows its cover and its Play button', async () => {
+    await page.goto(detailHref(VIDEO_SLUG));
+    await play.scrollIntoViewIfNeeded();
+    await expect(play).toBeVisible();
+    await expect
+      .poll(() =>
+        cover.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    expect(playerRequests).toEqual([]);
+  });
+
+  await test.step('details-page:A8 click the Play button: the video plays in the cover’s place', async () => {
+    await play.click();
+    await expect(
+      page.frameLocator('iframe').getByText(PLAYER_STAND_IN),
+    ).toBeVisible();
+    await expect(cover).toHaveCount(0);
+    await expect(play).toHaveCount(0);
+    expect(playerRequests).toHaveLength(1);
+    expect(playerRequests[0]).toContain(`/${VIDEO.youtubeId}?autoplay=1`);
+  });
+});
+
+test('details-page:TEXT-4 a role in an article is in the same face as in About, as the build serves it', async ({
+  page,
+}) => {
+  /** Each part of each role, with its face and whether the page has it loaded */
+  const facesIn = (place: Locator) =>
+    Promise.all(
+      ROLE_WORDS.flat().map(({text}) =>
+        place
+          .getByText(text, {exact: true})
+          .first()
+          .evaluate(element => {
+            const {fontFamily, fontStyle, fontWeight, fontSize} =
+              getComputedStyle(element);
+            const face = fontFamily.split(',')[0].trim();
+            return {
+              face,
+              loaded: document.fonts.check(
+                `${fontStyle} ${fontWeight} ${fontSize} ${face}`,
+                element.textContent ?? '',
+              ),
+            };
+          }),
+      ),
+    );
+  await openHomePage(page);
+  const inAbout = await facesIn(
+    page.getByRole('list', {name: ROLE_WORDS_LABEL}),
+  );
+  await page.goto(detailHref(ROLES_SLUG));
+  await page.getByText(ROLE_WORDS[0][0].text).first().scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => facesIn(page.locator('p')))
+    .toEqual(inAbout.map(({face}) => ({face, loaded: true})));
 });
 
 test('details-page:R2 a detail page opened in another tab has no spot left, from its address or from a link: its way back leads to the section', async ({

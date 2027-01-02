@@ -2,8 +2,11 @@ import {useEffect, useRef, useState} from 'react';
 import {classNames} from '@/components/ui/classNames';
 import {REDUCED_MOTION_QUERY} from '@/components/ui/motion';
 import {useInWindowAndFocused} from '@/components/ui/useInWindowAndFocused';
+import {
+  VideoButton,
+  VideoButtonKind,
+} from '@/components/ui/video-button/VideoButton';
 import type {DemoVideoFiles} from '@/content/productSection';
-import {DemoButton, DemoButtonKind} from './DemoButton';
 import {IN_VIEW_SHARE} from './constants';
 
 /** Where the demo video is in its one play-through */
@@ -72,19 +75,19 @@ export const DemoPlayer = ({files: {video, label}}: DemoPlayerProps) => {
     setPhase(Phase.Started);
   };
 
-  const ON_PRESS: Record<DemoButtonKind, () => void> = {
-    [DemoButtonKind.Play]: () => setWaitsForPress(false),
-    [DemoButtonKind.Replay]: replay,
+  const ON_PRESS: Record<VideoButtonKind, () => void> = {
+    [VideoButtonKind.Play]: () => setWaitsForPress(false),
+    [VideoButtonKind.Replay]: replay,
   };
 
   /** The button in the video's middle, if one shows */
-  const buttonKind = (): DemoButtonKind | null => {
+  const buttonKind = (): VideoButtonKind | null => {
     switch (phase) {
       case Phase.Waiting:
       case Phase.Started:
-        return waitsForPress ? DemoButtonKind.Play : null;
+        return waitsForPress ? VideoButtonKind.Play : null;
       case Phase.Ended:
-        return DemoButtonKind.Replay;
+        return VideoButtonKind.Replay;
       case Phase.Failed:
         return null;
       default: {
@@ -96,7 +99,7 @@ export const DemoPlayer = ({files: {video, label}}: DemoPlayerProps) => {
 
   const renderButton = () => {
     const kind = buttonKind();
-    return kind && <DemoButton kind={kind} onPress={ON_PRESS[kind]} />;
+    return kind && <VideoButton kind={kind} onPress={ON_PRESS[kind]} />;
   };
 
   return (

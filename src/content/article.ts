@@ -4,7 +4,7 @@ import type {Drawing} from './drawings';
  * A detail page's article, as a list of blocks from top to bottom
  * (`design/specs/details-page.md › Article`). A block's text may set words in
  * **bold**, in *italic* or as `code`, and may hold a link,
- * `[its words](its address)`.
+ * `[its words](its address)`, and one of About's role words, `{its words}`.
  */
 
 export enum ArticleBlockKind {
@@ -16,6 +16,7 @@ export enum ArticleBlockKind {
   Table = 'table',
   Drawing = 'drawing',
   Picture = 'picture',
+  Video = 'video',
 }
 
 interface TextBlock {
@@ -55,9 +56,10 @@ interface DrawingBlock {
   drawing: Drawing;
   /** What the drawing shows, for a reader who can't see it */
   label: string;
+  caption?: string;
 }
 
-/** A screenshot or a photo from `public/`, with its caption under it */
+/** A screenshot or a photo from `public/`, with its caption under it when it has one */
 export interface PictureBlock {
   kind: ArticleBlockKind.Picture;
   src: string;
@@ -66,11 +68,27 @@ export interface PictureBlock {
   height: number;
   /** What it shows, for a reader who can't see it */
   label: string;
+  caption?: string;
+}
+
+/** A video from YouTube, with its caption under it */
+export interface VideoBlock {
+  kind: ArticleBlockKind.Video;
+  /** Its id, the last part of its address on YouTube */
+  youtubeId: string;
+  /** What it is, for a reader who can't see it */
+  label: string;
   caption: string;
 }
 
 export type ArticleBlock =
-  TextBlock | ListBlock | CodeBlock | TableBlock | DrawingBlock | PictureBlock;
+  | TextBlock
+  | ListBlock
+  | CodeBlock
+  | TableBlock
+  | DrawingBlock
+  | PictureBlock
+  | VideoBlock;
 
 export interface Article {
   body: readonly ArticleBlock[];

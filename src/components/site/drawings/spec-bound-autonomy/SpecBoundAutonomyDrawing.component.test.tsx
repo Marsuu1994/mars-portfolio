@@ -1,5 +1,6 @@
 // Spec: design/specs/drawings/spec-bound-autonomy-drawing.md
 // Spec: design/specs/product-section.md
+// Spec: design/specs/common/reduced-motion.md
 //
 // The drawing is tested for how it plays only, never for what it shows
 // (`.claude/rules/project/tests.md › Displayed objects`).
@@ -164,7 +165,7 @@ describe('the Spec-Bound Autonomy drawing', () => {
       await renderHomePage();
     });
 
-    it('spec-bound-autonomy-drawing:MO-4 under reduced motion the drawing doesn’t move: in the window it shows its still frame, and its clock never moves on', async () => {
+    it('reduced-motion:RM-1-1 under reduced motion the drawing doesn’t move: in the window it shows its still frame, and its clock never moves on', async () => {
       await showShareOfDrawing(1, CutEdge.Bottom);
       await wait(SETTLE_MS);
       expect(isDrawn(stillSvg())).toBe(true);

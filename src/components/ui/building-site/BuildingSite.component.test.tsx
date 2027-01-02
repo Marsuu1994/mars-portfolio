@@ -1,4 +1,5 @@
 // Spec: design/specs/common/building-site.md
+// Spec: design/specs/common/reduced-motion.md
 import {describe, expect, it} from 'vitest';
 import {commands, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
@@ -113,7 +114,7 @@ describe('BuildingSite', () => {
     await expectGoesOnFrom(pausedAt, () => userEvent.click(buildingSite()));
   });
 
-  it('building-site:MO-5 under reduced motion it stands still, and a click does nothing', async () => {
+  it('reduced-motion:RM-1-1 building-site:MO-5 under reduced motion it stands still, and a click does nothing', async () => {
     await commands.emulateMedia({reducedMotion: 'reduce'});
     await renderInWindow();
     expect(await expectBuildingSitePaused()).toBe(0);

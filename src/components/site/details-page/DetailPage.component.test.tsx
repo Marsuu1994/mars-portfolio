@@ -3,11 +3,14 @@
 import {describe, expect, it, onTestFinished} from 'vitest';
 import {page, userEvent} from 'vitest/browser';
 import {render} from 'vitest-browser-react';
+import {ROLE_WORDS} from '@/content/aboutSection';
 import {ArticleBlockKind} from '@/content/article';
 import {DETAIL_GROUPS, detailHref, detailPageOf} from '@/content/details';
+import {Drawing} from '@/content/drawings';
 import {SECTION_CARDS} from '@/content/productSection';
 import {PROJECTS} from '@/content/projectsSection';
 import {WORK_STAGES} from '@/content/workSection';
+import {roleItems} from '../../../../test/component/aboutSection';
 import {
   buildingSite,
   buildingSitePicture,
@@ -15,6 +18,7 @@ import {
 } from '../../../../test/component/buildingSite';
 import {
   boxOf,
+  comeBackToWindow,
   drawnPixels,
   fireworksPixels,
   header,
@@ -29,6 +33,8 @@ import {
   seal,
   transitionsOnPage,
 } from '../../../../test/component/homePage';
+import {SETTLE_MS} from '../../../../test/component/movingDrawing';
+import {wait} from '../../../../test/component/productSection';
 import {resizeWindow} from '../../../../test/component/resizeWindow';
 import {resizeToDesktop} from '../../../../test/component/wideDesktop';
 import {
@@ -36,6 +42,7 @@ import {
   HOME_PATH,
 } from '@/components/site/page-shell/constants';
 import {BRAND_NAME} from '@/components/ui/page-frame/constants';
+import {ArticleBody} from './ArticleBody';
 import {ArticleCode} from './ArticleCode';
 import {DetailPage} from './DetailPage';
 import {BACK_TO, REFERENCES_HEADING} from './constants';
@@ -43,6 +50,31 @@ import {inlineRuns} from './inlineRuns';
 import {readingMinutes} from './readingMinutes';
 import {updatedLabel} from './updatedLabel';
 import {MoreDetails} from './MoreDetails';
+
+/** The one drawing that moves in an article, by its own spec (`design/specs/drawings/lake-sunset-drawing.md`) */
+const MOVING_DRAWING = Drawing.LakeSunset;
+
+/** The element in the article that one part of a role's letters is set on */
+const articleRolePart = (text: string) =>
+  Array.from(articleBody().querySelectorAll('p span span')).find(
+    ({textContent}) => textContent === text,
+  )!;
+
+/** How letters are set and coloured, whatever the size of the words around them */
+const lookOf = (element: Element) => {
+  const {fontFamily, fontWeight, fontStyle, color, backgroundImage} =
+    getComputedStyle(element);
+  return {fontFamily, fontWeight, fontStyle, color, backgroundImage};
+};
+
+/** The motions running through some letters */
+const motionsOf = (letters: Element[]) =>
+  letters.flatMap(element =>
+    element
+      .getAnimations()
+      .filter(animation => animation instanceof CSSAnimation),
+  );
+const nameOf = ({animationName}: CSSAnimation) => animationName;
 
 /** One page from each section, the second case of each: the section its way back names, and the heading over more from (BACK-2, MORE-1) */
 const PAGES = DETAIL_GROUPS.map(
@@ -56,7 +88,8 @@ const PAGES = DETAIL_GROUPS.map(
 const [WORKBENCH_PAGE, PROJECT_PAGE, WORK_PAGE] = PAGES;
 /** A page whose article is written, the first of its section */
 const WRITTEN_PAGE = {...WORKBENCH_PAGE, slug: 'agentic-workflow'};
-const {body: BODY} = detailPageOf(WRITTEN_PAGE.slug)!.article!;
+/** A page whose article has a drawing that moves, one with a caption, a video and About's roles */
+const FIGURES_PAGE = {...PROJECT_PAGE, slug: 'mars-portfolio'};
 /** A page whose article has code, a list of steps and a table, and cites no sources */
 const CODE_PAGE = {...WORKBENCH_PAGE, slug: 'spec-bound-autonomy'};
 
@@ -355,6 +388,7 @@ describe('detail page', () => {
   it('details-page:ART-1 details-page:REF-1 details-page:REF-2 the article shows its blocks in order, then its references under a heading of their own, or no such heading when it cites none', async () => {
     for (const {slug, cites} of [
       {slug: WRITTEN_PAGE.slug, cites: true},
+      {slug: FIGURES_PAGE.slug, cites: true},
       {slug: CODE_PAGE.slug, cites: false},
     ]) {
       const {body, references} = detailPageOf(slug)!.article!;
@@ -373,8 +407,10 @@ describe('detail page', () => {
           case ArticleBlockKind.Table:
             return [[block.columns, ...block.rows].flat().join('')];
           case ArticleBlockKind.Drawing:
-            return [block.label];
+            return [`${block.label}${block.caption ?? ''}`];
           case ArticleBlockKind.Picture:
+            return [block.caption ?? ''];
+          case ArticleBlockKind.Video:
             return [block.caption];
           default: {
             const unhandled: never = block;
@@ -382,10 +418,15 @@ describe('detail page', () => {
           }
         }
       });
-      // A drawing is told by its label: its own words aren't the article's
-      const textOf = (element: Element) =>
-        element.querySelector('svg')?.getAttribute('aria-label') ??
-        element.textContent;
+      // A figure is told by its caption, and a drawing by its label too: its own words aren't the article's
+      const textOf = (element: Element) => {
+        if (element.tagName !== 'FIGURE') return element.textContent;
+        const label = element
+          .querySelector('[role="img"]')
+          ?.getAttribute('aria-label');
+        const caption = element.querySelector('figcaption')?.textContent;
+        return `${label ?? ''}${caption ?? ''}`;
+      };
       expect(shown.map(textOf)).toEqual([
         ...texts,
         ...(cites ? [REFERENCES_HEADING, ...references.map(shownText)] : []),
@@ -399,29 +440,38 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 every figure is framed and as wide as the column; a picture has its caption centred under it, a drawing has none, is still and ignores a click', async () => {
-    await renderDetailPage(WRITTEN_PAGE.slug);
-    const {left: columnLeft, width: columnWidth} = boxOf(head());
-    const figures = Array.from(articleBody().querySelectorAll('figure'));
-    expect(figures).toHaveLength(
-      BODY.filter(({kind}) =>
-        [ArticleBlockKind.Drawing, ArticleBlockKind.Picture].includes(kind),
-      ).length,
-    );
-    for (const figure of figures) {
-      const [frame, caption] = Array.from(figure.children);
-      const {left, width} = boxOf(frame);
-      expect(Math.abs(left - columnLeft)).toBeLessThan(1);
-      expect(Math.abs(width - columnWidth)).toBeLessThan(1);
-      expect(parseFloat(getComputedStyle(frame).borderTopWidth)).toBe(1);
-      if (frame.querySelector('img')) {
-        expect(boxOf(caption).top).toBeGreaterThanOrEqual(
-          frame.getBoundingClientRect().bottom,
-        );
-        expect(getComputedStyle(caption).textAlign).toBe('center');
-      } else {
-        expect(caption).toBeUndefined();
-        expect(figure.getAnimations({subtree: true})).toHaveLength(0);
+  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-4 details-page:FIG-5 details-page:VID-1 figures and videos are framed, as wide as the column, a caption centred under them', async () => {
+    for (const slug of [WRITTEN_PAGE.slug, FIGURES_PAGE.slug]) {
+      const {unmount} = await renderDetailPage(slug);
+      const {left: columnLeft, width: columnWidth} = boxOf(head());
+      const figures = Array.from(articleBody().querySelectorAll('figure'));
+      const blocks = detailPageOf(slug)!.article!.body.filter(
+        block =>
+          block.kind === ArticleBlockKind.Drawing ||
+          block.kind === ArticleBlockKind.Picture ||
+          block.kind === ArticleBlockKind.Video,
+      );
+      expect(figures).toHaveLength(blocks.length);
+      for (const [index, figure] of figures.entries()) {
+        const block = blocks[index];
+        const {caption: captionText} = block;
+        const [frame, caption] = Array.from(figure.children);
+        const {left, width} = boxOf(frame);
+        expect(Math.abs(left - columnLeft)).toBeLessThan(1);
+        expect(Math.abs(width - columnWidth)).toBeLessThan(1);
+        expect(parseFloat(getComputedStyle(frame).borderTopWidth)).toBe(1);
+        if (captionText) {
+          expect(caption.textContent).toBe(captionText);
+          expect(boxOf(caption).top).toBeGreaterThanOrEqual(
+            frame.getBoundingClientRect().bottom,
+          );
+          expect(getComputedStyle(caption).textAlign).toBe('center');
+        } else {
+          expect(caption).toBeUndefined();
+        }
+        if (block.kind !== ArticleBlockKind.Drawing) continue;
+        if (block.drawing !== MOVING_DRAWING)
+          expect(figure.getAnimations({subtree: true})).toHaveLength(0);
         figure.scrollIntoView({behavior: 'instant', block: 'center'});
         const before = [window.location.href, window.scrollY, figure.outerHTML];
         await userEvent.click(frame);
@@ -432,6 +482,128 @@ describe('detail page', () => {
           figure.outerHTML,
         ]).toEqual(before);
       }
+      await unmount();
+    }
+  });
+
+  it('details-page:FIG-2 a picture with no caption shows nothing where the caption would be', async () => {
+    const pictureOf = (caption?: string) => ({
+      kind: ArticleBlockKind.Picture as const,
+      src: '/articles/portfolio-landscape-home.webp',
+      width: 4,
+      height: 3,
+      label: 'A picture',
+      caption,
+    });
+    const {container} = await render(
+      <ArticleBody
+        article={{
+          body: [pictureOf(), pictureOf('Its caption')],
+          references: [],
+        }}
+      />,
+    );
+    const [bare, captioned] = Array.from(container.querySelectorAll('figure'));
+    expect(bare.children).toHaveLength(1);
+    expect(bare.textContent).toBe('');
+    expect(captioned.textContent).toBe('Its caption');
+  });
+
+  it('details-page:VID-2 details-page:A8 a video never starts by itself: until its Play button, in its middle, is clicked, nothing of YouTube’s is on the page; then its player takes the button’s place', async () => {
+    await renderDetailPage(FIGURES_PAGE.slug);
+    const play = page.getByRole('button', {name: 'Play', exact: true});
+    const frame = play.element().closest('figure')!.children[0];
+    frame.scrollIntoView({behavior: 'instant', block: 'center'});
+    await wait(SETTLE_MS);
+    expect(articleBody().querySelector('iframe')).toBeNull();
+    const frameBox = boxOf(frame);
+    const middleOf = ({left, width, top, height}: ReturnType<typeof boxOf>) => [
+      Math.round(left + width / 2),
+      Math.round(top + height / 2),
+    ];
+    expect(middleOf(boxOf(play.element()))).toEqual(middleOf(boxOf(frame)));
+
+    await play.click();
+    const player = articleBody().querySelector('iframe')!;
+    expect(frame.contains(player)).toBe(true);
+    // YouTube's own player, started, with nothing of its controls turned off
+    const {host, search} = new URL(player.src);
+    expect(host).toBe('www.youtube-nocookie.com');
+    expect(search).toBe('?autoplay=1');
+    expect(frame.querySelector('img')).toBeNull();
+    expect(frame.querySelector('button')).toBeNull();
+    // In the cover's place: the frame filled, nothing moved
+    expect(boxOf(frame)).toEqual(frameBox);
+    expect(Math.abs(boxOf(player).height - frameBox.height)).toBeLessThan(3);
+  });
+
+  it('details-page:TEXT-4 a role in the article is lettered and coloured as in About, in the line of its sentence', async () => {
+    const home = await renderHomePage();
+    const inAbout = roleItems().map(item => Array.from(item.children, lookOf));
+    await home.unmount();
+    await renderDetailPage(FIGURES_PAGE.slug);
+    for (const [index, parts] of ROLE_WORDS.entries()) {
+      const letters = parts.map(({text}) => articleRolePart(text));
+      expect(letters.map(lookOf)).toEqual(inAbout[index]);
+      // On the line of the words before it, which open its paragraph
+      const range = document.createRange();
+      range.selectNodeContents(letters[0].closest('p')!.firstChild!);
+      const before = range.getBoundingClientRect();
+      const {top, bottom} = letters[0].getBoundingClientRect();
+      const middle = (top + bottom) / 2;
+      expect(middle).toBeGreaterThan(before.top);
+      expect(middle).toBeLessThan(before.bottom);
+    }
+  });
+
+  it('details-page:TEXT-4-1 details-page:TEXT-4-2 a role that moves in About moves in the article; out of the window, or with the reader in another window or app, it stands still, and goes on from there', async () => {
+    const home = await renderHomePage();
+    const motionsInAbout = roleItems().map(item =>
+      motionsOf(Array.from(item.children)).map(nameOf),
+    );
+    await home.unmount();
+    await renderDetailPage(FIGURES_PAGE.slug);
+    const moving: Element[] = [];
+    for (const [index, parts] of ROLE_WORDS.entries()) {
+      const letters = parts.map(({text}) => articleRolePart(text));
+      expect(motionsOf(letters).map(nameOf)).toEqual(motionsInAbout[index]);
+      if (motionsInAbout[index].length > 0) moving.push(letters[0]);
+    }
+    expect(moving.length).toBeGreaterThan(0);
+
+    for (const letters of moving) {
+      const expectGoing = (going: boolean) =>
+        expect
+          .poll(() =>
+            motionsOf([letters]).every(
+              ({playState}) => playState === (going ? 'running' : 'paused'),
+            ),
+          )
+          .toBe(true);
+      const times = () =>
+        motionsOf([letters]).map(({currentTime}) => Number(currentTime));
+      const expectStillThenGoesOn = async (back: () => Promise<void>) => {
+        await expectGoing(false);
+        const stoodAt = times();
+        await wait(SETTLE_MS);
+        expect(times()).toEqual(stoodAt);
+        await back();
+        await expectGoing(true);
+        times().forEach((time, index) => {
+          expect(time).toBeGreaterThanOrEqual(stoodAt[index]);
+          expect(time).toBeLessThan(stoodAt[index] + SETTLE_MS);
+        });
+      };
+      const intoWindow = async () => {
+        letters.scrollIntoView({behavior: 'instant', block: 'center'});
+        await nextFrames(3);
+      };
+      await intoWindow();
+      await expectGoing(true);
+      await scrollToInstantly(0);
+      await expectStillThenGoesOn(intoWindow);
+      await leaveWindow();
+      await expectStillThenGoesOn(comeBackToWindow);
     }
   });
 
