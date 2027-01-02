@@ -42,6 +42,7 @@ import {
   HOME_PATH,
 } from '@/components/site/page-shell/constants';
 import {BRAND_NAME} from '@/components/ui/page-frame/constants';
+import {ArticleBody} from './ArticleBody';
 import {ArticleCode} from './ArticleCode';
 import {DetailPage} from './DetailPage';
 import {BACK_TO, REFERENCES_HEADING} from './constants';
@@ -408,6 +409,7 @@ describe('detail page', () => {
           case ArticleBlockKind.Drawing:
             return [`${block.label}${block.caption ?? ''}`];
           case ArticleBlockKind.Picture:
+            return [block.caption ?? ''];
           case ArticleBlockKind.Video:
             return [block.caption];
           default: {
@@ -438,7 +440,7 @@ describe('detail page', () => {
     }
   });
 
-  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-3 details-page:FIG-4 details-page:FIG-5 details-page:VID-1 figures and videos are framed, as wide as the column, a caption centred under them', async () => {
+  it('details-page:FIG-1 details-page:FIG-2 details-page:FIG-4 details-page:FIG-5 details-page:VID-1 figures and videos are framed, as wide as the column, a caption centred under them', async () => {
     for (const slug of [WRITTEN_PAGE.slug, FIGURES_PAGE.slug]) {
       const {unmount} = await renderDetailPage(slug);
       const {left: columnLeft, width: columnWidth} = boxOf(head());
@@ -482,6 +484,29 @@ describe('detail page', () => {
       }
       await unmount();
     }
+  });
+
+  it('details-page:FIG-2 a picture with no caption shows nothing where the caption would be', async () => {
+    const pictureOf = (caption?: string) => ({
+      kind: ArticleBlockKind.Picture as const,
+      src: '/articles/portfolio-landscape-home.webp',
+      width: 4,
+      height: 3,
+      label: 'A picture',
+      caption,
+    });
+    const {container} = await render(
+      <ArticleBody
+        article={{
+          body: [pictureOf(), pictureOf('Its caption')],
+          references: [],
+        }}
+      />,
+    );
+    const [bare, captioned] = Array.from(container.querySelectorAll('figure'));
+    expect(bare.children).toHaveLength(1);
+    expect(bare.textContent).toBe('');
+    expect(captioned.textContent).toBe('Its caption');
   });
 
   it('details-page:VID-2 details-page:A8 a video never starts by itself: until its Play button, in its middle, is clicked, nothing of YouTube’s is on the page; then its player takes the button’s place', async () => {

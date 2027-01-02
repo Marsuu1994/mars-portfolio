@@ -15,12 +15,12 @@ const textsOf = (block: ArticleBlock): readonly string[] => {
       return [block.text];
     case ArticleBlockKind.List:
       return block.items;
-    case ArticleBlockKind.Picture:
     case ArticleBlockKind.Video:
       return [block.caption];
     case ArticleBlockKind.Table:
       return [...block.columns, ...block.rows.flat()];
     case ArticleBlockKind.Drawing:
+    case ArticleBlockKind.Picture:
       return block.caption ? [block.caption] : [];
     case ArticleBlockKind.Code:
       return [];

@@ -10,7 +10,7 @@ interface ArticleFigureProps {
   caption?: string;
 }
 
-/** A drawing, a picture or a video in an article: in a frame as wide as the text, its caption under it. */
+/** A drawing, a picture or a video in an article: in a frame as wide as the text, its caption under it when it has one. */
 export const ArticleFigure = ({
   children,
   frameClassName = '',

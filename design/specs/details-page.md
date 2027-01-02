@@ -92,8 +92,7 @@
 ### Figures
 
 - **FIG-1** A figure is framed and as wide as the column, on desktop and on a phone.
-- **FIG-2** A picture has its caption centred under it.
-- **FIG-3** A drawing shows a caption only when it has one of its own. The caption is centred under it, as a picture's is (FIG-2).
+- **FIG-2** A figure that has a caption shows it centred under the figure. A figure with none shows nothing there.
 - **FIG-4** A drawing is still, unless its own spec says it moves.
 - **FIG-5** Clicking a drawing does nothing.
 
