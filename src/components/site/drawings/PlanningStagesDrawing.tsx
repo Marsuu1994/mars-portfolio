@@ -71,8 +71,10 @@ const SHEET_ROWS = [-12, 0, 12];
 const FORM_LINES = [16, 12, 15];
 
 const HISTORY_X = 145;
-/** The agent's chat window, the app's icon on its corner */
-const AGENT = {x: 228, width: 44, height: 40, iconSize: 15};
+/** The agent's chat window */
+const AGENT = {x: 228, width: 44, height: 40};
+/** The app's icon on a box's top left corner, and how far it reaches past the corner */
+const APP_ICON = {size: 15, reach: 7};
 
 const CLIENT_LEFT = 232;
 const CLIENT_X = CLIENT_LEFT + AI_CLIENT_WINDOW.width / 2;
@@ -88,10 +90,11 @@ const BOARD_CARDS = [
 
 /**
  * The three ways I have planned a week, a row each, with a red tag under
- * whoever decides. By hand, I fill in a form. In the app, the agent reads last
- * week and hands me a finished plan to approve or comment on. Over MCP, I
- * discuss the week with my AI client, which puts the plan on the board. Drawn
- * on the case drawing canvas in the theme's variables.
+ * whoever decides, and the app's icon on each box that is part of the app. By
+ * hand, I fill in a form, and the plan goes into the app. With the in-app
+ * agent, it reads last week and hands me a finished plan to approve or comment
+ * on. Over MCP, I discuss the week with my AI client, which puts the plan into
+ * the app. Drawn on the case drawing canvas in the theme's variables.
  */
 export const PlanningStagesDrawing = ({label}: DrawingProps) => {
   const renderNote = (middleX: number, baseY: number, words: string) => (
@@ -145,6 +148,15 @@ export const PlanningStagesDrawing = ({label}: DrawingProps) => {
     />
   );
 
+  /** The app's icon on the corner of a box that is part of the app */
+  const renderAppIcon = (boxLeft: number, boxTop: number) => (
+    <WorkbenchIcon
+      left={boxLeft - APP_ICON.reach}
+      top={boxTop - APP_ICON.reach}
+      size={APP_ICON.size}
+    />
+  );
+
   const renderBoard = (rowY: number) => (
     <>
       <Shape
@@ -166,6 +178,8 @@ export const PlanningStagesDrawing = ({label}: DrawingProps) => {
           rx={1.5}
         />
       ))}
+      {renderAppIcon(END_X - BOARD.width / 2, rowY - BOARD.height / 2)}
+      {renderNote(END_X, rowY + NOTE_OFFSET, 'APP')}
     </>
   );
 
@@ -223,11 +237,7 @@ export const PlanningStagesDrawing = ({label}: DrawingProps) => {
         className={DRAWING_PEN.quietText}
         d={`M${AGENT.x - 15} ${AGENT_Y + 2}h22M${AGENT.x - 15} ${AGENT_Y + 9}h14`}
       />
-      <WorkbenchIcon
-        left={AGENT.x - AGENT.width / 2 - 7}
-        top={AGENT_Y - AGENT.height / 2 - 7}
-        size={AGENT.iconSize}
-      />
+      {renderAppIcon(AGENT.x - AGENT.width / 2, AGENT_Y - AGENT.height / 2)}
       {renderDecides(AGENT.x, AGENT_Y)}
       {renderArrow(254, 280, AGENT_Y)}
       {renderSheet(PLAN_X, AGENT_Y)}
